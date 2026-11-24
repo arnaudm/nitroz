@@ -24,6 +24,16 @@ export const aTrack = (overrides: Partial<Track> = {}): Track => ({
   ...overrides,
 });
 
+// Document de problème, comme igo le renvoie
+export const problem = (
+  status: number,
+  type: string,
+  errors?: { path: string; code?: string; message: string }[],
+) => HttpResponse.json({ type, title: 'Problem', status, errors }, { status });
+
 // Les handlers par défaut décrivent le cas nominal ; un test surcharge avec
 // server.use() le seul cas qui le concerne.
-export const handlers = [http.get('/api/tracks', () => HttpResponse.json({ tracks: [aTrack()] }))];
+export const handlers = [
+  http.get('/api/tracks', () => HttpResponse.json({ tracks: [aTrack()] })),
+  http.post('/api/accounts/signup', () => new HttpResponse(null, { status: 204 })),
+];

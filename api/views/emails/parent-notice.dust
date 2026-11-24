@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="fr">
+<body style="font-family: Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.5; color: #22263f;">
+  <p style="font-size: 22px; font-weight: bold;">{firstName} a créé son compte pour réviser sa 3ème</p>
+  <p>{firstName} a donné votre adresse en créant son compte sur Nitroz, un site de révision : deux séances par jour, une notion à la fois.</p>
+  <p>Avec votre accord, vous pourrez suivre ses séances et poser des récompenses sur ses paliers. Si vous n’êtes pas d’accord, vous pourrez demander la suppression de son compte.</p>
+  <p><a href="{link}" style="font-weight: bold; color: #5b4ee8;">Voir et donner mon accord</a></p>
+  <p style="color: #5b6678; font-size: 15px;">Ce lien est valable 7 jours.</p>
+</body>
+</html>

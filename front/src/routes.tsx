@@ -15,6 +15,7 @@ const routes = createBrowserRouter([
         children: [
           // lazy par feature : une route n'est téléchargée qu'à la visite
           { index: true, lazy: () => import('@/features/home/pages/home-page') },
+          { path: 'inscription', lazy: () => import('@/features/accounts/pages/signup-page') },
         ],
       },
     ],

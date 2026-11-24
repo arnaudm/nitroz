@@ -6,7 +6,7 @@
   "author": "",
   "main": "dist/app.js",
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && cp -R sql dist/",
+    "build": "tsc -p tsconfig.build.json && cp -R sql views dist/",
     "start": "tsx watch app.ts",
     "serve": "cd dist && node app.js",
     "migrate": "igo db migrate",

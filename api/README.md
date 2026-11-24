@@ -29,8 +29,8 @@ app/
     <domaine>.controller.ts thin : service ou modèle -> DTO
     <domaine>.dto.ts        schémas entrants + serialize sortant
     <domaine>.service.ts    logique métier, dès qu'elle branche
-    <Modèle>.ts             le modèle ORM du domaine
-  shared/                   ce qui est transversal — authentication, models, services
+  models/                   les modèles ORM, un par table (docs/03-specs/modele-de-donnees.md)
+  shared/                   ce qui est transversal — authentication, services
   config.ts                 surcharge de la config igo — optionnel, absent au départ
   routes.ts                 montage
 sql/                        migrations, une par fichier daté
@@ -38,8 +38,8 @@ seeds/                      données de dev, jouées à la demande
 test/                       miroir de app/
 ```
 
-Une feature possède son modèle. Un modèle importé par la majorité des features
-migre dans `shared/models/` — c'est la seule règle, et elle demande du jugement.
+Les modèles sont tous dans `models/` : le modèle de données est pensé d'un bloc,
+et la plupart des tables servent plusieurs features.
 
 Une feature peut importer chez une autre (`../dossiers/Dossier`) : l'organisation
 porte la propriété, pas l'isolation.
