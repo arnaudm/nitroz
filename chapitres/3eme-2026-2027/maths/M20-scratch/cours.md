@@ -1,0 +1,80 @@
+---
+titre: Scratch : lire, compléter et corriger un programme
+---
+
+## 1. Les blocs à reconnaître
+
+| Bloc | Ce qu'il fait |
+|---|---|
+| `demander « … » et attendre` | pose une question ; le nombre tapé est rangé dans **réponse** |
+| `mettre x à 5` | x **vaut maintenant** 5 : l'ancienne valeur est effacée |
+| `ajouter 2 à x` | x **augmente** de 2 |
+| `dire x` | le lutin affiche la valeur de x |
+| `(x * 3)`, `(x / 2)` | un calcul : `*` veut dire $\times$ et `/` veut dire $\div$ |
+
+## 2. Suivre un programme de calcul
+
+::::colonnes
+```
+quand le drapeau vert est cliqué
+demander « Nombre ? » et attendre
+mettre x à réponse
+mettre x à (x + 2)
+mettre x à (x * 3)
+dire x
+```
+
+[colonne]
+
+::: methode Trouver le nombre affiché
+1. Je suis le script **ligne par ligne**.
+2. J'écris la valeur de x **après chaque ligne**.
+
+*Exemple :* je choisis 4. x vaut 4, puis 6, puis 18. Le lutin dit **18**.
+:::
+::::
+
+## 3. Tracer une figure avec le stylo
+
+::::colonnes
+```
+stylo en position d'écriture
+répéter 3 fois
+    avancer de 100 pas
+    tourner ↺ de 120 degrés
+```
+
+::: methode Polygone régulier à n côtés
+**Répéter n fois** : avancer, puis tourner de **360 ÷ n** degrés.
+*Carré :* $360 \div 4 = 90$. *Triangle équilatéral :* $360 \div 3 = 120$.
+:::
+
+[colonne]
+
+[figure angle-tourner 52mm]
+::::
+
+## 4. Corriger un script
+
+::::colonnes
+::: methode
+1. Je lis ce que le script **doit** faire.
+2. Je le teste avec un nombre simple.
+3. La **première ligne** qui dérape est celle à corriger.
+:::
+
+[colonne]
+
+::: piege
+- Triangle équilatéral : tourner de **120°**, pas de 60°.
+- `mettre x à 3` remplace x, `ajouter 3 à x` l'augmente.
+- Un bloc **sous** la boucle n'est fait qu'une fois.
+:::
+::::
+
+::: retenir
+- Suivre un script : ligne par ligne, en notant la valeur de chaque variable
+- `réponse` = le nombre tapé ; `*` = $\times$ ; `/` = $\div$
+- Polygone régulier à n côtés : répéter n fois, tourner de 360 ÷ n degrés
+- Corriger : tester avec un nombre simple, trouver la ligne qui dérape
+:::

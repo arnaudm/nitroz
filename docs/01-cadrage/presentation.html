@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le projet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Page d'ouverture : même style épuré que la maquette, une idée par section */
+:root {
+  --bg: #f4f6f9; --surface: #fff; --ink: #16202e; --muted: #5b6678; --line: #e3e8f0;
+  --accent: #2346d1; --accent-soft: #eef2fd; --ok: #1b7a45; --ok-soft: #e6f4ec;
+}
+[data-m="maths"] { --m: #2459c9; --m-soft: #e8eefb; }
+[data-m="francais"] { --m: #b4307a; --m-soft: #fbe9f3; }
+[data-m="histoire"] { --m: #a16207; --m-soft: #fbf3dc; }
+[data-m="geographie"] { --m: #0f766e; --m-soft: #e2f4f1; }
+[data-m="emc"] { --m: #4f46e5; --m-soft: #ecebfd; }
+[data-m="physique-chimie"] { --m: #c2410c; --m-soft: #fdeee6; }
+[data-m="svt"] { --m: #4d7c0f; --m-soft: #eef5e3; }
+[data-m="technologie"] { --m: #475569; --m-soft: #eef1f5; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: 'Instrument Sans', system-ui, sans-serif; color: var(--ink); background: var(--bg); font-size: 18px; line-height: 1.55; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+section { padding-block: 56px; }
+section + section { border-top: 1px solid var(--line); }
+.kicker { color: var(--accent); font-weight: 600; font-size: 16px; margin-bottom: 10px; }
+h2 { font-size: 34px; font-weight: 600; letter-spacing: -.03em; line-height: 1.15; margin-bottom: 14px; text-wrap: balance; }
+.lead { color: var(--muted); max-width: 62ch; }
+.card { background: var(--surface); border-radius: 20px; box-shadow: 0 1px 2px rgba(22,32,46,.05), 0 14px 32px -24px rgba(22,32,46,.35); }
+
+/* Ouverture */
+.hero { padding-block: 84px 64px; }
+.hero h1 { font-size: 64px; font-weight: 600; letter-spacing: -.045em; line-height: 1.02; max-width: 15ch; text-wrap: balance; }
+.hero p { font-size: 22px; color: var(--muted); max-width: 40ch; margin-top: 22px; }
+.dates { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
+.dates span { background: var(--surface); border-radius: 999px; padding: 8px 16px; font-size: 16px; font-weight: 500; box-shadow: inset 0 0 0 1px var(--line); }
+.dates b { font-weight: 700; }
+
+/* Ce qui existe déjà */
+.big { display: flex; align-items: baseline; gap: 16px; margin: 22px 0 18px; flex-wrap: wrap; }
+.big b { font-size: 88px; font-weight: 600; letter-spacing: -.05em; line-height: .9; color: var(--accent); }
+.big span { font-size: 22px; font-weight: 500; max-width: 26ch; }
+.mats { display: flex; flex-wrap: wrap; gap: 8px; }
+.mats span { display: inline-flex; align-items: center; gap: 8px; background: var(--m-soft); color: var(--m); border-radius: 999px; padding: 7px 14px; font-weight: 600; font-size: 16px; }
+.mats i { width: 8px; height: 8px; border-radius: 50%; background: var(--m); }
+.kit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+.kit div { padding: 18px; }
+.kit b { display: block; font-size: 17px; }
+.kit small { color: var(--muted); font-size: 15px; }
+
+/* Comment ça marche */
+.cycle { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 30px; position: relative; }
+.cycle::before { content: ''; position: absolute; left: 12%; right: 12%; top: 23px; height: 2px; background: var(--line); }
+.cycle div { position: relative; text-align: center; padding: 0 10px; }
+.cycle .n { width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center; background: var(--surface); box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent); font-weight: 700; font-size: 18px; }
+.cycle div:last-child .n { background: var(--ok); color: #fff; box-shadow: none; }
+.cycle small { display: block; color: var(--accent); font-weight: 600; font-size: 15px; }
+.cycle b { display: block; font-size: 19px; margin: 2px 0 4px; }
+.cycle p { color: var(--muted); font-size: 15px; }
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 34px; }
+.rules div { padding: 18px 20px; }
+.rules b { display: block; margin-bottom: 4px; }
+.rules p { color: var(--muted); font-size: 16px; }
+
+/* Pourquoi comme ça */
+.why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+.why div { padding: 22px 24px; }
+.why b { display: block; font-size: 20px; letter-spacing: -.01em; margin-bottom: 6px; }
+.why p { color: var(--muted); font-size: 16px; }
+
+/* Les trois étapes */
+.steps { display: flex; flex-direction: column; gap: 14px; margin-top: 26px; }
+.step { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 22px; padding: 24px 26px; transition: box-shadow .2s; }
+.step:hover { box-shadow: 0 1px 2px rgba(22,32,46,.05), 0 0 0 2px var(--accent); }
+.step .n { width: 56px; height: 56px; border-radius: 16px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-size: 24px; font-weight: 700; }
+.step b { display: block; font-size: 23px; letter-spacing: -.02em; }
+.step p { color: var(--muted); font-size: 16px; margin-top: 2px; }
+.step .go { background: var(--accent); color: #fff; border-radius: 12px; padding: 12px 20px; font-weight: 600; font-size: 16px; white-space: nowrap; }
+.step small { color: var(--muted); font-size: 14px; display: block; margin-top: 6px; }
+.promise { margin-top: 26px; padding: 20px 24px; border-radius: 16px; background: var(--ok-soft); color: #14532d; font-size: 17px; }
+footer { padding-block: 30px 60px; color: var(--muted); font-size: 15px; }
+
+@media (max-width: 760px) {
+  .hero h1 { font-size: 42px; }
+  .hero p { font-size: 19px; }
+  h2 { font-size: 27px; }
+  .big b { font-size: 64px; }
+  .kit, .rules, .why { grid-template-columns: 1fr 1fr; }
+  .cycle { grid-template-columns: 1fr 1fr; row-gap: 26px; }
+  .cycle::before { display: none; }
+  .step { grid-template-columns: 44px minmax(0, 1fr); }
+  .step .n { width: 44px; height: 44px; font-size: 20px; }
+  .step .go { grid-column: 2; justify-self: start; }
+}
+@media (max-width: 480px) {
+  .kit, .rules, .why { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero wrap">
+    <p class="kicker">Le projet</p>
+    <h1>Un site pour réviser le brevet, pensé pour toi</h1>
+    <p>Une séance d’environ 25 minutes par jour, choisie à ta place. Tu n’as qu’une chose à faire : appuyer sur « Commencer ».</p>
+    <div class="dates"><span><b>Jeudi 24 juin</b> : français</span><span><b>Vendredi 25 juin</b> : histoire-géo, EMC</span><span><b>Lundi 28 juin</b> : sciences, maths</span></div>
+  </section>
+
+  <section class="wrap">
+    <p class="kicker">Ce qui existe déjà</p>
+    <h2>Les fiches sont en cours d’écriture, et une bonne partie est prête</h2>
+    <div class="big"><b id="nb">28</b><span>thèmes prêts, dans toutes les matières de l’examen</span></div>
+    <div class="mats" id="mats"></div>
+    <div class="kit">
+      <div class="card"><b>Une fiche de cours</b><small>une page, l’essentiel en encadrés de couleur</small></div>
+      <div class="card"><b>Deux feuilles d’exercices</b><small>15 à 20 minutes chacune, des plus faciles aux plus durs</small></div>
+      <div class="card"><b>Un corrigé</b><small>pour te corriger toi-même, exercice par exercice</small></div>
+      <div class="card"><b>Des PDF</b><small>pour tout faire sur papier, comme le jour J</small></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="kicker">Comment ça marche</p>
+    <h2>Chaque thème revient trois fois, au bon moment</h2>
+    <p class="lead">Voir une fiche une fois ne suffit pas pour la retenir. Le site fait revenir chaque thème en espaçant les séances, et c’est lui qui s’en souvient pour toi.</p>
+    <div class="cycle">
+      <div><span class="n">1</span><small>Jour 1</small><b>Cours et feuille 1</b><p>tu lis la fiche, puis tu fais la première feuille</p></div>
+      <div><span class="n">2</span><small>Deux jours plus tard</small><b>Feuille 2</b><p>une autre feuille, sans regarder le cours</p></div>
+      <div><span class="n">3</span><small>Une semaine après</small><b>Révision</b><p>un rappel de l’essentiel, puis la feuille 1 sans le cours</p></div>
+      <div><span class="n">✓</span><small>Ensuite</small><b>Thème acquis</b><p>il compte dans ton avancement</p></div>
+    </div>
+    <div class="rules">
+      <div class="card"><b>Presque tout juste, c’est réussi</b><p>Deux exercices justes sur trois, ou trois sur quatre, suffisent pour passer à la suite.</p></div>
+      <div class="card"><b>Raté ? Ce n’est pas grave</b><p>La feuille revient le lendemain, avec un rappel du cours. Rien n’est perdu.</p></div>
+      <div class="card"><b>Le site choisit</b><p>Il alterne les matières, avec plus de maths et de français, et place les révisions au bon jour.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="kicker">Pourquoi comme ça</p>
+    <h2>Pour que ce soit facile de s’y mettre, et de tenir</h2>
+    <div class="why">
+      <div class="card"><b>Une seule chose à faire</b><p>Pas de liste interminable ni de choix à faire : la séance du jour est prête.</p></div>
+      <div class="card"><b>Des séances courtes</b><p>Un quart d’heure à une demi-heure, sans chrono. Après, c’est fini pour la journée.</p></div>
+      <div class="card"><b>Tu vois où tu en es</b><p>Chaque séance fait avancer quelque chose de visible : ta série de jours, tes thèmes acquis.</p></div>
+      <div class="card"><b>L’effort compte</b><p>Faire sa séance compte, même quand la feuille n’est pas encore réussie.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="kicker">Ce qu’on te demande aujourd’hui</p>
+    <h2>Trois étapes pour décider ensemble à quoi le site va ressembler</h2>
+    <p class="lead">Rien n’est encore décidé. Dis tout ce que tu penses, même « c’est nul » : c’est exactement ce qui nous aide.</p>
+    <div class="steps">
+      <a class="card step" href="styles.html"><span class="n">1</span><span><b>Choisir le style</b><p>Vingt façons d’habiller le même site, et des idées de nom. Tu mets un pouce sur ceux que tu aimes.</p><small>environ 10 minutes</small></span><span class="go">Voir les styles</span></a>
+      <a class="card step" href="../maquettes/index.html"><span class="n">2</span><span><b>Essayer le site</b><p>Crée ton compte, puis fais une vraie séance avec les vraies fiches, à l’écran : tu sais tout de suite ce qui est juste. Puis regarde ton ciel.</p><small>environ 10 minutes</small></span><span class="go">Essayer</span></a>
+      <a class="card step" href="features.html"><span class="n">3</span><span><b>Donner ton avis sur les idées</b><p>Seize idées à tester une par une : coffre, carte, série, défis, copains… Pour chacune : j’aime, bof ou pas fan.</p><small>environ 15 minutes</small></span><span class="go">Voir les idées</span></a>
+    </div>
+    <p class="promise">À la fin des étapes 1 et 3, un bilan récapitule tes réponses. On le garde, et le site se construira à partir de là.</p>
+  </section>
+</main>
+<footer class="wrap">Maquettes du projet de révisions. Les fiches viennent du dossier du projet et se mettent à jour avec « npm run maquette ».</footer>
+
+<script src="../maquettes/fiches-data.js"></script>
+<script>
+// Nombre de thèmes prêts et matières, lus dans les données des fiches
+const MATS = window.FICHES || [];
+if (MATS.length) {
+  const prets = MATS.map(m => ({ ...m, n: m.themes.filter(t => t.dispo).length })).filter(m => m.n);
+  document.getElementById('nb').textContent = prets.reduce((s, m) => s + m.n, 0);
+  document.getElementById('mats').innerHTML = prets.map(m => `<span data-m="${m.matiere}"><i></i>${m.nom} : ${m.n}</span>`).join('');
+}
+</script>
+</body>
+</html>

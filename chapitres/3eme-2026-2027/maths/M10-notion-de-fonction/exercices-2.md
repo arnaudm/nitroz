@@ -1,0 +1,59 @@
+---
+titre: Notion de fonction : image et antécédent
+duree: 20 min
+---
+
+Pas de calculatrice.
+
+## Exercice 1 : Image ou antécédent ?
+
+Coche la bonne écriture. *Exemple :* « l'image de 2 par $f$ est 5 » s'écrit $f(2) = 5$.
+
+a) « 4 est un antécédent de 10 » : ☐ $f(4) = 10$ &emsp; ☐ $f(10) = 4$
+
+b) « l'image de 0 est $-3$ » : ☐ $f(0) = -3$ &emsp; ☐ $f(-3) = 0$
+
+c) « $-1$ a pour image 6 » : ☐ $f(-1) = 6$ &emsp; ☐ $f(6) = -1$
+
+d) « 7 a pour antécédent 2 » : ☐ $f(7) = 2$ &emsp; ☐ $f(2) = 7$
+
+## Exercice 2 : Calculer une image, chercher un antécédent
+
+On donne $f(x) = 5x - 4$. *Exemples :* $f(2) = 5 \times 2 - 4 = 6$. Antécédent de 1 : $5x - 4 = 1$, donc $5x = 5$, donc $x = 1$.
+
+::::colonnes
+a) $f(3) =$ [...]
+
+b) $f(-1) =$ [...]
+
+[colonne]
+
+c) L'antécédent de 16 est [...]
+
+d) L'antécédent de $-14$ est [...]
+::::
+
+## Exercice 3 : Compléter un tableau de valeurs
+
+On donne $g(x) = x^2 - 4$. Complète le tableau. *Exemple :* $g(1) = 1^2 - 4 = -3$.
+
+| $x$ | $-3$ | $-1$ | $0$ | $2$ | $5$ |
+|---|---|---|---|---|---|
+| $g(x)$ | | | | | |
+
+## Exercice 4 : La température à Briançon ⭐
+
+::::colonnes
+Le graphique donne la température $T$ (en °C) à Briançon un jour d'hiver, en fonction de l'heure. Les relevés sont faits toutes les 2 heures.
+
+1. Quelle température faisait-il à 8 h ? [...]
+2. Que vaut $T(14)$ ? [...]
+3. À quelles heures faisait-il 0 °C ?\
+   [...] et [...]
+4. À quelle heure a-t-il fait le plus froid ? [...]
+5. Pendant combien d'heures la température a-t-elle été positive ? [...]
+
+[colonne]
+
+[figure temperature 76mm]
+::::

@@ -1,0 +1,42 @@
+# Brevet 2027 : ce qu'il faut savoir
+
+Recherche faite le 12/11/2026. Les pages officielles (BO, Eduscol) n'étaient pas accessibles directement ; ces informations viennent de sources secondaires qui concordent. À revérifier sur les textes officiels.
+
+## Programmes de référence
+Le texte officiel dit que les sujets portent sur le programme de 3e « lorsqu'il est en vigueur », sinon sur celui du cycle 4.
+
+| Matière | Référence en 2027 |
+|---|---|
+| Français | Cycle 4, ancien programme (le nouveau n'arrive en 3e qu'en 2028) |
+| Maths | Cycle 4, ancien programme (le nouveau n'arrive en 3e qu'en 2028) |
+| Histoire-géo | Cycle 4 |
+| EMC | **Nouveau programme de 3e** (rentrée 2026) : arrêté du 29 mai 2024 (BO n° 24 du 13 juin 2024), 3e = « Faire vivre la démocratie » |
+| Physique-chimie, SVT | Cycle 4 (programme 2020) |
+| Technologie | **Nouveau programme** (BO n° 9 du 29 février 2024), appliqué en 3e depuis la rentrée 2026 d'après l'agent technologie : à confirmer |
+
+## Épreuves
+| Épreuve | Date | Format |
+|---|---|---|
+| Français | jeu. 24 juin | 3h : grammaire, compréhension et dictée (1h30), puis rédaction (1h30). Coefficient 2 |
+| Histoire-géo + EMC | ven. 25 juin | L'EMC est une partie notée à part |
+| Sciences | lun. 28 juin | 2 matières **tirées au sort** parmi physique-chimie, SVT, techno, donc réviser les 3 |
+| Maths | lun. 28 juin, 10h-12h | 2h : automatismes (1re partie), exercices, problèmes, algorithmique/Scratch. Coefficient 2 |
+| Oral | au collège | Soutenance d'un projet (histoire des arts, EPI ou parcours) |
+
+- Note finale : **60 % épreuves, 40 % contrôle continu**. Il faut 10/20 de moyenne.
+
+## Précisions trouvées en préparant les fiches (novembre 2026)
+- **Sciences** : 1 h pour 2 disciplines (environ 30 min chacune), 10 points par discipline dont environ 1 point de maîtrise de la langue. **Plus de QCM** : toutes les réponses sont rédigées. Les 2 disciplines seraient **annoncées 2 mois avant** l'examen (les sources ne concordent pas encore). Source : diaporama IGÉSR « Évolutions de l'épreuve de sciences du DNB », académie de Bordeaux (https://ent2d.ac-bordeaux.fr/disciplines/svt/wp-content/uploads/sites/4/2026/10/Evolution-epreuves-et-bareme-du-DNB-et-BAC-session-2027.pdf).
+- **EMC** : sous-épreuve de l'épreuve d'histoire-géo-EMC, notée sur 20 (coefficient 0,5). Une situation pratique avec 1 ou 2 documents, des questions courtes et une réponse développée.
+- **Maths** : 1re partie « automatismes » sur 6 points, 20 min, sans calculatrice, environ 9 questions à réponse courte dont quelques QCM, sans justification (le nombre de questions ne serait pas fixé). 2e partie sur 14 points, 1 h 40, calculatrice autorisée, dont 2 points pour la clarté du raisonnement et la rédaction ; les démarches non abouties sont valorisées. Sources : sujet zéro A (https://pi.ac3j.fr/wp-content/uploads/Traces/PDF/26GENMATMEAGZEROA.pdf), Nomad Education (https://www.nomadeducation.fr/blog/articles/2026-09-24/brevet-2027-sujets-reference-mathematiques), lettre d'actualités de l'académie de Bordeaux.
+- **Histoire-géo** : la répartition des points entre l'analyse de documents et le développement construit n'a pas été trouvée dans un texte officiel. À vérifier dans le sujet de référence Eduscol.
+- Sujets de référence 2027 sur Eduscol (ex. technologie : https://eduscol.education.gouv.fr/sites/default/files/document/dnb-sujet-de-reference-technologie-serie-generale-n01-129676.pdf).
+- Session de remplacement : 9 et 10 septembre 2027.
+
+## Sources
+- https://www.digischool.fr/articles/college/brevet/programme-brevet-2027/
+- https://www.digischool.fr/articles/college/nouveaux-programmes-college-2026/
+- https://eduscol.education.gouv.fr/5607/les-epreuves-du-dnb
+- https://www.education.gouv.fr/bo/2026/Hebdo4/MENE2623228N (BO spécial n°4 du 17/09/2026)
+- https://www.cned.fr/l-actualite-de-la-formation/blog-college/le-diplome-national-du-brevet-dnb-2027-les-modalites-de-l-examen
+- https://www.nomadeducation.fr/blog/articles/2026-08-26/brevet-2027-dates-et-le-calendrier-complet-des-epreuves

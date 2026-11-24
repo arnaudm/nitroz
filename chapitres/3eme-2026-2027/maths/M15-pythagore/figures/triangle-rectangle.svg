@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 170">
+<line x1="40" y1="140" x2="40" y2="30"/>
+<line x1="40" y1="140" x2="220" y2="140"/>
+<line class="acc" x1="40" y1="30" x2="220" y2="140"/>
+<polyline class="fin" points="40,128 52,128 52,140"/>
+<text x="26" y="156">A</text>
+<text x="26" y="30">B</text>
+<text x="226" y="156">C</text>
+<text class="acc-t" x="138" y="76" text-anchor="middle" transform="rotate(31.4 138 76)">hypoténuse</text>
+<text class="mesure" x="130" y="158" text-anchor="middle">côté de l'angle droit</text>
+<text class="mesure" x="32" y="88" text-anchor="middle" transform="rotate(-90 32 88)">côté de l'angle droit</text>
+</svg>

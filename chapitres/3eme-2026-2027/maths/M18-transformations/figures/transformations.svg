@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 144">
+<polygon style="fill:#dfe3ea;stroke:var(--ink);stroke-width:1.6" points="25.5,68.5 36.5,68.5 36.5,46.5 47.5,46.5 47.5,35.5 25.5,35.5"/>
+<polygon style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2" points="102.5,68.5 91.5,68.5 91.5,46.5 80.5,46.5 80.5,35.5 102.5,35.5"/>
+<line class="pointille" style="stroke:var(--accent);stroke-width:1.5" x1="64" y1="79.5" x2="64" y2="24.5"/>
+<text text-anchor="middle" x="64" y="122">symétrie axiale</text>
+<text class="mesure" text-anchor="middle" x="64" y="139">un axe</text>
+<polygon style="fill:#dfe3ea;stroke:var(--ink);stroke-width:1.6" points="153.5,74 164.5,74 164.5,52 175.5,52 175.5,41 153.5,41"/>
+<polygon style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2" points="230.5,30 219.5,30 219.5,52 208.5,52 208.5,63 230.5,63"/>
+<circle cx="192" cy="52" r="2.5"/>
+<text text-anchor="middle" x="192" y="122">symétrie centrale</text>
+<text class="mesure" text-anchor="middle" x="192" y="139">un centre</text>
+<polygon style="fill:#dfe3ea;stroke:var(--ink);stroke-width:1.6" points="281.5,79.5 292.5,79.5 292.5,57.5 303.5,57.5 303.5,46.5 281.5,46.5"/>
+<polygon style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2" points="336.5,57.5 347.5,57.5 347.5,35.5 358.5,35.5 358.5,24.5 336.5,24.5"/>
+<line class="acc" style="stroke-width:1.6" x1="281.5" y1="79.5" x2="336.5" y2="57.5"/>
+<polyline class="acc" style="stroke-width:1.6" points="328.7,56.9 336.5,57.5 331.3,63.3"/>
+<text text-anchor="middle" x="320" y="122">translation</text>
+<text class="mesure" text-anchor="middle" x="320" y="139">un point et son image</text>
+<polygon style="fill:#dfe3ea;stroke:var(--ink);stroke-width:1.6" points="464.5,74 475.5,74 475.5,52 486.5,52 486.5,41 464.5,41"/>
+<polygon style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2" points="442.5,52 442.5,41 420.5,41 420.5,30 409.5,30 409.5,52"/>
+<circle cx="442.5" cy="74" r="2.5"/>
+<path class="acc" style="stroke-width:1.4" d="M459.4,72.5 A17,17 0 0 0 444,57.1"/>
+<polyline class="acc" style="stroke-width:1.4" points="450.3,54.1 444,57.1 449.7,61.1"/>
+<text text-anchor="middle" x="448" y="122">rotation</text>
+<text class="mesure" text-anchor="middle" x="448" y="139">centre, angle, sens</text>
+<polygon style="fill:#dfe3ea;stroke:var(--ink);stroke-width:1.6" points="554,85 565,85 565,63 576,63 576,52 554,52"/>
+<polygon style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2" points="587,74 609,74 609,30 631,30 631,8 587,8"/>
+<circle cx="521" cy="96" r="2.5"/>
+<line class="pointille" x1="521" y1="96" x2="609" y2="30"/>
+<line class="pointille" x1="521" y1="96" x2="631" y2="8"/>
+<line class="pointille" x1="521" y1="96" x2="587" y2="8"/>
+<text text-anchor="middle" x="576" y="122">homothétie</text>
+<text class="mesure" text-anchor="middle" x="576" y="139">centre, rapport k</text>
+</svg>

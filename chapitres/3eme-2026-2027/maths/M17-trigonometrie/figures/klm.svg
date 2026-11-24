@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-121.9 -107.1 151.9 137.1">
+<polygon points="0,0 0,-77.1 -91.9,-0"/>
+<polyline class="fin" points="0,-10 -10,-10 -10,-0"/>
+<path class="acc" d="M-67.9,-0 A24,24 0 0 0 -73.5,-15.4"/>
+<text class="mesure" text-anchor="middle" x="-54.3" y="-9.7">40°</text>
+<text text-anchor="middle" x="10" y="13.4">L</text>
+<text text-anchor="middle" x="6.7" y="-83.3">K</text>
+<text text-anchor="middle" x="-103.9" y="10">M</text>
+<text class="mesure" text-anchor="middle" x="-53.7" y="-43.8" transform="rotate(-40 -53.7 -43.8)">10 cm</text>
+<text class="mesure" text-anchor="middle" x="-46" y="16">?</text>
+</svg>

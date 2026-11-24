@@ -1,0 +1,44 @@
+---
+titre: La Seconde Guerre mondiale, une guerre d'anéantissement
+---
+
+# Feuille 1
+
+## Exercice 1 : Remettre dans l'ordre
+1. Invasion de la Pologne (1er septembre 1939)
+2. Pearl Harbor (7 décembre 1941)
+3. Stalingrad (février 1943)
+4. Débarquement en Normandie (6 juin 1944)
+5. Capitulation de l'Allemagne (8 mai 1945)
+6. Hiroshima et Nagasaki (6 et 9 août 1945)
+
+## Exercice 2 : Le vocabulaire
+1. l'Axe · 2. la Shoah · 3. une guerre d'anéantissement · 4. un centre de mise à mort · 5. le crime contre l'humanité
+
+## Exercice 3 : Expliquer
+Plus de la moitié des 60 millions de morts sont des **civils**. Deux exemples parmi : le **génocide** des Juifs (6 millions de morts) et des Tsiganes ; les massacres de civils soviétiques à l'Est ; les **bombardements** de villes (Londres, Dresde, Hiroshima, Nagasaki).
+
+::: piege Erreurs fréquentes à surveiller
+- Confondre **camp de concentration** (travail forcé, mort lente) et **centre de mise à mort** (assassinat dès l'arrivée, comme à Treblinka ou Auschwitz-Birkenau).
+- Placer la fin de la guerre au 8 mai 1945 partout : c'est la fin **en Europe**. Le Japon capitule le **2 septembre 1945**.
+:::
+
+# Feuille 2
+
+## Exercice 1 : Analyser une photographie
+1. Une **photographie** prise d'un avion le **6 août 1945** : elle montre l'énorme **nuage** causé par la bombe atomique au-dessus d'**Hiroshima**.
+2. Les **États-Unis**. La seconde bombe frappe **Nagasaki**, le **9 août 1945**.
+3. Une seule bombe détruit **toute une ville** et tue ses habitants sans distinction : environ 140 000 morts à Hiroshima à la fin de 1945. Les **civils** sont directement visés : c'est le signe d'une guerre d'anéantissement.
+
+## Exercice 2 : Développement construit
+Exemple de rédaction :
+
+*De 1939 à 1945, la Seconde Guerre mondiale oppose l'Axe aux Alliés. C'est une guerre d'anéantissement car les belligérants cherchent à détruire totalement l'ennemi, y compris les civils.*
+*D'abord, **à l'Est**, les nazis mènent contre l'URSS, à partir de juin 1941, une guerre raciste : des millions de civils et de prisonniers soviétiques sont tués.*
+*Ensuite, les nazis commettent le **génocide des Juifs et des Tsiganes**. Les Juifs sont enfermés dans des ghettos, fusillés à l'Est, puis assassinés dans des centres de mise à mort comme Auschwitz-Birkenau : environ 6 millions de Juifs sont tués.*
+*Enfin, les **bombardements** visent les villes : Londres, Dresde, puis Hiroshima et Nagasaki, détruites par des bombes atomiques les 6 et 9 août 1945.*
+*Le bilan est terrible : environ 60 millions de morts, en majorité des civils. C'est pourquoi, à Nuremberg, des chefs nazis sont jugés pour crime contre l'humanité.*
+
+::: astuce Pour le parent
+Sujet sensible : prendre le temps d'en parler. Pour le brevet, l'essentiel est d'employer le **vocabulaire exact** (génocide, Shoah, centre de mise à mort, crime contre l'humanité) et de donner des **chiffres et des lieux** précis.
+:::

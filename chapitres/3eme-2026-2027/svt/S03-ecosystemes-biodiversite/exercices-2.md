@@ -1,0 +1,40 @@
+---
+titre: Écosystèmes, biodiversité et action humaine
+duree: 20 min
+---
+
+## Exercice 1 : Les trois niveaux de biodiversité
+
+Pour chaque phrase, coche le niveau de biodiversité dont il s'agit.
+
+| | Écosystèmes | Espèces | Individus (génétique) |
+|---|---|---|---|
+| a) Dans la commune, il y a une forêt, des prairies et une mare. | ☐ | ☐ | ☐ |
+| b) Trente espèces d'oiseaux vivent dans ce jardin. | ☐ | ☐ | ☐ |
+| c) Les escargots de cette espèce ont des coquilles de couleurs différentes. | ☐ | ☐ | ☐ |
+
+## Exercice 2 : Les abeilles et les pesticides — comme au brevet ⭐
+
+Les abeilles assurent la **pollinisation** des fleurs, indispensable à la formation des fruits. Leurs populations diminuent : **un pesticide peut-il en être responsable ?**
+
+::::colonnes
+Trois lots de 100 abeilles ont reçu du sirop : sans pesticide (lot témoin), avec une faible dose ou avec une forte dose de pesticide. Les abeilles ont été relâchées à 1 km de la ruche ; on a compté celles qui sont revenues.
+
+<p class="legende" style="text-align:left">Document : résultats de l'expérience (données écrites pour l'exercice, inspirées d'études réelles).</p>
+
+[colonne]
+
+[figure abeilles 80mm]
+::::
+
+1\. a) Définis le mot « population ». b) À quoi sert le lot témoin ?
+
+[lignes 2]
+
+2\. Compare les résultats des trois lots. Que peux-tu en déduire ?
+
+[lignes 2]
+
+3\. Explique les conséquences possibles de ce pesticide sur la reproduction des plantes à fleurs et sur la biodiversité. Propose une solution.
+
+[lignes 3]

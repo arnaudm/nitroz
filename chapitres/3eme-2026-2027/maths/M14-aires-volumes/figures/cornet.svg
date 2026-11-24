@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 150 193.3">
+<path style="fill:var(--accent-soft)" d="M60,60 A40,40 0 0 1 140,60 A40,10 0 0 1 60,60"/>
+<path class="pointille" d="M60,60 A39.99,10 0 0 1 140,60"/>
+<path d="M60,60 A39.99,10 0 0 0 140,60"/>
+<line x1="60" y1="60" x2="100" y2="193.3"/>
+<line x1="140" y1="60" x2="100" y2="193.3"/>
+<line class="pointille" x1="100" y1="60" x2="100" y2="193.3"/>
+<line class="acc" x1="100" y1="60" x2="140" y2="60"/>
+<circle cx="100" cy="60" r="2"/>
+<text class="mesure" text-anchor="middle" x="120" y="45">3 cm</text>
+<text class="mesure" x="105" y="130">10 cm</text>
+<text class="mesure" text-anchor="end" x="54" y="34">glace</text>
+<text class="mesure" text-anchor="end" x="62" y="120">cône</text>
+</svg>

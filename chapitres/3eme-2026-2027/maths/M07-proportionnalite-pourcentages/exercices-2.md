@@ -1,0 +1,50 @@
+---
+titre: Proportionnalité, pourcentages, évolutions
+duree: 20 min
+---
+
+Calculatrice autorisée.
+
+## Exercice 1 : Échauffement : le coefficient multiplicateur
+
+Complète le tableau. *Exemple :* une hausse de 5 % revient à multiplier par 1,05.
+
+| Évolution | Hausse de 10 % | Baisse de 25 % | Hausse de 3 % | Baisse de 8 % | Hausse de 100 % |
+|---|---|---|---|---|---|
+| On multiplie par | | | | | |
+
+## Exercice 2 : Calculer un nouveau prix
+
+Écris seulement le résultat. *Exemple :* un billet à 60 € augmente de 10 % : $60 \times 1{,}1 = 66$ €.
+
+a) Un forfait de téléphone à 20 € par mois augmente de 15 %. Nouveau prix : [...]
+
+b) Une trottinette à 280 € est soldée à $-35$ %. Prix soldé : [...]
+
+c) Un loyer de 650 € baisse de 4 %. Nouveau loyer : [...]
+
+## Exercice 3 : Retrouver le taux
+
+Écris « hausse » ou « baisse », puis le pourcentage. *Exemple :* de 50 € à 60 € : $60 \div 50 = 1{,}2$, donc hausse de 20 %.
+
+a) Le ticket de bus passe de 1,60 € à 2 €. [...]
+
+b) Une console passe de 400 € à 340 €. [...]
+
+## Exercice 4 : Le prix du vélo — comme au brevet ⭐
+
+Un vélo coûte 500 €. En janvier, son prix augmente de 10 %. En février, le nouveau prix baisse de 10 %.
+
+1\. Quel est le prix du vélo fin janvier ? [...]
+
+2\. Quel est le prix du vélo fin février ? [...]
+
+3\. Yanis affirme : « Le vélo est revenu à son prix de départ. » A-t-il raison ? Justifie.
+
+[lignes 2]
+
+4\. De quel pourcentage le prix a-t-il évolué entre début janvier et fin février ?
+
+[cadre 2]
+
+5\. Yanis, sa grand-mère et ses parents paient le vélo à 495 € selon le ratio $1 : 3 : 5$. Combien paie sa grand-mère ? [...]

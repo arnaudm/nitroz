@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 5 200 155">
+<polygon points="170,130 170,35 30,130"/>
+<polyline class="fin" points="170,120 160,120 160,130"/>
+<text text-anchor="middle" x="180.8" y="142.3">F</text>
+<text text-anchor="middle" x="177.7" y="29.5">E</text>
+<text text-anchor="middle" x="17.7" y="139.2">G</text>
+</svg>

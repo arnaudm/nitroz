@@ -1,0 +1,47 @@
+---
+titre: Puissances et notation scientifique
+---
+
+# Feuille 1
+
+## Exercice 1 : Calculer une puissance
+a) $16$ · b) $27$ · c) $-8$ · d) $25$ · e) $-25$ (le moins n'est pas dans la puissance) · f) $1$ · g) $0{,}01$ · h) $\dfrac{1}{2} = 0{,}5$
+
+## Exercice 2 : Une seule puissance de 10
+a) $10^7$ · b) $10^3$ · c) $10^4$ · d) $10^6$ · e) $10^{5-(-2)} = 10^7$ · f) $10^0$ (donc $1$)
+
+## Exercice 3 : En nombre décimal
+a) $10\,000$ · b) $0{,}001$ · c) $3\,200$ · d) $0{,}045$
+
+## Exercice 4 : Priorités
+- $A = 3 + 2 \times 25 = 3 + 50 = 53$ (la puissance d'abord, puis ×, puis +)
+- $B = 5^2 = 25$ (les parenthèses d'abord)
+
+::: piege Erreurs fréquentes à surveiller
+- 1c et 1e : confondre $(-5)^2$ et $-5^2$.
+- 2e : $5 - (-2) = 7$, pas $3$.
+- $2^4 = 8$ : il a multiplié $2 \times 4$ au lieu de $2 \times 2 \times 2 \times 2$.
+:::
+
+# Feuille 2
+
+## Exercice 1 : Notation scientifique
+- a) $5{,}2 \times 10^4$ · b) $7{,}8 \times 10^6$ · c) $3{,}6 \times 10^{-3}$
+- d) $5 \times 10^{-1}$ · e) $2{,}3 \times 10^6$ ($23 = 2{,}3 \times 10$) · f) $4{,}7 \times 10^{-3}$ ($0{,}47 = 4{,}7 \times 10^{-1}$)
+
+## Exercice 2 : Ordre croissant
+$9 \times 10^{-1} < 5 \times 10^3 < 3 \times 10^4 < 2{,}1 \times 10^5$
+
+Astuce : on compare d'abord les exposants. Le plus petit exposant donne le plus petit nombre.
+
+## Exercice 3 : La lumière du Soleil
+1. $1{,}5 \times 10^8$ km
+2. $3 \times 10^5$ km/s
+3. $\dfrac{1{,}5 \times 10^8}{3 \times 10^5} = 0{,}5 \times 10^3 = 500$ s
+4. $500 = 8 \times 60 + 20$, donc **8 min 20 s**
+
+## Exercice 4 : Vrai ou faux
+- a) **Faux** : $2^3 = 2 \times 2 \times 2 = 8$
+- b) **Vrai**
+- c) **Faux** : il faut un seul chiffre avant la virgule, $1{,}2 \times 10^4$
+- d) **Vrai** : 10 signes moins, nombre pair, donc positif

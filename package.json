@@ -1,0 +1,42 @@
+{
+  "name": "revisions",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n api,front -c blue,magenta \"pnpm --filter ./api start\" \"pnpm --filter ./front dev\"",
+    "build": "pnpm --filter ./api build && pnpm --filter ./front build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:e2e": "pnpm --filter ./e2e test:e2e",
+    "migrate": "pnpm --filter ./api exec igo db migrate",
+    "seed": "pnpm --filter ./api seed",
+    "pdf": "node scripts/pdf/build.mjs",
+    "maquette": "node scripts/maquette/build.mjs",
+    "prepare": "husky",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "deploy": "deploy/deploy.sh",
+    "backup": "deploy/backup.sh",
+    "restore": "deploy/restore.sh"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@fontsource/atkinson-hyperlegible": "^5.3.0",
+    "concurrently": "^10.0.6",
+    "husky": "^9.1.7",
+    "katex": "^0.16.47",
+    "lint-staged": "^17.6.0",
+    "markdown-it": "^14.3.3",
+    "markdown-it-container": "^4.0.0",
+    "markdown-it-texmath": "^1.0.0",
+    "oxfmt": "^0.76.0",
+    "oxlint": "^1.91.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@11.28.11"
+}

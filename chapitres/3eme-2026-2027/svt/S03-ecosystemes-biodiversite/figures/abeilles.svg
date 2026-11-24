@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+<line class="pointille" x1="50" y1="20" x2="300" y2="20"/>
+<line class="pointille" x1="50" y1="46" x2="300" y2="46"/>
+<line class="pointille" x1="50" y1="72" x2="300" y2="72"/>
+<line class="pointille" x1="50" y1="98" x2="300" y2="98"/>
+<line class="pointille" x1="50" y1="124" x2="300" y2="124"/>
+<rect x="75" y="30.4" width="50" height="119.6" style="fill:var(--accent);stroke:none;opacity:.85"/>
+<rect x="155" y="51.2" width="50" height="98.8" style="fill:var(--accent);stroke:none;opacity:.6"/>
+<rect x="235" y="78.5" width="50" height="71.5" style="fill:var(--accent);stroke:none;opacity:.4"/>
+<line x1="50" y1="150" x2="305" y2="150"/>
+<line x1="50" y1="150" x2="50" y2="12"/>
+<text class="mesure" x="44" y="154" text-anchor="end">0</text>
+<text class="mesure" x="44" y="128" text-anchor="end">20</text><text class="mesure" x="44" y="102" text-anchor="end">40</text><text class="mesure" x="44" y="76" text-anchor="end">60</text>
+<text class="mesure" x="44" y="50" text-anchor="end">80</text>
+<text class="mesure" x="44" y="24" text-anchor="end">100</text>
+<text x="100" y="47" text-anchor="middle" style="fill:#fff">92 %</text>
+<text x="180" y="68" text-anchor="middle" style="fill:#fff">76 %</text>
+<text x="260" y="95" text-anchor="middle" style="fill:#1d2433">55 %</text>
+<text class="mesure" x="100" y="166" text-anchor="middle">Lot 1 : sans</text>
+<text class="mesure" x="100" y="179" text-anchor="middle">pesticide (témoin)</text>
+<text class="mesure" x="180" y="166" text-anchor="middle">Lot 2 :</text>
+<text class="mesure" x="180" y="179" text-anchor="middle">faible dose</text>
+<text class="mesure" x="260" y="166" text-anchor="middle">Lot 3 :</text>
+<text class="mesure" x="260" y="179" text-anchor="middle">forte dose</text>
+<text class="mesure" x="12" y="85" text-anchor="middle" transform="rotate(-90 12 85)">% d'abeilles revenues</text>
+</svg>

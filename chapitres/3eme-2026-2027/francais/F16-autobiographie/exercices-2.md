@@ -1,0 +1,34 @@
+---
+titre: Se raconter, se représenter : l'autobiographie
+duree: 20 min
+---
+
+## Exercice 1 : Analyser un souvenir — comme au brevet ⭐
+
+> J'avais sept ans quand nous avons quitté la maison de ma grand-mère. Je revois encore le camion bleu garé devant la grille, et ma mère qui comptait les cartons à voix basse. Je n'ai pas pleuré : j'étais bien trop occupé à cacher mon chat dans mon sac à dos. Aujourd'hui, quand je repense à ce matin-là, je comprends que ma mère, elle, retenait ses larmes.
+>
+> *(Texte écrit pour l'exercice.)*
+
+1\. Qui raconte ? Comment le sais-tu ?
+
+[lignes 1]
+
+2\. Relève une phrase où l'on suit **l'enfant** d'autrefois, et une phrase où parle **l'adulte** d'aujourd'hui.
+
+[lignes 2]
+
+3\. Quels temps sont utilisés pour raconter le souvenir ? Et pour les réflexions de l'adulte ?
+
+[lignes 2]
+
+4\. Qu'a compris l'adulte que l'enfant ne voyait pas ? Pourquoi, d'après toi ?
+
+[lignes 2]
+
+## Exercice 2 : À toi d'écrire
+
+Raconte un **souvenir d'enfance** en 6 à 8 lignes :
+- écris à la **1re personne** et aux **temps du passé** ;
+- termine par **une phrase au présent** où tu commentes ce souvenir avec ton regard d'aujourd'hui.
+
+[lignes 7]

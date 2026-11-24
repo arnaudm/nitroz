@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 150">
+<polygon points="10,30 268,30 262,42 130,38 122,34 118,34 110,38 10,42" style="fill:#dbeafe;stroke:none"/>
+<polygon points="10,42 110,38 118,34 118,45 10,67" style="fill:#c9b29b;stroke:#333;stroke-width:1"/>
+<polygon points="122,34 130,38 262,42 320,112 305,124 255,67 122,45" style="fill:#c9b29b;stroke:#333;stroke-width:1"/>
+<polygon points="262,40 275,20 355,20 355,72 300,72" style="fill:#e6d3b3;stroke:#333;stroke-width:1"/>
+<polygon points="304,20 314,5 324,20" style="fill:#e8a87c;stroke:#333;stroke-width:1"/>
+<line x1="10" y1="30" x2="268" y2="30" style="stroke:#3b82f6;stroke-width:1"/>
+<line class="acc" x1="120" y1="118" x2="120" y2="40"/>
+<polyline class="acc" points="114,48 120,40 126,48"/>
+<line x1="95" y1="54" x2="45" y2="54"/>
+<polyline points="51,50 45,54 51,58"/>
+<line x1="150" y1="54" x2="205" y2="54"/>
+<polyline points="199,50 205,54 199,58"/>
+<line x1="268" y1="70" x2="292" y2="98"/>
+<polyline points="285,96 292,98 291,91"/>
+<text class="mesure" x="120" y="22" text-anchor="middle">dorsale : les plaques s'écartent</text>
+<text class="mesure" x="262" y="26" text-anchor="end">fosse ↓</text>
+<text class="mesure" x="329" y="13">volcan</text>
+<text class="mesure" x="325" y="50" text-anchor="middle">plaque</text>
+<text class="mesure" x="325" y="63" text-anchor="middle">continentale</text>
+<text class="mesure" x="190" y="80" text-anchor="middle">plaque océanique</text>
+<text class="mesure" x="232" y="132" text-anchor="middle">subduction : la plaque plonge</text>
+<text class="mesure" x="12" y="130">asthénosphère (manteau)</text>
+<text class="acc-t" x="127" y="96">magma</text>
+</svg>

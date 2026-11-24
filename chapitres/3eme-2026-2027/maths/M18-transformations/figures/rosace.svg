@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 236 236">
+<polygon style="fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.6" points="110,110 194,110 194,26"/>
+<text text-anchor="middle" style="font-size:17px" x="166" y="88">1</text>
+<polygon style="fill:none;stroke:var(--ink);stroke-width:1.6" points="110,110 194,26 110,26"/>
+<text text-anchor="middle" style="font-size:17px" x="138" y="60">2</text>
+<polygon style="fill:none;stroke:var(--ink);stroke-width:1.6" points="110,110 110,26 26,26"/>
+<text text-anchor="middle" style="font-size:17px" x="82" y="60">3</text>
+<polygon style="fill:none;stroke:var(--ink);stroke-width:1.6" points="110,110 26,26 26,110"/>
+<text text-anchor="middle" style="font-size:17px" x="54" y="88">4</text>
+<polygon style="fill:none;stroke:var(--ink);stroke-width:1.6" points="110,110 26,110 26,194"/>
+<text text-anchor="middle" style="font-size:17px" x="54" y="144">5</text>
+<polygon style="fill:none;stroke:var(--ink);stroke-width:1.6" points="110,110 26,194 110,194"/>
+<text text-anchor="middle" style="font-size:17px" x="82" y="172">6</text>
+<polygon style="fill:none;stroke:var(--ink);stroke-width:1.6" points="110,110 110,194 194,194"/>
+<text text-anchor="middle" style="font-size:17px" x="138" y="172">7</text>
+<polygon style="fill:none;stroke:var(--ink);stroke-width:1.6" points="110,110 194,194 194,110"/>
+<text text-anchor="middle" style="font-size:17px" x="166" y="144">8</text>
+<circle cx="110" cy="110" r="3"/>
+<text text-anchor="middle" style="font-size:13px" x="127" y="123">O</text>
+<text text-anchor="middle" x="207" y="115">A</text>
+<text text-anchor="middle" x="203.2" y="21.8">B</text>
+<text text-anchor="middle" x="110" y="18">C</text>
+<text text-anchor="middle" x="16.8" y="21.8">D</text>
+<text text-anchor="middle" x="13" y="115">E</text>
+<text text-anchor="middle" x="16.8" y="208.2">F</text>
+<text text-anchor="middle" x="110" y="212">G</text>
+<text text-anchor="middle" x="203.2" y="208.2">H</text>
+</svg>

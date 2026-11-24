@@ -1,0 +1,17 @@
+#!/bin/sh
+# Lance backup-once chaque jour à BACKUP_AT (heure UTC).
+set -u
+
+BACKUP_AT="${BACKUP_AT:-02:30}"
+
+restic cat config > /dev/null 2>&1 || restic init || exit 1
+
+while :; do
+  now=$(date -u +%s)
+  next=$(date -u -d "today $BACKUP_AT" +%s)
+  if [ "$next" -le "$now" ]; then
+    next=$(date -u -d "tomorrow $BACKUP_AT" +%s)
+  fi
+  sleep $((next - now))
+  backup-once || echo "backup: échec" >&2
+done

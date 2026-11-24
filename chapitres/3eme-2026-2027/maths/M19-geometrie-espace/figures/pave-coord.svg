@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 8 231.8 139.8">
+<line x1="30" y1="129.8" x2="170" y2="129.8"/>
+<line x1="170" y1="129.8" x2="189.8" y2="110"/>
+<line x1="170" y1="129.8" x2="170" y2="45.8"/>
+<line x1="30" y1="129.8" x2="30" y2="45.8"/>
+<line x1="30" y1="45.8" x2="170" y2="45.8"/>
+<line x1="170" y1="45.8" x2="189.8" y2="26"/>
+<line x1="189.8" y1="26" x2="49.8" y2="26"/>
+<line x1="49.8" y1="26" x2="30" y2="45.8"/>
+<line x1="189.8" y1="110" x2="189.8" y2="26"/>
+<line class="pointille" x1="30" y1="129.8" x2="49.8" y2="110"/>
+<line class="pointille" x1="49.8" y1="110" x2="189.8" y2="110"/>
+<line class="pointille" x1="49.8" y1="110" x2="49.8" y2="26"/>
+<text text-anchor="middle" x="24" y="143.8">A</text>
+<text text-anchor="middle" x="172" y="144.8">B</text>
+<text text-anchor="middle" x="200.8" y="113">C</text>
+<text text-anchor="middle" x="38.8" y="107">D</text>
+<text text-anchor="middle" x="18" y="49.8">E</text>
+<text text-anchor="middle" x="168" y="38.8">F</text>
+<text text-anchor="middle" x="196.8" y="21">G</text>
+<text text-anchor="middle" x="47.8" y="18">H</text>
+<text class="mesure" text-anchor="middle" x="100" y="144.8">5 cm</text>
+<text class="mesure" x="185.9" y="132.9">2 cm</text>
+<text class="mesure" text-anchor="end" x="23" y="91.8">3 cm</text>
+</svg>

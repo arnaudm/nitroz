@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 8 213.7 121.7">
+<line x1="30" y1="111.7" x2="142" y2="111.7"/>
+<line x1="142" y1="111.7" x2="171.7" y2="82"/>
+<line x1="142" y1="111.7" x2="142" y2="55.7"/>
+<line x1="30" y1="111.7" x2="30" y2="55.7"/>
+<line x1="30" y1="55.7" x2="142" y2="55.7"/>
+<line x1="142" y1="55.7" x2="171.7" y2="26"/>
+<line x1="171.7" y1="26" x2="59.7" y2="26"/>
+<line x1="59.7" y1="26" x2="30" y2="55.7"/>
+<line x1="171.7" y1="82" x2="171.7" y2="26"/>
+<line class="pointille" x1="30" y1="111.7" x2="59.7" y2="82"/>
+<line class="pointille" x1="59.7" y1="82" x2="171.7" y2="82"/>
+<line class="pointille" x1="59.7" y1="82" x2="59.7" y2="26"/>
+<text text-anchor="middle" x="24" y="125.7">A</text>
+<text text-anchor="middle" x="144" y="126.7">B</text>
+<text text-anchor="middle" x="182.7" y="85">C</text>
+<text text-anchor="middle" x="48.7" y="79">D</text>
+<text text-anchor="middle" x="18" y="59.7">E</text>
+<text text-anchor="middle" x="140" y="48.7">F</text>
+<text text-anchor="middle" x="178.7" y="21">G</text>
+<text text-anchor="middle" x="57.7" y="18">H</text>
+<polyline class="acc" points="30,111.7 142,111.7 171.7,82 171.7,26"/>
+<circle cx="171.7" cy="26" r="3.5"/>
+<text class="acc-t" text-anchor="middle" x="86" y="126.7">4</text>
+<text class="acc-t" x="164.8" y="105.8">3</text>
+<text class="acc-t" x="177.7" y="58">2</text>
+</svg>

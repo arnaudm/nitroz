@@ -1,0 +1,140 @@
+# Déploiement sur Hetzner
+
+Docker Compose sur un serveur unique, piloté depuis le poste de dev via un
+**contexte Docker SSH** : pas de registre, pas de CI, pas de clone git sur le
+serveur. Les images sont construites sur le serveur à partir de la copie
+locale.
+
+```mermaid
+flowchart LR
+    navigateur([navigateur]) -->|nitroz.fr| caddy[caddy<br/>HTTPS, front]
+    caddy -->|/api, /health| app[app<br/>node/igo]
+    app --> mysql[(mysql)]
+    app --> valkey[(valkey)]
+    backup[backup<br/>chaque nuit] --> mysql
+    backup -->|restic| s3[(Object Storage<br/>hors du serveur)]
+```
+
+| Fichier | Rôle |
+|---|---|
+| [Dockerfile](Dockerfile) | build pnpm (API + front), puis trois cibles : `api`, `web` (Caddy + front statique), `backup` (mysqldump + restic) |
+| [docker-compose.yml](docker-compose.yml) | `app`, `caddy`, `mysql` (volume persistant), `valkey` (cache sans persistance), `backup` |
+| [caddy/Caddyfile](caddy/Caddyfile) | certificat Let's Encrypt, en-têtes de sécurité, `/api` et `/health` vers l'API, le reste vers la SPA |
+| [backup/](backup/) | le dump quotidien envoyé au dépôt restic, et sa rotation |
+| [deploy.sh](deploy.sh) | `pnpm run deploy` : build et redémarrage |
+| [backup.sh](backup.sh) | `pnpm run backup` : dump rapatrié dans `backups/` |
+| [restore.sh](restore.sh) | `pnpm run restore <dump>` : import d'un dump |
+| [bootstrap.sh](bootstrap.sh) | préparation du serveur, une fois |
+| [.env.production.example](.env.production.example) | modèle des secrets |
+
+Les migrations `api/sql/` sont jouées au démarrage de l'API (`auto_migrate`
+d'igo en production). Le `docker-compose.yml` de la racine ne sert qu'au
+développement local.
+
+## Une fois
+
+### Le serveur
+
+Hetzner Cloud, Ubuntu LTS, 2 vCPU / 4 Go (gamme CX en x86 ou CAX en ARM, les
+images se construisent sur place dans les deux cas), en Allemagne
+(Falkenstein ou Nuremberg). Y poser sa clé SSH à la création, et activer les
+sauvegardes de l'hébergeur.
+
+```sh
+ssh root@<IP> 'bash -s' < deploy/bootstrap.sh
+```
+
+[bootstrap.sh](bootstrap.sh), relançable : mises à jour automatiques, Docker,
+utilisateur `deploy` (groupe `docker`, qui équivaut à root : clé dédiée),
+SSH sans mot de passe ni root, `ufw` limité à SSH.
+
+Docker contourne `ufw` pour les ports qu'il publie : le filtrage web se fait
+dans le **pare-feu Hetzner**, à attacher au serveur.
+
+| Port | Source | Rôle |
+|---|---|---|
+| TCP 22 | ses IP, ou toutes (clé seule) | SSH, déploiement |
+| TCP 80 | toutes | challenge Let's Encrypt et redirection vers HTTPS |
+| TCP 443 | toutes | le site |
+| UDP 443 | toutes | HTTP/3, facultatif |
+
+MySQL et Valkey ne sont pas publiés ; l'API n'écoute que sur `127.0.0.1:3000`.
+
+### Le domaine
+
+Chez le registrar, deux enregistrements A vers l'IP du serveur : `nitroz.fr`
+et `www.nitroz.fr`. **Pas de AAAA** : en IPv6, Docker masque l'IP du client.
+Les deux doivent résoudre avant le premier déploiement, sans quoi Caddy
+n'obtient pas les certificats (il réessaie seul ensuite).
+
+### Le dépôt des sauvegardes
+
+Un bucket S3 hors du serveur, idéalement dans une autre région : Hetzner
+Object Storage (*Object Storage → Create bucket*, privé, puis *S3
+credentials*) ou n'importe quel S3. Renseigner `RESTIC_REPOSITORY` et les
+clés ; restic crée le dépôt au premier démarrage de `backup`.
+
+`RESTIC_PASSWORD` chiffre les sauvegardes : perdu, elles sont illisibles.
+
+### Le poste de dev
+
+```sh
+docker context create nitroz --docker "host=ssh://deploy@<IP>"
+cp deploy/.env.production.example deploy/.env.production   # puis renseigner
+```
+
+`deploy/.env.production` est ignoré par git : en garder une copie dans le
+gestionnaire de mots de passe. Un autre nom de contexte se passe par
+`NITROZ_CONTEXT`.
+
+## Déployer
+
+```sh
+pnpm run deploy
+```
+
+Refusé hors de `main` ou avec des modifications non commitées : la prod
+correspond toujours à un commit. Le déploiement attend que `/health/ready`
+réponde, et échoue sinon. Rollback : `git checkout <commit>` puis
+déploiement, la vérification de branche adaptée.
+
+Les commandes suivantes supposent :
+
+```sh
+dc() { docker --context nitroz compose -f deploy/docker-compose.yml --env-file deploy/.env.production "$@"; }
+```
+
+| | |
+|---|---|
+| Logs de l'API (JSON) | `dc logs -f app` |
+| Commit déployé | `docker --context nitroz inspect nitroz-app --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}'` |
+| API en direct, Caddy en panne | `ssh -N -L 3000:127.0.0.1:3000 deploy@<IP>` puis `http://localhost:3000/api/…` |
+
+## Sauvegardes
+
+Trois niveaux :
+
+1. **Chaque nuit**, le service `backup` envoie un dump au dépôt restic (7
+   quotidiennes, 5 hebdomadaires, 12 mensuelles). Un `mysqldump` en échec fait
+   échouer la sauvegarde au lieu d'en stocker une tronquée.
+2. **Les sauvegardes Hetzner**, l'image entière du serveur.
+3. **`pnpm run backup`**, avant une opération risquée : dump rapatrié dans
+   `backups/`.
+
+| | |
+|---|---|
+| Vérifier | `dc run --rm --entrypoint restic backup snapshots` |
+| Sauvegarder maintenant | `dc run --rm --entrypoint backup-once backup` |
+| Échecs | `dc logs backup` |
+| Récupérer la dernière | `dc run --rm -T --entrypoint restic backup dump --host nitroz latest /nitroz.sql \| gzip > backups/restic.sql.gz` |
+| Restaurer | `pnpm run restore backups/restic.sql.gz` |
+
+Rien ne prévient encore d'une sauvegarde en échec : regarder `snapshots` de
+temps en temps, jusqu'à ce qu'une alerte s'en charge.
+
+## Observabilité
+
+Pas encore branchée : sans `OTEL_EXPORTER_OTLP_ENDPOINT`, l'API n'envoie rien.
+La mise en place (Alloy dans le compose, Grafana Cloud) suit le
+[README](README.md) de ce dossier ; la sonde de disponibilité vise
+`https://nitroz.fr/health/ready`.

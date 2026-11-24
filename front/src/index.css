@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+@import '@fontsource/atkinson-hyperlegible/400.css';
+@import '@fontsource/atkinson-hyperlegible/700.css';
+@import '@fontsource/unbounded/500.css';
+@import '@fontsource/unbounded/700.css';
+@import './tokens.css';
+
+/* Design system Nitroz : les valeurs viennent de tokens.css, partagé avec docs/02-maquettes/ds.css */
+@theme inline {
+  --font-sans: var(--face-read);
+  --font-head: var(--face-head);
+
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-fill-1: var(--fill-1);
+  --color-fill-2: var(--fill-2);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
+  --color-gold: var(--gold);
+  --color-gold-edge: var(--gold-edge);
+  --color-gold-ink: var(--gold-ink);
+  --color-ok: var(--ok);
+  --color-redo: var(--redo);
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
+  --color-paper-muted: var(--paper-muted);
+  --color-paper-rule: var(--paper-rule);
+  --color-paper-ok: var(--paper-ok);
+  --color-paper-redo: var(--paper-redo);
+
+  /* Matière du conteneur, posée par data-m */
+  --color-m: var(--m);
+  --color-m-soft: var(--m-soft);
+  --color-m-night: var(--mc);
+
+  --text-xs: var(--t-xs);
+  --text-s: var(--t-s);
+  --text-m: var(--t-m);
+  --text-l: var(--t-l);
+  --text-xl: var(--t-xl);
+  --text-xxl: var(--t-xxl);
+  --text-paper: var(--t-paper);
+
+  --radius-l: var(--r-l);
+  --radius-m: var(--r-m);
+  --radius-s: var(--r-s);
+}
+
+body {
+  font-family: var(--face-read);
+  font-size: var(--t-s);
+  background: var(--night);
+  color: var(--ink);
+}

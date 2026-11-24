@@ -1,0 +1,146 @@
+/* Tokens du design system Nitroz (style « Passe de saison ») : source unique pour la maquette (docs/02-maquettes/ds.css) et l'application (index.css). */
+
+:root {
+  color-scheme: dark;
+
+  /* Fond et surfaces (les noms « night » sont gardés pour la compatibilité) */
+  --night: #12152a;
+  --night-2: #1b1f36;
+  --card: #22263f;
+  --card-2: #2b2f52;
+
+  /* Voiles blancs posés sur le fond : remplissage, puis trait */
+  --fill-1: rgba(255, 255, 255, 0.05);
+  --fill-2: rgba(255, 255, 255, 0.1);
+  --line: rgba(255, 255, 255, 0.1);
+  --line-2: rgba(255, 255, 255, 0.24);
+  --star-off: rgba(255, 255, 255, 0.18);
+
+  /* Texte sur le fond */
+  --ink: #f4f5ff;
+  --muted: #b4b9d9;
+  --dim: #9aa0c6;
+
+  /* Violet : l'action et la progression */
+  --accent: #8b7dff; /* barres, anneau de niveau, palier en cours, focus */
+  --accent-text: #a99fff; /* texte violet sur le fond */
+  --action: #5b4ee8; /* bouton principal */
+  --action-edge: #4337c2;
+  --action-ink: #ffffff;
+
+  /* Or : ce qui est gagné et les vraies récompenses, rien d'autre */
+  --gold: #ffc83d;
+  --gold-edge: #b8913a; /* contour d'un palier récompense */
+  --gold-ink: #2a2100;
+  --gold-glow: rgba(255, 200, 61, 0.45);
+  --reward-bg: #2a2618;
+  --reward-ink: #f0d58c;
+
+  /* États */
+  --ok: #3ee6b5;
+  --redo: #ffb26b;
+
+  /* Carte du défi : blanche, posée sur le fond */
+  --quest: #ffffff;
+  --quest-ink: #1e1250;
+  --quest-muted: #3f3a66;
+  --quest-soft: #f0eefc;
+  --quest-accent: #4c40c9;
+
+  /* Papier */
+  --paper: #fbfaf6;
+  --paper-ink: #16202e;
+  --paper-muted: #5b6678;
+  --paper-rule: #c9d1de;
+  --paper-ok: #157a42;
+  --paper-ok-soft: #e8f6ee;
+  --paper-redo: #a65000;
+  --paper-redo-soft: #fff3e6;
+
+  /* Matières : --x sur le papier, --x-soft en fond clair, --x-night sur le fond sombre */
+  --maths: #2459c9;
+  --maths-soft: #e8eefb;
+  --maths-night: #8fb0ff;
+  --francais: #b4307a;
+  --francais-soft: #fbe9f3;
+  --francais-night: #f49ccd;
+  --histoire: #8f5606;
+  --histoire-soft: #fbf3dc;
+  --histoire-night: #f0c070;
+  --geographie: #0f766e;
+  --geographie-soft: #e2f4f1;
+  --geographie-night: #6fd8c8;
+  --emc: #4f46e5;
+  --emc-soft: #ecebfd;
+  --emc-night: #b2adff;
+  --physique-chimie: #b33b0b;
+  --physique-chimie-soft: #fdeee6;
+  --physique-chimie-night: #ffa77a;
+  --svt: #44700d;
+  --svt-soft: #eef5e3;
+  --svt-night: #b6e07a;
+  --technologie: #475569;
+  --technologie-soft: #eef1f5;
+  --technologie-night: #b8c4d6;
+
+  /* Typographie : Rubik pour les titres et les chiffres de jeu, Atkinson pour tout ce qui se lit */
+  --face-head: 'Rubik', system-ui, sans-serif;
+  --face-read: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --t-xs: 15px; /* étiquettes et légendes, jamais une phrase à lire */
+  --t-s: 17px; /* texte */
+  --t-m: 21px; /* sous-titre */
+  --t-l: 27px; /* titre */
+  --t-xl: 34px; /* titre de page */
+  --t-xxl: 44px; /* chiffre clé */
+  --t-paper: 18px; /* texte des fiches */
+
+  /* Formes : plus c'est grand, plus c'est arrondi */
+  --r-pill: 999px;
+  --r-l: 22px;
+  --r-m: 14px;
+  --r-s: 8px;
+
+  /* Cible tactile minimale */
+  --hit: 44px;
+}
+
+[data-m='maths'] {
+  --m: var(--maths);
+  --m-soft: var(--maths-soft);
+  --mc: var(--maths-night);
+}
+[data-m='francais'] {
+  --m: var(--francais);
+  --m-soft: var(--francais-soft);
+  --mc: var(--francais-night);
+}
+[data-m='histoire'] {
+  --m: var(--histoire);
+  --m-soft: var(--histoire-soft);
+  --mc: var(--histoire-night);
+}
+[data-m='geographie'] {
+  --m: var(--geographie);
+  --m-soft: var(--geographie-soft);
+  --mc: var(--geographie-night);
+}
+[data-m='emc'] {
+  --m: var(--emc);
+  --m-soft: var(--emc-soft);
+  --mc: var(--emc-night);
+}
+[data-m='physique-chimie'] {
+  --m: var(--physique-chimie);
+  --m-soft: var(--physique-chimie-soft);
+  --mc: var(--physique-chimie-night);
+}
+[data-m='svt'] {
+  --m: var(--svt);
+  --m-soft: var(--svt-soft);
+  --mc: var(--svt-night);
+}
+[data-m='technologie'] {
+  --m: var(--technologie);
+  --m-soft: var(--technologie-soft);
+  --mc: var(--technologie-night);
+}

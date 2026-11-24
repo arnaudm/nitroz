@@ -1,0 +1,350 @@
+# Modèle de données
+
+Version du 24/11/2026, à relire. Il découle du [plan du site](../01-cadrage/plan-du-site.md) et de la [maquette](../02-maquettes/index.html). C'est le modèle physique (tables, colonnes, types), mais un document de design : aucune migration n'est écrite.
+
+Base MySQL 8. Les identifiants sont des `INT AUTO_INCREMENT`, comme dans le squelette.
+
+**La base ne contient que ce qui concerne les personnes** : comptes, famille, séances, réponses, progression, coffres. Le contenu (chapitres, fiches, questions, réponses attendues) n'y est pas : le serveur le lit dans les fiches Markdown, à la demande (voir « Contenu »). La base désigne un chapitre par son code (`M05`) et une question par son identifiant (`M05-f1-ex2-c`).
+
+## Langue des noms
+
+**Tout le code est en anglais** : tables, colonnes, valeurs, variables, API. Le français reste pour ce que les gens lisent : l'interface et ses adresses (`/aujourdhui`, `/chapitre/M05`), les commentaires, la documentation, les commits, et le contenu (`chapitres/`, `cours.md`). La règle « le métier en français » du README racine sera mise à jour en ce sens quand le développement commencera.
+
+Un terme métier a toujours la même traduction :
+
+| Français | Code |
+|---|---|
+| compte | `user` |
+| élève | `student` |
+| parent, proche | `parent`, `relative` |
+| suivi (un parent ou un proche qui suit un élève) | `follower` |
+| accord du parent | `parent_consent` |
+| lien de connexion (lien magique) | `login_link` |
+| jours de séance | `study_schedule` |
+| parcours (programme et année) | `track` |
+| matière | `subject` |
+| chapitre | `chapter` |
+| fiche de cours | `lesson` |
+| feuille d'exercices | `worksheet` |
+| corrigé | `answer_key` |
+| encadré de la fiche | `box` |
+| question, réponse attendue, indice | `question`, `expected`, `hint` |
+| séance | `study_session` (pas `session`, déjà pris par la session de connexion) |
+| essai | `attempt` |
+| réponse de l'élève | `answer` |
+| note | `score` |
+| étoile, progression | `star`, `progress` |
+| série, nitro | `streak`, `nitro` |
+| séances du jour | `daily_sessions` |
+| barre de progression | `progress_bar` |
+| séance terminée (dans le calcul des paliers), palier | `notch`, `tier` |
+| récompense, badge, cadre d'avatar, couleur | `reward`, `badge`, `avatar_frame`, `color_theme` |
+| coffre | `chest` |
+| collection | `collection` |
+| trajectoire, cible, projection | `trajectory`, `target`, `projection` |
+| rappel (encadré « À retenir » avant la feuille) | `reminder` |
+| bilan | `summary` |
+
+## Vue d'ensemble
+
+```mermaid
+erDiagram
+  users ||--o{ login_links : "reçoit"
+  users ||--o{ followers : "élève suivi par"
+  users ||--o{ followers : "parent ou proche qui suit"
+  users ||--o{ study_schedules : "élève : a choisi"
+  users ||--o{ study_sessions : "élève : fait"
+  study_sessions ||--o{ attempts : "jusqu'à 3"
+  attempts ||--o{ answers : contient
+  users ||--o{ confusions : "élève : n'a pas compris"
+  users ||--o{ chapter_progress : "élève : a, par chapitre"
+  users ||--o{ chests : "élève : a sur ses paliers"
+  users ||--o{ chests : "parent : a posé"
+```
+
+Les domaines correspondent aux dossiers `features/` prévus :
+
+| Domaine | Où |
+|---|---|
+| `accounts` | tables `users`, `study_schedules`, `login_links` |
+| `family` | table `followers` |
+| `content` | pas de table : les fiches Markdown de `chapitres/<parcours>/` |
+| `study-sessions` | tables `study_sessions`, `attempts`, `answers` |
+| `progress` | tables `chapter_progress` (recalculable, voir plus bas) et `confusions` |
+| `tiers` | table `chests` ; les paliers eux-mêmes se calculent (voir « Paliers et coffres ») |
+
+## Comptes
+
+### `users`
+
+Une personne : un élève, un parent ou un proche, selon `role`. Les colonnes propres à l'élève restent vides (NULL) pour un parent ou un proche.
+
+| Colonne | Type | Note |
+|---|---|---|
+| `id` | INT | |
+| `role` | ENUM(`student`, `parent`, `relative`) | décide de l'espace ouvert à la connexion (élève, famille, suivi) et de ce que le compte peut voir. Une personne a un seul rôle |
+| `email` | VARCHAR(255) | unique, en minuscules. C'est l'identifiant de connexion |
+| `first_name` | VARCHAR(80) | obligatoire pour un élève, facultatif sinon |
+| `created_at` | DATETIME | |
+| `last_login_at` | DATETIME | sert à la suppression des comptes inactifs |
+| **Élève seulement** | | |
+| `track` | VARCHAR(40) | code du parcours, fixé à l'inscription : `3eme-2026-2027` pour la saison pilote |
+| `avatar` | VARCHAR(20) | `fox`, `cat`… |
+| `avatar_frame` | VARCHAR(20) | le cadre d'avatar choisi (`neon`, `flame`…), parmi ceux gagnés aux paliers ; NULL pour aucun |
+| `parent_consent_at` | DATETIME | NULL tant que le parent prévenu à l'inscription n'a pas confirmé. Le compte fonctionne quand même : l'élève n'est jamais bloqué |
+| `onboarded_at` | DATETIME | NULL tant que la bienvenue n'est pas faite |
+| `sounds` | BOOL | |
+| `reduced_motion` | BOOL | animations réduites |
+
+Les colonnes `student_id` des autres tables désignent un compte de rôle `student`.
+
+### `study_schedules`
+
+Les jours de séance choisis par l'élève, avec leur historique. Pour la série, il faut savoir si un jour sans séance était un jour de repos ou un jour de séance manqué : l'activité ne le dit pas, c'est un choix de l'élève. Si l'élève passe de « lundi à vendredi » à « lundi, mercredi, vendredi », la série passée reste calculée avec les anciens jours.
+
+| Colonne | Type | Note |
+|---|---|---|
+| `id` | INT | |
+| `student_id` | INT | |
+| `days` | SET(`mon`, `tue`, `wed`, `thu`, `fri`, `sat`, `sun`) | au moins un jour |
+| `since` | DATE | les jours en vigueur une date donnée sont ceux dont `since` est le plus récent |
+
+Les nitros ne sont pas stockés : c'est une constante, 2 par semaine.
+
+### `login_links`
+
+Les liens magiques et leur code à 6 chiffres. Ils servent à la connexion et à l'inscription.
+
+| Colonne | Type | Note |
+|---|---|---|
+| `id` | INT | |
+| `user_id` | INT | |
+| `token_hash` | CHAR(64) | SHA-256 du jeton envoyé dans le lien : le jeton lui-même n'est jamais stocké |
+| `code_hash` | CHAR(64) | SHA-256 du code à 6 chiffres |
+| `code_attempts` | TINYINT | au bout de 5 codes faux, le lien est invalidé (un code à 6 chiffres se devine sinon en quelques milliers d'essais) |
+| `expires_at` | DATETIME | création + 15 minutes |
+| `used_at` | DATETIME | NULL tant qu'il n'a pas servi ; un lien ne sert qu'une fois |
+| `created_at` | DATETIME | |
+
+### Sessions
+
+Les sessions sont des cookies de session, gérés par igo : rien n'est stocké en base. Le lien magique ouvre une session longue sur l'appareil. On se déconnecte de l'appareil où l'on est ; il n'y a pas de liste des appareils connectés.
+
+## Famille
+
+### `followers`
+
+Le lien entre un élève et une personne qui le suit : un parent ou un proche. Une ligne naît avec l'invitation et vit jusqu'au retrait.
+
+| Colonne | Type | Note |
+|---|---|---|
+| `id` | INT | |
+| `student_id` | INT | |
+| `user_id` | INT | le parent ou le proche ; NULL tant que l'invitation n'est pas acceptée. Le compte est créé à l'acceptation, avec le rôle de l'invitation |
+| `email` | VARCHAR(255) | l'adresse invitée |
+| `invited_as` | ENUM(`parent`, `relative`) | le rôle donné au compte créé à l'acceptation. Un parent voit la trajectoire, les séances, les notes et les réponses, et pose les coffres ; un proche voit seulement la série, le palier et les étoiles |
+| `consent` | BOOL | vrai pour le parent donné à l'inscription : accepter vaut accord (`users.parent_consent_at`), refuser supprime le compte de l'élève |
+| `status` | ENUM(`invited`, `accepted`, `removed`) | |
+| `invited_by` | INT | compte qui a invité : l'élève, ou un parent pour un proche |
+| `token_hash` | CHAR(64) | jeton du lien d'invitation, comme pour `login_links` |
+| `expires_at` | DATETIME | 7 jours, renouvelé quand on renvoie l'invitation |
+| `accepted_at` | DATETIME | |
+| `created_at` | DATETIME | |
+
+Unique : (`student_id`, `email`). Le parent donné à l'inscription n'est pas un cas à part : c'est une ligne `followers` avec `consent = 1`.
+
+**Une personne, un rôle.** Inviter une adresse qui a déjà un compte avec un autre rôle est refusé : un élève ne peut pas être invité comme parent, ni un parent comme proche. Le message dit pourquoi. Un parent peut en revanche suivre plusieurs élèves, et un proche aussi.
+
+## Contenu
+
+Pas de table. Le contenu est écrit en Markdown, versionné dans git, et le serveur le lit directement, **à la demande**. Les consignes de rédaction sont dans [chapitres/README.md](../../chapitres/README.md).
+
+### Où il est
+
+```
+chapitres/3eme-2026-2027/
+  parcours.md            nom, programme, examen, ouvert ou non
+  maths.md               liste des chapitres prévus en maths : code, nom, ordre, thème
+  maths/M01-calculs-de-base/
+    cours.md  exercices-1.md  exercices-2.md  corrige.md
+    figures/  1-cours.pdf  2-exercices-1.pdf  …
+chapitres/3eme-2027-2028/  …   la saison suivante, le moment venu
+```
+
+Un **parcours** (`track`), c'est un programme et une année (`3eme-2026-2027`). Le programme de 3ème n'est pas le même d'une année à l'autre : les nouveaux programmes de français et de maths arrivent en 3ème en 2028. Chaque parcours a donc son dossier complet. Le suivant démarre comme une copie, modifiée là où le programme change. Le dossier d'une saison terminée ne bouge plus : les réponses de ses élèves continuent de pointer vers les bonnes questions.
+
+Les parcours ouverts à l'inscription sont ceux dont `parcours.md` dit `ouvert: oui`.
+
+### Ce que le serveur en tire
+
+Rien n'est lu au démarrage. Le serveur lit un fichier la première fois qu'on en a besoin, le transforme, puis garde le résultat dans un cache en mémoire, de taille bornée (les fiches les moins demandées en sortent).
+
+| Besoin | Lu à la demande | Résultat |
+|---|---|---|
+| Les séances du jour, la liste des matières, la collection, la trajectoire | la liste des chapitres d'une matière, la présence de leurs dossiers, et `parcours.md` (date de l'examen) | le catalogue : code, nom, ordre, priorité, disponible ou « à venir » |
+| Une fiche de cours, une feuille, un corrigé | le `.md` de la fiche | le HTML à afficher. Pour une feuille, les champs du formulaire, chacun avec l'identifiant de sa question |
+| Les explications « Explique-moi comme si j'avais 5 ans » | le `.md` du cours | pour chaque encadré, ses explications aux deux niveaux, écrites à l'avance |
+| La correction d'une feuille | le `.md` de la feuille | pour chaque question : son type, sa réponse attendue (ou la consigne pour l'IA), son indice |
+
+Rendre une fiche prend environ 5 ms. Pour 10 classes (environ 1 400 chapitres), le Markdown pèse une dizaine de Mo : seul ce qui est demandé passe en mémoire. Une fiche ne change qu'entre deux déploiements : le navigateur peut la garder en cache.
+
+### Les questions
+
+Une feuille d'exercices est un formulaire web : chaque champ est une question. Chaque champ doit connaître sa réponse attendue, pour corriger sans intervention. Le format pour l'écrire dans le Markdown reste à définir : c'est la spec suivante.
+
+- **Identifiant** : `M05-f1-ex2-c` (chapitre, feuille, exercice, question), unique dans le parcours. La séance de l'essai donne le parcours. Il doit rester stable : modifier une feuille déjà travaillée ne doit pas décaler les identifiants des questions qui suivent.
+- **Ne quittent jamais le serveur** : la réponse attendue et la consigne pour l'IA. L'API envoie la feuille sans elles, et le corrigé seulement après la réussite ou le 3e essai.
+
+### Les explications « Explique-moi comme si j'avais 5 ans »
+
+Elles sont écrites à l'avance dans le Markdown du cours, juste après l'encadré qu'elles expliquent, à deux niveaux (« Dit autrement », « Encore plus simple »). Elles se relisent et se versionnent avec la fiche : pas de table, pas d'écran de relecture. La syntaxe sera fixée dans les consignes de rédaction.
+
+### Les vérifications
+
+Puisque rien n'est lu au démarrage, une fiche mal écrite ne se verrait qu'au moment où un élève l'ouvre. Un test parcourt donc toutes les fiches et échoue s'il trouve un champ sans réponse attendue, un identifiant en double, un chapitre absent de la liste de la matière, une explication qui ne suit pas un encadré, ou un Markdown qui ne se transforme pas. Il tourne en CI, avant chaque mise en ligne.
+
+## Séances
+
+### `study_sessions`
+
+Une séance porte sur un chapitre et sur une feuille. Elle va du lancement jusqu'au bilan.
+
+| Colonne | Type | Note |
+|---|---|---|
+| `id` | INT | |
+| `student_id` | INT | |
+| `track` | VARCHAR(40) | code du parcours (`3eme-2026-2027`) |
+| `chapter` | CHAR(3) | code du chapitre (`M05`) dans ce parcours |
+| `worksheet` | TINYINT | la feuille travaillée : 1 pour un nouveau chapitre, quand on la refait et pour la révision ; 2 sinon |
+| `kind` | ENUM(`new`, `retry`, `worksheet2`, `review`) | nouveau chapitre, feuille 1 à refaire, feuille 2, révision. Décide des étapes : cours ou rappel, puis feuille |
+| `origin` | ENUM(`suggested`, `subject`, `chosen`) | une séance du jour, une autre matière, ou un chapitre ouvert par l'élève (collection, liste d'une matière). Sert à mesurer si les propositions sont suivies |
+| `step` | ENUM(`lesson`, `reminder`, `worksheet`, `result`, `answer_key`, `summary`) | on reprend une séance à cette étape |
+| `started_at` | DATETIME | |
+| `lesson_read_at` | DATETIME | fin de la lecture du cours ou du rappel |
+| `finished_at` | DATETIME | arrivée au bilan. Chaque séance terminée fait avancer la barre de progression |
+| `day` | DATE | jour de la séance terminée, à l'heure de Paris. C'est ce qui compte pour la série |
+| `abandoned_at` | DATETIME | quand l'élève en lance une autre |
+| `ongoing` | INT | colonne générée : `student_id` tant que la séance n'est ni terminée ni abandonnée, NULL sinon. Un index unique dessus garantit une seule séance en cours par élève |
+
+### `attempts`
+
+Un passage de la feuille, trois au plus par séance.
+
+| Colonne | Type | Note |
+|---|---|---|
+| `id` | INT | |
+| `study_session_id` | INT | |
+| `number` | TINYINT | 1, 2 ou 3 ; unique dans la séance |
+| `submitted_at` | DATETIME | NULL tant que l'élève remplit la feuille |
+| `score` | TINYINT | pourcentage de réponses justes, calculé à la validation |
+| `passed` | BOOL | score ≥ 80 |
+
+L'essai est créé quand la feuille s'ouvre. Les réponses sont enregistrées au fil de la saisie : si l'élève quitte, il retrouve sa feuille telle qu'il l'a laissée, même sur un autre appareil.
+
+### `answers`
+
+| Colonne | Type | Note |
+|---|---|---|
+| `id` | INT | |
+| `attempt_id` | INT | |
+| `question_ref` | VARCHAR(40) | identifiant de la question (`M05-f1-ex2-c`), unique dans l'essai |
+| `question_label` | VARCHAR(255) | copie du libellé de la question au moment de la réponse : l'historique reste lisible même si la fiche change |
+| `value` | JSON | le texte saisi, ou la liste des cases cochées |
+| `correct` | BOOL | NULL avant la validation, et pour une case facultative laissée vide |
+| `graded_by` | ENUM(`rule`, `ai`, `carried_over`) | `carried_over` : juste à l'essai précédent, recopiée telle quelle dans le nouvel essai |
+| `ai_feedback` | TEXT | pour une réponse corrigée par l'IA : ce qui manque, montré au parent dans le détail |
+| `updated_at` | DATETIME | |
+
+Les questions à revoir d'un essai sont celles dont la réponse a `correct = 0`. À l'essai suivant, seules celles-là sont à refaire ; les autres sont recopiées avec `graded_by = carried_over`.
+
+Les réponses servent au parent (le détail d'un élève montre chaque essai, les réponses et la correction) et, plus tard, à repérer les questions mal posées dans les fiches.
+
+## Progression
+
+### `chapter_progress`
+
+Où en est un élève sur un chapitre : ses étoiles et sa prochaine étape. Ce n'est pas la source de vérité : tout se recalcule depuis `study_sessions` et `attempts`. La table est mise à jour au bilan de chaque séance. Elle évite de rejouer tout l'historique pour afficher la collection ou choisir les séances du jour.
+
+| Colonne | Type | Note |
+|---|---|---|
+| `student_id` | INT | clé primaire avec `track` et `chapter` |
+| `track` | VARCHAR(40) | code du parcours |
+| `chapter` | CHAR(3) | code du chapitre dans ce parcours |
+| `stars` | TINYINT | 0 à 3 |
+| `next_kind` | ENUM(`new`, `retry`, `worksheet2`, `review`) | NULL quand le chapitre est maîtrisé |
+| `due_on` | DATE | jour où la prochaine étape devient due |
+| `started_at` | DATETIME | |
+| `updated_at` | DATETIME | |
+
+Un chapitre sans ligne n'est pas commencé.
+
+### `confusions`
+
+Les « Toujours pas compris » : sous l'explication d'un encadré du cours, l'élève signale qu'il ne comprend toujours pas. Le parent le voit dans son espace, pour reprendre ce point avec lui.
+
+| Colonne | Type | Note |
+|---|---|---|
+| `id` | INT | |
+| `student_id` | INT | |
+| `track` | VARCHAR(40) | code du parcours |
+| `chapter` | CHAR(3) | code du chapitre |
+| `box_ref` | VARCHAR(40) | identifiant de l'encadré dans la fiche de cours (`M05-c3`). Comme pour les questions, il doit rester stable : sa forme sera fixée avec le format des fiches |
+| `box_label` | VARCHAR(255) | copie du titre de l'encadré (« Méthode : dans quel ordre calculer ? »), lisible même si la fiche change |
+| `level` | TINYINT | niveau d'explication atteint avant de signaler : 1 « Dit autrement », 2 « Encore plus simple » |
+| `created_at` | DATETIME | |
+| `seen_by_parent_at` | DATETIME | NULL tant qu'aucun parent ne l'a vu |
+
+Un même encadré signalé deux fois par le même élève ne crée pas de doublon tant que le premier signalement n'a pas été vu : on met à jour la date.
+
+## Paliers et coffres
+
+### Les paliers se calculent
+
+Chaque séance terminée (`study_sessions.finished_at` renseigné) est un **cran** ; trois crans font un **palier**. Le nombre de crans d'un élève est donc le nombre de ses séances terminées, et son palier en cours en découle : rien n'est stocké.
+
+La récompense d'un **palier ordinaire** se déduit de son numéro : à tour de rôle un badge, un cadre d'avatar, une couleur, pris dans une liste écrite dans le code. Cette liste ne fait que s'allonger, par la fin : la récompense d'un palier déjà franchi ne change jamais. Les cadres gagnés sont donc ceux des paliers franchis, et `users.avatar_frame` doit en faire partie.
+
+### `chests`
+
+Les coffres posés par un parent sur les paliers à venir d'un élève : une vraie récompense, cachée jusqu'à ce que l'élève atteigne le palier.
+
+| Colonne | Type | Note |
+|---|---|---|
+| `id` | INT | |
+| `student_id` | INT | |
+| `tier` | INT | le palier qui porte le coffre ; unique avec `student_id`. À la création, au moins deux paliers après le palier en cours |
+| `label` | VARCHAR(60) | la récompense, en texte libre (« Choisir le film du soir »). N'est envoyé au navigateur de l'élève qu'une fois le coffre ouvert |
+| `created_by` | INT | le parent qui l'a posé |
+| `created_at` | DATETIME | |
+| `opened_at` | DATETIME | NULL tant que le palier n'est pas franchi. Renseigné au bilan de la séance qui le franchit ; l'e-mail au parent part à ce moment |
+| `given_at` | DATETIME | quand un parent l'a marqué « donnée » |
+
+Un coffre peut être modifié ou retiré tant que `opened_at` est NULL. Après, il fait partie de la collection de l'élève.
+
+## Stocké ou calculé
+
+| Information | Choix | Pourquoi |
+|---|---|---|
+| Étoiles d'un chapitre, prochaine étape | stockées dans `chapter_progress`, recalculables | la collection et les séances du jour en ont besoin à chaque page |
+| Séances du jour (deux par jour de séance) | calculées | elles dépendent du jour, des séances déjà faites ce jour-là et des chapitres dus ; c'est une règle, pas une donnée |
+| Série et nitros | calculés | à partir de `study_sessions.day`, de `study_schedules` et de la constante de 2 nitros par semaine. Un an de séances, c'est 365 lignes au plus |
+| Crans, palier en cours, récompenses ordinaires | calculés | le nombre de séances terminées, et la liste des récompenses du code |
+| Coffres | stockés dans `chests` | choisis par un parent, ils ne se déduisent de rien |
+| Trajectoire (réel, cible, projection) | calculée | le réel : la date de la première séance de chaque chapitre. La cible : le nombre de chapitres du parcours, réparti sur les jours de séance jusqu'à l'examen (`parcours.md`). La projection : le rythme des quatre dernières semaines |
+| Score d'un essai | stocké dans `attempts` | figé à la validation |
+| Chapitres « où ça bloque » (parent) | calculés | dernière séance du chapitre avec 3 essais sans réussite |
+| Activité de l'élève (cours lu, feuille validée, séance finie) | déjà dans `study_sessions` et `attempts` | chaque étape est datée : pas de journal à part |
+
+Les règles elles-mêmes (étoiles, séances du jour, paliers, série, trajectoire, essais) seront écrites dans une spec à part, avec des exemples qui deviendront des tests.
+
+## Suppression et conservation
+
+- **Supprimer un compte élève** efface tout ce qui le concerne : `study_schedules`, `followers`, `study_sessions`, `attempts`, `answers`, `chapter_progress`, `confusions`, `chests`, `login_links`, puis sa ligne `users`. Les clés étrangères sont en `ON DELETE CASCADE` depuis `users`.
+- **Supprimer un compte parent ou proche** efface ses `followers` : l'élève garde tout, coffres compris (`chests.created_by` passe à NULL).
+- **Parent qui ne répond pas** : le compte de l'élève reste ouvert. Le parent est relancé par e-mail (par exemple au bout de 3 et 10 jours) ; `parent_consent_at` reste vide, ce qui se voit dans les statistiques.
+- **Comptes inactifs** : suppression après une durée sans connexion, précédée d'un e-mail. La durée reste à fixer (elle est aussi annoncée dans la page « Tes données »).
+- Les `login_links` expirés depuis plus de 24 heures sont purgés par une tâche planifiée.
+
+## Hors du modèle pour l'instant
+
+Ces fonctions sont classées « plus tard » dans le plan, et ce modèle ne les prévoit pas : contestations, rythme réglé par le parent, échauffement, badges « boss », nitro boost.

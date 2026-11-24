@@ -1,0 +1,45 @@
+---
+titre: Structure du globe et tectonique des plaques
+duree: 20 min
+---
+
+## Exercice 1 : Quelle frontière ?
+
+Complète le tableau.
+
+| Lieu | Type de frontière | Les plaques s'écartent ou se rapprochent ? |
+|---|---|---|
+| L'Islande, au milieu de l'Atlantique | | |
+| L'Himalaya | | |
+| Le Japon (fosse océanique, volcans explosifs) | | |
+
+## Exercice 2 : L'Atlantique s'agrandit
+
+L'océan Atlantique s'élargit d'environ **2,5 cm par an**. Calculatrice autorisée.
+
+1. De combien s'élargit-il en 100 ans ? Donne le résultat en mètres.
+2. L'Atlantique mesure environ 5 000 km de large. À cette vitesse, combien d'années a-t-il fallu pour l'ouvrir ? *Aide : 1 km = 100 000 cm.*
+
+[cadre 2]
+
+## Exercice 3 : Les séismes du Japon — comme au brevet ⭐
+
+Au large du Japon, une plaque océanique s'enfonce sous une autre plaque. Des scientifiques ont mesuré la profondeur des séismes en fonction de leur distance à la fosse océanique.
+
+| Distance à la fosse (km) | 0 | 100 | 200 | 300 | 400 |
+|---|---|---|---|---|---|
+| Profondeur moyenne des séismes (km) | 10 | 60 | 120 | 190 | 250 |
+
+<p class="legende">Données simplifiées, écrites pour l'exercice.</p>
+
+1\. Définis le mot « subduction ».
+
+[lignes 1]
+
+2\. Décris comment évolue la profondeur des séismes quand on s'éloigne de la fosse.
+
+[lignes 2]
+
+3\. Les séismes se produisent dans la plaque rigide qui plonge. Explique en quoi ces données montrent qu'une plaque s'enfonce sous l'autre.
+
+[lignes 2]

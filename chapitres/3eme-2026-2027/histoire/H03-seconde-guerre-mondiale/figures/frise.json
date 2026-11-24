@@ -1,0 +1,12 @@
+{"debut": 1939, "fin": 1946,
+ "periodes": [[1939.67, 1945.67, ""]],
+ "evenements": [
+  [1939.67, "haut", 0, "1er septembre 1939", "invasion de la Pologne"],
+  [1940.45, "bas", 0, "juin 1940", "défaite de la France"],
+  [1941.47, "haut", 0, "22 juin 1941", "attaque de l'URSS"],
+  [1941.93, "bas", 1, "7 décembre 1941", "Pearl Harbor : les États-Unis en guerre"],
+  [1943.09, "haut", 0, "février 1943", "victoire soviétique à Stalingrad"],
+  [1944.43, "bas", 0, "6 juin 1944", "débarquement en Normandie"],
+  [1945.35, "haut", 1, "8 mai 1945", "capitulation de l'Allemagne"],
+  [1945.6, "bas", 1, "6 et 9 août 1945", "bombes atomiques"]
+ ]}

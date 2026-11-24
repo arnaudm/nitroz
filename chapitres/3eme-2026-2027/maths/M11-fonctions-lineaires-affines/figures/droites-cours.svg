@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 212">
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="190" x2="26" y2="14"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="48" y1="190" x2="48" y2="14"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="70" y1="190" x2="70" y2="14"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="92" y1="190" x2="92" y2="14"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="114" y1="190" x2="114" y2="14"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="136" y1="190" x2="136" y2="14"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="158" y1="190" x2="158" y2="14"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="190" x2="158" y2="190"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="168" x2="158" y2="168"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="146" x2="158" y2="146"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="124" x2="158" y2="124"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="102" x2="158" y2="102"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="80" x2="158" y2="80"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="58" x2="158" y2="58"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="36" x2="158" y2="36"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="14" x2="158" y2="14"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="26" y1="124" x2="168" y2="124"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="92" y1="190" x2="92" y2="4"/>
+<polygon style="fill:#1d2433;stroke:none" points="173,124 166,120.5 166,127.5"/>
+<polygon style="fill:#1d2433;stroke:none" points="92,-1 88.5,6 95.5,6"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="26" y1="121.5" x2="26" y2="126.5"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="48" y1="121.5" x2="48" y2="126.5"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="70" y1="121.5" x2="70" y2="126.5"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="114" y1="121.5" x2="114" y2="126.5"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="136" y1="121.5" x2="136" y2="126.5"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="158" y1="121.5" x2="158" y2="126.5"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="89.5" y1="190" x2="94.5" y2="190"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="89.5" y1="168" x2="94.5" y2="168"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="89.5" y1="146" x2="94.5" y2="146"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="89.5" y1="102" x2="94.5" y2="102"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="89.5" y1="80" x2="94.5" y2="80"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="89.5" y1="58" x2="94.5" y2="58"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="89.5" y1="36" x2="94.5" y2="36"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="89.5" y1="14" x2="94.5" y2="14"/>
+<polyline class="acc" points="48,190 136,14"/>
+<polyline class="" points="26,58 158,190"/>
+<line style="stroke:#1b8a4b;stroke-width:2" x1="92" y1="102" x2="114" y2="102"/>
+<line style="stroke:#1b8a4b;stroke-width:2" x1="114" y1="102" x2="114" y2="58"/>
+<circle style="fill:#c8322f" cx="92" cy="102" r="3"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="29.5" y="137" text-anchor="end">−3</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="51.5" y="137" text-anchor="end">−2</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="73.5" y="137" text-anchor="end">−1</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="114" y="137" text-anchor="middle">1</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="136" y="137" text-anchor="middle">2</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="158" y="137" text-anchor="middle">3</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="87" y="194" text-anchor="end">−3</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="87" y="172" text-anchor="end">−2</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="87" y="150" text-anchor="end">−1</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="87" y="106" text-anchor="end">1</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="87" y="84" text-anchor="end">2</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="87" y="62" text-anchor="end">3</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="87" y="40" text-anchor="end">4</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="87" y="18" text-anchor="end">5</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="88" y="137" text-anchor="end">0</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round;fill:#1b8a4b;font-weight:700" x="103" y="115" text-anchor="middle">+1</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round;fill:#1b8a4b;font-weight:700" x="118" y="84">+2</text>
+<text class="" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round;fill:#c8322f" x="87" y="98" text-anchor="end">b</text>
+<text class="" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round;fill:#2459c9" x="140" y="18">f</text>
+<text class="" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="32" y="52">g</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 178">
+<polygon points="30,150 170,150 100,28.8"/>
+<line class="pointille" x1="170" y1="150" x2="235" y2="150"/>
+<path class="acc" d="M196,150 A26,26 0 0 0 157,127.5"/>
+<path class="fin" d="M154,150 A16,16 0 0 1 162,136.1"/>
+<text class="acc-t" x="198" y="130">120°</text>
+<text class="mesure" x="130" y="143">60°</text>
+<text class="mesure" x="14" y="168">départ</text>
+<text class="acc-t" x="242" y="170" text-anchor="end">le lutin tourne de 120°</text>
+</svg>

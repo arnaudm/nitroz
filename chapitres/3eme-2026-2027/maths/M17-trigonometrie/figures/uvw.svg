@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-163.4 -107 193.4 137">
+<polygon points="0,0 0,-77 -133.4,-0"/>
+<polyline class="fin" points="0,-10 -10,-10 -10,-0"/>
+<path class="acc" d="M0,-53 A24,24 0 0 1 -20.8,-65"/>
+<text class="mesure" text-anchor="middle" x="-20" y="-38.4">60°</text>
+<text text-anchor="middle" x="11.3" y="11.5">V</text>
+<text text-anchor="middle" x="8.5" y="-81.8">U</text>
+<text text-anchor="middle" x="-145.9" y="8.6">W</text>
+<text class="mesure" x="7" y="-34.5">7 cm</text>
+<text class="mesure" text-anchor="middle" x="-72.7" y="-44.9">?</text>
+</svg>

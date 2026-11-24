@@ -1,0 +1,39 @@
+---
+titre: La laïcité de l'État
+---
+
+# Feuille 1
+
+## Exercice 1 : Vrai ou faux
+a) **Faux** : chacun est libre de croire ou non · b) **Vrai** (loi de 1905, art. 2 ; seule exception : l'Alsace-Moselle, pour des raisons historiques) · c) **Vrai** (liberté de conscience) · d) **Vrai** · e) **Faux** : les agents publics doivent être neutres
+
+## Exercice 2 : Autorisé ou interdit ?
+- a) **Autorisé** : dans la rue, chacun peut exprimer sa religion (liberté de conscience).
+- b) **Interdit** : un agent public doit être neutre pendant son travail.
+- c) **Interdit** : la loi de 2004 interdit les signes religieux ostensibles aux élèves des écoles publiques.
+- d) **Interdit** : « la République ne […] subventionne aucun culte » (loi de 1905).
+- e) **Interdit** : on ne peut pas refuser un enseignement pour des raisons religieuses.
+
+## Exercice 3 : La loi de 1905
+1. L'État **ne paie pas** les religieux et **ne finance pas** les religions avec l'argent public. Aucune religion n'est officielle.
+2. Pratiquer sa religion ne doit pas troubler l'**ordre public** (la sécurité, la tranquillité de tous).
+
+::: piege Erreurs fréquentes à surveiller
+- Penser que la laïcité interdit les signes religieux **partout** : c'est seulement pour les **agents** du service public et les **élèves** de l'école publique.
+- Confondre « laïque » et « athée » (qui ne croit pas en Dieu).
+:::
+
+# Feuille 2
+
+## Exercice 1 : Le bon mot
+1. 1905 · 2. neutre · 3. conscience · 4. égaux · 5. ordre public
+
+## Exercice 2 : Situation pratique
+1. **Non**. La laïcité n'est pas contre les religions : la Constitution dit que la République « respecte toutes les croyances » (art. 1), et la loi de 1905 « garantit le libre exercice des cultes ».
+2. **Oui** : au marché, elle est dans l'espace public, pas dans un service public. Elle est libre d'exprimer sa religion tant qu'elle respecte l'ordre public.
+3. Un **agent public** pendant son travail (enseignant, policier, employé de mairie…) ; un **élève** dans une école, un collège ou un lycée public.
+4. Exemple de réponse : *Lucas, la laïcité ne veut pas dire que la France est contre les religions. C'est la séparation de l'État et des religions, depuis la loi de 1905 : l'État est neutre et ne finance aucun culte, mais il garantit à chacun la liberté de croire ou de ne pas croire. Ta voisine peut donc porter son foulard au marché. Seuls les agents publics au travail et les élèves de l'école publique doivent rester neutres. La laïcité permet de mieux vivre ensemble : tout le monde est égal, quelle que soit sa religion, et personne ne peut imposer ses croyances aux autres.*
+
+::: astuce Pour le parent
+Pour une situation pratique d'EMC, la bonne réponse **prend position** (« Lucas a tort »), **justifie avec un texte** (loi de 1905, Constitution) et **explique le principe** avec ses mots.
+:::

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 290">
+<text class="acc-t" x="370" y="30" text-anchor="middle">CHAÎNE D'INFORMATION</text>
+<polygon class="acc" points="130,45 250,45 250,95 130,95"/>
+<polygon class="acc" points="310,45 430,45 430,95 310,95"/>
+<polygon class="acc" points="490,45 610,45 610,95 490,95"/>
+<text x="190" y="75" text-anchor="middle">ACQUÉRIR</text>
+<text x="370" y="75" text-anchor="middle">TRAITER</text>
+<text x="550" y="75" text-anchor="middle">COMMUNIQUER</text>
+<line x1="20" y1="70" x2="121" y2="70"/><polygon points="120,65 130,70 120,75" style="fill:var(--ink)"/>
+<line x1="250" y1="70" x2="301" y2="70"/><polygon points="300,65 310,70 300,75" style="fill:var(--ink)"/>
+<line x1="430" y1="70" x2="481" y2="70"/><polygon points="480,65 490,70 480,75" style="fill:var(--ink)"/>
+<line x1="610" y1="70" x2="711" y2="70"/><polygon points="710,65 720,70 710,75" style="fill:var(--ink)"/>
+<text class="mesure" x="70" y="60" text-anchor="middle">informations</text>
+<text class="mesure" x="665" y="60" text-anchor="middle">messages</text>
+<text class="mesure" x="190" y="112" text-anchor="middle">capteurs, boutons</text>
+<text class="mesure" x="370" y="112" text-anchor="middle">microcontrôleur</text>
+<text class="mesure" x="550" y="112" text-anchor="middle">écran, LED, Wi-Fi</text>
+<polyline points="550,118 550,150 245,150 245,182"/>
+<polygon points="239,180 251,180 245,190" style="fill:var(--ink)"/>
+<text class="mesure" x="400" y="143" text-anchor="middle">ordres</text>
+<polygon class="acc" points="10,190 120,190 120,240 10,240"/>
+<polygon class="acc" points="190,190 300,190 300,240 190,240"/>
+<polygon class="acc" points="370,190 480,190 480,240 370,240"/>
+<polygon class="acc" points="550,190 660,190 660,240 550,240"/>
+<text x="65" y="220" text-anchor="middle">ALIMENTER</text>
+<text x="245" y="220" text-anchor="middle">DISTRIBUER</text>
+<text x="425" y="220" text-anchor="middle">CONVERTIR</text>
+<text x="605" y="220" text-anchor="middle">TRANSMETTRE</text>
+<line x1="120" y1="215" x2="181" y2="215"/><polygon points="180,210 190,215 180,220" style="fill:var(--ink)"/>
+<line x1="300" y1="215" x2="361" y2="215"/><polygon points="360,210 370,215 360,220" style="fill:var(--ink)"/>
+<line x1="480" y1="215" x2="541" y2="215"/><polygon points="540,210 550,215 540,220" style="fill:var(--ink)"/>
+<line x1="660" y1="215" x2="721" y2="215"/><polygon points="720,210 730,215 720,220" style="fill:var(--ink)"/>
+<text class="mesure" x="700" y="207" text-anchor="middle">action</text>
+<text class="acc-t" x="340" y="270" text-anchor="middle">CHAÎNE D'ÉNERGIE</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+<rect x="0" y="0" width="320" height="180" rx="6" style="fill:#f4f1e8;stroke:#c9c2ad;stroke-width:1"/>
+<path d="M6,0 L88,0 L88,58 L230,58 L230,86 L88,86 L88,180 L6,180 Q0,180 0,174 L0,6 Q0,0 6,0 z" style="fill:#cfe3f3;stroke:none"/>
+<text x="10" y="18" style="font-size:10px;fill:#2c5d82">mer</text>
+<polygon points="22,112 66,112 60,124 28,124" style="fill:#5b6475;stroke:none"/>
+<rect x="30" y="104" width="8" height="8" style="fill:#c2410c"/><rect x="40" y="104" width="8" height="8" style="fill:#2459c9"/><rect x="50" y="104" width="8" height="8" style="fill:#4d7c0f"/>
+<rect x="98" y="22" width="12" height="9" style="fill:#c2410c"/><rect x="112" y="22" width="12" height="9" style="fill:#2459c9"/><rect x="126" y="22" width="12" height="9" style="fill:#4d7c0f"/>
+<rect x="98" y="34" width="12" height="9" style="fill:#2459c9"/><rect x="112" y="34" width="12" height="9" style="fill:#4d7c0f"/><rect x="126" y="34" width="12" height="9" style="fill:#c2410c"/>
+<circle cx="172" cy="32" r="9" style="fill:#e7d3a6;stroke:#8a7448;stroke-width:1"/>
+<circle cx="194" cy="32" r="9" style="fill:#e7d3a6;stroke:#8a7448;stroke-width:1"/>
+<circle cx="216" cy="32" r="9" style="fill:#e7d3a6;stroke:#8a7448;stroke-width:1"/>
+<polygon points="100,124 100,104 110,96 110,104 120,96 120,104 130,96 130,104 140,96 140,124" style="fill:#d4d8e0;stroke:#5b6475;stroke-width:1"/>
+<rect x="160" y="104" width="22" height="20" style="fill:#d4d8e0;stroke:#5b6475;stroke-width:1"/>
+<rect x="186" y="104" width="22" height="20" style="fill:#d4d8e0;stroke:#5b6475;stroke-width:1"/>
+<line x1="230" y1="120" x2="316" y2="150" style="stroke:#5b6475;stroke-width:4"/>
+<line class="pointille" x1="232" y1="72" x2="316" y2="62" style="stroke-width:2.5"/>
+<text x="118" y="16" text-anchor="middle">1</text>
+<text x="194" y="16" text-anchor="middle">2</text>
+<text x="120" y="140" text-anchor="middle">3</text>
+<text x="184" y="140" text-anchor="middle">4</text>
+<text x="290" y="128" text-anchor="middle">5</text>
+<text x="44" y="142" text-anchor="middle">6</text>
+<text class="mesure" x="250" y="172" text-anchor="middle" style="font-size:9px">vers Paris et l'Europe</text>
+</svg>

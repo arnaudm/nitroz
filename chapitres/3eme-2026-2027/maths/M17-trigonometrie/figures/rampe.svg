@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-44 -84 245.5 108">
+<line x1="-20" y1="0" x2="177.5" y2="0"/>
+<line class="acc" x1="0" y1="0" x2="137.5" y2="-60"/>
+<line x1="137.5" y1="0" x2="137.5" y2="-60"/>
+<polyline class="fin" points="127.5,0 127.5,-10 137.5,-10"/>
+<path class="acc" d="M30,0 A30,30 0 0 0 27.5,-12"/>
+<text class="mesure" text-anchor="middle" x="44" y="-4">?</text>
+<text class="mesure" text-anchor="middle" x="64.7" y="-35.2" transform="rotate(-23.6 64.7 -35.2)">rampe : 3 m</text>
+<text class="mesure" x="144.5" y="-26">1,2 m</text>
+<text class="mesure" text-anchor="middle" x="60" y="18">sol</text>
+</svg>

@@ -1,0 +1,2402 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nitroz, maquette complète</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="ds.css">
+<style>
+/* Ce que ds.css ne couvre pas encore */
+.top .avatar { width: var(--hit); height: var(--hit); border-radius: 50%; display: grid; place-items: center; background: var(--fill-1); font-size: 22px; }
+.top .avatar:hover { background: var(--fill-2); }
+.top .who { color: var(--muted); font-weight: 700; }
+.top .quit { min-height: var(--hit); }
+.tabs .count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-left: 8px; padding: 0 6px; border-radius: var(--r-pill); background: var(--redo); color: var(--night); font-size: var(--t-xs); }
+.wallet .ico { color: var(--accent-text); }
+
+/* Pied de page et barre de démonstration */
+.foot { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-block: 0 110px; color: var(--dim); font-size: var(--t-xs); }
+.foot a:hover { color: var(--ink); }
+.demobar { position: fixed; left: 16px; bottom: 16px; z-index: 20; max-width: min(560px, calc(100vw - 32px)); background: var(--card-2); border: 1.5px dashed var(--line-2); border-radius: var(--r-l); box-shadow: 0 20px 40px -20px rgba(0,0,0,.7); font-size: var(--t-xs); }
+.demobar summary { cursor: pointer; list-style: none; padding: 10px 18px; font-weight: 700; color: var(--muted); min-height: var(--hit); display: flex; align-items: center; gap: 10px; }
+.demobar summary::-webkit-details-marker { display: none; }
+.demobar[open] summary { border-bottom: 1px solid var(--line); }
+.demobar .rows { padding: 12px 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.demobar .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.demobar .row > b { width: 100%; color: var(--dim); font-weight: 700; }
+.demobar a, .demobar button { min-height: 36px; padding: 0 14px; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--muted); display: inline-flex; align-items: center; }
+.demobar a:hover, .demobar button:hover { color: var(--ink); background: var(--fill-1); }
+.demobar [aria-pressed="true"], .demobar [aria-current="page"] { color: var(--ink); background: var(--fill-2); box-shadow: inset 0 0 0 1.5px var(--ink); }
+
+/* Pages simples, centrées */
+.solo { max-width: 560px; margin: 0 auto; }
+.solo .card { padding: 30px 32px; display: flex; flex-direction: column; gap: 18px; }
+.solo .h1 { margin-bottom: 8px; }
+.lead { color: var(--muted); font-size: var(--t-m); line-height: 1.45; }
+.small { font-size: var(--t-xs); }
+.center { text-align: center; align-items: center; }
+.big-icon { font-size: 56px; line-height: 1; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.back { display: inline-flex; align-items: center; gap: 8px; min-height: var(--hit); color: var(--muted); font-weight: 700; margin-bottom: 10px; }
+.back::before { content: "←"; }
+.back:hover { color: var(--ink); }
+
+/* Formulaires sur la nuit */
+.champ { display: flex; flex-direction: column; gap: 8px; }
+.champ > span { font-weight: 700; }
+.champ small { color: var(--muted); font-size: var(--t-xs); }
+.champ input, .champ textarea, .champ select { font: inherit; color: var(--ink); background: var(--fill-1); border: 1.5px solid var(--line-2); border-radius: var(--r-m); min-height: var(--hit); padding: 10px 14px; width: 100%; }
+.champ textarea { min-height: 90px; resize: vertical; }
+.champ input:focus, .champ textarea:focus { outline: none; border-color: var(--ink); background: var(--fill-2); }
+.champ input.code { font-family: var(--face-head); font-size: var(--t-l); letter-spacing: .5em; text-align: center; max-width: 280px; }
+.coche-ligne { display: flex; gap: 12px; align-items: flex-start; color: var(--muted); cursor: pointer; }
+.coche-ligne input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ink); flex: none; }
+.coche-ligne a, .lien-texte { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.lien-texte { font: inherit; padding: 0; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pills label, .pills button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--hit); min-width: var(--hit); padding: 0 16px; border-radius: var(--r-pill); background: var(--fill-1); color: var(--muted); font-weight: 700; cursor: pointer; }
+.pills input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.pills label:has(:checked), .pills button[aria-pressed="true"] { background: var(--fill-2); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.pills label:has(:disabled) { opacity: .45; cursor: not-allowed; }
+.pills label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--hit); cursor: pointer; }
+.switch input { appearance: none; width: 52px; height: 30px; border-radius: var(--r-pill); background: var(--fill-2); position: relative; cursor: pointer; flex: none; margin: 0; transition: background .15s; }
+.switch input::after { content: ""; position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--muted); transition: transform .15s, background .15s; }
+.switch input:checked { background: var(--ok); }
+.switch input:checked::after { transform: translateX(22px); background: var(--night); }
+.switch small { display: block; color: var(--muted); font-size: var(--t-xs); }
+.avatars { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.avatars button { aspect-ratio: 1; border-radius: var(--r-m); background: var(--fill-1); font-size: 34px; display: grid; place-items: center; }
+.avatars button[aria-pressed="true"] { background: var(--fill-2); box-shadow: inset 0 0 0 2px var(--ink); }
+.form-card { padding: 26px 28px; display: flex; flex-direction: column; gap: 20px; }
+.form-card h2 { font-family: var(--face-head); font-size: var(--t-m); font-weight: 500; }
+.sep { border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
+.danger { color: var(--redo); font-weight: 700; min-height: var(--hit); text-align: left; }
+
+/* Présentation */
+.hero { padding: 40px 0 34px; max-width: 760px; }
+.hero h1 { font-family: var(--face-head); font-size: clamp(32px, 5.4vw, 52px); line-height: 1.08; letter-spacing: -.025em; margin: 10px 0 18px; text-wrap: balance; }
+.hero .actions { margin-top: 28px; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.trio .card { padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.trio .card i { font-style: normal; font-size: 30px; }
+.trio h3 { font-family: var(--face-head); font-size: var(--t-m); font-weight: 500; }
+.trio p { color: var(--muted); }
+.mat-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+/* Mail envoyé */
+.mail { display: flex; flex-direction: column; gap: 16px; }
+.mail .env { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--fill-1); font-size: 30px; }
+.demo-note { border: 1.5px dashed var(--line-2); border-radius: var(--r-m); padding: 12px 16px; color: var(--muted); font-size: var(--t-xs); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.demo-note b { color: var(--dim); }
+.demo-note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Bienvenue */
+.dots { display: flex; gap: 8px; }
+.dots i { width: 28px; height: 6px; border-radius: var(--r-pill); background: var(--fill-2); }
+.dots i.on { background: var(--ink); }
+
+/* Série et nitros */
+.serie .num { display: flex; align-items: center; gap: 14px; }
+.serie .num b { font-family: var(--face-head); font-size: var(--t-xxl); font-weight: 800; line-height: 1; color: var(--accent-text); }
+.serie .num span { color: var(--muted); line-height: 1.3; }
+.week7 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 18px 0 14px; }
+.week7 span { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: var(--t-xs); color: var(--muted); }
+.week7 i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--line-2); }
+.week7 svg { width: 16px; height: 16px; }
+.week7 .fait i { background: var(--accent); }
+.week7 .nitro i { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent-text); }
+.week7 .repos i { box-shadow: none; }
+.week7 .repos i::after { content: ""; width: 10px; height: 2px; border-radius: 2px; background: var(--line-2); }
+.week7 .rate i { box-shadow: inset 0 0 0 1.5px var(--line); }
+.week7 .auj { color: var(--ink); font-weight: 700; }
+.week7 .auj i { box-shadow: inset 0 0 0 2.5px var(--ink); }
+.week7 .auj.fait i { box-shadow: inset 0 0 0 2.5px var(--ink); }
+.nitros { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.nitros .ico { width: 22px; height: 22px; color: var(--accent-text); }
+.nitros .ico.used { color: var(--star-off); }
+.nitros b { color: var(--ink); }
+.sauve { margin-top: 12px; padding: 10px 14px; border-radius: var(--r-m); background: var(--fill-1); color: var(--muted); }
+.key .ico { width: 13px; height: 13px; vertical-align: -1px; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; color: var(--dim); font-size: var(--t-xs); }
+
+/* Choisir une matière */
+.mlist { display: flex; flex-direction: column; gap: 10px; }
+.mlist button { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 14px; align-items: center; text-align: left; min-height: 64px; padding: 10px 20px; border-radius: var(--r-m); background: var(--fill-1); }
+.mlist button:hover { background: var(--fill-2); }
+.mlist button[aria-pressed="true"] { background: var(--fill-2); box-shadow: inset 0 0 0 1.5px var(--mc); }
+.mlist .dot { width: 14px; height: 14px; }
+.mlist b { display: block; }
+.mlist small { color: var(--muted); font-size: var(--t-xs); }
+.mlist .tagp { font-size: var(--t-xs); color: var(--muted); }
+
+/* Feuille à l'écran */
+.feuille .rep[disabled], .feuille .redac[disabled] { opacity: 1; }
+.feuille td .rep { min-width: 0; width: 100%; }
+.feuille .redac { min-height: calc(var(--l, 3) * 1.7em + 16px); margin: 4px 0 12px; }
+.feuille .redac.calc { background-image: radial-gradient(var(--paper-rule) .8px, transparent .8px); background-size: 18px 18px; }
+.coche { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: var(--r-s); box-shadow: inset 0 0 0 2px var(--rule); background: #fff; vertical-align: middle; margin: 0 4px; font-weight: 700; color: #fff; }
+.coche[aria-pressed="true"] { background: var(--m); box-shadow: none; }
+.coche[aria-pressed="true"]::after { content: "✓"; }
+.feuille [data-etat="ok"] { border-color: var(--paper-ok) !important; background-color: var(--paper-ok-soft) !important; }
+.feuille [data-etat="redo"] { border-color: var(--paper-redo) !important; background-color: var(--paper-redo-soft) !important; }
+.feuille .coche[data-etat="ok"][aria-pressed="true"] { background: var(--paper-ok) !important; }
+.feuille .coche[data-etat="redo"][aria-pressed="true"] { background: var(--paper-redo) !important; }
+.feuille [data-etat="ok"] { pointer-events: none; }
+.feuille .vide { box-shadow: 0 0 0 2px var(--paper-redo); }
+.feuille .indice { margin-top: 8px; }
+.compteur { display: flex; flex-direction: column; gap: 6px; }
+
+.lnkbtn { color: var(--muted); text-decoration: underline; text-underline-offset: 4px; text-align: left; min-height: var(--hit); font-size: var(--t-xs); }
+.lnkbtn:hover { color: var(--ink); }
+
+/* Listes et tableaux */
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows > li { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.rows > li:last-child { border-bottom: 0; }
+.rows .grow { flex: 1; min-width: 180px; }
+.rows small { display: block; color: var(--muted); font-size: var(--t-xs); }
+.res { font-weight: 700; white-space: nowrap; }
+.res.ok { color: var(--ok); }
+.res.redo { color: var(--redo); }
+.pill { display: inline-flex; align-items: center; padding: 3px 11px; border-radius: var(--r-pill); background: var(--fill-1); color: var(--muted); font-size: var(--t-xs); font-weight: 700; white-space: nowrap; }
+.pill.attente { box-shadow: inset 0 0 0 1px var(--redo); color: var(--redo); }
+.pill.ok { box-shadow: inset 0 0 0 1px var(--ok); color: var(--ok); }
+.essai-detail { margin: 6px 0 14px; }
+.essai-detail summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; min-height: var(--hit); padding: 8px 14px; border-radius: var(--r-m); background: var(--fill-1); font-weight: 700; }
+.essai-detail summary small { font-weight: 400; color: var(--muted); }
+.qtable { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: var(--t-xs); }
+.qtable th { text-align: left; color: var(--dim); font-weight: 700; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+.qtable td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.qtable td:first-child { color: var(--muted); }
+.tblwrap { overflow-x: auto; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.kpi { padding: 18px 20px; border-radius: var(--r-m); background: var(--fill-1); display: flex; flex-direction: column; gap: 4px; }
+.kpi b { font-family: var(--face-head); font-size: var(--t-l); }
+.kpi span { color: var(--muted); font-size: var(--t-xs); }
+.eleve-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.eleve-head .av { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--fill-1); font-size: 30px; }
+.eleve-head h2 { font-family: var(--face-head); font-size: var(--t-l); }
+
+/* Plan des pages */
+.plangrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.plangrid .card { padding: 22px 24px; }
+.plangrid h2 { font-family: var(--face-head); font-size: var(--t-m); font-weight: 500; margin-bottom: 8px; }
+.plangrid li a { color: var(--ink); font-weight: 700; }
+.plangrid li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.plangrid code { font-size: var(--t-xs); color: var(--dim); }
+
+/* Pages de texte */
+.texte { max-width: 720px; display: flex; flex-direction: column; gap: 14px; }
+.texte h2 { font-family: var(--face-head); font-size: var(--t-m); font-weight: 500; margin-top: 18px; }
+.texte p, .texte li { color: var(--muted); }
+.texte ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.texte mark { background: var(--fill-2); color: var(--ink); padding: 0 6px; border-radius: 4px; }
+
+/* Boîte de dialogue et message bref */
+dialog { background: var(--card); color: var(--ink); border: 1px solid var(--line-2); border-radius: var(--r-l); padding: 26px 28px; max-width: min(460px, calc(100vw - 32px)); }
+dialog::backdrop { background: rgba(5, 8, 25, .7); }
+dialog h2 { font-family: var(--face-head); font-size: var(--t-m); font-weight: 500; margin-bottom: 10px; }
+dialog p { color: var(--muted); margin-bottom: 20px; }
+dialog.long { max-width: min(680px, calc(100vw - 32px)); max-height: 85vh; overflow: auto; }
+dialog.long .texte p, dialog.long .texte li { margin-bottom: 0; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 30; background: var(--ink); color: var(--night); padding: 12px 22px; border-radius: var(--r-pill); font-weight: 700; box-shadow: 0 10px 30px -10px rgba(0,0,0,.6); }
+
+/* Page d'accueil : la promesse et la barre en ouverture, puis une idée par section */
+.acc-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; padding: 40px 0 8px; }
+.acc-hero h1 { font-family: var(--face-head); font-weight: 800; font-size: clamp(34px, 4.6vw, 54px); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+.acc-hero .lead { margin-top: 20px; max-width: 36ch; }
+.acc-hero .actions { margin-top: 30px; }
+.acc-hero .gratuit { margin-top: 16px; color: var(--muted); font-size: var(--t-xs); }
+.acc-demo { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.acc-demo .quest { box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); }
+.acc { display: flex; flex-direction: column; gap: 96px; margin-top: 88px; }
+.acc-sec { display: flex; flex-direction: column; gap: 22px; max-width: 920px; }
+.acc-sec > h2, .acc-faq h2 { font-family: var(--face-head); font-size: var(--t-xl); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; max-width: 20ch; text-wrap: balance; }
+.acc-sec > p { color: var(--muted); font-size: var(--t-m); line-height: 1.45; max-width: 46ch; }
+.acc-trois { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; position: relative; }
+.acc-trois li { position: relative; display: flex; flex-direction: column; gap: 10px; }
+.acc-trois svg { width: 64px; height: 64px; fill: var(--gold); filter: drop-shadow(0 0 14px var(--gold-glow)); }
+.acc-trois li:not(:last-child)::after { content: ""; position: absolute; top: 31px; left: 80px; right: -12px; border-top: 2px dashed var(--line-2); }
+.acc-trois b { font-family: var(--face-head); font-size: var(--t-m); font-weight: 700; }
+.acc-trois span { color: var(--muted); max-width: 26ch; }
+.acc-coffre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; max-width: none; }
+.acc-coffre .mini { max-width: 420px; }
+.acc-coffre p { color: var(--muted); font-size: var(--t-m); line-height: 1.45; max-width: 40ch; margin-top: 16px; }
+.acc-prog { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; }
+.acc-prog li { display: grid; grid-template-columns: 170px 120px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.acc-prog b { color: var(--mc); }
+.acc-prog small { color: var(--muted); font-size: var(--t-xs); }
+.acc-prog .pts { display: flex; flex-wrap: wrap; gap: 6px; }
+.acc-prog .pts i { width: 10px; height: 10px; border-radius: 3px; background: var(--mc); opacity: .75; }
+.acc-parents { display: flex; flex-direction: column; gap: 10px; max-width: 54ch; color: var(--muted); }
+.acc-accroche ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.acc-accroche li { font-family: var(--face-head); font-size: var(--t-m); font-weight: 500; line-height: 1.3; display: flex; gap: 14px; align-items: baseline; }
+.acc-accroche li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--accent); transform: translateY(-2px); }
+.acc-pilote p + p { margin-top: -10px; }
+.acc-parents h2 { font-family: var(--face-head); font-size: var(--t-l); font-weight: 800; color: var(--ink); }
+.acc-faq { max-width: 720px; }
+.acc-faq h2 { margin-bottom: 8px; }
+.acc-faq details { border-bottom: 1px solid var(--line); }
+.acc-faq summary { cursor: pointer; font-weight: 700; min-height: var(--hit); padding: 14px 0; display: flex; align-items: center; }
+.acc-faq details p { color: var(--muted); padding: 0 0 18px; }
+.acc-fin { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 8px 0 24px; }
+.acc-fin h2 { font-family: var(--face-head); font-weight: 800; font-size: clamp(30px, 4.6vw, 52px); line-height: 1.05; letter-spacing: -.02em; }
+@media (max-width: 860px) {
+  .acc-hero, .acc-coffre { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+@media (max-width: 640px) {
+  .acc { gap: 72px; margin-top: 64px; }
+  .acc-trois { grid-template-columns: minmax(0, 1fr); }
+  .acc-trois li:not(:last-child)::after { top: 76px; bottom: -22px; left: 31px; right: auto; border-top: 0; border-left: 2px dashed var(--line-2); }
+  .acc-trois li { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; }
+  .acc-trois svg { grid-row: span 2; }
+  .acc-prog li { grid-template-columns: minmax(0, 1fr) auto; }
+  .acc-prog .pts { grid-column: 1 / -1; }
+}
+
+/* Explique-moi comme si j'avais 5 ans : un bouton par encadré, l'explication s'ouvre dessous */
+.fiche .box { position: relative; }
+.eli-btn { float: right; margin: -4px -4px 6px 12px; display: grid; place-items: center; width: var(--hit); height: var(--hit); border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.5px var(--m); color: var(--m); }
+.eli-btn svg, .eli-box .qui svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.eli-box .qui svg { width: 18px; height: 18px; }
+.eli-btn:hover { background: var(--m-soft); }
+.eli-btn[aria-expanded="true"] { background: var(--m); color: #fff; box-shadow: none; }
+.eli-box { margin: -4px 0 16px; padding: 14px 18px; border-radius: var(--r-m); background: #fff; box-shadow: inset 0 0 0 1.5px var(--m); color: var(--ink); }
+.eli-box .qui { display: flex; align-items: center; gap: 6px; font-size: var(--t-xs); font-weight: 700; color: var(--m); margin-bottom: 6px; }
+.eli-box p { margin: 0 0 8px; }
+.eli-box .simule { font-size: var(--t-xs); color: var(--muted); }
+.eli-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.eli-acts button { min-height: 36px; padding: 0 14px; border-radius: var(--r-pill); font-size: var(--t-xs); font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--rule); color: var(--ink); background: #fff; }
+.eli-acts button:hover { background: var(--m-soft); }
+.eli-acts button[data-act="ok"] { background: var(--m); color: #fff; box-shadow: none; }
+
+body.reduit * { animation: none !important; transition: none !important; }
+
+@media (max-width: 860px) {
+  .trio, .plangrid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .kpis { grid-template-columns: minmax(0, 1fr); }
+  .avatars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .solo .card, .form-card { padding: 22px 18px; }
+  .demobar { left: 16px; right: 16px; max-width: none; }
+  .top .who { display: none; }
+}
+
+@media (max-width: 640px) {
+  .tabs { max-width: 100%; overflow-x: auto; }
+}
+
+/* Carte de la séance (Aujourd'hui, Choisir une matière) et séance faite */
+.today, .done { padding: 26px 30px; display: flex; flex-direction: column; gap: 16px; }
+.today h2 { font-family: var(--face-head); font-size: var(--t-l); font-weight: 700; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+.today .why { color: var(--muted); }
+.today .plan { margin: 0; }
+.done { align-items: center; text-align: center; }
+.demobar summary svg { width: 16px; height: 16px; fill: var(--muted); flex: none; }
+@media (max-width: 640px) {
+  .today, .done { padding: 22px 18px; }
+}
+
+/* Carte-lien : une icône, un titre, une ligne d'explication */
+.skylink { display: flex; align-items: center; gap: 16px; }
+a.skylink:hover { background: var(--card-2); }
+.skylink b { display: block; font-weight: 700; }
+.skylink .muted { display: block; font-size: var(--t-xs); }
+
+/* Icônes dessinées : série, nitro, récompenses */
+.ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ico.nitro { fill: currentColor; stroke: none; }
+.top .avatar { transition: box-shadow .2s; }
+
+/* Barre de progression : le palier en cours et sa prochaine récompense */
+.prog { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+.prog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.prog-head b { font-family: var(--face-head); font-weight: 700; font-size: var(--t-m); }
+.prog-head span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.pbar { height: 12px; border-radius: var(--r-pill); background: var(--fill-2); overflow: hidden; }
+.pbar i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width 1s cubic-bezier(.2, .8, .2, 1); }
+.prog-next { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: var(--t-xs); }
+.prog-next .ico { color: var(--accent-text); flex: none; }
+.prog-next.coffre .ico { color: var(--gold); }
+.prog-next b { color: var(--ink); }
+.fin .prog { text-align: left; margin: 22px 0 0; padding: 16px 18px; border-radius: var(--r-m); background: var(--fill-1); }
+
+/* Séance du jour sur la carte blanche */
+.quest .plan { margin: 12px 0 18px; }
+.quest .plan li > span:first-child { box-shadow: inset 0 0 0 1.5px #cdc8ef; color: var(--quest-muted); }
+.quest .qsub { color: var(--quest-muted); font-size: var(--t-xs); font-weight: 700; margin-left: 10px; }
+.quest .qsmall { margin: 14px 0 0; font-size: var(--t-xs); color: var(--quest-muted); }
+.quest .qsmall a { color: var(--quest-accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.quest .goal-txt { color: var(--quest-muted); }
+.mini .ico { width: 20px; height: 20px; vertical-align: -4px; margin-right: 6px; color: var(--gold); }
+.mini.coffre { background: var(--reward-bg); box-shadow: inset 0 0 0 1.5px var(--gold-edge); }
+.mini.coffre b { color: var(--reward-ink); }
+
+/* Bilan : la barre, le palier et sa récompense */
+@keyframes ouvre { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.fin .gain { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 20px 0 8px; }
+.fin .gain p, .bstars p { color: var(--muted); }
+.fin .gain b { color: var(--ink); }
+.bstars { margin-top: 22px; }
+.bstars .stars { margin-bottom: 8px; }
+.reveal { display: flex; align-items: center; gap: 16px; text-align: left; margin: 20px auto 6px; max-width: 460px; padding: 16px 20px; border-radius: var(--r-l); background: var(--fill-1); box-shadow: inset 0 0 0 1.5px var(--accent); animation: ouvre .8s cubic-bezier(.2, 1.4, .4, 1) .2s both; }
+.reveal .ico { width: 44px; height: 44px; flex: none; color: var(--accent-text); }
+.reveal b { display: block; font-family: var(--face-head); font-size: var(--t-m); color: var(--ink); }
+.reveal small { display: block; color: var(--muted); font-size: var(--t-xs); }
+.reveal.coffre { background: var(--reward-bg); box-shadow: inset 0 0 0 1.5px var(--gold-edge), 0 0 34px -6px var(--gold-glow); }
+.reveal.coffre .ico { color: var(--gold); }
+.reveal.coffre b { color: var(--reward-ink); }
+.fin .next .ico { color: var(--accent-text); vertical-align: -3px; }
+
+/* Collection : cartes de chapitres et récompenses */
+.h2 small { font-family: var(--face-read); font-weight: 400; font-size: var(--t-xs); color: var(--muted); margin-left: 8px; }
+.cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.ccard { --med: var(--line-2); display: flex; flex-direction: column; gap: 6px; min-height: 160px; padding: 16px 16px 14px; border-radius: var(--r-l); background: var(--card); box-shadow: inset 0 0 0 1.5px var(--med); }
+a.ccard:hover { background: var(--card-2); }
+.ccard .medal { align-self: flex-start; font-size: var(--t-xs); font-weight: 700; color: var(--night); background: var(--med); border-radius: var(--r-pill); padding: 2px 10px; margin-bottom: 4px; }
+.ccard.encours .medal { background: var(--fill-2); color: var(--muted); }
+.ccard.bronze { --med: #d39a6a; }
+.ccard.argent { --med: #cfd3ea; }
+.ccard.or { --med: var(--gold); box-shadow: inset 0 0 0 1.5px var(--gold), 0 0 24px -8px var(--gold-glow); }
+.ccard b { font-family: var(--face-head); font-weight: 700; line-height: 1.25; flex: 1; }
+.ccard .tcode { font-weight: 700; font-size: var(--t-xs); }
+.ccard.plus { justify-content: center; background: transparent; box-shadow: none; border: 1.5px dashed var(--line-2); }
+.ccard.plus b { flex: none; }
+.rgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.rcard { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--r-l); background: var(--fill-1); box-shadow: inset 0 0 0 1px var(--line); }
+.rcard .ico { width: 30px; height: 30px; flex: none; color: var(--accent-text); }
+.rcard b { display: block; }
+.rcard small { color: var(--muted); font-size: var(--t-xs); }
+.rcard.coffre { background: var(--reward-bg); box-shadow: inset 0 0 0 1.5px var(--gold-edge); }
+.rcard.coffre .ico { color: var(--gold); }
+.rcard.coffre b { color: var(--reward-ink); }
+.cadres { display: flex; flex-wrap: wrap; gap: 10px; }
+.cadres button { display: inline-flex; align-items: center; gap: 10px; min-height: var(--hit); padding: 0 16px 0 8px; border-radius: var(--r-pill); background: var(--fill-1); color: var(--muted); font-weight: 700; }
+.cadres button i { width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 3px var(--c, var(--line-2)); }
+.cadres button[aria-pressed="true"] { background: var(--fill-2); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+
+/* Trajectoire du parent : réel, cible, projection */
+.traj-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 24px; margin-bottom: 6px; }
+.traj-head b { display: block; font-family: var(--face-head); font-size: var(--t-l); font-weight: 800; line-height: 1.15; }
+.traj-head p { color: var(--muted); }
+.legend-l { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--muted); font-size: var(--t-xs); margin: 8px 0 4px; }
+.legend-l span { display: inline-flex; align-items: center; gap: 8px; }
+.legend-l i { width: 24px; border-top: 2.5px solid var(--accent); }
+.legend-l i.c { border-top: 1.5px dashed var(--muted); }
+.legend-l i.p { border-top: 2.5px dotted var(--accent); }
+.traj-wrap { position: relative; overflow-x: auto; }
+.traj { display: block; width: 100%; min-width: 560px; height: auto; font-family: var(--face-read); touch-action: pan-y; }
+.traj .g { stroke: var(--line); stroke-width: 1; }
+.traj .ax { fill: var(--dim); font-size: 12px; }
+.traj .cible { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.traj .reel { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.traj .proj { stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 1 6; stroke-linecap: round; }
+.traj .pt { fill: var(--accent); stroke: var(--card); stroke-width: 2; }
+.traj .lab { fill: var(--ink); font-size: 13px; font-weight: 700; }
+.traj .xh { stroke: var(--line-2); stroke-width: 1; }
+.tip { position: absolute; top: 4px; pointer-events: none; background: var(--night); border: 1px solid var(--line-2); border-radius: var(--r-m); padding: 8px 12px; font-size: var(--t-xs); white-space: nowrap; transform: translateX(-50%); box-shadow: 0 10px 24px -12px rgba(0,0,0,.8); }
+.tip div { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.tip div b { color: var(--ink); font-family: var(--face-head); min-width: 2.5ch; text-align: right; }
+.tip .k { width: 14px; border-top: 2.5px solid var(--accent); }
+.tip .k.c { border-top: 1.5px dashed var(--muted); }
+.tip .k.p { border-top: 2.5px dotted var(--accent); }
+.tip > span { display: block; color: var(--ink); font-weight: 700; margin-bottom: 4px; }
+.traj-table summary { cursor: pointer; color: var(--muted); font-weight: 700; padding: 10px 0 0; font-size: var(--t-xs); }
+
+@media (max-width: 640px) {
+  .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ccard { min-height: 140px; padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin" id="top"></div></header>
+<main class="wrap" id="view"></main>
+<footer class="wrap foot" id="foot"></footer>
+<details class="demobar" id="demobar"></details>
+<dialog id="dlg"></dialog>
+
+<script src="fiches-data.js"></script>
+<script>
+// Maquette complète du plan du site (docs/cadrage/plan-du-site.md). Navigation par #/chemin, état gardé dans le navigateur.
+
+// ---------- Données ----------
+const MATS = window.FICHES || [];
+const THEMES = MATS.flatMap(m => m.themes.map(t => ({ ...t, matiere: m.matiere })));
+const DISPO = THEMES.filter(t => t.dispo);
+const AVEC = MATS.filter(m => m.themes.some(t => t.dispo));
+const byCode = Object.fromEntries(THEMES.map(t => [t.code, t]));
+const SEUIL = 80;
+const NITROS = 2;
+const CRANS = 3;
+const PAR_JOUR = 2;
+const KEY = 'nitroz-maquette-v3';
+const DUREE_COURS = 10;
+const EXAMEN = new Date('2027-06-24T12:00:00');
+const AVATARS = [['renard', '🦊'], ['chat', '🐱'], ['panda', '🐼'], ['robot', '🤖'], ['dragon', '🐲'], ['pieuvre', '🐙']];
+const SEMAINE = [1, 2, 3, 4, 5, 6, 0];
+const JOUR_NOM = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+const ORD = ['', '1re', '2e', '3e'];
+const BRAVO = ['', 'Première étoile : tu as découvert le chapitre.', 'Deuxième étoile : tu t’es entraîné.', 'Troisième étoile : chapitre maîtrisé !'];
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const plural = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
+const minutes = d => parseInt(d, 10) || 15;
+const MNOM = m => (m === 'emc' ? 'EMC' : MATS.find(x => x.matiere === m)?.nom || m);
+const avatar = k => (AVATARS.find(a => a[0] === k) || AVATARS[0])[1];
+const STAR = 'M12 2.5l2.8 6.1 6.7.7-5 4.5 1.4 6.6L12 17l-5.9 3.4 1.4-6.6-5-4.5 6.7-.7z';
+const starSvg = cls => `<svg viewBox="0 0 24 24" class="${cls}" aria-hidden="true"><path d="${STAR}"/></svg>`;
+const LOGO = '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h5.5l6 7-6 7H2l6-7zM10.5 5H16l6 7-6 7h-5.5l6-7z"/></svg></i>Nitroz';
+const ICONES = {
+  flamme: '<path d="M12 3c.6 3.6 5 5.2 5 10a5 5 0 0 1-10 0c0-2.6 1.6-3.8 2-5.6 1 .9 1.8 1.8 2.8 2.1C12.4 7.5 11.3 5.6 12 3z"/>',
+  nitro: '<path d="M13.5 2 4 14h7l-1.5 8L19 10h-7z"/>',
+  badge: `<path d="${STAR}"/>`,
+  cadre: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M7 19c1-3 3-4 5-4s4 1 5 4"/>',
+  couleur: '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/>',
+  coffre: '<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M5 9V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v1M3 13h18M10.5 12h3v3h-3z"/>',
+  cadeau: '<rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7c2 0 5 .5 5-1.5S13.5 4 12 7"/>',
+};
+const ico = (k, cls = '') => `<svg viewBox="0 0 24 24" class="ico ${k} ${cls}" aria-hidden="true">${ICONES[k]}</svg>`;
+// Récompenses des paliers ordinaires, à tour de rôle : badge, cadre d'avatar, couleur
+const BADGES = ['Premier pas', 'Bien lancé', 'Régulier', 'Tenace', 'Increvable', 'Inarrêtable'];
+const CADRES = [['neon', 'Cadre néon', '#7cf0ff'], ['flamme', 'Cadre flamme', '#ffb26b'], ['menthe', 'Cadre menthe', '#3ee6b5'], ['bonbon', 'Cadre bonbon', '#f49ccd'], ['dore', 'Cadre doré', '#ffc83d']];
+const COULEURS = ['Thème lagon', 'Thème corail', 'Thème forêt', 'Thème aurore', 'Thème sable'];
+const PDF = h => h;
+// Le code de la fiche devant son titre : « M05 · Calculs… »
+const titreCode = t => `<span class="tcode">${t.code}</span> · ${esc(t.titre)}`;
+const nomCode = t => `<span class="tcode">${t.code}</span> · ${esc(t.nom)}`;
+
+// ---------- État ----------
+function vide() {
+  return {
+    start: new Date().toISOString().slice(0, 10), day: 0, role: 'eleve', compte: false, session: null,
+    profil: { prenom: 'Léo', email: 'leo@exemple.fr', avatar: 'renard', cadre: '', bienvenue: true },
+    rythme: { jours: [1, 2, 3, 4, 5] },
+    reglages: { sons: true, anim: false },
+    t: {}, log: [], cur: null,
+    famille: [
+      { id: 1, nom: 'Papa', email: 'papa@exemple.fr', role: 'parent', statut: 'acceptee', d: 0 },
+      { id: 2, nom: '', email: 'mamie@exemple.fr', role: 'proche', statut: 'attente', d: 0 },
+    ],
+    // Coffres posés par le parent : une vraie récompense, cachée jusqu'au palier
+    coffres: [
+      { id: 1, palier: 3, libelle: 'Choisir le film du soir', ouvert: null, donne: false },
+      { id: 2, palier: 6, libelle: 'Une sortie au bowling', ouvert: null, donne: false },
+    ],
+    seq: 100,
+    demo: { note: 'hasard' },
+  };
+}
+let P;
+try {
+  P = JSON.parse(localStorage.getItem(KEY)) || vide();
+} catch (e) {
+  P = vide();
+}
+P.coffres = P.coffres || [];
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(P));
+  } catch (e) { /* stockage indisponible : la maquette marche quand même */ }
+}
+const parent = () => P.famille.find(f => f.role === 'parent' && f.statut === 'acceptee');
+
+// ---------- Dates ----------
+function dateDe(d) {
+  const x = new Date(P.start + 'T12:00:00');
+  x.setDate(x.getDate() + d);
+  return x;
+}
+const dateLongue = d => {
+  const s = dateDe(d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  return s[0].toUpperCase() + s.slice(1);
+};
+const dateCourte = d => dateDe(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+function quand(d) {
+  const k = d - P.day;
+  if (k <= 0) {
+    return 'aujourd’hui';
+  }
+  if (k === 1) {
+    return 'demain';
+  }
+  return `dans ${k} jours`;
+}
+const lundi = d => d - ((dateDe(d).getDay() + 6) % 7);
+const jourSeance = d => P.rythme.jours.includes(dateDe(d).getDay());
+const faiteLe = d => P.log.some(l => l.d === d);
+const faitesLe = d => P.log.filter(l => l.d === d).length;
+const joursAvantExamen = () => Math.max(0, Math.round((EXAMEN - dateDe(P.day)) / 864e5));
+
+// ---------- Parcours d'un chapitre : cours + feuille 1, feuille 2 (J+2), révision (J+7) ----------
+const TYPES = {
+  nouveau: { label: 'Nouveau chapitre', k: 'f1', feuille: 1, star: 1, steps: ['cours', 'feuille', 'resultat', 'corrige', 'bilan'] },
+  f1: { label: 'On refait la feuille 1', k: 'f1', feuille: 1, star: 1, steps: ['rappel', 'feuille', 'resultat', 'corrige', 'bilan'] },
+  f2: { label: 'Feuille 2', k: 'f2', feuille: 2, star: 2, steps: ['feuille', 'resultat', 'corrige', 'bilan'] },
+  rev: { label: 'Révision', k: 'rev', feuille: 1, star: 3, steps: ['rappel', 'feuille', 'resultat', 'corrige', 'bilan'] },
+};
+const STEP_LABEL = { cours: 'Fiche de cours', rappel: 'À retenir', feuille: 'Feuille', resultat: 'Résultat', corrige: 'Corrigé', bilan: 'Bilan' };
+const reussi = v => !!(v && v.ok);
+
+function etape(code) {
+  const x = P.t[code];
+  if (!x) {
+    return null;
+  }
+  if (!x.f1) {
+    return { type: 'nouveau', due: x.cours ?? P.day };
+  }
+  if (!reussi(x.f1)) {
+    return { type: 'f1', due: x.f1.d + 1 };
+  }
+  if (!x.f2) {
+    return { type: 'f2', due: x.f1.d + 2 };
+  }
+  if (!reussi(x.f2)) {
+    return { type: 'f2', due: x.f2.d + 1 };
+  }
+  if (!x.rev) {
+    return { type: 'rev', due: x.f2.d + 7 };
+  }
+  if (!reussi(x.rev)) {
+    return { type: 'rev', due: x.rev.d + 2 };
+  }
+  return null;
+}
+function etoiles(code) {
+  const x = P.t[code] || {};
+  let n = 0;
+  for (const k of ['f1', 'f2', 'rev']) {
+    if (!reussi(x[k])) {
+      break;
+    }
+    n++;
+  }
+  return n;
+}
+function stars(n, { goal = 0, pop = 0, size } = {}) {
+  return `<span class="stars" ${size ? `style="--s:${size}px"` : ''} role="img" aria-label="${n} étoile${n > 1 ? 's' : ''} sur 3">${[1, 2, 3].map(i =>
+    starSvg(i <= n ? `on${i === pop ? ' pop' : ''}` : i === goal ? 'goal' : '')).join('')}</span>`;
+}
+const totalEtoiles = list => list.reduce((s, t) => s + etoiles(t.code), 0);
+// Type de séance pour travailler un chapitre maintenant ; null quand il est acquis
+const typePour = code => (P.t[code] ? etape(code)?.type ?? null : 'nouveau');
+
+// Nouveau chapitre : la matière la plus en retard sur sa part visée (maths et français pèsent 4 fois plus)
+function nouveauTheme() {
+  const POIDS = { maths: 4, francais: 4 };
+  const ouvertes = MATS.filter(m => m.themes.some(t => t.dispo && !P.t[t.code]));
+  const somme = ouvertes.reduce((n, m) => n + (POIDS[m.matiere] || 1), 0);
+  const total = Object.keys(P.t).length + 1;
+  let best = null;
+  let bestRetard = -Infinity;
+  for (const m of ouvertes) {
+    const commences = m.themes.filter(t => P.t[t.code]).length;
+    const retard = (POIDS[m.matiere] || 1) / somme * total - commences;
+    if (retard > bestRetard) {
+      bestRetard = retard;
+      best = m.themes.find(t => t.dispo && !P.t[t.code]).code;
+    }
+  }
+  return best;
+}
+// Séance proposée un jour donné : ce qui est dû le plus tôt, sinon un nouveau chapitre
+function seance(day) {
+  const dues = Object.keys(P.t).map(code => ({ code, ...etape(code) })).filter(e => e.type && e.due <= day).sort((a, b) => a.due - b.due);
+  if (dues.length) {
+    return dues[0];
+  }
+  const code = nouveauTheme();
+  return code ? { code, type: 'nouveau', due: day } : null;
+}
+// Prochain chapitre d'une matière choisie par l'élève
+function proposition(m) {
+  const list = DISPO.filter(t => t.matiere === m);
+  const dues = list.map(t => ({ code: t.code, ...etape(t.code) })).filter(e => e.type).sort((a, b) => a.due - b.due);
+  if (dues.length) {
+    return { code: dues[0].code, type: dues[0].type };
+  }
+  const n = list.find(t => !P.t[t.code]);
+  return n ? { code: n.code, type: 'nouveau' } : null;
+}
+function aFaire() {
+  if (P.cur) {
+    return P.cur.code;
+  }
+  if (faitesLe(P.day) >= PAR_JOUR) {
+    return null;
+  }
+  return seance(P.day)?.code;
+}
+// Le descriptif d'une fiche : les intertitres de son cours
+function textes(html, tag) {
+  const d = document.createElement('div');
+  d.innerHTML = html;
+  return $$(tag, d).map(h => {
+    h.querySelectorAll('.katex-mathml').forEach(x => x.remove());
+    return h.textContent.replace(/\s+/g, ' ').trim();
+  });
+}
+function programme(t) {
+  const parts = textes(t.cours.html, 'h2').map(s => s.replace(/^\d+\.\s*/, ''));
+  return parts.length ? `Au programme : ${parts.map(esc).join(' · ')}` : '';
+}
+// Les étapes d'une séance : le cours ou le rappel, puis chaque exercice de la feuille
+function etapes(s) {
+  const t = byCode[s.code];
+  const T = TYPES[s.type];
+  const f = t.exercices.find(e => e.numero === T.feuille);
+  const out = [];
+  if (s.type === 'nouveau') {
+    out.push(['Lire la fiche de cours', '']);
+  } else if (s.type !== 'f2') {
+    out.push(['Relire l’encadré « À retenir »', '']);
+  }
+  textes(f ? f.html : '', 'h2').forEach(h => {
+    const m = h.match(/^Exercice\s*(\d+)\s*:\s*(.*)$/);
+    out.push(m ? [`Exercice ${m[1]}`, m[2]] : [h, '']);
+  });
+  return out;
+}
+const etapesHtml = s => `<ol class="plan">${etapes(s).map(([a, b], i) => `<li><span>${i + 1}</span><span>${a}${b ? ` · ${esc(b)}` : ''}</span></li>`).join('')}</ol>`;
+function dureeSeance(s) {
+  const t = byCode[s.code];
+  const f = minutes(t.exercices.find(e => e.numero === TYPES[s.type].feuille)?.duree);
+  return f + (s.type === 'nouveau' ? DUREE_COURS : s.type === 'f2' ? 0 : 5);
+}
+
+// ---------- Série et nitros ----------
+// Un jour de séance sans séance terminée prend un nitro ; sans nitro, la série repart de zéro
+function serieEtat() {
+  let n = 0;
+  const pris = {};
+  const jours = {};
+  for (let d = 0; d <= P.day; d++) {
+    const w = lundi(d);
+    if (faiteLe(d)) {
+      n++;
+      jours[d] = 'fait';
+    } else if (d === P.day || !jourSeance(d)) {
+      jours[d] = d === P.day && jourSeance(d) ? 'avenir' : 'repos';
+    } else if ((pris[w] || 0) < NITROS) {
+      pris[w] = (pris[w] || 0) + 1;
+      jours[d] = 'nitro';
+    } else {
+      n = 0;
+      jours[d] = 'rate';
+    }
+  }
+  return { n, restants: Math.max(0, NITROS - (pris[lundi(P.day)] || 0)), jours };
+}
+function semaine7() {
+  const s = serieEtat();
+  const L = lundi(P.day);
+  return [...Array(7).keys()].map(i => {
+    const d = L + i;
+    const etat = d > P.day || d < 0 ? (d >= 0 && jourSeance(d) ? 'avenir' : 'repos') : s.jours[d];
+    const lettre = 'DLMMJVS'[dateDe(d).getDay()];
+    return `<span class="${etat}${d === P.day ? ' auj' : ''}" title="${dateLongue(d)}"><i>${etat === 'nitro' ? ico('nitro') : ''}</i>${lettre}</span>`;
+  }).join('');
+}
+function nitrosHtml() {
+  const s = serieEtat();
+  const icones = [...Array(NITROS).keys()].map(i => ico('nitro', i < s.restants ? '' : 'used')).join('');
+  return `<p class="nitros">${icones}<span><b>${s.restants}</b> nitro${s.restants > 1 ? 's' : ''} sur ${NITROS} cette semaine</span></p>`;
+}
+function carteSerie(titre = 'Ta série', moi = true) {
+  const s = serieEtat();
+  const hier = s.jours[P.day - 1] === 'nitro';
+  return `<div class="card panel serie"><h3 class="h2">${titre}</h3>
+    ${s.n ? `<div class="num"><b>${s.n}</b><span>${s.n > 1 ? 'jours de séance' : 'jour de séance'}<br>d’affilée</span></div>` : `<p class="muted">${moi ? 'Ta série commence avec ta première séance terminée.' : 'La série commence avec la première séance terminée.'}</p>`}
+    <div class="week7">${semaine7()}</div>${nitrosHtml()}
+    ${hier && moi ? '<p class="sauve">Pas de séance hier ? Un nitro t’a fait rattraper : ta série continue.</p>' : ''}
+    <p class="key"><span>● séance faite</span><span>${ico('nitro')} nitro utilisé</span><span>– jour de repos</span></p></div>`;
+}
+
+// ---------- Progression : une séance terminée = un cran, trois crans = un palier ----------
+const crans = () => P.log.length;
+const palierEnCours = () => Math.floor(crans() / CRANS) + 1;
+const coffreAu = n => (P.coffres || []).find(c => c.palier === n);
+function recompense(n) {
+  const c = coffreAu(n);
+  if (c) {
+    return { type: 'coffre', nom: c.libelle, coffre: c };
+  }
+  const k = (n - 1) % 3;
+  const i = Math.floor((n - 1) / 3);
+  if (k === 0) {
+    return { type: 'badge', nom: `Badge ${BADGES[i % BADGES.length]}` };
+  }
+  if (k === 1) {
+    const c2 = CADRES[i % CADRES.length];
+    return { type: 'cadre', nom: c2[1], cadre: c2[0] };
+  }
+  return { type: 'couleur', nom: COULEURS[i % COULEURS.length] };
+}
+// Un coffre s'ouvre dès que son palier est franchi
+function ouvrirCoffres() {
+  const cur = palierEnCours();
+  for (const c of P.coffres || []) {
+    if (!c.ouvert && c.palier < cur) {
+      c.ouvert = P.day;
+    }
+  }
+}
+const gagnees = () => [...Array(palierEnCours() - 1).keys()].map(i => ({ n: i + 1, ...recompense(i + 1) }));
+const cadreDe = k => CADRES.find(c => c[0] === k);
+const cadreStyle = () => (cadreDe(P.profil.cadre) ? `box-shadow:0 0 0 3px ${cadreDe(P.profil.cadre)[2]}` : '');
+// Une barre : les séances du palier en cours et la récompense qui l'attend ; jamais le total
+function barreHtml(k, cur, r, titre, suite = true) {
+  const coffre = r.type === 'coffre';
+  const quoi = coffre ? 'un coffre, ce qu’il contient est une surprise' : `<b>${esc(r.nom)}</b>`;
+  return `<section class="card panel prog" aria-label="${esc(titre)}"><div class="prog-head"><b>${esc(titre)} : palier ${cur}</b><span>${plural(k, 'séance')} sur ${CRANS}</span></div>
+    <div class="pbar" role="progressbar" aria-label="Palier ${cur}" aria-valuemin="0" aria-valuemax="${CRANS}" aria-valuenow="${k}"><i style="width:${(100 * k / CRANS).toFixed(1)}%"></i></div>
+    ${suite ? `<p class="prog-next${coffre ? ' coffre' : ''}">${ico(coffre ? 'coffre' : r.type)}<span>Au palier ${cur} : ${quoi}</span></p>` : ''}</section>`;
+}
+function piste({ titre = 'Ta progression' } = {}) {
+  const cur = palierEnCours();
+  return barreHtml(crans() % CRANS, cur, recompense(cur), titre);
+}
+function carteCoffre(moi = true) {
+  const prochain = (P.coffres || []).filter(c => !c.ouvert).sort((a, b) => a.palier - b.palier)[0];
+  if (!prochain) {
+    return `<div class="mini"><b>Pas de coffre pour l’instant</b><p>${moi ? 'Tes parents peuvent en poser un : une vraie récompense, cachée jusqu’au palier.' : 'Pose un coffre : une vraie récompense, cachée jusqu’au palier.'}</p></div>`;
+  }
+  const n = prochain.palier * CRANS - crans();
+  return `<div class="mini coffre"><b>${ico('coffre')}Prochain coffre : palier ${prochain.palier}</b><p>${moi ? `Encore ${plural(n, 'séance')}. Ce qu’il contient est une surprise.` : `Encore ${plural(n, 'séance')} : « ${esc(prochain.libelle)} ».`}</p></div>`;
+}
+
+// ---------- Feuille à l'écran : les trous, lignes, cadres, cases et cellules vides deviennent des champs ----------
+const CACHE = {};
+function feuille(code, numero) {
+  const key = code + '-' + numero;
+  if (CACHE[key]) {
+    return CACHE[key];
+  }
+  const f = byCode[code].exercices.find(e => e.numero === numero);
+  const d = document.createElement('div');
+  d.innerHTML = f ? f.html : '';
+  const walker = document.createTreeWalker(d, NodeFilter.SHOW_TEXT);
+  const cases = [];
+  while (walker.nextNode()) {
+    if (/[☐□]/.test(walker.currentNode.nodeValue)) {
+      cases.push(walker.currentNode);
+    }
+  }
+  for (const n of cases) {
+    const frag = document.createDocumentFragment();
+    for (const part of n.nodeValue.split(/([☐□])/)) {
+      if (part === '☐' || part === '□') {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'coche';
+        b.setAttribute('aria-pressed', 'false');
+        frag.append(b);
+      } else if (part) {
+        frag.append(document.createTextNode(part));
+      }
+    }
+    n.replaceWith(frag);
+  }
+  const qs = [];
+  const groupes = new Map();
+  let ex = 0;
+  const texte = el => {
+    if (!el) {
+      return '';
+    }
+    const c = el.cloneNode(true);
+    c.querySelectorAll('.katex-mathml, .coche, input, textarea, .trou').forEach(x => x.remove());
+    return c.textContent.replace(/\s+/g, ' ').trim();
+  };
+  const court = s => (s.length > 70 ? s.slice(0, 68) + '…' : s);
+  const nouvelle = (kind, required, label) => {
+    const q = { id: qs.length, kind, required, ex, label: court(label) || `question ${qs.filter(x => x.ex === ex).length + 1}` };
+    qs.push(q);
+    return q;
+  };
+  for (const el of d.querySelectorAll('h2, .trou, .lignes, .cadre, td, .coche')) {
+    if (!d.contains(el)) {
+      continue;
+    }
+    if (el.tagName === 'H2') {
+      ex++;
+      continue;
+    }
+    if (el.tagName === 'TD') {
+      if (!el.closest('tbody') || el.textContent.trim() || el.querySelector('.coche, .trou, .lignes, .cadre')) {
+        continue;
+      }
+      const tr = el.closest('tr');
+      const th = el.closest('table').querySelectorAll('thead th')[[...tr.children].indexOf(el)];
+      const q = nouvelle('case', false, [texte(tr.children[0]), texte(th)].filter(Boolean).join(' · '));
+      el.innerHTML = `<input class="rep" data-q="${q.id}" aria-label="${esc(q.label)}">`;
+      continue;
+    }
+    if (el.classList.contains('coche')) {
+      const g = el.closest('tr, li, p') || el.parentElement;
+      if (!groupes.has(g)) {
+        groupes.set(g, nouvelle('coche', true, g.tagName === 'TR' ? texte(g.children[0]) : texte(g)));
+      }
+      el.dataset.q = groupes.get(g).id;
+      el.setAttribute('aria-label', 'Case à cocher');
+      continue;
+    }
+    if (el.classList.contains('trou')) {
+      const q = nouvelle('trou', true, texte(el.closest('li, p, td')));
+      const i = document.createElement('input');
+      i.className = 'rep';
+      i.dataset.q = q.id;
+      i.setAttribute('aria-label', q.label);
+      el.replaceWith(i);
+      continue;
+    }
+    const cadre = el.classList.contains('cadre');
+    const n = cadre ? parseInt(el.style.getPropertyValue('--n'), 10) || 3 : el.children.length;
+    const q = nouvelle(cadre ? 'calcul' : 'redaction', true, texte(el.previousElementSibling));
+    const ta = document.createElement('textarea');
+    ta.className = 'redac' + (cadre ? ' calc' : '');
+    ta.dataset.q = q.id;
+    ta.style.setProperty('--l', Math.max(2, n));
+    ta.placeholder = cadre ? 'Ton calcul et ta réponse' : 'Ta réponse';
+    ta.setAttribute('aria-label', q.label);
+    el.replaceWith(ta);
+  }
+  return (CACHE[key] = { html: d.innerHTML, qs });
+}
+const rempli = (q, v) => (q.kind === 'coche' ? !!(v && v.length) : !!(v && String(v).trim()));
+const repTexte = (q, v) => {
+  if (!rempli(q, v)) {
+    return '(vide)';
+  }
+  return q.kind === 'coche' ? `case ${v.map(i => i + 1).join(', ')} cochée` : String(v);
+};
+const PAR = q => (q.kind === 'redaction' || q.kind === 'calcul' ? 'IA' : 'règle');
+const INDICE = {
+  trou: 'Relis l’encadré « Méthode » de la fiche, puis refais pas à pas.',
+  case: 'Relis l’encadré « Méthode » de la fiche, puis refais pas à pas.',
+  calcul: 'Écris chaque étape sur une ligne : l’erreur se voit mieux.',
+  redaction: 'Relis l’encadré « À retenir » : ta réponse doit reprendre ses mots clés.',
+  coche: 'Relis les définitions de la fiche de cours.',
+};
+// Correction simulée : la maquette n'a pas les réponses attendues
+function hash(s) {
+  let h = 2166136261;
+  for (const c of s) {
+    h ^= c.charCodeAt(0);
+    h = Math.imul(h, 16777619);
+  }
+  return ((h >>> 0) % 10000) / 10000;
+}
+function corriger(code, numero, qs, rep, essai, avant) {
+  const res = {};
+  const p = { juste: 1, erreurs: 0.5, hasard: essai === 1 ? 0.85 : 0.7 }[P.demo.note];
+  for (const q of qs) {
+    if (avant && avant[q.id] === true) {
+      res[q.id] = true;
+    } else if (!rempli(q, rep[q.id])) {
+      res[q.id] = q.required ? false : null;
+    } else {
+      res[q.id] = hash(`${code}${numero}${q.id}${essai}${P.day}${JSON.stringify(rep[q.id])}`) < p;
+    }
+  }
+  return res;
+}
+const noteDe = res => {
+  const v = Object.values(res).filter(x => x !== null);
+  return v.length ? Math.round(100 * v.filter(Boolean).length / v.length) : 0;
+};
+// Remplit les champs d'une feuille affichée ; mode « corrigé » : lecture seule, juste ou à revoir
+function hydrater(root, F, rep, { res = null, verrou = () => false, onChange = null, indices = false } = {}) {
+  const champs = $$('[data-q]', root);
+  for (const el of champs) {
+    const q = F.qs[+el.dataset.q];
+    const v = rep[q.id];
+    const etat = res ? (res[q.id] === true ? 'ok' : res[q.id] === false ? 'redo' : '') : verrou(q) ? 'ok' : '';
+    if (el.classList.contains('coche')) {
+      const groupe = champs.filter(x => x.classList.contains('coche') && x.dataset.q === el.dataset.q);
+      el.setAttribute('aria-pressed', String(!!(v && v.includes(groupe.indexOf(el)))));
+    } else {
+      el.value = v ?? '';
+    }
+    if (etat) {
+      el.dataset.etat = etat;
+    }
+    if (res || verrou(q)) {
+      if (el.tagName === 'BUTTON') {
+        el.disabled = true;
+      } else {
+        el.readOnly = true;
+      }
+    } else if (onChange) {
+      if (el.classList.contains('coche')) {
+        el.onclick = () => {
+          el.setAttribute('aria-pressed', String(el.getAttribute('aria-pressed') !== 'true'));
+          const groupe = champs.filter(x => x.classList.contains('coche') && x.dataset.q === el.dataset.q);
+          rep[q.id] = groupe.map((b, i) => (b.getAttribute('aria-pressed') === 'true' ? i : -1)).filter(i => i >= 0);
+          onChange();
+        };
+      } else {
+        el.oninput = () => {
+          rep[q.id] = el.value;
+          onChange();
+        };
+      }
+    }
+  }
+  if (!res) {
+    return;
+  }
+  // Une marque par question, après son dernier champ ; un indice par bloc à revoir
+  const vus = new Set();
+  const blocs = new Set();
+  for (const el of [...champs].reverse()) {
+    const q = F.qs[+el.dataset.q];
+    if (vus.has(q.id) || res[q.id] == null) {
+      continue;
+    }
+    vus.add(q.id);
+    const m = document.createElement('span');
+    m.className = 'mark ' + (res[q.id] ? 'ok' : 'redo');
+    m.textContent = res[q.id] ? '✓' : '↻';
+    m.setAttribute('aria-label', res[q.id] ? 'Juste' : 'À revoir');
+    el.after(m);
+    if (indices && !res[q.id]) {
+      const bloc = el.closest('table') || el.closest('li, p') || el;
+      if (!blocs.has(bloc)) {
+        blocs.add(bloc);
+        const p = document.createElement('p');
+        p.className = 'indice';
+        p.innerHTML = `<span>${INDICE[q.kind]} <a href="#" data-cours>Revoir le cours</a></span>`;
+        if (bloc.tagName === 'LI') {
+          bloc.append(p);
+        } else {
+          bloc.after(p);
+        }
+      }
+    }
+  }
+}
+
+// ---------- Outils d'interface ----------
+function go(h) {
+  if (location.hash === h) {
+    route();
+  } else {
+    location.hash = h;
+  }
+}
+function toast(msg) {
+  $$('.toast').forEach(x => x.remove());
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.setAttribute('role', 'status');
+  t.textContent = msg;
+  document.body.append(t);
+  setTimeout(() => t.remove(), 2600);
+}
+function confirmer({ titre, texte, oui, non }, onOui) {
+  const d = $('#dlg');
+  d.innerHTML = `<h2>${titre}</h2><p>${texte}</p><div class="actions"><button class="btn" id="dlg-oui">${oui}</button><button class="btn ghost" id="dlg-non">${non}</button></div>`;
+  $('#dlg-oui', d).onclick = () => {
+    d.close();
+    onOui();
+  };
+  $('#dlg-non', d).onclick = () => d.close();
+  d.showModal();
+}
+function nouvelleSeance(code, type) {
+  if (!P.t[code]) {
+    P.t[code] = { cours: P.day };
+  }
+  P.cur = { code, type, step: TYPES[type].steps[0], essai: 1, rep: {}, essais: [] };
+  save();
+  go('#/seance/' + P.cur.step);
+}
+// Une seule séance à la fois : en lancer une autre demande d'abandonner la première
+function lancer(code, type) {
+  if (P.cur && P.cur.code === code) {
+    go('#/seance/' + P.cur.step);
+    return;
+  }
+  if (P.cur) {
+    confirmer({
+      titre: 'Tu as déjà une séance en cours',
+      texte: `« ${P.cur.code} · ${esc(byCode[P.cur.code].titre)} » n’est pas terminée. Si tu lances celle-ci, l’autre s’arrête : rien n’est perdu, le chapitre reviendra.`,
+      oui: 'Lancer celle-ci', non: 'Garder l’autre',
+    }, () => nouvelleSeance(code, type));
+    return;
+  }
+  nouvelleSeance(code, type);
+}
+const destination = role => (role === 'parent' ? '#/famille' : role === 'invite' ? '#/suivi/leo' : P.profil.bienvenue ? '#/aujourdhui' : '#/bienvenue');
+const roleDe = email => (/papa|maman|parent/i.test(email) ? 'parent' : /mamie|papi|proche/i.test(email) ? 'invite' : 'eleve');
+
+// ---------- En-tête, pied de page, barre de démonstration ----------
+function enTete(zone, tab) {
+  const el = $('#top');
+  const role = zone === 'compte' ? P.role : zone;
+  const lien = (h, t, k, extra = '') => `<a href="${h}" ${tab === k ? 'aria-current="page"' : ''}>${t}${extra}</a>`;
+  if (role === 'seance') {
+    const fin = P.cur?.step === 'bilan';
+    el.innerHTML = `<span class="brand">${LOGO}</span><span class="sp"></span>${fin ? '' : '<a class="btn ghost quit" href="#/aujourdhui">Quitter, je reprendrai plus tard</a>'}`;
+  } else if (role === 'bienvenue') {
+    el.innerHTML = `<span class="brand">${LOGO}</span>`;
+  } else if (role === 'eleve') {
+    const s = serieEtat();
+    el.innerHTML = `<a class="brand" href="#/aujourdhui">${LOGO}</a>
+      <nav class="tabs" aria-label="Menu">${lien('#/aujourdhui', 'Aujourd’hui', 'aujourdhui')}${lien('#/collection', 'Ma collection', 'collection')}</nav>
+      <span class="sp"></span><span class="wallet" role="img" aria-label="Série de ${plural(s.n, 'jour')}, ${plural(s.restants, 'nitro')} cette semaine"><span title="Jours de série">${ico('flamme')}${s.n}</span><span title="Nitros cette semaine">${ico('nitro')}${s.restants}</span></span>
+      <a class="avatar" href="#/reglages" aria-label="Mes réglages" style="${cadreStyle()}">${avatar(P.profil.avatar)}</a>`;
+  } else if (role === 'parent') {
+    const aDonner = (P.coffres || []).filter(c => c.ouvert && !c.donne).length;
+    el.innerHTML = `<a class="brand" href="#/famille">${LOGO}</a>
+      <nav class="tabs" aria-label="Menu">${lien('#/famille', 'Famille', 'famille')}${lien('#/famille/coffres', 'Coffres', 'coffres', aDonner ? `<span class="count" aria-label="${plural(aDonner, 'récompense')} à donner">${aDonner}</span>` : '')}${lien('#/famille/invites', 'Invités', 'invites')}</nav>
+      <span class="sp"></span><a class="who" href="#/compte">Mon compte</a>`;
+  } else if (role === 'invite') {
+    el.innerHTML = `<a class="brand" href="#/suivi/leo">${LOGO}</a><span class="sp"></span><span class="who">Suivi de ${esc(P.profil.prenom)}</span><a class="who" href="#/compte">Mon compte</a>`;
+  } else if (role === 'plan') {
+    el.innerHTML = `<a class="brand" href="#/">${LOGO}</a><span class="sp"></span><span class="who">Maquette</span>`;
+  } else {
+    el.innerHTML = `<a class="brand" href="#/">${LOGO}</a><span class="sp"></span>${P.session ? `<a class="btn ghost" href="${destination(P.role)}">Mon espace</a>` : '<a class="who" href="#/connexion">Se connecter</a><a class="btn ghost" href="#/inscription">Créer mon compte</a>'}`;
+  }
+}
+function piedDePage(zone) {
+  $('#foot').innerHTML = zone === 'seance' ? '' : '<a href="#/mentions-legales">Mentions légales</a><a href="#/confidentialite">Confidentialité</a><a href="#/plan">Plan de la maquette</a>';
+}
+let RESET_ARME = false;
+function barreDemo(chemin) {
+  const bar = $('#demobar');
+  const vu = (h, t, test) => `<a href="${h}" ${test ? 'aria-current="page"' : ''}>${t}</a>`;
+  const surFeuille = chemin === '/seance/feuille';
+  bar.innerHTML = `<summary>${starSvg('')}Maquette : ${dateLongue(P.day).toLowerCase()}</summary><div class="rows">
+    <div class="row"><b>Voir comme</b>${[['', 'Visiteur'], ['eleve', 'Élève'], ['parent', 'Parent'], ['invite', 'Invité']].map(([k, t]) => `<button data-voir="${k}" aria-pressed="${(P.session || '') === k}">${t}</button>`).join('')}${vu('#/plan', 'Toutes les pages', chemin === '/plan')}</div>
+    <div class="row"><b>Le temps</b><button id="d-next">Passer au lendemain</button><button id="d-sim">Simuler deux semaines</button><button id="d-reset">${RESET_ARME ? 'Confirmer la remise à zéro' : 'Tout remettre à zéro'}</button></div>
+    ${surFeuille ? `<div class="row"><b>Feuille</b><button id="d-fill">Remplir pour moi</button></div>` : ''}
+    <div class="row"><b>Correction simulée</b>${[['hasard', 'Comme ça vient'], ['juste', 'Tout juste'], ['erreurs', 'Beaucoup d’erreurs']].map(([k, t]) => `<button data-note="${k}" aria-pressed="${P.demo.note === k}">${t}</button>`).join('')}</div></div>`;
+  $('summary', bar).onclick = () => setTimeout(() => {
+    P.demo.ouverte = bar.open;
+    save();
+  });
+  bar.open = !!P.demo.ouverte;
+  $('#d-next', bar).onclick = () => {
+    P.day++;
+    save();
+    route();
+  };
+  $('#d-sim', bar).onclick = () => {
+    simuler(14);
+    route();
+    toast('Deux semaines simulées');
+  };
+  $('#d-reset', bar).onclick = () => {
+    if (!RESET_ARME) {
+      RESET_ARME = true;
+      barreDemo(chemin);
+      return;
+    }
+    RESET_ARME = false;
+    P = vide();
+    save();
+    go('#/');
+  };
+  $$('[data-voir]', bar).forEach(b => (b.onclick = () => {
+    const k = b.dataset.voir;
+    P.session = k || null;
+    if (k) {
+      P.compte = true;
+      P.role = k;
+    }
+    save();
+    go(k ? destination(k) : '#/');
+  }));
+  $$('[data-note]', bar).forEach(b => (b.onclick = () => {
+    P.demo.note = b.dataset.note;
+    save();
+    barreDemo(chemin);
+  }));
+  const fill = $('#d-fill', bar);
+  if (fill) {
+    fill.onclick = () => {
+      const F = feuille(P.cur.code, TYPES[P.cur.type].feuille);
+      const der = P.cur.essais.at(-1);
+      for (const q of F.qs) {
+        if (!q.required || (der && der.res[q.id] === true) || rempli(q, P.cur.rep[q.id])) {
+          continue;
+        }
+        P.cur.rep[q.id] = q.kind === 'coche' ? [0] : q.kind === 'trou' ? String(10 + q.id) : 'Ma réponse, écrite pour la démonstration.';
+      }
+      save();
+      route();
+    };
+  }
+}
+
+// Démonstration : joue n jours, avec quelques jours sautés pour voir les nitros
+function simuler(n) {
+  P.cur = null;
+  for (let i = 0; i < n; i++) {
+    for (let k = 0; k < PAR_JOUR; k++) {
+      if (Math.random() >= (jourSeance(P.day) ? (k ? 0.65 : 0.85) : 0.1)) {
+        break;
+      }
+      const s = seance(P.day);
+      if (s) {
+        const T = TYPES[s.type];
+        const x = P.t[s.code] || (P.t[s.code] = { cours: P.day });
+        let pct = 55 + Math.round(Math.random() * 45);
+        const essais = [{ pct }];
+        while (pct < SEUIL && essais.length < 3) {
+          pct = Math.min(100, pct + 4 + Math.round(Math.random() * 18));
+          essais.push({ pct });
+        }
+        const rec = { id: P.seq++, d: P.day, code: s.code, type: s.type, k: T.k, feuille: T.feuille, pct, ok: pct >= SEUIL, n: 12, essais };
+        x[T.k] = { pct, ok: rec.ok, d: P.day, log: rec.id };
+        P.log.push(rec);
+        ouvrirCoffres();
+      }
+    }
+    P.day++;
+  }
+  // Un « pas compris » sur le premier chapitre commencé, pour voir la carte du parent
+  const premier = Object.keys(P.t)[0];
+  if (premier && !(P.confusions || []).length) {
+    P.confusions = [{ id: P.seq++, code: premier, ref: `${premier}-c1`, titre: premier === 'M01' ? 'Dans quel ordre calculer ?' : 'Premier encadré du cours', niveau: 2, d: Math.max(0, P.day - 2), vu: false }];
+  }
+  save();
+}
+
+// ---------- Plan des pages de la maquette ----------
+const PLAN = [
+  ['Public', [
+    ['/', 'Présentation'], ['/inscription', 'Inscription de l’élève'], ['/connexion', 'Connexion (lien et code par e-mail)'],
+    ['/connexion/lien/demo', 'Arrivée par le lien'], ['/connexion/lien/expire', 'Lien expiré'], ['/connexion/lien/utilise', 'Lien déjà utilisé'],
+    ['/invitation/parent', 'Invitation d’un parent'], ['/invitation/proche', 'Invitation d’un proche'], ['/invitation/accord', 'Accord d’un parent à l’inscription'], ['/invitation/expire', 'Invitation expirée'],
+    ['/mentions-legales', 'Mentions légales'], ['/confidentialite', 'Confidentialité'], ['/cette-page-n-existe-pas', 'Page introuvable'],
+  ]],
+  ['Élève', [
+    ['/bienvenue', 'Bienvenue (première connexion)'], ['/aujourdhui', 'Aujourd’hui'], ['/aujourdhui/matieres', 'Choisir une matière'],
+    ['/seance', 'Séance : cours ou rappel, feuille, résultat, corrigé, bilan (lancer d’abord une séance)'],
+    ['/collection', 'Ma collection'], ['/chapitre/M01', 'Un chapitre'], ['/chapitre/M01/cours', 'Relire le cours'],
+    ['/reglages', 'Réglages'], ['/reglages/famille', 'Ma famille (inviter un parent ou un proche)'],
+  ]],
+  ['Parent', [
+    ['/famille', 'Tableau de bord et trajectoire'], ['/famille/coffres', 'Coffres'], ['/famille/eleve/leo', 'Détail d’un élève'],
+    ['/famille/invites', 'Invités'],
+  ]],
+  ['Invité et tous les comptes', [['/suivi/leo', 'Suivi en lecture seule'], ['/compte', 'Mon compte']]],
+];
+function vuePlan(el) {
+  el.innerHTML = `<h1 class="h1">Toutes les pages</h1>
+    <p class="lead" style="margin-bottom:26px">La maquette suit le plan du site. Les pages de l’élève, du parent et de l’invité demandent d’être connecté : passe par la connexion, ou choisis un rôle dans la barre « Maquette » en bas à gauche. Pour voir des pages remplies, choisis-y « Simuler deux semaines ».</p>
+    <div class="plangrid">${PLAN.map(([g, items]) => `<div class="card"><h2>${g}</h2><ul class="rows">${items.map(([h, t]) =>
+      `<li><span class="grow"><a href="#${h}">${t}</a><small><code>${h}</code></small></span></li>`).join('')}</ul></div>`).join('')}</div>`;
+}
+
+// ---------- Public ----------
+// La barre d'ouverture : une séance s'ajoute au chargement, une seule fois
+const barreDemo1 = () => barreHtml(1, 6, { type: 'cadre', nom: 'Cadre flamme' }, 'Ta progression');
+function vuePresentation(el) {
+  const N = THEMES.length;
+  el.innerHTML = `<section class="acc-hero"><div>
+      <h1>Tout le programme de 3ème, une séance à la fois.</h1>
+      <p class="lead">${N} chapitres, 8 matières. Deux séances par jour, à ton rythme. Chaque séance terminée fait avancer ta barre : trois séances font un palier, et chaque palier a sa récompense.</p>
+      <div class="actions"><a class="btn big" href="#/inscription">Créer mon compte</a><a class="lnk" href="#/connexion">J’ai déjà un compte</a></div>
+      <p class="gratuit">Gratuit cette année : la saison pilote est ouverte aux élèves de 3ème.</p></div>
+    <div class="acc-demo" aria-hidden="true">${barreDemo1()}
+      <div class="mini coffre"><b>${ico('coffre')}Prochain coffre : palier 8</b><p>Posé par tes parents. Ce qu’il contient est une surprise.</p></div></div></section>
+    <div class="acc">
+    <section class="acc-sec acc-accroche"><h2>Fait pour ceux qui n’aiment pas réviser</h2>
+      <ul><li>Une seule notion par séance.</li><li>Peu de texte, beaucoup d’air.</li><li>Les premiers exercices sont faciles : tu démarres en réussissant.</li>
+        <li>Pas de chrono, pas de classement.</li><li>Chaque séance terminée te fait avancer, même quand tout n’est pas juste.</li></ul></section>
+
+    <section class="acc-sec"><h2>Un chapitre, trois étoiles</h2>
+      <p>Tu reviens sur chaque chapitre au bon moment. C’est ce qui le fait rester, jusqu’à l’examen.</p>
+      <ol class="acc-trois">
+        <li>${starSvg('')}<b>La première</b><span>Tu lis le cours, puis tu fais la feuille 1.</span></li>
+        <li>${starSvg('')}<b>La deuxième</b><span>Deux jours plus tard, la feuille 2, sans regarder le cours.</span></li>
+        <li>${starSvg('')}<b>La troisième</b><span>Une semaine après, une révision. Le chapitre est maîtrisé.</span></li></ol></section>
+
+    <section class="acc-sec acc-coffre"><div><h2 class="h1" style="margin:0">Des coffres, posés par tes parents</h2>
+      <p>Tes parents peuvent cacher une vraie récompense sur un palier à venir. Tu vois le coffre arriver, pas ce qu’il contient. Il s’ouvre quand tu atteins le palier.</p></div>
+      <div class="mini coffre" aria-hidden="true"><b>${ico('coffre')}Prochain coffre : palier 9</b><p>Encore 4 séances. Ce qu’il contient est une surprise.</p></div></section>
+
+    <section class="acc-sec"><h2>Toutes les matières</h2>
+      <p>Dans cette première version, tout y est : les ${N} chapitres du brevet 2027, dans les 8 matières des épreuves écrites. Chaque point est un chapitre.</p>
+      <ul class="acc-prog">${MATS.map(m => `<li data-m="${m.matiere}"><b>${MNOM(m.matiere)}</b><small>${plural(m.themes.length, 'chapitre')}</small><span class="pts">${m.themes.map(x => `<i title="${esc(x.code + ' ' + x.nom)}"></i>`).join('')}</span></li>`).join('')}</ul></section>
+
+    <section class="acc-sec acc-pilote"><h2>La saison pilote</h2>
+      <p>Cette année, le site s’ouvre aux élèves de 3ème, pour l’année 2026-2027. C’est gratuit.</p>
+      <p>D’autres programmes suivront.</p></section>
+
+    <section class="acc-parents"><h2>Et tes parents ?</h2>
+      <p>À l’inscription, on prévient un parent. Il peut suivre tes séances et poser des coffres sur tes paliers. Tes grands-parents aussi peuvent suivre, si tu les invites.</p></section>
+
+    <section class="acc-faq"><h2>Questions</h2>
+      ${[
+        ['C’est gratuit ?', 'Oui, pendant toute la saison pilote, pour l’année de 3ème 2026-2027.'],
+        ['Ça marche sur téléphone ?', 'Oui : téléphone, tablette ou ordinateur. Rien à installer.'],
+        ['Combien de temps par jour ?', 'Deux séances d’environ 20 minutes, à ton rythme. Il n’y a pas de chrono.'],
+        ['Et si je rate un jour ?', 'Tu as deux nitros par semaine : un jour prévu sans séance, un nitro te fait rattraper et ta série continue.'],
+        ['Et après la 3ème ?', 'D’autres programmes suivront.'],
+      ].map(([q, r]) => `<details><summary>${q}</summary><p>${r}</p></details>`).join('')}</section>
+
+    <section class="acc-fin"><h2>Ton premier palier est à trois séances.</h2><a class="btn big" href="#/inscription">Créer mon compte</a></section></div>`;
+  // Une séance de plus sur la barre : le seul mouvement de la page
+  setTimeout(() => {
+    const b = $('.acc-demo .pbar', el);
+    if (b) {
+      b.firstChild.style.width = (100 * 2 / CRANS).toFixed(1) + '%';
+      b.setAttribute('aria-valuenow', 2);
+      $('.acc-demo .prog-head span', el).textContent = '2 séances sur 3';
+    }
+  }, 700);
+}
+
+// Inscription et connexion partagent l'écran « regarde ta boîte mail »
+let CNX = P.cnx || { etape: 'form', email: '', moins15: false, parentEmail: '', prenom: '', depuis: 'connexion' };
+function setCnx(o) {
+  CNX = { ...CNX, ...o };
+  P.cnx = CNX;
+  save();
+}
+function mailEnvoye(el) {
+  const attente = CNX.moins15 && CNX.depuis === 'inscription';
+  el.innerHTML = `<div class="solo"><div class="card mail"><span class="env">✉️</span>
+      <h1 class="h1">Regarde ta boîte mail</h1>
+      <p class="muted">On a envoyé un lien à <b>${esc(CNX.email)}</b>. Il marche pendant 15 minutes, une seule fois.</p>
+      ${attente ? `<p class="muted">On a aussi écrit à ton parent (<b>${esc(CNX.parentEmail)}</b>) pour le prévenir.</p>` : ''}
+      <hr class="sep">
+      <label class="champ"><span>Le mail est sur un autre appareil ? Tape le code</span><input class="code" id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="······"></label>
+      <div class="actions"><button class="btn" id="cnx" disabled>Me connecter</button><button class="lnkbtn" id="renvoi">Renvoyer le lien</button></div>
+      <p class="demo-note"><b>Démo</b><a href="#/connexion/lien/demo">Ouvrir le lien du mail</a>${attente ? '<a href="#/invitation/accord">Voir le mail du parent</a>' : ''}<span>Le code : n’importe quels 6 chiffres.</span></p></div></div>`;
+  const code = $('#code', el);
+  code.oninput = () => {
+    code.value = code.value.replace(/\D/g, '');
+    $('#cnx', el).disabled = code.value.length !== 6;
+  };
+  $('#cnx', el).onclick = () => connecte();
+  $('#renvoi', el).onclick = () => toast('Nouveau lien envoyé');
+}
+function connecte() {
+  P.compte = true;
+  P.session = P.role;
+  setCnx({ etape: 'form' });
+  go(destination(P.role));
+}
+function vueInscription(el) {
+  if (CNX.depuis === 'inscription' && CNX.etape === 'mail') {
+    mailEnvoye(el);
+    return;
+  }
+  el.innerHTML = `<div class="solo"><h1 class="h1">Créer mon compte</h1><p class="lead" style="margin-bottom:22px">Pas de mot de passe : on t’envoie un lien par e-mail.</p>
+    <form class="card form-card" id="f" novalidate>
+      <label class="champ"><span>Ton prénom</span><input name="prenom" autocomplete="given-name" required></label>
+      <label class="champ"><span>Ton adresse e-mail</span><input name="email" type="email" autocomplete="email" required><small>Celle que tu consultes souvent : tu y recevras tes liens de connexion.</small></label>
+      <div class="champ"><span>Ton programme</span><p class="pill">3ème, 2026-2027</p></div>
+      <label class="champ"><span>L’adresse e-mail d’un parent</span><input name="parent" type="email"><small>On lui écrit pour le prévenir. Il pourra suivre tes séances et tes étoiles.</small></label>
+      <label class="coche-ligne"><input type="checkbox" name="lu"><span>J’ai lu <button type="button" class="lien-texte" id="donnees">ce qu’on fait de mes données</button>.</span></label>
+      <button class="btn" id="go" disabled>Recevoir mon lien</button></form>
+    <p class="muted" style="margin-top:18px">Déjà un compte ? <a class="lnk" href="#/connexion">Se connecter</a></p></div>`;
+  const f = $('#f', el);
+  $('#donnees', el).onclick = fenetreDonnees;
+  const maj = () => {
+    const okEmail = v => /\S+@\S+\.\S+/.test(v);
+    $('#go', el).disabled = !(f.prenom.value.trim() && okEmail(f.email.value) && okEmail(f.parent.value) && f.lu.checked);
+  };
+  f.oninput = maj;
+  f.onchange = maj;
+  f.onsubmit = e => {
+    e.preventDefault();
+    const o = { etape: 'mail', depuis: 'inscription', email: f.email.value, prenom: f.prenom.value.trim(), moins15: true, parentEmail: f.parent.value };
+    // Nouveau compte : la maquette repart de zéro
+    P = vide();
+    P.compte = true;
+    setCnx(o);
+    P.profil = { prenom: CNX.prenom, email: CNX.email, avatar: 'fusee', bienvenue: false };
+    P.famille = CNX.moins15 ? [{ id: 1, nom: '', email: CNX.parentEmail, role: 'parent', statut: 'attente', d: 0, accord: true }] : [];
+    P.role = 'eleve';
+    save();
+    route();
+  };
+}
+function vueConnexion(el) {
+  if (CNX.depuis === 'connexion' && CNX.etape === 'mail') {
+    mailEnvoye(el);
+    return;
+  }
+  el.innerHTML = `<div class="solo"><h1 class="h1">Se connecter</h1><p class="lead" style="margin-bottom:22px">Donne ton adresse : on t’envoie un lien pour entrer. Pas de mot de passe à retenir.</p>
+    <form class="card form-card" id="f" novalidate>
+      <label class="champ"><span>Adresse e-mail</span><input name="email" type="email" autocomplete="email" value=""></label>
+      <button class="btn" id="go" disabled>Recevoir mon lien</button>
+      <p class="demo-note"><b>Démo</b><span>Une adresse avec « papa » ouvre l’espace parent, avec « mamie » l’espace invité, sinon l’espace élève. Si tu n’as pas encore créé de compte, tu entres dans celui de Léo.</span></p></form>
+    <p class="muted" style="margin-top:18px">Pas encore de compte ? <a class="lnk" href="#/inscription">Créer mon compte</a></p></div>`;
+  const f = $('#f', el);
+  f.oninput = () => ($('#go', el).disabled = !/\S+@\S+\.\S+/.test(f.email.value));
+  f.onsubmit = e => {
+    e.preventDefault();
+    P.role = roleDe(f.email.value);
+    setCnx({ etape: 'mail', depuis: 'connexion', email: f.email.value, moins15: false });
+    route();
+  };
+}
+function vueLien(el, jeton) {
+  if (jeton === 'expire' || jeton === 'utilise') {
+    el.innerHTML = `<div class="solo"><div class="card center"><span class="big-icon">⌛</span>
+      <h1 class="h1">${jeton === 'expire' ? 'Ce lien a expiré' : 'Ce lien a déjà servi'}</h1>
+      <p class="muted">${jeton === 'expire' ? 'Un lien de connexion marche 15 minutes. Demande-en un nouveau, ça prend une seconde.' : 'Chaque lien ne marche qu’une fois. Tu es peut-être déjà connecté sur un autre appareil.'}</p>
+      <a class="btn" href="#/connexion">Recevoir un nouveau lien</a></div></div>`;
+    return;
+  }
+  el.innerHTML = `<div class="solo"><div class="card center"><span class="big-icon">✨</span>
+    <h1 class="h1">C’est bon, tu es connecté</h1>
+    <p class="muted">Tu le resteras sur cet appareil : pas besoin de recommencer demain.</p>
+    <a class="btn big" href="#" id="go">Continuer</a></div></div>`;
+  $('#go', el).onclick = e => {
+    e.preventDefault();
+    connecte();
+  };
+}
+function vueInvitation(el, jeton) {
+  const prenom = esc(P.profil.prenom);
+  if (jeton === 'expire') {
+    el.innerHTML = `<div class="solo"><div class="card center"><span class="big-icon">⌛</span><h1 class="h1">Cette invitation a expiré</h1>
+      <p class="muted">Les invitations restent valables 7 jours. Demande à ${prenom} de t’en renvoyer une depuis ses réglages.</p></div></div>`;
+    return;
+  }
+  const V = {
+    parent: { titre: `${prenom} t’invite à suivre ses révisions`, role: 'parent', voit: ['ses séances, ses étoiles et sa série', 'ses réponses et les corrections'], peut: [] },
+    proche: { titre: `${prenom} t’invite à voir ses progrès`, role: 'invite', voit: ['ses étoiles et sa série', 'les séances de la semaine'], peut: [], pas: 'Tu ne verras pas ses réponses.' },
+    accord: { titre: `${prenom} s’est inscrit pour réviser sa 3ème`, role: 'parent', voit: ['ses séances, ses étoiles et sa série', 'ses réponses et les corrections'], peut: [], accord: true },
+  }[jeton] || null;
+  if (!V) {
+    vue404(el);
+    return;
+  }
+  el.innerHTML = `<div class="solo"><div class="card"><span class="big-icon">${avatar(P.profil.avatar)}</span>
+    <h1 class="h1">${V.titre}</h1>
+    ${V.accord ? `<p class="muted">${prenom} t’a indiqué comme parent. Son compte est déjà ouvert : confirme que tu es d’accord, et suis ses révisions. <a class="lnk" href="#/confidentialite">Ce qu’on fait de ses données</a>.</p>` : ''}
+    <div><p><b>Tu verras</b></p><ul class="muted">${V.voit.map(x => `<li>${x}</li>`).join('')}</ul>${V.pas ? `<p class="muted">${V.pas}</p>` : ''}</div>
+    ${V.peut.length ? `<div><p><b>Tu pourras</b></p><ul class="muted">${V.peut.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+    <button class="btn big" id="ok">${V.accord ? 'Je suis d’accord' : 'Accepter l’invitation'}</button>${V.accord ? '<button class="lnkbtn" id="non">Je ne suis pas d’accord : supprimer son compte</button>' : ''}
+    <p class="muted small">Pas de mot de passe : ce lien te connecte. La prochaine fois, un lien par e-mail suffira.</p></div></div>`;
+  $('#ok', el).onclick = () => {
+    const f = P.famille.find(x => (V.role === 'parent' ? x.role === 'parent' : x.role === 'proche'));
+    if (f) {
+      f.statut = 'acceptee';
+      f.nom = f.nom || (V.role === 'parent' ? 'Papa' : 'Mamie');
+    } else {
+      P.famille.push({ id: P.seq++, nom: V.role === 'parent' ? 'Papa' : 'Mamie', email: V.role === 'parent' ? 'papa@exemple.fr' : 'mamie@exemple.fr', role: V.role === 'parent' ? 'parent' : 'proche', statut: 'acceptee', d: P.day });
+    }
+    P.role = V.role;
+    P.session = V.role;
+    P.compte = true;
+    save();
+    go(V.role === 'parent' ? '#/famille' : '#/suivi/leo');
+  };
+  const non = $('#non', el);
+  if (non) {
+    non.onclick = () => confirmer({ titre: `Supprimer le compte de ${prenom} ?`, texte: 'Ses séances et ses étoiles seront effacées. Il pourra se réinscrire avec ton accord.', oui: 'Supprimer son compte', non: 'Annuler' }, () => {
+      toast('Compte supprimé (démo : rien n’est effacé)');
+      go('#/');
+    });
+  }
+}
+function vueMentions(el) {
+  el.innerHTML = `<div class="texte"><h1 class="h1">Mentions légales</h1>
+    <h2>Éditeur</h2><p>Site édité par <mark>nom de l’éditeur</mark>, <mark>adresse</mark>. Contact : <mark>adresse e-mail</mark>.</p>
+    <h2>Directeur de la publication</h2><p><mark>nom</mark>.</p>
+    <h2>Hébergement</h2><p><mark>hébergeur, adresse</mark>. Les données sont hébergées dans l’Union européenne.</p>
+    <h2>Contenus</h2><p>Les fiches de cours et d’exercices sont écrites pour ce site. Les programmes suivis sont ceux du cycle 4 de l’Éducation nationale.</p></div>`;
+}
+const TEXTE_DONNEES = `<h1 class="h1">Tes données</h1>
+    <p>En bref : on garde le minimum pour que tu puisses réviser et que tes parents puissent suivre, si tu les invites. Pas de publicité, rien n’est vendu.</p>
+    <h2>Ce qu’on garde</h2><ul><li>Ton prénom et ton adresse e-mail.</li><li>Tes séances : dates, réponses aux feuilles, notes, étoiles.</li><li>Les adresses des personnes que tu invites.</li><li>Les appareils sur lesquels tu es connecté.</li></ul>
+    <h2>Qui les voit</h2><ul><li>Toi.</li><li>Un parent que tu as invité : tes séances, tes réponses, les corrections.</li><li>Un proche que tu as invité : tes étoiles et ta série, pas tes réponses.</li></ul>
+    <h2>La correction par IA</h2><p>Les réponses rédigées sont envoyées à un service d’intelligence artificielle pour être corrigées : <mark>nom du service</mark>. On n’envoie que la réponse et la question, jamais ton nom ni ton adresse.</p>
+    <h2>Ton parent est prévenu</h2><p>À ton inscription, le parent que tu indiques reçoit un e-mail. Il peut confirmer son accord et suivre tes révisions, ou demander la suppression de ton compte.</p>
+    <h2>Combien de temps</h2><p>Tant que ton compte existe. Sans connexion pendant <mark>durée</mark>, il est supprimé, après un e-mail pour te prévenir.</p>
+    <h2>Tes droits</h2><p>Tu peux tout voir et tout supprimer depuis <a class="lnk" href="#/compte">Mon compte</a>. Pour une question : <mark>adresse e-mail</mark>.</p>`;
+function vueConfidentialite(el) {
+  el.innerHTML = `<div class="texte">${TEXTE_DONNEES}</div>`;
+}
+// Même texte dans une fenêtre, pour ne pas quitter un formulaire en cours
+function fenetreDonnees() {
+  const d = $('#dlg');
+  d.className = 'long';
+  d.innerHTML = `<div class="texte">${TEXTE_DONNEES.replace('<h1 class="h1">', '<h1 class="h1" style="font-size:var(--t-l)" tabindex="-1" autofocus>')}</div><div class="actions" style="margin-top:22px"><button class="btn" id="dlg-ok">J’ai compris</button></div>`;
+  // Dans la fenêtre, le lien vers « Mon compte » ferait aussi quitter le formulaire
+  $$('a', d).forEach(a => a.replaceWith(document.createTextNode(a.textContent)));
+  $('#dlg-ok', d).onclick = () => d.close();
+  d.onclose = () => (d.className = '');
+  d.showModal();
+}
+function vue404(el) {
+  const retour = P.role === 'parent' ? '#/famille' : P.role === 'invite' ? '#/suivi/leo' : '#/';
+  el.innerHTML = `<div class="solo"><div class="card center"><span class="big-icon">☄️</span><h1 class="h1">Cette page n’existe pas</h1>
+    <p class="muted">Elle est peut-être partie avec une étoile filante.</p><a class="btn" href="${retour}">Retour à l’accueil</a></div></div>`;
+}
+
+// ---------- Élève ----------
+let BV = 0;
+function vueBienvenue(el) {
+  const p = P.profil;
+  const pas = `<div class="dots" aria-label="Étape ${BV + 1} sur 2">${[0, 1].map(i => `<i class="${i <= BV ? 'on' : ''}"></i>`).join('')}</div>`;
+  let corps;
+  if (BV === 0) {
+    corps = `<h1 class="h1">Salut ${esc(p.prenom)} ! Choisis ton avatar</h1>
+      <div class="avatars">${AVATARS.map(([k, e]) => `<button data-a="${k}" aria-pressed="${p.avatar === k}" aria-label="${k}">${e}</button>`).join('')}</div>
+      <button class="btn big" id="next">Suivant</button>`;
+  } else if (BV === 1) {
+    corps = `<h1 class="h1">Quels jours veux-tu réviser ?</h1>
+      <p class="muted">Ces jours-là, deux séances d’environ 20 minutes. Les autres jours sont des jours de repos : ta série ne bouge pas.</p>
+      <div class="pills">${SEMAINE.map(j => `<button data-j="${j}" aria-pressed="${P.rythme.jours.includes(j)}">${JOUR_NOM[j]}</button>`).join('')}</div>
+      <p class="muted">Si tu rates un jour prévu, un nitro te fait rattraper : tu en as ${NITROS} par semaine.</p>
+      <button class="btn big" id="next" ${P.rythme.jours.length ? '' : 'disabled'}>C’est parti</button>`;
+  }
+  el.innerHTML = `<div class="solo"><div class="card">${pas}${corps}</div></div>`;
+  $$('[data-a]', el).forEach(b => (b.onclick = () => {
+    p.avatar = b.dataset.a;
+    save();
+    vueBienvenue(el);
+  }));
+  $$('[data-j]', el).forEach(b => (b.onclick = () => {
+    const j = +b.dataset.j;
+    P.rythme.jours = P.rythme.jours.includes(j) ? P.rythme.jours.filter(x => x !== j) : [...P.rythme.jours, j];
+    save();
+    vueBienvenue(el);
+  }));
+  const fini = () => {
+    p.bienvenue = true;
+    BV = 0;
+    save();
+    go('#/aujourdhui');
+  };
+  $('#next', el).onclick = () => {
+    if (BV < 1) {
+      BV++;
+      vueBienvenue(el);
+      return;
+    }
+    fini();
+  };
+}
+
+// La séance du jour, sur la carte blanche : le seul bouton violet de l'écran
+function carteDefi(s, { encours = false, tag = 'Séance du jour', autre = true } = {}) {
+  const t = byCode[s.code];
+  const T = TYPES[s.type];
+  return `<article class="quest" data-m="${t.matiere}"><span class="qtag">${encours ? 'Séance en cours' : tag}</span><span class="qsub">${MNOM(t.matiere)}, ${T.label.toLowerCase()}</span>
+    <h2>${titreCode(t)}</h2>${stars(etoiles(s.code), { goal: T.star, size: 26 })}
+    <p>${encours ? `Tu en étais à l’étape « ${STEP_LABEL[P.cur.step]} ». Tout ce que tu as fait est gardé.` : programme(t)}</p>
+    ${etapesHtml(s)}
+    <div class="quest-foot"><button class="btn" id="go">${encours ? 'Reprendre la séance' : 'Lancer la séance'}</button></div>
+    <p class="qsmall">Environ ${dureeSeance(s)} min, à ton rythme.${autre && !encours ? ' <a href="#/aujourdhui/matieres">Plutôt une autre matière ?</a>' : ''}</p></article>`;
+}
+function vueAujourdhui(el) {
+  if (!P.profil.bienvenue) {
+    location.replace('#/bienvenue');
+    return;
+  }
+  if (P.cur && P.cur.step === 'bilan') {
+    P.cur = null;
+    save();
+  }
+  const n = faitesLe(P.day);
+  const fait = n >= PAR_JOUR;
+  const s = P.cur ? { code: P.cur.code, type: P.cur.type } : fait ? null : seance(P.day);
+  const prenom = esc(P.profil.prenom);
+  let main;
+  if (s) {
+    main = carteDefi(s, { encours: !!P.cur, tag: `Séance ${Math.min(n + 1, PAR_JOUR)} sur ${PAR_JOUR} aujourd’hui` });
+  } else if (fait) {
+    const l = P.log.filter(x => x.d === P.day).at(-1);
+    const t = byCode[l.code];
+    main = `<div class="card done" data-m="${t.matiere}">${stars(etoiles(l.code), { size: 34 })}<h2>Tes deux séances sont faites</h2>
+      <p class="muted">Dernière : ${titreCode(t)}, ${l.pct} %. ${l.ok ? 'Une étoile de plus dans ta collection.' : 'La feuille reviendra, l’étoile t’attend.'}</p>
+      <p class="muted" style="margin-top:14px">Tu peux t’arrêter là pour aujourd’hui.</p>
+      <p style="margin-top:22px"><a class="btn ghost" href="#/aujourdhui/matieres">Faire une autre séance</a></p></div>`;
+  } else {
+    main = '<div class="card done"><h2>Tous les chapitres disponibles sont acquis</h2><p class="muted">De nouvelles fiches arrivent bientôt.</p></div>';
+  }
+  const titre = fait && !P.cur ? `Bien joué, ${prenom}` : n && !P.cur ? `Bien joué, ${prenom}. Encore une séance` : `Salut ${prenom}, voici ta séance`;
+  el.innerHTML = `<p class="date">${dateLongue(P.day)}</p><h1 class="h1">${titre}</h1>
+    ${piste()}
+    <div class="cols">${main}<div class="stack">${carteSerie()}${carteCoffre()}</div></div>`;
+  const g = $('#go', el);
+  if (g) {
+    g.onclick = () => lancer(s.code, s.type);
+  }
+}
+
+let MAT_SEL = null;
+function vueMatieres(el) {
+  const prop = P.cur || faitesLe(P.day) >= PAR_JOUR ? null : seance(P.day);
+  const rows = AVEC.map(m => {
+    const d = m.themes.filter(t => t.dispo);
+    const cartes = d.filter(t => P.t[t.code]).length;
+    const fin = !proposition(m.matiere);
+    return `<button data-k="${m.matiere}" data-m="${m.matiere}" aria-pressed="${MAT_SEL === m.matiere}"><i class="dot"></i>
+      <span><b>${MNOM(m.matiere)}</b><small>${cartes ? `${plural(cartes, 'carte')} dans ta collection` : 'Pas encore commencée'}${fin ? ' · tout est acquis' : ''}</small></span>
+      <span class="tagp">${prop && byCode[prop.code].matiere === m.matiere ? 'proposée aujourd’hui' : ''}</span></button>`;
+  }).join('');
+  let droite;
+  const p = MAT_SEL && proposition(MAT_SEL);
+  if (!MAT_SEL) {
+    droite = '<div class="card panel"><h3 class="h2">Choisis une matière</h3><p class="muted">On te propose le prochain chapitre de cette matière : celui qui revient en premier s’il y en a un, sinon un nouveau.</p></div>';
+  } else if (!p) {
+    droite = `<div class="card done" data-m="${MAT_SEL}"><h2>Tout est acquis en ${MNOM(MAT_SEL)}</h2><p class="muted">Les chapitres reviendront pour une révision. Choisis une autre matière.</p></div>`;
+  } else {
+    const autres = DISPO.filter(x => x.matiere === MAT_SEL && x.code !== p.code);
+    droite = carteDefi(p, { tag: 'Proposé', autre: false }) + (autres.length ? `<details class="aslist"><summary>Un autre chapitre de ${MNOM(MAT_SEL)}</summary><ul>
+      ${autres.map(x => `<li><a href="#/chapitre/${x.code}" data-m="${x.matiere}"><span class="code">${x.code}</span><span>${esc(x.titre)}</span>${stars(etoiles(x.code), { size: 16 })}</a></li>`).join('')}</ul></details>` : '');
+  }
+  el.innerHTML = `<a class="back" href="#/aujourdhui">Aujourd’hui</a><h1 class="h1">Quelle matière ?</h1>
+    <div class="cols"><div class="mlist">${rows}</div><div class="stack">${droite}</div></div>`;
+  $$('.mlist button', el).forEach(b => (b.onclick = () => {
+    MAT_SEL = b.dataset.k;
+    vueMatieres(el);
+  }));
+  const g = $('#go', el);
+  if (g) {
+    g.onclick = () => lancer(p.code, p.type);
+  }
+}
+
+// ---------- Séance (tunnel) ----------
+function sections(html, tag) {
+  const d = document.createElement('div');
+  d.innerHTML = html;
+  const out = [];
+  for (const node of [...d.childNodes]) {
+    if (node.nodeName === tag) {
+      out.push({ titre: node.textContent.trim(), html: '' });
+    } else if (out.length) {
+      out.at(-1).html += node.outerHTML ?? node.textContent;
+    }
+  }
+  return out;
+}
+function terminer() {
+  const s = P.cur;
+  const T = TYPES[s.type];
+  const e = s.essais.at(-1);
+  const rec = { id: P.seq++, d: P.day, code: s.code, type: s.type, k: T.k, feuille: T.feuille, pct: e.pct, ok: e.pct >= SEUIL, n: Object.values(e.res).filter(x => x !== null).length, essais: s.essais };
+  const x = P.t[s.code] || (P.t[s.code] = { cours: P.day });
+  x[T.k] = { pct: rec.pct, ok: rec.ok, d: P.day, log: rec.id };
+  P.log.push(rec);
+  s.log = rec.id;
+  ouvrirCoffres();
+}
+// « Explique-moi comme si j'avais 5 ans » : dans le site, chaque explication est écrite à l'avance dans la fiche,
+// juste après l'encadré qu'elle explique, à deux niveaux. M01 reprend les textes de l'écran voté (features.html).
+const EXPLICATIONS = {
+  M01: [
+    ['Un calcul, c’est comme une recette : on ne met pas le gâteau au four avant d’avoir mélangé. Il y a un ordre.<br>Les parenthèses sont des petites boîtes : on les ouvre en premier. Ensuite les × et ÷, qui sont « plus forts ». Les + et − passent en dernier.<br><br>20 − 4 × (2 + 3) :<br>① la boîte : 2 + 3 = 5, il reste 20 − 4 × 5<br>② le × : 4 × 5 = 20, il reste 20 − 20<br>③ le − : 20 − 20 = 0',
+      'Une seule phrase à retenir : <b>d’abord les boîtes, ensuite les ×, à la fin les +</b>.'],
+    ['Pense à de l’argent. Un nombre positif, c’est de l’argent que tu as. Un nombre négatif, c’est de l’argent que tu dois.<br><br>(−3) + (−5) : tu dois 3 €, puis tu dois encore 5 €. En tout, tu dois 8 € : −8.<br>(−7) + 4 : tu dois 7 €, tu en rembourses 4. Tu dois encore 3 € : −3.',
+      'Moins, c’est « je dois ». Plus, c’est « j’ai ». Je fais le compte de ce qu’il me reste.'],
+    ['Imagine que le signe « − » veut dire « fais demi-tour ».<br>Un seul demi-tour : tu regardes derrière toi, c’est négatif.<br>Deux demi-tours : tu regardes de nouveau devant, c’est positif.<br><br>(−4) × (−5) : deux « − », deux demi-tours, donc positif : 20.<br>(−12) ÷ 3 : un seul « − », donc négatif : −4.',
+      'Je compte les « − ». Un nombre pair de « − » : positif. Un nombre impair : négatif.'],
+    ['Enlever une dette, c’est comme recevoir de l’argent.<br>3 − (−5) : tu as 3 €, et on efface une dette de 5 €. Tu te retrouves avec 8 €.'],
+    ['Le × est prioritaire, comme une ambulance : même s’il arrive après le +, il passe devant.<br>2 + 3 × 4 : d’abord 3 × 4 = 12, puis 2 + 12 = 14.'],
+  ],
+};
+const NIVEAU = ['', 'Dit autrement', 'Encore plus simple'];
+// Une bulle de dialogue : l'ampoule est déjà celle des encadrés « Astuce » et des indices
+const BULLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 20.5l1.4-5A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>';
+// Les explications d'un encadré ; « À retenir » n'en a pas, il résume déjà la fiche
+function explicationsDe(t, i, box) {
+  if (box.classList.contains('retenir')) {
+    return null;
+  }
+  const ecrites = EXPLICATIONS[t.code];
+  if (ecrites) {
+    return ecrites[i] || null;
+  }
+  return ['<p>Ici, l’explication écrite pour cet encadré, avec des mots simples et un exemple de tous les jours.</p><p class="simule">Exemple simulé dans la maquette.</p>',
+    '<p>Ici, la même idée en une phrase.</p><p class="simule">Exemple simulé dans la maquette.</p>'];
+}
+// Ajoute le bouton sur chaque encadré du cours affiché dans root
+function brancherEncadres(root, t) {
+  if (!root) {
+    return;
+  }
+  $$('.box', root).forEach((box, i) => {
+    const textes = explicationsDe(t, i, box);
+    if (!textes) {
+      return;
+    }
+    const ref = `${t.code}-c${i + 1}`;
+    const titre = box.querySelector('.box-title')?.textContent.trim() || '';
+    const b = document.createElement('button');
+    b.className = 'eli-btn';
+    b.type = 'button';
+    b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-label', 'Explique-moi comme si j’avais 5 ans');
+    b.title = 'Explique-moi comme si j’avais 5 ans';
+    b.innerHTML = BULLE;
+    box.prepend(b);
+    let zone = null;
+    let niveau = 0;
+    const fermer = () => {
+      zone?.remove();
+      zone = null;
+      niveau = 0;
+      b.setAttribute('aria-expanded', 'false');
+    };
+    const montrer = () => {
+      zone = zone || document.createElement('div');
+      zone.className = 'eli-box';
+      zone.setAttribute('aria-live', 'polite');
+      zone.innerHTML = `<div class="qui">${BULLE}${NIVEAU[niveau]}</div>${textes[niveau - 1].startsWith('<p') ? textes[niveau - 1] : `<p>${textes[niveau - 1]}</p>`}
+        <div class="eli-acts"><button data-act="ok">J’ai compris</button>${textes[niveau] ? '<button data-act="plus">Encore plus simple</button>' : ''}<button data-act="non">Toujours pas compris</button></div>`;
+      box.after(zone);
+      b.setAttribute('aria-expanded', 'true');
+      $('[data-act="ok"]', zone).onclick = () => {
+        fermer();
+        toast('Super !');
+      };
+      const plus = $('[data-act="plus"]', zone);
+      if (plus) {
+        plus.onclick = () => {
+          niveau++;
+          montrer();
+        };
+      }
+      $('[data-act="non"]', zone).onclick = () => {
+        signalerPasCompris(t, ref, titre, niveau);
+        fermer();
+        toast('Noté : ton parent verra que ce point est à reprendre ensemble.');
+      };
+    };
+    b.onclick = () => {
+      if (zone) {
+        fermer();
+        return;
+      }
+      niveau = 1;
+      montrer();
+    };
+  });
+}
+// Un même encadré signalé deux fois avant d'être vu par le parent : on met à jour la date
+function signalerPasCompris(t, ref, titre, niveau) {
+  P.confusions = P.confusions || [];
+  const deja = P.confusions.find(c => c.ref === ref && !c.vu);
+  if (deja) {
+    deja.d = P.day;
+    deja.niveau = Math.max(deja.niveau, niveau);
+  } else {
+    P.confusions.push({ id: P.seq++, code: t.code, ref, titre, niveau, d: P.day, vu: false });
+  }
+  save();
+}
+function vueSeance(el, stepUrl) {
+  const s = P.cur;
+  if (!s) {
+    location.replace('#/aujourdhui');
+    return;
+  }
+  if (stepUrl !== s.step) {
+    history.replaceState(null, '', '#/seance/' + s.step);
+  }
+  const t = byCode[s.code];
+  const T = TYPES[s.type];
+  const idx = T.steps.indexOf(s.step);
+  const stepper = `<div class="stepper">${T.steps.map((x, i) => `<span class="${i === idx ? 'on' : i < idx ? 'past' : ''}"><i>${i < idx ? '✓' : i + 1}</i>${STEP_LABEL[x]}</span>`).join('')}</div>`;
+  const papier = (type, body, cls = '') => `<article class="paper"><div class="shead"><span class="tag">${MNOM(t.matiere)}</span><h1>${titreCode(t)}</h1><div class="meta">${type}</div></div><div class="fiche ${cls}">${body}</div></article>`;
+  const calme = '<div class="calm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-4 6-4 9 0s6 4 9 0"/></svg><span>Pas de chrono : prends le temps qu’il te faut.</span></div>';
+  const coursPli = `<details class="corr" id="pli"><summary>Revoir la fiche de cours</summary><div class="paper"><div class="fiche">${t.cours.html}</div></div></details>`;
+  const aller = step => {
+    s.step = step;
+    save();
+    go('#/seance/' + step);
+  };
+  const F = feuille(s.code, T.feuille);
+  const der = s.essais.at(-1);
+
+  if (s.step === 'cours' || s.step === 'rappel') {
+    let corps = t.cours.html;
+    let titre = 'Fiche de cours';
+    if (s.step === 'rappel') {
+      const d = document.createElement('div');
+      d.innerHTML = t.cours.html;
+      const boxes = $$('.box.retenir', d);
+      corps = (boxes.length ? boxes : $$('.box', d).slice(0, 2)).map(b => b.outerHTML).join('');
+      titre = 'Rappel : à retenir';
+    }
+    el.innerHTML = stepper + `<div class="reader" data-m="${t.matiere}"><div class="stack">${papier(titre, corps)}${s.step === 'rappel' ? coursPli : ''}</div>
+      <aside class="side"><div class="card panel"><h3>${s.step === 'cours' ? 'Lis la fiche de cours' : 'Avant la feuille'}</h3>
+        <p>${s.step === 'cours' ? 'Les encadrés « À retenir » sont l’essentiel. Un encadré pas clair ? Appuie sur la bulle : on te le réexplique avec des mots simples.' : 'Relis ces encadrés, puis fais la feuille sans regarder le cours.'}</p>${calme}
+        <button class="btn" id="next">${s.step === 'cours' ? 'J’ai lu, à la feuille' : 'C’est bon, à la feuille'}</button></div></aside></div>`;
+    $('#next', el).onclick = () => aller('feuille');
+    brancherEncadres($('.paper .fiche', el), t);
+    return;
+  }
+
+  if (s.step === 'feuille') {
+    const editable = q => s.essai === 1 || der.res[q.id] !== true;
+    const aRemplir = F.qs.filter(q => q.required && editable(q));
+    el.innerHTML = stepper + `<div class="reader" data-m="${t.matiere}">${papier(`Feuille d’exercices ${T.feuille}${s.essai > 1 ? `, essai ${s.essai} sur 3` : ''}`, F.html, 'feuille')}
+      <aside class="side"><div class="card panel">
+        <h3>${s.essai === 1 ? 'Remplis toute la feuille' : `Reprends ${aRemplir.length > 1 ? `les ${aRemplir.length} questions` : 'la question'} à revoir`}</h3>
+        <div class="remplies"><span id="cpt"></span><span class="bar"><i id="bar"></i></span></div>
+        <button class="btn" id="valider" disabled>Valider ma feuille</button>
+        <p>${s.essai === 1 ? 'Tu peux changer tes réponses tant que tu n’as pas validé.' : 'Tes réponses justes sont gardées, en vert. Refais seulement celles en orange.'}</p>
+        ${calme}
+        <div class="goalrow" style="margin:0">${stars(etoiles(s.code), { goal: T.star, size: 24 })}<p class="small">80 % de réponses justes allument la ${ORD[T.star]} étoile.</p></div></div></aside></div>`;
+    const maj = () => {
+      const n = aRemplir.filter(q => rempli(q, s.rep[q.id])).length;
+      $('#cpt', el).textContent = `${n} réponse${n > 1 ? 's' : ''} sur ${aRemplir.length}`;
+      $('#bar', el).style.width = (aRemplir.length ? 100 * n / aRemplir.length : 100) + '%';
+      $('#valider', el).disabled = n < aRemplir.length;
+    };
+    const fiche = $('.fiche', el);
+    hydrater(fiche, F, s.rep, { verrou: q => !editable(q), onChange: () => { save(); maj(); } });
+    if (s.essai > 1) {
+      $$('[data-q]', fiche).forEach(x => {
+        if (der.res[+x.dataset.q] === false) {
+          x.dataset.etat = 'redo';
+        }
+      });
+    }
+    maj();
+    $('#valider', el).onclick = () => {
+      const res = corriger(s.code, T.feuille, F.qs, s.rep, s.essai, der && der.res);
+      s.essais.push({ rep: JSON.parse(JSON.stringify(s.rep)), res, pct: noteDe(res) });
+      aller('resultat');
+    };
+    return;
+  }
+
+  if (s.step === 'resultat') {
+    const ok = der.pct >= SEUIL;
+    const fin = ok || s.essai >= 3;
+    const redo = F.qs.filter(q => der.res[q.id] === false);
+    el.innerHTML = stepper + `<div class="reader" data-m="${t.matiere}"><div class="stack">${papier(`Feuille d’exercices ${T.feuille}, essai ${s.essai} sur 3 : corrigée`, F.html, 'feuille')}${coursPli}</div>
+      <aside class="side"><div class="card panel">
+        <div class="note"><b>${der.pct} %</b><div class="jauge${ok ? ' ok' : ''}"><i style="width:${der.pct}%"></i><span></span></div><small><span>Essai ${s.essai}</span><span>80 % pour réussir</span></small></div>
+        ${ok ? `<div class="goalrow" style="margin:0">${stars(etoiles(s.code), { goal: T.star, size: 26 })}<p>La <b>${ORD[T.star]} étoile</b> s’allume au bilan.</p></div>`
+          : fin ? '<p>C’était le 3e essai. Le corrigé va t’aider à comprendre. Le chapitre reviendra bientôt : l’étoile t’attend.</p>'
+          : `<div class="essais">${[1, 2, 3].map(i => `<i class="${i <= s.essai ? 'fait' : ''}${i === s.essai + 1 ? ' cur' : ''}"></i>`).join('')}<span>Essai ${s.essai + 1} sur 3 ensuite</span></div>
+             <p>${plural(redo.length, 'question')} à revoir. Les autres sont gardées.</p>`}
+        <button class="btn" id="suite">${fin ? 'Voir le corrigé' : `Reprendre ${redo.length > 1 ? `les ${redo.length} questions` : 'la question'}`}</button></div></aside></div>`;
+    hydrater($('.fiche', el), F, der.rep, { res: der.res, indices: true });
+    $$('[data-cours]', el).forEach(a => (a.onclick = e => {
+      e.preventDefault();
+      $('#pli', el).open = true;
+      $('#pli', el).scrollIntoView({ behavior: 'smooth' });
+    }));
+    $('#suite', el).onclick = () => {
+      if (fin) {
+        aller('corrige');
+        return;
+      }
+      for (const q of redo) {
+        delete s.rep[q.id];
+      }
+      s.essai++;
+      aller('feuille');
+    };
+    return;
+  }
+
+  if (s.step === 'corrige') {
+    const corr = t.corrige ? sections(t.corrige.html, 'H1')[T.feuille - 1] : null;
+    const redo = F.qs.filter(q => der.res[q.id] === false);
+    el.innerHTML = stepper + `<div class="reader" data-m="${t.matiere}"><div class="stack">${papier(`Corrigé de la feuille ${T.feuille}`, corr ? corr.html : '<p>Pas encore de corrigé pour cette feuille.</p>')}
+        <details class="corr"><summary>Revoir ma feuille corrigée</summary><article class="paper"><div class="fiche feuille" id="mafeuille">${F.html}</div></article></details></div>
+      <aside class="side"><div class="card panel"><h3>Compare avec tes réponses</h3>
+        <p>${redo.length ? `Regarde surtout ${redo.length > 1 ? `les ${redo.length} questions` : 'la question'} à revoir : ${redo.slice(0, 4).map(q => `« ${esc(q.label)} »`).join(', ')}${redo.length > 4 ? '…' : ''}.` : 'Tout est juste : jette un œil pour vérifier ta méthode.'}</p>
+        <button class="btn" id="fin">Terminer la séance</button></div></aside></div>`;
+    hydrater($('#mafeuille', el), F, der.rep, { res: der.res });
+    $('#fin', el).onclick = () => {
+      terminer();
+      aller('bilan');
+    };
+    return;
+  }
+
+  // Bilan : le cran gagné, le palier franchi et sa récompense, puis l'étoile
+  const l = P.log.find(x => x.id === s.log);
+  const n = etoiles(s.code);
+  const e = etape(s.code);
+  const se = serieEtat();
+  const total = P.log.indexOf(l) + 1;
+  const k = total % CRANS;
+  const franchi = k === 0 ? total / CRANS : 0;
+  const r = franchi ? recompense(franchi) : null;
+  const titre = r && r.type === 'coffre' ? 'Coffre ouvert !' : l.ok ? 'Nouvelle étoile !' : franchi ? `Palier ${franchi} franchi` : 'Séance terminée';
+  const plein = k || CRANS;
+  const recHtml = !r ? '' : r.type === 'coffre'
+    ? `<div class="reveal coffre">${ico('cadeau')}<span><small>Dans le coffre du palier ${franchi}</small><b>${esc(r.nom)}</b><small>Tes parents sont prévenus.</small></span></div>`
+    : `<div class="reveal">${ico(r.type)}<span><small>Récompense du palier ${franchi}</small><b>${esc(r.nom)}</b><small>Elle t’attend dans ta collection.</small></span></div>`;
+  const encore = faitesLe(P.day) < PAR_JOUR;
+  el.innerHTML = stepper + `<div class="card fin" data-m="${t.matiere}"><h1>${titre}</h1>${recHtml}
+    ${barreHtml(plein, franchi || Math.floor(total / CRANS) + 1, recompense(franchi || Math.floor(total / CRANS) + 1), 'Ta progression', !franchi)}
+    <p class="muted" style="margin-top:10px">${franchi ? `Palier ${franchi} franchi : le palier ${franchi + 1} commence.` : `Encore ${plural(CRANS - k, 'séance')} pour franchir le palier ${Math.floor(total / CRANS) + 1}.`}</p>
+    <div class="bstars">${stars(n, { pop: l.ok ? n : 0, goal: l.ok ? 0 : T.star, size: 40 })}<p>${titreCode(t)} : ${l.pct} %${l.essais.length > 1 ? ` en ${l.essais.length} essais` : ' du premier coup'}. ${l.ok ? BRAVO[n] : 'La feuille reviendra bientôt, après un rappel du cours. L’étoile t’attend.'}</p></div>
+    <div class="next"><p>${ico('flamme')} Ta série : <b>${plural(se.n, 'jour')}</b> de séance d’affilée.</p>
+      <p style="margin-top:6px">${e ? `Prochaine étape pour ce chapitre : <b>${TYPES[e.type].label.toLowerCase()}</b>, ${quand(e.due)}.` : '<b>Les trois étoiles brillent.</b> La carte du chapitre passe en or.'}</p></div>
+    <a class="btn big" href="#/aujourdhui" id="end">${encore ? 'Voir ma deuxième séance' : 'Retour à l’accueil'}</a></div>`;
+  $('#end', el).onclick = () => {
+    P.cur = null;
+    save();
+  };
+}
+
+// ---------- Collection : ce que l'élève a gagné, jamais ce qui lui reste ----------
+function anneau(n, max) {
+  const r = 40;
+  const c = 2 * Math.PI * r;
+  return `<svg class="ring" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><circle class="trk" cx="48" cy="48" r="${r}"/>
+    <circle class="arc" cx="48" cy="48" r="${r}" stroke-dasharray="${c * n / max} ${c}"/><text x="48" y="56" text-anchor="middle">${n}</text></svg>`;
+}
+const MEDAILLE = [['encours', 'En cours'], ['bronze', 'Bronze'], ['argent', 'Argent'], ['or', 'Or']];
+function vueCollection(el) {
+  const codes = Object.keys(P.t).filter(c => byCode[c]).sort();
+  const cartes = codes.map(c => {
+    const t = byCode[c];
+    const n = etoiles(c);
+    return `<a class="ccard ${MEDAILLE[n][0]}" href="#/chapitre/${c}" data-m="${t.matiere}"><span class="medal">${MEDAILLE[n][1]}</span><span class="tcode">${t.code}</span><b>${esc(t.titre)}</b>${stars(n, { size: 20 })}</a>`;
+  }).join('');
+  const recs = gagnees().reverse();
+  el.innerHTML = `<p class="date">${dateLongue(P.day)}</p><h1 class="h1">Ta collection</h1>
+    <section><h2 class="h2">Tes chapitres${codes.length ? `<small>${plural(codes.length, 'carte')}</small>` : ''}</h2>
+      ${codes.length ? `<div class="cgrid">${cartes}<a class="ccard plus" href="#/aujourdhui/matieres"><b>Commencer un autre chapitre</b><span class="muted">Choisis une matière</span></a></div>`
+        : '<p class="empty">Ta première carte arrive avec ta première séance. <a class="lnk" href="#/aujourdhui">Voir ta séance du jour</a></p>'}
+      <p class="muted small" style="margin-top:14px">Une étoile : bronze. Deux : argent. Trois : or.</p></section>
+    <section style="margin-top:44px"><h2 class="h2">Tes récompenses</h2>
+      ${recs.length ? `<div class="rgrid">${recs.map(r => `<div class="rcard ${r.type}">${ico(r.type === 'coffre' ? 'cadeau' : r.type)}<span><b>${esc(r.nom)}</b><small>${r.type === 'coffre' ? `Coffre du palier ${r.n}` : `Palier ${r.n}`}</small></span></div>`).join('')}</div>`
+        : `<p class="empty">Ta première récompense arrive au palier 1 : encore ${plural(CRANS - crans(), 'séance')}.</p>`}</section>`;
+}
+
+// ---------- Chapitre ----------
+function boutonTravail(code, big) {
+  const type = typePour(code);
+  if (P.cur && P.cur.code === code) {
+    return `<a class="btn${big ? ' big' : ''}" href="#/seance/${P.cur.step}">Reprendre ma séance</a>`;
+  }
+  if (!type) {
+    return '';
+  }
+  return `<button class="btn${big ? ' big' : ''}" data-travail="${code}" data-type="${type}">Travailler ce chapitre</button>`;
+}
+function brancherTravail(el) {
+  $$('[data-travail]', el).forEach(b => (b.onclick = () => lancer(b.dataset.travail, b.dataset.type)));
+}
+function vueTheme(el, code) {
+  const t = byCode[code];
+  if (!t || !t.dispo) {
+    vue404(el);
+    return;
+  }
+  const x = P.t[code] || {};
+  const e = etape(code);
+  const n = etoiles(code);
+  const type = typePour(code);
+  const ligne = (k, nom, info) => {
+    const v = x[k];
+    const due = e && ((k === 'f1' && (e.type === 'nouveau' || e.type === 'f1')) || e.type === k);
+    const cls = v ? (reussi(v) ? 'ok' : 'redo') : due ? 'due' : '';
+    return `<li class="${cls}"><span class="n">${starSvg('')}</span><span>${nom}<small>${info}</small></span>
+      <span class="muted">${v ? `${v.pct} %, ${dateCourte(v.d)}${reussi(v) ? '' : ', à refaire'}` : due ? `prévue ${quand(e.due)}` : ''}</span></li>`;
+  };
+  const etat = !P.t[code] ? 'Pas encore commencé. Tu peux le commencer quand tu veux.' : n === 3 ? 'Chapitre maîtrisé.' : e ? `Prochaine étape : ${TYPES[e.type].label.toLowerCase()}, ${quand(e.due)}.` : '';
+  const essais = P.log.filter(l => l.code === code).reverse();
+  const pdf = [t.cours.pdf && ['Fiche de cours', t.cours.pdf], ...t.exercices.map(f => [`Feuille d’exercices ${f.numero}`, f.pdf])].filter(Boolean);
+  el.innerHTML = `<a class="back" href="#/collection">Ma collection</a>
+    <div class="cols" data-m="${t.matiere}"><div class="stack"><div class="card panel thead"><span class="chip"><i class="dot"></i>${MNOM(t.matiere)}, ${t.code}</span>
+        <h1 class="h1" style="margin:16px 0 0;font-size:var(--t-l)">${titreCode(t)}</h1>${stars(n)}<p class="muted">${etat}</p>
+        <ul class="timeline">${ligne('f1', '1re étoile : feuille 1', 'juste après le cours')}${ligne('f2', '2e étoile : feuille 2', 'deux jours plus tard, sans le cours')}${ligne('rev', '3e étoile : révision', 'une semaine après, rappel puis feuille 1')}</ul>
+        <div class="actions" style="margin-top:22px">${boutonTravail(code, true)}<a class="${type || P.cur?.code === code ? 'lnk' : 'btn'}" href="#/chapitre/${code}/cours">Relire le cours</a></div></div></div>
+      <div class="stack"><div class="card panel"><h3 class="h2">Tes essais</h3>${essais.length ? `<ul class="rows">${essais.map(l => `<li><span class="grow">${TYPES[l.type].label}<small>${dateCourte(l.d)}, ${plural(l.essais.length, 'essai')}</small></span><span class="res ${l.ok ? 'ok' : 'redo'}">${l.pct} % ${l.ok ? '✓' : '↻'}</span></li>`).join('')}</ul>` : '<p class="muted">Pas encore d’essai.</p>'}</div>
+        <div class="card panel"><h3 class="h2">À imprimer</h3><ul class="rows">${pdf.map(([n2, h]) => `<li><span class="grow">${n2}</span><a class="lnk" href="${PDF(h)}" target="_blank">PDF</a></li>`).join('')}</ul></div>
+        <div class="card panel"><h3 class="h2">Comment gagner les étoiles</h3><p class="muted">Une feuille est réussie avec 80 % de réponses justes. Tu as trois essais : les réponses justes sont gardées d’un essai à l’autre. Sinon, la feuille revient bientôt et l’étoile t’attend.</p></div></div></div>`;
+  brancherTravail(el);
+}
+function vueThemeCours(el, code) {
+  const t = byCode[code];
+  if (!t || !t.dispo) {
+    vue404(el);
+    return;
+  }
+  el.innerHTML = `<a class="back" href="#/chapitre/${code}">${t.code} · ${esc(t.nom)}</a>
+    <div class="reader" data-m="${t.matiere}"><article class="paper"><div class="shead"><span class="tag">${MNOM(t.matiere)}</span><h1>${titreCode(t)}</h1><div class="meta">Fiche de cours</div></div><div class="fiche">${t.cours.html}</div></article>
+      <aside class="side"><div class="card panel"><h3>Relis à ton rythme</h3><p>Un encadré pas clair ? Appuie sur la bulle : on te le réexplique avec des mots simples.</p>
+        ${boutonTravail(code, false)}${t.cours.pdf ? `<a class="btn ghost" href="${PDF(t.cours.pdf)}" target="_blank">Imprimer la fiche (PDF)</a>` : ''}</div></aside></div>`;
+  brancherTravail(el);
+  brancherEncadres($('.paper .fiche', el), t);
+}
+
+// ---------- Réglages de l'élève ----------
+function vueReglages(el) {
+  const R = { prenom: P.profil.prenom, avatar: P.profil.avatar, cadre: P.profil.cadre || '', jours: [...P.rythme.jours], sons: P.reglages.sons, anim: P.reglages.anim };
+  const cadres = gagnees().filter(r => r.type === 'cadre');
+  const rendre = () => {
+    el.innerHTML = `<a class="back" href="#/aujourdhui">Aujourd’hui</a><h1 class="h1">Tes réglages</h1>
+      <div class="cols"><form class="card form-card" id="f">
+        <label class="champ"><span>Prénom</span><input name="prenom" value="${esc(R.prenom)}"></label>
+        <div class="champ"><span>Avatar</span><div class="avatars">${AVATARS.map(([k, e]) => `<button type="button" data-a="${k}" aria-pressed="${R.avatar === k}" aria-label="${k}">${e}</button>`).join('')}</div></div>
+        <div class="champ"><span>Cadre d’avatar</span>${cadres.length ? `<div class="cadres"><button type="button" data-c="" aria-pressed="${!R.cadre}"><i></i>Aucun</button>${cadres.map(r => `<button type="button" data-c="${r.cadre}" aria-pressed="${R.cadre === r.cadre}"><i style="--c:${cadreDe(r.cadre)[2]}"></i>${esc(r.nom)}</button>`).join('')}</div>`
+          : '<small>Tu gagnes ton premier cadre au palier 2.</small>'}</div>
+        <div class="champ"><span>Mes jours de séance</span><div class="pills">${SEMAINE.map(j => `<button type="button" data-j="${j}" aria-pressed="${R.jours.includes(j)}">${JOUR_NOM[j].slice(0, 3)}.</button>`).join('')}</div>
+          <small>Si tu rates un jour prévu, un nitro te fait rattraper : tu en as ${NITROS} par semaine.</small></div>
+        <hr class="sep">
+        <label class="switch"><span>Sons<small>Un petit son quand une étoile s’allume.</small></span><input type="checkbox" name="sons" ${R.sons ? 'checked' : ''}></label>
+        <label class="switch"><span>Animations réduites<small>Moins de mouvement à l’écran.</small></span><input type="checkbox" name="anim" ${R.anim ? 'checked' : ''}></label>
+        <button class="btn" id="save">Enregistrer</button></form>
+      <div class="stack"><a class="card panel skylink" href="#/reglages/famille"><span style="font-size:30px">👪</span><span><b>Ma famille</b><span class="muted">Inviter un parent ou un proche.</span></span></a>
+        <a class="card panel skylink" href="#/compte"><span style="font-size:30px">🔑</span><span><b>Mon compte</b><span class="muted">Adresse e-mail, déconnexion, suppression.</span></span></a></div></div>`;
+    const f = $('#f', el);
+    f.prenom.oninput = () => (R.prenom = f.prenom.value);
+    f.sons.onchange = () => (R.sons = f.sons.checked);
+    f.anim.onchange = () => (R.anim = f.anim.checked);
+    $$('[data-a]', el).forEach(b => (b.onclick = () => {
+      R.avatar = b.dataset.a;
+      rendre();
+    }));
+    $$('[data-c]', el).forEach(b => (b.onclick = () => {
+      R.cadre = b.dataset.c;
+      rendre();
+    }));
+    $$('[data-j]', el).forEach(b => (b.onclick = () => {
+      const j = +b.dataset.j;
+      R.jours = R.jours.includes(j) ? R.jours.filter(x => x !== j) : [...R.jours, j];
+      rendre();
+    }));
+    f.onsubmit = e => {
+      e.preventDefault();
+      P.profil.prenom = R.prenom.trim() || P.profil.prenom;
+      P.profil.avatar = R.avatar;
+      P.profil.cadre = R.cadre;
+      P.rythme.jours = R.jours.length ? R.jours : P.rythme.jours;
+      P.reglages.sons = R.sons;
+      P.reglages.anim = R.anim;
+      save();
+      route();
+      toast('Enregistré');
+    };
+  };
+  rendre();
+}
+function listeFamille(filtre, retirable) {
+  const list = P.famille.filter(filtre);
+  if (!list.length) {
+    return '<p class="muted">Personne pour l’instant.</p>';
+  }
+  return `<ul class="rows">${list.map(f => `<li><span class="grow"><b>${esc(f.nom || f.email)}</b><small>${f.nom ? esc(f.email) + ' · ' : ''}${f.role === 'parent' ? 'Parent : voit les séances et les réponses' : 'Proche : voit les étoiles et la série'}</small></span>
+    ${f.statut === 'acceptee' ? '<span class="pill ok">accepté</span>' : '<span class="pill attente">invitation envoyée</span>'}
+    ${f.statut === 'acceptee' ? (retirable ? `<button class="lnkbtn" data-retire="${f.id}">Retirer</button>` : '') : `<button class="lnkbtn" data-renvoi="${f.id}">Renvoyer</button><button class="lnkbtn" data-retire="${f.id}">Annuler</button>`}</li>`).join('')}</ul>`;
+}
+function brancherFamille(el, refaire) {
+  $$('[data-renvoi]', el).forEach(b => (b.onclick = () => toast('Invitation renvoyée')));
+  $$('[data-retire]', el).forEach(b => (b.onclick = () => {
+    const f = P.famille.find(x => x.id === +b.dataset.retire);
+    confirmer({ titre: f.statut === 'acceptee' ? 'Retirer cette personne ?' : 'Annuler l’invitation ?', texte: `${esc(f.nom || f.email)} ne verra plus rien.`, oui: 'Oui', non: 'Non' }, () => {
+      P.famille = P.famille.filter(x => x !== f);
+      save();
+      refaire();
+    });
+  }));
+}
+function vueMaFamille(el) {
+  el.innerHTML = `<a class="back" href="#/reglages">Mes réglages</a><h1 class="h1">Ta famille</h1>
+    <div class="cols"><div class="card panel"><h3 class="h2">Les personnes qui te suivent</h3>${listeFamille(() => true, true)}</div>
+      <form class="card form-card" id="f"><h2>Inviter quelqu’un</h2>
+        <label class="champ"><span>Son adresse e-mail</span><input name="email" type="email"></label>
+        <div class="champ"><span>Ce qu’il pourra voir</span><div class="pills"><label><input type="radio" name="role" value="parent" checked>Parent</label><label><input type="radio" name="role" value="proche">Proche</label></div>
+          <small>Un parent voit tes séances et tes réponses. Un proche voit seulement tes étoiles et ta série.</small></div>
+        <button class="btn" id="go" disabled>Envoyer l’invitation</button>
+        <p class="demo-note"><b>Démo</b><a href="#/invitation/parent">Voir le mail reçu par un parent</a><a href="#/invitation/proche">par un proche</a></p></form></div>`;
+  const f = $('#f', el);
+  f.oninput = () => ($('#go', el).disabled = !/\S+@\S+\.\S+/.test(f.email.value));
+  f.onsubmit = e => {
+    e.preventDefault();
+    P.famille.push({ id: P.seq++, nom: '', email: f.email.value, role: f.role.value, statut: 'attente', d: P.day });
+    save();
+    vueMaFamille(el);
+    toast('Invitation envoyée');
+  };
+  brancherFamille(el, () => vueMaFamille(el));
+}
+
+// ---------- Parent ----------
+function bloques() {
+  const derniers = {};
+  for (const l of P.log) {
+    derniers[l.code + l.k] = l;
+  }
+  return Object.values(derniers).filter(l => !l.ok && l.essais.length >= 3 && etape(l.code));
+}
+function carteConfusions() {
+  const liste = (P.confusions || []).slice().reverse();
+  if (!liste.length) {
+    return '';
+  }
+  return `<div class="card panel"><h3 class="h2">Pas compris</h3><p class="muted small" style="margin-bottom:8px">${esc(P.profil.prenom)} a signalé ces points du cours, même après l’explication simple. À reprendre ensemble.</p>
+    <ul class="rows">${liste.map(c => `<li data-m="${byCode[c.code].matiere}"><span class="grow">${nomCode(byCode[c.code])}<small>${esc(c.titre)} · ${dateCourte(c.d)} · après « ${NIVEAU[c.niveau]} »</small></span>
+      ${c.vu ? '<span class="pill">vu</span>' : `<button class="lnkbtn" data-vu-conf="${c.id}">Marquer comme vu</button>`}</li>`).join('')}</ul></div>`;
+}
+// Trajectoire : chapitres commencés depuis l'inscription, réel, cible et projection jusqu'au brevet
+function commencesAu(d) {
+  const premiers = {};
+  for (const l of P.log) {
+    if (!(l.code in premiers)) {
+      premiers[l.code] = l.d;
+    }
+  }
+  return Object.values(premiers).filter(x => x <= d).length;
+}
+function trajectoire() {
+  const D = Math.round((EXAMEN - dateDe(0)) / 864e5);
+  const N = THEMES.length;
+  const now = Math.min(P.day, D);
+  const cible = d => N * d / D;
+  const reel = commencesAu(now);
+  const depuis = Math.min(28, now);
+  const taux = depuis ? (reel - commencesAu(now - depuis)) / depuis : 0;
+  const proj = Math.min(N, Math.round(reel + taux * (D - now)));
+  const ecart = Math.round(reel - cible(now));
+  const W = 760, H = 300, L = 40, R = 150, T = 16, B = 34;
+  const x = d => L + (W - L - R) * d / D;
+  const y = v => T + (H - T - B) * (1 - v / N);
+  const ticks = [0, 25, 50, 75, 100, 125].filter(v => v <= N);
+  const grille = ticks.map(v => `<line x1="${L}" x2="${x(D)}" y1="${y(v)}" y2="${y(v)}" class="g"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" class="ax">${v}</text>`).join('');
+  const mois = [];
+  for (let d = 1; d <= D; d++) {
+    if (dateDe(d).getDate() === 1) {
+      mois.push(d);
+    }
+  }
+  const axeX = mois.map(d => `<text x="${x(d)}" y="${H - 10}" text-anchor="middle" class="ax">${dateDe(d).toLocaleDateString('fr-FR', { month: 'short' })}</text>`).join('');
+  const pts = [...Array(now + 1).keys()].map(d => `${x(d).toFixed(1)},${y(commencesAu(d)).toFixed(1)}`).join(' ');
+  // Étiquettes au bout des lignes, écartées si elles se touchent
+  let yC = y(N) + 4;
+  let yP = y(proj) + 4;
+  if (Math.abs(yC - yP) < 18) {
+    yP = yC + 18;
+  }
+  const svg = `<svg viewBox="0 0 ${W} ${H}" class="traj" role="img" aria-label="Chapitres commencés : ${reel} aujourd’hui, cible ${Math.round(cible(now))}, ${proj} au brevet à ce rythme">
+    ${grille}${axeX}
+    <line x1="${x(0)}" y1="${y(0)}" x2="${x(D)}" y2="${y(N)}" class="cible"/>
+    <line x1="${x(now)}" y1="${y(reel)}" x2="${x(D)}" y2="${y(proj)}" class="proj"/>
+    <polyline points="${pts}" class="reel"/>
+    <circle cx="${x(now)}" cy="${y(reel)}" r="5" class="pt"/>
+    <text x="${x(now) + 10}" y="${y(reel) - 10}" class="lab">Aujourd’hui : ${reel}</text>
+    <text x="${x(D) + 10}" y="${yC}" class="lab">Cible : ${N}</text>
+    <text x="${x(D) + 10}" y="${yP}" class="lab">À ce rythme : ${proj}</text>
+    <line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" visibility="hidden"/>
+    <rect class="hit" x="${L}" y="${T}" width="${x(D) - L}" height="${H - T - B}" fill="transparent"/></svg>`;
+  const semaines = [...Array(Math.floor(D / 7) + 1).keys()].map(i => i * 7);
+  const table = `<details class="traj-table"><summary>Voir en tableau</summary><div class="tblwrap"><table class="qtable"><thead><tr><th>Semaine du</th><th>Commencés</th><th>Cible</th></tr></thead><tbody>
+    ${semaines.filter(d => d <= now + 7).map(d => `<tr><td>${dateCourte(d)}</td><td>${d <= now ? commencesAu(d) : '…'}</td><td>${Math.round(cible(d))}</td></tr>`).join('')}</tbody></table></div></details>`;
+  const titre = ecart >= 0 ? `En avance de ${plural(ecart, 'chapitre')} sur la cible` : `${plural(-ecart, 'chapitre')} de retard sur la cible`;
+  return {
+    html: `<div class="card panel"><div class="traj-head"><div><h3 class="h2" style="margin:0">Trajectoire jusqu’au brevet</h3><b>${titre}</b></div>
+        <p>${plural(reel, 'chapitre')} commencé${reel > 1 ? 's' : ''} sur ${N}. À ce rythme, ${proj} au brevet.</p></div>
+      <div class="legend-l"><span><i></i>Chapitres commencés</span><span><i class="p"></i>À ce rythme</span><span><i class="c"></i>Cible</span></div>
+      <div class="traj-wrap">${svg}<div class="tip" hidden></div></div>${table}</div>`,
+    // Survol : la ligne verticale suit le pointeur et le cartouche donne les trois valeurs du jour
+    brancher(root) {
+      const sv = $('.traj', root);
+      const tip = $('.tip', root);
+      const xh = $('.xh', sv);
+      const montrer = ev => {
+        const box = sv.getBoundingClientRect();
+        const vx = (ev.clientX - box.left) * W / box.width;
+        const d = Math.max(0, Math.min(D, Math.round((vx - L) / (W - L - R) * D)));
+        xh.setAttribute('x1', x(d));
+        xh.setAttribute('x2', x(d));
+        xh.setAttribute('visibility', 'visible');
+        const lignes = [];
+        if (d <= now) {
+          lignes.push(['', commencesAu(d), 'commencés']);
+        } else {
+          lignes.push(['p', Math.round(reel + taux * (d - now)), 'à ce rythme']);
+        }
+        lignes.push(['c', Math.round(cible(d)), 'cible']);
+        tip.innerHTML = `<span></span>${lignes.map(([c, v, t]) => `<div><i class="k ${c}"></i><b>${v}</b>${t}</div>`).join('')}`;
+        tip.firstChild.textContent = dateLongue(d);
+        tip.hidden = false;
+        tip.style.left = Math.max(80, Math.min(box.width - 80, x(d) * box.width / W)) + 'px';
+      };
+      sv.addEventListener('pointermove', montrer);
+      sv.addEventListener('pointerleave', () => {
+        tip.hidden = true;
+        xh.setAttribute('visibility', 'hidden');
+      });
+    },
+  };
+}
+function vueFamille(el) {
+  const L = lundi(P.day);
+  const sem = P.log.filter(l => l.d >= L);
+  const prevus = [...Array(7).keys()].filter(i => L + i >= 0 && jourSeance(L + i)).length;
+  const se = serieEtat();
+  const bl = bloques();
+  const p = P.profil;
+  const tr = trajectoire();
+  const aDonner = (P.coffres || []).filter(c => c.ouvert && !c.donne);
+  el.innerHTML = `<p class="date">${dateLongue(P.day)}</p><h1 class="h1">La famille</h1>
+    <div class="stack">${tr.html}
+    <div class="cols"><div class="card panel" style="display:flex;flex-direction:column;gap:20px">
+        <div class="eleve-head"><span class="av" style="${cadreStyle()}">${avatar(p.avatar)}</span><div><h2>${esc(p.prenom)}</h2><p class="muted">3ème, 2026-2027 · brevet 2027</p></div></div>
+        <div class="kpis"><div class="kpi"><b>${sem.length}</b><span>séance${sem.length > 1 ? 's' : ''} cette semaine, ${prevus * PAR_JOUR} prévues</span></div>
+          <div class="kpi"><b>Palier ${palierEnCours()}</b><span>${plural(crans() % CRANS, 'séance')} sur ${CRANS}, ${plural(totalEtoiles(DISPO), 'étoile')} en tout</span></div>
+          <div class="kpi"><b>${plural(se.n, 'jour')}</b><span>de série, ${plural(se.restants, 'nitro')} restant${se.restants > 1 ? 's' : ''}</span></div></div>
+        <div class="week7" style="margin:0">${semaine7()}</div>
+        <div><h3 class="h2">Où ça bloque</h3>${bl.length ? `<ul class="rows">${bl.map(l => `<li data-m="${byCode[l.code].matiere}"><span class="chip"><i class="dot"></i>${MNOM(byCode[l.code].matiere)}</span><span class="grow">${titreCode(byCode[l.code])}<small>${TYPES[l.type].label}, 3 essais sans réussir (${l.pct} %)</small></span></li>`).join('')}</ul>` : '<p class="muted">Rien de bloqué pour l’instant.</p>'}</div>
+        <div><a class="btn" href="#/famille/eleve/leo">Voir le détail</a></div></div>
+      <div class="stack">${aDonner.length ? `<div class="mini coffre"><b>${ico('cadeau')}${esc(p.prenom)} a ouvert ${aDonner.length > 1 ? `${aDonner.length} coffres` : 'un coffre'}</b><p>${aDonner.map(c => `« ${esc(c.libelle)} »`).join(', ')} : à lui donner. <a class="lnk" href="#/famille/coffres">Marquer comme donnée</a></p></div>` : carteCoffre(false)}
+        ${carteConfusions()}
+        <div class="card panel"><h3 class="h2">Dernières séances</h3>${P.log.length ? `<ul class="rows">${P.log.slice(-6).reverse().map(l => `<li data-m="${byCode[l.code].matiere}"><span class="grow">${nomCode(byCode[l.code])}<small>${dateCourte(l.d)} · ${MNOM(byCode[l.code].matiere)} · ${TYPES[l.type].label}</small></span><span class="res ${l.ok ? 'ok' : 'redo'}">${l.pct} %</span></li>`).join('')}</ul>` : '<p class="muted">Pas encore de séance.</p>'}</div></div></div></div>`;
+  tr.brancher(el);
+  $$('[data-vu-conf]', el).forEach(b => (b.onclick = () => {
+    P.confusions.find(c => c.id === +b.dataset.vuConf).vu = true;
+    save();
+    vueFamille(el);
+  }));
+}
+
+// Coffres : le parent cache une vraie récompense sur un palier à venir
+const IDEES = ['Choisir le film du soir', '30 min d’écran en plus', 'Choisir le repas', 'Une sortie au choix'];
+function vueCoffres(el) {
+  const prenom = esc(P.profil.prenom);
+  const cur = palierEnCours();
+  const pris = new Set(P.coffres.map(c => c.palier));
+  const libres = [];
+  for (let n = cur + 2; libres.length < 12; n++) {
+    if (!pris.has(n)) {
+      libres.push(n);
+    }
+  }
+  const avenir = P.coffres.filter(c => !c.ouvert).sort((a, b) => a.palier - b.palier);
+  const ouverts = P.coffres.filter(c => c.ouvert).sort((a, b) => b.ouvert - a.ouvert);
+  const seances = n => plural(n * CRANS - crans(), 'séance');
+  el.innerHTML = `<p class="date">${dateLongue(P.day)}</p><h1 class="h1">Les coffres de ${prenom}</h1>
+    ${piste({ titre: `Progression de ${P.profil.prenom}` })}
+    <div class="cols"><div class="stack">
+      <div class="card panel"><h3 class="h2">Ouverts</h3>${ouverts.length ? `<ul class="rows">${ouverts.map(c => `<li><span class="grow"><b>${esc(c.libelle)}</b><small>Palier ${c.palier}, ouvert ${c.ouvert === P.day ? 'aujourd’hui' : `le ${dateCourte(c.ouvert)}`}</small></span>
+          ${c.donne ? '<span class="pill ok">donnée</span>' : `<button class="btn ghost" data-donne="${c.id}">Marquer comme donnée</button>`}</li>`).join('')}</ul>` : '<p class="muted">Aucun coffre ouvert pour l’instant. Tu reçois un e-mail quand un coffre s’ouvre.</p>'}</div>
+      <div class="card panel"><h3 class="h2">À venir</h3>${avenir.length ? `<ul class="rows">${avenir.map(c => `<li><span class="grow"><b>${esc(c.libelle)}</b><small>Palier ${c.palier}, dans ${seances(c.palier)}</small></span><button class="lnkbtn" data-retire="${c.id}">Retirer</button></li>`).join('')}</ul>` : '<p class="muted">Aucun coffre à venir.</p>'}</div></div>
+      <form class="card form-card" id="f"><h2>Poser un coffre</h2>
+        <p class="muted">${prenom} voit qu’un coffre l’attend à ce palier, sans savoir ce qu’il contient. Il s’ouvre quand il atteint le palier, et tu reçois un e-mail.</p>
+        <label class="champ"><span>La récompense</span><input name="lib" maxlength="60" autocomplete="off"></label>
+        <div class="pills">${IDEES.map(i => `<button type="button" data-idee="${esc(i)}">${i}</button>`).join('')}</div>
+        <label class="champ"><span>Sur quel palier ?</span><select name="palier">${libres.map(n => `<option value="${n}">Palier ${n}, dans ${seances(n)}</option>`).join('')}</select>
+          <small>Au moins deux paliers après le palier en cours (${cur}) : ${prenom} a le temps de le voir venir.</small></label>
+        <button class="btn" id="go" disabled>Poser le coffre</button></form></div>`;
+  const f = $('#f', el);
+  const maj = () => ($('#go', el).disabled = !f.lib.value.trim());
+  f.lib.oninput = maj;
+  $$('[data-idee]', el).forEach(b => (b.onclick = () => {
+    f.lib.value = b.dataset.idee;
+    maj();
+  }));
+  f.onsubmit = e => {
+    e.preventDefault();
+    P.coffres.push({ id: P.seq++, palier: +f.palier.value, libelle: f.lib.value.trim(), ouvert: null, donne: false });
+    save();
+    route();
+    toast('Coffre posé');
+  };
+  $$('[data-donne]', el).forEach(b => (b.onclick = () => {
+    P.coffres.find(c => c.id === +b.dataset.donne).donne = true;
+    save();
+    route();
+  }));
+  $$('[data-retire]', el).forEach(b => (b.onclick = () => {
+    P.coffres = P.coffres.filter(c => c.id !== +b.dataset.retire);
+    save();
+    route();
+    toast('Coffre retiré');
+  }));
+}
+let PM = null;
+function vueEleve(el) {
+  const avecLog = AVEC.filter(m => P.log.some(l => byCode[l.code].matiere === m.matiere));
+  const m = AVEC.find(x => x.matiere === PM) || avecLog[0] || AVEC[0];
+  const themes = m.themes.filter(t => t.dispo);
+  const detail = t => {
+    const logs = P.log.filter(l => l.code === t.code);
+    if (!logs.length) {
+      return `<p class="muted small">${P.t[t.code] ? 'Cours lu, pas encore de feuille.' : 'Pas encore commencé.'}</p>`;
+    }
+    return logs.map(l => {
+      const F = feuille(l.code, l.feuille);
+      return `<details class="essai-detail"><summary>${dateCourte(l.d)} · ${TYPES[l.type].label} <small>${plural(l.essais.length, 'essai')}</small><span class="res ${l.ok ? 'ok' : 'redo'}">${l.pct} % ${l.ok ? '✓' : '↻'}</span></summary>
+        ${l.essais.map((e, i) => `<p style="margin:12px 0 0"><b>Essai ${i + 1} : ${e.pct} %</b></p>${e.res ? `<div class="tblwrap"><table class="qtable"><thead><tr><th>Question</th><th>Réponse</th><th>Correction</th></tr></thead><tbody>
+          ${F.qs.filter(q => e.res[q.id] != null).map(q => `<tr><td>Ex. ${q.ex}, ${esc(q.label)}</td><td>${esc(repTexte(q, e.rep[q.id]))}</td><td><span class="res ${e.res[q.id] ? 'ok' : 'redo'}">${e.res[q.id] ? 'juste' : 'à revoir'}</span> <span class="pill">${PAR(q)}</span></td></tr>`).join('')}</tbody></table></div>`
+          : '<p class="muted small">Séance simulée : pas de réponses enregistrées.</p>'}`).join('')}</details>`;
+    }).join('');
+  };
+  el.innerHTML = `<a class="back" href="#/famille">La famille</a><h1 class="h1">${esc(P.profil.prenom)}, en détail</h1>
+    <div class="mtabs">${AVEC.map(x => `<button data-m="${x.matiere}" data-k="${x.matiere}" aria-pressed="${x.matiere === m.matiere}"><i class="dot"></i>${MNOM(x.matiere)}<small>${totalEtoiles(x.themes.filter(t => t.dispo))} ★</small></button>`).join('')}</div>
+    <div class="stack">${themes.map(t => `<div class="card panel" data-m="${t.matiere}"><div class="eleve-head" style="justify-content:space-between"><div><span class="chip"><i class="dot"></i>${t.code}</span><h3 style="margin-top:8px">${esc(t.titre)}</h3></div>${stars(etoiles(t.code), { size: 22 })}</div>${detail(t)}</div>`).join('')}</div>`;
+  $$('.mtabs button', el).forEach(b => (b.onclick = () => {
+    PM = b.dataset.k;
+    vueEleve(el);
+  }));
+}
+function vueInvites(el) {
+  el.innerHTML = `<h1 class="h1">Invités</h1>
+    <div class="cols"><div class="card panel"><h3 class="h2">Qui suit ${esc(P.profil.prenom)}</h3>${listeFamille(() => true, false)}</div>
+      <form class="card form-card" id="f"><h2>Inviter un proche</h2><p class="muted">Un grand-parent, un tuteur : il verra les étoiles, la série et les séances de la semaine, pas les réponses.</p>
+        <label class="champ"><span>Son adresse e-mail</span><input name="email" type="email"></label>
+        <button class="btn" id="go" disabled>Envoyer l’invitation</button></form></div>`;
+  const f = $('#f', el);
+  f.oninput = () => ($('#go', el).disabled = !/\S+@\S+\.\S+/.test(f.email.value));
+  f.onsubmit = e => {
+    e.preventDefault();
+    P.famille.push({ id: P.seq++, nom: '', email: f.email.value, role: 'proche', statut: 'attente', d: P.day });
+    save();
+    vueInvites(el);
+    toast('Invitation envoyée');
+  };
+  brancherFamille(el, () => vueInvites(el));
+}
+
+// ---------- Invité ----------
+function vueSuivi(el) {
+  const L = lundi(P.day);
+  const sem = P.log.filter(l => l.d >= L);
+  const got = totalEtoiles(DISPO);
+  el.innerHTML = `<p class="date">${dateLongue(P.day)}</p><h1 class="h1">Les révisions de ${esc(P.profil.prenom)}</h1>
+    <div class="cols"><div class="stack"><div class="card panel"><h3 class="h2">Cette semaine</h3>${sem.length ? `<ul class="rows">${sem.map(l => `<li data-m="${byCode[l.code].matiere}"><span class="chip"><i class="dot"></i>${MNOM(byCode[l.code].matiere)}</span><span class="grow">${nomCode(byCode[l.code])}<small>${dateLongue(l.d)}</small></span><span class="muted small">${l.ok ? '★ étoile gagnée' : 'séance faite'}</span></li>`).join('')}</ul>` : '<p class="muted">Pas encore de séance cette semaine.</p>'}</div>
+        <div class="card panel"><h3 class="h2">Sa progression</h3><p class="muted">Palier ${palierEnCours()}, ${plural(got, 'étoile')} gagnée${got > 1 ? 's' : ''}, ${plural(Object.keys(P.t).length, 'chapitre')} commencé${Object.keys(P.t).length > 1 ? 's' : ''}.</p></div></div>
+      ${carteSerie('Sa série', false)}</div>`;
+}
+
+// ---------- Compte ----------
+let SUPPR = false;
+function vueCompte(el) {
+  const role = P.role;
+  const email = role === 'parent' ? (parent()?.email || 'papa@exemple.fr') : role === 'invite' ? 'mamie@exemple.fr' : P.profil.email;
+  const perte = role === 'eleve' ? 'Tes séances, tes réponses et tes étoiles sont effacées. Les personnes que tu as invitées ne voient plus rien.' : `Tu ne suis plus ${esc(P.profil.prenom)}. Ses séances et ses étoiles restent sur son compte.`;
+  el.innerHTML = `<h1 class="h1">Ton compte</h1>
+    <div class="cols"><div class="stack"><div class="card form-card"><h2>Adresse e-mail</h2>
+        <label class="champ"><span>Tes liens de connexion arrivent ici</span><input id="mail" type="email" value="${esc(email)}"></label>
+        <button class="btn ghost" id="chg" disabled>Changer d’adresse</button></div>
+      <div class="card form-card"><h2>Se déconnecter</h2><p class="muted">Tu restes connecté sur cet appareil tant que tu ne te déconnectes pas.</p>
+        <div class="actions"><button class="btn ghost" id="deco">Me déconnecter</button></div></div></div>
+      <div class="card form-card"><h2>Supprimer mon compte</h2><p class="muted">${perte}</p>
+        <button class="danger" id="suppr">${SUPPR ? 'Confirmer : tout supprimer' : 'Supprimer mon compte'}</button></div></div>`;
+  const mail = $('#mail', el);
+  mail.oninput = () => ($('#chg', el).disabled = mail.value === email || !/\S+@\S+\.\S+/.test(mail.value));
+  $('#chg', el).onclick = () => toast('Un lien de confirmation part vers la nouvelle adresse');
+  $('#deco', el).onclick = () => {
+    P.session = null;
+    save();
+    go('#/');
+  };
+  $('#suppr', el).onclick = () => {
+    if (!SUPPR) {
+      SUPPR = true;
+      vueCompte(el);
+      return;
+    }
+    SUPPR = false;
+    toast('Compte supprimé (démo : rien n’est effacé)');
+    go('#/');
+  };
+}
+
+// ---------- Navigation ----------
+const ROUTES = [
+  [/^\/$/, 'public', vuePresentation],
+  [/^\/inscription$/, 'public', vueInscription],
+  [/^\/connexion$/, 'public', vueConnexion],
+  [/^\/connexion\/lien\/([\w-]+)$/, 'public', vueLien],
+  [/^\/invitation\/([\w-]+)$/, 'public', vueInvitation],
+  [/^\/mentions-legales$/, 'public', vueMentions],
+  [/^\/confidentialite$/, 'public', vueConfidentialite],
+  [/^\/plan$/, 'plan', vuePlan],
+  [/^\/bienvenue$/, 'bienvenue', vueBienvenue],
+  [/^\/aujourdhui$/, 'eleve', vueAujourdhui, 'aujourdhui'],
+  [/^\/aujourdhui\/matieres$/, 'eleve', vueMatieres, 'aujourdhui'],
+  [/^\/seance(?:\/(\w+))?$/, 'seance', vueSeance],
+  [/^\/collection$/, 'eleve', vueCollection, 'collection'],
+  [/^\/chapitre\/([A-Z]\d{2})$/, 'eleve', vueTheme, 'collection'],
+  [/^\/chapitre\/([A-Z]\d{2})\/cours$/, 'eleve', vueThemeCours, 'collection'],
+  [/^\/reglages$/, 'eleve', vueReglages],
+  [/^\/reglages\/famille$/, 'eleve', vueMaFamille],
+  [/^\/famille$/, 'parent', vueFamille, 'famille'],
+  [/^\/famille\/coffres$/, 'parent', vueCoffres, 'coffres'],
+  [/^\/famille\/eleve\/(\w+)$/, 'parent', vueEleve, 'famille'],
+  [/^\/famille\/invites$/, 'parent', vueInvites, 'invites'],
+  [/^\/suivi\/(\w+)$/, 'invite', vueSuivi],
+  [/^\/compte$/, 'compte', vueCompte],
+];
+let DERNIER = null;
+function route() {
+  if (!location.hash.startsWith('#/')) {
+    // Adresses de la première maquette (#seance, #theme-M01…) : on suit vers la page équivalente
+    const v1 = location.hash.match(/^#(aujourdhui|seance|avancement|theme-([A-Z]\d{2}))$/);
+    const suite = !v1 ? '#/' : v1[2] ? `#/chapitre/${v1[2]}` : v1[1] === 'avancement' ? '#/collection' : `#/${v1[1]}`;
+    location.replace(suite);
+    return;
+  }
+  // Le ciel de la version Observatoire est devenu la collection
+  if (/^#\/ciel(\/|$)/.test(location.hash)) {
+    location.replace('#/collection');
+    return;
+  }
+  const chemin = location.hash.slice(1).split('?')[0];
+  const el = $('#view');
+  if (!MATS.length) {
+    el.innerHTML = '<h1 class="h1">Fiches introuvables</h1><p class="empty">Lance <code>pnpm maquette</code> pour générer le fichier fiches-data.js.</p>';
+    return;
+  }
+  el.className = 'wrap';
+  let zone = 'public';
+  let tab = '';
+  let trouve = false;
+  for (const [re, z, vue, t] of ROUTES) {
+    const m = chemin.match(re);
+    if (m) {
+      zone = z;
+      tab = t || '';
+      if (!['public', 'plan'].includes(z) && !P.session) {
+        setCnx({ etape: 'form', depuis: 'connexion' });
+        location.replace('#/connexion');
+        return;
+      }
+      if (['eleve', 'seance', 'bienvenue'].includes(z)) {
+        P.role = 'eleve';
+      } else if (z === 'parent' || z === 'invite') {
+        P.role = z;
+      }
+      if (P.session && z !== 'public' && z !== 'plan' && z !== 'compte') {
+        P.session = P.role;
+      }
+      save();
+      vue(el, m[1]);
+      trouve = true;
+      break;
+    }
+  }
+  if (!trouve) {
+    vue404(el);
+  }
+  document.body.classList.toggle('reduit', !!P.reglages.anim);
+  enTete(zone, tab);
+  piedDePage(zone);
+  barreDemo(location.hash.slice(1));
+  if (DERNIER !== location.hash) {
+    window.scrollTo(0, 0);
+  }
+  DERNIER = location.hash;
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>

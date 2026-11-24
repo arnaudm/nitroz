@@ -1,0 +1,12 @@
+{"debut": 1915, "fin": 1940, "pas": 5,
+ "periodes": [[1918.86, 1939.67, ""]],
+ "evenements": [
+  [1917.8, "haut", 0, "1917", "révolution russe"],
+  [1922.8, "bas", 0, "1922", "Mussolini au pouvoir"],
+  [1924.1, "haut", 0, "1924", "Staline au pouvoir"],
+  [1929.8, "bas", 0, "octobre 1929", "krach de Wall Street"],
+  [1933.08, "haut", 0, "30 janvier 1933", "Hitler chancelier"],
+  [1935.7, "bas", 0, "1935", "lois de Nuremberg"],
+  [1936.4, "haut", 1, "1936", "Front populaire"],
+  [1938.86, "haut", 0, "novembre 1938", "Nuit de Cristal"]
+ ]}

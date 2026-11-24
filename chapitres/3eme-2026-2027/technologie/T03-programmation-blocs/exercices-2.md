@@ -1,0 +1,56 @@
+---
+titre: Programmer un objet par blocs
+duree: 20 min
+---
+
+## Exercice 1 : Écrire un algorithme
+
+L'éclairage d'un couloir s'allume pendant 30 secondes quand le détecteur de présence repère quelqu'un, puis s'éteint. Écris l'algorithme en français, une instruction par ligne (utilise *répéter indéfiniment*, *si … alors*, *attendre*).
+
+[lignes 4]
+
+## Exercice 2 : Le ventilateur automatique — comme au brevet ⭐
+
+> **Document 1 — fonctionnement souhaité** *(document écrit pour l'exercice)*
+
+| Valeur de la variable température (°C) | Action | Valeur à affecter à la variable vitesse |
+|---|---|---|
+| supérieure à 30 | allumer le voyant rouge | 100 |
+| entre 25 et 30 | éteindre le voyant rouge | 50 |
+| 25 ou moins | éteindre le voyant rouge | 0 |
+
+1\. À l'aide du document 1, **écris** ce qui manque aux lignes (a) à (e) du programme.
+
+::::colonnes
+```
+quand le programme démarre
+répéter indéfiniment
+    mettre température à (valeur du capteur)
+    si température > 30 alors
+        mettre vitesse à 100
+        allumer le voyant rouge
+    sinon
+        si  (a)  alors
+            mettre vitesse à  (b)
+            (c)
+        sinon
+            mettre vitesse à  (d)
+            (e)
+```
+
+[colonne]
+
+a) [...]
+
+b) [...]
+
+c) [...]
+
+d) [...]
+
+e) [...]
+::::
+
+2\. Cite la donnée d'**entrée** et les deux **sorties** de ce programme.
+
+Entrée : [...] Sorties : [...] [...]

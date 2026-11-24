@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 112">
+<line x1="12" y1="54" x2="78" y2="30"/>
+<text x="83" y="35">P</text>
+<line x1="100" y1="30" x2="148" y2="16"/>
+<text x="154" y="21">P</text>
+<text class="acc-t" x="178" y="21">PP</text>
+<line x1="100" y1="30" x2="148" y2="44"/>
+<text x="154" y="49">F</text>
+<text class="acc-t" x="178" y="49">PF</text>
+<line x1="12" y1="54" x2="78" y2="78"/>
+<text x="83" y="83">F</text>
+<line x1="100" y1="78" x2="148" y2="64"/>
+<text x="154" y="69">P</text>
+<text class="acc-t" x="178" y="69">FP</text>
+<line x1="100" y1="78" x2="148" y2="92"/>
+<text x="154" y="97">F</text>
+<text class="acc-t" x="178" y="97">FF</text>
+<text class="mesure" x="86" y="110" text-anchor="middle">1er lancer</text>
+<text class="mesure" x="158" y="110" text-anchor="middle">2e lancer</text>
+</svg>

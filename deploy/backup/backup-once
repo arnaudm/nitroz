@@ -1,0 +1,11 @@
+#!/bin/sh
+# Dump MySQL envoyé au dépôt restic, puis rotation.
+set -eu
+
+# --stdin-from-command : un mysqldump en échec fait échouer la sauvegarde au lieu d'en stocker une tronquée
+restic backup --host nitroz --tag mysql --stdin-filename "$MYSQL_DATABASE.sql" --stdin-from-command -- \
+  mysqldump -h mysql -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction --routines "$MYSQL_DATABASE"
+
+restic forget --host nitroz --keep-daily 7 --keep-weekly 5 --keep-monthly 12 --prune
+
+echo "backup: ok"

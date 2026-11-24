@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 129">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="acc" x1="90" y1="78" x2="532" y2="78" style="stroke-width:7"/>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">1914</text>
+<line class="fin" x1="133" y1="74" x2="133" y2="82"/>
+<text x="133" y="95" text-anchor="middle" style="font-size:11px">1915</text>
+<line class="fin" x1="237" y1="74" x2="237" y2="82"/>
+<text x="237" y="95" text-anchor="middle" style="font-size:11px">1916</text>
+<line class="fin" x1="340" y1="74" x2="340" y2="82"/>
+<text x="340" y="95" text-anchor="middle" style="font-size:11px">1917</text>
+<line class="fin" x1="443" y1="74" x2="443" y2="82"/>
+<text x="443" y="95" text-anchor="middle" style="font-size:11px">1918</text>
+<line class="fin" x1="547" y1="74" x2="547" y2="82"/>
+<text x="547" y="95" text-anchor="middle" style="font-size:11px">1919</text>
+<line class="fin" x1="650" y1="74" x2="650" y2="82"/>
+<text x="650" y="95" text-anchor="middle" style="font-size:11px">1920</text>
+<line class="pointille" x1="90" y1="75" x2="90" y2="60"/>
+<circle cx="90" cy="78" r="3"/>
+<text x="90" y="44" text-anchor="middle" style="font-size:11px">août 1914</text>
+<text class="mesure" x="90" y="56" text-anchor="middle" style="font-size:11px">début de la guerre</text>
+<line class="pointille" x1="164" y1="100" x2="164" y2="101"/>
+<circle cx="164" cy="78" r="3"/>
+<text x="164" y="112" text-anchor="middle" style="font-size:11px">1915</text>
+<text class="mesure" x="164" y="124" text-anchor="middle" style="font-size:11px">génocide des Arméniens</text>
+<line class="pointille" x1="288" y1="75" x2="288" y2="60"/>
+<circle cx="288" cy="78" r="3"/>
+<text x="288" y="44" text-anchor="middle" style="font-size:11px">1916</text>
+<text class="mesure" x="288" y="56" text-anchor="middle" style="font-size:11px">bataille de Verdun</text>
+<line class="pointille" x1="368" y1="100" x2="368" y2="101"/>
+<circle cx="368" cy="78" r="3"/>
+<text x="368" y="112" text-anchor="middle" style="font-size:11px">avril 1917</text>
+<text class="mesure" x="368" y="124" text-anchor="middle" style="font-size:11px">les États-Unis entrent en guerre</text>
+<line class="pointille" x1="426" y1="75" x2="426" y2="34"/>
+<circle cx="426" cy="78" r="3"/>
+<text x="426" y="18" text-anchor="middle" style="font-size:11px">1917</text>
+<text class="mesure" x="426" y="30" text-anchor="middle" style="font-size:11px">révolution russe</text>
+<line class="pointille" x1="532" y1="75" x2="532" y2="60"/>
+<circle cx="532" cy="78" r="3"/>
+<text x="532" y="44" text-anchor="middle" style="font-size:11px">11 novembre 1918</text>
+<text class="mesure" x="532" y="56" text-anchor="middle" style="font-size:11px">armistice</text>
+<line class="pointille" x1="597" y1="100" x2="597" y2="101"/>
+<circle cx="597" cy="78" r="3"/>
+<text x="597" y="112" text-anchor="middle" style="font-size:11px">28 juin 1919</text>
+<text class="mesure" x="597" y="124" text-anchor="middle" style="font-size:11px">traité de Versailles</text>
+</svg>

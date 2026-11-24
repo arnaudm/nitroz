@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -156 300 186">
+<line x1="-30" y1="0" x2="230" y2="0"/>
+<polyline points="160,0 160,-142 205,-142 205,0"/>
+<line class="fin" x1="0" y1="0" x2="0" y2="-30"/>
+<line class="pointille" x1="0" y1="-30" x2="160" y2="-30"/>
+<line class="acc" x1="0" y1="-30" x2="160" y2="-142"/>
+<polyline class="fin" points="150,-30 150,-40 160,-40"/>
+<path class="acc" d="M34,-30 A34,34 0 0 0 27.9,-49.5"/>
+<text class="mesure" x="40" y="-36">35°</text>
+<circle cx="0" cy="-30" r="2.5"/>
+<circle cx="160" cy="-30" r="2.5"/>
+<circle cx="160" cy="-142" r="2.5"/>
+<text text-anchor="end" x="-6" y="-34">I</text>
+<text text-anchor="end" x="154" y="-44">H</text>
+<text text-anchor="end" x="154" y="-146">S</text>
+<text class="mesure" text-anchor="middle" x="90" y="-15">20 m</text>
+<text class="mesure" text-anchor="end" x="-6" y="-10">1,5 m</text>
+<text class="mesure" text-anchor="middle" x="0" y="16">Inès</text>
+<text class="mesure" text-anchor="middle" x="182" y="16">immeuble</text>
+</svg>

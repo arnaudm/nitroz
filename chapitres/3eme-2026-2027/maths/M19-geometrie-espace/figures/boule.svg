@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 15 152 140">
+<path d="M18,85 A62,62 0 0 1 80,23 A62,62 0 0 1 142,85 A62,62 0 0 1 80,147 A62,62 0 0 1 18,85"/>
+<path style="fill:var(--accent-soft);fill-opacity:.85;stroke:var(--accent);stroke-width:2" d="M30.4,47.8 A49.6,11 0 0 0 129.6,47.8 A49.6,11 0 0 0 30.4,47.8"/>
+<line class="pointille" x1="80" y1="85" x2="80" y2="47.8"/>
+<line class="acc" x1="80" y1="47.8" x2="129.6" y2="47.8"/>
+<line x1="80" y1="85" x2="129.6" y2="47.8"/>
+<polyline class="fin" points="80,54.8 87,54.8 87,47.8"/>
+<circle cx="80" cy="85" r="2.5"/>
+<circle cx="80" cy="47.8" r="2.5"/>
+<circle cx="129.6" cy="47.8" r="2.5"/>
+<text text-anchor="end" x="74" y="89">O</text>
+<text text-anchor="end" x="74" y="51.8">H</text>
+<text x="135.6" y="49.8">M</text>
+<text class="mesure" text-anchor="middle" x="104.8" y="32.8">r</text>
+<text class="mesure" x="85" y="70.4">d</text>
+<text class="mesure" text-anchor="middle" x="112.8" y="78.4">R</text>
+</svg>

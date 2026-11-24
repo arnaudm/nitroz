@@ -1,0 +1,11 @@
+{"debut": 1914, "fin": 1920,
+ "periodes": [[1914.58, 1918.86, ""]],
+ "evenements": [
+  [1914.58, "haut", 0, "août 1914", "début de la guerre"],
+  [1915.3, "bas", 0, "1915", "génocide des Arméniens"],
+  [1916.5, "haut", 0, "1916", "bataille de Verdun"],
+  [1917.27, "bas", 0, "avril 1917", "les États-Unis entrent en guerre"],
+  [1917.83, "haut", 1, "1917", "révolution russe"],
+  [1918.86, "haut", 0, "11 novembre 1918", "armistice"],
+  [1919.49, "bas", 0, "28 juin 1919", "traité de Versailles"]
+ ]}

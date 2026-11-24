@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 150">
+<polygon style="fill:var(--accent-soft);stroke:none" points="20,115 80,115 100,100 40,100"/>
+<polygon points="20,115 80,115 80,55 20,55"/>
+<polyline points="20,55 40,40 100,40 80,55"/>
+<polyline points="80,115 100,100 100,40"/>
+<polyline class="pointille" points="20,115 40,100 100,100"/>
+<line class="pointille" x1="40" y1="100" x2="40" y2="40"/>
+<text class="mesure" x="108" y="82">h</text>
+<text class="acc-t" text-anchor="middle" x="58" y="112">base</text>
+<path style="fill:var(--accent-soft);stroke:none" d="M150,115 A30,9 0 0 0 210,115 A30,9 0 0 0 150,115"/>
+<path class="pointille" d="M150,115 A30,9 0 0 1 210,115"/>
+<path d="M150,115 A30,9 0 0 0 210,115"/>
+<path style="fill:none" d="M150,45 A30,9 0 0 0 210,45 A30,9 0 0 0 150,45"/>
+<line x1="150" y1="45" x2="150" y2="115"/>
+<line x1="210" y1="45" x2="210" y2="115"/>
+<line class="fin" x1="180" y1="115" x2="210" y2="115"/>
+<circle cx="180" cy="115" r="2"/>
+<text class="mesure" text-anchor="middle" x="195" y="111">r</text>
+<line class="pointille" x1="180" y1="45" x2="180" y2="115"/>
+<text class="mesure" x="216" y="82">h</text>
+<polygon style="fill:var(--accent-soft);stroke:none" points="260,115 320,115 340,100 280,100"/>
+<polyline points="260,115 320,115 340,100"/>
+<polyline class="pointille" points="340,100 280,100 260,115"/>
+<line class="pointille" x1="300" y1="30" x2="280" y2="100"/>
+<line x1="300" y1="30" x2="260" y2="115"/>
+<line x1="300" y1="30" x2="320" y2="115"/>
+<line x1="300" y1="30" x2="340" y2="100"/>
+<line class="pointille" x1="300" y1="30" x2="300" y2="107.5"/>
+<polyline class="fin" points="300,99.5 307,99.5 307,107.5"/>
+<text class="mesure" x="305" y="72">h</text>
+<path style="fill:var(--accent-soft);stroke:none" d="M388,115 A32,9 0 0 0 452,115 A32,9 0 0 0 388,115"/>
+<path class="pointille" d="M388,115 A32,9 0 0 1 452,115"/>
+<path d="M388,115 A32,9 0 0 0 452,115"/>
+<line x1="420" y1="30" x2="388" y2="115"/>
+<line x1="420" y1="30" x2="452" y2="115"/>
+<line class="pointille" x1="420" y1="30" x2="420" y2="115"/>
+<line class="fin" x1="420" y1="115" x2="452" y2="115"/>
+<circle cx="420" cy="115" r="2"/>
+<text class="mesure" text-anchor="middle" x="436" y="111">r</text>
+<text class="mesure" x="424" y="75">h</text>
+<path d="M502,77 A38,38 0 0 1 540,39 A38,38 0 0 1 578,77 A38,38 0 0 1 540,115 A38,38 0 0 1 502,77"/>
+<path class="pointille" d="M502,77 A38,10 0 0 1 578,77"/>
+<path class="fin" d="M502,77 A38,10 0 0 0 578,77"/>
+<line class="acc" x1="540" y1="77" x2="578" y2="77"/>
+<circle cx="540" cy="77" r="2"/>
+<text class="mesure" text-anchor="middle" x="559" y="72">r</text>
+<text text-anchor="middle" x="60" y="143">prisme droit</text>
+<text text-anchor="middle" x="180" y="143">cylindre</text>
+<text text-anchor="middle" x="300" y="143">pyramide</text>
+<text text-anchor="middle" x="420" y="143">cône</text>
+<text text-anchor="middle" x="540" y="143">boule</text>
+</svg>

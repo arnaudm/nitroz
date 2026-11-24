@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 180">
+<rect x="0" y="52" width="380" height="26" style="fill:#e0ecf8;stroke:none"/>
+<rect x="0" y="146" width="380" height="24" style="fill:#d9c7a3;stroke:none"/>
+<circle cx="32" cy="26" r="18" style="fill:#facc15;stroke:#b45309;stroke-width:1"/>
+<line x1="48" y1="38" x2="118" y2="144" style="stroke:#d97706;stroke-width:2.4"/>
+<polyline points="110,138 118,144 118,134" style="stroke:#d97706;stroke-width:2.4;fill:none"/>
+<line class="acc" x1="160" y1="146" x2="195" y2="66"/>
+<polyline class="acc" points="187,70 195,66 196,75"/>
+<line class="acc" x1="198" y1="66" x2="232" y2="144"/>
+<polyline class="acc" points="224,140 232,144 233,135"/>
+<line class="acc" x1="285" y1="146" x2="330" y2="14"/>
+<polyline class="acc" points="322,19 330,14 331,24"/>
+<text class="mesure" x="255" y="63" text-anchor="middle" style="font-size:10px">atmosphère</text><text class="mesure" x="255" y="74" text-anchor="middle" style="font-size:10px">(gaz à effet de serre)</text>
+<text class="mesure" x="190" y="163" text-anchor="middle">surface de la Terre</text>
+<text x="62" y="78">①</text>
+<text x="160" y="110">②</text>
+<text x="222" y="110">③</text>
+<text x="314" y="100">④</text>
+
+
+
+
+</svg>

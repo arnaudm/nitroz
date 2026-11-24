@@ -1,0 +1,38 @@
+---
+titre: La chaîne d'information
+---
+
+# Feuille 1
+
+## Exercice 1 : Que détecte ce capteur ?
+a) C : la chaleur de l'air · b) D : la quantité de lumière · c) B : une personne qui passe · d) E : la distance d'un obstacle · e) A : la position d'une pièce en bout de course
+
+## Exercice 2 : Acquérir, traiter ou communiquer ?
+écran LCD : communiquer · microcontrôleur : traiter · capteur d'humidité : acquérir · buzzer : communiquer · bouton-poussoir : acquérir · module Wi-Fi qui envoie une alerte : communiquer · carte programmable : traiter · voyant « batterie faible » : communiquer
+
+## Exercice 3 : Logique ou analogique ?
+a) logique · b) analogique · c) logique · d) analogique · e) logique · f) analogique
+
+Astuce : si la réponse est « oui ou non », c'est logique. Si c'est « combien ? », c'est analogique.
+
+# Feuille 2
+
+## Exercice 1 : Le lampadaire solaire
+| Constituant | Chaîne | Fonction |
+|---|---|---|
+| Capteur de luminosité | information | acquérir |
+| Carte électronique | information | traiter |
+| Batterie | énergie | alimenter (stocker) |
+| Transistor | énergie | distribuer |
+
+Pour compléter : la lampe LED **éclaire la rue**, elle est dans la chaîne d'énergie (convertir). Le panneau solaire alimente, le détecteur de présence acquiert.
+
+## Exercice 2 : La poubelle automatique
+1. **Acquérir** : capteur de distance, capteur de niveau → **Traiter** : carte micro:bit → **Communiquer** : LED verte, écran, module Wi-Fi (et les **ordres** vers le servomoteur, qui est dans la chaîne d'énergie).
+2. **Analogique** : le capteur mesure une distance qui peut prendre n'importe quelle valeur (par exemple 37 cm). C'est le **programme** qui la compare à 15 cm pour décider.
+3. Entrées : la distance de la main, le niveau de déchets. Sorties : ouvrir le couvercle (servomoteur), allumer la LED verte, afficher « PLEINE », envoyer la notification. Deux de chaque suffisent.
+
+::: piege Erreurs fréquentes à surveiller
+- Placer le **servomoteur** ou les **piles** dans la chaîne d'information : ils sont dans la chaîne d'énergie.
+- Répondre « logique » à la question 2 parce que la poubelle « s'ouvre ou pas » : c'est la **décision** qui est oui ou non, pas la **mesure**.
+:::

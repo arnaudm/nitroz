@@ -1,0 +1,44 @@
+---
+titre: Atomes, molécules et ions
+---
+
+# Feuille 1
+
+## Exercice 1 : Dans l'atome
+Carbone : symbole **C**, 6 protons, 6 électrons · Oxygène : $Z$ = **8**, 8 électrons · Sodium : **11** protons, **11** électrons · Hydrogène : 1 proton, 1 électron.
+
+Un atome est neutre : nombre d'électrons = nombre de protons = $Z$.
+
+## Exercice 2 : Lire une formule
+$\text{H}_2\text{O}$ : 2 H + 1 O = **3 atomes** · $\text{CO}_2$ : 1 C + 2 O = **3 atomes** · $\text{CH}_4$ : 1 C + 4 H = **5 atomes** · $\text{N}_2\text{O}$ : 2 N + 1 O = **3 atomes**
+
+## Exercice 3 : Les modèles moléculaires
+a) $\text{CO}_2$, dioxyde de carbone · b) $\text{N}_2$, diazote · c) $\text{CH}_4$, méthane · d) $\text{H}_2\text{O}$, eau
+
+::: piege Erreurs fréquentes à surveiller
+- Lire « CO₂ » comme « 1 C et 1 O₂ » : le chiffre ne s'applique qu'à l'atome **juste avant** lui.
+- Oublier que le chiffre 1 ne s'écrit pas (le C de CO₂ compte pour 1).
+:::
+
+# Feuille 2
+
+## Exercice 1 : Les ions
+| Ion | Perdus ou gagnés | Protons | Électrons |
+|---|---|---|---|
+| $\text{Na}^+$ | 1 électron **perdu** | 11 | $11 - 1 = 10$ |
+| $\text{Cl}^-$ | 1 électron **gagné** | 17 | $17 + 1 = 18$ |
+| $\text{Cu}^{2+}$ | 2 électrons **perdus** | 29 | $29 - 2 = 27$ |
+| $\text{Fe}^{3+}$ | 3 électrons **perdus** | 26 | $26 - 3 = 23$ |
+
+## Exercice 2 : Atome ou ion ?
+1. Autant de protons que d'électrons : c'est un **atome**, neutre. 17 protons → $Z = 17$ : c'est un atome de **chlore**, Cl.
+2. 12 protons → c'est du magnésium ($Z = 12$). Il a 2 électrons de moins que de protons : il a **perdu 2 électrons**. C'est l'**ion** $\text{Mg}^{2+}$.
+
+## Exercice 3 : De la place dans l'atome
+1. $\dfrac{1 \times 10^{-10}}{1 \times 10^{-15}} = 10^{-10 - (-15)} = 10^{5} = 100\,000$. L'atome est **100 000 fois** plus grand que son noyau.
+2. $1 \text{ cm} \times 100\,000 = 100\,000$ cm $= 1\,000$ m $=$ **1 km**.
+3. Le noyau, qui contient presque toute la masse, est minuscule par rapport à l'atome. Entre le noyau et les électrons, il n'y a **rien** : la plus grande partie de l'atome, et donc de la matière, est du **vide**.
+
+::: astuce Pour le parent
+L'exercice 3 réutilise les puissances de 10 (fiche de maths M02). Au brevet de sciences, les calculs doivent être **posés** : écrire l'opération avant le résultat.
+:::
