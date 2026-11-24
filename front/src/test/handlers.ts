@@ -1,6 +1,7 @@
 import { http, HttpResponse } from 'msw';
 
 import type { Me } from '@/features/accounts/types';
+import type { Today } from '@/features/today/types';
 import type { Track } from '@/features/tracks/types';
 
 export const aTrack = (overrides: Partial<Track> = {}): Track => ({
@@ -34,6 +35,63 @@ export const aStudent = (overrides: Partial<Me> = {}): Me => ({
   ...overrides,
 });
 
+export const aToday = (overrides: Partial<Today> = {}): Today => ({
+  firstName: 'Léo',
+  date: '2026-11-24',
+  week: { done: 0, planned: 10 },
+  sessions: [
+    {
+      status: 'todo',
+      kind: 'new',
+      chapter: {
+        code: 'M01',
+        title: 'Calculs de base : priorités, relatifs, fractions',
+        subject: 'maths',
+        subjectName: 'Mathématiques',
+      },
+      stars: 0,
+      minutes: 25,
+      program: ['Les priorités opératoires', 'Les nombres relatifs', 'Les fractions'],
+      exercises: [
+        { label: 'Exercice 1', title: 'Échauffement : les priorités' },
+        { label: 'Exercice 2', title: 'Additionner et soustraire des relatifs' },
+      ],
+      score: null,
+      passed: null,
+      step: null,
+    },
+    {
+      status: 'todo',
+      kind: 'new',
+      chapter: {
+        code: 'M02',
+        title: 'Puissances et notation scientifique',
+        subject: 'maths',
+        subjectName: 'Mathématiques',
+      },
+      stars: 0,
+      minutes: 25,
+      program: [],
+      exercises: [],
+      score: null,
+      passed: null,
+      step: null,
+    },
+  ],
+  streak: {
+    days: 0,
+    missesLeft: 2,
+    savedYesterday: false,
+    week: ['23', '24', '25', '26', '27', '28', '29'].map((d, i) => ({
+      date: `2026-11-${d}`,
+      state: i === 0 ? 'rest' : i < 5 ? 'upcoming' : 'rest',
+      today: d === '24',
+    })),
+  },
+  reward: null,
+  ...overrides,
+});
+
 // Document de problème, comme igo le renvoie
 export const problem = (
   status: number,
@@ -50,6 +108,7 @@ export const handlers = [
   http.post('/api/accounts/login/token', () => HttpResponse.json(aStudent())),
   http.post('/api/accounts/login/code', () => HttpResponse.json(aStudent())),
   http.get('/api/accounts/me', () => HttpResponse.json(aStudent())),
+  http.get('/api/today', () => HttpResponse.json(aToday())),
   http.post('/api/accounts/onboarding', () =>
     HttpResponse.json(aStudent({ avatar: 'fox', onboarded: true })),
   ),

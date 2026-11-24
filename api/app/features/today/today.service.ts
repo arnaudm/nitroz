@@ -1,0 +1,124 @@
+import type { Instance } from '@igojs/db';
+
+import Attempt from '../../models/Attempt';
+import ChapterProgress from '../../models/ChapterProgress';
+import Reward from '../../models/Reward';
+import StudySchedule from '../../models/StudySchedule';
+import StudySession from '../../models/StudySession';
+import type { StudySessionKind, StudySessionStep } from '../../models/StudySession';
+import type { UserRow } from '../../models/User';
+import { parisTodayYmd, toYmd } from '../../shared/dates';
+import type { Ymd } from '../../shared/dates';
+import { getChapterContent } from '../tracks/chapters.service';
+import type { ChapterContent } from '../tracks/chapters.service';
+import { getTrack } from '../tracks/tracks.service';
+import * as rules from './today.rules';
+
+export type SessionStatus = 'done' | 'ongoing' | 'todo';
+
+export interface TodaySession {
+  status: SessionStatus;
+  kind: StudySessionKind;
+  content: ChapterContent;
+  stars: number;
+  minutes: number;
+  // une séance faite : le score de son dernier essai
+  score: number | null;
+  passed: boolean | null;
+  // une séance en cours : l'étape où la reprendre
+  step: StudySessionStep | null;
+}
+
+export const getToday = async (student: Instance<UserRow>, now = new Date()) => {
+  const today = parisTodayYmd(now);
+  const track = student.track ?? '';
+
+  const [schedules, sessions, progressRows, reward] = await Promise.all([
+    StudySchedule.where({ student_id: student.id }).list(),
+    StudySession.where({ student_id: student.id }).order('started_at').list(),
+    ChapterProgress.where({ student_id: student.id, track }).list(),
+    Reward.where({ student_id: student.id, reached_at: null }).order('at_session').first(),
+  ]);
+
+  const schedule = schedules.map((s) => ({ since: toYmd(s.since), days: s.days }));
+  const finished = sessions.filter((s) => s.finished_at && s.day);
+  const finishedDays: Ymd[] = finished.map((s) => toYmd(s.day!));
+  const progress = progressRows.map((p) => ({
+    chapter: p.chapter,
+    nextKind: p.next_kind,
+    dueOn: p.due_on ? toYmd(p.due_on) : null,
+  }));
+  const stars = new Map(progressRows.map((p) => [p.chapter, p.stars]));
+  const subjects = getTrack(track)?.subjects ?? [];
+
+  const card = (
+    chapter: string,
+    kind: StudySessionKind,
+    status: SessionStatus,
+    extra: Partial<TodaySession> = {},
+  ): TodaySession | null => {
+    const content = getChapterContent(track, chapter);
+    if (!content) {
+      return null;
+    }
+    const worksheet = content.worksheets[rules.WORKSHEET_OF[kind]];
+    return {
+      status,
+      kind,
+      content,
+      stars: stars.get(chapter) ?? 0,
+      minutes: rules.sessionMinutes(kind, worksheet?.minutes ?? 15),
+      score: null,
+      passed: null,
+      step: null,
+      ...extra,
+    };
+  };
+
+  // Les séances faites aujourd'hui, celle en cours, puis les suivantes, sur des chapitres différents
+  const list: TodaySession[] = [];
+  const taken = new Set<string>();
+  const doneToday = finished
+    .filter((s) => toYmd(s.day!) === today)
+    .toSorted((a, b) => a.finished_at!.getTime() - b.finished_at!.getTime());
+  for (const s of doneToday) {
+    const last = await Attempt.where({ study_session_id: s.id }).order('number desc').first();
+    const c = card(s.chapter, s.kind, 'done', {
+      score: last?.score ?? null,
+      passed: last?.passed ?? null,
+    });
+    if (c) {
+      list.push(c);
+      taken.add(s.chapter);
+    }
+  }
+  const ongoing = sessions.find((s) => !s.finished_at && !s.abandoned_at);
+  if (ongoing) {
+    const c = card(ongoing.chapter, ongoing.kind, 'ongoing', { step: ongoing.step });
+    if (c) {
+      list.push(c);
+      taken.add(ongoing.chapter);
+    }
+  }
+  while (list.length < rules.SESSIONS_PER_DAY) {
+    const next = rules.proposeSession(today, progress, subjects, taken);
+    if (!next) {
+      break;
+    }
+    taken.add(next.chapter);
+    const c = card(next.chapter, next.kind, 'todo');
+    if (c) {
+      list.push(c);
+    }
+  }
+
+  return {
+    today,
+    week: rules.weekProgress(today, schedule, finishedDays),
+    sessions: list,
+    streak: rules.streak(today, schedule, finishedDays),
+    reward: reward
+      ? { label: reward.label, sessionsLeft: Math.max(0, reward.at_session - finished.length) }
+      : null,
+  };
+};

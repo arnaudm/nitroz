@@ -1,0 +1,113 @@
+import { screen, within } from '@testing-library/react';
+import { http, HttpResponse } from 'msw';
+import { describe, expect, it } from 'vitest';
+
+import { aToday, problem } from '@/test/handlers';
+import { server } from '@/test/msw-server';
+import { renderWithProviders } from '@/test/render';
+
+import { TodayPage } from './today-page';
+
+describe('TodayPage', () => {
+  it('montre la semaine et les deux séances, la première prête à lancer', async () => {
+    renderWithProviders(<TodayPage />);
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Salut Léo, voici tes séances' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Mardi 24 novembre')).toBeInTheDocument();
+    expect(screen.getByText('0 séance sur 10')).toBeInTheDocument();
+
+    const current = screen.getByRole('article');
+    expect(within(current).getByText('Séance 1')).toBeInTheDocument();
+    expect(within(current).getByText('Mathématiques, nouveau chapitre')).toBeInTheDocument();
+    expect(
+      within(current).getByText(
+        'Au programme : Les priorités opératoires · Les nombres relatifs · Les fractions',
+      ),
+    ).toBeInTheDocument();
+    expect(within(current).getByText('Lire la fiche de cours')).toBeInTheDocument();
+    expect(
+      within(current).getByText('Exercice 1 · Échauffement : les priorités'),
+    ).toBeInTheDocument();
+    expect(within(current).getByText('Environ 25 min, à ton rythme.')).toBeInTheDocument();
+
+    // une seule action principale
+    expect(screen.getAllByRole('button', { name: /séance/ })).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'Lancer la séance' })).toBeInTheDocument();
+    expect(screen.getByText('Séance 2 · ensuite')).toBeInTheDocument();
+    expect(
+      screen.getByText('Ta série commence avec ta première séance terminée.'),
+    ).toBeInTheDocument();
+  });
+
+  it('marque une séance faite et passe à la suivante', async () => {
+    const base = aToday();
+    server.use(
+      http.get('/api/today', () =>
+        HttpResponse.json(
+          aToday({
+            week: { done: 1, planned: 10 },
+            sessions: [
+              { ...base.sessions[0], status: 'done', stars: 1, score: 85, passed: true },
+              base.sessions[1],
+            ],
+            streak: { ...base.streak, days: 1 },
+          }),
+        ),
+      ),
+    );
+
+    renderWithProviders(<TodayPage />);
+
+    expect(await screen.findByText('Bien joué, Léo. Encore une séance')).toBeInTheDocument();
+    expect(screen.getByText('Séance 1 · faite')).toBeInTheDocument();
+    expect(screen.getByText('85 %. Feuille réussie.')).toBeInTheDocument();
+    expect(within(screen.getByRole('article')).getByText('Séance 2')).toBeInTheDocument();
+    expect(screen.getByText('1 séance sur 10')).toBeInTheDocument();
+  });
+
+  it('propose de reprendre une séance en cours, là où elle en était', async () => {
+    const base = aToday();
+    server.use(
+      http.get('/api/today', () =>
+        HttpResponse.json(
+          aToday({
+            sessions: [
+              { ...base.sessions[0], status: 'ongoing', step: 'worksheet' },
+              base.sessions[1],
+            ],
+          }),
+        ),
+      ),
+    );
+
+    renderWithProviders(<TodayPage />);
+
+    expect(await screen.findByRole('button', { name: 'Reprendre la séance' })).toBeInTheDocument();
+    expect(screen.getByText(/Tu en étais à l’étape « Feuille »/)).toBeInTheDocument();
+  });
+
+  it('montre la récompense des parents et les séances qui restent', async () => {
+    server.use(
+      http.get('/api/today', () =>
+        HttpResponse.json(
+          aToday({ reward: { label: 'Choisir le film du soir', sessionsLeft: 7 } }),
+        ),
+      ),
+    );
+
+    renderWithProviders(<TodayPage />);
+
+    expect(await screen.findByText('Choisir le film du soir')).toBeInTheDocument();
+    expect(screen.getByText('Une récompense de tes parents, dans 7 séances.')).toBeInTheDocument();
+  });
+
+  it('signale une erreur serveur', async () => {
+    server.use(http.get('/api/today', () => problem(500, 'about:blank')));
+
+    renderWithProviders(<TodayPage />);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(/n’ont pas pu être chargées/);
+  });
+});

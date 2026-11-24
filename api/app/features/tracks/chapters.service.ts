@@ -1,0 +1,86 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+import { findChaptersDir, frontMatter, getTrack } from './tracks.service';
+import type { SubjectCode } from './tracks.service';
+
+// Ce qu'une séance montre d'un chapitre avant de le lancer, lu dans ses fiches
+
+export interface Exercise {
+  // « Exercice 2 »
+  label: string;
+  // « Additionner et soustraire des relatifs »
+  title: string;
+}
+
+export interface Worksheet {
+  minutes: number;
+  exercises: Exercise[];
+}
+
+export interface ChapterContent {
+  code: string;
+  subject: SubjectCode;
+  subjectName: string;
+  title: string;
+  // les parties de la fiche de cours : « Les priorités opératoires »…
+  program: string[];
+  worksheets: Partial<Record<1 | 2, Worksheet>>;
+}
+
+const SUPERSCRIPTS: Record<string, string> = { '2': '²', '3': '³' };
+
+// Un titre de Markdown en texte lisible : sans $, *, ni numéro de partie
+const plain = (heading: string) =>
+  heading
+    .replace(/\^(\d)/g, (_, d: string) => SUPERSCRIPTS[d] ?? `^${d}`)
+    .replace(/[$*]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const headings = (text: string) =>
+  [...text.matchAll(/^## (.+)$/gm)].map(([, heading]) => plain(heading));
+
+const readWorksheet = (file: string): Worksheet | undefined => {
+  if (!fs.existsSync(file)) {
+    return undefined;
+  }
+  const text = fs.readFileSync(file, 'utf8');
+  return {
+    minutes: Number.parseInt(frontMatter(text).duree ?? '', 10) || 15,
+    exercises: headings(text).map((heading) => {
+      const m = heading.match(/^(Exercice \d+)\s*:\s*(.*)$/);
+      return m ? { label: m[1], title: m[2] } : { label: heading, title: '' };
+    }),
+  };
+};
+
+const cache = new Map<string, ChapterContent | null>();
+
+export const getChapterContent = (trackCode: string, code: string): ChapterContent | null => {
+  const key = `${trackCode}/${code}`;
+  if (cache.has(key)) {
+    return cache.get(key)!;
+  }
+  const track = getTrack(trackCode);
+  const subject = track?.subjects.find((s) => s.chapters.some((c) => c.code === code));
+  const chapter = subject?.chapters.find((c) => c.code === code);
+  let content: ChapterContent | null = null;
+  if (subject && chapter?.available && chapter.dir) {
+    const dir = path.join(findChaptersDir(), trackCode, chapter.dir);
+    const lesson = fs.readFileSync(path.join(dir, 'cours.md'), 'utf8');
+    content = {
+      code,
+      subject: subject.code,
+      subjectName: subject.name,
+      title: frontMatter(lesson).titre || chapter.name,
+      program: headings(lesson).map((h) => h.replace(/^\d+\.\s*/, '')),
+      worksheets: {
+        1: readWorksheet(path.join(dir, 'exercices-1.md')),
+        2: readWorksheet(path.join(dir, 'exercices-2.md')),
+      },
+    };
+  }
+  cache.set(key, content);
+  return content;
+};

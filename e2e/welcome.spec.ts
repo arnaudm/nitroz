@@ -33,6 +33,9 @@ test.describe('bienvenue', () => {
     await welcome.start.click();
 
     await expect(page).toHaveURL(/\/aujourdhui$/);
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Salut Léo, voici tes séances' }),
+    ).toBeVisible();
   });
 
   test('le lien ne sert qu’une fois', async ({ page }) => {

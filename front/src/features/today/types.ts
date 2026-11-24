@@ -1,0 +1,49 @@
+// Reflète api/app/features/today/today.dto.ts
+export type Kind = 'new' | 'retry' | 'worksheet2' | 'review';
+export type Step = 'lesson' | 'reminder' | 'worksheet' | 'result' | 'answer_key' | 'summary';
+export type DayState = 'done' | 'missed' | 'broken' | 'rest' | 'upcoming';
+
+export interface Session {
+  status: 'done' | 'ongoing' | 'todo';
+  kind: Kind;
+  chapter: { code: string; title: string; subject: string; subjectName: string };
+  stars: number;
+  minutes: number;
+  program: string[];
+  exercises: { label: string; title: string }[];
+  score: number | null;
+  passed: boolean | null;
+  step: Step | null;
+}
+
+export interface Today {
+  firstName: string | null;
+  date: string;
+  week: { done: number; planned: number };
+  sessions: Session[];
+  streak: {
+    days: number;
+    missesLeft: number;
+    savedYesterday: boolean;
+    week: { date: string; state: DayState; today: boolean }[];
+  };
+  reward: { label: string; sessionsLeft: number } | null;
+}
+
+export const KINDS: Record<Kind, { label: string; star: number }> = {
+  new: { label: 'Nouveau chapitre', star: 1 },
+  retry: { label: 'On refait la feuille 1', star: 1 },
+  worksheet2: { label: 'Feuille 2', star: 2 },
+  review: { label: 'Révision', star: 3 },
+};
+
+export const STEPS: Record<Step, string> = {
+  lesson: 'Fiche de cours',
+  reminder: 'À retenir',
+  worksheet: 'Feuille',
+  result: 'Résultat',
+  answer_key: 'Corrigé',
+  summary: 'Bilan',
+};
+
+export const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : ''}`;

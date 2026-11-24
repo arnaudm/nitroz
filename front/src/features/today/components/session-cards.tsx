@@ -1,0 +1,148 @@
+import { Button } from '@/components/ui/button';
+import { CheckIcon } from '@/components/ui/icons';
+import { Stars } from '@/components/ui/stars';
+
+import { KINDS, STEPS } from '../types';
+import type { Session } from '../types';
+
+// Le code dans la couleur de la matière : foncée sur la carte blanche, claire sur le fond
+function ChapterTitle({ session, onLight = false }: { session: Session; onLight?: boolean }) {
+  return (
+    <>
+      <span className={`tabular-nums ${onLight ? 'text-m' : 'text-m-night'}`}>
+        {session.chapter.code}
+      </span>{' '}
+      · {session.chapter.title}
+    </>
+  );
+}
+
+const tag = 'flex items-center gap-1.5 text-xs font-bold';
+
+// Les étapes : la fiche ou l'encadré « À retenir », puis chaque exercice de la feuille
+const stepsOf = (session: Session) => {
+  const first =
+    session.kind === 'new'
+      ? ['Lire la fiche de cours', '']
+      : session.kind === 'worksheet2'
+        ? null
+        : ['Relire l’encadré « À retenir »', ''];
+  return [...(first ? [first] : []), ...session.exercises.map((e) => [e.label, e.title])];
+};
+
+// La séance à faire maintenant, sur la carte blanche : le seul bouton violet de l'écran
+type CurrentSessionCardProps = {
+  session: Session;
+  number: number;
+  onStart: () => void;
+  starting?: boolean;
+  // la séance n'a pas pu être lancée
+  error?: string;
+};
+
+export function CurrentSessionCard({
+  session,
+  number,
+  onStart,
+  starting = false,
+  error,
+}: CurrentSessionCardProps) {
+  const ongoing = session.status === 'ongoing';
+  return (
+    <article
+      data-m={session.chapter.subject}
+      className="flex flex-col rounded-(--r-l) bg-quest px-5.5 py-5 text-quest-ink"
+    >
+      <span className={`${tag} text-action`}>
+        Séance {number}
+        {ongoing && ' · en cours'}
+      </span>
+      <span className="mt-0.5 text-xs font-bold text-quest-muted">
+        {session.chapter.subjectName}, {KINDS[session.kind].label.toLowerCase()}
+      </span>
+      <h2 className="mt-1 mb-1.5 font-head text-l leading-[1.15] font-extrabold tracking-[-.01em] text-balance">
+        <ChapterTitle session={session} onLight />
+      </h2>
+      <Stars count={session.stars} goal={KINDS[session.kind].star} size={26} onLight />
+      <p className="mt-1.5 mb-3.5 text-quest-muted">
+        {ongoing && session.step
+          ? `Tu en étais à l’étape « ${STEPS[session.step]} ». Tout ce que tu as fait est gardé.`
+          : session.program.length > 0 && `Au programme : ${session.program.join(' · ')}`}
+      </p>
+      <ol className="mt-3 mb-4.5 flex flex-col gap-2.5">
+        {stepsOf(session).map(([label, detail], i) => (
+          <li key={label} className="grid grid-cols-[30px_minmax(0,1fr)] items-center gap-3">
+            <span className="grid size-7.5 place-items-center rounded-full text-xs font-bold text-quest-muted shadow-[inset_0_0_0_1.5px_#cdc8ef]">
+              {i + 1}
+            </span>
+            <span>
+              {label}
+              {detail && ` · ${detail}`}
+            </span>
+          </li>
+        ))}
+      </ol>
+      {error && (
+        <p role="alert" className="mb-3 text-xs font-bold text-paper-redo">
+          {error}
+        </p>
+      )}
+      <div className="mt-auto flex flex-wrap items-center gap-2">
+        <Button
+          className="ml-auto focus-visible:outline-action"
+          disabled={starting}
+          onClick={onStart}
+        >
+          {ongoing ? 'Reprendre la séance' : 'Lancer la séance'}
+        </Button>
+      </div>
+      <p className="mt-3.5 text-xs text-quest-muted">
+        Environ {session.minutes} min, à ton rythme.
+      </p>
+    </article>
+  );
+}
+
+const mini =
+  'flex flex-col gap-1.5 rounded-(--r-l) px-5.5 py-5 [&_b]:font-head [&_b]:text-(length:--t-m) [&_b]:leading-[1.2] [&_b]:font-bold';
+
+// La séance d'après, en attente
+export function NextSessionCard({ session, number }: { session: Session; number: number }) {
+  return (
+    <div
+      data-m={session.chapter.subject}
+      className={`${mini} shadow-[inset_0_0_0_1.5px_var(--line-2)] [&_b]:text-muted`}
+    >
+      <span className={`${tag} text-muted`}>Séance {number} · ensuite</span>
+      <b>
+        <ChapterTitle session={session} />
+      </b>
+      <p className="text-muted">
+        {KINDS[session.kind].label}. Environ {session.minutes} min.
+      </p>
+    </div>
+  );
+}
+
+// Une séance terminée aujourd'hui
+export function DoneSessionCard({ session, number }: { session: Session; number: number }) {
+  return (
+    <div
+      data-m={session.chapter.subject}
+      className={`${mini} bg-fill-1 shadow-[inset_0_0_0_1px_var(--line)]`}
+    >
+      <span className={`${tag} text-muted`}>
+        <CheckIcon className="size-4.5 text-ok" />
+        Séance {number} · faite
+      </span>
+      <b>
+        <ChapterTitle session={session} />
+      </b>
+      <Stars count={session.stars} />
+      <p className="text-muted">
+        {session.score !== null && `${session.score} %. `}
+        {session.passed ? 'Feuille réussie.' : 'La feuille reviendra, l’étoile t’attend.'}
+      </p>
+    </div>
+  );
+}

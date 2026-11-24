@@ -36,6 +36,13 @@ const routes = createBrowserRouter([
               },
             ],
           },
+          {
+            // L'espace élève, une fois la bienvenue faite
+            lazy: () => import('@/features/accounts/pages/student-layout'),
+            children: [
+              { path: 'aujourdhui', lazy: () => import('@/features/today/pages/today-page') },
+            ],
+          },
         ],
       },
     ],

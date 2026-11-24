@@ -1,0 +1,106 @@
+import { PageTitle } from '@/components/layout/page-title';
+import { pageHeadingClass } from '@/components/ui/typography';
+import { WeekBar } from '@/components/ui/week-bar';
+
+import { useToday } from '../api';
+import { CurrentSessionCard, DoneSessionCard, NextSessionCard } from '../components/session-cards';
+import { RewardCard } from '../components/reward-card';
+import { StreakCard } from '../components/streak-card';
+import type { Today } from '../types';
+
+// « mardi 24 novembre », à partir du jour donné par l'API (à Paris)
+const longDate = (day: string) => {
+  const text = new Intl.DateTimeFormat('fr-FR', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(`${day}T00:00:00Z`));
+  return text.charAt(0).toUpperCase() + text.slice(1);
+};
+
+const titleOf = (today: Today) => {
+  const name = today.firstName ?? '';
+  const done = today.sessions.filter((s) => s.status === 'done').length;
+  const left = today.sessions.some((s) => s.status !== 'done');
+  if (done > 0 && !left) {
+    return `Bien joué, ${name} : tes deux séances sont faites`;
+  }
+  return done > 0 ? `Bien joué, ${name}. Encore une séance` : `Salut ${name}, voici tes séances`;
+};
+
+// Aujourd'hui : la semaine, les deux séances du jour, la série, la récompense des parents
+export function TodayPage() {
+  const { data, isPending, isError } = useToday();
+
+  if (isPending) {
+    return <p className="text-muted">Chargement de tes séances…</p>;
+  }
+  if (isError) {
+    return (
+      <>
+        <PageTitle>Aujourd’hui</PageTitle>
+        <p role="alert" className="text-muted">
+          Tes séances n’ont pas pu être chargées. Recharge la page pour réessayer.
+        </p>
+      </>
+    );
+  }
+
+  const title = titleOf(data);
+  const current = data.sessions.findIndex((s) => s.status !== 'done');
+
+  return (
+    <>
+      <PageTitle>Aujourd’hui</PageTitle>
+      <p className="text-muted">{longDate(data.date)}</p>
+      <h1 className={`mt-1.5 mb-6.5 ${pageHeadingClass}`}>{title}</h1>
+
+      <div className="mb-5.5">
+        <WeekBar done={data.week.done} planned={data.week.planned} />
+      </div>
+
+      {data.sessions.length === 0 ? (
+        <section className="mb-5.5 rounded-(--r-l) border border-line bg-card px-5.5 py-5">
+          <h2 className="font-head text-(length:--t-m) font-bold">
+            Tous les chapitres disponibles sont acquis
+          </h2>
+          <p className="text-muted">De nouvelles fiches arrivent bientôt.</p>
+        </section>
+      ) : (
+        <div className="mb-5.5 grid items-start gap-3.5 sm:grid-cols-2">
+          {data.sessions.map((session, i) => {
+            const number = i + 1;
+            if (session.status === 'done') {
+              return (
+                <DoneSessionCard key={session.chapter.code} session={session} number={number} />
+              );
+            }
+            if (i === current) {
+              return (
+                <CurrentSessionCard
+                  key={session.chapter.code}
+                  session={session}
+                  number={number}
+                  // la séance elle-même arrive avec la US-06
+                  onStart={() => {}}
+                />
+              );
+            }
+            return <NextSessionCard key={session.chapter.code} session={session} number={number} />;
+          })}
+        </div>
+      )}
+      {current < 0 && data.sessions.length > 0 && (
+        <p className="-mt-2 mb-5.5 text-muted">Tu peux t’arrêter là pour aujourd’hui.</p>
+      )}
+
+      <div className="grid items-start gap-3.5 sm:grid-cols-2">
+        <StreakCard streak={data.streak} />
+        {data.reward && <RewardCard reward={data.reward} />}
+      </div>
+    </>
+  );
+}
+
+export const Component = TodayPage;

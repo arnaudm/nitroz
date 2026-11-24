@@ -1,0 +1,163 @@
+import { dev } from '@igojs/server';
+import assert from 'assert';
+
+import Attempt from '../../../app/models/Attempt';
+import ChapterProgress from '../../../app/models/ChapterProgress';
+import Reward from '../../../app/models/Reward';
+import StudySchedule from '../../../app/models/StudySchedule';
+import StudySession from '../../../app/models/StudySession';
+import User from '../../../app/models/User';
+import { mondayOf, parisToday, parisTodayYmd } from '../../../app/shared/dates';
+
+dev.test();
+
+const agent = dev.agent;
+const TRACK = '3eme-2026-2027';
+
+const createStudent = async () => {
+  const student = await User.create({
+    role: 'student',
+    email: 'leo@example.com',
+    first_name: 'Léo',
+    track: TRACK,
+    avatar: 'fox',
+    onboarded_at: new Date(),
+  });
+  await StudySchedule.create({
+    student_id: student.id,
+    days: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'],
+    // depuis lundi : toute la semaine compte, quel que soit le jour du test
+    since: new Date(`${mondayOf(parisTodayYmd())}T00:00:00`),
+  });
+  return student;
+};
+
+const getToday = (userId: number) => agent.get('/api/today', { session: { userId } });
+
+describe('api/today', function () {
+  describe('GET /api/today', function () {
+    it('propose deux chapitres à un élève qui débute', async () => {
+      const student = await createStudent();
+
+      const res = await getToday(student.id);
+
+      assert.strictEqual(res.statusCode, 200);
+      assert.strictEqual(res.data.firstName, 'Léo');
+      assert.deepStrictEqual(res.data.week, { done: 0, planned: 14 });
+      assert.strictEqual(res.data.reward, null);
+
+      const [first, second] = res.data.sessions;
+      assert.strictEqual(res.data.sessions.length, 2);
+      assert.strictEqual(first.status, 'todo');
+      assert.strictEqual(first.kind, 'new');
+      assert.deepStrictEqual(first.chapter, {
+        code: 'M01',
+        title: 'Calculs de base : priorités, relatifs, fractions',
+        subject: 'maths',
+        subjectName: 'Mathématiques',
+      });
+      assert.deepStrictEqual(first.program, [
+        'Les priorités opératoires',
+        'Les nombres relatifs',
+        'Les fractions',
+      ]);
+      assert.deepStrictEqual(first.exercises[0], {
+        label: 'Exercice 1',
+        title: 'Échauffement : les priorités',
+      });
+      // feuille de 15 min et fiche de cours
+      assert.strictEqual(first.minutes, 25);
+      assert.notStrictEqual(second.chapter.code, first.chapter.code);
+    });
+
+    it('montre la séance faite aujourd’hui, puis la suivante', async () => {
+      const student = await createStudent();
+      const session = await StudySession.create({
+        student_id: student.id,
+        track: TRACK,
+        chapter: 'F01',
+        worksheet: 1,
+        kind: 'new',
+        origin: 'suggested',
+        step: 'summary',
+        finished_at: new Date(),
+        day: parisToday(),
+      });
+      await Attempt.create({ study_session_id: session.id, number: 1, score: 85, passed: true });
+      await ChapterProgress.create({
+        student_id: student.id,
+        track: TRACK,
+        chapter: 'F01',
+        stars: 1,
+        next_kind: 'worksheet2',
+        due_on: parisToday(),
+      });
+
+      const res = await getToday(student.id);
+
+      const [done, next] = res.data.sessions;
+      assert.strictEqual(done.status, 'done');
+      assert.strictEqual(done.chapter.code, 'F01');
+      assert.strictEqual(done.stars, 1);
+      assert.strictEqual(done.score, 85);
+      assert.strictEqual(done.passed, true);
+      assert.strictEqual(next.status, 'todo');
+      assert.notStrictEqual(next.chapter.code, 'F01');
+      assert.deepStrictEqual(res.data.week.done, 1);
+      assert.strictEqual(
+        res.data.streak.week.find((d: { today: boolean }) => d.today).state,
+        'done',
+      );
+    });
+
+    it('reprend la séance en cours', async () => {
+      const student = await createStudent();
+      await StudySession.create({
+        student_id: student.id,
+        track: TRACK,
+        chapter: 'M02',
+        worksheet: 1,
+        kind: 'new',
+        origin: 'chosen',
+        step: 'worksheet',
+      });
+
+      const res = await getToday(student.id);
+
+      assert.strictEqual(res.data.sessions[0].status, 'ongoing');
+      assert.strictEqual(res.data.sessions[0].chapter.code, 'M02');
+      assert.strictEqual(res.data.sessions[0].step, 'worksheet');
+    });
+
+    it('montre la prochaine récompense des parents et les séances qui restent', async () => {
+      const student = await createStudent();
+      await Reward.create({
+        student_id: student.id,
+        label: 'Choisir le film du soir',
+        at_session: 7,
+      });
+      await Reward.create({ student_id: student.id, label: 'Une sortie', at_session: 20 });
+
+      const res = await getToday(student.id);
+
+      assert.deepStrictEqual(res.data.reward, {
+        label: 'Choisir le film du soir',
+        sessionsLeft: 7,
+      });
+    });
+
+    it('répond 401 sans session', async () => {
+      const res = await agent.get('/api/today');
+
+      assert.strictEqual(res.statusCode, 401);
+    });
+
+    it('répond 403 à un parent', async () => {
+      const parent = await User.create({ role: 'parent', email: 'parent@example.com' });
+
+      const res = await getToday(parent.id);
+
+      assert.strictEqual(res.statusCode, 403);
+    });
+  });
+});
