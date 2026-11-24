@@ -1,7 +1,12 @@
+import type { Instance } from '@igojs/db';
+
 import Follower from '../../models/Follower';
 import LoginLink from '../../models/LoginLink';
+import StudySchedule from '../../models/StudySchedule';
+import type { Weekday } from '../../models/StudySchedule';
 import User from '../../models/User';
 import type { UserRow } from '../../models/User';
+import { parisToday } from '../../shared/dates';
 import { appUrl, sendMail } from '../../shared/mail';
 import { randomCode, randomToken, sameHash, sha256 } from '../../shared/tokens';
 
@@ -134,4 +139,19 @@ export const loginWithCode = async (email: string, code: string): Promise<LoginR
     return { error: attempts >= MAX_CODE_ATTEMPTS ? 'expired' : 'wrong_code' };
   }
   return useLink(link);
+};
+
+// Les jours valent à partir d'aujourd'hui : la série passée garde les anciens
+export const completeOnboarding = async (
+  student: Instance<UserRow>,
+  input: { avatar: string; days: Weekday[] },
+) => {
+  const since = parisToday();
+  const schedule = await StudySchedule.where({ student_id: student.id, since }).first();
+  if (schedule) {
+    await schedule.update({ days: input.days });
+  } else {
+    await StudySchedule.create({ student_id: student.id, days: input.days, since });
+  }
+  return student.update({ avatar: input.avatar, onboarded_at: student.onboarded_at ?? new Date() });
 };

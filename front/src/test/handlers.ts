@@ -50,4 +50,7 @@ export const handlers = [
   http.post('/api/accounts/login/token', () => HttpResponse.json(aStudent())),
   http.post('/api/accounts/login/code', () => HttpResponse.json(aStudent())),
   http.get('/api/accounts/me', () => HttpResponse.json(aStudent())),
+  http.post('/api/accounts/onboarding', () =>
+    HttpResponse.json(aStudent({ avatar: 'fox', onboarded: true })),
+  ),
 ];

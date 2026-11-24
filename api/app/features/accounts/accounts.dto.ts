@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { WEEKDAYS } from '../../models/StudySchedule';
+import { AVATARS } from '../../models/User';
 import type { Role, UserRow } from '../../models/User';
 
 // Les messages s'affichent sous les champs : ils s'adressent à l'élève.
@@ -33,6 +35,15 @@ export const LoginWithToken = z.object({
 export const LoginWithCode = z.object({
   email: email('Cette adresse e-mail n’a pas l’air complète.'),
   code: z.string().regex(/^\d{6}$/, { error: 'Le code a 6 chiffres.' }),
+});
+
+// La bienvenue de l'élève : son avatar et ses jours de révision
+export const Onboarding = z.object({
+  avatar: z.enum(AVATARS, { error: 'Choisis un avatar.' }),
+  days: z
+    .array(z.enum(WEEKDAYS))
+    .min(1, { error: 'Choisis au moins un jour.' })
+    .transform((days) => WEEKDAYS.filter((day) => days.includes(day))),
 });
 
 // Le compte connecté

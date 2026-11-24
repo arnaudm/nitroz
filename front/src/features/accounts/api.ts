@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { apiClient } from '@/lib/api-client';
 
-import type { Me, SignUp } from './types';
+import type { Me, Onboarding, SignUp } from './types';
 
 const keys = {
   me: ['me'] as const,
@@ -41,6 +41,14 @@ export function useLoginWithCode() {
   return useMutation({
     mutationFn: (body: { email: string; code: string }) =>
       apiClient.post<Me>('/api/accounts/login/code', body),
+    onSuccess: (me) => queryClient.setQueryData(keys.me, me),
+  });
+}
+
+export function useCompleteOnboarding() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Onboarding) => apiClient.post<Me>('/api/accounts/onboarding', body),
     onSuccess: (me) => queryClient.setQueryData(keys.me, me),
   });
 }

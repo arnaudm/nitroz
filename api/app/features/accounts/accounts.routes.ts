@@ -10,5 +10,6 @@ router.post('/login-links', controller.sendLoginLink);
 router.post('/login/token', controller.loginWithToken);
 router.post('/login/code', controller.loginWithCode);
 router.get('/me', requireAuth, controller.me);
+router.post('/onboarding', requireAuth, controller.completeOnboarding);
 
 export default router;

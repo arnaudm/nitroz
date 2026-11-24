@@ -88,3 +88,8 @@ et qui reverdit après un reseed. On cherche alors la régression dans le code.
 
 Un projet qui a besoin d'un jeu de données dédié le pose lui-même — il n'y a
 pas de seed E2E ici.
+
+Ici, `fixtures/accounts.ts` crée en base un élève qui n'appartient qu'au test,
+avec un lien de connexion dont il connaît le jeton : le test se connecte alors
+par le vrai lien, comme depuis le mail. Elle lit la config MySQL dans
+`api/.env` en local, dans l'environnement en CI.

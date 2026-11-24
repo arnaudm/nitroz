@@ -2,6 +2,7 @@ import { dev } from '@igojs/server';
 import assert from 'assert';
 
 import Follower from '../../../app/models/Follower';
+import StudySchedule from '../../../app/models/StudySchedule';
 import LoginLink from '../../../app/models/LoginLink';
 import User from '../../../app/models/User';
 import { outbox } from '../../../app/shared/mail';
@@ -33,6 +34,9 @@ const lastLoginMail = () => {
     code: String(mail.data.code),
   };
 };
+
+const createStudent = () =>
+  User.create({ role: 'student', email: 'leo@example.com', first_name: 'Léo' });
 
 const errorPaths = (res: { data: { errors?: { path: string }[] } }) =>
   (res.data.errors || []).map((e) => e.path);
@@ -280,6 +284,72 @@ describe('api/accounts', function () {
 
       assert.strictEqual(res.statusCode, 400);
       assert.deepStrictEqual(errorPaths(res), ['code']);
+    });
+  });
+
+  describe('POST /api/accounts/onboarding', function () {
+    it('enregistre l’avatar et les jours de révision, à partir d’aujourd’hui', async () => {
+      const student = await createStudent();
+
+      const res = await agent.post('/api/accounts/onboarding', {
+        session: { userId: student.id },
+        body: { avatar: 'fox', days: ['fri', 'mon', 'wed', 'mon'] },
+      });
+
+      assert.strictEqual(res.statusCode, 200);
+      assert.strictEqual(res.data.avatar, 'fox');
+      assert.strictEqual(res.data.onboarded, true);
+      const schedules = await StudySchedule.where({ student_id: student.id }).list();
+      assert.strictEqual(schedules.length, 1);
+      assert.deepStrictEqual(schedules[0].days, ['mon', 'wed', 'fri']);
+    });
+
+    it('remplace les jours du jour même au lieu d’en empiler', async () => {
+      const student = await createStudent();
+      const send = (days: string[]) =>
+        agent.post('/api/accounts/onboarding', {
+          session: { userId: student.id },
+          body: { avatar: 'cat', days },
+        });
+
+      await send(['mon']);
+      await send(['tue', 'thu']);
+
+      const schedules = await StudySchedule.where({ student_id: student.id }).list();
+      assert.strictEqual(schedules.length, 1);
+      assert.deepStrictEqual(schedules[0].days, ['tue', 'thu']);
+    });
+
+    it('refuse un avatar inconnu et une semaine sans jour', async () => {
+      const student = await createStudent();
+
+      const res = await agent.post('/api/accounts/onboarding', {
+        session: { userId: student.id },
+        body: { avatar: 'licorne', days: [] },
+      });
+
+      assert.strictEqual(res.statusCode, 400);
+      assert.deepStrictEqual(errorPaths(res).toSorted(), ['avatar', 'days']);
+    });
+
+    it('répond 401 sans session', async () => {
+      const res = await agent.post('/api/accounts/onboarding', {
+        body: { avatar: 'fox', days: ['mon'] },
+      });
+
+      assert.strictEqual(res.statusCode, 401);
+    });
+
+    it('répond 403 à un parent', async () => {
+      const parent = await User.create({ role: 'parent', email: 'parent@example.com' });
+
+      const res = await agent.post('/api/accounts/onboarding', {
+        session: { userId: parent.id },
+        body: { avatar: 'fox', days: ['mon'] },
+      });
+
+      assert.strictEqual(res.statusCode, 403);
+      assert.strictEqual(res.data.type, '/problems/students-only');
     });
   });
 

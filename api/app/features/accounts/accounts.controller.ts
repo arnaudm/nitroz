@@ -16,6 +16,7 @@ const LOGIN_LINK_NOT_FOUND = '/problems/login-link-not-found';
 const LOGIN_LINK_EXPIRED = '/problems/login-link-expired';
 const LOGIN_LINK_USED = '/problems/login-link-used';
 const LOGIN_CODE_WRONG = '/problems/login-code-wrong';
+const STUDENTS_ONLY = '/problems/students-only';
 
 const ROLE_CONFLICT_MESSAGES = {
   email: 'Cette adresse est celle d’un compte parent ou proche. Indique ta propre adresse.',
@@ -106,6 +107,23 @@ export const loginWithCode: ApiHandler<{ body: typeof dto.LoginWithCode }> = asy
   login(req, res, await service.loginWithCode(req.body.email, req.body.code));
 };
 loginWithCode.body = dto.LoginWithCode;
+
+export const completeOnboarding: ApiHandler<{ body: typeof dto.Onboarding }> = async (
+  req,
+  res: Response<dto.Me>,
+) => {
+  const user = await User.find(req.session!.userId!);
+  if (!user) {
+    req.session = null;
+    return void sendProblem(res, 401, { type: UNAUTHENTICATED });
+  }
+  if (user.role !== 'student') {
+    return void sendProblem(res, 403, { type: STUDENTS_ONLY });
+  }
+  const student = await service.completeOnboarding(user, req.body);
+  res.json(dto.serializeMe(student));
+};
+completeOnboarding.body = dto.Onboarding;
 
 export const me: ApiHandler = async (req, res: Response<dto.Me>) => {
   const user = await User.find(req.session!.userId!);

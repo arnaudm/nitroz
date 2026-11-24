@@ -2,6 +2,7 @@ import { withFaroRouterInstrumentation } from '@grafana/faro-react';
 import { createBrowserRouter } from 'react-router';
 
 import { AppLayout } from '@/components/layout/app-layout';
+import { FocusLayout } from '@/components/layout/focus-layout';
 import { RouteError } from '@/components/layout/route-error';
 
 const routes = createBrowserRouter([
@@ -19,6 +20,21 @@ const routes = createBrowserRouter([
           {
             path: 'connexion/lien/:token',
             lazy: () => import('@/features/accounts/pages/login-link-page'),
+          },
+        ],
+      },
+      {
+        // Les pages réservées : sans session, on part à la connexion
+        lazy: () => import('@/features/accounts/pages/require-auth'),
+        children: [
+          {
+            element: <FocusLayout />,
+            children: [
+              {
+                path: 'bienvenue',
+                lazy: () => import('@/features/accounts/pages/welcome-page'),
+              },
+            ],
           },
         ],
       },
