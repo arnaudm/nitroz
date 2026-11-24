@@ -1,5 +1,15 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router';
+
 import { PageTitle } from '@/components/layout/page-title';
+import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { PageHeading } from '@/components/ui/typography';
+import { TextField } from '@/components/ui/field';
+import { ApiError } from '@/lib/api-client';
+
+import { useLoginWithCode, useSendLoginLink } from '../api';
+import { homeOf } from '../types';
 
 type CheckEmailSectionProps = {
   email: string;
@@ -7,8 +17,25 @@ type CheckEmailSectionProps = {
   parentEmail?: string;
 };
 
-// « Regarde ta boîte mail » : le lien du mail
+// « Regarde ta boîte mail » : le lien du mail, ou son code tapé ici
 export function CheckEmailSection({ email, parentEmail }: CheckEmailSectionProps) {
+  const navigate = useNavigate();
+  const [code, setCode] = useState('');
+  const login = useLoginWithCode();
+  const resend = useSendLoginLink();
+
+  const codeError =
+    login.error instanceof ApiError
+      ? (login.error.fieldError('code') ?? login.error.message)
+      : login.error
+        ? 'La connexion n’a pas marché. Réessaie dans un instant.'
+        : undefined;
+
+  const submit = (event: React.FormEvent) => {
+    event.preventDefault();
+    login.mutate({ email, code }, { onSuccess: (me) => navigate(homeOf(me)) });
+  };
+
   return (
     <Card className="flex flex-col gap-4.5">
       <span
@@ -18,7 +45,7 @@ export function CheckEmailSection({ email, parentEmail }: CheckEmailSectionProps
         ✉️
       </span>
       <PageTitle>Regarde ta boîte mail</PageTitle>
-      <h1 className="font-head text-xl leading-[1.12] font-extrabold">Regarde ta boîte mail</h1>
+      <PageHeading>Regarde ta boîte mail</PageHeading>
       <p className="text-muted">
         On a envoyé un lien à <b className="text-ink">{email}</b>. Il marche pendant 15 minutes, une
         seule fois.
@@ -29,6 +56,40 @@ export function CheckEmailSection({ email, parentEmail }: CheckEmailSectionProps
           prévenir.
         </p>
       )}
+      <hr className="my-1 border-line" />
+      <form onSubmit={submit} className="flex flex-col gap-4.5" noValidate>
+        <TextField
+          label="Le mail est sur un autre appareil ? Tape le code"
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          maxLength={6}
+          placeholder="······"
+          value={code}
+          onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+          error={codeError}
+          className="max-w-70 text-center font-head text-l tracking-[.5em]"
+        />
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3.5">
+          <Button type="submit" disabled={code.length !== 6 || login.isPending}>
+            Me connecter
+          </Button>
+          <Button
+            variant="text"
+            disabled={resend.isPending}
+            onClick={() => {
+              setCode('');
+              login.reset();
+              resend.mutate(email);
+            }}
+          >
+            Renvoyer le lien
+          </Button>
+        </div>
+        <p aria-live="polite" className="text-xs text-muted">
+          {resend.isSuccess && 'Nouveau lien envoyé. Seul le dernier reçu marche.'}
+          {resend.isError && 'Le lien n’a pas pu être renvoyé. Réessaie dans un instant.'}
+        </p>
+      </form>
     </Card>
   );
 }

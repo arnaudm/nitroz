@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import type { Role, UserRow } from '../../models/User';
+
 // Les messages s'affichent sous les champs : ils s'adressent à l'élève.
 const email = (error: string) => z.string().trim().toLowerCase().pipe(z.email({ error }));
 
@@ -19,3 +21,33 @@ export const SignUp = z
     path: ['parentEmail'],
     error: 'Indique l’adresse d’un parent, pas la tienne.',
   });
+
+export const SendLoginLink = z.object({
+  email: email('Cette adresse e-mail n’a pas l’air complète.'),
+});
+
+export const LoginWithToken = z.object({
+  token: z.string().min(1).max(100),
+});
+
+export const LoginWithCode = z.object({
+  email: email('Cette adresse e-mail n’a pas l’air complète.'),
+  code: z.string().regex(/^\d{6}$/, { error: 'Le code a 6 chiffres.' }),
+});
+
+// Le compte connecté
+export interface Me {
+  id: number;
+  role: Role;
+  firstName: string | null;
+  avatar: string | null;
+  onboarded: boolean;
+}
+
+export const serializeMe = (user: UserRow): Me => ({
+  id: user.id,
+  role: user.role,
+  firstName: user.first_name,
+  avatar: user.avatar,
+  onboarded: user.role !== 'student' || user.onboarded_at !== null,
+});

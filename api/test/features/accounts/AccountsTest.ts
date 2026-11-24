@@ -135,4 +135,184 @@ describe('api/accounts', function () {
       assert.deepStrictEqual(errorPaths(res), ['parentEmail']);
     });
   });
+
+  describe('POST /api/accounts/login-links', function () {
+    it('envoie un nouveau lien à un compte existant', async () => {
+      await signUp();
+      outbox.length = 0;
+
+      const res = await agent.post('/api/accounts/login-links', {
+        body: { email: 'leo@example.com' },
+      });
+
+      assert.strictEqual(res.statusCode, 204);
+      assert.strictEqual(lastLoginMail().to, 'leo@example.com');
+    });
+
+    it('répond pareil pour une adresse inconnue, sans rien envoyer', async () => {
+      const res = await agent.post('/api/accounts/login-links', {
+        body: { email: 'personne@example.com' },
+      });
+
+      assert.strictEqual(res.statusCode, 204);
+      assert.strictEqual(outbox.length, 0);
+    });
+
+    it('refuse une adresse invalide', async () => {
+      const res = await agent.post('/api/accounts/login-links', { body: { email: 'non' } });
+
+      assert.strictEqual(res.statusCode, 400);
+    });
+  });
+
+  describe('POST /api/accounts/login/token', function () {
+    it('connecte avec le lien du mail, une seule fois', async () => {
+      await signUp();
+      const { token } = lastLoginMail();
+
+      const res = await agent.post('/api/accounts/login/token', { body: { token } });
+
+      assert.strictEqual(res.statusCode, 200);
+      assert.strictEqual(res.data.role, 'student');
+      assert.strictEqual(res.data.firstName, 'Léo');
+      assert.strictEqual(res.data.onboarded, false);
+      const student = await User.where({ email: 'leo@example.com' }).first();
+      assert.ok(student?.last_login_at);
+
+      const again = await agent.post('/api/accounts/login/token', { body: { token } });
+      assert.strictEqual(again.statusCode, 410);
+      assert.strictEqual(again.data.type, '/problems/login-link-used');
+    });
+
+    it('refuse un lien expiré', async () => {
+      await signUp();
+      const { token } = lastLoginMail();
+      await LoginLink.update({ expires_at: new Date(Date.now() - 1000) });
+
+      const res = await agent.post('/api/accounts/login/token', { body: { token } });
+
+      assert.strictEqual(res.statusCode, 410);
+      assert.strictEqual(res.data.type, '/problems/login-link-expired');
+    });
+
+    it('ne connaît pas un jeton inventé', async () => {
+      const res = await agent.post('/api/accounts/login/token', { body: { token: 'inconnu' } });
+
+      assert.strictEqual(res.statusCode, 404);
+    });
+
+    it('refuse un corps sans jeton', async () => {
+      const res = await agent.post('/api/accounts/login/token', { body: {} });
+
+      assert.strictEqual(res.statusCode, 400);
+    });
+  });
+
+  describe('POST /api/accounts/login/code', function () {
+    it('connecte avec le code du mail', async () => {
+      await signUp();
+      const { code } = lastLoginMail();
+
+      const res = await agent.post('/api/accounts/login/code', {
+        body: { email: 'leo@example.com', code },
+      });
+
+      assert.strictEqual(res.statusCode, 200);
+      assert.strictEqual(res.data.firstName, 'Léo');
+    });
+
+    it('invalide le lien au bout de 5 codes faux', async () => {
+      await signUp();
+      const { code, token } = lastLoginMail();
+      const wrong = code === '000000' ? '111111' : '000000';
+
+      for (let i = 1; i <= 4; i++) {
+        const res = await agent.post('/api/accounts/login/code', {
+          body: { email: 'leo@example.com', code: wrong },
+        });
+        assert.strictEqual(res.statusCode, 400);
+        assert.strictEqual(res.data.type, '/problems/login-code-wrong');
+      }
+      const fifth = await agent.post('/api/accounts/login/code', {
+        body: { email: 'leo@example.com', code: wrong },
+      });
+      assert.strictEqual(fifth.statusCode, 410);
+
+      const right = await agent.post('/api/accounts/login/code', {
+        body: { email: 'leo@example.com', code },
+      });
+      assert.strictEqual(right.statusCode, 410);
+      const byLink = await agent.post('/api/accounts/login/token', { body: { token } });
+      assert.strictEqual(byLink.statusCode, 410);
+    });
+
+    it('ne vaut que pour le dernier lien envoyé', async () => {
+      await signUp();
+      const first = lastLoginMail();
+      await agent.post('/api/accounts/login-links', { body: { email: 'leo@example.com' } });
+      const second = lastLoginMail();
+
+      if (first.code !== second.code) {
+        const res = await agent.post('/api/accounts/login/code', {
+          body: { email: 'leo@example.com', code: first.code },
+        });
+        assert.strictEqual(res.statusCode, 400);
+      }
+      const res = await agent.post('/api/accounts/login/code', {
+        body: { email: 'leo@example.com', code: second.code },
+      });
+      assert.strictEqual(res.statusCode, 200);
+    });
+
+    it('répond « mauvais code » pour une adresse inconnue', async () => {
+      const res = await agent.post('/api/accounts/login/code', {
+        body: { email: 'personne@example.com', code: '123456' },
+      });
+
+      assert.strictEqual(res.statusCode, 400);
+      assert.strictEqual(res.data.type, '/problems/login-code-wrong');
+    });
+
+    it('refuse un code qui n’a pas 6 chiffres', async () => {
+      const res = await agent.post('/api/accounts/login/code', {
+        body: { email: 'leo@example.com', code: '12a' },
+      });
+
+      assert.strictEqual(res.statusCode, 400);
+      assert.deepStrictEqual(errorPaths(res), ['code']);
+    });
+  });
+
+  describe('GET /api/accounts/me', function () {
+    it('renvoie le compte connecté', async () => {
+      const student = await User.create({
+        role: 'student',
+        email: 'leo@example.com',
+        first_name: 'Léo',
+      });
+
+      const res = await agent.get('/api/accounts/me', { session: { userId: student.id } });
+
+      assert.strictEqual(res.statusCode, 200);
+      assert.deepStrictEqual(res.data, {
+        id: student.id,
+        role: 'student',
+        firstName: 'Léo',
+        avatar: null,
+        onboarded: false,
+      });
+    });
+
+    it('répond 401 sans session', async () => {
+      const res = await agent.get('/api/accounts/me');
+
+      assert.strictEqual(res.statusCode, 401);
+    });
+
+    it('répond 401 quand le compte a été supprimé', async () => {
+      const res = await agent.get('/api/accounts/me', { session: { userId: 999999 } });
+
+      assert.strictEqual(res.statusCode, 401);
+    });
+  });
 });

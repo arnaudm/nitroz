@@ -3,10 +3,11 @@ import LoginLink from '../../models/LoginLink';
 import User from '../../models/User';
 import type { UserRow } from '../../models/User';
 import { appUrl, sendMail } from '../../shared/mail';
-import { randomCode, randomToken, sha256 } from '../../shared/tokens';
+import { randomCode, randomToken, sameHash, sha256 } from '../../shared/tokens';
 
 const LOGIN_LINK_TTL = 15 * 60 * 1000;
 const INVITATION_TTL = 7 * 24 * 60 * 60 * 1000;
+export const MAX_CODE_ATTEMPTS = 5;
 
 export const findUserByEmail = (email: string) => User.where({ email }).first();
 
@@ -82,4 +83,55 @@ export const signUpStudent = async (input: {
 
   await sendLoginLink(student);
   return { ok: true };
+};
+
+export type LoginResult =
+  | { user: UserRow }
+  | { error: 'not_found' | 'expired' | 'used' | 'wrong_code' };
+
+const isExpired = (link: { expires_at: Date; code_attempts: number }) =>
+  link.expires_at.getTime() < Date.now() || link.code_attempts >= MAX_CODE_ATTEMPTS;
+
+const useLink = async (link: Awaited<ReturnType<typeof LoginLink.find>>): Promise<LoginResult> => {
+  const user = link && (await User.find(link.user_id));
+  if (!link || !user) {
+    return { error: 'not_found' };
+  }
+  const now = new Date();
+  await link.update({ used_at: now });
+  await user.update({ last_login_at: now });
+  return { user };
+};
+
+export const loginWithToken = async (token: string): Promise<LoginResult> => {
+  const link = await LoginLink.where({ token_hash: sha256(token) }).first();
+  if (!link) {
+    return { error: 'not_found' };
+  }
+  if (link.used_at) {
+    return { error: 'used' };
+  }
+  if (isExpired(link)) {
+    return { error: 'expired' };
+  }
+  return useLink(link);
+};
+
+// Le code vaut pour le dernier lien envoyé ; 5 codes faux et ce lien ne marche plus
+export const loginWithCode = async (email: string, code: string): Promise<LoginResult> => {
+  const user = await findUserByEmail(email);
+  const link =
+    user && (await LoginLink.where({ user_id: user.id, used_at: null }).order('id desc').first());
+  if (!link) {
+    return { error: 'wrong_code' };
+  }
+  if (isExpired(link)) {
+    return { error: 'expired' };
+  }
+  if (!sameHash(link.code_hash, sha256(code))) {
+    const attempts = link.code_attempts + 1;
+    await link.update({ code_attempts: attempts });
+    return { error: attempts >= MAX_CODE_ATTEMPTS ? 'expired' : 'wrong_code' };
+  }
+  return useLink(link);
 };

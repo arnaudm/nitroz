@@ -1,5 +1,6 @@
 import { http, HttpResponse } from 'msw';
 
+import type { Me } from '@/features/accounts/types';
 import type { Track } from '@/features/tracks/types';
 
 export const aTrack = (overrides: Partial<Track> = {}): Track => ({
@@ -24,6 +25,15 @@ export const aTrack = (overrides: Partial<Track> = {}): Track => ({
   ...overrides,
 });
 
+export const aStudent = (overrides: Partial<Me> = {}): Me => ({
+  id: 1,
+  role: 'student',
+  firstName: 'Léo',
+  avatar: null,
+  onboarded: false,
+  ...overrides,
+});
+
 // Document de problème, comme igo le renvoie
 export const problem = (
   status: number,
@@ -36,4 +46,8 @@ export const problem = (
 export const handlers = [
   http.get('/api/tracks', () => HttpResponse.json({ tracks: [aTrack()] })),
   http.post('/api/accounts/signup', () => new HttpResponse(null, { status: 204 })),
+  http.post('/api/accounts/login-links', () => new HttpResponse(null, { status: 204 })),
+  http.post('/api/accounts/login/token', () => HttpResponse.json(aStudent())),
+  http.post('/api/accounts/login/code', () => HttpResponse.json(aStudent())),
+  http.get('/api/accounts/me', () => HttpResponse.json(aStudent())),
 ];

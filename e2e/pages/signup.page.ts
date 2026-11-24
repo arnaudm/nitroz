@@ -11,6 +11,9 @@ export class SignUpPage {
   readonly closeDataNotice: Locator;
   readonly submit: Locator;
   readonly checkEmail: Locator;
+  readonly code: Locator;
+  readonly login: Locator;
+  readonly errors: Locator;
 
   constructor(private readonly page: Page) {
     this.heading = page.getByRole('heading', { name: 'Créer mon compte' });
@@ -23,6 +26,9 @@ export class SignUpPage {
     this.closeDataNotice = page.getByRole('button', { name: 'J’ai compris' });
     this.submit = page.getByRole('button', { name: 'Recevoir mon lien' });
     this.checkEmail = page.getByRole('heading', { name: 'Regarde ta boîte mail' });
+    this.code = page.getByLabel(/tape le code/i);
+    this.login = page.getByRole('button', { name: 'Me connecter' });
+    this.errors = page.getByRole('alert');
   }
 
   async goto() {

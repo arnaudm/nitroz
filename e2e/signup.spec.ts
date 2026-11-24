@@ -36,6 +36,19 @@ test.describe('inscription', () => {
     await expect(page.getByText(person.parentEmail)).toBeVisible();
   });
 
+  test('dit quand le code tapé n’est pas le bon', async ({ page }) => {
+    const signUp = new SignUpPage(page);
+    await signUp.goto();
+    await signUp.fill(someone());
+    await signUp.submit.click();
+    await expect(signUp.checkEmail).toBeVisible();
+
+    await signUp.code.fill('000000');
+    await signUp.login.click();
+
+    await expect(signUp.errors.first()).toBeVisible();
+  });
+
   test('ouvre « Tes données » sans perdre le formulaire', async ({ page }) => {
     const signUp = new SignUpPage(page);
     await signUp.goto();
@@ -48,10 +61,16 @@ test.describe('inscription', () => {
     await expect(signUp.dataNotice).toBeHidden();
     await expect(signUp.firstName).toHaveValue('Léo');
   });
+
+  test('explique un lien de connexion qui ne marche plus', async ({ page }) => {
+    await page.goto('/connexion/lien/un-jeton-inconnu');
+
+    await expect(page.getByRole('heading', { name: 'Ce lien ne marche plus' })).toBeVisible();
+  });
 });
 
 test.describe('accessibilité', () => {
-  test('l’inscription et la boîte mail ne portent aucune violation', async ({ page }) => {
+  test('l’inscription, la boîte mail et le lien ne portent aucune violation', async ({ page }) => {
     const signUp = new SignUpPage(page);
     await signUp.goto();
     await expect(page.getByText('3ème, 2026-2027')).toBeVisible();
@@ -65,6 +84,10 @@ test.describe('accessibilité', () => {
     await signUp.fill(someone());
     await signUp.submit.click();
     await expect(signUp.checkEmail).toBeVisible();
+    await audit(page);
+
+    await page.goto('/connexion/lien/un-jeton-inconnu');
+    await expect(page.getByRole('heading', { name: 'Ce lien ne marche plus' })).toBeVisible();
     await audit(page);
   });
 });

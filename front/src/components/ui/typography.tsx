@@ -16,6 +16,14 @@ export function DisplayTitle({ as: Tag = 'h1', children, className = '' }: Headi
   );
 }
 
+// Le titre d'une page : plus petit sur téléphone, comme dans la maquette
+export const pageHeadingClass =
+  'font-head text-l leading-[1.12] font-extrabold tracking-[-.01em] text-balance sm:text-xl';
+
+export function PageHeading({ children, className = '' }: TextProps) {
+  return <h1 className={`${pageHeadingClass} ${className}`}>{children}</h1>;
+}
+
 export function SectionTitle({ as: Tag = 'h2', children, className = '' }: HeadingProps) {
   return (
     <Tag

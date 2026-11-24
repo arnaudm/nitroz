@@ -6,7 +6,7 @@ import { Card } from '@/components/ui/card';
 import { Dialog } from '@/components/ui/dialog';
 import { CheckboxField, TextField } from '@/components/ui/field';
 import { Pill } from '@/components/ui/pill';
-import { Lead, TextLink } from '@/components/ui/typography';
+import { Lead, PageHeading, TextLink } from '@/components/ui/typography';
 import { DataNotice } from '@/features/legal/components/data-notice';
 import { useOpenTracks } from '@/features/tracks/api';
 import { ApiError } from '@/lib/api-client';
@@ -60,7 +60,7 @@ export function SignUpPage() {
   return (
     <div className="mx-auto max-w-140">
       <PageTitle>Créer mon compte</PageTitle>
-      <h1 className="font-head text-xl leading-[1.12] font-extrabold">Créer mon compte</h1>
+      <PageHeading>Créer mon compte</PageHeading>
       <Lead className="mt-2 mb-5.5">Pas de mot de passe : on t’envoie un lien par e-mail.</Lead>
 
       <Card className="flex flex-col gap-5">
