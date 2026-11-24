@@ -1,0 +1,67 @@
+// Icônes du design system, décoratives : le texte voisin porte le sens.
+
+const STAR = 'M12 2.5l2.8 6.1 6.7.7-5 4.5 1.4 6.6L12 17l-5.9 3.4 1.4-6.6-5-4.5 6.7-.7z';
+
+type IconProps = { className?: string };
+
+export function StarIcon({ className, size }: IconProps & { size?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" width={size} height={size}>
+      <path d={STAR} />
+    </svg>
+  );
+}
+
+export function LogoMark({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <path d="M2 5h5.5l6 7-6 7H2l6-7zM10.5 5H16l6 7-6 7h-5.5l6-7z" />
+    </svg>
+  );
+}
+
+type StrokeIconProps = IconProps & { children: React.ReactNode };
+
+function StrokeIcon({ className, children }: StrokeIconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {children}
+    </svg>
+  );
+}
+
+export function CalendarIcon({ className }: IconProps) {
+  return (
+    <StrokeIcon className={className}>
+      <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
+      <path d="M3.5 10h17M8 3v4M16 3v4" />
+    </StrokeIcon>
+  );
+}
+
+export function CheckIcon({ className }: IconProps) {
+  return (
+    <StrokeIcon className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8 12.5l3 3 5-6" />
+    </StrokeIcon>
+  );
+}
+
+export function GiftIcon({ className }: IconProps) {
+  return (
+    <StrokeIcon className={className}>
+      <rect x="4" y="10" width="16" height="10" rx="1.5" />
+      <path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7c2 0 5 .5 5-1.5S13.5 4 12 7" />
+    </StrokeIcon>
+  );
+}

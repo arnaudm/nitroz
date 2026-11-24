@@ -1,0 +1,51 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+import { HomePage } from './pages/home.page';
+
+test.describe('accueil', () => {
+  test('présente le site et mène à l’inscription', async ({ page }) => {
+    const home = new HomePage(page);
+    await home.goto();
+
+    await expect(home.heading).toHaveText('Tout le programme de 3ème, par petites séances.');
+    await expect(page).toHaveTitle('Tout le programme de 3ème, par petites séances · Nitroz');
+    await expect(home.signUp).toHaveAttribute('href', '/inscription');
+    await expect(home.signIn).toHaveAttribute('href', '/connexion');
+  });
+
+  test('liste les matières lues dans les chapitres par l’API', async ({ page }) => {
+    const home = new HomePage(page);
+    await home.goto();
+
+    await expect(home.subjects).toHaveCount(8);
+    await expect(page.getByText('Mathématiques')).toBeVisible();
+  });
+
+  test('ne défile pas horizontalement sur téléphone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const home = new HomePage(page);
+    await home.goto();
+    await expect(home.subjects).toHaveCount(8);
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(0);
+  });
+});
+
+// Un écran ajouté au parcours s'ajoute ici.
+test.describe('accessibilité', () => {
+  test('les écrans ne portent aucune violation', async ({ page }) => {
+    const home = new HomePage(page);
+    await home.goto();
+    await expect(home.subjects).toHaveCount(8);
+
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+
+    expect(results.violations).toEqual([]);
+  });
+});

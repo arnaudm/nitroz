@@ -22,7 +22,7 @@
   --dim: #9aa0c6;
 
   /* Violet : l'action et la progression */
-  --accent: #8b7dff; /* barres, anneau de niveau, palier en cours, focus */
+  --accent: #8b7dff; /* barres, cases de la semaine, focus */
   --accent-text: #a99fff; /* texte violet sur le fond */
   --action: #5b4ee8; /* bouton principal */
   --action-edge: #4337c2;
@@ -30,7 +30,7 @@
 
   /* Or : ce qui est gagné et les vraies récompenses, rien d'autre */
   --gold: #ffc83d;
-  --gold-edge: #b8913a; /* contour d'un palier récompense */
+  --gold-edge: #b8913a; /* contour d’une carte or (récompense des parents) */
   --gold-ink: #2a2100;
   --gold-glow: rgba(255, 200, 61, 0.45);
   --reward-bg: #2a2618;
@@ -39,6 +39,7 @@
   /* États */
   --ok: #3ee6b5;
   --redo: #ffb26b;
+  --required: #ff6b6b; /* astérisque des champs obligatoires */
 
   /* Carte du défi : blanche, posée sur le fond */
   --quest: #ffffff;

@@ -1,0 +1,174 @@
+-- Modèle de données : docs/03-specs/modele-de-donnees.md
+-- Le contenu (chapitres, questions) n'est pas en base : un chapitre est désigné
+-- par son code (M05), une question par son identifiant (M05-f1-ex2-c).
+
+-- Comptes
+
+CREATE TABLE `users` (
+  `id`                 INT           NOT NULL AUTO_INCREMENT,
+  `role`               ENUM('student', 'parent', 'relative') NOT NULL,
+  `email`              VARCHAR(255)  NOT NULL,
+  `first_name`         VARCHAR(80)   NULL,
+  `created_at`         DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `last_login_at`      DATETIME      NULL,
+  `track`              VARCHAR(40)   NULL,
+  `avatar`             VARCHAR(20)   NULL,
+  `parent_consent_at`  DATETIME      NULL,
+  `onboarded_at`       DATETIME      NULL,
+  `sounds`             TINYINT(1)    NULL,
+  `reduced_motion`     TINYINT(1)    NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `users_email` (`email`)
+);
+
+CREATE TABLE `study_schedules` (
+  `id`          INT   NOT NULL AUTO_INCREMENT,
+  `student_id`  INT   NOT NULL,
+  `days`        SET('mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun') NOT NULL,
+  `since`       DATE  NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `study_schedules_student_since` (`student_id`, `since`),
+  CONSTRAINT `study_schedules_student` FOREIGN KEY (`student_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+);
+
+CREATE TABLE `login_links` (
+  `id`             INT       NOT NULL AUTO_INCREMENT,
+  `user_id`        INT       NOT NULL,
+  `token_hash`     CHAR(64)  NOT NULL,
+  `code_hash`      CHAR(64)  NOT NULL,
+  `code_attempts`  TINYINT   NOT NULL DEFAULT 0,
+  `expires_at`     DATETIME  NOT NULL,
+  `used_at`        DATETIME  NULL,
+  `created_at`     DATETIME  NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `login_links_token_hash` (`token_hash`),
+  KEY `login_links_expires_at` (`expires_at`),
+  CONSTRAINT `login_links_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+);
+
+-- Famille
+
+CREATE TABLE `followers` (
+  `id`           INT           NOT NULL AUTO_INCREMENT,
+  `student_id`   INT           NOT NULL,
+  `user_id`      INT           NULL,
+  `email`        VARCHAR(255)  NOT NULL,
+  `invited_as`   ENUM('parent', 'relative') NOT NULL,
+  `consent`      TINYINT(1)    NOT NULL DEFAULT 0,
+  `status`       ENUM('invited', 'accepted', 'removed') NOT NULL DEFAULT 'invited',
+  `invited_by`   INT           NULL,
+  `token_hash`   CHAR(64)      NULL,
+  `expires_at`   DATETIME      NULL,
+  `accepted_at`  DATETIME      NULL,
+  `created_at`   DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `followers_student_email` (`student_id`, `email`),
+  UNIQUE KEY `followers_token_hash` (`token_hash`),
+  KEY `followers_email` (`email`),
+  CONSTRAINT `followers_student` FOREIGN KEY (`student_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `followers_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `followers_invited_by` FOREIGN KEY (`invited_by`) REFERENCES `users` (`id`) ON DELETE SET NULL
+);
+
+-- Séances
+
+CREATE TABLE `study_sessions` (
+  `id`              INT          NOT NULL AUTO_INCREMENT,
+  `student_id`      INT          NOT NULL,
+  `track`           VARCHAR(40)  NOT NULL,
+  `chapter`         CHAR(3)      NOT NULL,
+  `worksheet`       TINYINT      NOT NULL,
+  `kind`            ENUM('new', 'retry', 'worksheet2', 'review') NOT NULL,
+  `origin`          ENUM('suggested', 'subject', 'chosen') NOT NULL,
+  `step`            ENUM('lesson', 'reminder', 'worksheet', 'result', 'answer_key', 'summary') NOT NULL,
+  `started_at`      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `lesson_read_at`  DATETIME     NULL,
+  `finished_at`     DATETIME     NULL,
+  `day`             DATE         NULL,
+  `abandoned_at`    DATETIME     NULL,
+  -- une seule séance en cours par élève : l'index unique ignore les NULL.
+  -- Pas dérivée de student_id : MySQL refuse un CASCADE sur la base d'une colonne générée
+  `ongoing`         TINYINT AS (IF(`finished_at` IS NULL AND `abandoned_at` IS NULL, 1, NULL)) STORED,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `study_sessions_ongoing` (`student_id`, `ongoing`),
+  KEY `study_sessions_student_chapter` (`student_id`, `track`, `chapter`),
+  KEY `study_sessions_student_day` (`student_id`, `day`),
+  CONSTRAINT `study_sessions_student` FOREIGN KEY (`student_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+);
+
+CREATE TABLE `attempts` (
+  `id`                INT         NOT NULL AUTO_INCREMENT,
+  `study_session_id`  INT         NOT NULL,
+  `number`            TINYINT     NOT NULL,
+  `submitted_at`      DATETIME    NULL,
+  `score`             TINYINT     NULL,
+  `passed`            TINYINT(1)  NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `attempts_session_number` (`study_session_id`, `number`),
+  CONSTRAINT `attempts_study_session` FOREIGN KEY (`study_session_id`) REFERENCES `study_sessions` (`id`) ON DELETE CASCADE
+);
+
+CREATE TABLE `answers` (
+  `id`              INT           NOT NULL AUTO_INCREMENT,
+  `attempt_id`      INT           NOT NULL,
+  `question_ref`    VARCHAR(40)   NOT NULL,
+  `question_label`  VARCHAR(255)  NOT NULL,
+  `value`           TEXT          NULL,
+  `correct`         TINYINT(1)    NULL,
+  `graded_by`       ENUM('rule', 'ai', 'carried_over') NULL,
+  `ai_feedback`     TEXT          NULL,
+  `updated_at`      DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `answers_attempt_question` (`attempt_id`, `question_ref`),
+  CONSTRAINT `answers_attempt` FOREIGN KEY (`attempt_id`) REFERENCES `attempts` (`id`) ON DELETE CASCADE
+);
+
+-- Progression
+
+CREATE TABLE `chapter_progress` (
+  `student_id`  INT          NOT NULL,
+  `track`       VARCHAR(40)  NOT NULL,
+  `chapter`     CHAR(3)      NOT NULL,
+  `stars`       TINYINT      NOT NULL DEFAULT 0,
+  `next_kind`   ENUM('new', 'retry', 'worksheet2', 'review') NULL,
+  `due_on`      DATE         NULL,
+  `started_at`  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at`  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`student_id`, `track`, `chapter`),
+  KEY `chapter_progress_student_due` (`student_id`, `due_on`),
+  CONSTRAINT `chapter_progress_student` FOREIGN KEY (`student_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+);
+
+CREATE TABLE `confusions` (
+  `id`                 INT           NOT NULL AUTO_INCREMENT,
+  `student_id`         INT           NOT NULL,
+  `track`              VARCHAR(40)   NOT NULL,
+  `chapter`            CHAR(3)       NOT NULL,
+  `box_ref`            VARCHAR(40)   NOT NULL,
+  `box_label`          VARCHAR(255)  NOT NULL,
+  `level`              TINYINT       NOT NULL,
+  `created_at`         DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `seen_by_parent_at`  DATETIME      NULL,
+  PRIMARY KEY (`id`),
+  KEY `confusions_student_box` (`student_id`, `track`, `box_ref`),
+  CONSTRAINT `confusions_student` FOREIGN KEY (`student_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+);
+
+-- Récompenses des parents
+
+CREATE TABLE `rewards` (
+  `id`                  INT          NOT NULL AUTO_INCREMENT,
+  `student_id`          INT          NOT NULL,
+  `label`               VARCHAR(60)  NOT NULL,
+  `at_session`          INT          NOT NULL,
+  `created_by`          INT          NULL,
+  `created_at`          DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `reached_at`          DATETIME     NULL,
+  `reached_session_id`  INT          NULL,
+  `given_at`            DATETIME     NULL,
+  PRIMARY KEY (`id`),
+  KEY `rewards_student_at_session` (`student_id`, `at_session`),
+  CONSTRAINT `rewards_student` FOREIGN KEY (`student_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `rewards_created_by` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `rewards_reached_session` FOREIGN KEY (`reached_session_id`) REFERENCES `study_sessions` (`id`) ON DELETE SET NULL
+);

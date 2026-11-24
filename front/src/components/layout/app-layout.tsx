@@ -1,9 +1,31 @@
-import { Outlet } from 'react-router';
+import { Link, useLocation } from 'react-router';
 
+import { ButtonLink } from '@/components/ui/button-link';
+
+import { SiteShell } from './site-shell';
+
+// La coquille des pages publiques
 export function AppLayout() {
+  // L'en-tête ne propose pas la page où l'on est déjà
+  const { pathname } = useLocation();
+
   return (
-    <div className="mx-auto max-w-2xl px-6 py-10">
-      <Outlet />
-    </div>
+    <SiteShell
+      brandTo="/"
+      actions={
+        <>
+          {pathname !== '/connexion' && (
+            <Link to="/connexion" className="hidden font-bold text-muted hover:text-ink sm:inline">
+              Se connecter
+            </Link>
+          )}
+          {pathname !== '/inscription' && (
+            <ButtonLink to="/inscription" variant="ghost">
+              Créer mon compte
+            </ButtonLink>
+          )}
+        </>
+      }
+    />
   );
 }

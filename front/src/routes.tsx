@@ -6,13 +6,17 @@ import { RouteError } from '@/components/layout/route-error';
 
 const routes = createBrowserRouter([
   {
-    element: <AppLayout />,
     // Couvre tout l'arbre : react-router remonte l'erreur jusqu'au premier
     // errorElement rencontré.
     errorElement: <RouteError />,
     children: [
-      // lazy par feature : une route n'est téléchargée qu'à la visite
-      { index: true, lazy: () => import('@/features/books/pages/books-page') },
+      {
+        element: <AppLayout />,
+        children: [
+          // lazy par feature : une route n'est téléchargée qu'à la visite
+          { index: true, lazy: () => import('@/features/home/pages/home-page') },
+        ],
+      },
     ],
   },
 ]);

@@ -1,0 +1,40 @@
+import type { ButtonHTMLAttributes } from 'react';
+
+export type ButtonVariant = 'primary' | 'ghost' | 'text';
+export type ButtonSize = 'normal' | 'big';
+
+const base =
+  'inline-flex items-center justify-center gap-2 min-h-(--hit) transition disabled:cursor-not-allowed';
+
+const variants: Record<ButtonVariant, string> = {
+  // L'action principale de l'écran : une seule par écran
+  primary:
+    'rounded-m bg-action px-6 py-2.5 font-head font-bold text-action-ink shadow-[0_3px_0_var(--action-edge)] hover:brightness-110 active:translate-y-[3px] active:shadow-none disabled:opacity-45 disabled:shadow-none disabled:hover:brightness-100 disabled:active:translate-y-0',
+  ghost:
+    'rounded-m bg-fill-1 px-6 py-2.5 font-head font-bold text-ink shadow-[inset_0_0_0_1.5px_var(--line-2)] hover:bg-fill-2 active:translate-y-px disabled:opacity-45',
+  // Action secondaire discrète, soulignée
+  text: 'text-left text-xs text-muted underline underline-offset-4 hover:text-ink disabled:opacity-45',
+};
+
+const sizes: Record<ButtonSize, string> = {
+  normal: '',
+  big: 'min-h-14.5 px-8.5 py-3 text-(length:--t-m)',
+};
+
+export const buttonClass = (variant: ButtonVariant, size: ButtonSize = 'normal') =>
+  `${base} ${variants[variant]} ${sizes[size]}`;
+
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+};
+
+export function Button({
+  variant = 'primary',
+  size = 'normal',
+  type = 'button',
+  className = '',
+  ...props
+}: ButtonProps) {
+  return <button type={type} className={`${buttonClass(variant, size)} ${className}`} {...props} />;
+}

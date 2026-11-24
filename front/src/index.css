@@ -1,8 +1,9 @@
 @import 'tailwindcss';
 @import '@fontsource/atkinson-hyperlegible/400.css';
 @import '@fontsource/atkinson-hyperlegible/700.css';
-@import '@fontsource/unbounded/500.css';
-@import '@fontsource/unbounded/700.css';
+@import '@fontsource/rubik/500.css';
+@import '@fontsource/rubik/700.css';
+@import '@fontsource/rubik/800.css';
 @import './tokens.css';
 
 /* Design system Nitroz : les valeurs viennent de tokens.css, partagé avec docs/02-maquettes/ds.css */
@@ -18,6 +19,19 @@
   --color-fill-2: var(--fill-2);
   --color-line: var(--line);
   --color-line-2: var(--line-2);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-action: var(--action);
+  --color-action-edge: var(--action-edge);
+  --color-action-ink: var(--action-ink);
+  --color-quest: var(--quest);
+  --color-quest-ink: var(--quest-ink);
+  --color-quest-muted: var(--quest-muted);
+  --color-quest-soft: var(--quest-soft);
+  --color-quest-accent: var(--quest-accent);
+  --color-star-off: var(--star-off);
+  --color-reward-bg: var(--reward-bg);
+  --color-reward-ink: var(--reward-ink);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-dim: var(--dim);
@@ -26,6 +40,7 @@
   --color-gold-ink: var(--gold-ink);
   --color-ok: var(--ok);
   --color-redo: var(--redo);
+  --color-required: var(--required);
   --color-paper: var(--paper);
   --color-paper-ink: var(--paper-ink);
   --color-paper-muted: var(--paper-muted);
@@ -46,6 +61,7 @@
   --text-xxl: var(--t-xxl);
   --text-paper: var(--t-paper);
 
+  --radius-pill: var(--r-pill);
   --radius-l: var(--r-l);
   --radius-m: var(--r-m);
   --radius-s: var(--r-s);
@@ -54,6 +70,24 @@
 body {
   font-family: var(--face-read);
   font-size: var(--t-s);
-  background: var(--night);
+  line-height: 1.5;
+  min-height: 100vh;
+  background: var(--night) linear-gradient(180deg, var(--night-2) 0, var(--night) 70vh) no-repeat;
   color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--r-s);
+}
+
+/* Animations coupées si l'appareil le demande */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
 }

@@ -16,6 +16,12 @@ export default defineConfig({
     baseURL: BASE_URL,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
+    // De vraies barres de défilement, qui prennent de la place : sans elles,
+    // un débordement horizontal qu'elles provoqueraient passe inaperçu
+    launchOptions: {
+      ignoreDefaultArgs: ['--hide-scrollbars'],
+      args: ['--disable-features=OverlayScrollbar,OverlayScrollbars'],
+    },
   },
 
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],

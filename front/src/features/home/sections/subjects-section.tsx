@@ -1,0 +1,34 @@
+import { Lead, SectionTitle } from '@/components/ui/typography';
+import { useOpenTracks } from '@/features/tracks/api';
+import { chapterCount } from '@/features/tracks/types';
+
+import { SubjectsList } from '../components/subjects-list';
+
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
+export function SubjectsSection() {
+  const { data, isPending, isError } = useOpenTracks();
+  const track = data?.tracks[0];
+
+  return (
+    <section className="flex max-w-230 flex-col gap-5.5">
+      <SectionTitle>Toutes les matières</SectionTitle>
+      {isPending && <p className="text-muted">Chargement des matières…</p>}
+      {isError && (
+        <p role="alert" className="text-muted">
+          La liste des matières n’a pas pu être chargée. Recharge la page pour réessayer.
+        </p>
+      )}
+      {track && (
+        <>
+          <Lead>
+            Dans cette première version, tout y est : les {chapterCount(track)} chapitres du{' '}
+            {lowerFirst(track.exam)}, dans les {track.subjects.length} matières des épreuves
+            écrites. Chaque point est un chapitre.
+          </Lead>
+          <SubjectsList subjects={track.subjects} />
+        </>
+      )}
+    </section>
+  );
+}
