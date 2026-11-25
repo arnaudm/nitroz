@@ -1,3 +1,5 @@
+import { z } from 'zod';
+
 import type { Track as TrackContent } from './tracks.service';
 
 export interface Chapter {
@@ -31,4 +33,10 @@ export const serialize = (track: TrackContent): Track => ({
     name: subject.name,
     chapters: subject.chapters.map((chapter) => ({ code: chapter.code, name: chapter.name })),
   })),
+});
+
+export const FigureParams = z.object({
+  track: z.string().regex(/^[\w-]+$/),
+  code: z.string().regex(/^[A-Z]\d{2}$/),
+  name: z.string(),
 });

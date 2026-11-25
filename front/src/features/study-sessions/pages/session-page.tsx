@@ -1,0 +1,117 @@
+import { useMemo } from 'react';
+import { Navigate } from 'react-router';
+
+import { PageTitle } from '@/components/layout/page-title';
+import { Button } from '@/components/ui/button';
+import { ButtonLink } from '@/components/ui/button-link';
+import { Card } from '@/components/ui/card';
+import { FicheOutline, outlineFiche } from '@/components/ui/fiche-outline';
+import { Paper } from '@/components/ui/paper';
+import { Stepper } from '@/components/ui/stepper';
+import { STEPS } from '@/features/today/types';
+import { ApiError } from '@/lib/api-client';
+
+import { useCurrentSession, useMarkLessonRead } from '../api';
+import { STEPS_OF } from '../types';
+import type { StudySession } from '../types';
+
+function ChapterTitle({ session }: { session: StudySession }) {
+  return (
+    <>
+      <span className="text-m tabular-nums">{session.chapter.code}</span> · {session.chapter.title}
+    </>
+  );
+}
+
+// L'étape du cours (ou du rappel) : la fiche, à droite de quoi passer à la feuille,
+// et sur grand écran son plan à gauche
+function LessonStep({ session }: { session: StudySession }) {
+  const read = useMarkLessonRead();
+  const lesson = session.step === 'lesson';
+  const fiche = useMemo(() => outlineFiche(session.lessonHtml ?? ''), [session.lessonHtml]);
+  return (
+    <div
+      data-m={session.chapter.subject}
+      // la fiche garde une longueur de ligne lisible, la largeur en plus va au plan et aux consignes
+      className="grid items-start gap-6.5 min-[861px]:grid-cols-[minmax(0,52rem)_300px] xl:grid-cols-[minmax(0,52rem)_22rem] 2xl:grid-cols-[minmax(13rem,1fr)_minmax(0,52rem)_minmax(18rem,1fr)]"
+    >
+      <FicheOutline
+        entries={fiche.entries}
+        className="hidden 2xl:sticky 2xl:top-23.5 2xl:block 2xl:w-full 2xl:max-w-72 2xl:justify-self-end"
+      />
+      <Paper
+        subject={session.chapter.subject}
+        subjectName={session.chapter.subjectName}
+        title={<ChapterTitle session={session} />}
+        kind={lesson ? 'Fiche de cours' : 'Rappel : à retenir'}
+        html={fiche.html}
+      />
+      <aside className="flex flex-col gap-3.5 min-[861px]:sticky min-[861px]:top-23.5 2xl:max-w-96">
+        <Card className="flex flex-col gap-3.5 sm:px-5.5 sm:py-5">
+          <h2 className="font-bold">{lesson ? 'Lis la fiche de cours' : 'Avant la feuille'}</h2>
+          <p className="text-muted">
+            {lesson
+              ? 'Les encadrés « À retenir » sont l’essentiel.'
+              : 'Relis ces encadrés, puis fais la feuille sans regarder le cours.'}
+          </p>
+          {read.isError && (
+            <p role="alert" className="text-xs font-bold text-redo">
+              Ça n’a pas marché. Réessaie dans un instant.
+            </p>
+          )}
+          <Button disabled={read.isPending} onClick={() => read.mutate(session.id)}>
+            {lesson ? 'J’ai lu, à la feuille' : 'C’est bon, à la feuille'}
+          </Button>
+        </Card>
+      </aside>
+    </div>
+  );
+}
+
+// La séance en cours, étape par étape
+export function SessionPage() {
+  const { data: session, isPending, error } = useCurrentSession();
+
+  if (isPending) {
+    return <p className="text-muted">Chargement de ta séance…</p>;
+  }
+  if (error) {
+    // pas de séance en cours : retour aux séances du jour
+    if (error instanceof ApiError && error.problem.status === 404) {
+      return <Navigate to="/aujourdhui" replace />;
+    }
+    return (
+      <>
+        <PageTitle>Séance</PageTitle>
+        <p role="alert" className="text-muted">
+          Ta séance n’a pas pu être chargée. Recharge la page pour réessayer.
+        </p>
+      </>
+    );
+  }
+
+  const steps = STEPS_OF[session.kind];
+  const lessonStep = session.step === 'lesson' || session.step === 'reminder';
+
+  return (
+    <>
+      <PageTitle>{`${session.chapter.code} · ${STEPS[session.step]}`}</PageTitle>
+      <Stepper steps={steps.map((s) => STEPS[s])} current={steps.indexOf(session.step)} />
+      {lessonStep ? (
+        <LessonStep session={session} />
+      ) : (
+        <Card className="mx-auto flex max-w-140 flex-col items-start gap-3.5">
+          <h1 className="font-head text-l font-extrabold">{STEPS[session.step]}</h1>
+          <p className="text-muted">
+            Cette étape arrive bientôt sur le site. Ta séance est gardée : tu la reprendras ici.
+          </p>
+          <ButtonLink to="/aujourdhui" variant="ghost">
+            Retour à aujourd’hui
+          </ButtonLink>
+        </Card>
+      )}
+    </>
+  );
+}
+
+export const Component = SessionPage;

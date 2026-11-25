@@ -1,6 +1,10 @@
+import { useNavigate } from 'react-router';
+
 import { PageTitle } from '@/components/layout/page-title';
 import { pageHeadingClass } from '@/components/ui/typography';
 import { WeekBar } from '@/components/ui/week-bar';
+
+import { useStartSession } from '@/features/study-sessions/api';
 
 import { useToday } from '../api';
 import { CurrentSessionCard, DoneSessionCard, NextSessionCard } from '../components/session-cards';
@@ -32,6 +36,8 @@ const titleOf = (today: Today) => {
 // Aujourd'hui : la semaine, les deux séances du jour, la série, la récompense des parents
 export function TodayPage() {
   const { data, isPending, isError } = useToday();
+  const navigate = useNavigate();
+  const start = useStartSession();
 
   if (isPending) {
     return <p className="text-muted">Chargement de tes séances…</p>;
@@ -82,8 +88,18 @@ export function TodayPage() {
                   key={session.chapter.code}
                   session={session}
                   number={number}
-                  // la séance elle-même arrive avec la US-06
-                  onStart={() => {}}
+                  starting={start.isPending}
+                  error={
+                    start.isError
+                      ? 'La séance n’a pas pu être lancée. Réessaie dans un instant.'
+                      : undefined
+                  }
+                  onStart={() =>
+                    start.mutate(
+                      { chapter: session.chapter.code, origin: 'suggested' },
+                      { onSuccess: () => navigate('/seance') },
+                    )
+                  }
                 />
               );
             }

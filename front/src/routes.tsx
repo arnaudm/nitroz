@@ -4,6 +4,7 @@ import { createBrowserRouter } from 'react-router';
 import { AppLayout } from '@/components/layout/app-layout';
 import { FocusLayout } from '@/components/layout/focus-layout';
 import { RouteError } from '@/components/layout/route-error';
+import { SessionLayout } from '@/components/layout/session-layout';
 
 const routes = createBrowserRouter([
   {
@@ -41,6 +42,16 @@ const routes = createBrowserRouter([
             lazy: () => import('@/features/accounts/pages/student-layout'),
             children: [
               { path: 'aujourdhui', lazy: () => import('@/features/today/pages/today-page') },
+            ],
+          },
+          {
+            // Le tunnel d'une séance
+            element: <SessionLayout />,
+            children: [
+              {
+                path: 'seance',
+                lazy: () => import('@/features/study-sessions/pages/session-page'),
+              },
             ],
           },
         ],

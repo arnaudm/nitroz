@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 
@@ -101,6 +102,31 @@ describe('TodayPage', () => {
 
     expect(await screen.findByText('Choisir le film du soir')).toBeInTheDocument();
     expect(screen.getByText('Une récompense de tes parents, dans 7 séances.')).toBeInTheDocument();
+  });
+
+  it('lance la séance proposée et ouvre son tunnel', async () => {
+    let body: unknown;
+    server.use(
+      http.post('/api/study-sessions', async ({ request }) => {
+        body = await request.json();
+        return HttpResponse.json({}, { status: 201 });
+      }),
+    );
+    renderWithProviders(<TodayPage />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Lancer la séance' }));
+
+    await expect.poll(() => screen.getByTestId('location').textContent).toBe('/seance');
+    expect(body).toEqual({ chapter: 'M01', origin: 'suggested' });
+  });
+
+  it('dit quand la séance n’a pas pu être lancée', async () => {
+    server.use(http.post('/api/study-sessions', () => problem(500, 'about:blank')));
+    renderWithProviders(<TodayPage />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Lancer la séance' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(/n’a pas pu être lancée/);
   });
 
   it('signale une erreur serveur', async () => {

@@ -34,3 +34,25 @@ describe('api/tracks', function () {
     });
   });
 });
+
+const url = (name: string) => `/api/tracks/3eme-2026-2027/chapters/F15/figures/${name}`;
+
+describe('api/tracks figures', function () {
+  it('sert une image d’une fiche à un compte connecté', async () => {
+    const res = await agent.get(url('delacroix-liberte.jpg'), { session: { userId: 1 } });
+
+    assert.strictEqual(res.statusCode, 200);
+  });
+
+  it('refuse un nom qui sortirait du dossier', async () => {
+    const res = await agent.get(url('..%2F..%2Fparcours.md'), { session: { userId: 1 } });
+
+    assert.strictEqual(res.statusCode, 404);
+  });
+
+  it('répond 401 sans session', async () => {
+    const res = await agent.get(url('delacroix-liberte.jpg'));
+
+    assert.strictEqual(res.statusCode, 401);
+  });
+});

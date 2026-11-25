@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Link, Outlet } from 'react-router';
+import { Link, Outlet, ScrollRestoration } from 'react-router';
 
 import { LogoMark } from '@/components/ui/icons';
 
@@ -26,10 +26,12 @@ type SiteShellProps = {
   nav?: ReactNode;
   // ce que l'en-tête propose à droite
   actions?: ReactNode;
+  // pas de pied de page dans le tunnel d'une séance
+  footer?: boolean;
 };
 
 // La coquille commune : en-tête, contenu, pied de page
-export function SiteShell({ brandTo, nav, actions }: SiteShellProps) {
+export function SiteShell({ brandTo, nav, actions, footer = true }: SiteShellProps) {
   return (
     <>
       <header className="sticky top-0 z-10 border-b border-line bg-night/90 backdrop-blur-md">
@@ -52,15 +54,19 @@ export function SiteShell({ brandTo, nav, actions }: SiteShellProps) {
       <main className={`${wrap} pt-9 pb-20`}>
         <Outlet />
       </main>
+      {/* une nouvelle page s'ouvre en haut ; un retour arrière retrouve sa position */}
+      <ScrollRestoration />
 
-      <footer className={`${wrap} flex flex-wrap gap-x-5.5 gap-y-2 pb-14 text-xs text-dim`}>
-        <Link to="/mentions-legales" className="hover:text-ink">
-          Mentions légales
-        </Link>
-        <Link to="/confidentialite" className="hover:text-ink">
-          Confidentialité
-        </Link>
-      </footer>
+      {footer && (
+        <footer className={`${wrap} flex flex-wrap gap-x-5.5 gap-y-2 pb-14 text-xs text-dim`}>
+          <Link to="/mentions-legales" className="hover:text-ink">
+            Mentions légales
+          </Link>
+          <Link to="/confidentialite" className="hover:text-ink">
+            Confidentialité
+          </Link>
+        </footer>
+      )}
     </>
   );
 }

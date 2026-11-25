@@ -19,6 +19,9 @@ const contentSecurityPolicy = (dev: boolean, faroUrl?: string) => {
     "default-src 'self'",
     `script-src 'self'${inline}`,
     `style-src 'self'${inline}`,
+    // Les fiches rendues par l'API portent des attributs style (formules
+    // KaTeX, largeur des figures) ; les balises <style> restent interdites
+    "style-src-attr 'unsafe-inline'",
     "img-src 'self' data:",
     "font-src 'self'",
     `connect-src 'self'${faro}${dev ? ' ws:' : ''}`,
@@ -96,6 +99,10 @@ export default defineConfig(({ mode, command }) => {
       // téléversement les donne à Grafana, le navigateur ne les télécharge
       // jamais.
       sourcemap: 'hidden',
+      // Les polices restent des fichiers : intégrées en data:, la politique
+      // de sécurité (font-src 'self') les bloquerait
+      assetsInlineLimit: (file: string) =>
+        /\.(woff2?|ttf|otf|eot)$/.test(file) ? false : undefined,
     },
 
     // Le navigateur ne voit qu'une seule origine, donc le cookie de session

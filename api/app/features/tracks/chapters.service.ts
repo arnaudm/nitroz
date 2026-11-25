@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { renderFiche } from './render';
 import { findChaptersDir, frontMatter, getTrack } from './tracks.service';
 import type { SubjectCode } from './tracks.service';
 
@@ -83,4 +84,43 @@ export const getChapterContent = (trackCode: string, code: string): ChapterConte
   }
   cache.set(key, content);
   return content;
+};
+
+// Une image du dossier figures/ d'un chapitre : seulement un nom simple, jamais un chemin
+const FIGURE_NAME = /^[\w-]+\.(jpe?g|png|webp|svg)$/;
+
+export const figurePath = (trackCode: string, code: string, name: string): string | null => {
+  if (!FIGURE_NAME.test(name)) {
+    return null;
+  }
+  const chapter = getTrack(trackCode)
+    ?.subjects.flatMap((s) => s.chapters)
+    .find((c) => c.code === code);
+  if (!chapter?.dir) {
+    return null;
+  }
+  const file = path.join(findChaptersDir(), trackCode, chapter.dir, 'figures', name);
+  return fs.existsSync(file) ? file : null;
+};
+
+const lessons = new Map<string, string | null>();
+
+// Le HTML de la fiche de cours, rendu une fois puis gardé en mémoire
+export const getLessonHtml = (trackCode: string, code: string): string | null => {
+  const key = `${trackCode}/${code}`;
+  if (lessons.has(key)) {
+    return lessons.get(key)!;
+  }
+  const chapter = getTrack(trackCode)
+    ?.subjects.flatMap((s) => s.chapters)
+    .find((c) => c.code === code);
+  const html =
+    chapter?.available && chapter.dir
+      ? renderFiche(
+          path.join(findChaptersDir(), trackCode, chapter.dir, 'cours.md'),
+          (name) => `/api/tracks/${trackCode}/chapters/${code}/figures/${name}`,
+        )
+      : null;
+  lessons.set(key, html);
+  return html;
 };

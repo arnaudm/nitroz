@@ -1,0 +1,385 @@
+/* Fiche sur papier clair : mêmes encadrés et couleurs que les PDF. Repris de docs/02-maquettes/ds.css : le HTML vient de l'API, Tailwind ne peut pas le styler. */
+.paper {
+  --ink: var(--paper-ink);
+  --muted: var(--paper-muted);
+  --rule: var(--paper-rule);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--r-l);
+  overflow: hidden;
+  padding-bottom: 30px;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+}
+.paper :focus-visible {
+  outline-color: var(--m, var(--ink));
+}
+.shead {
+  background: var(--m-soft);
+  border-left: 7px solid var(--m);
+  padding: 22px 30px;
+}
+.shead .tag {
+  font-size: var(--t-xs);
+  font-weight: 700;
+  color: var(--m);
+}
+.shead h1 {
+  font-family: var(--face-head);
+  font-size: var(--t-l);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  margin: 6px 0;
+  text-wrap: balance;
+}
+.shead .meta {
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+.fiche {
+  font-family: var(--face-read);
+  font-size: var(--t-paper);
+  line-height: 1.55;
+  padding: 8px 30px 0;
+  color: var(--ink);
+}
+.fiche h1 {
+  font-size: var(--t-m);
+  margin: 26px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--m);
+}
+/* un saut depuis le plan ne cache pas la partie sous l'en-tête */
+.fiche [id] {
+  scroll-margin-top: 94px;
+}
+.fiche h2 {
+  font-size: var(--t-paper);
+  margin: 24px 0 8px;
+  color: var(--m);
+}
+.fiche h3 {
+  font-size: var(--t-paper);
+  margin: 18px 0 6px;
+}
+.fiche p {
+  margin: 6px 0 10px;
+}
+.fiche ul,
+.fiche ol {
+  margin: 6px 0 10px;
+  padding-left: 26px;
+}
+.fiche li {
+  margin: 3px 0;
+}
+.fiche table {
+  border-collapse: collapse;
+  margin: 10px 0 14px;
+  font-size: var(--t-s);
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.fiche th,
+.fiche td {
+  border: 1px solid var(--rule);
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.fiche th {
+  background: #f0f2f6;
+}
+.fiche td:empty {
+  height: 34px;
+}
+.fiche code {
+  font-family: inherit;
+  background: #f0f2f6;
+  padding: 0 4px;
+  border-radius: var(--r-s);
+}
+.fiche hr {
+  border: none;
+  border-top: 1px dashed var(--rule);
+  margin: 18px 0;
+}
+.fiche blockquote {
+  margin: 10px 0 14px;
+  padding: 12px 16px;
+  background: #f2f3f5;
+  border-left: 3px solid var(--muted);
+  border-radius: 0 var(--r-m) var(--r-m) 0;
+}
+.fiche blockquote p {
+  margin: 0;
+}
+.fiche pre {
+  background: #f2f3f5;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-s);
+  padding: 10px 16px;
+  font-size: var(--t-xs);
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+.fiche pre code {
+  background: none;
+  padding: 0;
+  font-family: Menlo, Consolas, monospace;
+}
+.fiche .box {
+  border-left: 5px solid var(--c);
+  background: var(--bg-c);
+  border-radius: 0 var(--r-m) var(--r-m) 0;
+  padding: 10px 18px 12px;
+  margin: 12px 0 14px;
+}
+.fiche .box > :last-child {
+  margin-bottom: 0;
+}
+/* Titre en casse normale et icône dessinée : plus lisible que des capitales espacées et des emojis */
+.fiche .box-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--c) 78%, #000);
+  font-size: var(--t-xs);
+  margin-bottom: 4px;
+}
+.fiche .box-title::before {
+  content: '';
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: var(--ico) center / contain no-repeat;
+  mask: var(--ico) center / contain no-repeat;
+}
+.fiche .definition {
+  --c: #2459c9;
+  --bg-c: #eaf0fc;
+  --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19'/%3E%3C/svg%3E");
+}
+.fiche .methode {
+  --c: #1b8a4b;
+  --bg-c: #e8f6ee;
+  --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M10 6h10M10 12h10M10 18h10M4 6h1.5M4 12h1.5M4 18h1.5'/%3E%3C/svg%3E");
+}
+.fiche .piege {
+  --c: #c8322f;
+  --bg-c: #fdecec;
+  --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5 2.5 20h19zM12 10v4.5M12 17.5v.01'/%3E%3C/svg%3E");
+}
+.fiche .exemple {
+  --c: #6b7280;
+  --bg-c: #f3f4f6;
+  --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19zM13.5 7l3.5 3.5'/%3E%3C/svg%3E");
+}
+.fiche .retenir {
+  --c: #b7791f;
+  --bg-c: #fff6dd;
+  border: 2px solid #b7791f;
+  border-left-width: 6px;
+  --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.8 6.1 6.7.7-5 4.5 1.4 6.6L12 17l-5.9 3.4 1.4-6.6-5-4.5 6.7-.7z'/%3E%3C/svg%3E");
+}
+.fiche .astuce {
+  --c: #7c3aed;
+  --bg-c: #f2ecfe;
+  --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z'/%3E%3C/svg%3E");
+}
+.fiche .colonnes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 28px;
+}
+.fiche .colonnes > div {
+  min-width: 0;
+}
+.fiche .lignes {
+  margin: 0 0 12px;
+}
+.fiche .lignes > div {
+  height: 34px;
+  border-bottom: 1px solid var(--rule);
+}
+.fiche .cadre {
+  height: calc(var(--n) * 34px);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-s);
+  background-image: radial-gradient(var(--rule) 0.8px, transparent 0.8px);
+  background-size: 18px 18px;
+  margin: 6px 0 12px;
+}
+.fiche .trou {
+  display: inline-block;
+  min-width: 110px;
+  border-bottom: 1.5px dotted var(--muted);
+}
+.fiche .figure {
+  margin: 8px auto 12px;
+  max-width: 100%;
+}
+.fiche .figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.fiche .figure line,
+.fiche .figure path,
+.fiche .figure polyline,
+.fiche .figure polygon {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  fill: none;
+  stroke-linecap: round;
+}
+.fiche .figure .acc {
+  stroke: var(--m);
+  stroke-width: 2.4;
+}
+.fiche .figure .fin {
+  stroke-width: 1;
+}
+.fiche .figure .pointille {
+  stroke-dasharray: 4 3;
+  stroke-width: 1;
+}
+.fiche .figure circle {
+  fill: var(--ink);
+  stroke: none;
+}
+.fiche .figure rect {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  fill: none;
+}
+.fiche .figure text {
+  font-family: var(--face-read);
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+.fiche .figure text.acc-t {
+  fill: var(--m);
+  font-size: 11px;
+}
+.fiche .figure text.mesure {
+  font-weight: 400;
+  font-size: 12px;
+}
+.fiche .figure.image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-s);
+}
+.fiche .legende {
+  font-size: var(--t-xs);
+  color: var(--muted);
+  text-align: center;
+  margin: -4px 0 12px;
+}
+.fiche .katex {
+  font-size: 1.05em;
+}
+
+/* Ce que la remise à zéro de Tailwind (preflight) retire au HTML des fiches */
+.fiche h1,
+.fiche h2,
+.fiche h3,
+.shead h1 {
+  font-weight: 700;
+}
+.fiche ol {
+  list-style: decimal;
+}
+.fiche ul {
+  list-style: disc;
+}
+
+@media (max-width: 640px) {
+  .fiche {
+    padding: 8px 18px 0;
+    font-size: var(--t-s);
+  }
+  .fiche .colonnes {
+    grid-template-columns: 1fr;
+  }
+  .shead {
+    padding: 18px;
+  }
+}
+
+/* Saisie des réponses, sur la fiche papier (docs/02-maquettes/ds.css) */
+.fiche .rep {
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 0;
+  border-bottom: 2px solid var(--rule);
+  border-radius: var(--r-s) var(--r-s) 0 0;
+  padding: 1px 8px;
+  min-width: 110px;
+  max-width: 100%;
+  min-height: 36px;
+}
+.fiche .rep:focus {
+  outline: none;
+  border-color: var(--m);
+  background: var(--m-soft);
+}
+.fiche td .rep {
+  min-width: 0;
+  width: 100%;
+}
+.fiche .redac {
+  display: block;
+  width: 100%;
+  min-height: calc(var(--l, 3) * 1.7em + 16px);
+  margin: 4px 0 12px;
+  font: inherit;
+  line-height: 1.7;
+  color: var(--ink);
+  padding: 8px 14px;
+  border: 1.5px solid var(--rule);
+  border-radius: var(--r-m);
+  resize: vertical;
+  background: #fff
+    repeating-linear-gradient(transparent 0 calc(1.7em - 1px), #e6e9f0 calc(1.7em - 1px) 1.7em);
+  background-attachment: local;
+}
+.fiche .redac.calc {
+  background-image: radial-gradient(var(--paper-rule) 0.8px, transparent 0.8px);
+  background-size: 18px 18px;
+}
+.fiche .redac:focus {
+  outline: none;
+  border-color: var(--m);
+}
+.fiche .coche {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: 0 4px;
+  vertical-align: middle;
+  border-radius: var(--r-s);
+  box-shadow: inset 0 0 0 2px var(--rule);
+  background: #fff;
+  cursor: pointer;
+}
+.fiche .coche:checked {
+  box-shadow: none;
+  background: var(--m)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+    center / 20px no-repeat;
+}
+.fiche .coche:focus-visible {
+  outline: 3px solid var(--m);
+  outline-offset: 2px;
+}
