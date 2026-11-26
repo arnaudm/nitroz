@@ -12,6 +12,7 @@ import { STEPS } from '@/features/today/types';
 import { ApiError } from '@/lib/api-client';
 
 import { useCurrentSession, useMarkLessonRead } from '../api';
+import { WorksheetSection } from '../sections/worksheet-section';
 import { STEPS_OF } from '../types';
 import type { StudySession } from '../types';
 
@@ -99,6 +100,12 @@ export function SessionPage() {
       <Stepper steps={steps.map((s) => STEPS[s])} current={steps.indexOf(session.step)} />
       {lessonStep ? (
         <LessonStep session={session} />
+      ) : session.step === 'worksheet' && session.worksheet ? (
+        <WorksheetSection
+          key={session.worksheet.attempt}
+          session={session}
+          worksheet={session.worksheet}
+        />
       ) : (
         <Card className="mx-auto flex max-w-140 flex-col items-start gap-3.5">
           <h1 className="font-head text-l font-extrabold">{STEPS[session.step]}</h1>

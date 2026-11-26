@@ -8,7 +8,35 @@ export interface StudySession {
   chapter: { code: string; title: string; subject: string; subjectName: string };
   stars: number;
   lessonHtml: string | null;
+  worksheet: Worksheet | null;
 }
+
+export type QuestionKind = 'text' | 'calc' | 'writing' | 'cell' | 'check';
+
+export interface Question {
+  ref: string;
+  kind: QuestionKind;
+  required: boolean;
+  label: string;
+  options?: number;
+  lines?: number;
+}
+
+// Le texte saisi, ou les rangs des cases cochées
+export type AnswerValue = string | number[];
+
+export interface Worksheet {
+  number: number;
+  attempt: number;
+  html: string;
+  questions: Question[];
+  answers: Record<string, AnswerValue | null>;
+}
+
+export const isFilled = (question: Question, value: AnswerValue | null | undefined) =>
+  question.kind === 'check'
+    ? Array.isArray(value) && value.length > 0
+    : typeof value === 'string' && value.trim() !== '';
 
 // Les étapes de chaque type de séance, dans l'ordre
 export const STEPS_OF: Record<Kind, Step[]> = {

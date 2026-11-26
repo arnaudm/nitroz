@@ -29,6 +29,7 @@
     "@opentelemetry/sdk-node": "^0.223.0",
     "@opentelemetry/semantic-conventions": "^1.44.0",
     "katex": "^0.16.47",
+    "linkedom": "^0.18.15",
     "markdown-it": "^14.3.3",
     "markdown-it-container": "^4.0.0",
     "markdown-it-texmath": "^1.0.0",

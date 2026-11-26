@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { apiClient } from '@/lib/api-client';
 
-import type { StudySession } from './types';
+import type { AnswerValue, StudySession } from './types';
 
 const keys = {
   current: ['study-session', 'current'] as const,
@@ -33,6 +33,23 @@ export function useMarkLessonRead() {
   return useMutation({
     mutationFn: (id: number) =>
       apiClient.post<StudySession>(`/api/study-sessions/${id}/lesson-read`, {}),
+    onSuccess: (session) => queryClient.setQueryData(keys.current, session),
+  });
+}
+
+// Une réponse, enregistrée au fil de la saisie ; le cache n'a rien à savoir
+export function useSaveAnswer(sessionId: number) {
+  return useMutation({
+    mutationFn: ({ ref, value }: { ref: string; value: AnswerValue }) =>
+      apiClient.put<void>(`/api/study-sessions/${sessionId}/answers/${ref}`, { value }),
+  });
+}
+
+export function useSubmitWorksheet() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) =>
+      apiClient.post<StudySession>(`/api/study-sessions/${id}/submit`, {}),
     onSuccess: (session) => queryClient.setQueryData(keys.current, session),
   });
 }

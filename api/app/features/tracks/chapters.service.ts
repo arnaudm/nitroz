@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { renderFiche } from './render';
+import { toForm } from './worksheet';
+import type { WorksheetForm } from './worksheet';
 import { findChaptersDir, frontMatter, getTrack } from './tracks.service';
 import type { SubjectCode } from './tracks.service';
 
@@ -123,4 +125,34 @@ export const getLessonHtml = (trackCode: string, code: string): string | null =>
       : null;
   lessons.set(key, html);
   return html;
+};
+
+const forms = new Map<string, WorksheetForm | null>();
+
+// La feuille N en formulaire, préparée une fois puis gardée en mémoire
+export const getWorksheetForm = (
+  trackCode: string,
+  code: string,
+  worksheet: 1 | 2,
+): WorksheetForm | null => {
+  const key = `${trackCode}/${code}/${worksheet}`;
+  if (forms.has(key)) {
+    return forms.get(key)!;
+  }
+  const chapter = getTrack(trackCode)
+    ?.subjects.flatMap((s) => s.chapters)
+    .find((c) => c.code === code);
+  const file = chapter?.dir
+    ? path.join(findChaptersDir(), trackCode, chapter.dir, `exercices-${worksheet}.md`)
+    : null;
+  const form =
+    file && fs.existsSync(file)
+      ? toForm(
+          renderFiche(file, (name) => `/api/tracks/${trackCode}/chapters/${code}/figures/${name}`),
+          code,
+          worksheet,
+        )
+      : null;
+  forms.set(key, form);
+  return form;
 };

@@ -1,0 +1,165 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Paper } from '@/components/ui/paper';
+import { Stars } from '@/components/ui/stars';
+import { KINDS } from '@/features/today/types';
+
+import { useSaveAnswer, useSubmitWorksheet } from '../api';
+import { AnswerField } from '../components/answer-field';
+import { isFilled } from '../types';
+import { useFieldSlots } from '../use-field-slots';
+import type { AnswerValue, StudySession, Worksheet } from '../types';
+
+const SAVE_DELAY = 600;
+const ORDINALS = ['', '1re', '2e', '3e'];
+
+// La feuille à remplir : les champs dans la fiche, à côté le compteur et la validation
+export function WorksheetSection({
+  session,
+  worksheet,
+}: {
+  session: StudySession;
+  worksheet: Worksheet;
+}) {
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [answers, setAnswers] = useState(worksheet.answers);
+  const [saveFailed, setSaveFailed] = useState(false);
+  // les réponses qui attendent de partir, avec leur minuterie
+  const pending = useRef(
+    new Map<string, { timer: ReturnType<typeof setTimeout>; value: AnswerValue }>(),
+  );
+  const save = useSaveAnswer(session.id);
+  const submit = useSubmitWorksheet();
+
+  const slots = useFieldSlots(contentRef, worksheet.html);
+
+  const { mutateAsync } = save;
+  const send = useCallback(
+    (ref: string, value: AnswerValue) =>
+      mutateAsync({ ref, value }).then(
+        () => setSaveFailed(false),
+        () => setSaveFailed(true),
+      ),
+    [mutateAsync],
+  );
+
+  // Envoie tout de suite ce qui attend encore
+  const flush = useCallback(() => {
+    const waiting = [...pending.current];
+    pending.current.clear();
+    return Promise.all(
+      waiting.map(([ref, { timer, value }]) => {
+        clearTimeout(timer);
+        return send(ref, value);
+      }),
+    );
+  }, [send]);
+
+  // Enregistrée au fil de la saisie : une réponse part quand on s'arrête de taper
+  const change = (ref: string, value: AnswerValue) => {
+    setAnswers((current) => ({ ...current, [ref]: value }));
+    clearTimeout(pending.current.get(ref)?.timer);
+    const timer = setTimeout(() => {
+      pending.current.delete(ref);
+      void send(ref, value);
+    }, SAVE_DELAY);
+    pending.current.set(ref, { timer, value });
+  };
+
+  // En quittant la feuille (« Quitter », autre page), ce qui attend part tout de suite
+  useEffect(() => () => void flush(), [flush]);
+
+  const flushAndSubmit = async () => {
+    await flush();
+    submit.mutate(session.id);
+  };
+
+  const required = worksheet.questions.filter((q) => q.required);
+  const done = required.filter((q) => isFilled(q, answers[q.ref])).length;
+  const complete = done === required.length;
+  const byRef = new Map(worksheet.questions.map((q) => [q.ref, q]));
+  const star = KINDS[session.kind].star;
+
+  return (
+    <div
+      data-m={session.chapter.subject}
+      className="grid items-start gap-6.5 min-[861px]:grid-cols-[minmax(0,1fr)_300px]"
+    >
+      <Paper
+        subject={session.chapter.subject}
+        subjectName={session.chapter.subjectName}
+        title={
+          <>
+            <span className="text-m tabular-nums">{session.chapter.code}</span> ·{' '}
+            {session.chapter.title}
+          </>
+        }
+        kind={`Feuille d’exercices ${worksheet.number}`}
+        html={worksheet.html}
+        contentRef={contentRef}
+      >
+        {slots.map((slot) => {
+          const question = byRef.get(slot.ref);
+          return (
+            question &&
+            createPortal(
+              <AnswerField
+                question={question}
+                value={answers[slot.ref]}
+                option={slot.option}
+                optionLabel={slot.optionLabel}
+                onChange={(value) => change(slot.ref, value)}
+              />,
+              slot.element,
+              `${slot.ref}-${slot.option ?? ''}`,
+            )
+          );
+        })}
+      </Paper>
+
+      <aside className="flex flex-col gap-3.5 min-[861px]:sticky min-[861px]:top-23.5">
+        <Card className="flex flex-col gap-3.5 sm:px-5.5 sm:py-5">
+          <h2 className="font-bold">Remplis toute la feuille</h2>
+          <div className="flex items-center gap-2.5 text-xs text-muted">
+            <span aria-live="polite">
+              {done} {done > 1 ? 'réponses' : 'réponse'} sur {required.length}
+            </span>
+            <span
+              className="h-1.5 flex-1 overflow-hidden rounded-pill bg-fill-2"
+              aria-hidden="true"
+            >
+              <i
+                className="block h-full rounded-pill bg-m-night"
+                style={{ width: `${required.length ? (100 * done) / required.length : 100}%` }}
+              />
+            </span>
+          </div>
+          {saveFailed && (
+            <p role="alert" className="text-xs font-bold text-redo">
+              Une réponse n’a pas pu être enregistrée. Vérifie ta connexion : elle repartira à la
+              prochaine saisie.
+            </p>
+          )}
+          {submit.isError && (
+            <p role="alert" className="text-xs font-bold text-redo">
+              La feuille n’a pas pu être validée. Réessaie dans un instant.
+            </p>
+          )}
+          <Button disabled={!complete || submit.isPending} onClick={() => void flushAndSubmit()}>
+            Valider ma feuille
+          </Button>
+          <p className="text-muted">Tu peux changer tes réponses tant que tu n’as pas validé.</p>
+          <div className="flex items-center gap-3.5 rounded-m bg-fill-1 px-4.5 py-3.5">
+            <Stars count={session.stars} goal={star} size={24} />
+            <p className="text-xs text-muted">
+              80 % de réponses justes allument la {ORDINALS[star]} étoile.
+            </p>
+          </div>
+        </Card>
+      </aside>
+    </div>
+  );
+}

@@ -5,7 +5,9 @@ import type {
   StudySessionRow,
   StudySessionStep,
 } from '../../models/StudySession';
+import type { AnswerValue } from '../../models/Answer';
 import type { ChapterContent } from '../tracks/chapters.service';
+import type { Question } from '../tracks/worksheet';
 
 export const StartSession = z.object({
   chapter: z.string().regex(/^[A-Z]\d{2}$/),
@@ -13,6 +15,16 @@ export const StartSession = z.object({
 });
 
 export const SessionId = z.object({ id: z.coerce.number().int().positive() });
+
+export const AnswerParams = z.object({
+  id: z.coerce.number().int().positive(),
+  ref: z.string().regex(/^[A-Z]\d{2}-f[12]-ex\d+-[a-z]+$/),
+});
+
+// Le texte saisi, ou les rangs des cases cochées
+export const SaveAnswer = z.object({
+  value: z.union([z.string().max(5000), z.array(z.number().int().min(0)).max(20)]),
+});
 
 export interface StudySession {
   id: number;
@@ -22,6 +34,14 @@ export interface StudySession {
   stars: number;
   // la fiche de cours, pour l'étape du cours ou du rappel
   lessonHtml: string | null;
+  // la feuille en formulaire, à l'étape de la feuille
+  worksheet: {
+    number: number;
+    attempt: number;
+    html: string;
+    questions: Question[];
+    answers: Record<string, AnswerValue | null>;
+  } | null;
 }
 
 export const serialize = (
@@ -29,6 +49,7 @@ export const serialize = (
   content: ChapterContent,
   stars: number,
   lessonHtml: string | null,
+  worksheet: StudySession['worksheet'],
 ): StudySession => ({
   id: session.id,
   kind: session.kind,
@@ -41,4 +62,5 @@ export const serialize = (
   },
   stars,
   lessonHtml: session.step === 'lesson' || session.step === 'reminder' ? lessonHtml : null,
+  worksheet,
 });

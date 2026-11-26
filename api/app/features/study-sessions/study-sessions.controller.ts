@@ -15,6 +15,9 @@ const SESSION_NOT_FOUND = '/problems/study-session-not-found';
 const CHAPTER_NOT_FOUND = '/problems/chapter-not-found';
 const CHAPTER_MASTERED = '/problems/chapter-mastered';
 const OTHER_SESSION_ONGOING = '/problems/other-session-ongoing';
+const NOT_AT_WORKSHEET = '/problems/not-at-worksheet';
+const UNKNOWN_QUESTION = '/problems/unknown-question';
+const MISSING_ANSWERS = '/problems/missing-answers';
 
 // L'élève connecté, ou la réponse qui dit pourquoi pas
 const studentOf = async <P>(req: Request<P>, res: Response) => {
@@ -39,7 +42,13 @@ const respond = async (res: Response<dto.StudySession>, session: StudySessionRow
   res
     .status(status)
     .json(
-      dto.serialize(described.session, described.content, described.stars, described.lessonHtml),
+      dto.serialize(
+        described.session,
+        described.content,
+        described.stars,
+        described.lessonHtml,
+        described.worksheet,
+      ),
     );
 };
 
@@ -93,3 +102,71 @@ export const markLessonRead: ApiHandler<{ params: typeof dto.SessionId }> = asyn
   await respond(res, await service.markLessonRead(session));
 };
 markLessonRead.params = dto.SessionId;
+
+// La séance de l'élève, en cours ; celle d'un autre élève n'existe pas pour lui
+const ownOngoing = async (studentId: number, id: number) => {
+  const session = await StudySession.find(id);
+  return session &&
+    session.student_id === studentId &&
+    !session.finished_at &&
+    !session.abandoned_at
+    ? session
+    : null;
+};
+
+export const saveAnswer: ApiHandler<{
+  params: typeof dto.AnswerParams;
+  body: typeof dto.SaveAnswer;
+}> = async (req, res) => {
+  const student = await studentOf(req, res);
+  if (!student) {
+    return;
+  }
+  const session = await ownOngoing(student.id, req.params.id);
+  if (!session) {
+    return void sendProblem(res, 404, { type: SESSION_NOT_FOUND });
+  }
+  const result = await service.saveAnswer(session, req.params.ref, req.body.value);
+  if ('error' in result) {
+    const problems = {
+      not_worksheet: [409, NOT_AT_WORKSHEET],
+      unknown_question: [404, UNKNOWN_QUESTION],
+      invalid: [400, 'urn:igo:validation-failed'],
+    } as const;
+    const [status, type] = problems[result.error];
+    return void sendProblem(res, status, { type });
+  }
+  res.status(204).end();
+};
+saveAnswer.params = dto.AnswerParams;
+saveAnswer.body = dto.SaveAnswer;
+
+export const submit: ApiHandler<{ params: typeof dto.SessionId }> = async (
+  req,
+  res: Response<dto.StudySession>,
+) => {
+  const student = await studentOf(req, res);
+  if (!student) {
+    return;
+  }
+  const session = await ownOngoing(student.id, req.params.id);
+  if (!session) {
+    return void sendProblem(res, 404, { type: SESSION_NOT_FOUND });
+  }
+  const result = await service.submitWorksheet(session);
+  if ('error' in result) {
+    return void sendProblem(res, 409, { type: NOT_AT_WORKSHEET });
+  }
+  if ('missing' in result) {
+    return void sendProblem(res, 400, {
+      type: MISSING_ANSWERS,
+      errors: result.missing.map((ref) => ({
+        path: ref,
+        code: 'missing',
+        message: 'Une réponse manque ici.',
+      })),
+    });
+  }
+  await respond(res, result.session);
+};
+submit.params = dto.SessionId;

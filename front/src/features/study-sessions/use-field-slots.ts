@@ -1,0 +1,52 @@
+import { useLayoutEffect, useState } from 'react';
+import type { RefObject } from 'react';
+
+// L'emplacement d'un champ dans le HTML d'une feuille (data-q)
+export interface FieldSlot {
+  element: HTMLElement;
+  ref: string;
+  option?: number;
+  optionLabel?: string;
+}
+
+// Ce que dit une case : l'en-tête de sa colonne, ou le texte qui la suit
+const optionLabelOf = (slot: HTMLElement) => {
+  const cell = slot.closest('td');
+  if (cell) {
+    const row = cell.closest('tr');
+    const index = row ? [...row.children].indexOf(cell) : -1;
+    return cell.closest('table')?.querySelectorAll('thead th')[index]?.textContent?.trim();
+  }
+  let text = '';
+  for (
+    let n = slot.nextSibling;
+    n && !(n instanceof HTMLElement && n.dataset.q);
+    n = n.nextSibling
+  ) {
+    text += n.textContent ?? '';
+  }
+  return text.replace(/\s+/g, ' ').trim() || undefined;
+};
+
+// Les emplacements des champs, une fois le HTML de la feuille en place
+export function useFieldSlots(contentRef: RefObject<HTMLDivElement | null>, html: string) {
+  const [slots, setSlots] = useState<FieldSlot[]>([]);
+
+  useLayoutEffect(() => {
+    const content = contentRef.current;
+    if (!content || !html) {
+      return;
+    }
+    const elements = [...content.querySelectorAll<HTMLElement>('[data-q]')];
+    setSlots(
+      elements.map((element) => ({
+        element,
+        ref: element.dataset.q!,
+        option: element.dataset.option ? Number(element.dataset.option) : undefined,
+        optionLabel: element.dataset.option ? optionLabelOf(element) : undefined,
+      })),
+    );
+  }, [contentRef, html]);
+
+  return slots;
+}

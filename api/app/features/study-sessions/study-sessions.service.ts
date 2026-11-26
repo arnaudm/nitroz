@@ -1,5 +1,8 @@
 import type { Instance } from '@igojs/db';
 
+import Answer from '../../models/Answer';
+import type { AnswerValue } from '../../models/Answer';
+import Attempt from '../../models/Attempt';
 import ChapterProgress from '../../models/ChapterProgress';
 import StudySession from '../../models/StudySession';
 import type {
@@ -8,7 +11,8 @@ import type {
   StudySessionStep,
 } from '../../models/StudySession';
 import type { UserRow } from '../../models/User';
-import { getChapterContent, getLessonHtml } from '../tracks/chapters.service';
+import { getChapterContent, getLessonHtml, getWorksheetForm } from '../tracks/chapters.service';
+import type { Question } from '../tracks/worksheet';
 import { WORKSHEET_OF } from '../today/today.rules';
 
 // La première étape : le cours pour un nouveau chapitre, l'encadré « À retenir »
@@ -32,18 +36,117 @@ const starsOf = async (session: StudySessionRow) =>
     }).first()
   )?.stars ?? 0;
 
-// Ce que l'écran de séance montre : le chapitre et la fiche au cours
+const formOf = (session: StudySessionRow) =>
+  getWorksheetForm(session.track, session.chapter, session.worksheet as 1 | 2);
+
+// L'essai en cours : le dernier ; il est créé quand la feuille s'ouvre
+export const currentAttempt = async (session: StudySessionRow) => {
+  const last = await Attempt.where({ study_session_id: session.id }).order('number desc').first();
+  return last ?? Attempt.create({ study_session_id: session.id, number: 1 });
+};
+
+// Ce que l'écran de séance montre : le chapitre, la fiche au cours, la feuille et
+// les réponses déjà saisies à la feuille
 export const describe = async (session: StudySessionRow) => {
   const content = getChapterContent(session.track, session.chapter);
   if (!content) {
     return null;
+  }
+  let worksheet = null;
+  if (session.step === 'worksheet') {
+    const form = formOf(session);
+    const attempt = await currentAttempt(session);
+    const answers = await Answer.where({ attempt_id: attempt.id }).list();
+    worksheet = form && {
+      number: session.worksheet,
+      attempt: attempt.number,
+      html: form.html,
+      questions: form.questions,
+      answers: Object.fromEntries(answers.map((a) => [a.question_ref, a.value])),
+    };
   }
   return {
     session,
     content,
     stars: await starsOf(session),
     lessonHtml: getLessonHtml(session.track, session.chapter),
+    worksheet,
   };
+};
+
+const filled = (question: Question, value: AnswerValue | null | undefined) =>
+  question.kind === 'check'
+    ? Array.isArray(value) && value.length > 0
+    : typeof value === 'string' && value.trim() !== '';
+
+const fits = (question: Question, value: AnswerValue) =>
+  question.kind === 'check'
+    ? Array.isArray(value) &&
+      value.every((i) => i < question.options!) &&
+      new Set(value).size === value.length
+    : typeof value === 'string';
+
+export type AnswerResult =
+  | { ok: true }
+  | { error: 'not_worksheet' | 'unknown_question' | 'invalid' };
+
+// Une réponse enregistrée au fil de la saisie, dans l'essai en cours
+export const saveAnswer = async (
+  session: StudySessionRow,
+  ref: string,
+  value: AnswerValue,
+): Promise<AnswerResult> => {
+  if (session.step !== 'worksheet') {
+    return { error: 'not_worksheet' };
+  }
+  const question = formOf(session)?.questions.find((q) => q.ref === ref);
+  if (!question) {
+    return { error: 'unknown_question' };
+  }
+  if (!fits(question, value)) {
+    return { error: 'invalid' };
+  }
+  const attempt = await currentAttempt(session);
+  const existing = await Answer.where({ attempt_id: attempt.id, question_ref: ref }).first();
+  if (existing) {
+    await existing.update({ value });
+  } else {
+    await Answer.create({
+      attempt_id: attempt.id,
+      question_ref: ref,
+      question_label: question.label,
+      value,
+    });
+  }
+  return { ok: true };
+};
+
+export type SubmitResult =
+  | { session: Instance<StudySessionRow> }
+  | { error: 'not_worksheet' }
+  | { missing: string[] };
+
+// Valider la feuille : toutes les réponses obligatoires sont là. La correction
+// viendra avec l'écran de résultat.
+export const submitWorksheet = async (
+  session: Instance<StudySessionRow>,
+): Promise<SubmitResult> => {
+  if (session.step !== 'worksheet') {
+    return { error: 'not_worksheet' };
+  }
+  const form = formOf(session);
+  const attempt = await currentAttempt(session);
+  const answers = new Map(
+    (await Answer.where({ attempt_id: attempt.id }).list()).map((a) => [a.question_ref, a.value]),
+  );
+  const missing = (form?.questions ?? [])
+    .filter((q) => q.required && !filled(q, answers.get(q.ref)))
+    .map((q) => q.ref);
+  if (missing.length > 0) {
+    return { missing };
+  }
+  await attempt.update({ submitted_at: new Date() });
+  return { session: await session.update({ step: 'result' }) };
 };
 
 export type StartResult =
@@ -87,5 +190,7 @@ export const markLessonRead = async (session: Instance<StudySessionRow>) => {
   if (session.step !== 'lesson' && session.step !== 'reminder') {
     return session;
   }
-  return session.update({ lesson_read_at: new Date(), step: 'worksheet' });
+  const updated = await session.update({ lesson_read_at: new Date(), step: 'worksheet' });
+  await currentAttempt(updated);
+  return updated;
 };

@@ -1,6 +1,8 @@
 import { dev } from '@igojs/server';
 import assert from 'assert';
 
+import Answer from '../../app/models/Answer';
+import Attempt from '../../app/models/Attempt';
 import ChapterProgress from '../../app/models/ChapterProgress';
 import Follower from '../../app/models/Follower';
 import Reward from '../../app/models/Reward';
@@ -45,6 +47,31 @@ describe('models', function () {
     });
     const schedule = await StudySchedule.where({ student_id: student.id }).first();
     assert.deepStrictEqual(schedule?.days, ['mon', 'wed', 'fri']);
+  });
+
+  it('relit la valeur JSON d’une réponse', async () => {
+    const student = await createStudent();
+    const session = await createSession(student.id);
+    const attempt = await Attempt.create({ study_session_id: session.id, number: 1 });
+
+    await Answer.create({
+      attempt_id: attempt.id,
+      question_ref: 'M01-f1-ex1-a',
+      question_label: '2 + 3 × 4',
+      value: '14',
+    });
+    await Answer.create({
+      attempt_id: attempt.id,
+      question_ref: 'M01-f1-ex1-b',
+      question_label: 'Cocher les nombres premiers',
+      value: [1, 3],
+    });
+
+    const answers = await Answer.where({ attempt_id: attempt.id }).order('question_ref').list();
+    assert.deepStrictEqual(
+      answers.map((a) => a.value),
+      ['14', [1, 3]],
+    );
   });
 
   it('refuse une deuxième séance en cours, pas une séance terminée', async () => {
