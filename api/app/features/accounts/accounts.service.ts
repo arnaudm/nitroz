@@ -1,4 +1,5 @@
 import type { Instance } from '@igojs/db';
+import { logger } from '@igojs/server';
 
 import EmailChange from '../../models/EmailChange';
 import Follower from '../../models/Follower';
@@ -15,11 +16,22 @@ const LOGIN_LINK_TTL = 15 * 60 * 1000;
 export const INVITATION_TTL = 7 * 24 * 60 * 60 * 1000;
 const EMAIL_CHANGE_TTL = 24 * 60 * 60 * 1000;
 export const MAX_CODE_ATTEMPTS = 5;
+// Au-delà, plus aucun lien ne part avant le lendemain : le site n'envoie pas de mails en rafale
+export const MAX_LOGIN_LINKS_PER_DAY = 5;
+const DAY = 24 * 60 * 60 * 1000;
 
 export const findUserByEmail = (email: string) => User.where({ email }).first();
 
 // Un lien et son code, envoyés ensemble ; seules leurs empreintes sont gardées
 export const sendLoginLink = async (user: UserRow) => {
+  const sent = await LoginLink.where('user_id = ? AND created_at > ?', [
+    user.id,
+    new Date(Date.now() - DAY),
+  ]).count();
+  if (sent >= MAX_LOGIN_LINKS_PER_DAY) {
+    logger.warn('login links quota reached', { user_id: user.id });
+    return;
+  }
   const token = randomToken();
   const code = randomCode();
   await LoginLink.create({

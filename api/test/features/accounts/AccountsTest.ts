@@ -165,6 +165,18 @@ describe('api/accounts', function () {
       assert.strictEqual(outbox.at(-1)?.data.formal, false);
     });
 
+    it('n’envoie pas plus de 5 liens par jour au même compte, sans le dire', async () => {
+      await createStudent();
+      for (let i = 0; i < 6; i++) {
+        const res = await agent.post('/api/accounts/login-links', {
+          body: { email: 'leo@example.com' },
+        });
+        assert.strictEqual(res.statusCode, 204);
+      }
+
+      assert.strictEqual(outbox.filter((m) => m.template === 'login-link').length, 5);
+    });
+
     it('vouvoie un adulte', async () => {
       await User.create({ role: 'follower', email: 'parent@example.com' });
 
