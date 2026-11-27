@@ -24,4 +24,6 @@ GIT_COMMIT="$(git rev-parse --short HEAD)"
 echo "deploy: $GIT_COMMIT → $CONTEXT"
 docker --context "$CONTEXT" compose -f "$COMPOSE_FILE" --env-file "$ENV_FILE" up -d --build --wait --remove-orphans
 docker --context "$CONTEXT" image prune -f > /dev/null
+# le cache de build grossit à chaque déploiement : 40 Go de disque
+docker --context "$CONTEXT" builder prune -f --filter until=168h > /dev/null
 docker --context "$CONTEXT" compose -f "$COMPOSE_FILE" --env-file "$ENV_FILE" ps

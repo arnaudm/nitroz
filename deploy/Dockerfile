@@ -26,6 +26,8 @@ ENV NODE_ENV=production \
     TZ=Europe/Paris
 RUN pnpm install --prod --frozen-lockfile --filter ./api
 COPY --from=build --chown=node:node /app/api/dist api/dist
+# fiches lues à la demande : l'API remonte depuis dist/ jusqu'à /app/chapitres
+COPY --chown=node:node chapitres chapitres
 USER node
 # igo lit le package.json le plus proche (api/) et les migrations dans dist/sql
 WORKDIR /app/api/dist

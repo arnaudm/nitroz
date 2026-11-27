@@ -11,3 +11,4 @@ test-results
 
 deploy/.env.production
 backups
+*.tsbuildinfo

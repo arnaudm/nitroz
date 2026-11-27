@@ -40,6 +40,9 @@ services:
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       SMTP_FROM: ${SMTP_FROM:-}
       MAIL_CRASH_TO: ${MAIL_CRASH_TO:-}
+      AI_API_URL: ${AI_API_URL:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-}
     # exposé publiquement via caddy uniquement ; le tunnel SSH reste possible en secours
     ports:
       - '127.0.0.1:3000:3000'
