@@ -45,7 +45,6 @@ export interface UserRow {
   avatar: string | null;
   parent_consent_at: Date | null;
   onboarded_at: Date | null;
-  reduced_motion: boolean | null;
 }
 
 class User extends Model<UserRow>({
@@ -64,7 +63,6 @@ class User extends Model<UserRow>({
     'avatar',
     'parent_consent_at',
     'onboarded_at',
-    { name: 'reduced_motion', type: 'boolean' },
   ],
 }) {}
 

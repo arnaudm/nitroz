@@ -92,14 +92,6 @@ body {
   }
 }
 
-/* … ou si l'élève l'a réglé */
-[data-reduced-motion] *,
-[data-reduced-motion] *::before,
-[data-reduced-motion] *::after {
-  transition-duration: 0s !important;
-  animation-duration: 0s !important;
-}
-
 /* L'étoile qui vient d'être gagnée (Stars, pop) */
 @keyframes pop {
   from {

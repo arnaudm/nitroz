@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { ChoiceChip, ChoiceTile } from '@/components/ui/choice';
 import { TextField } from '@/components/ui/field';
-import { Switch } from '@/components/ui/switch';
 import { PageHeading } from '@/components/ui/typography';
 import { ApiError } from '@/lib/api-client';
 
@@ -93,13 +92,6 @@ function SettingsForm({ initial }: { initial: Settings }) {
             </p>
           )}
         </fieldset>
-        <hr className="border-line" />
-        <Switch
-          label="Animations réduites"
-          hint="Moins de mouvement à l’écran."
-          checked={values.reducedMotion}
-          onChange={(event) => set({ reducedMotion: event.target.checked })}
-        />
         {save.isError && !error?.problem.errors?.length && (
           <p role="alert" className="text-xs font-bold text-redo">
             Tes réglages n’ont pas pu être enregistrés. Réessaie dans un instant.
@@ -119,7 +111,7 @@ function SettingsForm({ initial }: { initial: Settings }) {
   );
 }
 
-// Les réglages de l'élève : prénom, avatar, jours, sons, animations
+// Les réglages de l'élève : prénom, avatar, jours
 export function SettingsPage() {
   const settings = useSettings();
 

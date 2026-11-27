@@ -53,21 +53,18 @@ export const SaveSettings = z.object({
   firstName,
   avatar,
   days,
-  reducedMotion: z.boolean(),
 });
 
 export interface Settings {
   firstName: string;
   avatar: string | null;
   days: Weekday[];
-  reducedMotion: boolean;
 }
 
 export const serializeSettings = (user: UserRow, current: Weekday[] | null): Settings => ({
   firstName: user.first_name ?? '',
   avatar: user.avatar,
   days: current ?? [],
-  reducedMotion: user.reduced_motion ?? false,
 });
 
 export const ChangeEmail = z.object({
@@ -86,7 +83,6 @@ export interface Me {
   firstName: string | null;
   avatar: string | null;
   onboarded: boolean;
-  reducedMotion: boolean;
 }
 
 export const serializeMe = (user: UserRow): Me => ({
@@ -96,5 +92,4 @@ export const serializeMe = (user: UserRow): Me => ({
   firstName: user.first_name,
   avatar: user.avatar,
   onboarded: user.role !== 'student' || user.onboarded_at !== null,
-  reducedMotion: user.reduced_motion ?? false,
 });

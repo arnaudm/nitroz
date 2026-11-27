@@ -86,7 +86,6 @@ export const signUpStudent = async (input: {
     email: input.email,
     first_name: input.firstName,
     track: input.track,
-    reduced_motion: false,
   });
 
   // Le parent est prévenu ; son accord n'est pas attendu pour commencer
@@ -202,14 +201,12 @@ export const saveSettings = async (
     firstName: string;
     avatar: string;
     days: Weekday[];
-    reducedMotion: boolean;
   },
 ) => {
   await saveDays(student.id, input.days);
   return student.update({
     first_name: input.firstName,
     avatar: input.avatar,
-    reduced_motion: input.reducedMotion,
   });
 };
 

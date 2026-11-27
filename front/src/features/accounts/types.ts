@@ -9,7 +9,6 @@ export interface Me {
   firstName: string | null;
   avatar: string | null;
   onboarded: boolean;
-  reducedMotion: boolean;
 }
 
 export interface SignUp {
@@ -68,7 +67,6 @@ export interface Settings {
   firstName: string;
   avatar: string | null;
   days: Weekday[];
-  reducedMotion: boolean;
 }
 
 // L'espace où arrive un compte qui vient de se connecter

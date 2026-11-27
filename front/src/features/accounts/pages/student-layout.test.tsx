@@ -59,17 +59,4 @@ describe('StudentLayout', () => {
 
     await expect.poll(() => screen.getByTestId('location').textContent).toBe('/bienvenue');
   });
-
-  it('coupe les animations quand l’élève l’a réglé', async () => {
-    server.use(
-      http.get('/api/accounts/me', () =>
-        HttpResponse.json(aStudent({ onboarded: true, reducedMotion: true })),
-      ),
-    );
-
-    renderWithProviders(<StudentLayout />, { route: '/aujourdhui' });
-
-    await screen.findByRole('link', { name: 'Mes réglages' });
-    expect(document.documentElement).toHaveAttribute('data-reduced-motion');
-  });
 });

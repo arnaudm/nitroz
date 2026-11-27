@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 
 import { SiteShell } from '@/components/layout/site-shell';
@@ -17,12 +16,6 @@ export function StudentShell({ me }: { me: Me }) {
   const streak = useToday().data?.streak.days;
   const { pathname } = useLocation();
   const avatar = AVATARS.find((a) => a.code === me.avatar);
-
-  // le réglage « Animations réduites » vaut pour tout le site
-  useEffect(() => {
-    document.documentElement.toggleAttribute('data-reduced-motion', me.reducedMotion);
-    return () => document.documentElement.removeAttribute('data-reduced-motion');
-  }, [me.reducedMotion]);
 
   return (
     <SiteShell

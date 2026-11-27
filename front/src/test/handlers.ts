@@ -36,7 +36,6 @@ export const aStudent = (overrides: Partial<Me> = {}): Me => ({
   firstName: 'Léo',
   avatar: null,
   onboarded: false,
-  reducedMotion: false,
   ...overrides,
 });
 
@@ -104,7 +103,6 @@ export const someSettings = (overrides: Partial<Settings> = {}): Settings => ({
   firstName: 'Léo',
   avatar: 'fox',
   days: ['mon', 'tue', 'wed', 'thu', 'fri'],
-  reducedMotion: false,
   ...overrides,
 });
 

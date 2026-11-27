@@ -33,7 +33,6 @@ describe('SettingsPage', () => {
     await userEvent.type(firstName, 'Léon');
     await userEvent.click(screen.getByRole('radio', { name: 'Panda' }));
     await userEvent.click(screen.getByRole('checkbox', { name: 'samedi' }));
-    await userEvent.click(screen.getByRole('switch', { name: /Animations réduites/ }));
     await userEvent.click(screen.getByRole('button', { name: 'Enregistrer' }));
 
     expect(await screen.findByText('Enregistré')).toBeInTheDocument();
@@ -41,7 +40,6 @@ describe('SettingsPage', () => {
       firstName: 'Léon',
       avatar: 'panda',
       days: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
-      reducedMotion: true,
     });
   });
 

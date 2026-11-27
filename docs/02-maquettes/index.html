@@ -63,12 +63,6 @@
 .pills label:has(:checked), .pills button[aria-pressed="true"] { background: var(--fill-2); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
 .pills label:has(:disabled) { opacity: .45; cursor: not-allowed; }
 .pills label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
-.switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--hit); cursor: pointer; }
-.switch input { appearance: none; width: 52px; height: 30px; border-radius: var(--r-pill); background: var(--fill-2); position: relative; cursor: pointer; flex: none; margin: 0; transition: background .15s; }
-.switch input::after { content: ""; position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--muted); transition: transform .15s, background .15s; }
-.switch input:checked { background: var(--ok); }
-.switch input:checked::after { transform: translateX(22px); background: var(--night); }
-.switch small { display: block; color: var(--muted); font-size: var(--t-xs); }
 .avatars { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
 .avatars button { aspect-ratio: 1; border-radius: var(--r-m); background: var(--fill-1); font-size: 34px; display: grid; place-items: center; }
 .avatars button[aria-pressed="true"] { background: var(--fill-2); box-shadow: inset 0 0 0 2px var(--ink); }
@@ -264,7 +258,6 @@ dialog.long .texte p, dialog.long .texte li { margin-bottom: 0; }
 .eli-acts button:hover { background: var(--m-soft); }
 .eli-acts button[data-act="ok"] { background: var(--m); color: #fff; box-shadow: none; }
 
-body.reduit * { animation: none !important; transition: none !important; }
 
 @media (max-width: 860px) {
   .trio, .plangrid { grid-template-columns: minmax(0, 1fr); }
@@ -438,7 +431,6 @@ function vide() {
     start: new Date().toISOString().slice(0, 10), day: 0, role: 'eleve', compte: false, session: null,
     profil: { prenom: 'Léo', email: 'leo@exemple.fr', avatar: 'renard', bienvenue: true },
     rythme: { jours: [1, 2, 3, 4, 5] },
-    reglages: { anim: false },
     t: {}, log: [], cur: null,
     famille: [
       { id: 1, nom: 'Papa', email: 'papa@exemple.fr', role: 'parent', statut: 'acceptee', d: 0 },
@@ -1961,7 +1953,7 @@ function vueThemeCours(el, code) {
 
 // ---------- Réglages de l'élève ----------
 function vueReglages(el) {
-  const R = { prenom: P.profil.prenom, avatar: P.profil.avatar, jours: [...P.rythme.jours], anim: P.reglages.anim };
+  const R = { prenom: P.profil.prenom, avatar: P.profil.avatar, jours: [...P.rythme.jours] };
   const rendre = () => {
     el.innerHTML = `<a class="back" href="#/aujourdhui">Aujourd’hui</a><h1 class="h1">Tes réglages</h1>
       <div class="cols"><form class="card form-card" id="f">
@@ -1969,14 +1961,11 @@ function vueReglages(el) {
         <div class="champ"><span>Avatar</span><div class="avatars">${AVATARS.map(([k, e]) => `<button type="button" data-a="${k}" aria-pressed="${R.avatar === k}" aria-label="${k}">${e}</button>`).join('')}</div></div>
         <div class="champ"><span>Mes jours de séance</span><div class="pills">${SEMAINE.map(j => `<button type="button" data-j="${j}" aria-pressed="${R.jours.includes(j)}">${JOUR_NOM[j].slice(0, 3)}.</button>`).join('')}</div>
           <small>Tu peux manquer ${MANQUES} jours prévus par semaine sans casser ta série.</small></div>
-        <hr class="sep">
-        <label class="switch"><span>Animations réduites<small>Moins de mouvement à l’écran.</small></span><input type="checkbox" name="anim" ${R.anim ? 'checked' : ''}></label>
         <button class="btn" id="save">Enregistrer</button></form>
       <div class="stack"><a class="card panel skylink" href="#/reglages/famille"><span style="font-size:30px">👪</span><span><b>Ma famille</b><span class="muted">Inviter un parent ou un proche.</span></span></a>
         <a class="card panel skylink" href="#/compte"><span style="font-size:30px">🔑</span><span><b>Mon compte</b><span class="muted">Adresse e-mail, déconnexion, suppression.</span></span></a></div></div>`;
     const f = $('#f', el);
     f.prenom.oninput = () => (R.prenom = f.prenom.value);
-    f.anim.onchange = () => (R.anim = f.anim.checked);
     $$('[data-a]', el).forEach(b => (b.onclick = () => {
       R.avatar = b.dataset.a;
       rendre();
@@ -1991,7 +1980,6 @@ function vueReglages(el) {
       P.profil.prenom = R.prenom.trim() || P.profil.prenom;
       P.profil.avatar = R.avatar;
       P.rythme.jours = R.jours.length ? R.jours : P.rythme.jours;
-      P.reglages.anim = R.anim;
       save();
       route();
       toast('Enregistré');
@@ -2393,7 +2381,6 @@ function route() {
   if (!trouve) {
     vue404(el);
   }
-  document.body.classList.toggle('reduit', !!P.reglages.anim);
   clavierMaths();
   if (window.mathVirtualKeyboard && !$('math-field', el)) {
     mathVirtualKeyboard.hide();

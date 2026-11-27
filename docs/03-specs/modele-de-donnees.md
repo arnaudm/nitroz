@@ -93,7 +93,6 @@ Une personne : un élève ou un adulte qui suit des élèves, selon `role`. Les 
 | `avatar` | VARCHAR(20) | `fox`, `cat`… |
 | `parent_consent_at` | DATETIME | NULL tant que le parent prévenu à l'inscription n'a pas confirmé. Le compte fonctionne quand même : l'élève n'est jamais bloqué |
 | `onboarded_at` | DATETIME | NULL tant que la bienvenue n'est pas faite |
-| `reduced_motion` | BOOL | animations réduites |
 
 Les colonnes `student_id` des autres tables désignent un compte de rôle `student`.
 

@@ -22,7 +22,6 @@ CREATE TABLE `users` (
   `avatar`             VARCHAR(20)   NULL,
   `parent_consent_at`  DATETIME      NULL,
   `onboarded_at`       DATETIME      NULL,
-  `reduced_motion`     TINYINT(1)    NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_email` (`email`)
 );

@@ -58,7 +58,7 @@ Public
 │   ├── /resultat             Note en %, questions à revoir, nouvel essai (3 au plus)
 │   ├── /corrige              Corrigé complet, après réussite ou après le 3e essai
 │   └── /bilan                L'étoile, la semaine, la récompense des parents si elle est atteinte
-├── /reglages                 Prénom, avatar, jours de séance, animations réduites
+├── /reglages                 Prénom, avatar, jours de séance
 └── /reglages/famille         Inviter un adulte et choisir son niveau d'accès, voir les invitations
 
 Adulte qui suit un élève      un seul espace famille ; il montre, pour chaque élève, ce que le niveau d'accès permet
@@ -99,7 +99,7 @@ Tous les comptes
 | Séance, bilan | L'étoile qui s'allume (« Feuille réussie : 2e étoile ») ou celle qui attend (« Séance terminée »), la récompense des parents si cette séance l'atteint, la semaine, la série, la prochaine étape du chapitre | Voir ma deuxième séance, ou Retour à l'accueil |
 | Mes chapitres | Les chapitres commencés : code, titre, étoiles, prochaine étape (« Feuille 2, dans 2 jours », « Maîtrisé »). Rien sur les chapitres pas encore commencés | Ouvrir un chapitre |
 | Chapitre | Les 3 étoiles et leurs dates, les essais, les PDF à imprimer | Travailler ce chapitre |
-| Réglages | Prénom, avatar, jours de séance, animations réduites | Enregistrer |
+| Réglages | Prénom, avatar, jours de séance. Pas de réglage des animations : seul celui de l'appareil les coupe | Enregistrer |
 | Ma famille | Les adultes qui me suivent et leur niveau d'accès, les invitations en attente | Inviter, Changer le niveau |
 
 ### Parent

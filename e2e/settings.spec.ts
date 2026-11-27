@@ -21,10 +21,8 @@ test.describe('réglages et compte', () => {
     await expect(page.getByRole('heading', { name: 'Tes réglages' })).toBeVisible();
     await audit(page);
     await page.getByRole('textbox', { name: /Prénom/ }).fill('Léon');
-    await page.getByRole('switch', { name: /Animations réduites/ }).check();
     await page.getByRole('button', { name: 'Enregistrer' }).click();
     await expect(page.getByText('Enregistré')).toBeVisible();
-    await expect(page.locator('html')).toHaveAttribute('data-reduced-motion', '');
 
     await page.getByRole('link', { name: 'Aujourd’hui' }).first().click();
     await expect(today.heading).toHaveText('Salut Léon, voici tes séances');

@@ -352,11 +352,11 @@ Références : `#/connexion`, `#/connexion/lien/:jeton` ; `POST /api/accounts/lo
 
 ### US-24 · Mes réglages et mon compte ✅
 
-Livrée le 27/11/2026. Le changement d'adresse passe par un lien valable 24 heures, qui connecte. La suppression se confirme par un second clic. Le réglage « Sons » est retiré le 27/11 : le site ne joue aucun son. « Ma famille » (inviter) viendra avec US-32.
+Livrée le 27/11/2026. Le changement d'adresse passe par un lien valable 24 heures, qui connecte. La suppression se confirme par un second clic. Le réglage « Sons » est retiré le 27/11 : le site ne joue aucun son. Le réglage « Animations réduites » aussi, le 27/11 : seul celui de l'appareil compte, et le site a peu d'animations. « Ma famille » (inviter) viendra avec US-32.
 
-**En tant qu'**élève, **je veux** modifier mon prénom, mon avatar, mes jours de révision et les animations, **afin d'**adapter le site à moi.
+**En tant qu'**élève, **je veux** modifier mon prénom, mon avatar et mes jours de révision, **afin d'**adapter le site à moi.
 
-- Réglages : prénom, avatar, jours de révision (pris en compte à partir du jour même), animations réduites. « Enregistrer ».
+- Réglages : prénom, avatar, jours de révision (pris en compte à partir du jour même). « Enregistrer ».
 - Compte (pour tous les rôles) : changer d'adresse (un lien de confirmation part vers la nouvelle), se déconnecter, supprimer son compte (avec confirmation, et ce qui sera effacé).
 
 Critères :
@@ -723,7 +723,7 @@ Une US n'est terminée que si elle respecte aussi ces règles :
 - **La prochaine marche, pas tout l'escalier** : l'élève ne voit jamais le programme de l'année ni ce qui lui reste. La vue d'ensemble est pour le parent.
 - **Le code devant le titre** partout où un chapitre est nommé : « M05 · Calcul littéral… ».
 - **Mobile** : tout fonctionne à 390 px de large, sans défilement horizontal de la page.
-- **Accessibilité** : navigation au clavier, focus visible, cibles de 44 px au moins, animations coupées si l'appareil ou le réglage le demande.
+- **Accessibilité** : navigation au clavier, focus visible, cibles de 44 px au moins, animations coupées si l'appareil le demande.
 - **Les réponses attendues, les consignes de correction et le corrigé** ne partent jamais vers le navigateur de l'élève avant l'heure.
 - **Les e-mails** sont courts, disent ce qui se passe et ce qu'il faut faire.
 
@@ -778,7 +778,7 @@ Trois chantiers validés par l'utilisateur le 27/11/2026 pour une prochaine vers
 - Des accessoires gagnés au fil des séances : une façon douce de remettre un peu de jeu.
 - L'élève la nomme ou la dessine.
 
-**Fabrication** : un illustrateur dessine le personnage et 6 à 10 expressions. Les animations sont en SVG ou en Lottie et respectent le réglage « animations réduites ». Côté front, un composant avec plusieurs états et une bulle de texte.
+**Fabrication** : un illustrateur dessine le personnage et 6 à 10 expressions. Les animations sont en SVG ou en Lottie et sont coupées si l'appareil demande moins d'animations. Côté front, un composant avec plusieurs états et une bulle de texte.
 
 **Première piste (27/11/2026)** : un renard violet en sweat à capuche marqué d'un éclair, dont la queue est une flamme, en 8 expressions ([image](../01-cadrage/mascotte/piste-renard-2026-11-27.png)). Elle a été générée par une IA d'images : c'est une piste, pas le dessin final.
 - **À garder** : les couleurs du site, l'éclair et l'élan, un personnage identique d'une expression à l'autre, aucune expression triste. L'expression « à revoir » encourage, poing levé.

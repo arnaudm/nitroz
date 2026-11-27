@@ -405,7 +405,6 @@ describe('api/accounts', function () {
         firstName: 'Léo',
         avatar: null,
         onboarded: false,
-        reducedMotion: false,
       });
     });
 
@@ -423,9 +422,9 @@ describe('api/accounts', function () {
   });
 
   describe('GET /api/accounts/settings', function () {
-    it('donne le prénom, l’avatar, les jours en vigueur et les préférences', async () => {
+    it('donne le prénom, l’avatar et les jours en vigueur', async () => {
       const student = await createStudent();
-      await student.update({ avatar: 'fox', reduced_motion: false });
+      await student.update({ avatar: 'fox' });
       await StudySchedule.create({
         student_id: student.id,
         days: ['mon', 'wed'],
@@ -439,7 +438,6 @@ describe('api/accounts', function () {
         firstName: 'Léo',
         avatar: 'fox',
         days: ['mon', 'wed'],
-        reducedMotion: false,
       });
     });
 
@@ -463,7 +461,6 @@ describe('api/accounts', function () {
       firstName: ' Léon ',
       avatar: 'cat',
       days: ['fri', 'mon'],
-      reducedMotion: true,
     };
 
     it('enregistre les réglages ; les nouveaux jours valent à partir d’aujourd’hui', async () => {
@@ -481,7 +478,6 @@ describe('api/accounts', function () {
         firstName: 'Léon',
         avatar: 'cat',
         days: ['mon', 'fri'],
-        reducedMotion: true,
       });
       // la série passée garde les anciens jours
       const schedules = await StudySchedule.where({ student_id: student.id }).order('since').list();
