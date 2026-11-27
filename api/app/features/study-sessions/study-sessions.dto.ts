@@ -7,6 +7,7 @@ import type {
 } from '../../models/StudySession';
 import type { AnswerValue } from '../../models/Answer';
 import type { ChapterContent } from '../tracks/chapters.service';
+import { getReminderHtml } from '../tracks/chapters.service';
 import type { Question } from '../tracks/worksheet';
 
 export const StartSession = z.object({
@@ -46,6 +47,8 @@ export interface StudySession {
   stars: number;
   // la fiche de cours : au cours, au rappel, et au résultat pour « Revoir le cours »
   lessonHtml: string | null;
+  // au rappel : les encadrés « À retenir », la fiche entière restant à déplier
+  reminderHtml: string | null;
   // la feuille en formulaire, à la feuille et au résultat ; jamais de réponse attendue
   worksheet: {
     number: number;
@@ -111,6 +114,8 @@ export const serialize = (
   },
   stars,
   lessonHtml: ['lesson', 'reminder', 'result'].includes(session.step) ? lessonHtml : null,
+  reminderHtml:
+    session.step === 'reminder' ? getReminderHtml(session.track, session.chapter) : null,
   worksheet: worksheet && {
     ...worksheet,
     questions: worksheet.questions.map((q) => ({

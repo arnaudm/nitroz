@@ -34,6 +34,7 @@ const finished = (summary: Summary | null, stars = 1): StudySession => ({
   },
   stars,
   lessonHtml: null,
+  reminderHtml: null,
   worksheet: null,
   result: null,
   summary,

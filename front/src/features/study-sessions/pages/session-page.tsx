@@ -31,7 +31,9 @@ function ChapterTitle({ session }: { session: StudySession }) {
 function LessonStep({ session }: { session: StudySession }) {
   const read = useMarkLessonRead();
   const lesson = session.step === 'lesson';
-  const fiche = useMemo(() => outlineFiche(session.lessonHtml ?? ''), [session.lessonHtml]);
+  // au rappel, seulement les encadrés « À retenir » ; la fiche entière se déplie dessous
+  const shown = lesson ? session.lessonHtml : (session.reminderHtml ?? session.lessonHtml);
+  const fiche = useMemo(() => outlineFiche(shown ?? ''), [shown]);
   return (
     <div
       data-m={session.chapter.subject}
@@ -42,13 +44,31 @@ function LessonStep({ session }: { session: StudySession }) {
         entries={fiche.entries}
         className="hidden 2xl:sticky 2xl:top-23.5 2xl:block 2xl:w-full 2xl:max-w-72 2xl:justify-self-end"
       />
-      <Paper
-        subject={session.chapter.subject}
-        subjectName={session.chapter.subjectName}
-        title={<ChapterTitle session={session} />}
-        kind={lesson ? 'Fiche de cours' : 'Rappel : à retenir'}
-        html={fiche.html}
-      />
+      <div className="flex min-w-0 flex-col gap-5">
+        <Paper
+          subject={session.chapter.subject}
+          subjectName={session.chapter.subjectName}
+          title={<ChapterTitle session={session} />}
+          kind={lesson ? 'Fiche de cours' : 'Rappel : à retenir'}
+          html={fiche.html}
+        />
+        {!lesson && session.lessonHtml && (
+          <details className="rounded-(--r-l) border border-line bg-card">
+            <summary className="flex min-h-(--hit) cursor-pointer items-center px-5.5 py-3.5 font-bold">
+              Revoir toute la fiche
+            </summary>
+            <div className="px-3 pb-3">
+              <Paper
+                subject={session.chapter.subject}
+                subjectName={session.chapter.subjectName}
+                title={<ChapterTitle session={session} />}
+                kind="Fiche de cours"
+                html={session.lessonHtml}
+              />
+            </div>
+          </details>
+        )}
+      </div>
       <aside className="flex flex-col gap-3.5 min-[861px]:sticky min-[861px]:top-23.5 2xl:max-w-96">
         <Card className="flex flex-col gap-3.5 sm:px-5.5 sm:py-5">
           <h2 className="font-bold">{lesson ? 'Lis la fiche de cours' : 'Avant la feuille'}</h2>

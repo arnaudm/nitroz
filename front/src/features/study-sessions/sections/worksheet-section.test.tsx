@@ -43,6 +43,7 @@ const aSession = (worksheet: Worksheet): StudySession => ({
   },
   stars: 0,
   lessonHtml: null,
+  reminderHtml: null,
   worksheet,
   result: null,
   summary: null,

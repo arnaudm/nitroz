@@ -8,6 +8,8 @@ export interface StudySession {
   chapter: { code: string; title: string; subject: string; subjectName: string };
   stars: number;
   lessonHtml: string | null;
+  // au rappel : les encadrés « À retenir »
+  reminderHtml: string | null;
   worksheet: Worksheet | null;
   result: Result | null;
   summary: Summary | null;

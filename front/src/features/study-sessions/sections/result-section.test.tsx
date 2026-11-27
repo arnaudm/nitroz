@@ -48,6 +48,7 @@ const session = (result: Result): StudySession => ({
   },
   stars: 0,
   lessonHtml: '<h2>1. Les priorités opératoires</h2><p>Les parenthèses d’abord.</p>',
+  reminderHtml: null,
   worksheet,
   result,
   summary: null,

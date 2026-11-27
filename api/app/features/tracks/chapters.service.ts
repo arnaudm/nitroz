@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { reminderOf } from './reminder';
 import { renderFiche } from './render';
 import { toForm } from './worksheet';
 import type { WorksheetForm } from './worksheet';
@@ -185,4 +186,16 @@ export const getAnswerKeyHtml = (trackCode: string, code: string, worksheet: num
   }
   answerKeys.set(key, html);
   return html;
+};
+
+const reminders = new Map<string, string | null>();
+
+// Le rappel « À retenir » d'un chapitre, tiré de sa fiche de cours
+export const getReminderHtml = (trackCode: string, code: string): string | null => {
+  const key = `${trackCode}/${code}`;
+  if (!reminders.has(key)) {
+    const lesson = getLessonHtml(trackCode, code);
+    reminders.set(key, lesson && reminderOf(lesson));
+  }
+  return reminders.get(key)!;
 };

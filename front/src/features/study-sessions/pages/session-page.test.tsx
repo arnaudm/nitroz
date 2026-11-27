@@ -23,6 +23,7 @@ const aSession = (overrides: Partial<StudySession> = {}): StudySession => ({
   stars: 0,
   lessonHtml:
     '<h2>1. Les priorités opératoires</h2><div class="box methode"><div class="box-title">Dans quel ordre calculer ?</div><p>Les parenthèses d’abord.</p></div>',
+  reminderHtml: null,
   worksheet: null,
   result: null,
   summary: null,
@@ -71,6 +72,26 @@ describe('SessionPage', () => {
 
     expect(read).toBe(true);
     expect(await screen.findByRole('listitem', { current: 'step' })).toHaveTextContent('Feuille');
+  });
+
+  it('au rappel, montre les encadrés « À retenir » et la fiche entière à déplier', async () => {
+    server.use(
+      current(
+        aSession({
+          kind: 'retry',
+          step: 'reminder',
+          reminderHtml:
+            '<div class="box retenir"><div class="box-title">À retenir</div><p>D’abord les parenthèses.</p></div>',
+        }),
+      ),
+    );
+
+    renderWithProviders(<SessionPage />, { route: '/seance' });
+
+    expect(await screen.findByText('D’abord les parenthèses.')).toBeInTheDocument();
+    expect(screen.getByText('Rappel : à retenir', { selector: '.meta' })).toBeInTheDocument();
+    expect(screen.getByText('Revoir toute la fiche')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'C’est bon, à la feuille' })).toBeInTheDocument();
   });
 
   it('renvoie aux séances du jour quand aucune séance n’est en cours', async () => {

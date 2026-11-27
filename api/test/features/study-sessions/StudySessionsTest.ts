@@ -660,3 +660,49 @@ describe('api/study-sessions, le corrigé et le bilan', function () {
     assert.strictEqual(key.statusCode, 404);
   });
 });
+
+describe('api/study-sessions, revenir sur un chapitre', function () {
+  it('feuille 1 à refaire : le rappel « À retenir » d’abord, la fiche entière à déplier', async () => {
+    const student = await createStudent();
+    await ChapterProgress.create({
+      student_id: student.id,
+      track: TRACK,
+      chapter: 'M01',
+      stars: 0,
+      next_kind: 'retry',
+      due_on: new Date(),
+    });
+
+    // ce qui est dû passe avant un nouveau chapitre
+    const today = await agent.get('/api/today', { session: { userId: student.id } });
+    assert.strictEqual(today.data.sessions[0].chapter.code, 'M01');
+    assert.strictEqual(today.data.sessions[0].kind, 'retry');
+
+    const res = await start(student.id, 'M01');
+
+    assert.strictEqual(res.data.kind, 'retry');
+    assert.strictEqual(res.data.step, 'reminder');
+    assert.match(res.data.reminderHtml, /class="box retenir"/);
+    assert.doesNotMatch(res.data.reminderHtml, /class="box (methode|definition|piege)"/);
+    assert.match(res.data.lessonHtml, /class="box methode"/);
+  });
+
+  it('feuille 2 : directement la feuille, sans le cours', async () => {
+    const student = await createStudent();
+    await ChapterProgress.create({
+      student_id: student.id,
+      track: TRACK,
+      chapter: 'M01',
+      stars: 1,
+      next_kind: 'worksheet2',
+      due_on: new Date(),
+    });
+
+    const res = await start(student.id, 'M01');
+
+    assert.strictEqual(res.data.step, 'worksheet');
+    assert.strictEqual(res.data.worksheet.number, 2);
+    assert.strictEqual(res.data.lessonHtml, null);
+    assert.strictEqual(res.data.reminderHtml, null);
+  });
+});

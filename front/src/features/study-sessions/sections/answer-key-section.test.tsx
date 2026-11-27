@@ -22,6 +22,7 @@ const session: StudySession = {
   },
   stars: 0,
   lessonHtml: null,
+  reminderHtml: null,
   worksheet: {
     number: 1,
     attempt: 1,
