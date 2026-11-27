@@ -97,7 +97,10 @@ describe('FamilyPage', () => {
     expect(within(leo).getByText('6 séances sur 10')).toBeInTheDocument();
     expect(within(leo).getByText('5 ★')).toBeInTheDocument();
     expect(within(leo).getByText('Ses séances de la semaine')).toBeInTheDocument();
-    expect(within(leo).getByText('Ses chapitres')).toBeInTheDocument();
+    expect(within(leo).getByRole('link', { name: /M01 · Calculs de base/ })).toHaveAttribute(
+      'href',
+      '/famille/eleve/1/chapitre/M01',
+    );
     expect(within(leo).queryByText('Où ça bloque')).not.toBeInTheDocument();
     expect(within(leo).queryByText(/sur la cible/)).not.toBeInTheDocument();
     expect(within(leo).queryByText('Dernières séances')).not.toBeInTheDocument();

@@ -200,10 +200,17 @@ describe('api/chapters', function () {
       const student = await createStudent();
 
       const lesson = await agent.get(url('1-cours.pdf'), { session: { userId: student.id } });
-      const key = await agent.get(url('9-corrige.pdf'), { session: { userId: student.id } });
+      const keys = await Promise.all(
+        ['8-corrige-1.pdf', '9-corrige-2.pdf'].map((name) =>
+          agent.get(url(name), { session: { userId: student.id } }),
+        ),
+      );
 
       assert.strictEqual(lesson.statusCode, 200);
-      assert.strictEqual(key.statusCode, 404);
+      assert.deepStrictEqual(
+        keys.map((k) => k.statusCode),
+        [404, 404],
+      );
     });
   });
 });

@@ -254,6 +254,90 @@ describe('api/family', function () {
     });
   });
 
+  describe('GET /api/family/students/:id/chapters/:code', function () {
+    it('ouvre le cours et le corrigé des seules feuilles faites, quel que soit le niveau', async () => {
+      const student = await createStudent();
+      const mamie = await follow(student.id, 'encouragement');
+      await finishSession(student.id, 'M01', [100]);
+      await ChapterProgress.create({
+        student_id: student.id,
+        track: '3eme-2026-2027',
+        chapter: 'M01',
+        stars: 1,
+      });
+
+      const res = await agent.get(`/api/family/students/${student.id}/chapters/M01`, {
+        session: { userId: mamie.id },
+      });
+
+      assert.strictEqual(res.statusCode, 200);
+      assert.strictEqual(res.data.chapter.code, 'M01');
+      assert.strictEqual(res.data.stars, 1);
+      assert.match(res.data.lessonHtml, /class="box/);
+      const [one, two] = res.data.worksheets;
+      assert.strictEqual(one.done, true);
+      assert.match(one.answerKeyHtml, /Exercice 1/);
+      // la feuille 2 n'est pas faite : son corrigé ne part pas
+      assert.deepStrictEqual(two, {
+        number: 2,
+        done: false,
+        answerKeyHtml: null,
+        answerKeyPdf: null,
+      });
+      assert.strictEqual(
+        one.answerKeyPdf,
+        `/api/family/students/${student.id}/chapters/M01/answer-keys/1`,
+      );
+      const done = await agent.get(one.answerKeyPdf, { session: { userId: mamie.id } });
+      assert.strictEqual(done.statusCode, 200);
+      const notYet = await agent.get(
+        `/api/family/students/${student.id}/chapters/M01/answer-keys/2`,
+        { session: { userId: mamie.id } },
+      );
+      assert.strictEqual(notYet.statusCode, 403);
+    });
+
+    it('ne montre rien d’un chapitre pas commencé', async () => {
+      const student = await createStudent();
+      const parent = await follow(student.id);
+
+      const res = await agent.get(`/api/family/students/${student.id}/chapters/M02`, {
+        session: { userId: parent.id },
+      });
+
+      assert.strictEqual(res.statusCode, 404);
+    });
+
+    it('répond 403 à un adulte qui ne suit pas l’élève', async () => {
+      const student = await createStudent();
+      await finishSession(student.id, 'M01', [100]);
+      const other = await User.create({ role: 'follower', email: 'autre@example.com' });
+
+      const res = await agent.get(`/api/family/students/${student.id}/chapters/M01`, {
+        session: { userId: other.id },
+      });
+
+      assert.strictEqual(res.statusCode, 403);
+    });
+
+    it('refuse un code de chapitre mal formé', async () => {
+      const student = await createStudent();
+      const parent = await follow(student.id);
+
+      const res = await agent.get(`/api/family/students/${student.id}/chapters/..%2Fx`, {
+        session: { userId: parent.id },
+      });
+
+      assert.strictEqual(res.statusCode, 400);
+    });
+
+    it('répond 401 sans session', async () => {
+      const res = await agent.get('/api/family/students/1/chapters/M01');
+
+      assert.strictEqual(res.statusCode, 401);
+    });
+  });
+
   describe('GET /api/family/students/:id', function () {
     it('donne chaque chapitre du programme, ses séances, chaque essai et chaque réponse', async () => {
       const student = await createStudent();

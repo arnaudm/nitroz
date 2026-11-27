@@ -340,6 +340,26 @@ export const handlers = [
       ],
     }),
   ),
+  http.get('/api/family/students/:id/chapters/:code', () =>
+    HttpResponse.json({
+      student: { id: 1, firstName: 'Léo' },
+      chapter: M01,
+      stars: 1,
+      lessonHtml: '<h2>Les priorités</h2><p>D’abord les parenthèses.</p>',
+      pdfs: [
+        { label: 'Fiche de cours', url: '/api/tracks/3eme-2026-2027/chapters/M01/pdf/1-cours.pdf' },
+      ],
+      worksheets: [
+        {
+          number: 1,
+          done: true,
+          answerKeyHtml: '<h2>Exercice 1</h2><p>a) 17</p>',
+          answerKeyPdf: '/api/family/students/1/chapters/M01/answer-keys/1',
+        },
+        { number: 2, done: false, answerKeyHtml: null, answerKeyPdf: null },
+      ],
+    }),
+  ),
   http.post('/api/followers', async ({ request }) => {
     const body = (await request.json()) as { email: string; access: 'full' | 'encouragement' };
     return HttpResponse.json(

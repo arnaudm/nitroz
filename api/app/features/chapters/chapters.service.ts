@@ -35,6 +35,20 @@ export const printablePath = (track: string, code: string, name: string) => {
   return fs.existsSync(file) ? file : null;
 };
 
+// Le corrigé imprimé d'une feuille : réservé aux adultes, une fois la feuille faite (US-36)
+export const ANSWER_KEY_PDF: Record<1 | 2, string> = { 1: '8-corrige-1.pdf', 2: '9-corrige-2.pdf' };
+
+export const answerKeyPdfPath = (track: string, code: string, worksheet: 1 | 2) => {
+  const chapter = getTrack(track)
+    ?.subjects.flatMap((s) => s.chapters)
+    .find((c) => c.code === code);
+  if (!chapter?.available || !chapter.dir) {
+    return null;
+  }
+  const file = path.join(findChaptersDir(), track, chapter.dir, ANSWER_KEY_PDF[worksheet]);
+  return fs.existsSync(file) ? file : null;
+};
+
 const ongoingOf = (studentId: number) =>
   StudySession.where({ student_id: studentId, finished_at: null, abandoned_at: null }).first();
 

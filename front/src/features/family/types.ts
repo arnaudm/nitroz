@@ -148,6 +148,21 @@ export const ACCESS_LABELS: Record<Access, { label: string; sees: (you: boolean)
   },
 };
 
+// Un chapitre commencé, lu par un adulte : reflète AdultChapter dans family.dto.ts
+export interface AdultChapter {
+  student: { id: number; firstName: string | null };
+  chapter: ChapterRef;
+  stars: number;
+  lessonHtml: string | null;
+  pdfs: { label: string; url: string }[];
+  worksheets: {
+    number: number;
+    done: boolean;
+    answerKeyHtml: string | null;
+    answerKeyPdf: string | null;
+  }[];
+}
+
 // Le détail des essais, pour le suivi complet : reflète StudentDetail dans family.dto.ts
 export interface DetailAnswer {
   ref: string;

@@ -88,6 +88,10 @@ const routes = createBrowserRouter([
                 path: 'famille/eleve/:id',
                 lazy: () => import('@/features/family/pages/student-detail-page'),
               },
+              {
+                path: 'famille/eleve/:id/chapitre/:code',
+                lazy: () => import('@/features/family/pages/adult-chapter-page'),
+              },
             ],
           },
           {

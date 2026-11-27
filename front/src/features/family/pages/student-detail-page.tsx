@@ -16,7 +16,7 @@ const shortDate = (day: string) =>
     new Date(`${day}T00:00:00Z`),
   );
 
-function ChapterCard({ data }: { data: DetailChapter }) {
+function ChapterCard({ studentId, data }: { studentId: number; data: DetailChapter }) {
   const { chapter } = data;
   return (
     <section
@@ -25,7 +25,18 @@ function ChapterCard({ data }: { data: DetailChapter }) {
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <h3 className="font-head font-bold">
-          <span className="text-m-night tabular-nums">{chapter.code}</span> · {chapter.title}
+          {data.started ? (
+            <Link
+              to={`/famille/eleve/${studentId}/chapitre/${chapter.code}`}
+              className="underline-offset-4 hover:underline"
+            >
+              <span className="text-m-night tabular-nums">{chapter.code}</span> · {chapter.title}
+            </Link>
+          ) : (
+            <>
+              <span className="text-m-night tabular-nums">{chapter.code}</span> · {chapter.title}
+            </>
+          )}
         </h3>
         {data.started && <Stars count={data.stars} size={20} />}
       </div>
@@ -130,7 +141,7 @@ export function StudentDetailPage() {
       {current && (
         <div className="flex flex-col gap-3.5">
           {current.chapters.map((c) => (
-            <ChapterCard key={c.chapter.code} data={c} />
+            <ChapterCard key={c.chapter.code} studentId={student.id} data={c} />
           ))}
         </div>
       )}

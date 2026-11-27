@@ -36,6 +36,31 @@ test.describe('suivre un élève', () => {
     await audit(page);
   });
 
+  test('un adulte en encouragement lit le cours d’un chapitre commencé, sans les notes', async ({
+    page,
+  }) => {
+    const student = await createStudent({
+      onboarded: true,
+      progress: [{ chapter: 'M01', stars: 1, nextKind: 'worksheet2', dueInDays: 2 }],
+    });
+    const { token } = await createFollower(student.id, 'encouragement');
+    await loginWith(page, token);
+
+    await expect(page).toHaveURL(/\/famille$/);
+    const leo = page.getByRole('article', { name: 'Léo' });
+    await expect(leo.getByRole('heading', { name: 'Sa série' })).toBeVisible();
+    await expect(leo.getByText('Où ça bloque')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: /Récompenses/ })).toHaveCount(0);
+    await audit(page);
+
+    await leo.getByRole('link', { name: /M01 · Calculs de base/ }).click();
+    await expect(page.getByText('Fiche de cours', { exact: true }).first()).toBeVisible();
+    await expect(
+      page.getByText('Le corrigé de la feuille 1 s’affichera quand Léo l’aura faite.'),
+    ).toBeVisible();
+    await audit(page);
+  });
+
   test('un adulte en suivi complet prévoit une récompense et voit le détail', async ({ page }) => {
     const student = await createStudent({
       onboarded: true,

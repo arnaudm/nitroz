@@ -4,6 +4,7 @@ import { apiClient } from '@/lib/api-client';
 
 import type {
   Access,
+  AdultChapter,
   Family,
   FollowerList,
   FollowerView,
@@ -117,6 +118,16 @@ export function useRemoveFollower() {
   return useMutation({
     mutationFn: (id: number) => apiClient.delete<void>(`/api/followers/${id}`),
     onSuccess: refresh,
+  });
+}
+
+export function useAdultChapter(studentId: number, code: string) {
+  return useQuery({
+    queryKey: ['family', 'chapter', studentId, code],
+    queryFn: () =>
+      apiClient.get<AdultChapter>(
+        `/api/family/students/${studentId}/chapters/${encodeURIComponent(code)}`,
+      ),
   });
 }
 

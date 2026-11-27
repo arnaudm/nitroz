@@ -147,9 +147,12 @@ export function StudentOverview({ student, onSeen, seeing }: Props) {
               <ul className={rows}>
                 {student.chapters.map((c) => (
                   <li key={c.chapter.code} data-m={c.chapter.subject} className={row}>
-                    <span className="min-w-0 grow">
+                    <Link
+                      to={`/famille/eleve/${student.id}/chapitre/${c.chapter.code}`}
+                      className="min-w-0 grow underline-offset-4 hover:underline"
+                    >
                       <ChapterName chapter={c.chapter} />
-                    </span>
+                    </Link>
                     <Stars count={c.stars} size={18} />
                   </li>
                 ))}

@@ -207,6 +207,28 @@ export const accessTo = async (adultId: number, studentId: number) =>
   (await Follower.where({ user_id: adultId, student_id: studentId, status: 'accepted' }).first())
     ?.access ?? null;
 
+// Un chapitre est ouvert à l'adulte une fois commencé par l'élève : progression, ou séance lancée
+export const startedChapter = async (student: UserRow, code: string) => {
+  const track = student.track ?? '';
+  const [progress, session] = await Promise.all([
+    ChapterProgress.where({ student_id: student.id, track, chapter: code }).first(),
+    StudySession.where({ student_id: student.id, track, chapter: code }).first(),
+  ]);
+  if (!progress && !session) {
+    return null;
+  }
+  return { track, stars: progress?.stars ?? 0 };
+};
+
+// Les feuilles dont l'élève a terminé une séance : leur corrigé peut être montré
+export const doneWorksheets = async (student: UserRow, code: string) => {
+  const sessions = await StudySession.where(
+    'student_id = ? AND track = ? AND chapter = ? AND finished_at IS NOT NULL',
+    [student.id, student.track ?? '', code],
+  ).list();
+  return new Set(sessions.map((s) => s.worksheet));
+};
+
 // Le détail, pour le suivi complet : chaque chapitre du programme, ses séances, chaque essai et chaque réponse
 export const detailOf = async (student: UserRow) => {
   const track = student.track ?? '';

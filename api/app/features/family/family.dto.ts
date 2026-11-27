@@ -52,6 +52,30 @@ export interface StudentDetail {
   }[];
 }
 
+export const ChapterParams = z.object({
+  id: z.coerce.number().int().positive(),
+  code: z.string().regex(/^[A-Z]\d{2}$/),
+});
+
+export const AnswerKeyParams = ChapterParams.extend({
+  worksheet: z.coerce.number().pipe(z.union([z.literal(1), z.literal(2)])),
+});
+
+// Un chapitre commencé, lu par un adulte : le cours, les feuilles, les corrigés des feuilles faites
+export interface AdultChapter {
+  student: { id: number; firstName: string | null };
+  chapter: ChapterRef;
+  stars: number;
+  lessonHtml: string | null;
+  pdfs: { label: string; url: string }[];
+  worksheets: {
+    number: number;
+    done: boolean;
+    answerKeyHtml: string | null;
+    answerKeyPdf: string | null;
+  }[];
+}
+
 // Ce que voit un adulte en suivi complet, en plus de l'encouragement
 export interface Trajectory {
   start: string;
