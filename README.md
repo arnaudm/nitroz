@@ -114,7 +114,10 @@ violation WCAG 2.1 AA.
 
 Dependabot ouvre une PR par mois : mineures et correctifs groupés, majeures
 séparées puisqu'elles demandent un œil. Les quatre `package.json` du monorepo
-sont surveillés — celui de la racine ne porte que l'outillage.
+sont surveillés depuis la racine, qui lit `pnpm-workspace.yaml` : ne pas lister
+`api/`, `front/`, `e2e/` en plus, chaque PR arriverait en double et sans
+lockfile. Les `0.x` (OpenTelemetry, katex, oxfmt) ont leur propre groupe, une
+mineure pouvant y casser ; `@types/node` reste sur la majeure de Node.
 
 Les **mises à jour de sécurité** ne suivent pas ce rythme : elles arrivent dès
 qu'un avis est publié. Mais rien dans `dependabot.yml` ne les déclenche, c'est un

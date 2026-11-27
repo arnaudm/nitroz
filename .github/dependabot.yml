@@ -3,16 +3,20 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    # Chaque espace de travail a son package.json : `directory: /` ne verrait
-    # que celui de la racine, où il n'y a que l'outillage.
-    directories:
-      - /
-      - /api
-      - /front
-      - /e2e
+    # Depuis la racine, Dependabot lit pnpm-workspace.yaml et couvre api, front
+    # et e2e avec le lockfile ; lister leurs dossiers en plus doublonne les PR.
+    directory: /
     schedule:
       interval: monthly
+    ignore:
+      # Les types suivent la version de Node du projet (24).
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
     groups:
+      # En 0.x, une mineure peut casser : elles ont leur propre PR.
+      zero-ver:
+        patterns: ['@opentelemetry/*', katex, oxfmt]
+        update-types: [minor]
       mineures:
         update-types: [minor, patch]
     open-pull-requests-limit: 5
