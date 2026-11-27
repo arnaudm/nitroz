@@ -20,10 +20,17 @@ const aWorksheet = (overrides: Partial<Worksheet> = {}): Worksheet => ({
     <p>1. Élu pour : <span data-q="M01-f1-ex2-a" data-option="0"></span> 5 ans <span data-q="M01-f1-ex2-a" data-option="1"></span> 7 ans</p>
     <table><thead><tr><th>Mot</th><th>Classe</th></tr></thead><tbody><tr><td>vite</td><td><span data-q="M01-f1-ex2-b"></span></td></tr></tbody></table>`,
   questions: [
-    { ref: 'M01-f1-ex1-a', kind: 'text', required: true, label: 'a) 5 + 3 =' },
-    { ref: 'M01-f1-ex1-b', kind: 'calc', required: true, label: 'Calcule', lines: 3 },
-    { ref: 'M01-f1-ex2-a', kind: 'check', required: true, label: '1. Élu pour', options: 2 },
-    { ref: 'M01-f1-ex2-b', kind: 'cell', required: false, label: 'vite · Classe' },
+    { ref: 'M01-f1-ex1-a', kind: 'text', required: true, math: false, label: 'a) 5 + 3 =' },
+    { ref: 'M01-f1-ex1-b', kind: 'calc', required: true, math: false, label: 'Calcule', lines: 3 },
+    {
+      ref: 'M01-f1-ex2-a',
+      kind: 'check',
+      required: true,
+      math: false,
+      label: '1. Élu pour',
+      options: 2,
+    },
+    { ref: 'M01-f1-ex2-b', kind: 'cell', required: false, math: false, label: 'vite · Classe' },
   ],
   answers: {},
   locked: [],

@@ -51,3 +51,40 @@ describe('tracks/worksheet', function () {
     assert.doesNotMatch(form.html, /class="(trou|cadre|lignes)"|☐/);
   });
 });
+
+describe('tracks/worksheet, les expressions', function () {
+  const form = toForm(
+    `<h2>Exercice 1 : Développer</h2>
+<p>a) (x+3)(x+4) = <span class="trou" data-expected="$x^2+7x+12$"></span></p>
+<p>b) Le programme donne <span class="trou" data-expected="$x^2+6x+9$" data-match="value"></span></p>
+<p>c) 3 + 4 = <span class="trou" data-expected="7"></span></p>`,
+    'M05',
+    1,
+  );
+
+  it('fait un champ mathématique d’une réponse attendue en $…$, avec sa règle', () => {
+    assert.deepStrictEqual(
+      form.questions.map((q) => [q.ref, q.math ?? false, q.match ?? null]),
+      [
+        ['M05-f1-ex1-a', true, 'form'],
+        ['M05-f1-ex1-b', true, 'value'],
+        ['M05-f1-ex1-c', false, null],
+      ],
+    );
+    assert.doesNotMatch(form.html, /x\^2|data-match/);
+  });
+});
+
+describe('tracks/worksheet, un champ dans une cellule', function () {
+  const form = toForm(
+    `<h2>Exercice 1 : Classer</h2>
+<table><thead><tr><th>Mot</th><th>Classe</th></tr></thead>
+<tbody><tr><td>maison</td><td><span class="trou" data-expected="nom"></span></td></tr></tbody></table>`,
+    'F01',
+    1,
+  );
+
+  it('se nomme par sa ligne et sa colonne, comme une cellule vide', () => {
+    assert.strictEqual(form.questions[0].label, 'maison · Classe');
+  });
+});

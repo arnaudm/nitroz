@@ -61,6 +61,8 @@ export interface Question {
   label: string;
   options?: number;
   lines?: number;
+  // un champ mathématique : clavier de maths, réponse en LaTeX
+  math: boolean;
 }
 
 // Le texte saisi, ou les rangs des cases cochées

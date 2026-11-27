@@ -11,7 +11,9 @@ pnpm --filter ./e2e exec playwright test --debug   # pas à pas
 ```
 
 `playwright.config.ts` démarre l'API et le front lui-même, et les arrête après.
-Rien à lancer à la main. En CI c'est le build qui est testé — ce qui est
+Rien à lancer à la main. L'API des E2E écoute sur le port 3100, à côté de celle de
+`pnpm dev`, et sans IA : les rédactions restent hors note, et aucune note ne dépend
+d'un service externe. En CI c'est le build qui est testé — ce qui est
 déployé ; en local, `tsx watch` évite de rebuilder à chaque exécution.
 
 ## Ce qui a sa place ici

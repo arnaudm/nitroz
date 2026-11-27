@@ -2,7 +2,10 @@ import { defineConfig, devices } from '@playwright/test';
 
 const PORT = Number(process.env.E2E_PORT ?? 4173);
 const BASE_URL = process.env.E2E_BASE_URL ?? `http://127.0.0.1:${PORT}`;
-const API_URL = process.env.API_URL ?? 'http://127.0.0.1:3000';
+// Une API à elle, sur un autre port que celle de `pnpm dev` : les E2E ne réutilisent
+// jamais un serveur de développement, qui appellerait l'IA avec les clés du .env
+const API_PORT = Number(process.env.E2E_API_PORT ?? 3100);
+const API_URL = process.env.API_URL ?? `http://127.0.0.1:${API_PORT}`;
 
 export default defineConfig({
   testDir: '.',
@@ -42,6 +45,8 @@ export default defineConfig({
           url: `${API_URL}/health/ready`,
           reuseExistingServer: !process.env.CI,
           timeout: 10_000,
+          // sans IA : les rédactions restent hors note, la note ne dépend d'aucun service externe
+          env: { HTTP_PORT: String(API_PORT), AI_API_URL: '', AI_API_KEY: '' },
         },
         {
           // --host écoute aussi sur 127.0.0.1 : vite écoute par défaut sur
@@ -50,6 +55,7 @@ export default defineConfig({
           url: BASE_URL,
           reuseExistingServer: !process.env.CI,
           timeout: 10_000,
+          env: { API_URL },
         },
       ],
 });

@@ -96,11 +96,12 @@ export const renderFiche = (file: string, imageUrl: (name: string) => string) =>
     )
     .replace(/^\[cadre (\d+)\]$/gm, (_, n: string) => `<div class="cadre" style="--n:${n}"></div>`)
     // [...=réponse] : la réponse attendue suit le champ, dans un attribut que la
-    // mise en formulaire retire avant tout envoi au navigateur
-    .replace(/\[\.\.\.(?:=([^\]]*))?\]/g, (_, expected?: string) =>
+    // mise en formulaire retire avant tout envoi au navigateur. [...~réponse] : toute
+    // écriture égale convient
+    .replace(/\[\.\.\.(?:([=~])([^\]]*))?\]/g, (_, mark?: string, expected?: string) =>
       expected === undefined
         ? '<span class="trou"></span>'
-        : `<span class="trou" data-expected="${escapeAttribute(expected)}"></span>`,
+        : `<span class="trou" data-expected="${escapeAttribute(expected)}"${mark === '~' ? ' data-match="value"' : ''}></span>`,
     );
   return md.render(nonBreaking(html), {});
 };

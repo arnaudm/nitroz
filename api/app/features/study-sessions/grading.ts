@@ -1,5 +1,6 @@
 import type { AnswerValue } from '../../models/Answer';
 import type { Question } from '../tracks/worksheet';
+import { asMath, matchesExpression } from './math';
 
 // La correction par règle, réponse par réponse : juste, à revoir, ou hors note
 // (null) quand la feuille ne donne pas de réponse attendue. Les zones de calcul
@@ -35,6 +36,8 @@ const asText = (value: string) =>
     .replace(/[«»“”"]/g, '')
     .replace(MINUS, '-')
     .replace(SPACES, ' ')
+    // « 1;2;3 » vaut « 1 ; 2 ; 3 », « 25% » vaut « 25 % »
+    .replace(/ ?([;,:%<>=]) ?/g, '$1')
     .trim()
     .replace(/[.!]+$/, '')
     .trim();
@@ -53,10 +56,13 @@ export const matches = (value: string, expected: string) => {
   return asText(value) === asText(expected);
 };
 
+// Une expression que la règle ne sait pas lire : l'IA tranche (voir submitWorksheet)
+export const UNREADABLE = 'unreadable';
+
 export const gradeAnswer = (
   question: Question,
   value: AnswerValue | null | undefined,
-): boolean | null => {
+): boolean | null | typeof UNREADABLE => {
   if (question.kind === 'check') {
     if (!question.correct?.length) {
       return null;
@@ -67,7 +73,22 @@ export const gradeAnswer = (
     );
   }
   if (question.kind === 'text' && question.expected?.length) {
-    return typeof value === 'string' && question.expected.some((e) => matches(value, e));
+    if (typeof value !== 'string') {
+      return false;
+    }
+    let unreadable = false;
+    for (const expected of question.expected) {
+      const latex = asMath(expected);
+      const ok =
+        latex === null
+          ? matches(value, expected)
+          : matchesExpression(value, latex, question.match ?? 'form');
+      if (ok) {
+        return true;
+      }
+      unreadable ||= ok === null;
+    }
+    return unreadable ? UNREADABLE : false;
   }
   return null;
 };

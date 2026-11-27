@@ -27,7 +27,9 @@ const session: StudySession = {
     number: 1,
     attempt: 1,
     html: '<p>a) 5 + 3 × 4 = <span data-q="M01-f1-ex1-a"></span></p>',
-    questions: [{ ref: 'M01-f1-ex1-a', kind: 'text', required: true, label: 'a) 5 + 3 × 4 =' }],
+    questions: [
+      { ref: 'M01-f1-ex1-a', kind: 'text', required: true, math: false, label: 'a) 5 + 3 × 4 =' },
+    ],
     answers: { 'M01-f1-ex1-a': '32' },
     locked: [],
     redo: [],

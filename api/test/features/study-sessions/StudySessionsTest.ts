@@ -10,6 +10,9 @@ import StudySession from '../../../app/models/StudySession';
 import User from '../../../app/models/User';
 import { aiClient } from '../../../app/shared/ai';
 import type { Message } from '../../../app/shared/ai';
+
+import { getWorksheetForm } from '../../../app/features/tracks/chapters.service';
+import { getTrack } from '../../../app/features/tracks/tracks.service';
 import { outbox } from '../../../app/shared/mail';
 
 dev.test();
@@ -25,6 +28,17 @@ const createStudent = (email = 'leo@example.com') =>
     track: TRACK,
     onboarded_at: new Date(),
   });
+
+// Un chapitre dont la feuille 1 n'a pas encore ses réponses attendues ; null quand toutes les ont
+const unpreparedChapter = () =>
+  getTrack(TRACK)
+    ?.subjects.flatMap((subject) => subject.chapters)
+    .filter((chapter) => chapter.available)
+    .find((chapter) =>
+      getWorksheetForm(TRACK, chapter.code, 1)?.questions.every(
+        (q) => !q.expected?.length && !q.correct?.length,
+      ),
+    )?.code ?? null;
 
 const start = (userId: number, chapter = 'M01') =>
   agent.post('/api/study-sessions', {
@@ -263,7 +277,13 @@ describe('api/study-sessions, la feuille', function () {
     assert.strictEqual(session.worksheet.attempt, 1);
     assert.deepStrictEqual(session.worksheet.answers, {});
     const first = session.worksheet.questions[0];
-    assert.deepStrictEqual(Object.keys(first).toSorted(), ['kind', 'label', 'ref', 'required']);
+    assert.deepStrictEqual(Object.keys(first).toSorted(), [
+      'kind',
+      'label',
+      'math',
+      'ref',
+      'required',
+    ]);
     assert.strictEqual(first.ref, 'M01-f1-ex1-a');
     assert.match(session.worksheet.html, /data-q="M01-f1-ex1-a"/);
     assert.strictEqual(await Attempt.count(), 1);
@@ -518,9 +538,13 @@ describe('api/study-sessions, la correction', function () {
     assert.strictEqual(key.data.step, 'answer_key');
   });
 
-  it('ne note pas une feuille qui n’a pas encore de réponses attendues', async () => {
+  it('ne note pas une feuille qui n’a pas encore de réponses attendues', async function () {
+    const code = unpreparedChapter();
+    if (!code) {
+      return this.skip();
+    }
     const student = await createStudent();
-    const started = await start(student.id, 'F01');
+    const started = await start(student.id, code);
     const read = await agent.post(`/api/study-sessions/${started.data.id}/lesson-read`, {
       session: { userId: student.id },
     });
@@ -665,9 +689,13 @@ describe('api/study-sessions, le corrigé et le bilan', function () {
     assert.strictEqual(progress?.next_kind, 'retry');
   });
 
-  it('compte comme réussie une feuille qui n’a pas encore de réponses attendues', async () => {
+  it('compte comme réussie une feuille qui n’a pas encore de réponses attendues', async function () {
+    const code = unpreparedChapter();
+    if (!code) {
+      return this.skip();
+    }
     const student = await createStudent();
-    const started = await start(student.id, 'F01');
+    const started = await start(student.id, code);
     const read = await post(student.id, started.data.id, 'lesson-read');
     await fillWorksheet(student.id, read.data, {});
     await submit(student.id, read.data.id);
@@ -826,10 +854,14 @@ describe('api/study-sessions, les rédactions corrigées par l’IA', function (
     assert.strictEqual(calls, 8);
   });
 
-  it('n’appelle pas l’IA sur une feuille qui n’a pas encore ses réponses attendues', async () => {
+  it('n’appelle pas l’IA sur une feuille qui n’a pas encore ses réponses attendues', async function () {
+    const code = unpreparedChapter();
+    if (!code) {
+      return this.skip();
+    }
     fakeAi(() => '{"juste": true, "manque": ""}');
     const student = await createStudent();
-    const started = await start(student.id, 'F01');
+    const started = await start(student.id, code);
     const read = await post(student.id, started.data.id, 'lesson-read');
     await fillWorksheet(student.id, read.data, {});
 

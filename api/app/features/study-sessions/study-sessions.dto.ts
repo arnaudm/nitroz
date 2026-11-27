@@ -37,6 +37,8 @@ export interface QuestionView {
   label: string;
   options?: number;
   lines?: number;
+  // un champ mathématique : clavier de maths, réponse en LaTeX
+  math: boolean;
 }
 
 export interface StudySession {
@@ -127,6 +129,7 @@ export const serialize = (
       label: q.label,
       options: q.options,
       lines: q.lines,
+      math: q.math ?? false,
     })),
   },
   result,

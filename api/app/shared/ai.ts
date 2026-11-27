@@ -1,6 +1,6 @@
 import { config, logger } from '@igojs/server';
 
-// L'IA de correction : un modèle Mistral hébergé chez OVH, appelé au format
+// L'IA de correction : un modèle open source hébergé chez OVH, appelé au format
 // « chat completions » compatible OpenAI. Réglée par l'environnement :
 //   AI_API_URL  l'adresse complète de /chat/completions
 //   AI_API_KEY  le jeton d'accès

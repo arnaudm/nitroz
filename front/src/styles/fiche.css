@@ -336,6 +336,34 @@
   min-width: 0;
   width: 100%;
 }
+/* Un champ mathématique (MathLive) : la réponse s'écrit comme dans le cahier */
+.fiche math-field.mf {
+  display: inline-block;
+  min-width: 150px;
+  max-width: 100%;
+  min-height: 40px;
+  vertical-align: middle;
+  font-size: 20px;
+  padding: 2px 8px;
+  border: 0;
+  border-bottom: 2px solid var(--rule);
+  border-radius: var(--r-s) var(--r-s) 0 0;
+  background: #fff;
+  color: var(--ink);
+  --caret-color: var(--m);
+  --selection-background-color: var(--m-soft);
+  --contains-highlight-background-color: transparent;
+  --placeholder-color: var(--paper-muted);
+}
+.fiche math-field.mf:focus-within {
+  outline: none;
+  border-color: var(--m);
+  background: var(--m-soft);
+}
+.fiche math-field.mf::part(menu-toggle),
+.fiche math-field.mf::part(virtual-keyboard-toggle) {
+  display: none;
+}
 .fiche .redac {
   display: block;
   width: 100%;

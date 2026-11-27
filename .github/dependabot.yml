@@ -15,7 +15,7 @@ updates:
     groups:
       # En 0.x, une mineure peut casser : elles ont leur propre PR.
       zero-ver:
-        patterns: ['@opentelemetry/*', katex, oxfmt]
+        patterns: ['@opentelemetry/*', katex, mathlive, oxfmt]
         update-types: [minor]
       mineures:
         update-types: [minor, patch]

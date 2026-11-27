@@ -1,3 +1,5 @@
+import { MathInput } from '@/components/ui/math-input';
+
 import type { AnswerValue, Question } from '../types';
 
 type AnswerFieldProps = {
@@ -58,6 +60,17 @@ export function AnswerField({
         placeholder={question.kind === 'calc' ? 'Ton calcul et ta réponse' : 'Ta réponse'}
         value={text}
         onChange={(event) => onChange(event.target.value)}
+      />
+    );
+  }
+  if (question.math) {
+    return (
+      <MathInput
+        value={text}
+        onChange={onChange}
+        label={question.label}
+        readOnly={readOnly}
+        state={state}
       />
     );
   }

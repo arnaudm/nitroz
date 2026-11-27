@@ -22,6 +22,10 @@ export interface Question {
   // Un champ : ses formes acceptées. Des cases : les rangs des bonnes.
   expected?: string[];
   correct?: number[];
+  // une réponse attendue en expression ($…$) : le champ devient un champ mathématique
+  math?: boolean;
+  // `=` : même écriture, à l'ordre près ; `~` : toute écriture égale
+  match?: 'form' | 'value';
 }
 
 export interface WorksheetForm {
@@ -36,6 +40,27 @@ const letter = (i: number): string =>
 
 const shorten = (s: string) => (s.length > 120 ? `${s.slice(0, 118)}…` : s);
 
+const SUPERSCRIPTS: Record<string, string> = {
+  '0': '⁰',
+  '1': '¹',
+  '2': '²',
+  '3': '³',
+  '4': '⁴',
+  '5': '⁵',
+  '6': '⁶',
+  '7': '⁷',
+  '8': '⁸',
+  '9': '⁹',
+  '−': '⁻',
+  '-': '⁻',
+  '+': '⁺',
+  n: 'ⁿ',
+};
+
+// Un exposant de formule, lisible en texte : x², 10⁻³, sinon x^(…)
+const superscript = (s: string) =>
+  [...s].every((c) => c in SUPERSCRIPTS) ? [...s].map((c) => SUPERSCRIPTS[c]).join('') : `^(${s})`;
+
 // Le texte lisible d'un élément, sans les formules en double ni les champs
 const text = (el: Element | null | undefined) => {
   if (!el) {
@@ -43,7 +68,21 @@ const text = (el: Element | null | undefined) => {
   }
   const copy = el.cloneNode(true) as Element;
   copy.querySelectorAll('.katex-mathml, .coche, .trou, [data-q]').forEach((x) => x.remove());
+  copy.querySelectorAll('.msupsub').forEach((x) => {
+    const exponent = (x.textContent ?? '').replace(/[\u200b\s]/g, '');
+    x.textContent = exponent ? superscript(exponent) : '';
+  });
   return (copy.textContent ?? '').replace(/\s+/g, ' ').trim();
+};
+
+// Une cellule se nomme par sa ligne et sa colonne : « maison · Classe »
+const cellLabel = (td: Element) => {
+  const tr = td.closest('tr')!;
+  const th = td.closest('table')?.querySelectorAll('thead th')[[...tr.children].indexOf(td)];
+  const own = text(td);
+  return [tr.children[0] === td ? '' : text(tr.children[0]), text(th), own]
+    .filter(Boolean)
+    .join(' · ');
 };
 
 export const toForm = (html: string, chapter: string, worksheet: number): WorksheetForm => {
@@ -117,13 +156,7 @@ export const toForm = (html: string, chapter: string, worksheet: number): Worksh
       ) {
         continue;
       }
-      const tr = el.closest('tr')!;
-      const th = el.closest('table')!.querySelectorAll('thead th')[[...tr.children].indexOf(el)];
-      const q = add({
-        kind: 'cell',
-        required: false,
-        label: [text(tr.children[0]), text(th)].filter(Boolean).join(' · '),
-      });
+      const q = add({ kind: 'cell', required: false, label: cellLabel(el) });
       el.innerHTML = '';
       el.append(slot('span', q));
       continue;
@@ -149,19 +182,20 @@ export const toForm = (html: string, chapter: string, worksheet: number): Worksh
       continue;
     }
     if (el.classList.contains('trou')) {
-      const expected = el.getAttribute('data-expected');
+      const expected = el
+        .getAttribute('data-expected')
+        ?.split('|')
+        .map((v) => v.trim())
+        .filter(Boolean);
+      const math = !!expected?.some((v) => /^\$.+\$$/s.test(v));
       const q = add({
         kind: 'text',
         required: true,
-        label: text(el.closest('li, p, td')),
-        ...(expected === null
-          ? {}
-          : {
-              expected: expected
-                .split('|')
-                .map((v) => v.trim())
-                .filter(Boolean),
-            }),
+        label: el.closest('td') ? cellLabel(el.closest('td')!) : text(el.closest('li, p')),
+        ...(expected ? { expected } : {}),
+        ...(math
+          ? { math, match: el.getAttribute('data-match') === 'value' ? 'value' : 'form' }
+          : {}),
       });
       el.replaceWith(slot('span', q));
       continue;

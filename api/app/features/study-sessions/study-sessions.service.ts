@@ -23,9 +23,9 @@ import {
 import type { Question } from '../tracks/worksheet';
 import { streak, weekProgress, WORKSHEET_OF } from '../today/today.rules';
 import { outcomeOf } from './progress.rules';
-import { gradeWithAi } from './ai-grading';
+import { gradeExpressionWithAi, gradeWithAi } from './ai-grading';
 import { reachRewards } from '../rewards/rewards.service';
-import { AI_GRADED, MAX_ATTEMPTS, gradeAnswer, hintOf, scoreOf } from './grading';
+import { AI_GRADED, MAX_ATTEMPTS, UNREADABLE, gradeAnswer, hintOf, scoreOf } from './grading';
 
 // La première étape : le cours pour un nouveau chapitre, l'encadré « À retenir »
 // avant de refaire une feuille, directement la feuille 2
@@ -241,6 +241,17 @@ export const submitWorksheet = async (
         }
       }
       const correct = gradeAnswer(question, row.value);
+      if (correct === UNREADABLE) {
+        // une expression que la règle ne sait pas lire : l'IA tranche, sinon hors note
+        try {
+          const ok = await gradeExpressionWithAi(question, String(row.value));
+          await row.update({ correct: ok, graded_by: 'ai', ai_feedback: null });
+          return ok;
+        } catch {
+          await row.update({ correct: null, graded_by: null, ai_feedback: null });
+          return null;
+        }
+      }
       await row.update({ correct, graded_by: correct === null ? null : 'rule' });
       return correct;
     }),

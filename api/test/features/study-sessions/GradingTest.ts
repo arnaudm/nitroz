@@ -46,6 +46,14 @@ describe('study-sessions/grading', function () {
       assert.ok(matches('l’Assemblée nationale', "l'assemblée nationale"));
     });
 
+    it('ignore les espaces autour de ; , : % < > =', () => {
+      assert.ok(matches('1;2;3', '1 ; 2 ; 3'));
+      assert.ok(matches('1 , 2', '1, 2'));
+      assert.ok(matches('25%', '25 %'));
+      assert.ok(matches('température>25', 'température > 25'));
+      assert.ok(!matches('1;2', '1 ; 2 ; 3'));
+    });
+
     it('garde les accents', () => {
       assert.ok(!matches('preposition', 'préposition'));
     });

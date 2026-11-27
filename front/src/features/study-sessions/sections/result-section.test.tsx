@@ -16,9 +16,9 @@ const worksheet: Worksheet = {
     <p>b) (5 + 3) × 4 = <span data-q="M01-f1-ex1-b"></span></p>
     <div data-q="M01-f1-ex1-c"></div>`,
   questions: [
-    { ref: 'M01-f1-ex1-a', kind: 'text', required: true, label: 'a) 5 + 3 × 4 =' },
-    { ref: 'M01-f1-ex1-b', kind: 'text', required: true, label: 'b) (5 + 3) × 4 =' },
-    { ref: 'M01-f1-ex1-c', kind: 'calc', required: true, label: 'Calcule', lines: 2 },
+    { ref: 'M01-f1-ex1-a', kind: 'text', required: true, math: false, label: 'a) 5 + 3 × 4 =' },
+    { ref: 'M01-f1-ex1-b', kind: 'text', required: true, math: false, label: 'b) (5 + 3) × 4 =' },
+    { ref: 'M01-f1-ex1-c', kind: 'calc', required: true, math: false, label: 'Calcule', lines: 2 },
   ],
   answers: { 'M01-f1-ex1-a': '17', 'M01-f1-ex1-b': '24', 'M01-f1-ex1-c': '30 − 4 = 26' },
   locked: [],
