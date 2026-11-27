@@ -7,10 +7,12 @@ type StarsProps = {
   size?: number;
   // sur la carte blanche, les couleurs changent
   onLight?: boolean;
+  // l'étoile qui vient d'être gagnée : elle apparaît en tournant
+  pop?: number;
 };
 
 // Les trois étoiles d'un chapitre
-export function Stars({ count, goal = 0, size = 20, onLight = false }: StarsProps) {
+export function Stars({ count, goal = 0, size = 20, onLight = false, pop = 0 }: StarsProps) {
   return (
     <span className="inline-flex gap-1 align-middle">
       <span className="sr-only">
@@ -26,7 +28,11 @@ export function Stars({ count, goal = 0, size = 20, onLight = false }: StarsProp
             key={i}
             className={
               won
-                ? `fill-gold ${onLight ? '' : 'drop-shadow-[0_0_6px_var(--gold-glow)]'}`
+                ? `fill-gold ${onLight ? '' : 'drop-shadow-[0_0_6px_var(--gold-glow)]'} ${
+                    i === pop
+                      ? 'origin-center motion-safe:animate-[pop_.9s_cubic-bezier(.2,1.6,.4,1)_.35s_both]'
+                      : ''
+                  }`
                 : isGoal
                   ? goalClass
                   : off

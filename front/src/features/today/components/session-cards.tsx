@@ -141,7 +141,11 @@ export function DoneSessionCard({ session, number }: { session: Session; number:
       <Stars count={session.stars} />
       <p className="text-muted">
         {session.score !== null && `${session.score} %. `}
-        {session.passed ? 'Feuille réussie.' : 'La feuille reviendra, l’étoile t’attend.'}
+        {session.passed === null
+          ? 'Feuille faite.'
+          : session.passed
+            ? 'Feuille réussie.'
+            : 'La feuille reviendra, l’étoile t’attend.'}
       </p>
     </div>
   );

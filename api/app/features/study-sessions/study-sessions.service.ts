@@ -11,6 +11,8 @@ import type {
   StudySessionStep,
 } from '../../models/StudySession';
 import type { UserRow } from '../../models/User';
+import StudySchedule from '../../models/StudySchedule';
+import { addDays, parisToday, parisTodayYmd, toYmd } from '../../shared/dates';
 import {
   getAnswerKeyHtml,
   getChapterContent,
@@ -18,7 +20,8 @@ import {
   getWorksheetForm,
 } from '../tracks/chapters.service';
 import type { Question } from '../tracks/worksheet';
-import { WORKSHEET_OF } from '../today/today.rules';
+import { streak, weekProgress, WORKSHEET_OF } from '../today/today.rules';
+import { outcomeOf } from './progress.rules';
 import { MAX_ATTEMPTS, gradeAnswer, hintOf, scoreOf } from './grading';
 
 // La première étape : le cours pour un nouveau chapitre, l'encadré « À retenir »
@@ -104,6 +107,7 @@ export const describe = async (session: StudySessionRow) => {
     lessonHtml: getLessonHtml(session.track, session.chapter),
     worksheet,
     result,
+    summary: session.step === 'summary' ? await summaryOf(session) : null,
   };
 };
 
@@ -316,4 +320,64 @@ export const answerKey = async (session: StudySessionRow): Promise<AnswerKeyResu
     (a) => ({ ref: a.question_ref, label: a.question_label }),
   );
   return { html, toReview };
+};
+
+export type FinishResult = { session: Instance<StudySessionRow> } | { error: 'not_allowed' };
+
+// Terminer la séance : elle compte pour la semaine et la série, réussie ou non ;
+// le chapitre gagne son étoile et sa prochaine étape
+export const finish = async (session: Instance<StudySessionRow>): Promise<FinishResult> => {
+  if (session.step !== 'answer_key') {
+    return { error: 'not_allowed' };
+  }
+  const attempt = await currentAttempt(session);
+  const outcome = outcomeOf(session.kind, attempt.passed);
+  const today = parisTodayYmd();
+  const values = {
+    next_kind: outcome.nextKind,
+    due_on: outcome.inDays === null ? null : new Date(`${addDays(today, outcome.inDays)}T00:00:00`),
+  };
+  const where = { student_id: session.student_id, track: session.track, chapter: session.chapter };
+  const progress = await ChapterProgress.where(where).first();
+  if (progress) {
+    await progress.update({ ...values, stars: Math.max(progress.stars, outcome.star ?? 0) });
+  } else {
+    await ChapterProgress.create({
+      ...where,
+      ...values,
+      stars: outcome.star ?? 0,
+      started_at: session.started_at,
+    });
+  }
+  return {
+    session: await session.update({
+      step: 'summary',
+      finished_at: new Date(),
+      day: parisToday(),
+    }),
+  };
+};
+
+// Le bilan : l'étoile, la semaine, la série, la prochaine étape, la suite de la journée
+export const summaryOf = async (session: StudySessionRow) => {
+  const attempt = await currentAttempt(session);
+  const outcome = outcomeOf(session.kind, attempt.passed);
+  const today = parisTodayYmd();
+  const [schedules, finished] = await Promise.all([
+    StudySchedule.where({ student_id: session.student_id }).list(),
+    StudySession.where({ student_id: session.student_id }).list(),
+  ]);
+  const schedule = schedules.map((s) => ({ since: toYmd(s.since), days: s.days }));
+  const days = finished.filter((s) => s.finished_at && s.day).map((s) => toYmd(s.day!));
+  return {
+    passed: attempt.passed !== false,
+    graded: attempt.score !== null,
+    score: attempt.score,
+    attempts: attempt.number,
+    star: outcome.star,
+    next: outcome.nextKind && { kind: outcome.nextKind, inDays: outcome.inDays! },
+    week: weekProgress(today, schedule, days),
+    streakDays: streak(today, schedule, days).days,
+    sessionsToday: days.filter((d) => d === today).length,
+  };
 };

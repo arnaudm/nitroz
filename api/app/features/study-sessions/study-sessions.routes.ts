@@ -13,5 +13,7 @@ router.post('/:id/submit', requireAuth, controller.submit);
 router.post('/:id/retry', requireAuth, controller.retry);
 router.post('/:id/answer-key', requireAuth, controller.openAnswerKey);
 router.get('/:id/answer-key', requireAuth, controller.answerKey);
+router.post('/:id/finish', requireAuth, controller.finish);
+router.get('/:id', requireAuth, controller.show);
 
 export default router;

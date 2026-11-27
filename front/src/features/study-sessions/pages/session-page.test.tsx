@@ -25,6 +25,7 @@ const aSession = (overrides: Partial<StudySession> = {}): StudySession => ({
     '<h2>1. Les priorités opératoires</h2><div class="box methode"><div class="box-title">Dans quel ordre calculer ?</div><p>Les parenthèses d’abord.</p></div>',
   worksheet: null,
   result: null,
+  summary: null,
   ...overrides,
 });
 

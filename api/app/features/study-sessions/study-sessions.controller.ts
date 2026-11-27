@@ -49,6 +49,7 @@ const respond = async (res: Response<dto.StudySession>, session: StudySessionRow
         described.lessonHtml,
         described.worksheet,
         described.result,
+        described.summary,
       ),
     );
 };
@@ -205,6 +206,22 @@ const own = async (studentId: number, id: number) => {
   return session && session.student_id === studentId ? session : null;
 };
 
+export const show: ApiHandler<{ params: typeof dto.SessionId }> = async (
+  req,
+  res: Response<dto.StudySession>,
+) => {
+  const student = await studentOf(req, res);
+  if (!student) {
+    return;
+  }
+  const session = await own(student.id, req.params.id);
+  if (!session) {
+    return void sendProblem(res, 404, { type: SESSION_NOT_FOUND });
+  }
+  await respond(res, session);
+};
+show.params = dto.SessionId;
+
 // Le corrigé : 403 avant la réussite ou le 3e essai
 export const answerKey: ApiHandler<{ params: typeof dto.SessionId }> = async (
   req,
@@ -227,3 +244,6 @@ export const answerKey: ApiHandler<{ params: typeof dto.SessionId }> = async (
   res.json(result);
 };
 answerKey.params = dto.SessionId;
+
+export const finish = afterResult(service.finish);
+finish.params = dto.SessionId;

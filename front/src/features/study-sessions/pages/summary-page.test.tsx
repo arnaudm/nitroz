@@ -1,0 +1,118 @@
+import { screen } from '@testing-library/react';
+import { http, HttpResponse } from 'msw';
+import { describe, expect, it } from 'vitest';
+
+import { problem } from '@/test/handlers';
+import { server } from '@/test/msw-server';
+import { renderWithProviders } from '@/test/render';
+
+import type { StudySession, Summary } from '../types';
+import { SummaryPage } from './summary-page';
+
+const aSummary = (overrides: Partial<Summary> = {}): Summary => ({
+  passed: true,
+  graded: true,
+  score: 85,
+  attempts: 1,
+  star: 1,
+  next: { kind: 'worksheet2', inDays: 2 },
+  week: { done: 1, planned: 10 },
+  streakDays: 1,
+  sessionsToday: 1,
+  ...overrides,
+});
+
+const finished = (summary: Summary | null, stars = 1): StudySession => ({
+  id: 7,
+  kind: 'new',
+  step: 'summary',
+  chapter: {
+    code: 'M01',
+    title: 'Calculs de base',
+    subject: 'maths',
+    subjectName: 'Mathématiques',
+  },
+  stars,
+  lessonHtml: null,
+  worksheet: null,
+  result: null,
+  summary,
+});
+
+const renderSummary = (session: StudySession) => {
+  server.use(http.get('/api/study-sessions/7', () => HttpResponse.json(session)));
+  return renderWithProviders(<SummaryPage />, {
+    path: '/seance/bilan/:id',
+    route: '/seance/bilan/7',
+  });
+};
+
+describe('SummaryPage', () => {
+  it('annonce l’étoile, la semaine, la série et la prochaine étape', async () => {
+    renderSummary(finished(aSummary()));
+
+    expect(
+      await screen.findByRole('heading', { name: 'Feuille réussie : 1re étoile' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/85 % du premier coup\. Première étoile/)).toBeInTheDocument();
+    expect(screen.getByText('1 séance sur 10')).toBeInTheDocument();
+    expect(screen.getByText('1 jour')).toBeInTheDocument();
+    expect(screen.getByText('feuille 2')).toBeInTheDocument();
+    expect(screen.getByText(/dans 2 jours/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Voir ma deuxième séance' })).toHaveAttribute(
+      'href',
+      '/aujourdhui',
+    );
+  });
+
+  it('compte la séance même sans réussite : l’étoile attend', async () => {
+    renderSummary(
+      finished(
+        aSummary({
+          passed: false,
+          score: 60,
+          attempts: 3,
+          star: null,
+          next: { kind: 'retry', inDays: 1 },
+        }),
+        0,
+      ),
+    );
+
+    expect(await screen.findByRole('heading', { name: 'Séance terminée' })).toBeInTheDocument();
+    expect(screen.getByText(/60 % en 3 essais\. La feuille reviendra bientôt/)).toBeInTheDocument();
+    expect(screen.getByText(/demain/)).toBeInTheDocument();
+  });
+
+  it('après la 2e séance du jour, propose de s’arrêter là', async () => {
+    renderSummary(finished(aSummary({ sessionsToday: 2 })));
+
+    expect(await screen.findByRole('link', { name: 'Retour à l’accueil' })).toBeInTheDocument();
+    expect(screen.getByText(/tu peux t’arrêter là/)).toBeInTheDocument();
+  });
+
+  it('salue un chapitre maîtrisé', async () => {
+    renderSummary(finished(aSummary({ star: 3, next: null }), 3));
+
+    expect(await screen.findByText('Les trois étoiles sont gagnées.')).toBeInTheDocument();
+  });
+
+  it('dit « feuille faite » pour une feuille non notée', async () => {
+    renderSummary(finished(aSummary({ graded: false, score: null })));
+
+    expect(await screen.findByText(/Feuille faite\./)).toBeInTheDocument();
+  });
+
+  it('reprend une séance pas encore terminée', async () => {
+    renderSummary(finished(null));
+
+    await expect.poll(() => screen.getByTestId('location').textContent).toBe('/seance');
+  });
+
+  it('signale une erreur serveur', async () => {
+    server.use(http.get('/api/study-sessions/7', () => problem(500, 'about:blank')));
+    renderWithProviders(<SummaryPage />, { path: '/seance/bilan/:id', route: '/seance/bilan/7' });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(/n’a pas pu être chargé/);
+  });
+});

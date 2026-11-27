@@ -1,0 +1,129 @@
+import { Navigate, useParams } from 'react-router';
+
+import { PageTitle } from '@/components/layout/page-title';
+import { ButtonLink } from '@/components/ui/button-link';
+import { Stars } from '@/components/ui/stars';
+import { Stepper } from '@/components/ui/stepper';
+import { WeekBar } from '@/components/ui/week-bar';
+import { KINDS, STEPS } from '@/features/today/types';
+import { ApiError } from '@/lib/api-client';
+
+import { useStudySession } from '../api';
+import { STEPS_OF } from '../types';
+import type { Summary } from '../types';
+
+const ORDINALS = ['', '1re', '2e', '3e'];
+const BRAVO = [
+  '',
+  'Première étoile : tu as découvert le chapitre.',
+  'Deuxième étoile : tu t’es entraîné.',
+  'Troisième étoile : chapitre maîtrisé !',
+];
+
+const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : ''}`;
+const when = (days: number) => (days === 1 ? 'demain' : `dans ${days} jours`);
+
+const headlineOf = (summary: Summary) => {
+  if (summary.star) {
+    return `Feuille réussie : ${ORDINALS[summary.star]} étoile`;
+  }
+  return 'Séance terminée';
+};
+
+const detailOf = (summary: Summary) => {
+  if (!summary.graded) {
+    return 'Feuille faite.';
+  }
+  return `${summary.score} %${summary.attempts > 1 ? ` en ${summary.attempts} essais` : ' du premier coup'}.`;
+};
+
+// Le bilan d'une séance : ce qu'elle a rapporté, et la suite
+export function SummaryPage() {
+  const id = Number(useParams().id);
+  const { data: session, isPending, error } = useStudySession(id);
+
+  if (isPending) {
+    return <p className="text-muted">Chargement du bilan…</p>;
+  }
+  if (error) {
+    if (error instanceof ApiError && error.problem.status === 404) {
+      return <Navigate to="/aujourdhui" replace />;
+    }
+    return (
+      <>
+        <PageTitle>Bilan</PageTitle>
+        <p role="alert" className="text-muted">
+          Le bilan n’a pas pu être chargé. Recharge la page pour réessayer.
+        </p>
+      </>
+    );
+  }
+  const summary = session.summary;
+  if (!summary) {
+    // la séance n'est pas encore terminée : elle se reprend où elle en était
+    return <Navigate to="/seance" replace />;
+  }
+
+  const steps = STEPS_OF[session.kind];
+  const star = KINDS[session.kind].star;
+  const another = summary.sessionsToday < 2;
+
+  return (
+    <>
+      <PageTitle>Bilan</PageTitle>
+      <Stepper steps={steps.map((s) => STEPS[s])} current={steps.length - 1} />
+      <section
+        data-m={session.chapter.subject}
+        className="mx-auto flex max-w-160 flex-col items-center gap-4 rounded-(--r-l) border border-line bg-card px-5 py-7 text-center sm:px-10 sm:py-9"
+      >
+        <Stars
+          count={session.stars}
+          goal={summary.star ? 0 : star}
+          size={48}
+          pop={summary.star ?? 0}
+        />
+        <h1 className="font-head text-l leading-[1.15] font-extrabold text-balance sm:text-xl">
+          {headlineOf(summary)}
+        </h1>
+        <p className="text-muted">
+          <span className="text-m-night tabular-nums">{session.chapter.code}</span> ·{' '}
+          {session.chapter.title} : {detailOf(summary)}{' '}
+          {summary.star
+            ? BRAVO[summary.star]
+            : 'La feuille reviendra bientôt, après un rappel du cours. L’étoile t’attend.'}
+        </p>
+
+        <div className="w-full text-left">
+          <WeekBar done={summary.week.done} planned={summary.week.planned} />
+        </div>
+
+        <div className="flex w-full flex-col gap-1.5 rounded-m bg-fill-1 px-4.5 py-3.5 text-left">
+          <p>
+            Ta série : <b>{plural(summary.streakDays, 'jour')}</b> de révision d’affilée.
+          </p>
+          <p>
+            {summary.next ? (
+              <>
+                Prochaine étape pour ce chapitre :{' '}
+                <b>{KINDS[summary.next.kind].label.toLowerCase()}</b>, {when(summary.next.inDays)}.
+              </>
+            ) : (
+              <>
+                <b>Les trois étoiles sont gagnées.</b> Le chapitre est maîtrisé.
+              </>
+            )}
+          </p>
+        </div>
+
+        <ButtonLink to="/aujourdhui" size="big">
+          {another ? 'Voir ma deuxième séance' : 'Retour à l’accueil'}
+        </ButtonLink>
+        {!another && (
+          <p className="text-muted">Tes deux séances sont faites : tu peux t’arrêter là.</p>
+        )}
+      </section>
+    </>
+  );
+}
+
+export const Component = SummaryPage;

@@ -74,3 +74,25 @@ export function useAnswerKey(id: number) {
     queryFn: () => apiClient.get<AnswerKey>(`/api/study-sessions/${id}/answer-key`),
   });
 }
+
+// Une séance, même terminée : son bilan se relit après coup
+export function useStudySession(id: number) {
+  return useQuery({
+    queryKey: ['study-session', id],
+    queryFn: () => apiClient.get<StudySession>(`/api/study-sessions/${id}`),
+  });
+}
+
+// Terminer la séance : le bilan prend le relais, et « Aujourd'hui » change
+export function useFinish() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) =>
+      apiClient.post<StudySession>(`/api/study-sessions/${id}/finish`, {}),
+    onSuccess: (session) => {
+      queryClient.setQueryData(['study-session', session.id], session);
+      queryClient.removeQueries({ queryKey: keys.current });
+      return queryClient.invalidateQueries({ queryKey: ['today'] });
+    },
+  });
+}

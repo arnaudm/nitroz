@@ -91,3 +91,15 @@ body {
     animation-duration: 0s !important;
   }
 }
+
+/* L'étoile qui vient d'être gagnée (Stars, pop) */
+@keyframes pop {
+  from {
+    transform: scale(0.2) rotate(-40deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}

@@ -52,6 +52,10 @@ const routes = createBrowserRouter([
                 path: 'seance',
                 lazy: () => import('@/features/study-sessions/pages/session-page'),
               },
+              {
+                path: 'seance/bilan/:id',
+                lazy: () => import('@/features/study-sessions/pages/summary-page'),
+              },
             ],
           },
         ],

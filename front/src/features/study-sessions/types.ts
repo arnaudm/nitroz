@@ -10,6 +10,21 @@ export interface StudySession {
   lessonHtml: string | null;
   worksheet: Worksheet | null;
   result: Result | null;
+  summary: Summary | null;
+}
+
+// Le bilan d'une séance terminée
+export interface Summary {
+  passed: boolean;
+  // une feuille sans réponses attendues n'est pas notée : elle compte comme réussie
+  graded: boolean;
+  score: number | null;
+  attempts: number;
+  star: number | null;
+  next: { kind: Kind; inDays: number } | null;
+  week: { done: number; planned: number };
+  streakDays: number;
+  sessionsToday: number;
 }
 
 export interface AnswerKey {

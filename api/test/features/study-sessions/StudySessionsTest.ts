@@ -481,7 +481,10 @@ describe('api/study-sessions, la correction', function () {
   });
 });
 
-describe('api/study-sessions, le corrigé', function () {
+const post = (userId: number, id: number, path: string) =>
+  agent.post(`/api/study-sessions/${id}/${path}`, { session: { userId } });
+
+describe('api/study-sessions, le corrigé et le bilan', function () {
   it('refuse le corrigé avant l’heure (403), puis le donne avec les questions à revoir', async () => {
     const { student, session } = await atWorksheet();
     const early = await agent.get(`/api/study-sessions/${session.id}/answer-key`, {
@@ -501,14 +504,114 @@ describe('api/study-sessions, le corrigé', function () {
     assert.deepStrictEqual(res.data.toReview, [{ ref: 'M01-f1-ex1-a', label: 'a) 5+3×4=' }]);
   });
 
-  it('ne montre pas le corrigé d’un autre élève', async () => {
+  it('termine la séance : 1re étoile, feuille 2 dans 2 jours, la séance compte', async () => {
+    const { student, session } = await atWorksheet();
+    await fillWorksheet(student.id, session, M01_F1);
+    await submit(student.id, session.id);
+    await post(student.id, session.id, 'answer-key');
+
+    const res = await post(student.id, session.id, 'finish');
+
+    assert.strictEqual(res.data.step, 'summary');
+    assert.deepStrictEqual(res.data.summary, {
+      passed: true,
+      graded: true,
+      score: 100,
+      attempts: 1,
+      star: 1,
+      next: { kind: 'worksheet2', inDays: 2 },
+      week: { done: 1, planned: 0 },
+      streakDays: 0,
+      sessionsToday: 1,
+    });
+    const progress = await ChapterProgress.where({
+      student_id: student.id,
+      chapter: 'M01',
+    }).first();
+    assert.strictEqual(progress?.stars, 1);
+    assert.strictEqual(progress?.next_kind, 'worksheet2');
+    const stored = await StudySession.find(session.id);
+    assert.ok(stored?.finished_at && stored.day);
+
+    // le bilan se relit après coup ; la séance n'est plus en cours
+    const again = await agent.get(`/api/study-sessions/${session.id}`, {
+      session: { userId: student.id },
+    });
+    assert.strictEqual(again.data.summary.star, 1);
+    const current = await agent.get('/api/study-sessions/current', {
+      session: { userId: student.id },
+    });
+    assert.strictEqual(current.statusCode, 404);
+  });
+
+  it('après trois essais manqués : pas d’étoile, la feuille revient le lendemain', async () => {
+    const { student, session } = await atWorksheet();
+    const wrong = {
+      ...M01_F1,
+      'M01-f1-ex1-a': '0',
+      'M01-f1-ex1-b': '0',
+      'M01-f1-ex1-c': '0',
+      'M01-f1-ex1-d': '0',
+    };
+    await fillWorksheet(student.id, session, wrong);
+    await submit(student.id, session.id);
+    for (let i = 0; i < 2; i++) {
+      const again = await post(student.id, session.id, 'retry');
+      for (const ref of again.data.worksheet.redo) {
+        await save(student.id, session.id, ref, '0');
+      }
+      await submit(student.id, session.id);
+    }
+    await post(student.id, session.id, 'answer-key');
+
+    const res = await post(student.id, session.id, 'finish');
+
+    assert.strictEqual(res.data.summary.passed, false);
+    assert.strictEqual(res.data.summary.star, null);
+    assert.strictEqual(res.data.summary.attempts, 3);
+    assert.deepStrictEqual(res.data.summary.next, { kind: 'retry', inDays: 1 });
+    const progress = await ChapterProgress.where({
+      student_id: student.id,
+      chapter: 'M01',
+    }).first();
+    assert.strictEqual(progress?.stars, 0);
+    assert.strictEqual(progress?.next_kind, 'retry');
+  });
+
+  it('compte comme réussie une feuille qui n’a pas encore de réponses attendues', async () => {
+    const student = await createStudent();
+    const started = await start(student.id, 'F01');
+    const read = await post(student.id, started.data.id, 'lesson-read');
+    await fillWorksheet(student.id, read.data, {});
+    await submit(student.id, read.data.id);
+    await post(student.id, read.data.id, 'answer-key');
+
+    const res = await post(student.id, read.data.id, 'finish');
+
+    assert.strictEqual(res.data.summary.graded, false);
+    assert.strictEqual(res.data.summary.star, 1);
+  });
+
+  it('ne termine pas une séance avant le corrigé', async () => {
+    const { student, session } = await atWorksheet();
+
+    const res = await post(student.id, session.id, 'finish');
+
+    assert.strictEqual(res.statusCode, 409);
+  });
+
+  it('ne montre pas le bilan ni le corrigé d’un autre élève', async () => {
     const { session } = await atWorksheet();
     const other = await createStudent('ines@example.com');
 
+    const show = await agent.get(`/api/study-sessions/${session.id}`, {
+      session: { userId: other.id },
+    });
     const key = await agent.get(`/api/study-sessions/${session.id}/answer-key`, {
       session: { userId: other.id },
     });
 
+    assert.strictEqual(show.statusCode, 404);
     assert.strictEqual(key.statusCode, 404);
   });
 });

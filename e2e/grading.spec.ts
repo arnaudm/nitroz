@@ -100,6 +100,20 @@ test.describe('correction', () => {
     await expect(
       page.getByText('Tout est juste : jette un œil pour vérifier ta méthode.'),
     ).toBeVisible();
+
+    await page.getByRole('button', { name: 'Terminer la séance' }).click();
+
+    await expect(page).toHaveURL(/\/seance\/bilan\/\d+$/);
+    await expect(page.getByRole('heading', { name: 'Feuille réussie : 1re étoile' })).toBeVisible();
+    await expect(page.getByText('1 séance sur')).toBeVisible();
+    await expect(session.quit).toBeHidden();
+    // le bilan se relit après un rechargement
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Feuille réussie : 1re étoile' })).toBeVisible();
+
+    await page.getByRole('link', { name: 'Voir ma deuxième séance' }).click();
+    await expect(page).toHaveURL(/\/aujourdhui$/);
+    await expect(page.getByText('Séance 1 · faite')).toBeVisible();
   });
 
   test('le résultat ne porte aucune violation d’accessibilité', async ({ page }) => {
@@ -115,17 +129,24 @@ test.describe('correction', () => {
     expect(results.violations).toEqual([]);
   });
 
-  test('le corrigé ne porte aucune violation d’accessibilité', async ({ page }) => {
+  test('le corrigé et le bilan ne portent aucune violation d’accessibilité', async ({ page }) => {
     const session = await toWorksheet(page);
     await fill(session);
     await session.submit.click();
     await page.getByRole('button', { name: 'Voir le corrigé' }).click();
     await expect(page.getByText('Corrigé de la feuille 1')).toBeVisible();
+    const audit = async () =>
+      expect(
+        (
+          await new AxeBuilder({ page })
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+            .analyze()
+        ).violations,
+      ).toEqual([]);
+    await audit();
 
-    const results = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-      .analyze();
-
-    expect(results.violations).toEqual([]);
+    await page.getByRole('button', { name: 'Terminer la séance' }).click();
+    await expect(page.getByRole('heading', { name: /1re étoile/ })).toBeVisible();
+    await audit();
   });
 });

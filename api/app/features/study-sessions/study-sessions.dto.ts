@@ -65,6 +65,18 @@ export interface StudySession {
     redoCount: number;
     canRetry: boolean;
   } | null;
+  // le bilan, une fois la séance terminée
+  summary: {
+    passed: boolean;
+    graded: boolean;
+    score: number | null;
+    attempts: number;
+    star: number | null;
+    next: { kind: StudySessionKind; inDays: number } | null;
+    week: { done: number; planned: number };
+    streakDays: number;
+    sessionsToday: number;
+  } | null;
 }
 
 export interface AnswerKey {
@@ -84,6 +96,7 @@ export const serialize = (
   lessonHtml: string | null,
   worksheet: WorksheetData | null,
   result: StudySession['result'],
+  summary: StudySession['summary'],
 ): StudySession => ({
   id: session.id,
   kind: session.kind,
@@ -108,4 +121,5 @@ export const serialize = (
     })),
   },
   result,
+  summary,
 });

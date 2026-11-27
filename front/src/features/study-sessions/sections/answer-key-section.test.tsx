@@ -1,4 +1,5 @@
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 
@@ -39,6 +40,7 @@ const session: StudySession = {
     redoCount: 1,
     canRetry: false,
   },
+  summary: null,
 };
 
 const answerKey = (toReview = [{ ref: 'M01-f1-ex1-a', label: 'a) 5 + 3 × 4 =' }]) =>
@@ -72,11 +74,37 @@ describe('AnswerKeySection', () => {
     ).toBeInTheDocument();
   });
 
+  it('termine la séance et ouvre le bilan', async () => {
+    server.use(
+      answerKey(),
+      http.post('/api/study-sessions/7/finish', () =>
+        HttpResponse.json({ ...session, step: 'summary' }),
+      ),
+    );
+    renderWithProviders(<AnswerKeySection session={session} />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Terminer la séance' }));
+
+    await expect.poll(() => screen.getByTestId('location').textContent).toBe('/seance/bilan/7');
+  });
+
   it('signale un corrigé qui ne se charge pas', async () => {
     server.use(http.get('/api/study-sessions/7/answer-key', () => problem(500, 'about:blank')));
 
     renderWithProviders(<AnswerKeySection session={session} />);
 
     expect(await screen.findByRole('alert')).toHaveTextContent(/n’a pas pu être chargé/);
+  });
+
+  it('signale une séance qui n’a pas pu être terminée', async () => {
+    server.use(
+      answerKey(),
+      http.post('/api/study-sessions/7/finish', () => problem(500, 'about:blank')),
+    );
+    renderWithProviders(<AnswerKeySection session={session} />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Terminer la séance' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(/n’a pas pu être terminée/);
   });
 });

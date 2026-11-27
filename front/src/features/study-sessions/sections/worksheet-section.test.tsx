@@ -45,6 +45,7 @@ const aSession = (worksheet: Worksheet): StudySession => ({
   lessonHtml: null,
   worksheet,
   result: null,
+  summary: null,
 });
 
 const renderSection = (worksheet = aWorksheet()) =>

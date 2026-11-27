@@ -50,6 +50,7 @@ const session = (result: Result): StudySession => ({
   lessonHtml: '<h2>1. Les priorités opératoires</h2><p>Les parenthèses d’abord.</p>',
   worksheet,
   result,
+  summary: null,
 });
 
 const renderResult = (result = aResult()) =>

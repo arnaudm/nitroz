@@ -1,13 +1,18 @@
+import { useNavigate } from 'react-router';
+
+import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Paper } from '@/components/ui/paper';
 
-import { useAnswerKey } from '../api';
+import { useAnswerKey, useFinish } from '../api';
 import { CorrectedSheet } from '../components/corrected-sheet';
 import type { StudySession } from '../types';
 
 // Le corrigé : à comparer avec ses réponses, les questions à revoir d'abord
 export function AnswerKeySection({ session }: { session: StudySession }) {
+  const navigate = useNavigate();
   const key = useAnswerKey(session.id);
+  const finish = useFinish();
   const toReview = key.data?.toReview ?? [];
 
   return (
@@ -68,6 +73,21 @@ export function AnswerKeySection({ session }: { session: StudySession }) {
               {toReview.length > 4 && <li>…</li>}
             </ul>
           )}
+          {finish.isError && (
+            <p role="alert" className="text-xs font-bold text-redo">
+              La séance n’a pas pu être terminée. Réessaie dans un instant.
+            </p>
+          )}
+          <Button
+            disabled={finish.isPending}
+            onClick={() =>
+              finish.mutate(session.id, {
+                onSuccess: (done) => navigate(`/seance/bilan/${done.id}`),
+              })
+            }
+          >
+            Terminer la séance
+          </Button>
         </Card>
       </aside>
     </div>
