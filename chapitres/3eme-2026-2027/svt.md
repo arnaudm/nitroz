@@ -16,9 +16,9 @@ Priorité : ★★★ très fréquent au brevet, ★★ fréquent, ★ plus rare
 ## La planète Terre, l'environnement et l'action humaine
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| S01 | Structure du globe et tectonique des plaques | ★★ | ☐ |
-| S02 | Météo, climat et changement climatique | ★★★ | ☐ |
-| S03 | Écosystèmes, biodiversité et action humaine | ★★★ | ☐ |
+| S01 | Structure du globe et tectonique des plaques | ★★ | ☑ |
+| S02 | Météo, climat et changement climatique | ★★★ | ☑ |
+| S03 | Écosystèmes, biodiversité et action humaine | ★★★ | ☑ |
 | S04 | Séismes et volcans : risques naturels et prévention | ★★ | ☐ |
 | S05 | Ressources naturelles et développement durable (eau, sols, énergies) | ★★ | ☐ |
 

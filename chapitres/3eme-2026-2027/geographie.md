@@ -15,9 +15,9 @@ La géographie peut tomber dans l'exercice 1 comme dans l'exercice 2 : il faut t
 ## Thème 1 : Dynamiques territoriales de la France contemporaine
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| G01 | Les aires urbaines (aires d'attraction des villes), une nouvelle géographie d'une France mondialisée | ★★★ | ☐ |
-| G02 | Les espaces productifs et leurs évolutions | ★★★ | ☐ |
-| G03 | Les espaces de faible densité et leurs atouts | ★★ | ☐ |
+| G01 | Les aires urbaines (aires d'attraction des villes), une nouvelle géographie d'une France mondialisée | ★★★ | ☑ |
+| G02 | Les espaces productifs et leurs évolutions | ★★★ | ☑ |
+| G03 | Les espaces de faible densité et leurs atouts | ★★ | ☑ |
 
 ## Thème 2 : Pourquoi et comment aménager le territoire ?
 | Code | Chapitre | Priorité | État |

@@ -6,9 +6,9 @@ Rappel de l'épreuve : questions de grammaire et de compréhension sur un texte 
 ## Langue (grammaire, conjugaison, orthographe)
 | Code | Chapitre | État |
 |---|---|---|
-| F01 | Classes de mots (nature) | ☐ |
-| F02 | Fonctions dans la phrase (sujet, COD, COI, attribut, compléments circonstanciels) | ☐ |
-| F03 | Phrase simple et phrase complexe : juxtaposition, coordination, subordination | ☐ |
+| F01 | Classes de mots (nature) | ☑ |
+| F02 | Fonctions dans la phrase (sujet, COD, COI, attribut, compléments circonstanciels) | ☑ |
+| F03 | Phrase simple et phrase complexe : juxtaposition, coordination, subordination | ☑ |
 | F04 | Propositions subordonnées : relative, complétive, circonstancielle | ☐ |
 | F05 | Temps de l'indicatif et leurs valeurs (présent, imparfait, passé simple...) | ☐ |
 | F06 | Modes : subjonctif, conditionnel, impératif | ☐ |
@@ -24,12 +24,12 @@ Rappel de l'épreuve : questions de grammaire et de compréhension sur un texte 
 | F12 | Figures de style | ☐ |
 | F13 | Narration : narrateur, point de vue, temps du récit | ☐ |
 | F14 | Genres et registres (autobiographie, poésie, théâtre, argumentation...) | ☐ |
-| F15 | Lire une image (tableau, photo, affiche) | ☐ |
+| F15 | Lire une image (tableau, photo, affiche) | ☑ |
 
 ## Objets d'étude de 3e (culture littéraire)
 | Code | Chapitre | État |
 |---|---|---|
-| F16 | Se raconter, se représenter (autobiographie) | ☐ |
+| F16 | Se raconter, se représenter (autobiographie) | ☑ |
 | F17 | Dénoncer les travers de la société | ☐ |
 | F18 | Visions poétiques du monde | ☐ |
 | F19 | Agir dans la cité : individu et pouvoir (littérature et guerres du XXe siècle) | ☐ |

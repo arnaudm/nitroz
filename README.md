@@ -2,7 +2,7 @@
 
 Fiches de cours et d'exercices adaptées à un élève avec un TDAH, et
 l'application qui les sert. Contexte et décisions :
-[docs/cadrage/projet.md](docs/cadrage/projet.md).
+[docs/01-cadrage/projet.md](docs/01-cadrage/projet.md).
 
 Application : API JSON [igo](https://github.com/igocreate/igo) et SPA React,
 dans un seul dépôt. TypeScript, Node 24, pnpm.
@@ -47,11 +47,11 @@ front/             SPA React — voir front/README.md
 e2e/               parcours Playwright — voir e2e/README.md
 deploy/            observabilité et déploiement — voir deploy/README.md
 
-docs/cadrage/      cadrage : projet, plan du site
+docs/01-cadrage/   cadrage : projet, plan du site
   presentation.html    présentation du projet à l’élève, à ouvrir en premier
   styles.html          galerie des styles proposés, avec votes
   features.html        écrans de fonctionnalités proposés, avec votes
-docs/maquettes/    maquettes du site, à ouvrir dans un navigateur
+docs/02-maquettes/ maquettes du site, à ouvrir dans un navigateur
   index.html           maquette du site : toutes les pages du plan, de l’accueil déconnecté à l’espace parent
   ds.html, ds.css      design system Nitroz (couleurs, typo, composants, saisie, ton)
 chapitres/         un dossier par parcours (programme et année), puis un dossier par chapitre
@@ -64,7 +64,7 @@ chapitres/         un dossier par parcours (programme et année), puis un dossie
       1-cours.pdf  2-exercices-1.pdf  3-exercices-2.pdf  9-corrige.pdf
 scripts/lib/       lecture et rendu HTML des fiches, communs aux PDF et à la maquette
 scripts/pdf/       génération des PDF (build.mjs) et mise en page (fiche.css)
-scripts/maquette/  génération des données de la maquette (docs/maquettes/fiches-data.js)
+scripts/maquette/  génération des données de la maquette (docs/02-maquettes/fiches-data.js)
 scripts/figures/   générateurs de figures (frise.py : frise depuis figures/frise.json)
 ```
 
@@ -239,10 +239,10 @@ python3 scripts/figures/frise.py chapitres/3eme-2026-2027/histoire/H01-…/figur
 Après avoir ajouté ou modifié des fiches :
 
 ```sh
-pnpm maquette        # régénère docs/maquettes/fiches-data.js
+pnpm maquette        # régénère docs/02-maquettes/fiches-data.js
 ```
 
-Puis ouvrir `docs/maquettes/index.html` : la maquette s’ouvre sur l’accueil du site, déconnecté ; le pied de page mène à la liste de toutes les pages (les formules utilisent KaTeX depuis `node_modules`).
+Puis ouvrir `docs/02-maquettes/index.html` : la maquette s’ouvre sur l’accueil du site, déconnecté ; le pied de page mène à la liste de toutes les pages (les formules utilisent KaTeX depuis `node_modules`).
 
 ### Écrire une fiche
 

@@ -40,3 +40,9 @@ Le mur est perpendiculaire au sol : le triangle formé est rectangle au pied du 
 D'après le théorème de Pythagore : $5^2 = 1{,}4^2 + h^2$, donc $h^2 = 25 - 1{,}96 = 23{,}04$ et $h = \sqrt{23{,}04} = 4{,}8$ m.
 
 L'échelle touche le mur à **4,8 m** de hauteur.
+
+::: piege Erreurs fréquentes à surveiller
+- Ex. 1 : additionner alors qu'on cherche un côté de l'angle droit. Ici on soustrait : $ST^2 = RT^2 - RS^2$.
+- Ex. 2 : ne pas prendre le plus grand côté comme hypoténuse possible.
+- Conclure « rectangle » sans citer la réciproque du théorème de Pythagore.
+:::

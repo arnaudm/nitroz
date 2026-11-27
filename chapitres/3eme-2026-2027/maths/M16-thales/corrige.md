@@ -40,3 +40,9 @@ L'arbre mesure **9 m**.
 2. $MN = k \times BC = 0{,}6 \times 8 = 4{,}8$ cm
 
 C'est le même calcul que Thalès, vu autrement : toutes les longueurs du petit triangle sont celles du grand multipliées par $k$.
+
+::: piege Erreurs fréquentes à surveiller
+- Réciproque : oublier de vérifier que les points sont alignés dans le même ordre.
+- Comparer des rapports arrondis : $0{,}375$ arrondi donne $0{,}4$, mais les rapports ne sont pas égaux.
+- Ex. 3 : inverser le coefficient. Pour une réduction, $k$ est plus petit que 1.
+:::

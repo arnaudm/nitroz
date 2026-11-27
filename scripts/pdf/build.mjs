@@ -17,12 +17,28 @@ const BILAN = `<footer class="bilan"><strong>Mon bilan :</strong>
 <span>☐ 😀 facile</span><span>☐ 🙂 moyen</span><span>☐ 😕 difficile</span>
 <span class="revoir">À revoir : ……………………………………</span></footer>`;
 
+// Les deux chevrons du logo du site (front/src/components/ui/icons.tsx)
+const LOGO = '<svg viewBox="0 0 24 24"><path d="M2 5h5.5l6 7-6 7H2l6-7zM10.5 5H16l6 7-6 7h-5.5l6-7z"/></svg>';
+const GENERE_LE = new Date().toLocaleDateString('fr-FR');
+
+// Réf. du document : M01 / Cours, M01 / Exercices 2, M01 / Corrigé
+const reference = (meta) =>
+  `${meta.code} / ${{ cours: 'Cours', exercices: `Exercices ${meta.numero}`, corrige: 'Corrigé' }[meta.type]}`;
+
+// Pied de chaque page, dans la marge du bas
+const footer = (meta) => `<style>@page {
+  @bottom-left { content: "nitroz.fr"; }
+  @bottom-center { content: "Réf. ${reference(meta)}"; }
+  @bottom-right { content: "Généré le ${GENERE_LE}"; }
+}</style>`;
+
 function header(meta, matiere) {
   const type = TYPES[meta.type] + (meta.numero ? ` ${meta.numero}` : '');
   const right = meta.type === 'exercices'
     ? `<span>⏱ ${meta.duree}</span><span>Date : ………………</span>`
     : meta.type === 'corrige' ? '<span>Pour le parent</span>' : '';
   return `<header class="${meta.type}">
+  <div class="marque"><span class="logo">${LOGO}</span>Nitroz</div>
   <div class="tag">${MATIERES[matiere]} · ${meta.code}</div>
   <h1>${meta.titre}</h1>
   <div class="sub"><span class="type">${type}</span>${right}</div>
@@ -39,7 +55,9 @@ function page(meta, matiere, html) {
 <link rel="stylesheet" href="${nm('@fontsource/atkinson-hyperlegible/400.css')}">
 <link rel="stylesheet" href="${nm('@fontsource/atkinson-hyperlegible/700.css')}">
 <link rel="stylesheet" href="${nm('@fontsource/atkinson-hyperlegible/400-italic.css')}">
+<link rel="stylesheet" href="${pathToFileURL(path.join(ROOT, 'front/node_modules/@fontsource/rubik/800-italic.css')).href}">
 <link rel="stylesheet" href="${css}">
+${footer(meta)}
 </head><body class="${matiere} ${meta.type}">
 ${header(meta, matiere)}
 <main>${html}</main>

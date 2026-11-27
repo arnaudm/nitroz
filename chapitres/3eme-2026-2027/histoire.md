@@ -12,9 +12,9 @@ Priorité : ★★★ très fréquent au brevet, ★★ fréquent, ★ plus rare
 ## Thème 1 : L'Europe, un théâtre majeur des guerres totales (1914-1945)
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| H01 | Civils et militaires dans la Première Guerre mondiale | ★★★ | ☐ |
-| H02 | Démocraties fragilisées et expériences totalitaires dans l'entre-deux-guerres | ★★★ | ☐ |
-| H03 | La Seconde Guerre mondiale, une guerre d'anéantissement | ★★★ | ☐ |
+| H01 | Civils et militaires dans la Première Guerre mondiale | ★★★ | ☑ |
+| H02 | Démocraties fragilisées et expériences totalitaires dans l'entre-deux-guerres | ★★★ | ☑ |
+| H03 | La Seconde Guerre mondiale, une guerre d'anéantissement | ★★★ | ☑ |
 | H04 | La France défaite et occupée : Vichy, collaboration, Résistance | ★★★ | ☐ |
 
 ## Thème 2 : Le monde depuis 1945

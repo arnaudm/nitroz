@@ -1,9 +1,9 @@
-// Rassemble les fiches rendues en HTML dans docs/maquettes/fiches-data.js, lu par la maquette du site
+// Rassemble les fiches rendues en HTML dans docs/02-maquettes/fiches-data.js, lu par la maquette du site
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, SRC, PARCOURS, MATIERES, parse, docType, pdfName } from '../lib/fiches.mjs';
 
-const SITE = path.join(ROOT, 'docs', 'maquettes');
+const SITE = path.join(ROOT, 'docs', '02-maquettes');
 const OUT = path.join(SITE, 'fiches-data.js');
 const rel = (p) => path.relative(SITE, p).split(path.sep).join('/');
 

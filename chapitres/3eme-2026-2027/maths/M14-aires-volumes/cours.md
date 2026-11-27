@@ -19,7 +19,7 @@ $\mathcal{B}$ est l'aire de la base, $h$ la hauteur.
 ::: definition Divisé par 3, et la boule
 - **Pyramide** : $V = \dfrac{\mathcal{B} \times h}{3}$
 - **Cône** : $V = \dfrac{\pi \times r^2 \times h}{3}$
-- **Boule** : $V = \dfrac{4}{3} \times \pi \times r^3$ (aire de la sphère : $4 \times \pi \times r^2$)
+- **Boule** : $V = \dfrac{4}{3} \times \pi \times r^3$
 :::
 ::::
 

@@ -14,9 +14,9 @@ Sources : diaporama de l'IGÉSR « Évolutions de l'épreuve de sciences du DNB 
 ## Organisation et transformations de la matière
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| P01 | États de la matière et changements d'état : corps pur, mélange, conservation de la masse | ★★ | ☐ |
-| P02 | Masse volumique : $\rho = m / V$ | ★★★ | ☐ |
-| P03 | Atomes, molécules, ions : constitution de l'atome, formules chimiques, tableau périodique | ★★★ | ☐ |
+| P01 | États de la matière et changements d'état : corps pur, mélange, conservation de la masse | ★★ | ☑ |
+| P02 | Masse volumique : $\rho = m / V$ | ★★★ | ☑ |
+| P03 | Atomes, molécules, ions : constitution de l'atome, formules chimiques, tableau périodique | ★★★ | ☑ |
 | P04 | Transformations chimiques : réactifs, produits, équation de réaction, tests caractéristiques | ★★★ | ☐ |
 | P05 | Acides et bases : pH, ions H⁺ et OH⁻, dilution, sécurité | ★★★ | ☐ |
 | P06 | Combustions, corrosion des métaux et gaz à effet de serre | ★★ | ☐ |

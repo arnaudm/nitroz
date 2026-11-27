@@ -28,7 +28,7 @@ a) pronom personnel · b) déterminant (article défini) · c) pronom personnel 
 3. Par exemple *une lumière bizarre*, *mystérieuse*, *inquiétante*. Le féminin est attendu : *mystérieuse*, pas *mystérieux*.
 
 ## Exercice 3 : À toi d'écrire
-Exemple : *Ce matin, je **lui** ai **vite** répondu **avant** le cours.* (pronom : *lui* ; adverbe : *vite* ; préposition : *avant*). Vérifier que les trois classes sont présentes et bien soulignées.
+Exemple : *Ce matin, je **lui** ai **vite** répondu **avant** le cours.* (pronom : *lui* ; adverbe : *vite* ; préposition : *avant*). Vérifier que les trois classes sont présentes dans la phrase, et que chaque mot recopié est dans le bon champ.
 
 ::: astuce Pour le parent
 Au brevet, on demande souvent la **classe** d'un mot, puis de **justifier**. Il faut citer le test utilisé : « *forte* est un adjectif, car il s'accorde avec *femme* ».

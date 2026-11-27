@@ -54,3 +54,9 @@ On accepte de simplifier en plusieurs fois : $\dfrac{24}{36} = \dfrac{12}{18} = 
 $A = \dfrac{2}{3} + \dfrac{5}{6} = \dfrac{4}{6} + \dfrac{5}{6} = \dfrac{9}{6} = \dfrac{3}{2}$
 
 La multiplication passe avant l'addition. Erreur classique : calculer d'abord $\dfrac{2}{3} + \dfrac{1}{3} = 1$, ce qui donne $\dfrac{5}{2}$ (faux).
+
+::: piege Erreurs fréquentes à surveiller
+- Additionner les numérateurs entre eux et les dénominateurs entre eux : $\dfrac{1}{2} + \dfrac{1}{3} \neq \dfrac{2}{5}$. Il faut d'abord le même dénominateur.
+- Simplifier en divisant le haut et le bas par des nombres différents.
+- Ex. 5 : faire l'addition avant la multiplication, ce qui donne $\dfrac{5}{2}$ au lieu de $\dfrac{3}{2}$.
+:::

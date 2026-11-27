@@ -45,3 +45,9 @@ Astuce : on compare d'abord les exposants. Le plus petit exposant donne le plus 
 - b) **Vrai**
 - c) **Faux** : il faut un seul chiffre avant la virgule, $1{,}2 \times 10^4$
 - d) **Vrai** : 10 signes moins, nombre pair, donc positif
+
+::: piege Erreurs fréquentes à surveiller
+- $23 \times 10^5$ n'est pas une notation scientifique : il faut un seul chiffre, différent de 0, avant la virgule.
+- Croire qu'un exposant négatif donne un nombre négatif : $10^{-3} = 0{,}001$, qui est positif.
+- Ex. 3 : lire 500 s comme 5 min. Une minute vaut 60 s, pas 100.
+:::

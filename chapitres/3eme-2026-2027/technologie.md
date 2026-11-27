@@ -17,9 +17,9 @@ Priorité : ★★★ très probable au brevet, ★★ probable, ★ plus rare o
 ## Structure, fonctionnement, comportement (l'intérieur des objets)
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| T01 | Chaîne d'énergie : alimenter, distribuer, convertir, transmettre ; formes et conversions d'énergie | ★★★ | ☐ |
-| T02 | Chaîne d'information : acquérir, traiter, communiquer ; capteurs, microcontrôleur, IHM | ★★★ | ☐ |
-| T03 | Programmation par blocs : variables, conditions, boucles, événements | ★★★ | ☐ |
+| T01 | Chaîne d'énergie : alimenter, distribuer, convertir, transmettre ; formes et conversions d'énergie | ★★★ | ☑ |
+| T02 | Chaîne d'information : acquérir, traiter, communiquer ; capteurs, microcontrôleur, IHM | ★★★ | ☑ |
+| T03 | Programmation par blocs : variables, conditions, boucles, événements | ★★★ | ☑ |
 | T04 | Transmettre et transformer un mouvement : engrenages, poulies-courroie, pignon-crémaillère | ★★ | ☐ |
 | T05 | Les données : bit, octet, types (nombre, mot, booléen), fichiers, tableur | ★★ | ☐ |
 | T06 | Les réseaux : réseau local, Internet, adresse IP, commutateur, routeur, routage | ★★ | ☐ |

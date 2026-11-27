@@ -21,6 +21,12 @@ d) et e) ne donnent pas le même résultat : $\sqrt{36 + 64} \neq \sqrt{36} + \s
 ## Exercice 4 : Le carré mystère
 Aire = côté × côté. On cherche le nombre positif dont le carré vaut 64 : $\sqrt{64} = 8$. Le côté mesure **8 m**.
 
+::: piege Erreurs fréquentes à surveiller
+- Couper une racine sur un « + » : $\sqrt{36 + 64} \neq \sqrt{36} + \sqrt{64}$.
+- Confondre racine et moitié : $\sqrt{49} = 7$, pas $24{,}5$.
+- Donner une valeur à $\sqrt{-9}$ : la racine d'un nombre négatif n'existe pas.
+:::
+
 # Feuille 2
 
 ## Exercice 1 : Arrondir au dixième
@@ -45,3 +51,9 @@ a) $\sqrt{10} \approx 3{,}2$ ($3{,}162…$) · b) $\sqrt{50} \approx 7{,}1$ ($7{
 3. Périmètre $= 4 \times \sqrt{40} \approx 25{,}3$ m. Il faut environ **25,3 m** de grillage.
 
 On accepte aussi $4 \times 6{,}3 = 25{,}2$ m : la différence vient de l'arrondi fait trop tôt. C'est l'occasion d'expliquer qu'il vaut mieux arrondir **à la fin**.
+
+::: piege Erreurs fréquentes à surveiller
+- $x^2 = 49$ : oublier la solution négative $x = -7$.
+- $x^2 = -4$ : chercher une solution, alors qu'un carré n'est jamais négatif.
+- Ex. 4 : arrondir trop tôt ($25{,}2$ au lieu de $25{,}3$). On arrondit à la fin.
+:::

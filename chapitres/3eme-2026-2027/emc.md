@@ -14,9 +14,9 @@ Priorité : ★★★ cœur du programme de 3e, ★★ fréquent, ★ en appui.
 ## Thème 1 : Les règles du jeu démocratique
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| E01 | La Constitution de la Ve République et la séparation des pouvoirs (parcours d'une loi, contrôle du Gouvernement, QPC) | ★★★ | ☐ |
-| E02 | La laïcité de l'État | ★★★ | ☐ |
-| E03 | La France dans l'Union européenne et le Conseil de l'Europe ; la citoyenneté européenne | ★★ | ☐ |
+| E01 | La Constitution de la Ve République et la séparation des pouvoirs (parcours d'une loi, contrôle du Gouvernement, QPC) | ★★★ | ☑ |
+| E02 | La laïcité de l'État | ★★★ | ☑ |
+| E03 | La France dans l'Union européenne et le Conseil de l'Europe ; la citoyenneté européenne | ★★ | ☑ |
 
 ## Thème 2 : L'opinion
 | Code | Chapitre | Priorité | État |

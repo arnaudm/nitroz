@@ -39,17 +39,20 @@ $P(\text{pas rouge}) = 1 - 0{,}3 = 0{,}7$
 ## 3. Deux épreuves à la suite
 
 ::::colonnes
-::: methode Avec un arbre
-Deux lancers de pièce : 4 issues.
+::: methode Deux pièces : un tableau
+Deux lancers de pièce : $2 \times 2 = 4$ issues.
 
-[figure arbre-pieces 52mm]
+| 1er \ 2e | P | F |
+|---|---|---|
+| **P** | PP | PF |
+| **F** | FP | FF |
 
 $P(\text{deux faces identiques}) = \dfrac{2}{4} = \dfrac{1}{2}$ (PP et FF)
 :::
 
 [colonne]
 
-::: methode Avec un tableau
+::: methode Deux dés : un tableau
 Deux dés, on fait la somme : un tableau à double entrée donne $6 \times 6 = 36$ issues.
 
 La somme 7 apparaît 6 fois (1+6, 2+5, 3+4, 4+3, 5+2, 6+1) :\
@@ -75,6 +78,6 @@ En répétant une expérience **un grand nombre de fois**, la **fréquence** se 
 ::: retenir
 - Issues qui ont la même chance : $P = \dfrac{\text{favorables}}{\text{possibles}}$
 - $0 \le P \le 1$ ; impossible = 0 ; certain = 1 ; $P(\text{non } A) = 1 - P(A)$
-- Deux épreuves : un **arbre** ou un **tableau** pour compter toutes les issues
+- Deux épreuves : un **tableau à double entrée** pour compter toutes les issues
 - Beaucoup d'essais : la fréquence se rapproche de la probabilité
 :::

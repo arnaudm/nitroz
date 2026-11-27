@@ -59,6 +59,8 @@ Lis le texte, puis réponds aux questions.
 
 ## Exercice 3 : À toi d'écrire
 
-Écris une phrase sur ta journée qui contient **un adverbe**, **un pronom** et **une préposition**. Souligne-les.
+Écris une phrase sur ta journée qui contient **un adverbe**, **un pronom** et **une préposition**, puis recopie ces trois mots. *Tu peux commencer par « Ce matin, je… ».*
 
 [lignes 2]
+
+L'adverbe de ma phrase : [...] · Le pronom : [...] · La préposition : [...]

@@ -1,4 +1,4 @@
 {
-  "*.{ts,tsx}": ["oxfmt", "oxlint"],
-  "*.{css,json}": "oxfmt"
+  "*.{ts,tsx}": ["oxfmt --no-error-on-unmatched-pattern", "oxlint"],
+  "*.{css,json}": "oxfmt --no-error-on-unmatched-pattern"
 }
