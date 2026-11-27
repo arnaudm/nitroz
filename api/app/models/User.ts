@@ -3,7 +3,32 @@ import { Model } from '@igojs/db';
 // Un élève, ou un adulte qui suit des élèves : ce qu'il voit dépend de `followers.access`
 export type Role = 'student' | 'follower';
 
-export const AVATARS = ['fox', 'cat', 'panda', 'robot', 'dragon', 'octopus'] as const;
+export const AVATARS = [
+  'fox',
+  'cat',
+  'panda',
+  'wolf',
+  'lion',
+  'tiger',
+  'bear',
+  'koala',
+  'monkey',
+  'owl',
+  'eagle',
+  'penguin',
+  'frog',
+  'turtle',
+  'octopus',
+  'shark',
+  'unicorn',
+  'dragon',
+  'dino',
+  'robot',
+  'alien',
+  'ghost',
+  'ninja',
+  'astronaut',
+] as const;
 
 // Les colonnes « élève seulement » restent NULL pour un adulte.
 export interface UserRow {

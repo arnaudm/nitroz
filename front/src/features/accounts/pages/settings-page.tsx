@@ -51,7 +51,7 @@ function SettingsForm({ initial }: { initial: Settings }) {
         />
         <fieldset>
           <legend className={legend}>Avatar</legend>
-          <div className="grid grid-cols-6 gap-2 max-sm:grid-cols-3">
+          <div className="grid grid-cols-6 gap-2 max-sm:grid-cols-4">
             {AVATARS.map((a) => (
               <ChoiceTile
                 key={a.code}
