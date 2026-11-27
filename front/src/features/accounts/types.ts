@@ -4,9 +4,11 @@ export type Role = 'student' | 'parent' | 'relative';
 export interface Me {
   id: number;
   role: Role;
+  email: string;
   firstName: string | null;
   avatar: string | null;
   onboarded: boolean;
+  reducedMotion: boolean;
 }
 
 export interface SignUp {
@@ -53,3 +55,10 @@ export const homeOf = (me: Me) => {
   }
   return me.onboarded ? '/aujourdhui' : '/bienvenue';
 };
+
+export interface Settings {
+  firstName: string;
+  avatar: string | null;
+  days: Weekday[];
+  reducedMotion: boolean;
+}

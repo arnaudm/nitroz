@@ -18,7 +18,6 @@ const createStudent = () =>
     email: 'leo@example.com',
     first_name: 'Léo',
     track: '3eme-2026-2027',
-    sounds: true,
     reduced_motion: false,
   });
 
@@ -37,7 +36,7 @@ const createSession = (student_id: number, values = {}) =>
 describe('models', function () {
   it('relit les booléens et les jours de séance', async () => {
     const student = await createStudent();
-    assert.strictEqual(student.sounds, true);
+    assert.strictEqual(student.reduced_motion, false);
     assert.strictEqual(student.reduced_motion, false);
 
     await StudySchedule.create({

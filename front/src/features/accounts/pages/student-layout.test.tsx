@@ -9,7 +9,7 @@ import { renderWithProviders } from '@/test/render';
 import { StudentLayout } from './student-layout';
 
 describe('StudentLayout', () => {
-  it('montre l’onglet « Aujourd’hui » et l’avatar de l’élève', async () => {
+  it('montre l’onglet « Aujourd’hui » et l’avatar de l’élève, qui mène aux réglages', async () => {
     server.use(
       http.get('/api/accounts/me', () =>
         HttpResponse.json(aStudent({ avatar: 'panda', onboarded: true })),
@@ -22,7 +22,9 @@ describe('StudentLayout', () => {
       'aria-current',
       'page',
     );
-    expect(screen.getByText('Ton avatar : Panda')).toBeInTheDocument();
+    const settings = screen.getByRole('link', { name: 'Mes réglages' });
+    expect(settings).toHaveAttribute('href', '/reglages');
+    expect(settings).toHaveTextContent('🐼');
   });
 
   it('montre la série dans l’en-tête', async () => {
@@ -56,5 +58,18 @@ describe('StudentLayout', () => {
     renderWithProviders(<StudentLayout />, { route: '/aujourdhui' });
 
     await expect.poll(() => screen.getByTestId('location').textContent).toBe('/bienvenue');
+  });
+
+  it('coupe les animations quand l’élève l’a réglé', async () => {
+    server.use(
+      http.get('/api/accounts/me', () =>
+        HttpResponse.json(aStudent({ onboarded: true, reducedMotion: true })),
+      ),
+    );
+
+    renderWithProviders(<StudentLayout />, { route: '/aujourdhui' });
+
+    await screen.findByRole('link', { name: 'Mes réglages' });
+    expect(document.documentElement).toHaveAttribute('data-reduced-motion');
   });
 });

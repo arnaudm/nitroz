@@ -15,7 +15,6 @@ CREATE TABLE `users` (
   `avatar`             VARCHAR(20)   NULL,
   `parent_consent_at`  DATETIME      NULL,
   `onboarded_at`       DATETIME      NULL,
-  `sounds`             TINYINT(1)    NULL,
   `reduced_motion`     TINYINT(1)    NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_email` (`email`)
@@ -44,6 +43,21 @@ CREATE TABLE `login_links` (
   UNIQUE KEY `login_links_token_hash` (`token_hash`),
   KEY `login_links_expires_at` (`expires_at`),
   CONSTRAINT `login_links_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+);
+
+-- Changement d'adresse : la nouvelle adresse ne remplace l'ancienne qu'une fois
+-- confirmée par le lien envoyé dessus. Seule l'empreinte du jeton est gardée.
+CREATE TABLE `email_changes` (
+  `id`          INT           NOT NULL AUTO_INCREMENT,
+  `user_id`     INT           NOT NULL,
+  `new_email`   VARCHAR(255)  NOT NULL,
+  `token_hash`  CHAR(64)      NOT NULL,
+  `expires_at`  DATETIME      NOT NULL,
+  `used_at`     DATETIME      NULL,
+  `created_at`  DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `email_changes_token_hash` (`token_hash`),
+  CONSTRAINT `email_changes_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
 );
 
 -- Famille

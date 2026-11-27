@@ -1,5 +1,6 @@
 import type { Instance } from '@igojs/db';
 
+import EmailChange from '../../models/EmailChange';
 import Follower from '../../models/Follower';
 import LoginLink from '../../models/LoginLink';
 import StudySchedule from '../../models/StudySchedule';
@@ -12,6 +13,7 @@ import { randomCode, randomToken, sameHash, sha256 } from '../../shared/tokens';
 
 const LOGIN_LINK_TTL = 15 * 60 * 1000;
 const INVITATION_TTL = 7 * 24 * 60 * 60 * 1000;
+const EMAIL_CHANGE_TTL = 24 * 60 * 60 * 1000;
 export const MAX_CODE_ATTEMPTS = 5;
 
 export const findUserByEmail = (email: string) => User.where({ email }).first();
@@ -63,7 +65,6 @@ export const signUpStudent = async (input: {
     email: input.email,
     first_name: input.firstName,
     track: input.track,
-    sounds: true,
     reduced_motion: false,
   });
 
@@ -146,12 +147,122 @@ export const completeOnboarding = async (
   student: Instance<UserRow>,
   input: { avatar: string; days: Weekday[] },
 ) => {
-  const since = parisToday();
-  const schedule = await StudySchedule.where({ student_id: student.id, since }).first();
-  if (schedule) {
-    await schedule.update({ days: input.days });
-  } else {
-    await StudySchedule.create({ student_id: student.id, days: input.days, since });
-  }
+  await saveDays(student.id, input.days);
   return student.update({ avatar: input.avatar, onboarded_at: student.onboarded_at ?? new Date() });
+};
+
+// Le réglage des jours n'ajoute une ligne que s'il change : la série passée garde les anciens
+const saveDays = async (studentId: number, days: Weekday[]) => {
+  const since = parisToday();
+  const current = await currentDays(studentId);
+  if (current && current.join() === days.join()) {
+    return;
+  }
+  const schedule = await StudySchedule.where({ student_id: studentId, since }).first();
+  if (schedule) {
+    await schedule.update({ days });
+  } else {
+    await StudySchedule.create({ student_id: studentId, days, since });
+  }
+};
+
+export const currentDays = async (studentId: number) =>
+  (await StudySchedule.where({ student_id: studentId }).order('since desc').first())?.days ?? null;
+
+export const saveSettings = async (
+  student: Instance<UserRow>,
+  input: {
+    firstName: string;
+    avatar: string;
+    days: Weekday[];
+    reducedMotion: boolean;
+  },
+) => {
+  await saveDays(student.id, input.days);
+  return student.update({
+    first_name: input.firstName,
+    avatar: input.avatar,
+    reduced_motion: input.reducedMotion,
+  });
+};
+
+export type EmailChangeRequest = { ok: true } | { error: 'same' | 'taken' };
+
+// La nouvelle adresse reçoit un lien ; l'ancienne reste en place jusqu'à la confirmation
+export const requestEmailChange = async (
+  user: UserRow,
+  email: string,
+): Promise<EmailChangeRequest> => {
+  if (email === user.email) {
+    return { error: 'same' };
+  }
+  if (await findUserByEmail(email)) {
+    return { error: 'taken' };
+  }
+  const token = randomToken();
+  await EmailChange.create({
+    user_id: user.id,
+    new_email: email,
+    token_hash: sha256(token),
+    expires_at: new Date(Date.now() + EMAIL_CHANGE_TTL),
+  });
+  await sendMail({
+    template: 'email-change',
+    to: email,
+    subject:
+      user.role === 'student'
+        ? 'Confirme ta nouvelle adresse sur Nitroz'
+        : 'Confirmez votre nouvelle adresse sur Nitroz',
+    data: {
+      firstName: user.first_name,
+      formal: user.role !== 'student',
+      link: appUrl(`/compte/adresse/${token}`),
+    },
+  });
+  return { ok: true };
+};
+
+export type EmailChangeResult =
+  | { user: UserRow }
+  | { error: 'not_found' | 'expired' | 'used' | 'taken' };
+
+// Le lien prouve que la nouvelle adresse est la sienne : il connecte aussi
+export const confirmEmailChange = async (token: string): Promise<EmailChangeResult> => {
+  const change = await EmailChange.where({ token_hash: sha256(token) }).first();
+  const user = change && (await User.find(change.user_id));
+  if (!change || !user) {
+    return { error: 'not_found' };
+  }
+  if (change.used_at) {
+    return { error: 'used' };
+  }
+  if (change.expires_at.getTime() < Date.now()) {
+    return { error: 'expired' };
+  }
+  const other = await findUserByEmail(change.new_email);
+  if (other && other.id !== user.id) {
+    return { error: 'taken' };
+  }
+  const now = new Date();
+  await change.update({ used_at: now });
+  await Follower.where({ user_id: user.id }).update({ email: change.new_email });
+  return { user: await user.update({ email: change.new_email, last_login_at: now }) };
+};
+
+// Les clés étrangères font le reste : un élève emporte tout, un adulte ne suit plus personne.
+// Les adultes qui suivaient l'élève sont prévenus
+export const deleteAccount = async (user: Instance<UserRow>) => {
+  const adults =
+    user.role === 'student'
+      ? await Follower.where({ student_id: user.id, status: 'accepted' }).list()
+      : [];
+  await user.delete();
+  for (const adult of adults) {
+    await sendMail({
+      template: 'student-deleted',
+      to: adult.email,
+      subject: `${user.first_name} a supprimé son compte Nitroz`,
+      data: { firstName: user.first_name },
+    });
+  }
 };

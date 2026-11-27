@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fr">
+<body style="font-family: Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.5; color: #22263f;">
+{?formal}
+  <p style="font-size: 22px; font-weight: bold;">Bonjour,</p>
+  <p>Pour recevoir vos liens de connexion Nitroz à cette adresse, confirmez-la :</p>
+  <p><a href="{link}" style="font-weight: bold; color: #5b4ee8;">Confirmer cette adresse</a></p>
+  <p style="color: #5b6678; font-size: 15px;">Le lien marche pendant 24 heures, une seule fois. Vous n’avez rien demandé ? Ignorez ce mail : rien ne change.</p>
+{:else}
+  <p style="font-size: 22px; font-weight: bold;">Salut {firstName} !</p>
+  <p>Pour recevoir tes liens de connexion Nitroz à cette adresse, confirme-la :</p>
+  <p><a href="{link}" style="font-weight: bold; color: #5b4ee8;">Confirmer cette adresse</a></p>
+  <p style="color: #5b6678; font-size: 15px;">Le lien marche pendant 24 heures, une seule fois. Tu n’as rien demandé ? Ignore ce mail : rien ne change.</p>
+{/formal}
+</body>
+</html>

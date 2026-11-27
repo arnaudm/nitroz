@@ -1,19 +1,27 @@
 import { z } from 'zod';
 
 import { WEEKDAYS } from '../../models/StudySchedule';
+import type { Weekday } from '../../models/StudySchedule';
 import { AVATARS } from '../../models/User';
 import type { Role, UserRow } from '../../models/User';
 
 // Les messages s'affichent sous les champs : ils s'adressent à l'élève.
 const email = (error: string) => z.string().trim().toLowerCase().pipe(z.email({ error }));
 
+const avatar = z.enum(AVATARS, { error: 'Choisis un avatar.' });
+const days = z
+  .array(z.enum(WEEKDAYS))
+  .min(1, { error: 'Choisis au moins un jour.' })
+  .transform((list) => WEEKDAYS.filter((day) => list.includes(day)));
+const firstName = z
+  .string()
+  .trim()
+  .min(1, { error: 'Indique ton prénom.' })
+  .max(80, { error: 'Ton prénom est trop long.' });
+
 export const SignUp = z
   .object({
-    firstName: z
-      .string()
-      .trim()
-      .min(1, { error: 'Indique ton prénom.' })
-      .max(80, { error: 'Ton prénom est trop long.' }),
+    firstName,
     email: email('Cette adresse e-mail n’a pas l’air complète.'),
     parentEmail: email('Cette adresse e-mail n’a pas l’air complète.'),
     track: z.string().min(1),
@@ -38,27 +46,55 @@ export const LoginWithCode = z.object({
 });
 
 // La bienvenue de l'élève : son avatar et ses jours de révision
-export const Onboarding = z.object({
-  avatar: z.enum(AVATARS, { error: 'Choisis un avatar.' }),
-  days: z
-    .array(z.enum(WEEKDAYS))
-    .min(1, { error: 'Choisis au moins un jour.' })
-    .transform((days) => WEEKDAYS.filter((day) => days.includes(day))),
+export const Onboarding = z.object({ avatar, days });
+
+// Les réglages de l'élève
+export const SaveSettings = z.object({
+  firstName,
+  avatar,
+  days,
+  reducedMotion: z.boolean(),
+});
+
+export interface Settings {
+  firstName: string;
+  avatar: string | null;
+  days: Weekday[];
+  reducedMotion: boolean;
+}
+
+export const serializeSettings = (user: UserRow, current: Weekday[] | null): Settings => ({
+  firstName: user.first_name ?? '',
+  avatar: user.avatar,
+  days: current ?? [],
+  reducedMotion: user.reduced_motion ?? false,
+});
+
+export const ChangeEmail = z.object({
+  email: email('Cette adresse e-mail n’a pas l’air complète.'),
+});
+
+export const ConfirmEmail = z.object({
+  token: z.string().min(1).max(100),
 });
 
 // Le compte connecté
 export interface Me {
   id: number;
   role: Role;
+  email: string;
   firstName: string | null;
   avatar: string | null;
   onboarded: boolean;
+  reducedMotion: boolean;
 }
 
 export const serializeMe = (user: UserRow): Me => ({
   id: user.id,
   role: user.role,
+  email: user.email,
   firstName: user.first_name,
   avatar: user.avatar,
   onboarded: user.role !== 'student' || user.onboarded_at !== null,
+  reducedMotion: user.reduced_motion ?? false,
 });

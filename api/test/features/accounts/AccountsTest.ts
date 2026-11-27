@@ -1,10 +1,15 @@
 import { dev } from '@igojs/server';
 import assert from 'assert';
 
+import ChapterProgress from '../../../app/models/ChapterProgress';
+import EmailChange from '../../../app/models/EmailChange';
 import Follower from '../../../app/models/Follower';
 import StudySchedule from '../../../app/models/StudySchedule';
 import LoginLink from '../../../app/models/LoginLink';
+import Reward from '../../../app/models/Reward';
+import StudySession from '../../../app/models/StudySession';
 import User from '../../../app/models/User';
+import { parisToday } from '../../../app/shared/dates';
 import { outbox } from '../../../app/shared/mail';
 
 dev.test();
@@ -40,6 +45,12 @@ const createStudent = () =>
 
 const errorPaths = (res: { data: { errors?: { path: string }[] } }) =>
   (res.data.errors || []).map((e) => e.path);
+
+const requestChange = async (userId: number, email = 'nouveau@example.com') => {
+  await agent.post('/api/accounts/email', { session: { userId }, body: { email } });
+  const link = String(outbox.at(-1)?.data.link);
+  return link.slice(link.lastIndexOf('/') + 1);
+};
 
 describe('api/accounts', function () {
   beforeEach(() => {
@@ -367,9 +378,11 @@ describe('api/accounts', function () {
       assert.deepStrictEqual(res.data, {
         id: student.id,
         role: 'student',
+        email: 'leo@example.com',
         firstName: 'Léo',
         avatar: null,
         onboarded: false,
+        reducedMotion: false,
       });
     });
 
@@ -381,6 +394,311 @@ describe('api/accounts', function () {
 
     it('répond 401 quand le compte a été supprimé', async () => {
       const res = await agent.get('/api/accounts/me', { session: { userId: 999999 } });
+
+      assert.strictEqual(res.statusCode, 401);
+    });
+  });
+  describe('GET /api/accounts/settings', function () {
+    it('donne le prénom, l’avatar, les jours en vigueur et les préférences', async () => {
+      const student = await createStudent();
+      await student.update({ avatar: 'fox', reduced_motion: false });
+      await StudySchedule.create({
+        student_id: student.id,
+        days: ['mon', 'wed'],
+        since: new Date(2026, 8, 1),
+      });
+
+      const res = await agent.get('/api/accounts/settings', { session: { userId: student.id } });
+
+      assert.strictEqual(res.statusCode, 200);
+      assert.deepStrictEqual(res.data, {
+        firstName: 'Léo',
+        avatar: 'fox',
+        days: ['mon', 'wed'],
+        reducedMotion: false,
+      });
+    });
+
+    it('répond 403 à un parent', async () => {
+      const parent = await User.create({ role: 'parent', email: 'parent@example.com' });
+
+      const res = await agent.get('/api/accounts/settings', { session: { userId: parent.id } });
+
+      assert.strictEqual(res.statusCode, 403);
+    });
+
+    it('répond 401 sans session', async () => {
+      const res = await agent.get('/api/accounts/settings');
+
+      assert.strictEqual(res.statusCode, 401);
+    });
+  });
+
+  describe('PUT /api/accounts/settings', function () {
+    const settings = {
+      firstName: ' Léon ',
+      avatar: 'cat',
+      days: ['fri', 'mon'],
+      reducedMotion: true,
+    };
+
+    it('enregistre les réglages ; les nouveaux jours valent à partir d’aujourd’hui', async () => {
+      const student = await createStudent();
+      const old = new Date(2026, 8, 1);
+      await StudySchedule.create({ student_id: student.id, days: ['mon', 'tue'], since: old });
+
+      const res = await agent.put('/api/accounts/settings', {
+        session: { userId: student.id },
+        body: settings,
+      });
+
+      assert.strictEqual(res.statusCode, 200);
+      assert.deepStrictEqual(res.data, {
+        firstName: 'Léon',
+        avatar: 'cat',
+        days: ['mon', 'fri'],
+        reducedMotion: true,
+      });
+      // la série passée garde les anciens jours
+      const schedules = await StudySchedule.where({ student_id: student.id }).order('since').list();
+      assert.deepStrictEqual(
+        schedules.map((s) => [s.since.getTime(), s.days]),
+        [
+          [old.getTime(), ['mon', 'tue']],
+          [parisToday().getTime(), ['mon', 'fri']],
+        ],
+      );
+    });
+
+    it('n’ajoute pas de jours quand ils ne changent pas', async () => {
+      const student = await createStudent();
+      await StudySchedule.create({
+        student_id: student.id,
+        days: ['mon', 'fri'],
+        since: new Date(2026, 8, 1),
+      });
+
+      await agent.put('/api/accounts/settings', {
+        session: { userId: student.id },
+        body: settings,
+      });
+
+      assert.strictEqual(await StudySchedule.where({ student_id: student.id }).count(), 1);
+    });
+
+    it('refuse un prénom vide et aucun jour', async () => {
+      const student = await createStudent();
+
+      const res = await agent.put('/api/accounts/settings', {
+        session: { userId: student.id },
+        body: { ...settings, firstName: ' ', days: [] },
+      });
+
+      assert.strictEqual(res.statusCode, 400);
+      assert.deepStrictEqual(errorPaths(res).toSorted(), ['days', 'firstName']);
+    });
+
+    it('répond 401 sans session', async () => {
+      const res = await agent.put('/api/accounts/settings', { body: settings });
+
+      assert.strictEqual(res.statusCode, 401);
+    });
+  });
+
+  describe('POST /api/accounts/email', function () {
+    it('envoie un lien de confirmation à la nouvelle adresse, sans changer l’ancienne', async () => {
+      const student = await createStudent();
+
+      const res = await agent.post('/api/accounts/email', {
+        session: { userId: student.id },
+        body: { email: ' Leo.Nouveau@Example.com' },
+      });
+
+      assert.strictEqual(res.statusCode, 204);
+      assert.strictEqual((await User.find(student.id))?.email, 'leo@example.com');
+      const mail = outbox.at(-1);
+      assert.strictEqual(mail?.template, 'email-change');
+      assert.strictEqual(mail?.to, 'leo.nouveau@example.com');
+      assert.match(String(mail?.data.link), /\/compte\/adresse\/[\w-]+$/);
+    });
+
+    it('refuse l’adresse actuelle', async () => {
+      const student = await createStudent();
+
+      const res = await agent.post('/api/accounts/email', {
+        session: { userId: student.id },
+        body: { email: 'leo@example.com' },
+      });
+
+      assert.strictEqual(res.statusCode, 400);
+      assert.strictEqual(res.data.type, '/problems/same-email');
+    });
+
+    it('refuse l’adresse d’un autre compte', async () => {
+      const student = await createStudent();
+      await User.create({ role: 'parent', email: 'parent@example.com' });
+
+      const res = await agent.post('/api/accounts/email', {
+        session: { userId: student.id },
+        body: { email: 'parent@example.com' },
+      });
+
+      assert.strictEqual(res.statusCode, 409);
+      assert.deepStrictEqual(errorPaths(res), ['email']);
+      assert.strictEqual(outbox.length, 0);
+    });
+
+    it('répond 401 sans session', async () => {
+      const res = await agent.post('/api/accounts/email', { body: { email: 'a@example.com' } });
+
+      assert.strictEqual(res.statusCode, 401);
+    });
+  });
+
+  describe('POST /api/accounts/email/confirm', function () {
+    it('change l’adresse, y compris dans les suivis, et connecte', async () => {
+      const student = await createStudent();
+      const parent = await User.create({ role: 'parent', email: 'parent@example.com' });
+      await Follower.create({
+        student_id: student.id,
+        user_id: parent.id,
+        email: 'parent@example.com',
+        invited_as: 'parent',
+        status: 'accepted',
+      });
+      const token = await requestChange(parent.id, 'papa@example.com');
+
+      const res = await agent.post('/api/accounts/email/confirm', { body: { token } });
+
+      assert.strictEqual(res.statusCode, 200);
+      assert.strictEqual(res.data.email, 'papa@example.com');
+      assert.strictEqual((await User.find(parent.id))?.email, 'papa@example.com');
+      assert.strictEqual((await Follower.first())?.email, 'papa@example.com');
+    });
+
+    it('ne sert qu’une fois', async () => {
+      const student = await createStudent();
+      const token = await requestChange(student.id);
+      await agent.post('/api/accounts/email/confirm', { body: { token } });
+
+      const res = await agent.post('/api/accounts/email/confirm', { body: { token } });
+
+      assert.strictEqual(res.statusCode, 410);
+      assert.strictEqual(res.data.type, '/problems/email-change-used');
+    });
+
+    it('ne marche plus au bout de 24 heures', async () => {
+      const student = await createStudent();
+      const token = await requestChange(student.id);
+      await EmailChange.update({ expires_at: new Date(Date.now() - 1000) });
+
+      const res = await agent.post('/api/accounts/email/confirm', { body: { token } });
+
+      assert.strictEqual(res.statusCode, 410);
+      assert.strictEqual(res.data.type, '/problems/email-change-expired');
+    });
+
+    it('refuse si l’adresse a été prise entre-temps', async () => {
+      const student = await createStudent();
+      const token = await requestChange(student.id);
+      await User.create({ role: 'parent', email: 'nouveau@example.com' });
+
+      const res = await agent.post('/api/accounts/email/confirm', { body: { token } });
+
+      assert.strictEqual(res.statusCode, 409);
+      assert.strictEqual((await User.find(student.id))?.email, 'leo@example.com');
+    });
+
+    it('ne connaît pas un jeton inventé', async () => {
+      const res = await agent.post('/api/accounts/email/confirm', { body: { token: 'inconnu' } });
+
+      assert.strictEqual(res.statusCode, 404);
+    });
+
+    it('refuse un corps sans jeton', async () => {
+      const res = await agent.post('/api/accounts/email/confirm', { body: {} });
+
+      assert.strictEqual(res.statusCode, 400);
+    });
+  });
+
+  describe('POST /api/accounts/logout', function () {
+    it('ferme la session', async () => {
+      const student = await createStudent();
+
+      const res = await agent.post('/api/accounts/logout', { session: { userId: student.id } });
+
+      assert.strictEqual(res.statusCode, 204);
+    });
+  });
+
+  describe('DELETE /api/accounts/me', function () {
+    it('efface l’élève et toutes ses données, récompenses comprises, et prévient les adultes', async () => {
+      const student = await createStudent();
+      await Follower.create({
+        student_id: student.id,
+        email: 'mamie@example.com',
+        invited_as: 'relative',
+        status: 'accepted',
+      });
+      await StudySchedule.create({ student_id: student.id, days: ['mon'], since: new Date() });
+      await StudySession.create({
+        student_id: student.id,
+        track: '3eme-2026-2027',
+        chapter: 'M01',
+        worksheet: 1,
+        kind: 'new',
+        origin: 'suggested',
+        step: 'lesson',
+      });
+      await ChapterProgress.create({
+        student_id: student.id,
+        track: '3eme-2026-2027',
+        chapter: 'M01',
+      });
+      await Follower.create({
+        student_id: student.id,
+        email: 'parent@example.com',
+        invited_as: 'parent',
+      });
+      await Reward.create({ student_id: student.id, label: 'Un film', at_session: 5 });
+
+      const res = await agent.delete('/api/accounts/me', { session: { userId: student.id } });
+
+      assert.strictEqual(res.statusCode, 204);
+      assert.strictEqual(await User.count(), 0);
+      assert.strictEqual(await StudySchedule.count(), 0);
+      assert.strictEqual(await StudySession.count(), 0);
+      assert.strictEqual(await ChapterProgress.count(), 0);
+      assert.strictEqual(await Follower.count(), 0);
+      assert.strictEqual(await Reward.count(), 0);
+      // seul l'adulte qui suivait est prévenu, pas une invitation en attente
+      assert.deepStrictEqual(
+        outbox.filter((m) => m.template === 'student-deleted').map((m) => m.to),
+        ['mamie@example.com'],
+      );
+    });
+
+    it('un parent qui part ne suit plus personne ; l’élève garde tout', async () => {
+      const student = await createStudent();
+      const parent = await User.create({ role: 'parent', email: 'parent@example.com' });
+      await Follower.create({
+        student_id: student.id,
+        user_id: parent.id,
+        email: 'parent@example.com',
+        invited_as: 'parent',
+        status: 'accepted',
+      });
+
+      const res = await agent.delete('/api/accounts/me', { session: { userId: parent.id } });
+
+      assert.strictEqual(res.statusCode, 204);
+      assert.ok(await User.find(student.id));
+      assert.strictEqual(await Follower.count(), 0);
+    });
+
+    it('répond 401 sans session', async () => {
+      const res = await agent.delete('/api/accounts/me');
 
       assert.strictEqual(res.statusCode, 401);
     });

@@ -1,6 +1,6 @@
 import { http, HttpResponse } from 'msw';
 
-import type { Me } from '@/features/accounts/types';
+import type { Me, Settings } from '@/features/accounts/types';
 import type { Today } from '@/features/today/types';
 import type { Track } from '@/features/tracks/types';
 
@@ -29,9 +29,22 @@ export const aTrack = (overrides: Partial<Track> = {}): Track => ({
 export const aStudent = (overrides: Partial<Me> = {}): Me => ({
   id: 1,
   role: 'student',
+  email: 'leo@example.com',
   firstName: 'Léo',
   avatar: null,
   onboarded: false,
+  reducedMotion: false,
+  ...overrides,
+});
+
+export const aParent = (overrides: Partial<Me> = {}): Me =>
+  aStudent({ id: 2, role: 'parent', email: 'parent@example.com', firstName: null, ...overrides });
+
+export const someSettings = (overrides: Partial<Settings> = {}): Settings => ({
+  firstName: 'Léo',
+  avatar: 'fox',
+  days: ['mon', 'tue', 'wed', 'thu', 'fri'],
+  reducedMotion: false,
   ...overrides,
 });
 
@@ -112,4 +125,14 @@ export const handlers = [
   http.post('/api/accounts/onboarding', () =>
     HttpResponse.json(aStudent({ avatar: 'fox', onboarded: true })),
   ),
+  http.get('/api/accounts/settings', () => HttpResponse.json(someSettings())),
+  http.put('/api/accounts/settings', async ({ request }) =>
+    HttpResponse.json(await request.json()),
+  ),
+  http.post('/api/accounts/email', () => new HttpResponse(null, { status: 204 })),
+  http.post('/api/accounts/email/confirm', () =>
+    HttpResponse.json(aStudent({ email: 'leo.nouveau@example.com', onboarded: true })),
+  ),
+  http.post('/api/accounts/logout', () => new HttpResponse(null, { status: 204 })),
+  http.delete('/api/accounts/me', () => new HttpResponse(null, { status: 204 })),
 ];

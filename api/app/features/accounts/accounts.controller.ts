@@ -1,4 +1,4 @@
-import { sendProblem } from '@igojs/server';
+import { logger, sendProblem } from '@igojs/server';
 import type { ApiHandler } from '@igojs/server';
 import type { Request, Response } from 'express';
 
@@ -17,6 +17,33 @@ const LOGIN_LINK_EXPIRED = '/problems/login-link-expired';
 const LOGIN_LINK_USED = '/problems/login-link-used';
 const LOGIN_CODE_WRONG = '/problems/login-code-wrong';
 const STUDENTS_ONLY = '/problems/students-only';
+const SAME_EMAIL = '/problems/same-email';
+const EMAIL_TAKEN = '/problems/email-taken';
+const EMAIL_CHANGE_NOT_FOUND = '/problems/email-change-not-found';
+const EMAIL_CHANGE_EXPIRED = '/problems/email-change-expired';
+const EMAIL_CHANGE_USED = '/problems/email-change-used';
+
+const emailTaken = (res: Response) =>
+  sendProblem(res, 409, {
+    type: EMAIL_TAKEN,
+    errors: [
+      {
+        path: 'email',
+        code: 'email_taken',
+        message: 'Cette adresse est déjà celle d’un autre compte.',
+      },
+    ],
+  });
+
+// Le compte en session ; sans lui, la session est périmée
+const currentUser = async (req: Request, res: Response) => {
+  const user = await User.find(req.session!.userId!);
+  if (!user) {
+    req.session = null;
+    sendProblem(res, 401, { type: UNAUTHENTICATED });
+  }
+  return user;
+};
 
 const ROLE_CONFLICT_MESSAGES = {
   email: 'Cette adresse est celle d’un compte parent ou proche. Indique ta propre adresse.',
@@ -112,10 +139,9 @@ export const completeOnboarding: ApiHandler<{ body: typeof dto.Onboarding }> = a
   req,
   res: Response<dto.Me>,
 ) => {
-  const user = await User.find(req.session!.userId!);
+  const user = await currentUser(req, res);
   if (!user) {
-    req.session = null;
-    return void sendProblem(res, 401, { type: UNAUTHENTICATED });
+    return;
   }
   if (user.role !== 'student') {
     return void sendProblem(res, 403, { type: STUDENTS_ONLY });
@@ -126,10 +152,93 @@ export const completeOnboarding: ApiHandler<{ body: typeof dto.Onboarding }> = a
 completeOnboarding.body = dto.Onboarding;
 
 export const me: ApiHandler = async (req, res: Response<dto.Me>) => {
-  const user = await User.find(req.session!.userId!);
-  if (!user) {
-    req.session = null;
-    return void sendProblem(res, 401, { type: UNAUTHENTICATED });
+  const user = await currentUser(req, res);
+  if (user) {
+    res.json(dto.serializeMe(user));
   }
-  res.json(dto.serializeMe(user));
+};
+
+export const settings: ApiHandler = async (req, res: Response<dto.Settings>) => {
+  const user = await currentUser(req, res);
+  if (!user) {
+    return;
+  }
+  if (user.role !== 'student') {
+    return void sendProblem(res, 403, { type: STUDENTS_ONLY });
+  }
+  res.json(dto.serializeSettings(user, await service.currentDays(user.id)));
+};
+
+export const saveSettings: ApiHandler<{ body: typeof dto.SaveSettings }> = async (
+  req,
+  res: Response<dto.Settings>,
+) => {
+  const user = await currentUser(req, res);
+  if (!user) {
+    return;
+  }
+  if (user.role !== 'student') {
+    return void sendProblem(res, 403, { type: STUDENTS_ONLY });
+  }
+  const saved = await service.saveSettings(user, req.body);
+  res.json(dto.serializeSettings(saved, await service.currentDays(user.id)));
+};
+saveSettings.body = dto.SaveSettings;
+
+export const changeEmail: ApiHandler<{ body: typeof dto.ChangeEmail }> = async (req, res) => {
+  const user = await currentUser(req, res);
+  if (!user) {
+    return;
+  }
+  const result = await service.requestEmailChange(user, req.body.email);
+  if ('error' in result) {
+    if (result.error === 'taken') {
+      return void emailTaken(res);
+    }
+    return void sendProblem(res, 400, {
+      type: SAME_EMAIL,
+      errors: [{ path: 'email', code: 'same_email', message: 'C’est déjà ton adresse.' }],
+    });
+  }
+  res.status(204).end();
+};
+changeEmail.body = dto.ChangeEmail;
+
+export const confirmEmail: ApiHandler<{ body: typeof dto.ConfirmEmail }> = async (
+  req,
+  res: Response<dto.Me>,
+) => {
+  const result = await service.confirmEmailChange(req.body.token);
+  if ('user' in result) {
+    req.session = { userId: result.user.id };
+    return void res.json(dto.serializeMe(result.user));
+  }
+  switch (result.error) {
+    case 'not_found':
+      return void sendProblem(res, 404, { type: EMAIL_CHANGE_NOT_FOUND });
+    case 'expired':
+      return void sendProblem(res, 410, { type: EMAIL_CHANGE_EXPIRED });
+    case 'used':
+      return void sendProblem(res, 410, { type: EMAIL_CHANGE_USED });
+    case 'taken':
+      return void emailTaken(res);
+  }
+};
+confirmEmail.body = dto.ConfirmEmail;
+
+// On se déconnecte de l'appareil où l'on est
+export const logout: ApiHandler = async (req, res) => {
+  req.session = null;
+  res.status(204).end();
+};
+
+export const deleteAccount: ApiHandler = async (req, res) => {
+  const user = await currentUser(req, res);
+  if (!user) {
+    return;
+  }
+  await service.deleteAccount(user);
+  logger.info('account deleted', { user_id: user.id, role: user.role });
+  req.session = null;
+  res.status(204).end();
 };

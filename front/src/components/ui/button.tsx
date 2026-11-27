@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes } from 'react';
 
-export type ButtonVariant = 'primary' | 'ghost' | 'text';
+export type ButtonVariant = 'primary' | 'ghost' | 'text' | 'danger';
 export type ButtonSize = 'normal' | 'big';
 
 const base =
@@ -14,6 +14,8 @@ const variants: Record<ButtonVariant, string> = {
     'rounded-m bg-fill-1 px-6 py-2.5 font-head font-bold text-ink shadow-[inset_0_0_0_1.5px_var(--line-2)] hover:bg-fill-2 active:translate-y-px disabled:opacity-45',
   // Action secondaire discrète, soulignée
   text: 'text-left text-xs text-muted underline underline-offset-4 hover:text-ink disabled:opacity-45',
+  // Ce qui efface : jamais en violet
+  danger: 'text-left font-bold text-redo hover:underline underline-offset-4 disabled:opacity-45',
 };
 
 const sizes: Record<ButtonSize, string> = {

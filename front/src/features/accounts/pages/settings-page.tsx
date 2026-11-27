@@ -1,0 +1,160 @@
+import { useState } from 'react';
+import { Link } from 'react-router';
+
+import { PageTitle } from '@/components/layout/page-title';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { ChoiceChip, ChoiceTile } from '@/components/ui/choice';
+import { TextField } from '@/components/ui/field';
+import { Switch } from '@/components/ui/switch';
+import { PageHeading } from '@/components/ui/typography';
+import { ApiError } from '@/lib/api-client';
+
+import { useSaveSettings, useSettings } from '../api';
+import { AVATARS, WEEKDAYS } from '../types';
+import type { Settings, Weekday } from '../types';
+
+const legend = 'mb-2.5 font-bold';
+
+function SettingsForm({ initial }: { initial: Settings }) {
+  const save = useSaveSettings();
+  const [values, setValues] = useState(initial);
+  const set = (change: Partial<Settings>) => {
+    save.reset();
+    setValues({ ...values, ...change });
+  };
+  const toggle = (day: Weekday) =>
+    set({
+      days: values.days.includes(day)
+        ? values.days.filter((d) => d !== day)
+        : [...values.days, day],
+    });
+  const error = save.error instanceof ApiError ? save.error : undefined;
+
+  return (
+    <Card>
+      <form
+        className="flex flex-col gap-5.5"
+        onSubmit={(event) => {
+          event.preventDefault();
+          save.mutate(values);
+        }}
+      >
+        <TextField
+          label="Prénom"
+          name="firstName"
+          autoComplete="given-name"
+          required
+          value={values.firstName}
+          onChange={(event) => set({ firstName: event.target.value })}
+          error={error?.fieldError('firstName')}
+        />
+        <fieldset>
+          <legend className={legend}>Avatar</legend>
+          <div className="grid grid-cols-6 gap-2 max-sm:grid-cols-3">
+            {AVATARS.map((a) => (
+              <ChoiceTile
+                key={a.code}
+                type="radio"
+                name="avatar"
+                value={a.code}
+                checked={values.avatar === a.code}
+                onChange={() => set({ avatar: a.code })}
+                aria-label={a.label}
+              >
+                <span aria-hidden="true">{a.emoji}</span>
+              </ChoiceTile>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend className={legend}>Mes jours de séance</legend>
+          <div className="flex flex-wrap gap-2">
+            {WEEKDAYS.map((d) => (
+              <ChoiceChip
+                key={d.code}
+                type="checkbox"
+                name="days"
+                value={d.code}
+                checked={values.days.includes(d.code)}
+                onChange={() => toggle(d.code)}
+              >
+                {d.label}
+              </ChoiceChip>
+            ))}
+          </div>
+          <p className="mt-2.5 text-xs text-muted">
+            Les nouveaux jours comptent à partir d’aujourd’hui. Tu peux manquer 2 jours prévus par
+            semaine sans casser ta série.
+          </p>
+          {error?.fieldError('days') && (
+            <p role="alert" className="mt-2 text-xs font-bold text-redo">
+              {error.fieldError('days')}
+            </p>
+          )}
+        </fieldset>
+        <hr className="border-line" />
+        <Switch
+          label="Animations réduites"
+          hint="Moins de mouvement à l’écran."
+          checked={values.reducedMotion}
+          onChange={(event) => set({ reducedMotion: event.target.checked })}
+        />
+        {save.isError && !error?.problem.errors?.length && (
+          <p role="alert" className="text-xs font-bold text-redo">
+            Tes réglages n’ont pas pu être enregistrés. Réessaie dans un instant.
+          </p>
+        )}
+        <div className="flex flex-wrap items-center gap-4">
+          <Button
+            type="submit"
+            disabled={values.days.length === 0 || !values.avatar || save.isPending}
+          >
+            Enregistrer
+          </Button>
+          <output className="font-bold text-ok">{save.isSuccess ? 'Enregistré' : ''}</output>
+        </div>
+      </form>
+    </Card>
+  );
+}
+
+// Les réglages de l'élève : prénom, avatar, jours, sons, animations
+export function SettingsPage() {
+  const settings = useSettings();
+
+  return (
+    <>
+      <PageTitle>Tes réglages</PageTitle>
+      <Link to="/aujourdhui" className="text-xs font-bold text-muted hover:text-ink">
+        ← Aujourd’hui
+      </Link>
+      <PageHeading className="mt-1.5 mb-6.5">Tes réglages</PageHeading>
+      <div className="grid items-start gap-3.5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        {settings.isPending && <p className="text-muted">Chargement de tes réglages…</p>}
+        {settings.isError && (
+          <p role="alert" className="text-muted">
+            Tes réglages n’ont pas pu être chargés. Recharge la page pour réessayer.
+          </p>
+        )}
+        {settings.data && <SettingsForm initial={settings.data} />}
+        <div className="grid gap-3.5">
+          <Link
+            to="/compte"
+            className="flex items-center gap-4 rounded-(--r-l) border border-line bg-card px-5.5 py-5 hover:bg-fill-1"
+          >
+            <span aria-hidden="true" className="text-[30px]">
+              🔑
+            </span>
+            <span className="flex flex-col">
+              <b className="font-head font-bold">Mon compte</b>
+              <span className="text-muted">Adresse e-mail, déconnexion, suppression.</span>
+            </span>
+          </Link>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export const Component = SettingsPage;

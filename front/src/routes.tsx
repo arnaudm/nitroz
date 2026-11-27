@@ -23,6 +23,10 @@ const routes = createBrowserRouter([
             path: 'connexion/lien/:token',
             lazy: () => import('@/features/accounts/pages/login-link-page'),
           },
+          {
+            path: 'compte/adresse/:token',
+            lazy: () => import('@/features/accounts/pages/email-confirm-page'),
+          },
         ],
       },
       {
@@ -56,6 +60,14 @@ const routes = createBrowserRouter([
                 path: 'chapitre/:code/cours',
                 lazy: () => import('@/features/chapters/pages/lesson-page'),
               },
+              { path: 'reglages', lazy: () => import('@/features/accounts/pages/settings-page') },
+            ],
+          },
+          {
+            // Mon compte, dans l'espace de chacun
+            lazy: () => import('@/features/accounts/pages/account-layout'),
+            children: [
+              { path: 'compte', lazy: () => import('@/features/accounts/pages/account-page') },
             ],
           },
           {

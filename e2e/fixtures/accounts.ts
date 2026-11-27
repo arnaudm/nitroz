@@ -39,8 +39,8 @@ export async function createStudent({ onboarded = false, progress = [] as Progre
   const db = await connect();
   try {
     const [user] = await db.execute<mysql.ResultSetHeader>(
-      `INSERT INTO users (role, email, first_name, track, avatar, sounds, reduced_motion, onboarded_at)
-       VALUES ('student', ?, 'Léo', '3eme-2026-2027', ?, 1, 0, ?)`,
+      `INSERT INTO users (role, email, first_name, track, avatar, reduced_motion, onboarded_at)
+       VALUES ('student', ?, 'Léo', '3eme-2026-2027', ?, 0, ?)`,
       [email, onboarded ? 'fox' : null, onboarded ? new Date() : null],
     );
     if (onboarded) {
