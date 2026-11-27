@@ -63,8 +63,8 @@ export function TodayPage() {
         <WeekBar done={data.week.done} planned={data.week.planned} />
       </div>
 
-      {/* sur grand écran, la série et la récompense passent en troisième colonne */}
-      <div className="grid items-start xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] xl:gap-3.5">
+      {/* les séances l'une sous l'autre ; sur grand écran, la série et la récompense à droite */}
+      <div className="grid items-start lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-3.5">
         <div>
           {data.sessions.length === 0 ? (
             <section className="mb-5.5 rounded-(--r-l) border border-line bg-card px-5.5 py-5">
@@ -74,7 +74,7 @@ export function TodayPage() {
               <p className="text-muted">De nouvelles fiches arrivent bientôt.</p>
             </section>
           ) : (
-            <div className="mb-5.5 grid items-start gap-3.5 sm:grid-cols-2">
+            <div className="mb-5.5 grid gap-3.5">
               {data.sessions.map((session, i) => {
                 const number = i + 1;
                 if (session.status === 'done') {
@@ -110,7 +110,7 @@ export function TodayPage() {
           )}
         </div>
 
-        <div className="grid items-start gap-3.5 sm:grid-cols-2 xl:grid-cols-1">
+        <div className="grid items-start gap-3.5 sm:grid-cols-2 lg:grid-cols-1">
           <StreakCard streak={data.streak} />
           {data.reward && <RewardCard reward={data.reward} />}
         </div>
