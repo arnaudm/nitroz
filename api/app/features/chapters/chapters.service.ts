@@ -1,13 +1,39 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
 import type { Instance } from '@igojs/db';
 
+import Attempt from '../../models/Attempt';
 import ChapterProgress from '../../models/ChapterProgress';
 import StudySession from '../../models/StudySession';
 import type { StudySessionKind } from '../../models/StudySession';
 import type { UserRow } from '../../models/User';
-import { toYmd } from '../../shared/dates';
+import { parisTodayYmd, toYmd } from '../../shared/dates';
 import { getChapterContent } from '../tracks/chapters.service';
+import { findChaptersDir, getTrack } from '../tracks/tracks.service';
 
-// Les chapitres de l'élève : ceux qu'il a commencés
+// Les chapitres de l'élève : ceux qu'il a commencés, et le détail d'un chapitre
+
+// Les PDF à imprimer : la fiche et les feuilles, jamais le corrigé
+export const PRINTABLE: Record<string, string> = {
+  '1-cours.pdf': 'Fiche de cours',
+  '2-exercices-1.pdf': 'Feuille d’exercices 1',
+  '3-exercices-2.pdf': 'Feuille d’exercices 2',
+};
+
+export const printablePath = (track: string, code: string, name: string) => {
+  if (!(name in PRINTABLE)) {
+    return null;
+  }
+  const chapter = getTrack(track)
+    ?.subjects.flatMap((s) => s.chapters)
+    .find((c) => c.code === code);
+  if (!chapter?.available || !chapter.dir) {
+    return null;
+  }
+  const file = path.join(findChaptersDir(), track, chapter.dir, name);
+  return fs.existsSync(file) ? file : null;
+};
 
 const ongoingOf = (studentId: number) =>
   StudySession.where({ student_id: studentId, finished_at: null, abandoned_at: null }).first();
@@ -43,3 +69,69 @@ export const listChapters = async (student: Instance<UserRow>) => {
 
 const nextOf = (kind: StudySessionKind | null, dueOn: Date | null) =>
   kind ? { kind, dueOn: dueOn ? toYmd(dueOn) : null } : null;
+
+// L'étoile que gagne une séance réussie, selon son type
+const STAR_OF: Record<StudySessionKind, 1 | 2 | 3> = { new: 1, retry: 1, worksheet2: 2, review: 3 };
+
+export const chapterDetail = async (student: Instance<UserRow>, code: string) => {
+  const track = student.track ?? '';
+  const content = getChapterContent(track, code);
+  if (!content) {
+    return null;
+  }
+  const [progress, sessions, ongoing] = await Promise.all([
+    ChapterProgress.where({ student_id: student.id, track, chapter: code }).first(),
+    StudySession.where({ student_id: student.id, track, chapter: code }).list(),
+    ongoingOf(student.id),
+  ]);
+  const finished = sessions
+    .filter((s) => s.finished_at && s.day)
+    .toSorted((a, b) => a.finished_at!.getTime() - b.finished_at!.getTime());
+
+  // chaque séance terminée, avec son dernier essai
+  const history: {
+    date: string;
+    kind: StudySessionKind;
+    worksheet: number;
+    attempts: number;
+    score: number | null;
+    passed: boolean;
+  }[] = [];
+  for (const s of finished) {
+    const attempt = await Attempt.where({ study_session_id: s.id }).order('number desc').first();
+    history.push({
+      date: toYmd(s.day!),
+      kind: s.kind,
+      worksheet: s.worksheet,
+      attempts: attempt?.number ?? 0,
+      score: attempt?.score ?? null,
+      // une feuille non notée compte comme réussie
+      passed: attempt?.passed !== false,
+    });
+  }
+
+  // chaque étoile : la première séance réussie qui l'a gagnée
+  const stars = ([1, 2, 3] as const).map((star) => {
+    const won = history.find((h) => h.passed && STAR_OF[h.kind] === star);
+    return won ? { star, worksheet: won.worksheet, date: won.date, score: won.score } : null;
+  });
+
+  const kind: StudySessionKind | null = progress ? progress.next_kind : 'new';
+  return {
+    today: parisTodayYmd(),
+    content,
+    stars: progress?.stars ?? 0,
+    starsWon: stars,
+    next: progress ? nextOf(progress.next_kind, progress.due_on) : null,
+    started: !!progress || ongoing?.chapter === code,
+    mastered: kind === null,
+    ongoing: ongoing?.chapter === code,
+    history: history.toReversed(),
+    pdfs: Object.entries(PRINTABLE)
+      .filter(([name]) => printablePath(track, code, name))
+      .map(([name, label]) => ({
+        label,
+        url: `/api/tracks/${track}/chapters/${code}/pdf/${name}`,
+      })),
+  };
+};

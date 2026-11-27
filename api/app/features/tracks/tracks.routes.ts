@@ -7,5 +7,6 @@ const router = express.Router();
 
 router.get('/', controller.index);
 router.get('/:track/chapters/:code/figures/:name', requireAuth, controller.figure);
+router.get('/:track/chapters/:code/pdf/:name', requireAuth, controller.printable);
 
 export default router;

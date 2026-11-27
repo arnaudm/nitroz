@@ -29,3 +29,19 @@ export const index: ApiHandler = async (req, res: Response<dto.ChapterList>) => 
   }
   res.json(dto.serializeList(parisTodayYmd(), await service.listChapters(student)));
 };
+
+export const show: ApiHandler<{ params: typeof dto.ChapterCode }> = async (
+  req,
+  res: Response<dto.Chapter>,
+) => {
+  const student = await studentOf(req, res);
+  if (!student) {
+    return;
+  }
+  const detail = await service.chapterDetail(student, req.params.code);
+  if (!detail) {
+    return void sendProblem(res, 404, { type: '/problems/chapter-not-found' });
+  }
+  res.json(dto.serialize(detail));
+};
+show.params = dto.ChapterCode;

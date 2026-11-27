@@ -1,10 +1,11 @@
 import { dev } from '@igojs/server';
 import assert from 'assert';
 
+import Attempt from '../../../app/models/Attempt';
 import ChapterProgress from '../../../app/models/ChapterProgress';
 import StudySession from '../../../app/models/StudySession';
 import User from '../../../app/models/User';
-import { addDays, parisTodayYmd } from '../../../app/shared/dates';
+import { addDays, parisToday, parisTodayYmd } from '../../../app/shared/dates';
 
 dev.test();
 
@@ -19,6 +20,38 @@ const createStudent = () =>
     track: TRACK,
     onboarded_at: new Date(),
   });
+
+// Une séance terminée, avec son dernier essai
+const finished = async (
+  studentId: number,
+  values: {
+    chapter: string;
+    kind: 'new' | 'retry' | 'worksheet2' | 'review';
+    score: number | null;
+    passed: boolean | null;
+  },
+) => {
+  const session = await StudySession.create({
+    student_id: studentId,
+    track: TRACK,
+    chapter: values.chapter,
+    worksheet: values.kind === 'worksheet2' ? 2 : 1,
+    kind: values.kind,
+    origin: 'suggested',
+    step: 'summary',
+    finished_at: new Date(),
+    day: parisToday(),
+  });
+  await Attempt.create({
+    study_session_id: session.id,
+    number: 1,
+    submitted_at: new Date(),
+    score: values.score,
+    passed: values.passed,
+  });
+};
+
+const url = (name: string) => `/api/tracks/${TRACK}/chapters/M01/pdf/${name}`;
 
 const inDays = (n: number) => new Date(`${addDays(parisTodayYmd(), n)}T00:00:00`);
 
@@ -81,6 +114,77 @@ describe('api/chapters', function () {
       assert.strictEqual((await agent.get('/api/chapters')).statusCode, 401);
       const res = await agent.get('/api/chapters', { session: { userId: parent.id } });
       assert.strictEqual(res.statusCode, 403);
+    });
+  });
+
+  describe('GET /api/chapters/:code', function () {
+    it('donne les étoiles gagnées, l’historique, la prochaine étape et les PDF', async () => {
+      const student = await createStudent();
+      await finished(student.id, { chapter: 'M01', kind: 'new', score: 60, passed: false });
+      await finished(student.id, { chapter: 'M01', kind: 'retry', score: 85, passed: true });
+      await ChapterProgress.create({
+        student_id: student.id,
+        track: TRACK,
+        chapter: 'M01',
+        stars: 1,
+        next_kind: 'worksheet2',
+        due_on: inDays(2),
+      });
+
+      const res = await agent.get('/api/chapters/M01', { session: { userId: student.id } });
+
+      assert.strictEqual(res.statusCode, 200);
+      assert.strictEqual(res.data.stars, 1);
+      assert.deepStrictEqual(res.data.starsWon, [
+        { star: 1, worksheet: 1, date: parisTodayYmd(), score: 85 },
+        null,
+        null,
+      ]);
+      assert.deepStrictEqual(
+        res.data.history.map((h: { kind: string; passed: boolean }) => [h.kind, h.passed]),
+        [
+          ['retry', true],
+          ['new', false],
+        ],
+      );
+      assert.strictEqual(res.data.mastered, false);
+      assert.deepStrictEqual(
+        res.data.pdfs.map((p: { label: string }) => p.label),
+        ['Fiche de cours', 'Feuille d’exercices 1', 'Feuille d’exercices 2'],
+      );
+      assert.ok(res.data.pdfs.every((p: { url: string }) => !/corrige/.test(p.url)));
+    });
+
+    it('décrit un chapitre pas encore commencé', async () => {
+      const student = await createStudent();
+
+      const res = await agent.get('/api/chapters/F01', { session: { userId: student.id } });
+
+      assert.strictEqual(res.data.started, false);
+      assert.strictEqual(res.data.next, null);
+      assert.deepStrictEqual(res.data.starsWon, [null, null, null]);
+    });
+
+    it('ne connaît pas un chapitre sans fiches, et refuse un code mal formé', async () => {
+      const student = await createStudent();
+
+      const missing = await agent.get('/api/chapters/M99', { session: { userId: student.id } });
+      const invalid = await agent.get('/api/chapters/abc', { session: { userId: student.id } });
+
+      assert.strictEqual(missing.statusCode, 404);
+      assert.strictEqual(invalid.statusCode, 400);
+    });
+  });
+
+  describe('les PDF', function () {
+    it('sert la fiche et les feuilles, jamais le corrigé', async () => {
+      const student = await createStudent();
+
+      const lesson = await agent.get(url('1-cours.pdf'), { session: { userId: student.id } });
+      const key = await agent.get(url('9-corrige.pdf'), { session: { userId: student.id } });
+
+      assert.strictEqual(lesson.statusCode, 200);
+      assert.strictEqual(key.statusCode, 404);
     });
   });
 });

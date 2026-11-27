@@ -1,6 +1,10 @@
+import { z } from 'zod';
+
 import type { StudySessionKind } from '../../models/StudySession';
 import type { ChapterContent } from '../tracks/chapters.service';
-import type { listChapters } from './chapters.service';
+import type { chapterDetail, listChapters } from './chapters.service';
+
+export const ChapterCode = z.object({ code: z.string().regex(/^[A-Z]\d{2}$/) });
 
 interface ChapterRef {
   code: string;
@@ -35,4 +39,38 @@ export const serializeList = (
     mastered: c.mastered,
     ongoing: c.ongoing,
   })),
+});
+
+export interface Chapter extends ChapterRef {
+  today: string;
+  stars: number;
+  starsWon: ({ star: number; worksheet: number; date: string; score: number | null } | null)[];
+  next: Next;
+  started: boolean;
+  mastered: boolean;
+  ongoing: boolean;
+  history: {
+    date: string;
+    kind: StudySessionKind;
+    worksheet: number;
+    attempts: number;
+    score: number | null;
+    passed: boolean;
+  }[];
+  pdfs: { label: string; url: string }[];
+}
+
+export const serialize = (
+  detail: NonNullable<Awaited<ReturnType<typeof chapterDetail>>>,
+): Chapter => ({
+  ...refOf(detail.content),
+  today: detail.today,
+  stars: detail.stars,
+  starsWon: detail.starsWon,
+  next: detail.next,
+  started: detail.started,
+  mastered: detail.mastered,
+  ongoing: detail.ongoing,
+  history: detail.history,
+  pdfs: detail.pdfs,
 });

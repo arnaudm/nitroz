@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
 import { createStudent } from './fixtures/accounts';
+import { SessionPage } from './pages/session.page';
 import { TodayPage } from './pages/today.page';
 
 const audit = async (page: Page) => {
@@ -22,7 +23,7 @@ test.describe('mes chapitres', () => {
     await expect(page.getByText(/apparaissent ici dès ta première séance/)).toBeVisible();
   });
 
-  test('retrouve un chapitre commencé, ses étoiles et sa prochaine étape', async ({ page }) => {
+  test('retrouve un chapitre et le travaille quand on veut', async ({ page }) => {
     const { token } = await createStudent({
       onboarded: true,
       progress: [{ chapter: 'M01', stars: 1, nextKind: 'worksheet2', dueInDays: 2 }],
@@ -32,5 +33,28 @@ test.describe('mes chapitres', () => {
 
     await expect(page.getByText('Feuille 2, dans 2 jours')).toBeVisible();
     await audit(page);
+    await page.getByRole('link', { name: /M01.+Calculs de base/ }).click();
+
+    await expect(page).toHaveURL(/\/chapitre\/M01$/);
+    await expect(page.getByText('Prochaine étape : feuille 2, dans 2 jours.')).toBeVisible();
+    const menu = page.getByRole('navigation', { name: 'Menu' });
+    await expect(menu.getByRole('link', { name: 'Mes chapitres' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    // les PDF de la fiche et des feuilles, jamais le corrigé
+    const pdf = page.getByRole('link', { name: 'PDF : Fiche de cours' });
+    const response = await page.request.get((await pdf.getAttribute('href'))!);
+    expect(response.headers()['content-type']).toContain('pdf');
+    await expect(page.getByRole('link', { name: /corrigé/i })).toHaveCount(0);
+    await audit(page);
+
+    await page.getByRole('button', { name: 'Travailler ce chapitre' }).click();
+
+    // la feuille 2 vient sans le cours
+    const session = new SessionPage(page);
+    await expect(page).toHaveURL(/\/seance$/);
+    await expect(session.currentStep).toContainText('Feuille');
+    await expect(page.getByText('Feuille d’exercices 2')).toBeVisible();
   });
 });

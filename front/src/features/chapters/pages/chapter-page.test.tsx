@@ -1,0 +1,123 @@
+import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { http, HttpResponse } from 'msw';
+import { describe, expect, it } from 'vitest';
+
+import { problem } from '@/test/handlers';
+import { server } from '@/test/msw-server';
+import { renderWithProviders } from '@/test/render';
+
+import type { Chapter } from '../types';
+import { ChapterPage } from './chapter-page';
+
+const aChapter = (overrides: Partial<Chapter> = {}): Chapter => ({
+  code: 'M01',
+  title: 'Calculs de base',
+  subject: 'maths',
+  subjectName: 'Mathématiques',
+  today: '2026-11-27',
+  stars: 1,
+  starsWon: [{ star: 1, worksheet: 1, date: '2026-11-25', score: 85 }, null, null],
+  next: { kind: 'worksheet2', dueOn: '2026-11-29' },
+  started: true,
+  mastered: false,
+  ongoing: false,
+  history: [
+    { date: '2026-11-25', kind: 'retry', worksheet: 1, attempts: 2, score: 85, passed: true },
+    { date: '2026-11-24', kind: 'new', worksheet: 1, attempts: 3, score: 60, passed: false },
+  ],
+  pdfs: [
+    { label: 'Fiche de cours', url: '/api/tracks/3eme-2026-2027/chapters/M01/pdf/1-cours.pdf' },
+  ],
+  ...overrides,
+});
+
+const renderChapter = (chapter: Chapter) => {
+  server.use(http.get('/api/chapters/M01', () => HttpResponse.json(chapter)));
+  return renderWithProviders(<ChapterPage />, { path: '/chapitre/:code', route: '/chapitre/M01' });
+};
+
+describe('ChapterPage', () => {
+  it('montre les étoiles gagnées, la prochaine étape, les essais et les PDF', async () => {
+    renderChapter(aChapter());
+
+    expect(
+      await screen.findByText('Prochaine étape : feuille 2, dans 2 jours.'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('85 %, 25 nov.')).toBeInTheDocument();
+    expect(screen.getByText('prévue dans 2 jours')).toBeInTheDocument();
+    expect(screen.getByText('On refait la feuille 1')).toBeInTheDocument();
+    expect(screen.getByText('24 nov., 3 essais')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'PDF : Fiche de cours' })).toHaveAttribute(
+      'href',
+      '/api/tracks/3eme-2026-2027/chapters/M01/pdf/1-cours.pdf',
+    );
+    expect(screen.getByRole('link', { name: 'Relire le cours' })).toHaveAttribute(
+      'href',
+      '/chapitre/M01/cours',
+    );
+  });
+
+  it('lance la séance qui correspond à l’étape du chapitre', async () => {
+    let body: unknown;
+    server.use(
+      http.post('/api/study-sessions', async ({ request }) => {
+        body = await request.json();
+        return HttpResponse.json({}, { status: 201 });
+      }),
+    );
+    renderChapter(aChapter());
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Travailler ce chapitre' }));
+
+    await expect.poll(() => screen.getByTestId('location').textContent).toBe('/seance');
+    expect(body).toEqual({ chapter: 'M01', origin: 'chosen' });
+  });
+
+  it('propose de reprendre une séance en cours sur ce chapitre', async () => {
+    renderChapter(aChapter({ ongoing: true }));
+
+    expect(await screen.findByRole('link', { name: 'Reprendre ma séance' })).toHaveAttribute(
+      'href',
+      '/seance',
+    );
+    expect(
+      screen.queryByRole('button', { name: 'Travailler ce chapitre' }),
+    ).not.toBeInTheDocument();
+  });
+
+  it('propose de relire le cours d’un chapitre maîtrisé', async () => {
+    renderChapter(aChapter({ mastered: true, next: null, stars: 3 }));
+
+    expect(await screen.findByText('Chapitre maîtrisé.')).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Travailler ce chapitre' }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Relire le cours' })).toBeInTheDocument();
+  });
+
+  it('montre pleine une étoile gagnée, même sans le détail de sa séance', async () => {
+    const { container } = renderChapter(aChapter({ starsWon: [null, null, null], stars: 1 }));
+
+    await screen.findByText('1re étoile : feuille 1');
+    const timeline = container.querySelectorAll('ol li svg');
+    expect(timeline[0]).toHaveClass('fill-gold');
+    expect(timeline[1]).not.toHaveClass('fill-gold');
+  });
+
+  it('accueille un chapitre pas encore commencé', async () => {
+    renderChapter(
+      aChapter({ started: false, stars: 0, starsWon: [null, null, null], next: null, history: [] }),
+    );
+
+    expect(await screen.findByText(/Pas encore commencé/)).toBeInTheDocument();
+    expect(screen.getByText('Pas encore d’essai.')).toBeInTheDocument();
+  });
+
+  it('retourne à mes chapitres pour un chapitre inconnu', async () => {
+    server.use(http.get('/api/chapters/M01', () => problem(404, '/problems/chapter-not-found')));
+    renderWithProviders(<ChapterPage />, { path: '/chapitre/:code', route: '/chapitre/M01' });
+
+    await expect.poll(() => screen.getByTestId('location').textContent).toBe('/chapitres');
+  });
+});

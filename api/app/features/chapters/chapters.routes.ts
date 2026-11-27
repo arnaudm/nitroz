@@ -6,5 +6,6 @@ import * as controller from './chapters.controller';
 const router = express.Router();
 
 router.get('/', requireAuth, controller.index);
+router.get('/:code', requireAuth, controller.show);
 
 export default router;

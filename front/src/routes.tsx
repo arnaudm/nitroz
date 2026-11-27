@@ -43,6 +43,10 @@ const routes = createBrowserRouter([
             children: [
               { path: 'aujourdhui', lazy: () => import('@/features/today/pages/today-page') },
               { path: 'chapitres', lazy: () => import('@/features/chapters/pages/chapters-page') },
+              {
+                path: 'chapitre/:code',
+                lazy: () => import('@/features/chapters/pages/chapter-page'),
+              },
             ],
           },
           {
