@@ -38,6 +38,13 @@ test.describe('bienvenue', () => {
     ).toBeVisible();
   });
 
+  test('une page réservée mène à la connexion sans session', async ({ page }) => {
+    await page.goto('/bienvenue');
+
+    await expect(page).toHaveURL(/\/connexion$/);
+    await expect(page.getByRole('heading', { name: 'Se connecter' })).toBeVisible();
+  });
+
   test('le lien ne sert qu’une fois', async ({ page }) => {
     const { token } = await createStudent();
     const welcome = new WelcomePage(page);
