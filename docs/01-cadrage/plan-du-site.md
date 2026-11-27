@@ -28,7 +28,7 @@ Version du 24/11/2026. Le site s'appelle **Nitroz** (nitroz.fr). Il ne porte pas
 - **On ne perd jamais rien.** Une feuille ratée compte quand même comme une séance de la semaine. Une étoile gagnée reste gagnée.
 - **Le parent a son propre espace.** L'élève n'y a pas accès.
 - Aucun chrono, aucun classement, pas de chat.
-- **On tutoie.** Ce que l'élève touche parle avec sa voix, à la 1re personne (« Mes chapitres », « Lancer la séance », « Valider ma feuille »). Ce que le site lui dit est à la 2e personne (« Ta série », « Tes réglages »).
+- **On tutoie.** Ce que l'élève touche parle avec sa voix, à la 1re personne (« Mes chapitres », « Lancer la séance », « Valider ma feuille »). Ce que le site lui dit est à la 2e personne (« Ta série », « Tes réglages »). Les adultes qui suivent un élève, eux, sont vouvoyés : espace famille, invitations, e-mails (27/11/2026).
 - **Le code devant le titre.** Partout où un chapitre est nommé, son code le précède, dans la couleur de la matière : « M05 · Calcul littéral ». On sait toujours où on en est.
 
 ## Arborescence
@@ -39,7 +39,7 @@ Public
 ├── /inscription              L'élève crée son compte : prénom, e-mail, parcours, e-mail d'un parent
 ├── /connexion                Tout le monde : e-mail, puis lien ou code reçu par e-mail
 ├── /connexion/lien/:jeton    Arrivée par le lien (valide, expiré ou déjà utilisé)
-├── /invitation/:jeton        Un parent ou un proche accepte l'invitation d'un élève, ou invitation expirée
+├── /invitation/:jeton        Un adulte accepte l'invitation d'un élève (suivi complet ou encouragement), ou invitation expirée
 ├── /mentions-legales
 ├── /confidentialite          Données collectées, données d'un mineur, suppression
 └── *                         Page introuvable
@@ -48,27 +48,26 @@ Public
 ├── /bienvenue                Première connexion : avatar, jours de séance
 ├── /aujourdhui               La semaine, les deux séances du jour, la série, la récompense des parents
 ├── /aujourdhui/matieres      Choisir une autre matière, puis un autre chapitre
-├── /seance                   Séance en cours (tunnel), une seule à la fois
-│   ├── cours                 Fiche de cours (nouveau chapitre)
-│   ├── rappel                Encadrés « À retenir » (refaire, révision)
-│   ├── feuille               Feuille à l'écran, saisie des réponses, « Valider ma feuille »
-│   ├── resultat              Note en %, questions à revoir, nouvel essai (3 au plus)
-│   ├── corrige               Corrigé complet, après réussite ou après le 3e essai
-│   └── bilan                 L'étoile, la semaine, la récompense des parents si elle est atteinte
 ├── /chapitres                Les chapitres commencés, leurs étoiles et leur prochaine étape
 ├── /chapitre/:code           Un chapitre : ses 3 étoiles, historique des essais, PDF
 ├── /chapitre/:code/cours     Relire la fiche de cours, hors séance, avec « Explique-moi comme si j'avais 5 ans »
-├── /reglages                 Prénom, avatar, jours de séance, sons, animations réduites
-└── /reglages/famille         Inviter un parent ou un proche, voir les invitations
+├── /chapitre/:code/seance    Séance en cours sur ce chapitre (tunnel), une seule à la fois ; une URL par étape (US-39)
+│   ├── /cours                Fiche de cours (nouveau chapitre)
+│   ├── /rappel               Encadrés « À retenir » (refaire, révision)
+│   ├── /feuille-1, /feuille-2  Feuille à l'écran, saisie des réponses, « Valider ma feuille »
+│   ├── /resultat             Note en %, questions à revoir, nouvel essai (3 au plus)
+│   ├── /corrige              Corrigé complet, après réussite ou après le 3e essai
+│   └── /bilan                L'étoile, la semaine, la récompense des parents si elle est atteinte
+├── /reglages                 Prénom, avatar, jours de séance, animations réduites
+└── /reglages/famille         Inviter un adulte et choisir son niveau d'accès, voir les invitations
 
-Parent
-├── /famille                  Tableau de bord : trajectoire, semaine, où ça bloque, « pas compris »
-├── /famille/recompenses      Prévoir une récompense, marquer une récompense donnée
-├── /famille/eleve/:id        Le programme complet par matière, chaque essai et ses réponses
-└── /famille/invites          Inviter un proche en lecture seule
-
-Invité (lecture seule)
-└── /suivi/:eleve             Série, étoiles et séances de la semaine, sans les réponses
+Adulte qui suit un élève      un seul espace famille ; il montre, pour chaque élève, ce que le niveau d'accès permet
+├── /famille                  Les deux niveaux : semaine, série, séances de la semaine, chapitres commencés et leurs étoiles
+│                             Suivi complet en plus : trajectoire, où ça bloque, « pas compris », récompense, dernières séances
+├── /famille/eleve/:id/chapitre/:code   Les deux niveaux : cours, feuilles et corrigés d'un chapitre commencé
+├── /famille/eleve/:id        Suivi complet : le programme complet par matière, chaque essai et ses réponses
+├── /famille/recompenses      Suivi complet : prévoir une récompense, marquer une récompense donnée
+└── /famille/invites          Suivi complet : inviter un adulte, changer un niveau d'accès
 
 Tous les comptes
 └── /compte                   E-mail, déconnexion, suppression du compte
@@ -84,7 +83,7 @@ Tous les comptes
 | Inscription | Prénom, e-mail, programme (3ème, 2026-2027), e-mail d'un parent (toujours demandé, pour le prévenir) | Recevoir mon lien |
 | Connexion | E-mail. Après envoi : « regarde ta boîte mail », champ pour le code à 6 chiffres, renvoyer le lien | Recevoir mon lien, puis Me connecter |
 | Arrivée par le lien | « C'est bon, tu es connecté », ou lien expiré, ou lien déjà utilisé (avec « Recevoir un nouveau lien ») | Continuer |
-| Invitation | « Léo t'invite à suivre ses révisions », ce que le rôle permet de voir (parent ou proche) | Accepter l'invitation |
+| Invitation | « Léo t'invite à suivre ses révisions », le niveau d'accès et ce qu'il permet de voir | Accepter l'invitation |
 
 ### Élève
 
@@ -95,13 +94,13 @@ Tous les comptes
 | Choisir une matière | Les matières. En choisir une : le site propose le prochain chapitre de cette matière ; les autres chapitres de la matière sont repliés sous « Un autre chapitre » | Lancer la séance |
 | Séance, cours | La fiche de cours sur papier clair. Sur chaque encadré, un bouton « Explique-moi comme si j'avais 5 ans » : l'explication, écrite à l'avance dans la fiche, s'ouvre sous l'encadré (« Dit autrement », puis « Encore plus simple »), avec « J'ai compris » ou « Toujours pas compris », qui prévient le parent | J'ai lu, à la feuille |
 | Séance, feuille | La feuille avec les champs de réponse, le compteur « 7 réponses sur 9 ». En maths, les champs qui attendent une expression s'ouvrent avec un clavier de maths à l'écran (x², √, fractions), et une zone de calcul a une ligne par étape : essai sur M05 | Valider ma feuille (actif quand tout est rempli) |
-| Séance, résultat | La feuille avec « juste » ou « à revoir » sur chaque question et un indice, la note en %, la jauge avec le seuil de 80 %, l'essai en cours sur 3 | Reprendre les questions à revoir, ou Voir le corrigé |
+| Séance, résultat | La feuille avec « juste » ou « à revoir » sur chaque question et un indice (et « Je pense que ma réponse est juste », qui signale la question), la note en %, la jauge avec le seuil de 80 %, l'essai en cours sur 3 | Reprendre les questions à revoir, ou Voir le corrigé |
 | Séance, corrigé | Le corrigé complet de la feuille | Terminer la séance |
 | Séance, bilan | L'étoile qui s'allume (« Feuille réussie : 2e étoile ») ou celle qui attend (« Séance terminée »), la récompense des parents si cette séance l'atteint, la semaine, la série, la prochaine étape du chapitre | Voir ma deuxième séance, ou Retour à l'accueil |
 | Mes chapitres | Les chapitres commencés : code, titre, étoiles, prochaine étape (« Feuille 2, dans 2 jours », « Maîtrisé »). Rien sur les chapitres pas encore commencés | Ouvrir un chapitre |
 | Chapitre | Les 3 étoiles et leurs dates, les essais, les PDF à imprimer | Travailler ce chapitre |
-| Réglages | Prénom, avatar, jours de séance, sons, animations réduites | Enregistrer |
-| Ma famille | Les parents et proches invités, les invitations en attente | Inviter |
+| Réglages | Prénom, avatar, jours de séance, animations réduites | Enregistrer |
+| Ma famille | Les adultes qui me suivent et leur niveau d'accès, les invitations en attente | Inviter, Changer le niveau |
 
 ### Parent
 
@@ -110,7 +109,8 @@ Tous les comptes
 | Famille | La **trajectoire** : chapitres commencés depuis l'inscription, réel et cible jusqu'au brevet, et la projection au rythme actuel. La semaine (séances faites et prévues), les séances depuis l'inscription, les étoiles, la série, la récompense à venir ou à donner, les chapitres où ça bloque (3 essais sans réussir), les points « pas compris » signalés, les dernières séances | Voir le détail |
 | Récompenses | Les récompenses à venir (libellé, dans combien de séances) et celles atteintes, à donner | Prévoir une récompense, Marquer comme donnée |
 | Élève | Le programme complet, matière par matière : chaque chapitre (pas commencé, en cours, 1 à 3 étoiles), chaque essai, les réponses données et la correction (règle ou IA) | aucune |
-| Invités | Les proches invités, les invitations en attente | Inviter |
+| Invités | Les adultes qui suivent l'élève et leur niveau, les invitations en attente (suivi complet seulement) | Inviter, Changer le niveau |
+| Chapitre, côté adulte | Pour un chapitre commencé par l'élève : la fiche de cours à l'écran et en PDF, les feuilles vierges en PDF, le corrigé des feuilles qu'il a faites (« s'affichera quand Léo l'aura faite » sinon). Pour les deux niveaux | Imprimer |
 
 ## Le parcours d'une séance
 
@@ -172,11 +172,16 @@ Aujourd'hui ── Lancer la séance          (séance du jour, autre matière o
 
 ## Comptes
 
-- **C'est l'élève qui s'inscrit**, avec son adresse e-mail et **celle d'un parent**, toujours demandée (on ne demande pas l'âge). Le compte de l'élève s'ouvre tout de suite. Le parent reçoit un e-mail : il confirme son accord et peut suivre, ou demande la suppression du compte. L'élève n'est jamais bloqué en attendant. Avant 15 ans, la loi demande l'accord d'un parent : ce fonctionnement (accès immédiat, parent prévenu) est à faire valider juridiquement. L'élève peut ensuite inviter un autre parent ou un proche depuis ses réglages.
+- **C'est l'élève qui s'inscrit**, avec son adresse e-mail et **celle d'un parent**, toujours demandée (on ne demande pas l'âge). Le compte de l'élève s'ouvre tout de suite. Le parent reçoit un e-mail : il confirme son accord et peut suivre, ou demande la suppression du compte. L'élève n'est jamais bloqué en attendant. Avant 15 ans, la loi demande l'accord d'un parent : ce fonctionnement (accès immédiat, parent prévenu) est à faire valider juridiquement. L'élève peut ensuite inviter d'autres adultes depuis ses réglages.
 - **Personne n'a de mot de passe.** Sur `/connexion`, on donne son e-mail et on reçoit un lien de connexion (« lien magique »). Le lien ne sert qu'une fois et expire au bout de 15 minutes. Il ouvre une session longue sur l'appareil. Le mail contient aussi un **code à 6 chiffres**, pour le cas où le mail est lu sur le téléphone et la séance faite sur l'ordinateur.
 - Pas de QR code : n'importe qui pourrait le scanner et entrer dans le compte de l'élève.
-- Un **parent** invité voit tout le suivi (trajectoire, séances, réponses, corrections) et prévoit les récompenses. Il peut suivre plusieurs élèves (chacun l'a invité).
-- Un **proche** (grand-parent, tuteur), invité par l'élève ou par un parent, ne voit que `/suivi`.
+- **Un adulte qui suit un élève a un niveau d'accès**, choisi à l'invitation, et non un lien de parenté. Un élève peut en inviter autant qu'il veut.
+  - **Suivi complet** : tout, comme un parent : réponses, notes, « pas compris », trajectoire, récompenses. Il peut inviter d'autres adultes et changer leur niveau.
+  - **Encouragement** : la semaine, la série, les séances de la semaine, les chapitres commencés et leurs étoiles.
+  - **Les deux niveaux** lisent les cours, impriment les feuilles et voient le corrigé d'une feuille une fois que l'élève l'a faite. Une grand-mère impliquée peut aussi recevoir le suivi complet.
+- **Le parent donné à l'inscription** est le seul à donner l'accord légal. Il est toujours en suivi complet, et l'élève ne peut ni le retirer ni changer son niveau.
+- **Qui invite** : l'élève, ou un adulte en suivi complet. Les mêmes peuvent changer un niveau.
+- Un même adulte peut suivre plusieurs élèves, avec un niveau différent pour chacun.
 
 ## Correspondance avec le code
 
@@ -189,7 +194,8 @@ Le projet suit le squelette igo `fullstack` à la racine du dépôt ([api/](../.
 | `seances` | aujourd'hui, choisir une matière, séance | `GET /api/aujourdhui`, `POST /api/seances` (chapitre facultatif), `PATCH /api/seances/:id` |
 | `essais` | feuille, résultat, corrigé | `POST /api/essais` (valider une feuille), `GET /api/essais/:id`, `GET /api/essais/:id/corrige` |
 | `progression` | semaine, mes chapitres, chapitre, série | `GET /api/semaine`, `GET /api/chapitres`, `GET /api/chapitres/:code/progression`, `GET /api/serie` |
-| `famille` | espace parent, récompenses, invité | `GET /api/famille`, `GET /api/eleves/:id/trajectoire`, `GET /api/eleves/:id/recompenses`, `POST /api/eleves/:id/recompenses`, `PATCH /api/recompenses/:id`, `DELETE /api/recompenses/:id`, `GET /api/eleves/:id/suivi` |
+| `signalements` | lien « Signaler une erreur » au pied des fiches (US-38) | `POST /api/signalements` (chapitre, fiche, question facultative, message) : un e-mail à contact@nitroz.fr, rien en base |
+| `famille` | espace famille, récompenses, chapitres côté adulte | `GET /api/famille`, `GET /api/eleves/:id/trajectoire`, `GET /api/eleves/:id/recompenses`, `POST /api/eleves/:id/recompenses`, `PATCH /api/recompenses/:id`, `DELETE /api/recompenses/:id`, `GET /api/eleves/:id/chapitres/:code`, `PATCH /api/suivis/:id` (changer un niveau) |
 
 Les chemins seront traduits en anglais au début du développement, avec le reste du code (voir le [modèle de données](../03-specs/modele-de-donnees.md)).
 
@@ -206,7 +212,7 @@ Les fiches restent écrites en Markdown dans `chapitres/<parcours>/`. Il n'y a p
 - **Rythme réglé par le parent** (jours de révision, jours qu'on peut manquer) : retiré de la première version.
 - **Contestations** : « Je ne suis pas d'accord » sur une correction, tranché par le parent. Retiré de la première version.
 - **Sujet de fin de matière** : un sujet type brevet quand une matière est maîtrisée.
-- **Squad et salle d'étude** : l'élève les a aimées, mais elles vont contre le principe « pas de social ». À rediscuter une fois le parcours de base en place.
+- **Mascotte, badges et succès, squad** : validés le 27/11 pour une prochaine version, décrits dans la section « Plus tard » du [backlog](../03-specs/backlog.md). La squad montre l'effort des amis sans notes, sans texte libre ni classement.
 - **Échauffement** (2 ou 3 questions faciles en début de séance) et **homophones express** : aimés, à placer dans la séance ou dans une page « Entraînement ».
 
 ## Écarté

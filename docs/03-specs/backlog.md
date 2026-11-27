@@ -2,7 +2,7 @@
 
 Version du 24/11/2026, à relire. Il découle du [plan du site](../01-cadrage/plan-du-site.md), de la [maquette](../02-maquettes/index.html), du [modèle de données](modele-de-donnees.md) et des [consignes de rédaction](../../chapitres/README.md).
 
-Le backlog suit l'histoire d'un élève. Il découvre Nitroz, s'inscrit, fait sa première séance et gagne sa première étoile : c'est le **scénario nominal** (US-01 à US-11), à livrer en premier, de bout en bout. Puis il revient, deux séances par jour, garde sa série, se fait aider (US-12 à US-24). Sa famille le suit, prévoit une récompense et voit sa trajectoire (US-25 à US-34). Enfin, ce qui inspire confiance avant l'ouverture (US-35).
+Le backlog suit l'histoire d'un élève. Il découvre Nitroz, s'inscrit, fait sa première séance et gagne sa première étoile : c'est le **scénario nominal** (US-01 à US-11), à livrer en premier, de bout en bout. Puis il revient, deux séances par jour, garde sa série, se fait aider (US-12 à US-24, US-39). Sa famille le suit, chacun selon son niveau d'accès : elle lit ses cours, prévoit une récompense, voit sa trajectoire (US-25 à US-34, US-36). Enfin, ce qui inspire confiance avant l'ouverture (US-35, US-37, US-38).
 
 Chaque user story a un descriptif, ses critères d'acceptation et ses références (la page de la maquette, les tables du modèle). Ce qui n'est pas une user story est en fin de document : les règles valables pour toutes les US, les tâches techniques et les chantiers de contenu.
 
@@ -273,17 +273,19 @@ Livrée le 27/11/2026.
 
 Références : `#/chapitre/:code` ; `study_sessions` (`origin = chosen`) ; `GET /api/chapters/:code`, `GET /api/tracks/:track/chapters/:code/pdf/:name`.
 
-### US-18 · Relire un cours hors séance
+### US-18 · Relire un cours hors séance ✅
 
-En cours le 27/11/2026 : la fiche, « Travailler ce chapitre » et le PDF sont faits (`#/chapitre/:code/cours`). Restent les explications « 5 ans », avec US-20.
+Livrée le 27/11/2026.
 
 **En tant qu'**élève, **je veux** relire une fiche de cours quand je veux, **afin de** réviser sans lancer de séance.
 
 - La fiche complète, avec les explications « 5 ans » (US-20), « Travailler ce chapitre » et le PDF de la fiche.
 
-Références : `#/chapitre/:code/cours`.
+Références : `#/chapitre/:code/cours` ; `GET /api/chapters/:code/lesson`.
 
-### US-19 · Choisir une autre matière, ou un autre chapitre
+### US-19 · Choisir une autre matière, ou un autre chapitre ✅
+
+Livrée le 27/11/2026. Le prochain chapitre d'une matière suit la maquette : celui dont l'étape vient le plus tôt, sinon le premier pas commencé.
 
 **En tant qu'**élève qui se sent en retard dans une matière, **je veux** prendre une autre matière que celle proposée, **afin de** rattraper ce retard.
 
@@ -292,9 +294,11 @@ Références : `#/chapitre/:code/cours`.
 - En choisir une : le prochain chapitre de cette matière (ce qui est dû d'abord, sinon le suivant dans l'ordre), avec « Lancer la séance ».
 - Les autres chapitres de la matière sont repliés sous « Un autre chapitre de… » : rien n'est verrouillé, mais la liste ne s'affiche que si on la demande.
 
-Références : `#/aujourdhui/matieres` ; `study_sessions` (`origin = subject`).
+Références : `#/aujourdhui/matieres` ; `study_sessions` (`origin = subject`) ; `GET /api/today/subjects`.
 
-### US-20 · Me faire réexpliquer un encadré
+### US-20 · Me faire réexpliquer un encadré ✅
+
+Livrée le 27/11/2026. Les explications s'écrivent dans un bloc `::: explication` après l'encadré, avec `[plus simple]` pour le second niveau (consignes de rédaction, décision du 27/11/2026). Seul M01 en a pour l'instant.
 
 **En tant qu'**élève qui ne comprend pas un encadré du cours, **je veux** qu'on me le réexplique avec des mots simples, **afin de** débloquer la notion.
 
@@ -307,7 +311,9 @@ Critères :
 
 Références : fiches de cours, `#/seance/cours`, `#/chapitre/:code/cours`.
 
-### US-21 · Dire que je n'ai toujours pas compris
+### US-21 · Dire que je n'ai toujours pas compris ✅
+
+Livrée le 27/11/2026.
 
 **En tant qu'**élève, **je veux** pouvoir dire qu'un point reste flou même après l'explication, **afin que** mon parent le reprenne avec moi.
 
@@ -316,7 +322,9 @@ Références : fiches de cours, `#/seance/cours`, `#/chapitre/:code/cours`.
 
 Références : `confusions`.
 
-### US-22 · Rédiger une réponse, corrigée par l'IA
+### US-22 · Rédiger une réponse, corrigée par l'IA ✅
+
+Livrée le 27/11/2026. gpt-oss-20b sur OVH AI Endpoints, choisi après comparaison des modèles sur des réponses d’élèves (Mistral trop sévère sur les réponses courtes), configuré par `AI_API_URL`, `AI_API_KEY` et `AI_MODEL` dans `api/.env` ; sans eux, rédactions et calculs restent hors note et le résultat le dit. Seules les feuilles qui ont leurs réponses attendues passent par l'IA (M01 pour l'instant). Les zones de calcul sont corrigées comme les rédactions.
 
 **En tant qu'**élève, **je veux** que mes réponses rédigées soient corrigées aussi, **afin d'**avoir une note complète sans attendre un adulte.
 
@@ -330,7 +338,7 @@ Références : `answers` (`graded_by = ai`, `ai_feedback`).
 
 Livrée le 24/11/2026.
 
-**En tant qu'**élève (ou parent, ou proche) sur un nouvel appareil, **je veux** me reconnecter avec mon adresse e-mail, **afin de** retrouver mon espace.
+**En tant qu'**élève (ou adulte qui le suit) sur un nouvel appareil, **je veux** me reconnecter avec mon adresse e-mail, **afin de** retrouver mon espace.
 
 - « Se connecter » depuis l'accueil : l'e-mail, puis le lien ou le code (comme US-03).
 - Lien expiré ou déjà utilisé : une page l'explique et propose d'en recevoir un nouveau.
@@ -342,11 +350,13 @@ Critères :
 
 Références : `#/connexion`, `#/connexion/lien/:jeton` ; `POST /api/accounts/login-links`.
 
-### US-24 · Mes réglages et mon compte
+### US-24 · Mes réglages et mon compte ✅
 
-**En tant qu'**élève, **je veux** modifier mon prénom, mon avatar, mes jours de révision, les sons et les animations, **afin d'**adapter le site à moi.
+Livrée le 27/11/2026. Le changement d'adresse passe par un lien valable 24 heures, qui connecte. La suppression se confirme par un second clic. Le réglage « Sons » est retiré le 27/11 : le site ne joue aucun son. « Ma famille » (inviter) viendra avec US-32.
 
-- Réglages : prénom, avatar, jours de révision (pris en compte à partir du jour même), sons, animations réduites. « Enregistrer ».
+**En tant qu'**élève, **je veux** modifier mon prénom, mon avatar, mes jours de révision et les animations, **afin d'**adapter le site à moi.
+
+- Réglages : prénom, avatar, jours de révision (pris en compte à partir du jour même), animations réduites. « Enregistrer ».
 - Compte (pour tous les rôles) : changer d'adresse (un lien de confirmation part vers la nouvelle), se déconnecter, supprimer son compte (avec confirmation, et ce qui sera effacé).
 
 Critères :
@@ -355,9 +365,60 @@ Critères :
 
 Références : `#/reglages`, `#/compte` ; `users` (`avatar`), `study_schedules`.
 
+### US-39 · Savoir où j'en suis dans la séance, et revenir à la fiche
+
+Ajoutée le 27/11/2026. Reprend la navigation de la séance livrée avec US-06 à US-10 : une seule URL, `/seance`, pour toutes les étapes, et aucun moyen de revenir à la fiche, alors que l'indice d'une question à revoir dit « Relis l'encadré « Méthode » de la fiche ».
+
+**En tant qu'**élève en pleine séance, **je veux** que chaque étape ait son adresse et pouvoir rouvrir la fiche quand j'en ai besoin, **afin de** ne pas me perdre ni rester bloqué sur une question.
+
+**Une URL par étape, sous le chapitre**
+
+```
+/chapitre/M05/seance/cours         la fiche de cours (nouveau chapitre)
+/chapitre/M05/seance/rappel        les « À retenir » (refaire, révision)
+/chapitre/M05/seance/feuille-1     la feuille, avec son numéro (feuille-1 ou feuille-2)
+/chapitre/M05/seance/resultat      le résultat du dernier essai validé
+/chapitre/M05/seance/corrige
+/chapitre/M05/seance/bilan         le bilan de la dernière séance terminée sur ce chapitre
+```
+
+- L'URL dit le chapitre, l'étape et la feuille. `/chapitre/M05/cours` (relire hors séance, US-18) et `/chapitre/M05/seance/cours` (dans la séance) restent deux pages distinctes.
+- Le serveur reste maître de l'étape (`study_sessions.step`) : l'URL la montre, elle ne la décide pas.
+- Le titre de l'onglet dit l'étape et le chapitre : « Feuille 1 · M05 · Nitroz ».
+
+**Ce qui est accessible pendant la séance**
+- L'étape en cours.
+- La fiche de cours, ou le rappel, quand la séance en a un (nouveau chapitre, refaire, révision) : à tout moment, avant comme après la validation.
+- La fiche de cours, dans **toute** séance, dès qu'un résultat a des questions à revoir : un lien « Relire la fiche » sur le résultat et sur la feuille des essais 2 et 3. C'est ce que demande l'indice. La feuille 2 compte : elle se fait de mémoire au premier essai, c'est voulu, mais après un résultat à revoir on apprend de ses erreurs, fiche en main.
+- Le résultat du dernier essai validé, en lecture seule (le corrigé y renvoie déjà, US-10).
+- Le corrigé, une fois débloqué (réussite ou 3e essai), comme aujourd'hui.
+- Jamais la feuille d'un essai déjà validé : on ne change plus des réponses notées.
+
+**Revenir à la feuille**
+- La fiche ouverte depuis la feuille ou le résultat a une seule action principale : « Retour à ma feuille » (ou « Retour à mon résultat »), à la place de « J'ai lu, à la feuille ». Les réponses sont déjà enregistrées au fil de la saisie (US-07) : rien n'est perdu.
+
+**Les étapes en haut de l'écran**
+- Elles restent un fil de progression, pas des onglets. Une étape passée et accessible devient un lien (« ✓ Fiche de cours ») ; les autres restent du texte. L'étape en cours porte `aria-current="step"`.
+
+**Le bouton Retour du navigateur**
+- Chaque étape est une entrée de l'historique : Retour depuis la feuille ramène à la fiche, avant comme après la validation.
+- Une URL vers une étape non accessible (une feuille déjà validée, le corrigé avant l'heure, une feuille-2 dans une séance de feuille 1) redirige vers l'étape en cours, en remplaçant l'entrée d'historique : pas de boucle sur Retour.
+
+Critères :
+- Recharger la page à n'importe quelle étape réaffiche la même étape, avec les mêmes réponses.
+- Une URL de séance sur un autre chapitre que celui de la séance en cours mène à la séance en cours. Sans séance en cours, elle mène à `/chapitre/:code` ; le bilan, lui, reste accessible après la fin de la séance.
+- Le corrigé n'est toujours pas envoyé avant l'heure (US-10) : l'URL du corrigé avant l'heure redirige, sans appel qui le renverrait.
+- Les anciennes URL `/seance` et `/seance/bilan/:id` redirigent vers les nouvelles (favoris, onglets restés ouverts).
+- « Reprendre ma séance » (Aujourd'hui, Mes chapitres, Chapitre) mène directement à l'URL de l'étape en cours.
+- Le parcours E2E d'une séance passe par ces URL, Retour compris.
+
+Références : `#/chapitre/:code/seance/:etape` (la maquette utilise encore `#/seance/:etape`, à aligner) ; `study_sessions` (`step`) ; l'API ne change pas, sauf pour retrouver le bilan de la dernière séance terminée sur un chapitre.
+
 ## La famille suit
 
-### US-25 · Être prévenu et donner mon accord
+### US-25 · Être prévenu et donner mon accord ✅
+
+Livrée le 27/11/2026, avec les niveaux d'accès du 27/11 : le compte créé a le rôle `follower`, le parent prévenu est en suivi complet. Chaque relance porte un nouveau lien, qui remplace le précédent. Les relances partent d'une tâche horaire dans le processus de l'API. Le critère juridique reste à valider avant l'ouverture.
 
 **En tant que** parent dont l'enfant vient de s'inscrire, **je veux** être prévenu et pouvoir donner mon accord, **afin de** savoir ce qu'il utilise.
 
@@ -371,7 +432,9 @@ Critères :
 
 Références : `#/invitation/accord` ; `users.parent_consent_at`, `followers.consent`.
 
-### US-26 · Voir où en est mon enfant
+### US-26 · Voir où en est mon enfant ✅
+
+Livrée le 27/11/2026. Un adulte en encouragement ne voit que la semaine, la série, les chapitres commencés et les étoiles. « Marquer comme donnée » (récompenses) viendra avec US-30, « Voir le détail » avec US-31.
 
 **En tant que** parent, **je veux** voir d'un coup d'œil où en est mon enfant, **afin de** l'accompagner sans être sur son dos.
 
@@ -384,7 +447,9 @@ Références : `#/invitation/accord` ; `users.parent_consent_at`, `followers.con
 
 Références : `#/famille` ; `confusions` (`seen_by_parent_at`), `rewards`.
 
-### US-27 · Suivre la trajectoire jusqu'au brevet
+### US-27 · Suivre la trajectoire jusqu'au brevet ✅
+
+Livrée le 27/11/2026. Cible : tout le programme du parcours, à rythme régulier de l'inscription à la première épreuve (`date-examen` dans `parcours.md`, 24/06/2027). C'est la règle de la maquette, en attendant que « À trancher » du plan du site soit tranché. Un chapitre compte comme commencé au lancement de sa première séance.
 
 **En tant que** parent, **je veux** voir si le rythme actuel suffit pour couvrir le programme d'ici le brevet, **afin d'**en parler à temps, sans le montrer à mon enfant.
 
@@ -399,7 +464,9 @@ Critères :
 
 Références : `#/famille` ; calculée depuis `study_sessions`, `study_schedules` et la date de l'examen du parcours.
 
-### US-28 · Prévoir une récompense
+### US-28 · Prévoir une récompense ✅
+
+Livrée le 27/11/2026. Une récompense atteinte ne peut plus être retirée.
 
 **En tant que** parent, **je veux** prévoir une vraie récompense au bout d'un nombre de séances, **afin de** motiver mon enfant avec quelque chose qui compte pour lui.
 
@@ -408,11 +475,13 @@ Références : `#/famille` ; calculée depuis `study_sessions`, `study_schedules
 - Une récompense à venir peut être retirée.
 
 Critères :
-- Seul un parent prévoit des récompenses ; un proche ne les voit pas.
+- Seul un adulte en suivi complet prévoit des récompenses ; en encouragement, on ne les voit pas.
 
 Références : `#/famille/recompenses` ; `rewards`.
 
-### US-29 · Voir la récompense arriver et l'atteindre
+### US-29 · Voir la récompense arriver et l'atteindre ✅
+
+Livrée le 27/11/2026.
 
 **En tant qu'**élève, **je veux** voir la récompense prévue par mes parents et combien de séances il me reste, **afin d'**avoir un but concret.
 
@@ -425,7 +494,9 @@ Critères :
 
 Références : `#/aujourdhui`, `#/seance/bilan` ; `rewards` (`reached_at`).
 
-### US-30 · Donner une récompense atteinte
+### US-30 · Donner une récompense atteinte ✅
+
+Livrée le 27/11/2026. L'e-mail ne part qu'aux adultes en suivi complet.
 
 **En tant que** parent, **je veux** être prévenu quand mon enfant atteint une récompense et noter que je l'ai donnée, **afin de** tenir parole.
 
@@ -434,7 +505,9 @@ Références : `#/aujourdhui`, `#/seance/bilan` ; `rewards` (`reached_at`).
 
 Références : `#/famille/recompenses` ; `rewards` (`given_at`).
 
-### US-31 · Voir le détail des essais
+### US-31 · Voir le détail des essais ✅
+
+Livrée le 27/11/2026.
 
 **En tant que** parent, **je veux** voir le programme complet, chaque chapitre, chaque essai et chaque réponse, **afin de** savoir précisément ce qui coince.
 
@@ -443,54 +516,169 @@ Références : `#/famille/recompenses` ; `rewards` (`given_at`).
 
 Références : `#/famille/eleve/:id` ; `answers`.
 
-### US-32 · Inviter un parent ou un proche
+### US-32 · Inviter un adulte et choisir ce qu'il voit ✅
 
-**En tant qu'**élève, **je veux** inviter un autre parent ou un proche, **afin qu'**ils suivent mes progrès.
+Livrée le 27/11/2026. Retirer quelqu'un le passe en `removed` : il peut être réinvité.
 
-- « Ma famille » : l'e-mail et le rôle (parent ou proche), avec ce que chacun verra.
-- La liste des personnes qui me suivent : « invitation envoyée », « Renvoyer », « Annuler », « Retirer ».
-- Un parent peut lui aussi inviter un proche, depuis « Invités ».
+**En tant qu'**élève, **je veux** inviter un parent, un grand-parent ou un autre adulte, et choisir ce qu'il verra, **afin que** chacun m'aide à sa façon.
+
+- « Ma famille » : l'e-mail et le niveau d'accès, avec ce que chacun permet de voir (US-36) :
+  - « Suivi complet » : tout, comme un parent ;
+  - « Encouragement » : ma série, ma semaine, mes chapitres et leurs étoiles, les cours, les feuilles et les corrigés.
+- La liste des adultes qui me suivent, avec leur niveau : « invitation envoyée », « Renvoyer », « Annuler », « Retirer », « Changer le niveau ».
+- Un adulte en suivi complet peut lui aussi inviter quelqu'un et changer un niveau, depuis « Invités ».
+- Autant d'adultes qu'on veut.
 
 Critères :
-- Une personne, un rôle : inviter comme proche une adresse qui a un compte parent est refusé, avec un message.
+- Le parent donné à l'inscription est toujours en suivi complet : on ne peut ni le retirer ni changer son niveau depuis « Ma famille ».
+- Une personne, un rôle : une adresse qui a un compte élève ne peut pas être invitée. Un même adulte peut suivre plusieurs élèves, avec un niveau différent pour chacun.
 
-Références : `#/reglages/famille`, `#/famille/invites` ; `followers`.
+Références : `#/reglages/famille`, `#/famille/invites` ; `followers` (`access`).
 
-### US-33 · Accepter une invitation
+### US-33 · Accepter une invitation ✅
 
-**En tant que** parent ou proche invité, **je veux** accepter l'invitation en un clic, **afin de** suivre l'élève.
+Livrée le 27/11/2026.
 
-- La page dit qui m'invite et ce que je verrai. « Accepter l'invitation » crée mon compte et me connecte.
+**En tant qu'**adulte invité, **je veux** accepter l'invitation en un clic, **afin de** suivre l'élève.
+
+- La page dit qui m'invite, mon niveau d'accès et ce que je verrai. « Accepter l'invitation » crée mon compte et me connecte.
 - Invitation expirée (7 jours) : la page l'explique.
 
 Références : `#/invitation/:jeton`.
 
-### US-34 · Suivre un élève en tant que proche
+### US-34 · Suivre un élève en encouragement ✅
 
-**En tant que** proche (grand-parent, tuteur), **je veux** voir la série et les progrès de l'élève, **afin de** l'encourager.
+Livrée le 27/11/2026.
 
-- La série, les étoiles, les séances de la semaine. Jamais les réponses, jamais les récompenses.
+**En tant qu'**adulte invité en encouragement (un grand-parent, un oncle), **je veux** voir où en est l'élève, **afin de** l'encourager.
 
-Références : `#/suivi/:eleve`.
+- Dans « Famille » : sa semaine (« 6 séances sur 10 »), sa série, ses séances de la semaine, ses chapitres commencés avec leurs étoiles. Chaque chapitre ouvre ses cours, feuilles et corrigés (US-36).
+- Jamais les réponses, les notes, les « pas compris », la trajectoire ni les récompenses.
+
+Références : `#/famille`.
+
+### US-36 · Lire les cours, les feuilles et les corrigés de l'élève que je suis ✅
+
+Livrée le 27/11/2026. Le corrigé en PDF est découpé par feuille (`8-corrige-1.pdf`, `9-corrige-2.pdf`) : chacun est proposé dès que sa feuille est faite.
+
+**En tant qu'**adulte qui suit un élève, quel que soit mon niveau, **je veux** lire ses cours, imprimer ses feuilles et voir les corrigés, **afin de** l'aider à réviser.
+
+- Pour chaque chapitre que l'élève a commencé : la fiche de cours à l'écran et en PDF, les feuilles d'exercices vierges en PDF.
+- Le corrigé d'une feuille, à l'écran et en PDF, une fois que l'élève a terminé une séance sur cette feuille. Avant : « Le corrigé de la feuille 2 s'affichera quand Léo l'aura faite. »
+- Rien sur les chapitres que l'élève n'a pas commencés.
+- **Ce que chaque niveau voit en plus :**
+
+| | Encouragement | Suivi complet |
+|---|---|---|
+| Semaine, série, séances de la semaine | oui | oui |
+| Chapitres commencés et leurs étoiles | oui | oui |
+| Cours, feuilles, corrigés des feuilles faites | oui | oui |
+| Notes et réponses (US-31) | non | oui |
+| « Pas compris », « Où ça bloque » (US-26) | non | oui |
+| Trajectoire (US-27) | non | oui |
+| Récompenses (US-28 à US-30) | non | oui |
+| Inviter, changer un niveau (US-32) | non | oui |
+| Accord à l'inscription (US-25) | non | le parent donné à l'inscription seulement |
+
+Critères :
+- Le corrigé d'une feuille que l'élève n'a pas terminée n'est jamais envoyé au navigateur d'un adulte, ni en PDF.
+- Changer le niveau d'un adulte change ce qu'il voit dès sa page suivante.
+
+Références : `#/famille/eleve/:id/chapitre/:code` ; `followers` (`access`), `study_sessions`.
 
 ## Avant l'ouverture
 
-### US-35 · Savoir qui édite le site et ce qu'il fait de mes données
+### US-35 · Savoir qui édite le site et ce qu'il fait de mes données ✅
+
+Livrée le 27/11/2026. Les mentions légales ne nomment que l'hébergeur (décidé le 27/11/2026).
 
 **En tant que** visiteur ou parent, **je veux** savoir qui édite le site et ce qu'il fait des données, **afin de** lui faire confiance.
 
 - Mentions légales.
 - « Tes données » : ce qu'on garde, qui le voit, la correction par IA, l'accord du parent, la durée de conservation, les droits.
 - Page introuvable, avec un retour à l'accueil.
-- Fixés : correction par un modèle Mistral hébergé chez OVH, suppression après 6 mois sans connexion, contact : contact@nitroz.fr, hébergement chez Hetzner, en Allemagne. À compléter : éditeur, directeur de la publication.
+- Fixés : correction par un modèle open source hébergé chez OVH, suppression après 6 mois sans connexion, contact : contact@nitroz.fr, hébergement chez Hetzner, en Allemagne.
+- **Repris le 27/11/2026** : les mentions légales disent que les fiches sont écrites avec une IA et relues, comme « Tes données » le dit déjà de la correction. La section « Contenus » devient :
+  > Les fiches de cours et d'exercices sont rédigées avec l'aide d'une intelligence artificielle, puis relues une à une avant d'être publiées. Elles suivent les programmes du cycle 4 de l'Éducation nationale. Une erreur, une question ? Écrivez-nous à contact@nitroz.fr.
+
+  La relecture est une étape des [consignes de rédaction](../../chapitres/README.md) (« Avant de dire qu'un chapitre est fini ») : la phrase n'est vraie que si aucun chapitre n'est publié sans elle.
 
 Références : `#/mentions-legales`, `#/confidentialite`.
+
+### US-37 · Ne garder que les comptes et les données qui servent ✅
+
+Livrée le 27/11/2026 (`api/app/features/accounts/retention.service.ts`). La date de suppression annoncée recule si la tâche a pris du retard : jamais moins de 30 jours après le premier e-mail, ni de 7 jours après le rappel. Les adultes reçoivent l'avertissement sans lien, puisque c'est l'élève qui doit revenir. L'accord du parent prévenu n'est pas purgé : il reste attaché à l'élève. Un adulte qui ne suit plus aucun élève est supprimé, que l'élève ait été supprimé ou l'ait retiré.
+
+**En tant que** famille qui a confié des données à Nitroz, **je veux** que les comptes abandonnés et les liens périmés soient effacés tout seuls, après un avertissement, **afin que** la promesse de « Tes données » soit tenue sans que personne n'ait à y penser.
+
+Une tâche tourne toutes les heures dans le processus de l'API, comme les relances du parent (`api/app/jobs.ts`). Règles validées le 27/11/2026.
+
+**Ce qui compte comme activité**
+- La dernière **visite**, pas la dernière connexion par lien : une session dure des mois, et un élève qui révise tous les jours sans se reconnecter serait sinon supprimé. Chaque requête authentifiée met à jour `users.last_seen_at`, au plus une fois par jour.
+- « Tes données » dit alors « sans venir sur le site pendant 6 mois », au lieu de « sans connexion ».
+
+**Un compte élève inactif**
+- 6 mois sans visite : le compte est supprimé, avec tout ce qui le concerne (voir « Suppression et conservation » dans le modèle de données).
+- Avertissement : un e-mail 30 jours avant, puis un rappel 7 jours avant, à l'élève et en copie aux adultes en suivi complet. « Le compte de Léo sera supprimé le 12 juin, faute de visite depuis 5 mois. Pour le garder, il suffit de revenir sur Nitroz. » Avec un lien de connexion.
+- Une visite après l'avertissement annule tout. Un nouvel avertissement repart de zéro.
+
+**Un compte élève jamais activé**
+- Un élève qui ne s'est jamais connecté après l'inscription (lien jamais cliqué) : le compte est supprimé au bout de 30 jours, sans autre e-mail. L'accord du parent en attente disparaît avec lui.
+
+**Un compte adulte**
+- Un adulte n'est pas supprimé pour inactivité tant qu'il suit au moins un élève : un parent qui ne vient pas mais reçoit les e-mails, c'est normal.
+- Quand le dernier élève qu'il suit est supprimé, son compte l'est aussi, sans e-mail de plus.
+
+**Ce qu'on purge aussi**
+- Les liens de connexion (`login_links`) expirés depuis plus de 24 heures.
+- Les changements d'adresse (`email_changes`) expirés depuis plus de 24 heures.
+- Les invitations expirées et jamais acceptées, 30 jours après leur expiration. Le lien d'une invitation purgée mène à la même page que celui d'une invitation expirée.
+
+**Hors de cette US**
+- La suppression demandée par l'élève depuis « Mon compte » (US-24). Si elle devient différée pour qu'il puisse se raviser (question en cours), c'est la même tâche qui l'exécutera à l'échéance.
+- Les sauvegardes du serveur gardent les données supprimées jusqu'à leur rotation. Leur durée est à annoncer dans « Tes données ».
+
+Critères :
+- Un élève qui vient tous les jours sans jamais se reconnecter n'est jamais averti ni supprimé.
+- Aucune suppression sans les deux e-mails d'avertissement, sauf pour un compte jamais activé.
+- La tâche peut tourner deux fois de suite sans effet de plus : ni double e-mail, ni erreur.
+
+Références : `#/confidentialite` ; `users` (`last_seen_at`, `deletion_warned_at`), `login_links`, `email_changes`, `followers`.
+
+### US-38 · Signaler une erreur dans une fiche
+
+Ajoutée le 27/11/2026.
+
+**En tant qu'**élève ou adulte qui le suit, **je veux** signaler une erreur dans une fiche là où je la vois, **afin qu'**elle soit corrigée sans que j'aie à chercher à qui écrire.
+
+Les fiches sont écrites avec une IA puis relues (US-35) : une erreur peut passer, et c'est l'élève qui la verra en premier. Le signalement doit lui coûter moins qu'abandonner la question.
+
+**Où**
+- Un lien discret « Signaler une erreur » au pied de chaque fiche lue à l'écran : la fiche de cours, la feuille, le résultat, le corrigé, en séance comme hors séance (US-17, US-18) et côté adulte (US-36). Jamais un bouton principal.
+- Sur le résultat, chaque question « à revoir » a aussi son lien : « Je pense que ma réponse est juste ». C'est le cas le plus fréquent, une réponse juste écrite autrement que prévu (une expression, une unité).
+
+**Comment**
+- Une petite fenêtre sur la page, pas un e-mail à écrire : un lien `mailto:` ne mène nulle part sur un ordinateur sans logiciel de messagerie, ce qui est le cas d'une bonne partie des familles. Une zone de texte, facultative (« Qu'est-ce qui ne va pas ? »), et « Envoyer ». On ne quitte pas la feuille.
+- Confirmation : « Merci, c'est envoyé. On corrige la fiche si besoin. » (vouvoiement côté adulte).
+- Le serveur envoie un e-mail à contact@nitroz.fr avec tout ce qu'il faut pour corriger sans demander : le chapitre et la fiche (« M05 · Feuille 2 »), la question si le lien est celui d'une question, la réponse donnée et la réponse attendue (le serveur les a), le message, et l'adresse de la personne pour lui répondre.
+- Rien n'est gardé en base : le signalement vit dans la boîte contact@nitroz.fr. Pas de nouvelle table.
+
+**Ce que ça ne fait pas**
+- Ça ne change pas la note : une question signalée reste « à revoir ». Si l'erreur est confirmée, la fiche est corrigée pour la suite ; recalculer les essais passés n'est pas prévu.
+- Pas de suivi du signalement dans le site. Si on répond, c'est par e-mail.
+
+Critères :
+- Réservé aux personnes connectées. Au plus 10 signalements par personne et par jour ; au-delà, un message calme : « Tu as déjà envoyé beaucoup de signalements aujourd'hui, on les lit d'abord. »
+- La réponse attendue n'apparaît que dans l'e-mail, jamais dans le navigateur.
+- Le lien et la fenêtre sont accessibles au clavier, la fenêtre se ferme par Échap et rend le focus au lien.
+
+Références : `#/seance/cours`, `#/seance/feuille`, `#/seance/resultat`, `#/seance/corrige`, `#/chapitre/:code`, `#/famille/eleve/:id/chapitre/:code` ; envoi d'e-mail existant ; `POST /api/error-reports` (chapitre, fiche, question facultative, message).
 
 ## Règles valables pour toutes les US
 
 Une US n'est terminée que si elle respecte aussi ces règles :
 
-- **Le ton** : on tutoie l'élève, on décrit sans juger (« à revoir », jamais « faux »), aucune pression (pas de chrono, pas de compte à rebours, pas de date de fin).
+- **Le ton** : on tutoie l'élève et on vouvoie les adultes qui le suivent (décidé le 27/11/2026), on décrit sans juger (« à revoir », jamais « faux »), aucune pression (pas de chrono, pas de compte à rebours, pas de date de fin).
 - **Sobre, sans habillage de jeu** : on compte en séances et en étoiles. Pas de palier, de badge, de cadre, de coffre ni de niveau.
 - **Une seule action principale par écran**, en violet. L'or est réservé à ce qui est gagné : les étoiles, la récompense des parents atteinte.
 - **La prochaine marche, pas tout l'escalier** : l'élève ne voit jamais le programme de l'année ni ce qui lui reste. La vue d'ensemble est pour le parent.
@@ -507,14 +695,14 @@ Elles ne sont pas des US : elles servent les US citées et se planifient avec la
 | Tâche | Sert |
 |---|---|
 | Lire les fiches Markdown à la demande, les transformer et les garder en cache (catalogue, cours, feuilles, corrigés, questions, explications) | US-01, US-05 à US-10 |
-| Test qui vérifie toutes les fiches en CI (champ sans réponse attendue, identifiant en double, chapitre hors liste, Markdown invalide) | US-07, US-08 |
+| Test qui vérifie toutes les fiches en CI (champ sans réponse attendue, identifiant en double, chapitre hors liste, Markdown invalide) ✅ `api/test/features/tracks/ContentTest.ts`, le 27/11/2026 ; il vérifie aussi les cases sans ☑, les expressions illisibles, les marques non reconnues et la partie du corrigé de chaque feuille | US-07, US-08 |
 | Calcul de la progression d'un chapitre (étoiles, prochaine étape) et des deux séances du jour, selon la spec des règles métier | US-05, US-11, US-15 |
 | Calcul de la semaine (séances faites et prévues) et des récompenses atteintes | US-05, US-11, US-14, US-29 |
 | Calcul de la série et des jours qu'on peut manquer | US-11, US-13, US-26 |
 | Calcul de la trajectoire : réel, cible, projection | US-27 |
 | Envoi des e-mails (lien de connexion, accord du parent, relances, invitations, récompense atteinte, changement d'adresse) | US-02, US-03, US-23, US-25, US-30, US-32 |
 | Appel à l'IA pour corriger les rédactions | US-22 |
-| Purges planifiées : liens expirés, comptes inactifs (avec e-mail d'avertissement) | US-03, US-35 |
+| Purges planifiées : liens expirés, comptes inactifs (avec e-mail d'avertissement) | US-03, US-35, US-37 |
 
 ## Chantiers de contenu
 
@@ -522,14 +710,74 @@ Elles ne sont pas des US : elles servent les US citées et se planifient avec la
 
 | Chantier | Nécessaire pour |
 |---|---|
-| **Spec du format des réponses attendues** : la syntaxe dans la feuille et les règles de comparaison sont fixées (consignes de rédaction, 26/11/2026). Reste : rédactions (consigne pour l'IA), indices propres à une question, identifiants stables des questions et des encadrés, Les **expressions en maths** sont fixées le 27/11/2026 (consignes de rédaction, « Les expressions ») : `[...=$x^2+7x+12$]`, même écriture à l'ordre près ; `[...~$…$]`, toute écriture égale. La maquette essaie le clavier de maths sur M05 | US-07, US-08, US-22 |
+| **Spec du format des réponses attendues** : la syntaxe dans la feuille et les règles de comparaison sont fixées (consignes de rédaction, 26/11/2026). Reste : rédactions (consigne pour l'IA), indices propres à une question, identifiants stables des questions et des encadrés. Les **expressions en maths** sont fixées le 27/11/2026 (consignes de rédaction, « Les expressions ») : `[...=$x^2+7x+12$]`, même écriture à l'ordre près ; `[...~$…$]`, toute écriture égale. La maquette essaie le clavier de maths sur M05 | US-07, US-08, US-22 |
 | **Spec des règles métier**, avec exemples chiffrés : étoiles, séances du jour, semaine, récompenses, série, trajectoire et sa cible | US-05, US-11, US-13 à US-15, US-27 |
 | **Trancher la cible de la saison pilote** : 136 chapitres à trois séances font 408 séances ; à deux séances par jour, 5 jours par semaine, on en fait environ 300 d'ici le brevet | US-27 |
 | Écrire les réponses attendues des chapitres écrits, au format des [consignes de rédaction](../../chapitres/README.md) (`[...=17]`, `☑`) : M01 est fait, il reste 44 chapitres (88 feuilles) | US-08 |
 | Reprendre les feuilles pour l'écran : consignes impossibles à l'écran (12 feuilles), un exemple par exercice (55 feuilles), consignes de forme sur le bon exercice (P02) | US-07 |
-| Écrire les explications « 5 ans » des encadrés, en commençant par les maths et le français | US-20 |
+| Écrire les explications « 5 ans » des encadrés (`::: explication`, voir les consignes de rédaction), en commençant par les maths et le français : M01 est fait | US-20 |
+| **Relire les chapitres déjà cochés** : la relecture par l'éditeur est devenue une étape le 27/11/2026 (consignes de rédaction, « Avant de dire qu'un chapitre est fini ») ; les chapitres cochés avant cette date l'ont-ils eue ? Sinon, à faire avant l'ouverture | US-35 |
 | Écrire les 108 chapitres restants : maths 17, français 20, histoire 11, géographie 7, EMC 5, physique-chimie 16, SVT 17, technologie 15 | US-05, US-27 |
+
+## Plus tard
+
+Trois chantiers validés par l'utilisateur le 27/11/2026 pour une prochaine version. Ce sont des pistes à reprendre, pas des US : on ne les développe pas maintenant.
+
+### Plus tard · Une mascotte, compagnon de l'élève
+
+**Ce qu'elle fait** : elle apparaît à quelques moments clés, pas sur chaque écran.
+- Sur « Aujourd'hui », elle annonce la séance du jour.
+- Au bilan, elle félicite l'effort, même quand la feuille est à revoir.
+- Elle dit les phrases de la série (« Pas de séance hier : ta série continue »).
+- Elle porte « Explique-moi comme si j'avais 5 ans » : c'est elle qui réexplique l'encadré.
+
+**Règles** :
+- Elle ne culpabilise jamais : pas de mascotte triste ou malade quand l'élève ne révise pas. Elle rassure toujours, comme le veut le principe « on ne perd jamais rien ».
+- Elle peut incarner l'élan de Nitroz (turbo, flamme).
+
+**Pistes** :
+- Des accessoires gagnés au fil des séances : une façon douce de remettre un peu de jeu.
+- L'élève la nomme ou la dessine.
+
+**Fabrication** : un illustrateur dessine le personnage et 6 à 10 expressions. Les animations sont en SVG ou en Lottie et respectent le réglage « animations réduites ». Côté front, un composant avec plusieurs états et une bulle de texte.
+
+**Première piste (27/11/2026)** : un renard violet en sweat à capuche marqué d'un éclair, dont la queue est une flamme, en 8 expressions ([image](../01-cadrage/mascotte/piste-renard-2026-11-27.png)). Elle a été générée par une IA d'images : c'est une piste, pas le dessin final.
+- **À garder** : les couleurs du site, l'éclair et l'élan, un personnage identique d'une expression à l'autre, aucune expression triste. L'expression « à revoir » encourage, poing levé.
+- **À reprendre avec l'illustrateur** :
+  - l'éloigner du logo de Firefox (un renard à queue de flamme) et de Sonic (bleu, baskets, vitesse) : une traînée de vitesse plutôt qu'une queue en flamme, ou pas de baskets ;
+  - vérifier qu'il ne fait pas trop jeune pour des 14-15 ans (grosse tête, grands yeux) : l'élève tranche ;
+  - réserver l'or à ce qui est gagné, comme le veut le DS : une queue violette, avec seulement le bout doré ;
+  - prévoir une version tête seule pour les petites tailles (48 px), où les cordons, les lacets et les contours se perdent ;
+  - le redessiner en vectoriel : l'image générée a des halos autour des contours.
+- **À régler dans le site** : le renard est aussi l'avatar par défaut de l'élève (🦊). Si la mascotte reste un renard, l'avatar change.
+- **À faire** : le montrer à l'élève et lui faire choisir le nom.
+
+### Plus tard · Badges et succès
+
+Retirés de la première version le 24/11/2026, à réintégrer.
+
+**Principes** :
+- Récompenser l'effort et la régularité, pas la note.
+- Quelques badges cachés, pour la surprise.
+- Ne jamais rien retirer.
+- Renouveler les badges régulièrement. À trancher : le plan a écarté les saisons, parce qu'une date de fin fait compte à rebours. Un renouvellement sans date affichée reste possible.
+- Réintégrer les badges « boss » : un sujet type brevet réussi en fin de matière.
+
+**Ce qui est déjà prêt** : les badges pourront être calculés après coup, y compris pour ce qui a été fait avant leur arrivée, sans rien enregistrer de plus. Le modèle garde déjà tous les événements utiles :
+- chaque séance terminée (`study_sessions.finished_at`, `day`) ;
+- chaque feuille réussie, donc chaque étoile (`attempts.passed`) ;
+- les jours de série, qui se déduisent des séances et des jours de révision (`study_schedules`).
+
+### Plus tard · Squad : voir l'avancement de ses amis
+
+Elle correspond aux écrans « squad » et « salle d'étude » que l'élève a aimés dans les maquettes.
+
+- On rejoint une squad d'amis par un code d'invitation, avec l'accord du parent : beaucoup d'élèves ont moins de 15 ans (RGPD).
+- On voit l'effort, jamais les notes : séances de la semaine, série, étoiles. Ni réponses, ni pourcentages.
+- Des encouragements prédéfinis (un emoji, « Bien joué ! »), pas de texte libre : ni modération ni harcèlement possibles. Ça reste cohérent avec « pas de chat ».
+- Un objectif commun plutôt qu'une compétition : « La squad a fait 38 séances cette semaine, objectif 50 ».
+- Aucun classement.
 
 ## Hors backlog pour l'instant
 
-Classé « plus tard » dans le plan : sujet de fin de matière, squad et salle d'étude, échauffement et homophones, contestations, rythme réglé par le parent, déconnexion de tous les appareils.
+Classé « plus tard » dans le plan : sujet de fin de matière, échauffement et homophones, contestations, rythme réglé par le parent, déconnexion de tous les appareils.

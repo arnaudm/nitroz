@@ -16,8 +16,8 @@ Un terme métier a toujours la même traduction :
 |---|---|
 | compte | `user` |
 | élève | `student` |
-| parent, proche | `parent`, `relative` |
-| suivi (un parent ou un proche qui suit un élève) | `follower` |
+| adulte qui suit un élève | `follower` |
+| niveau d'accès : suivi complet, encouragement | `access` : `full`, `encouragement` |
 | accord du parent | `parent_consent` |
 | lien de connexion (lien magique) | `login_link` |
 | jours de séance | `study_schedule` |
@@ -49,7 +49,7 @@ Un terme métier a toujours la même traduction :
 erDiagram
   users ||--o{ login_links : "reçoit"
   users ||--o{ followers : "élève suivi par"
-  users ||--o{ followers : "parent ou proche qui suit"
+  users ||--o{ followers : "adulte qui suit"
   users ||--o{ study_schedules : "élève : a choisi"
   users ||--o{ study_sessions : "élève : fait"
   study_sessions ||--o{ attempts : "jusqu'à 3"
@@ -75,22 +75,24 @@ Les domaines correspondent aux dossiers `features/` prévus :
 
 ### `users`
 
-Une personne : un élève, un parent ou un proche, selon `role`. Les colonnes propres à l'élève restent vides (NULL) pour un parent ou un proche.
+Une personne : un élève ou un adulte qui suit des élèves, selon `role`. Les colonnes propres à l'élève restent vides (NULL) pour un adulte.
 
 | Colonne | Type | Note |
 |---|---|---|
 | `id` | INT | |
-| `role` | ENUM(`student`, `parent`, `relative`) | décide de l'espace ouvert à la connexion (élève, famille, suivi) et de ce que le compte peut voir. Une personne a un seul rôle |
+| `role` | ENUM(`student`, `follower`) | décide de l'espace ouvert à la connexion (élève ou famille). Une personne a un seul rôle. Ce qu'un adulte voit dépend de son niveau d'accès pour chaque élève (`followers.access`), pas de son rôle |
 | `email` | VARCHAR(255) | unique, en minuscules. C'est l'identifiant de connexion |
 | `first_name` | VARCHAR(80) | obligatoire pour un élève, facultatif sinon |
 | `created_at` | DATETIME | |
-| `last_login_at` | DATETIME | sert à la suppression des comptes inactifs |
+| `last_login_at` | DATETIME | dernière connexion par lien ou par code |
+| `last_seen_at` | DATETIME | dernière visite, mise à jour au plus une fois par jour par une requête authentifiée. Sert à la suppression des comptes inactifs (US-37) : une session dure des mois, `last_login_at` ne suffit pas |
+| `deletion_warned_at` | DATETIME | premier e-mail d'avertissement avant suppression pour inactivité ; remis à NULL par une visite |
+| `deletion_reminded_at` | DATETIME | rappel, 7 jours avant la suppression ; remis à NULL par une visite. La date annoncée ne vient jamais moins de 30 jours après le premier e-mail ni 7 jours après le rappel |
 | **Élève seulement** | | |
 | `track` | VARCHAR(40) | code du parcours, fixé à l'inscription : `3eme-2026-2027` pour la saison pilote |
 | `avatar` | VARCHAR(20) | `fox`, `cat`… |
 | `parent_consent_at` | DATETIME | NULL tant que le parent prévenu à l'inscription n'a pas confirmé. Le compte fonctionne quand même : l'élève n'est jamais bloqué |
 | `onboarded_at` | DATETIME | NULL tant que la bienvenue n'est pas faite |
-| `sounds` | BOOL | |
 | `reduced_motion` | BOOL | animations réduites |
 
 Les colonnes `student_id` des autres tables désignent un compte de rôle `student`.
@@ -123,6 +125,20 @@ Les liens magiques et leur code à 6 chiffres. Ils servent à la connexion et à
 | `used_at` | DATETIME | NULL tant qu'il n'a pas servi ; un lien ne sert qu'une fois |
 | `created_at` | DATETIME | |
 
+### `email_changes`
+
+Les changements d'adresse en attente. La nouvelle adresse ne remplace l'ancienne qu'une fois confirmée par le lien envoyé dessus ; ce lien connecte aussi.
+
+| Colonne | Type | Note |
+|---|---|---|
+| `id` | INT | |
+| `user_id` | INT | |
+| `new_email` | VARCHAR(255) | revérifiée à la confirmation : elle a pu devenir celle d'un autre compte entre-temps |
+| `token_hash` | CHAR(64) | SHA-256 du jeton envoyé dans le lien |
+| `expires_at` | DATETIME | création + 24 heures |
+| `used_at` | DATETIME | un lien ne sert qu'une fois |
+| `created_at` | DATETIME | |
+
 ### Sessions
 
 Les sessions sont des cookies de session, gérés par igo : rien n'est stocké en base. Le lien magique ouvre une session longue sur l'appareil. On se déconnecte de l'appareil où l'on est ; il n'y a pas de liste des appareils connectés.
@@ -131,18 +147,19 @@ Les sessions sont des cookies de session, gérés par igo : rien n'est stocké e
 
 ### `followers`
 
-Le lien entre un élève et une personne qui le suit : un parent ou un proche. Une ligne naît avec l'invitation et vit jusqu'au retrait.
+Le lien entre un élève et un adulte qui le suit, avec son niveau d'accès. Une ligne naît avec l'invitation et vit jusqu'au retrait. Un élève peut avoir autant de lignes qu'il veut.
 
 | Colonne | Type | Note |
 |---|---|---|
 | `id` | INT | |
 | `student_id` | INT | |
-| `user_id` | INT | le parent ou le proche ; NULL tant que l'invitation n'est pas acceptée. Le compte est créé à l'acceptation, avec le rôle de l'invitation |
+| `user_id` | INT | l'adulte ; NULL tant que l'invitation n'est pas acceptée. Le compte est créé à l'acceptation, avec le rôle `follower` |
 | `email` | VARCHAR(255) | l'adresse invitée |
-| `invited_as` | ENUM(`parent`, `relative`) | le rôle donné au compte créé à l'acceptation. Un parent voit la trajectoire, les séances, les notes et les réponses, et prévoit les récompenses ; un proche voit seulement la série, les séances de la semaine et les étoiles |
+| `access` | ENUM(`full`, `encouragement`) | le niveau d'accès, choisi à l'invitation et modifiable par l'élève ou un adulte en `full`. `full` voit tout et prévoit les récompenses ; `encouragement` voit la semaine, la série, les chapitres commencés et leurs étoiles. Les deux lisent les cours et les feuilles des chapitres commencés, et le corrigé des feuilles terminées. Toujours `full` quand `consent = 1` |
 | `consent` | BOOL | vrai pour le parent donné à l'inscription : accepter vaut accord (`users.parent_consent_at`), refuser supprime le compte de l'élève |
+| `reminders` | TINYINT | relances déjà parties vers le parent prévenu à l'inscription (au bout de 3 puis 10 jours). Chacune porte un nouveau lien, valable 7 jours, qui remplace le précédent |
 | `status` | ENUM(`invited`, `accepted`, `removed`) | |
-| `invited_by` | INT | compte qui a invité : l'élève, ou un parent pour un proche |
+| `invited_by` | INT | compte qui a invité : l'élève, ou un adulte en `full` |
 | `token_hash` | CHAR(64) | jeton du lien d'invitation, comme pour `login_links` |
 | `expires_at` | DATETIME | 7 jours, renouvelé quand on renvoie l'invitation |
 | `accepted_at` | DATETIME | |
@@ -150,7 +167,9 @@ Le lien entre un élève et une personne qui le suit : un parent ou un proche. U
 
 Unique : (`student_id`, `email`). Le parent donné à l'inscription n'est pas un cas à part : c'est une ligne `followers` avec `consent = 1`.
 
-**Une personne, un rôle.** Inviter une adresse qui a déjà un compte avec un autre rôle est refusé : un élève ne peut pas être invité comme parent, ni un parent comme proche. Le message dit pourquoi. Un parent peut en revanche suivre plusieurs élèves, et un proche aussi.
+**Une personne, un rôle.** Inviter l'adresse d'un compte élève est refusé, avec un message qui dit pourquoi. Un adulte peut en revanche suivre plusieurs élèves, avec un niveau d'accès différent pour chacun.
+
+**Le corrigé, côté adulte.** Le corrigé d'une feuille n'est envoyé à un adulte qu'une fois que l'élève a terminé une séance sur cette feuille (`study_sessions.finished_at` renseigné, même `chapter` et même `worksheet`). Rien à stocker.
 
 ## Contenu
 
@@ -332,10 +351,10 @@ Les règles elles-mêmes (étoiles, séances du jour, semaine, récompenses, sé
 ## Suppression et conservation
 
 - **Supprimer un compte élève** efface tout ce qui le concerne : `study_schedules`, `followers`, `study_sessions`, `attempts`, `answers`, `chapter_progress`, `confusions`, `rewards`, `login_links`, puis sa ligne `users`. Les clés étrangères sont en `ON DELETE CASCADE` depuis `users`.
-- **Supprimer un compte parent ou proche** efface ses `followers` : l'élève garde tout, récompenses comprises (`rewards.created_by` passe à NULL).
-- **Parent qui ne répond pas** : le compte de l'élève reste ouvert. Le parent est relancé par e-mail (par exemple au bout de 3 et 10 jours) ; `parent_consent_at` reste vide, ce qui se voit dans les statistiques.
-- **Comptes inactifs** : suppression après 6 mois sans connexion (`users.last_login_at`), précédée d'un e-mail. La durée est annoncée dans la page « Tes données ».
-- Les `login_links` expirés depuis plus de 24 heures sont purgés par une tâche planifiée.
+- **Supprimer un compte adulte** efface ses `followers` : l'élève garde tout, récompenses comprises (`rewards.created_by` passe à NULL).
+- **Parent qui ne répond pas** : le compte de l'élève reste ouvert. Le parent est relancé par e-mail au bout de 3 et 10 jours (`followers.reminders`), par une tâche qui tourne toutes les heures dans le processus de l'API ; `parent_consent_at` reste vide, ce qui se voit dans les statistiques.
+- **Comptes inactifs** (US-37) : un élève est supprimé après 6 mois sans visite (`users.last_seen_at`), averti 30 jours puis 7 jours avant. Un élève jamais activé l'est au bout de 30 jours. Un adulte l'est quand le dernier élève qu'il suit est supprimé. La durée est annoncée dans la page « Tes données ».
+- La même tâche purge les `login_links` et `email_changes` expirés depuis plus de 24 heures, et les invitations expirées depuis plus de 30 jours. L'accord du parent prévenu (`consent = 1`) reste attaché à l'élève, même expiré.
 
 ## Hors du modèle pour l'instant
 
