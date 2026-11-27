@@ -2,7 +2,7 @@
 
 Version du 24/11/2026, à relire. Il découle du [plan du site](../01-cadrage/plan-du-site.md), de la [maquette](../02-maquettes/index.html), du [modèle de données](modele-de-donnees.md) et des [consignes de rédaction](../../chapitres/README.md).
 
-Le backlog suit l'histoire d'un élève. Il découvre Nitroz, s'inscrit, fait sa première séance et gagne sa première étoile : c'est le **scénario nominal** (US-01 à US-11), à livrer en premier, de bout en bout. Puis il revient, deux séances par jour, garde sa série, se fait aider (US-12 à US-24, US-39). Sa famille le suit, chacun selon son niveau d'accès : elle lit ses cours, prévoit une récompense, voit sa trajectoire (US-25 à US-34, US-36). Enfin, ce qui inspire confiance avant l'ouverture (US-35, US-37, US-38).
+Le backlog suit l'histoire d'un élève. Il découvre Nitroz, s'inscrit, fait sa première séance et gagne sa première étoile : c'est le **scénario nominal** (US-01 à US-11), à livrer en premier, de bout en bout. Puis il revient, deux séances par jour, garde sa série, se fait aider (US-12 à US-24). Sa famille le suit, chacun selon son niveau d'accès : elle prévoit une récompense, voit sa trajectoire (US-25 à US-34). Enfin, ce qui inspire confiance avant l'ouverture (US-35). Les US ajoutées ensuite (US-36 et suivantes) sont à la fin, dans l'ordre de leurs numéros.
 
 Chaque user story a un descriptif, ses critères d'acceptation et ses références (la page de la maquette, les tables du modèle). Ce qui n'est pas une user story est en fin de document : les règles valables pour toutes les US, les tâches techniques et les chantiers de contenu.
 
@@ -332,7 +332,7 @@ Livrée le 27/11/2026. gpt-oss-20b sur OVH AI Endpoints, choisi après comparais
 - « Juste » ou « à revoir », comme les autres questions. Ce qui manque est gardé pour le parent.
 - Si l'IA ne répond pas, la feuille n'est pas bloquée : nouvelle tentative, puis message clair.
 
-Références : `answers` (`graded_by = ai`, `ai_feedback`).
+Références : `answers` (`graded_by = ai`, `feedback`).
 
 ### US-23 · Me reconnecter ✅
 
@@ -364,55 +364,6 @@ Critères :
 - Changer ses jours ne modifie pas la série passée.
 
 Références : `#/reglages`, `#/compte` ; `users` (`avatar`), `study_schedules`.
-
-### US-39 · Savoir où j'en suis dans la séance, et revenir à la fiche
-
-Ajoutée le 27/11/2026. Reprend la navigation de la séance livrée avec US-06 à US-10 : une seule URL, `/seance`, pour toutes les étapes, et aucun moyen de revenir à la fiche, alors que l'indice d'une question à revoir dit « Relis l'encadré « Méthode » de la fiche ».
-
-**En tant qu'**élève en pleine séance, **je veux** que chaque étape ait son adresse et pouvoir rouvrir la fiche quand j'en ai besoin, **afin de** ne pas me perdre ni rester bloqué sur une question.
-
-**Une URL par étape, sous le chapitre**
-
-```
-/chapitre/M05/seance/cours         la fiche de cours (nouveau chapitre)
-/chapitre/M05/seance/rappel        les « À retenir » (refaire, révision)
-/chapitre/M05/seance/feuille-1     la feuille, avec son numéro (feuille-1 ou feuille-2)
-/chapitre/M05/seance/resultat      le résultat du dernier essai validé
-/chapitre/M05/seance/corrige
-/chapitre/M05/seance/bilan         le bilan de la dernière séance terminée sur ce chapitre
-```
-
-- L'URL dit le chapitre, l'étape et la feuille. `/chapitre/M05/cours` (relire hors séance, US-18) et `/chapitre/M05/seance/cours` (dans la séance) restent deux pages distinctes.
-- Le serveur reste maître de l'étape (`study_sessions.step`) : l'URL la montre, elle ne la décide pas.
-- Le titre de l'onglet dit l'étape et le chapitre : « Feuille 1 · M05 · Nitroz ».
-
-**Ce qui est accessible pendant la séance**
-- L'étape en cours.
-- La fiche de cours, ou le rappel, quand la séance en a un (nouveau chapitre, refaire, révision) : à tout moment, avant comme après la validation.
-- La fiche de cours, dans **toute** séance, dès qu'un résultat a des questions à revoir : un lien « Relire la fiche » sur le résultat et sur la feuille des essais 2 et 3. C'est ce que demande l'indice. La feuille 2 compte : elle se fait de mémoire au premier essai, c'est voulu, mais après un résultat à revoir on apprend de ses erreurs, fiche en main.
-- Le résultat du dernier essai validé, en lecture seule (le corrigé y renvoie déjà, US-10).
-- Le corrigé, une fois débloqué (réussite ou 3e essai), comme aujourd'hui.
-- Jamais la feuille d'un essai déjà validé : on ne change plus des réponses notées.
-
-**Revenir à la feuille**
-- La fiche ouverte depuis la feuille ou le résultat a une seule action principale : « Retour à ma feuille » (ou « Retour à mon résultat »), à la place de « J'ai lu, à la feuille ». Les réponses sont déjà enregistrées au fil de la saisie (US-07) : rien n'est perdu.
-
-**Les étapes en haut de l'écran**
-- Elles restent un fil de progression, pas des onglets. Une étape passée et accessible devient un lien (« ✓ Fiche de cours ») ; les autres restent du texte. L'étape en cours porte `aria-current="step"`.
-
-**Le bouton Retour du navigateur**
-- Chaque étape est une entrée de l'historique : Retour depuis la feuille ramène à la fiche, avant comme après la validation.
-- Une URL vers une étape non accessible (une feuille déjà validée, le corrigé avant l'heure, une feuille-2 dans une séance de feuille 1) redirige vers l'étape en cours, en remplaçant l'entrée d'historique : pas de boucle sur Retour.
-
-Critères :
-- Recharger la page à n'importe quelle étape réaffiche la même étape, avec les mêmes réponses.
-- Une URL de séance sur un autre chapitre que celui de la séance en cours mène à la séance en cours. Sans séance en cours, elle mène à `/chapitre/:code` ; le bilan, lui, reste accessible après la fin de la séance.
-- Le corrigé n'est toujours pas envoyé avant l'heure (US-10) : l'URL du corrigé avant l'heure redirige, sans appel qui le renverrait.
-- Les anciennes URL `/seance` et `/seance/bilan/:id` redirigent vers les nouvelles (favoris, onglets restés ouverts).
-- « Reprendre ma séance » (Aujourd'hui, Mes chapitres, Chapitre) mène directement à l'URL de l'étape en cours.
-- Le parcours E2E d'une séance passe par ces URL, Retour compris.
-
-Références : `#/chapitre/:code/seance/:etape` (la maquette utilise encore `#/seance/:etape`, à aligner) ; `study_sessions` (`step`) ; l'API ne change pas, sauf pour retrouver le bilan de la dernière séance terminée sur un chapitre.
 
 ## La famille suit
 
@@ -557,6 +508,25 @@ Livrée le 27/11/2026.
 
 Références : `#/famille`.
 
+## Avant l'ouverture
+
+### US-35 · Savoir qui édite le site et ce qu'il fait de mes données ✅
+
+Livrée le 27/11/2026. Les mentions légales ne nomment que l'hébergeur (décidé le 27/11/2026).
+
+**En tant que** visiteur ou parent, **je veux** savoir qui édite le site et ce qu'il fait des données, **afin de** lui faire confiance.
+
+- Mentions légales.
+- « Tes données » : ce qu'on garde, qui le voit, la correction par IA, l'accord du parent, la durée de conservation, les droits.
+- Page introuvable, avec un retour à l'accueil.
+- Fixés : correction par un modèle open source hébergé chez OVH, suppression après 6 mois sans connexion, contact : contact@nitroz.fr, hébergement chez Hetzner, en Allemagne.
+- **Repris le 27/11/2026** : les mentions légales disent que les fiches sont écrites avec une IA et relues, comme « Tes données » le dit déjà de la correction. La section « Contenus » devient :
+  > Les fiches de cours et d'exercices sont rédigées avec l'aide d'une intelligence artificielle, puis relues une à une avant d'être publiées. Elles suivent les programmes du cycle 4 de l'Éducation nationale. Une erreur, une question ? Écrivez-nous à contact@nitroz.fr.
+
+  La relecture est une étape des [consignes de rédaction](../../chapitres/README.md) (« Avant de dire qu'un chapitre est fini ») : la phrase n'est vraie que si aucun chapitre n'est publié sans elle.
+
+Références : `#/mentions-legales`, `#/confidentialite`.
+
 ### US-36 · Lire les cours, les feuilles et les corrigés de l'élève que je suis ✅
 
 Livrée le 27/11/2026. Le corrigé en PDF est découpé par feuille (`8-corrige-1.pdf`, `9-corrige-2.pdf`) : chacun est proposé dès que sa feuille est faite.
@@ -585,25 +555,6 @@ Critères :
 - Changer le niveau d'un adulte change ce qu'il voit dès sa page suivante.
 
 Références : `#/famille/eleve/:id/chapitre/:code` ; `followers` (`access`), `study_sessions`.
-
-## Avant l'ouverture
-
-### US-35 · Savoir qui édite le site et ce qu'il fait de mes données ✅
-
-Livrée le 27/11/2026. Les mentions légales ne nomment que l'hébergeur (décidé le 27/11/2026).
-
-**En tant que** visiteur ou parent, **je veux** savoir qui édite le site et ce qu'il fait des données, **afin de** lui faire confiance.
-
-- Mentions légales.
-- « Tes données » : ce qu'on garde, qui le voit, la correction par IA, l'accord du parent, la durée de conservation, les droits.
-- Page introuvable, avec un retour à l'accueil.
-- Fixés : correction par un modèle open source hébergé chez OVH, suppression après 6 mois sans connexion, contact : contact@nitroz.fr, hébergement chez Hetzner, en Allemagne.
-- **Repris le 27/11/2026** : les mentions légales disent que les fiches sont écrites avec une IA et relues, comme « Tes données » le dit déjà de la correction. La section « Contenus » devient :
-  > Les fiches de cours et d'exercices sont rédigées avec l'aide d'une intelligence artificielle, puis relues une à une avant d'être publiées. Elles suivent les programmes du cycle 4 de l'Éducation nationale. Une erreur, une question ? Écrivez-nous à contact@nitroz.fr.
-
-  La relecture est une étape des [consignes de rédaction](../../chapitres/README.md) (« Avant de dire qu'un chapitre est fini ») : la phrase n'est vraie que si aucun chapitre n'est publié sans elle.
-
-Références : `#/mentions-legales`, `#/confidentialite`.
 
 ### US-37 · Ne garder que les comptes et les données qui servent ✅
 
@@ -645,7 +596,9 @@ Critères :
 
 Références : `#/confidentialite` ; `users` (`last_seen_at`, `deletion_warned_at`), `login_links`, `email_changes`, `followers`.
 
-### US-38 · Signaler une erreur dans une fiche
+### US-38 · Signaler une erreur dans une fiche ✅
+
+Livrée le 27/11/2026. Le plafond de 10 signalements par jour est compté dans le cache (Valkey), pas en base ; l'adresse qui les reçoit se règle par `CONTACT_EMAIL` (contact@nitroz.fr par défaut). Côté adulte, le lien est sous la fiche de cours et sous chaque corrigé : la page ne montre pas les feuilles.
 
 Ajoutée le 27/11/2026.
 
@@ -673,6 +626,92 @@ Critères :
 - Le lien et la fenêtre sont accessibles au clavier, la fenêtre se ferme par Échap et rend le focus au lien.
 
 Références : `#/seance/cours`, `#/seance/feuille`, `#/seance/resultat`, `#/seance/corrige`, `#/chapitre/:code`, `#/famille/eleve/:id/chapitre/:code` ; envoi d'e-mail existant ; `POST /api/error-reports` (chapitre, fiche, question facultative, message).
+
+### US-39 · Savoir où j'en suis dans la séance, et revenir à la fiche ✅
+
+Livrée le 27/11/2026. La fiche est envoyée pendant toute la séance qui en a une (nouveau chapitre, refaire, révision) ; en séance de feuille 2, seulement avec des questions à revoir. Le résultat se relit depuis le corrigé ; pendant l'essai 2 ou 3, la feuille montre déjà ce qui est à revoir, et l'adresse du résultat ramène à la feuille. La maquette garde `#/seance/:etape`.
+
+Ajoutée le 27/11/2026. Reprend la navigation de la séance livrée avec US-06 à US-10 : une seule URL, `/seance`, pour toutes les étapes, et aucun moyen de revenir à la fiche, alors que l'indice d'une question à revoir dit « Relis l'encadré « Méthode » de la fiche ».
+
+**En tant qu'**élève en pleine séance, **je veux** que chaque étape ait son adresse et pouvoir rouvrir la fiche quand j'en ai besoin, **afin de** ne pas me perdre ni rester bloqué sur une question.
+
+**Une URL par étape, sous le chapitre**
+
+```
+/chapitre/M05/seance/cours         la fiche de cours (nouveau chapitre)
+/chapitre/M05/seance/rappel        les « À retenir » (refaire, révision)
+/chapitre/M05/seance/feuille-1     la feuille, avec son numéro (feuille-1 ou feuille-2)
+/chapitre/M05/seance/resultat      le résultat du dernier essai validé
+/chapitre/M05/seance/corrige
+/chapitre/M05/seance/bilan         le bilan de la dernière séance terminée sur ce chapitre
+```
+
+- L'URL dit le chapitre, l'étape et la feuille. `/chapitre/M05/cours` (relire hors séance, US-18) et `/chapitre/M05/seance/cours` (dans la séance) restent deux pages distinctes.
+- Le serveur reste maître de l'étape (`study_sessions.step`) : l'URL la montre, elle ne la décide pas.
+- Le titre de l'onglet dit l'étape et le chapitre : « Feuille 1 · M05 · Nitroz ».
+
+**Ce qui est accessible pendant la séance**
+- L'étape en cours.
+- La fiche de cours, ou le rappel, quand la séance en a un (nouveau chapitre, refaire, révision) : à tout moment, avant comme après la validation.
+- La fiche de cours, dans **toute** séance, dès qu'un résultat a des questions à revoir : un lien « Relire la fiche » sur le résultat et sur la feuille des essais 2 et 3. C'est ce que demande l'indice. La feuille 2 compte : elle se fait de mémoire au premier essai, c'est voulu, mais après un résultat à revoir on apprend de ses erreurs, fiche en main.
+- Le résultat du dernier essai validé, en lecture seule (le corrigé y renvoie déjà, US-10).
+- Le corrigé, une fois débloqué (réussite ou 3e essai), comme aujourd'hui.
+- Jamais la feuille d'un essai déjà validé : on ne change plus des réponses notées.
+
+**Revenir à la feuille**
+- La fiche ouverte depuis la feuille ou le résultat a une seule action principale : « Retour à ma feuille » (ou « Retour à mon résultat »), à la place de « J'ai lu, à la feuille ». Les réponses sont déjà enregistrées au fil de la saisie (US-07) : rien n'est perdu.
+
+**Les étapes en haut de l'écran**
+- Elles restent un fil de progression, pas des onglets. Une étape passée et accessible devient un lien (« ✓ Fiche de cours ») ; les autres restent du texte. L'étape en cours porte `aria-current="step"`.
+
+**Le bouton Retour du navigateur**
+- Chaque étape est une entrée de l'historique : Retour depuis la feuille ramène à la fiche, avant comme après la validation.
+- Une URL vers une étape non accessible de la séance en cours (une feuille déjà validée, le corrigé avant l'heure, une feuille-2 dans une séance de feuille 1) redirige vers l'étape en cours, en remplaçant l'entrée d'historique : pas de boucle sur Retour. Une URL sur un autre chapitre affiche un message (voir les critères).
+
+Critères :
+- Recharger la page à n'importe quelle étape réaffiche la même étape, avec les mêmes réponses.
+- Changer le code dans l'URL ne change pas de séance : l'URL montre la séance, elle ne la lance pas. Elle ne redirige pas non plus en silence vers un autre chapitre, l'élève ne comprendrait pas ce qui s'est passé. Elle affiche **« Pas de séance sur ce chapitre »**, sous le titre du chapitre demandé (« M23 · … ») :
+  - une séance en cours sur un autre chapitre : « Ta séance en cours porte sur M05 · Calcul littéral. » Action principale « Reprendre ma séance » ; à côté, « Travailler M23 à la place », qui passe par la confirmation de US-12 (« la séance sur M05 s'arrête : rien n'est perdu, le chapitre reviendra ») ;
+  - aucune séance en cours : « Tu n'as pas de séance en cours. » Action principale « Travailler ce chapitre » (US-17), et un lien vers Aujourd'hui ;
+  - une séance arrêtée ailleurs (un autre onglet, un autre appareil en a lancé une autre) : « Cette séance a été arrêtée : tu en as lancé une autre, sur M23. » Action principale « Aller à ma séance ». Ce message s'affiche dès la prochaine page ou le prochain enregistrement de réponse, et aucune réponse n'est enregistrée sur une séance arrêtée.
+- Un code qui n'est pas dans le parcours de l'élève mène à la page introuvable. Le bilan reste accessible après la fin de la séance.
+- La redirection silencieuse est réservée au même chapitre : une étape non accessible de la séance en cours (une feuille déjà validée, le corrigé avant l'heure) mène à l'étape en cours.
+- Le corrigé n'est toujours pas envoyé avant l'heure (US-10) : l'URL du corrigé avant l'heure redirige, sans appel qui le renverrait.
+- Les anciennes URL `/seance` et `/seance/bilan/:id` redirigent vers les nouvelles (favoris, onglets restés ouverts).
+- « Reprendre ma séance » (Aujourd'hui, Mes chapitres, Chapitre) mène directement à l'URL de l'étape en cours.
+- Le parcours E2E d'une séance passe par ces URL, Retour compris.
+
+Références : `#/chapitre/:code/seance/:etape` (la maquette utilise encore `#/seance/:etape`, à aligner) ; `study_sessions` (`step`) ; l'API ne change pas, sauf pour retrouver le bilan de la dernière séance terminée sur un chapitre.
+
+### US-40 · Corriger mes réponses à revoir, même quand la feuille est réussie ✅
+
+Livrée le 27/11/2026. Un essai suivant moins bon garde la feuille réussie : le résultat le dit, et le corrigé reste ouvert. Le résultat d'un essai 2 ou 3 dit aussi quand rien n'a changé : « Pas de question de plus juste cette fois. »
+
+Ajoutée le 27/11/2026. Aujourd'hui, une feuille réussie (80 % ou plus) avec des questions à revoir ne propose que « Voir le corrigé » : l'élève ne peut plus corriger ce qu'il a raté. Il apprend mieux en retrouvant lui-même la bonne réponse qu'en la lisant, et une erreur de correction (de la règle ou de l'IA) ne doit pas le laisser bloqué.
+
+**En tant qu'**élève qui a réussi sa feuille mais a encore des questions à revoir, **je veux** pouvoir les corriger si j'en ai envie, **afin d'**aller jusqu'au bout sans être obligé de le faire.
+
+- Sur le résultat d'une feuille réussie avec des questions à revoir : l'action principale reste « Voir le corrigé » ; à côté, « Corriger les 2 questions à revoir ». C'est un choix, jamais une obligation : l'étoile est déjà gagnée.
+- Corriger ouvre un nouvel essai, comme US-09 : les réponses justes sont gardées et verrouillées, les autres reviennent vides (l'ancienne réponse reste visible dessous, en gris, pour qu'il la reprenne), avec leur indice et « Relire la fiche » (US-39).
+- Le nouvel essai est noté normalement. Le résultat dit ce qui a changé : « 2 questions de plus sont justes. »
+- On garde la règle des 3 essais, réussis ou non : au-delà, on corrigerait au hasard (les cases à cocher surtout). Au 3e essai, « Voir le corrigé » seul, comme aujourd'hui.
+- Une fois le corrigé ouvert, plus d'essai sur cette feuille dans cette séance : l'élève connaît les réponses.
+
+**Si l'élève pense que sa réponse était juste**
+- Réécrire la même réponse ne sert à rien face à la règle, et pas toujours face à l'IA. Le résultat garde, sur chaque question à revoir, « Je pense que ma réponse est juste » (US-38) : c'est le chemin pour une erreur de correction, et la fiche est corrigée pour la suite.
+
+**Ce qui ne change pas**
+- L'étoile est gagnée au premier essai réussi ; un essai de plus ne peut pas la retirer, même s'il est moins bon.
+- La séance compte une seule fois dans la semaine, quel que soit le nombre d'essais.
+- Le parent voit tous les essais dans le détail (US-31), comme aujourd'hui.
+
+Critères :
+- Une feuille réussie au 1er essai avec 2 questions à revoir propose « Corriger les 2 questions à revoir » ; corrigées, l'essai 2 affiche le nouveau score et le bilan montre l'étoile gagnée à l'essai 1.
+- Une feuille réussie sans question à revoir (100 %) ne propose que « Voir le corrigé ».
+- Après le 3e essai, ou une fois le corrigé ouvert, plus de nouvel essai, et l'API le refuse aussi (`POST /api/study-sessions/:id/retry`).
+- Les questions hors note (rédactions non corrigées) ne comptent pas comme « à revoir ».
+
+Références : `#/chapitre/:code/seance/resultat` ; `attempts` (`number`, `score`, `passed`), `answers` (`carried_over`) ; `POST /api/study-sessions/:id/retry`, qui accepte aujourd'hui seulement un essai raté (`passed = false`).
 
 ## Règles valables pour toutes les US
 

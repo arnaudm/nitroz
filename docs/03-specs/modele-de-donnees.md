@@ -268,7 +268,7 @@ L'essai est créé quand la feuille s'ouvre. Les réponses sont enregistrées au
 | `value` | TEXT | le texte saisi, ou la liste des cases cochées, en JSON. TEXT plutôt que JSON : le driver décode déjà une colonne JSON, et l’ORM igo la décoderait une seconde fois |
 | `correct` | BOOL | NULL avant la validation, et pour une case facultative laissée vide |
 | `graded_by` | ENUM(`rule`, `ai`, `carried_over`) | `carried_over` : juste à l'essai précédent, recopiée telle quelle dans le nouvel essai |
-| `ai_feedback` | TEXT | pour une réponse corrigée par l'IA : ce qui manque, montré au parent dans le détail |
+| `feedback` | TEXT | pour une réponse à revoir, corrigée par l’IA ou par la règle (zone de calcul) : ce qui manque, montré à l’élève et au parent |
 | `updated_at` | DATETIME | |
 
 Les questions à revoir d'un essai sont celles dont la réponse a `correct = 0`. À l'essai suivant, seules celles-là sont à refaire ; les autres sont recopiées avec `graded_by = carried_over`.
