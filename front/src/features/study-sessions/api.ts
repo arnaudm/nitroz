@@ -16,11 +16,20 @@ export function useCurrentSession() {
 }
 
 // Lancer une séance, ou reprendre celle en cours sur le même chapitre
+export interface StartSession {
+  chapter: string;
+  origin: 'suggested' | 'subject' | 'chosen';
+  // l'élève a confirmé que l'autre séance en cours s'arrête
+  replace?: boolean;
+}
+
+// Une autre séance est en cours : l'API attend une confirmation
+export const OTHER_SESSION_ONGOING = '/problems/other-session-ongoing';
+
 export function useStartSession() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (body: { chapter: string; origin: 'suggested' | 'subject' | 'chosen' }) =>
-      apiClient.post<StudySession>('/api/study-sessions', body),
+    mutationFn: (body: StartSession) => apiClient.post<StudySession>('/api/study-sessions', body),
     onSuccess: (session) => {
       queryClient.setQueryData(keys.current, session);
       return queryClient.invalidateQueries({ queryKey: ['today'] });

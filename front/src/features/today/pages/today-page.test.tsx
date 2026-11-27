@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
@@ -127,6 +127,51 @@ describe('TodayPage', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Lancer la séance' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent(/n’a pas pu être lancée/);
+  });
+
+  it('demande de confirmer quand une autre séance est en cours, puis l’arrête', async () => {
+    const bodies: unknown[] = [];
+    server.use(
+      http.post('/api/study-sessions', async ({ request }) => {
+        const body = (await request.json()) as { replace?: boolean };
+        bodies.push(body);
+        return body.replace
+          ? HttpResponse.json({}, { status: 201 })
+          : problem(409, '/problems/other-session-ongoing');
+      }),
+    );
+    renderWithProviders(<TodayPage />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Lancer la séance' }));
+
+    expect(
+      await screen.findByRole('dialog', { name: 'Une autre séance est en cours' }),
+    ).toBeVisible();
+    expect(
+      screen.getByText(/l’autre s’arrête : rien n’est perdu, le chapitre reviendra/),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Lancer celle-ci' }));
+
+    await expect.poll(() => screen.getByTestId('location').textContent).toBe('/seance');
+    expect(bodies).toEqual([
+      { chapter: 'M01', origin: 'suggested' },
+      { chapter: 'M01', origin: 'suggested', replace: true },
+    ]);
+  });
+
+  it('garde l’autre séance si l’élève renonce', async () => {
+    server.use(
+      http.post('/api/study-sessions', () => problem(409, '/problems/other-session-ongoing')),
+    );
+    renderWithProviders(<TodayPage />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Lancer la séance' }));
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Garder l’autre' }));
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(screen.getByTestId('location')).toHaveTextContent('/');
   });
 
   it('signale une erreur serveur', async () => {

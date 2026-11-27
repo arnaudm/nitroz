@@ -253,19 +253,27 @@ export const start = async (
   student: Instance<UserRow>,
   chapter: string,
   origin: 'suggested' | 'subject' | 'chosen',
+  replace = false,
 ): Promise<StartResult> => {
   const track = student.track ?? '';
   if (!getChapterContent(track, chapter)) {
     return { error: 'not_found' };
   }
   const ongoing = await findOngoing(student.id);
-  if (ongoing) {
-    return ongoing.chapter === chapter ? { session: ongoing } : { error: 'other_ongoing' };
+  if (ongoing?.chapter === chapter) {
+    return { session: ongoing };
   }
   const progress = await ChapterProgress.where({ student_id: student.id, track, chapter }).first();
   const kind: StudySessionKind | null = progress ? progress.next_kind : 'new';
   if (!kind) {
     return { error: 'mastered' };
+  }
+  if (ongoing) {
+    if (!replace) {
+      return { error: 'other_ongoing' };
+    }
+    // l'autre s'arrête : rien n'est perdu, son chapitre garde sa progression et reviendra
+    await ongoing.update({ abandoned_at: new Date() });
   }
   const session = await StudySession.create({
     student_id: student.id,

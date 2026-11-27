@@ -12,6 +12,8 @@ import type { Question } from '../tracks/worksheet';
 export const StartSession = z.object({
   chapter: z.string().regex(/^[A-Z]\d{2}$/),
   origin: z.enum(['suggested', 'subject', 'chosen']),
+  // une autre séance est en cours : l'élève a confirmé qu'elle s'arrête
+  replace: z.boolean().default(false),
 });
 
 export const SessionId = z.object({ id: z.coerce.number().int().positive() });

@@ -62,7 +62,7 @@ export const start: ApiHandler<{ body: typeof dto.StartSession }> = async (
   if (!student) {
     return;
   }
-  const result = await service.start(student, req.body.chapter, req.body.origin);
+  const result = await service.start(student, req.body.chapter, req.body.origin, req.body.replace);
   if ('error' in result) {
     const problems = {
       not_found: [404, CHAPTER_NOT_FOUND],

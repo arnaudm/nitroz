@@ -1,10 +1,8 @@
-import { useNavigate } from 'react-router';
-
 import { PageTitle } from '@/components/layout/page-title';
 import { pageHeadingClass } from '@/components/ui/typography';
 import { WeekBar } from '@/components/ui/week-bar';
 
-import { useStartSession } from '@/features/study-sessions/api';
+import { useLaunchSession } from '@/features/study-sessions/use-launch-session';
 
 import { useToday } from '../api';
 import { CurrentSessionCard, DoneSessionCard, NextSessionCard } from '../components/session-cards';
@@ -36,8 +34,7 @@ const titleOf = (today: Today) => {
 // Aujourd'hui : la semaine, les deux séances du jour, la série, la récompense des parents
 export function TodayPage() {
   const { data, isPending, isError } = useToday();
-  const navigate = useNavigate();
-  const start = useStartSession();
+  const { launch, starting, failed, dialog } = useLaunchSession();
 
   if (isPending) {
     return <p className="text-muted">Chargement de tes séances…</p>;
@@ -88,18 +85,13 @@ export function TodayPage() {
                   key={session.chapter.code}
                   session={session}
                   number={number}
-                  starting={start.isPending}
+                  starting={starting}
                   error={
-                    start.isError
+                    failed
                       ? 'La séance n’a pas pu être lancée. Réessaie dans un instant.'
                       : undefined
                   }
-                  onStart={() =>
-                    start.mutate(
-                      { chapter: session.chapter.code, origin: 'suggested' },
-                      { onSuccess: () => navigate('/seance') },
-                    )
-                  }
+                  onStart={() => launch({ chapter: session.chapter.code, origin: 'suggested' })}
                 />
               );
             }
@@ -115,6 +107,7 @@ export function TodayPage() {
         <StreakCard streak={data.streak} />
         {data.reward && <RewardCard reward={data.reward} />}
       </div>
+      {dialog}
     </>
   );
 }

@@ -47,6 +47,26 @@ test.describe('séance', () => {
     await expect(session.read).toBeVisible();
   });
 
+  test('une autre séance en cours s’arrête seulement après confirmation', async ({ page }) => {
+    const { token } = await createStudent({ onboarded: true });
+    const today = new TodayPage(page);
+    const session = new SessionPage(page);
+    await today.loginWith(token);
+    await expect(today.start).toBeVisible();
+    // pendant ce temps, une autre séance démarre ailleurs (un autre onglet, un autre appareil)
+    await page.request.post('/api/study-sessions', { data: { chapter: 'F01', origin: 'chosen' } });
+
+    await today.start.click();
+
+    const dialog = page.getByRole('dialog', { name: 'Une autre séance est en cours' });
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('button', { name: 'Lancer celle-ci' }).click();
+    await expect(page).toHaveURL(/\/seance$/);
+    await expect(
+      session.heading('M01 · Calculs de base : priorités, relatifs, fractions'),
+    ).toBeVisible();
+  });
+
   test('la fiche ne porte aucune violation d’accessibilité', async ({ page }) => {
     const { token } = await createStudent({ onboarded: true });
     const today = new TodayPage(page);

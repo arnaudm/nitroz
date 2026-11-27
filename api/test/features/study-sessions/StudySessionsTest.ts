@@ -84,6 +84,51 @@ describe('api/study-sessions', function () {
       assert.strictEqual(res.data.type, '/problems/other-session-ongoing');
     });
 
+    it('sur confirmation, arrête l’autre séance et lance celle-ci', async () => {
+      const student = await createStudent();
+      const first = await start(student.id, 'M01');
+
+      const res = await agent.post('/api/study-sessions', {
+        session: { userId: student.id },
+        body: { chapter: 'F01', origin: 'suggested', replace: true },
+      });
+
+      assert.strictEqual(res.statusCode, 201);
+      assert.strictEqual(res.data.chapter.code, 'F01');
+      const abandoned = await StudySession.find(first.data.id);
+      assert.ok(abandoned?.abandoned_at);
+      assert.strictEqual(abandoned?.finished_at, null);
+      // rien n'est perdu : M01 n'a pas de progression, il reviendra comme nouveau chapitre
+      assert.strictEqual(await ChapterProgress.where({ student_id: student.id }).count(), 0);
+
+      // une séance abandonnée ne compte pas dans la semaine
+      const today = await agent.get('/api/today', { session: { userId: student.id } });
+      assert.strictEqual(today.data.week.done, 0);
+      assert.strictEqual(today.data.sessions[0].chapter.code, 'F01');
+      assert.strictEqual(today.data.sessions[0].status, 'ongoing');
+    });
+
+    it('n’arrête rien si la nouvelle séance ne peut pas commencer', async () => {
+      const student = await createStudent();
+      const first = await start(student.id, 'M01');
+      await ChapterProgress.create({
+        student_id: student.id,
+        track: TRACK,
+        chapter: 'F01',
+        stars: 3,
+        next_kind: null,
+      });
+
+      const res = await agent.post('/api/study-sessions', {
+        session: { userId: student.id },
+        body: { chapter: 'F01', origin: 'chosen', replace: true },
+      });
+
+      assert.strictEqual(res.statusCode, 409);
+      assert.strictEqual(res.data.type, '/problems/chapter-mastered');
+      assert.strictEqual((await StudySession.find(first.data.id))?.abandoned_at, null);
+    });
+
     it('refuse un chapitre maîtrisé', async () => {
       const student = await createStudent();
       await ChapterProgress.create({
