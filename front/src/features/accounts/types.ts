@@ -46,6 +46,13 @@ export interface Onboarding {
   days: Weekday[];
 }
 
+export interface Settings {
+  firstName: string;
+  avatar: string | null;
+  days: Weekday[];
+  reducedMotion: boolean;
+}
+
 // L'espace où arrive un compte qui vient de se connecter
 export const homeOf = (me: Me) => {
   if (me.role === 'follower') {
@@ -53,10 +60,3 @@ export const homeOf = (me: Me) => {
   }
   return me.onboarded ? '/aujourdhui' : '/bienvenue';
 };
-
-export interface Settings {
-  firstName: string;
-  avatar: string | null;
-  days: Weekday[];
-  reducedMotion: boolean;
-}

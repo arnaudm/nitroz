@@ -30,6 +30,7 @@ describe('FamilyLayout', () => {
 
     await expect.poll(() => screen.getByTestId('location').textContent).toBe('/aujourdhui');
   });
+
   it('compte les récompenses à donner dans l’onglet « Récompenses »', async () => {
     const student = aFamilyStudent();
     server.use(

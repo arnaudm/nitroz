@@ -11,6 +11,7 @@
     "serve": "cd dist && node app.js",
     "migrate": "igo db migrate",
     "seed": "NODE_OPTIONS=\"--import tsx\" igo db seed",
+    "reseed": "NODE_OPTIONS=\"--import tsx\" igo db reseed",
     "lint": "oxlint",
     "test": "mocha",
     "typecheck": "tsc --noEmit",

@@ -12,6 +12,7 @@
     "test:e2e": "pnpm --filter ./e2e test:e2e",
     "migrate": "pnpm --filter ./api exec igo db migrate",
     "seed": "pnpm --filter ./api seed",
+    "reseed": "pnpm --filter ./api reseed",
     "pdf": "node scripts/pdf/build.mjs",
     "maquette": "node scripts/maquette/build.mjs",
     "prepare": "husky",

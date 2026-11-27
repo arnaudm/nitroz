@@ -76,19 +76,19 @@ function useStep(path: 'retry' | 'answer-key') {
 export const useRetry = () => useStep('retry');
 export const useOpenAnswerKey = () => useStep('answer-key');
 
-// Le corrigé n'arrive qu'à son étape : avant, l'API répond 403
-export function useAnswerKey(id: number) {
-  return useQuery({
-    queryKey: ['study-session', id, 'answer-key'],
-    queryFn: () => apiClient.get<AnswerKey>(`/api/study-sessions/${id}/answer-key`),
-  });
-}
-
 // Une séance, même terminée : son bilan se relit après coup
 export function useStudySession(id: number) {
   return useQuery({
     queryKey: ['study-session', id],
     queryFn: () => apiClient.get<StudySession>(`/api/study-sessions/${id}`),
+  });
+}
+
+// Le corrigé n'arrive qu'à son étape : avant, l'API répond 403
+export function useAnswerKey(id: number) {
+  return useQuery({
+    queryKey: ['study-session', id, 'answer-key'],
+    queryFn: () => apiClient.get<AnswerKey>(`/api/study-sessions/${id}/answer-key`),
   });
 }
 

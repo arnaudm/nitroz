@@ -8,6 +8,7 @@ API JSON sur [igo](https://github.com/igocreate/igo). TypeScript, Node 24.
 pnpm start        # tsx watch
 pnpm migrate      # migrations SQL
 pnpm seed         # données de dev
+pnpm reseed       # recrée la base, migre, vide Valkey et resème
 pnpm test         # mocha — vraie base, isolée par transaction
 pnpm lint         # oxlint
 pnpm format       # oxfmt

@@ -33,6 +33,7 @@ pnpm test          # api et front — rapide, pas les E2E
 pnpm test:e2e      # Playwright contre le build
 pnpm migrate       # migrations SQL
 pnpm seed          # données de dev
+pnpm reseed        # recrée la base, migre et resème (demande son nom)
 pnpm pdf           # PDF des fiches — voir « Fiches et PDF »
 pnpm maquette      # données de la maquette
 ```
