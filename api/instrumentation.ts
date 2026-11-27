@@ -46,12 +46,14 @@ const sdk = new NodeSDK({
     'deployment.environment.name': process.env.ENVIRONMENT || process.env.NODE_ENV || 'dev',
   }),
   traceExporter: new OTLPTraceExporter(),
-  metricReader: new PeriodicExportingMetricReader({
-    exporter: new OTLPMetricExporter(),
-    // Grafana Cloud facture au point par minute et par série, un seul inclus :
-    // toutes les 15 s, chaque série coûterait quatre fois.
-    exportIntervalMillis: 60_000,
-  }),
+  metricReaders: [
+    new PeriodicExportingMetricReader({
+      exporter: new OTLPMetricExporter(),
+      // Grafana Cloud facture au point par minute et par série, un seul inclus :
+      // toutes les 15 s, chaque série coûterait quatre fois.
+      exportIntervalMillis: 60_000,
+    }),
+  ],
   // Pas d'exporteur de logs : igo écrit déjà du JSON structuré sur la sortie
   // standard, que le collecteur lit. Les pousser aussi en OTLP les dupliquerait.
   instrumentations: [
