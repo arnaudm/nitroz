@@ -56,6 +56,19 @@ test.describe('famille', () => {
     await expect(page.getByRole('heading', { name: 'Ce lien ne marche plus' })).toBeVisible();
   });
 
+  test('le parent prévoit une récompense', async ({ page }) => {
+    const { invitation } = await createParentNotice();
+    await page.goto(`/invitation/${invitation}`);
+    await page.getByRole('button', { name: 'Je suis d’accord' }).click();
+
+    await page.getByRole('link', { name: 'Récompenses' }).click();
+    await expect(page.getByRole('heading', { name: 'Les récompenses de Léo' })).toBeVisible();
+    await page.getByRole('button', { name: 'Choisir le film du soir' }).click();
+    await page.getByRole('button', { name: 'Ajouter la récompense' }).click();
+    await expect(page.getByText('Dans 10 séances, à la 10e')).toBeVisible();
+    await audit(page);
+  });
+
   test('l’espace famille ne défile pas horizontalement sur téléphone', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     const { invitation } = await createParentNotice();

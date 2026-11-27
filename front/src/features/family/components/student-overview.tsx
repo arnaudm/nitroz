@@ -1,3 +1,5 @@
+import { Link } from 'react-router';
+
 import { GiftIcon, StarIcon } from '@/components/ui/icons';
 import { Pill } from '@/components/ui/pill';
 import { Stars } from '@/components/ui/stars';
@@ -76,7 +78,10 @@ function RewardPanel({ full, name }: { full: FullView; name: string }) {
     <div className="rounded-(--r-l) bg-fill-1 px-5.5 py-5 shadow-[inset_0_0_0_1px_var(--line)]">
       <b className="font-head font-bold">Pas de récompense prévue</b>
       <p className="text-muted">
-        Une récompense arrive au bout d’un nombre de séances : un film, une sortie…
+        Une récompense arrive au bout d’un nombre de séances : un film, une sortie…{' '}
+        <Link to="/famille/recompenses" className="font-bold text-ink underline underline-offset-4">
+          En prévoir une
+        </Link>
       </p>
     </div>
   );

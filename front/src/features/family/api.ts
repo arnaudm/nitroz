@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { apiClient } from '@/lib/api-client';
 
-import type { Family } from './types';
+import type { Family, NewReward, RewardList } from './types';
 
 const familyKey = ['family'] as const;
 
@@ -18,5 +18,40 @@ export function useMarkConfusionSeen() {
   return useMutation({
     mutationFn: (id: number) => apiClient.post<void>(`/api/family/confusions/${id}/seen`, {}),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: familyKey }),
+  });
+}
+
+const rewardsKey = ['rewards'] as const;
+
+export function useRewards() {
+  return useQuery({
+    queryKey: rewardsKey,
+    queryFn: () => apiClient.get<RewardList>('/api/rewards'),
+  });
+}
+
+// Les récompenses se lisent aussi sur le tableau de bord et dans le compteur de l'onglet
+function useRefreshRewards() {
+  const queryClient = useQueryClient();
+  return () =>
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: rewardsKey }),
+      queryClient.invalidateQueries({ queryKey: familyKey }),
+    ]);
+}
+
+export function useCreateReward() {
+  const refresh = useRefreshRewards();
+  return useMutation({
+    mutationFn: (body: NewReward) => apiClient.post<void>('/api/rewards', body),
+    onSuccess: refresh,
+  });
+}
+
+export function useRemoveReward() {
+  const refresh = useRefreshRewards();
+  return useMutation({
+    mutationFn: (id: number) => apiClient.delete<void>(`/api/rewards/${id}`),
+    onSuccess: refresh,
   });
 }

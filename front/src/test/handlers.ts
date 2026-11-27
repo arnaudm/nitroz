@@ -1,7 +1,7 @@
 import { http, HttpResponse } from 'msw';
 
 import type { Me, Settings } from '@/features/accounts/types';
-import type { Family, FamilyStudent } from '@/features/family/types';
+import type { Family, FamilyStudent, RewardList } from '@/features/family/types';
 import type { Invitation } from '@/features/invitations/types';
 import type { Today } from '@/features/today/types';
 import type { Track } from '@/features/tracks/types';
@@ -188,6 +188,34 @@ export const aFamily = (overrides: Partial<Family> = {}): Family => ({
   ...overrides,
 });
 
+export const someRewards = (overrides: Partial<RewardList> = {}): RewardList => ({
+  students: [
+    {
+      student: { id: 1, firstName: 'Léo' },
+      sessionsDone: 12,
+      upcoming: [
+        {
+          id: 4,
+          label: 'Choisir le film du soir',
+          atSession: 15,
+          sessionsLeft: 3,
+          reachedAt: null,
+        },
+      ],
+      reached: [
+        {
+          id: 3,
+          label: 'Une sortie au choix',
+          atSession: 10,
+          sessionsLeft: 0,
+          reachedAt: '2026-11-25T18:00:00.000Z',
+        },
+      ],
+    },
+  ],
+  ...overrides,
+});
+
 export const problem = (
   status: number,
   type: string,
@@ -222,4 +250,5 @@ export const handlers = [
   http.post('/api/invitations/:token/refuse', () => new HttpResponse(null, { status: 204 })),
   http.get('/api/family', () => HttpResponse.json(aFamily())),
   http.post('/api/family/confusions/:id/seen', () => new HttpResponse(null, { status: 204 })),
+  http.get('/api/rewards', () => HttpResponse.json(someRewards())),
 ];

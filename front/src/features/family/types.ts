@@ -67,3 +67,38 @@ export interface Family {
   date: string;
   students: FamilyStudent[];
 }
+
+// Reflète api/app/features/rewards/rewards.dto.ts
+export interface Reward {
+  id: number;
+  label: string;
+  atSession: number;
+  sessionsLeft: number;
+  reachedAt: string | null;
+}
+
+export interface StudentRewards {
+  student: { id: number; firstName: string | null };
+  sessionsDone: number;
+  upcoming: Reward[];
+  reached: Reward[];
+}
+
+export interface RewardList {
+  students: StudentRewards[];
+}
+
+export interface NewReward {
+  studentId: number;
+  label: string;
+  sessions: number;
+}
+
+export const REWARD_IDEAS = [
+  'Choisir le film du soir',
+  '30 min d’écran en plus',
+  'Choisir le repas',
+  'Une sortie au choix',
+];
+
+export const REWARD_STEPS = [5, 10, 15, 20, 30, 40];

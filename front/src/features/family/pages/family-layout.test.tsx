@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 
-import { aParent, aStudent } from '@/test/handlers';
+import { aFamily, aFamilyStudent, aParent, aStudent } from '@/test/handlers';
 import { server } from '@/test/msw-server';
 import { renderWithProviders } from '@/test/render';
 
@@ -29,5 +29,20 @@ describe('FamilyLayout', () => {
     renderWithProviders(<FamilyLayout />, { route: '/famille' });
 
     await expect.poll(() => screen.getByTestId('location').textContent).toBe('/aujourdhui');
+  });
+  it('n’offre pas les onglets du suivi complet en encouragement', async () => {
+    server.use(
+      http.get('/api/accounts/me', () => HttpResponse.json(aParent())),
+      http.get('/api/family', () =>
+        HttpResponse.json(
+          aFamily({ students: [aFamilyStudent({ access: 'encouragement', full: null })] }),
+        ),
+      ),
+    );
+
+    renderWithProviders(<FamilyLayout />, { route: '/famille' });
+
+    await screen.findByRole('link', { name: 'Famille' });
+    expect(screen.queryByRole('link', { name: /Récompenses/ })).not.toBeInTheDocument();
   });
 });

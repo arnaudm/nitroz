@@ -200,3 +200,8 @@ export const markConfusionSeen = async (adult: UserRow, id: number): Promise<See
   }
   return { ok: true };
 };
+
+// Le niveau d'un adulte sur un élève, une fois l'invitation acceptée ; null s'il ne le suit pas
+export const accessTo = async (adultId: number, studentId: number) =>
+  (await Follower.where({ user_id: adultId, student_id: studentId, status: 'accepted' }).first())
+    ?.access ?? null;

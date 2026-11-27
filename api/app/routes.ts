@@ -5,6 +5,7 @@ import chapters from './features/chapters/chapters.routes';
 import confusions from './features/confusions/confusions.routes';
 import family from './features/family/family.routes';
 import invitations from './features/invitations/invitations.routes';
+import rewards from './features/rewards/rewards.routes';
 import studySessions from './features/study-sessions/study-sessions.routes';
 import today from './features/today/today.routes';
 import tracks from './features/tracks/tracks.routes';
@@ -15,6 +16,7 @@ export const init = (app: Express) => {
   app.api('/confusions', confusions);
   app.api('/family', family);
   app.api('/invitations', invitations);
+  app.api('/rewards', rewards);
   app.api('/study-sessions', studySessions);
   app.api('/today', today);
   app.api('/tracks', tracks);

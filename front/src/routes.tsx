@@ -72,6 +72,10 @@ const routes = createBrowserRouter([
             lazy: () => import('@/features/family/pages/family-layout'),
             children: [
               { path: 'famille', lazy: () => import('@/features/family/pages/family-page') },
+              {
+                path: 'famille/recompenses',
+                lazy: () => import('@/features/family/pages/rewards-page'),
+              },
             ],
           },
           {
