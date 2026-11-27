@@ -79,10 +79,10 @@ Livrée le 24/11/2026. Les règles (séances proposées, semaine, série) repren
 **En tant qu'**élève, **je veux** trouver mes deux séances du jour prêtes, **afin de** savoir quoi faire sans avoir à chercher.
 
 - **La semaine** en haut : « Cette semaine : 1 séance sur 10 », et une barre avec une case par séance prévue (deux par jour de révision).
-- **Les deux séances**, côte à côte :
+- **Les deux séances**, l'une sous l'autre :
   - celle à faire maintenant sur la carte blanche, « Séance 1 » : la matière, le code et le titre du chapitre (« M01 · Calculs de base… »), le type (nouveau chapitre, feuille 2, révision…), le programme du cours (« Au programme : … »), les étoiles du chapitre (celle à gagner en pointillé), les étapes (lire la fiche, puis chaque exercice), la durée « environ » ;
-  - l'autre, « Séance 2 · ensuite » : le chapitre, le type, la durée. Une fois faite, une séance montre « faite » et ses étoiles.
-- Dessous : la série (US-13), et la récompense des parents s'il y en a une (US-29).
+  - l'autre, « Séance 2 · ensuite » : le chapitre, le type, la durée. Une fois faite, une séance montre « faite » et ses étoiles, et mène à son chapitre.
+- Dessous, ou à droite sur grand écran : la série (US-13), et la récompense des parents s'il y en a une (US-29).
 - Pour un élève qui débute : le premier chapitre de la matière la plus importante (maths ou français).
 - Pas de planning, pas de prochains jours.
 

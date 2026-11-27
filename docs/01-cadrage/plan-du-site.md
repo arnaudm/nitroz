@@ -90,7 +90,7 @@ Tous les comptes
 | Page | Ce qu'on y voit | Action principale |
 |---|---|---|
 | Bienvenue | En deux étapes : l'avatar, les jours de séance | C'est parti |
-| Aujourd'hui | « Cette semaine : 6 séances sur 10 » et sa barre, une case par séance. Les deux séances du jour côte à côte : celle à faire sur la carte blanche (chapitre, ce qui est au programme, étoiles, étapes, durée « environ »), l'autre « ensuite », ou « faite » avec ses étoiles et « Voir mon avancement », qui mène au chapitre. La série (« Tu peux encore manquer un jour cette semaine sans la casser »). La récompense des parents s'il y en a une (« Choisir le film du soir, dans 7 séances »). Après les deux séances : « Tu peux t'arrêter là », ou en faire une autre. Pas de planning, pas de prochains jours | Lancer la séance |
+| Aujourd'hui | « Cette semaine : 6 séances sur 10 » et sa barre, une case par séance. Les deux séances du jour l'une sous l'autre : celle à faire sur la carte blanche (chapitre, ce qui est au programme, étoiles, étapes, durée « environ »), l'autre « ensuite », ou « faite » avec ses étoiles et « Voir mon avancement », qui mène au chapitre. Sur grand écran, à droite : la série (« Tu peux encore manquer un jour cette semaine sans la casser »). La récompense des parents s'il y en a une (« Choisir le film du soir, dans 7 séances »). Après les deux séances : « Tu peux t'arrêter là », ou en faire une autre. Pas de planning, pas de prochains jours | Lancer la séance |
 | Choisir une matière | Les matières. En choisir une : le site propose le prochain chapitre de cette matière ; les autres chapitres de la matière sont repliés sous « Un autre chapitre » | Lancer la séance |
 | Séance, cours | La fiche de cours sur papier clair. Sur chaque encadré, un bouton « Explique-moi comme si j'avais 5 ans » : l'explication, écrite à l'avance dans la fiche, s'ouvre sous l'encadré (« Dit autrement », puis « Encore plus simple »), avec « J'ai compris » ou « Toujours pas compris », qui prévient le parent | J'ai lu, à la feuille |
 | Séance, feuille | La feuille avec les champs de réponse, le compteur « 7 réponses sur 9 ». En maths, les champs qui attendent une expression s'ouvrent avec un clavier de maths à l'écran (x², √, fractions), et une zone de calcul a une ligne par étape : essai sur M05 | Valider ma feuille (actif quand tout est rempli) |
@@ -139,7 +139,7 @@ Aujourd'hui ── Lancer la séance          (séance du jour, autre matière o
 
 ## Deux séances par jour
 
-- **Chaque jour de révision, le site propose deux séances** d'environ 20 minutes, affichées côte à côte : « Séance 1 », « Séance 2 · ensuite ». C'est le rythme qu'il faut pour couvrir le programme. Après la deuxième, l'élève peut s'arrêter, ou en faire une autre.
+- **Chaque jour de révision, le site propose deux séances** d'environ 20 minutes, affichées l'une sous l'autre : « Séance 1 », « Séance 2 · ensuite ». C'est le rythme qu'il faut pour couvrir le programme. Après la deuxième, l'élève peut s'arrêter, ou en faire une autre.
 - La deuxième séance se lance depuis le bilan de la première (« Voir ma deuxième séance ») ou depuis « Aujourd'hui ».
 - Les deux séances portent sur des chapitres différents : ce qui est dû d'abord, sinon un nouveau chapitre.
 
