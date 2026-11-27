@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useRef } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -13,10 +14,18 @@ type CorrectedSheetProps = {
   result: Result;
   // « Revoir le cours » sous un indice ; sans lui, pas d'indice
   onShowLesson?: () => void;
+  // sous une question à revoir : « Je pense que ma réponse est juste »
+  questionAction?: (ref: string) => ReactNode;
 };
 
 // La feuille corrigée : les réponses de l'élève, justes ou à revoir, jamais la bonne réponse
-export function CorrectedSheet({ session, worksheet, result, onShowLesson }: CorrectedSheetProps) {
+export function CorrectedSheet({
+  session,
+  worksheet,
+  result,
+  onShowLesson,
+  questionAction,
+}: CorrectedSheetProps) {
   const contentRef = useRef<HTMLDivElement>(null);
   const slots = useFieldSlots(contentRef, worksheet.html);
   const byRef = new Map(worksheet.questions.map((q) => [q.ref, q]));
@@ -72,6 +81,7 @@ export function CorrectedSheet({ session, worksheet, result, onShowLesson }: Cor
             {slot.last && mark === false && (
               <>
                 <span className="mark redo">à revoir</span>
+                {questionAction?.(slot.ref)}
                 {onShowLesson && (result.feedback[slot.ref] || hinted.has(slot.ref)) && (
                   <span className="indice">
                     {result.feedback[slot.ref] ?? result.hints[slot.ref]}

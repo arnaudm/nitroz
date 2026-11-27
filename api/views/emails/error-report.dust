@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="fr">
+<body style="font-family: Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.5; color: #22263f;">
+  <p style="font-size: 22px; font-weight: bold;">Signalement : {chapter}</p>
+  <p><strong>Fiche :</strong> {sheet}</p>
+{?question}
+  <p><strong>Question :</strong> {question.label}<br>
+  <strong>Réponse donnée :</strong> {question.given}<br>
+  <strong>Réponse attendue :</strong> {question.expected}</p>
+{/question}
+  <p><strong>Message :</strong> {?message}{message}{:else}(aucun){/message}</p>
+  <p style="color: #5b6678; font-size: 15px;">Envoyé par {from} ({role}). Répondre à cette adresse.</p>
+</body>
+</html>

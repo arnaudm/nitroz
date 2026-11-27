@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router';
 import { PageTitle } from '@/components/layout/page-title';
 import { Card } from '@/components/ui/card';
 import { Paper } from '@/components/ui/paper';
+import { ReportError } from '@/features/error-reports/sections/report-error';
 import { Stars } from '@/components/ui/stars';
 import { PageHeading } from '@/components/ui/typography';
 import { ApiError } from '@/lib/api-client';
@@ -74,6 +75,7 @@ export function AdultChapterPage() {
               html={lessonHtml}
             />
           )}
+          {lessonHtml && <ReportError chapter={c.code} sheet="cours" formal />}
           {worksheets.map((w) =>
             w.answerKeyHtml ? (
               <details key={w.number} className="rounded-(--r-l) border border-line bg-card">
@@ -87,6 +89,12 @@ export function AdultChapterPage() {
                     title={title}
                     kind={`Corrigé de la feuille ${w.number}`}
                     html={w.answerKeyHtml}
+                  />
+                  <ReportError
+                    chapter={c.code}
+                    sheet={w.number === 2 ? 'corrige-2' : 'corrige-1'}
+                    formal
+                    className="mt-3"
                   />
                 </div>
               </details>

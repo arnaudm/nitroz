@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import type { ReactNode } from 'react';
 
 type DialogProps = {
@@ -10,7 +11,8 @@ type DialogProps = {
   wide?: boolean;
 };
 
-// Fenêtre modale native : le focus y reste, Échap la ferme
+// Fenêtre modale native : le focus y reste, Échap la ferme. Rendue dans le body, elle
+// n'hérite pas des couleurs d'une feuille où son lien se trouve.
 export function Dialog({ open, onClose, label, children, wide = false }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
 
@@ -26,7 +28,7 @@ export function Dialog({ open, onClose, label, children, wide = false }: DialogP
     }
   }, [open]);
 
-  return (
+  return createPortal(
     <dialog
       ref={ref}
       aria-label={label}
@@ -34,6 +36,7 @@ export function Dialog({ open, onClose, label, children, wide = false }: DialogP
       className={`m-auto max-h-[85vh] overflow-auto rounded-(--r-l) border border-line-2 bg-card px-7 py-6.5 text-ink backdrop:bg-[rgba(5,8,25,.7)] ${wide ? 'max-w-[min(680px,calc(100vw-32px))]' : 'max-w-[min(460px,calc(100vw-32px))]'}`}
     >
       {children}
-    </dialog>
+    </dialog>,
+    document.body,
   );
 }

@@ -9,6 +9,7 @@ import { Card } from '@/components/ui/card';
 import { FicheOutline, outlineFiche } from '@/components/ui/fiche-outline';
 import { ExplainBoxes } from '@/components/ui/explain-boxes';
 import { useChapter, useReportConfusion } from '@/features/chapters/api';
+import { ReportError } from '@/features/error-reports/sections/report-error';
 import { NotFoundPage } from '@/features/legal/pages/not-found-page';
 import { Paper } from '@/components/ui/paper';
 import { Stepper } from '@/components/ui/stepper';
@@ -79,6 +80,7 @@ function LessonStep({ session, view }: { session: StudySession; view: 'cours' | 
             onStillConfused={(box, level) => confusion.mutateAsync({ box, level })}
           />
         </Paper>
+        <ReportError chapter={session.chapter.code} sheet="cours" />
         {!lesson && session.lessonHtml && (
           <details className="rounded-(--r-l) border border-line bg-card">
             <summary className="flex min-h-(--hit) cursor-pointer items-center px-5.5 py-3.5 font-bold">

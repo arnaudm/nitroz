@@ -157,6 +157,15 @@ describe('ResultSection', () => {
       .toBe('/chapitre/M01/seance/cours');
   });
 
+  it('laisse signaler une question à revoir, et la feuille entière', () => {
+    renderResult();
+
+    expect(
+      screen.getAllByRole('button', { name: 'Je pense que ma réponse est juste' }),
+    ).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'Signaler une erreur' })).toBeInTheDocument();
+  });
+
   it('relu depuis le corrigé, ne propose plus que le retour', () => {
     renderResult(aResult(), { to: '/chapitre/M01/seance/corrige', label: 'Retour au corrigé' });
 

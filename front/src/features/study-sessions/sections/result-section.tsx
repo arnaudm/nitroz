@@ -5,6 +5,8 @@ import { ButtonLink } from '@/components/ui/button-link';
 import { Card } from '@/components/ui/card';
 import { Stars } from '@/components/ui/stars';
 import { KINDS } from '@/features/today/types';
+import { ReportError } from '@/features/error-reports/sections/report-error';
+import type { Sheet } from '@/features/error-reports/types';
 
 import { useOpenAnswerKey, useRetry } from '../api';
 import { CorrectedSheet } from '../components/corrected-sheet';
@@ -139,6 +141,12 @@ function Verdict({
   );
 }
 
+// Sous chaque question à revoir : « Je pense que ma réponse est juste »
+const reportQuestion = (chapter: string, sheet: Sheet) =>
+  function ReportQuestion(ref: string) {
+    return <ReportError chapter={chapter} sheet={sheet} question={ref} />;
+  };
+
 // Le résultat : la feuille corrigée, juste ou à revoir, jamais la bonne réponse. Relu
 // depuis le corrigé, il est en lecture seule : `back` y ramène.
 export function ResultSection({
@@ -156,6 +164,7 @@ export function ResultSection({
   const retry = useRetry();
   const answerKey = useOpenAnswerKey();
   const lesson = canView(session, 'cours') ? sessionPath(session.chapter.code, 'cours') : null;
+  const sheet: Sheet = worksheet.number === 2 ? 'feuille-2' : 'feuille-1';
 
   return (
     <div
@@ -168,7 +177,9 @@ export function ResultSection({
           worksheet={worksheet}
           result={result}
           onShowLesson={lesson ? () => navigate(lesson) : undefined}
+          questionAction={reportQuestion(session.chapter.code, sheet)}
         />
+        <ReportError chapter={session.chapter.code} sheet={sheet} />
       </div>
 
       <aside className="flex flex-col gap-3.5 min-[861px]:sticky min-[861px]:top-23.5">

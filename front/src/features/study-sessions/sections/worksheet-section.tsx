@@ -8,6 +8,7 @@ import { Card } from '@/components/ui/card';
 import { Paper } from '@/components/ui/paper';
 import { Stars } from '@/components/ui/stars';
 import { KINDS } from '@/features/today/types';
+import { ReportError } from '@/features/error-reports/sections/report-error';
 
 import { CURRENT_SESSION, useSaveAnswer, useSubmitWorksheet } from '../api';
 import { AnswerField } from '../components/answer-field';
@@ -159,6 +160,10 @@ export function WorksheetSection({
             );
           })}
         </Paper>
+        <ReportError
+          chapter={session.chapter.code}
+          sheet={worksheet.number === 2 ? 'feuille-2' : 'feuille-1'}
+        />
       </div>
 
       <aside className="flex flex-col gap-3.5 min-[861px]:sticky min-[861px]:top-23.5">

@@ -8,6 +8,7 @@ import { Card } from '@/components/ui/card';
 import { ExplainBoxes } from '@/components/ui/explain-boxes';
 import { Paper } from '@/components/ui/paper';
 import { TextLink } from '@/components/ui/typography';
+import { ReportError } from '@/features/error-reports/sections/report-error';
 import { useResumePath } from '@/features/study-sessions/api';
 import { useLaunchSession } from '@/features/study-sessions/use-launch-session';
 import { ApiError } from '@/lib/api-client';
@@ -75,6 +76,7 @@ export function LessonPage() {
               onStillConfused={(box, level) => confusion.mutateAsync({ box, level })}
             />
           </Paper>
+          <ReportError chapter={c.code} sheet="cours" />
         </div>
         <aside className="flex flex-col gap-3.5 min-[861px]:sticky min-[861px]:top-23.5">
           <Card className="flex flex-col gap-3.5 sm:px-5.5 sm:py-5">

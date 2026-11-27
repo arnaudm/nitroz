@@ -169,5 +169,24 @@ test.describe('correction', () => {
       .analyze();
 
     expect(results.violations).toEqual([]);
+
+    // une réponse juste écrite autrement : l'élève la signale sans quitter le résultat
+    await page.getByRole('button', { name: 'Je pense que ma réponse est juste' }).first().click();
+    const dialog = page.getByRole('dialog', { name: 'Je pense que ma réponse est juste' });
+    await expect(dialog).toBeVisible();
+    // la page derrière la fenêtre est assombrie : l'audit porte sur la fenêtre
+    const inDialog = await new AxeBuilder({ page })
+      .include('dialog[open]')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    expect(inDialog.violations).toEqual([]);
+    await dialog.getByRole('textbox').fill('J’ai écrit 17,0');
+    await dialog.getByRole('button', { name: 'Envoyer' }).click();
+    await expect(
+      dialog.getByText('Merci, c’est envoyé. On corrige la fiche si besoin.'),
+    ).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(page.getByText('79 %')).toBeVisible();
   });
 });

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Paper } from '@/components/ui/paper';
+import { ReportError } from '@/features/error-reports/sections/report-error';
 
 import { useAnswerKey, useFinish } from '../api';
 import { CorrectedSheet } from '../components/corrected-sheet';
@@ -40,6 +41,12 @@ export function AnswerKeySection({ session }: { session: StudySession }) {
             }
             kind={`Corrigé de la feuille ${session.worksheet?.number ?? ''}`}
             html={key.data.html}
+          />
+        )}
+        {key.data && (
+          <ReportError
+            chapter={session.chapter.code}
+            sheet={session.worksheet?.number === 2 ? 'corrige-2' : 'corrige-1'}
           />
         )}
         {session.worksheet && session.result && (
