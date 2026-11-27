@@ -39,6 +39,19 @@ describe('StudentLayout', () => {
     expect(await screen.findByText('Ta série : 3 jours de révision d’affilée')).toBeInTheDocument();
   });
 
+  it('garde l’onglet « Mes chapitres » actif sur la page d’un chapitre', async () => {
+    server.use(
+      http.get('/api/accounts/me', () => HttpResponse.json(aStudent({ onboarded: true }))),
+    );
+
+    renderWithProviders(<StudentLayout />, { route: '/chapitre/M01' });
+
+    expect(await screen.findByRole('link', { name: 'Mes chapitres' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+  });
+
   it('renvoie vers la bienvenue tant qu’elle n’est pas faite', async () => {
     renderWithProviders(<StudentLayout />, { route: '/aujourdhui' });
 

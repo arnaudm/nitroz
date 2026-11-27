@@ -1,4 +1,4 @@
-import { NavLink, Navigate } from 'react-router';
+import { Link, NavLink, Navigate, useLocation } from 'react-router';
 
 import { SiteShell } from '@/components/layout/site-shell';
 import { CheckIcon } from '@/components/ui/icons';
@@ -16,6 +16,7 @@ export function StudentLayout() {
   const me = useMe().data;
   // la série vient des séances du jour : même requête que la page « Aujourd'hui »
   const streak = useToday().data?.streak.days;
+  const { pathname } = useLocation();
   if (!me) {
     return null;
   }
@@ -35,6 +36,14 @@ export function StudentLayout() {
           <NavLink to="/aujourdhui" className={tab}>
             Aujourd’hui
           </NavLink>
+          <Link
+            to="/chapitres"
+            className={tab}
+            // la page d'un chapitre reste dans « Mes chapitres »
+            aria-current={pathname.startsWith('/chapitre') ? 'page' : undefined}
+          >
+            Mes chapitres
+          </Link>
         </nav>
       }
       actions={

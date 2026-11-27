@@ -24,7 +24,15 @@ const connect = () =>
 const sha256 = (value: string) => createHash('sha256').update(value).digest('hex');
 
 // Un élève qui n'appartient qu'au test, et le jeton d'un lien pour s'y connecter
-export async function createStudent({ onboarded = false } = {}) {
+// Un chapitre déjà travaillé : ses étoiles et sa prochaine étape
+interface Progress {
+  chapter: string;
+  stars: number;
+  nextKind: 'new' | 'retry' | 'worksheet2' | 'review' | null;
+  dueInDays?: number;
+}
+
+export async function createStudent({ onboarded = false, progress = [] as Progress[] } = {}) {
   const id = `${Date.now()}-${randomBytes(4).toString('hex')}`;
   const email = `leo-${id}@nitroz.test`;
   const token = randomBytes(32).toString('base64url');
@@ -48,6 +56,13 @@ export async function createStudent({ onboarded = false } = {}) {
        VALUES (?, ?, ?, ?)`,
       [user.insertId, sha256(token), sha256('000000'), new Date(Date.now() + 15 * 60 * 1000)],
     );
+    for (const p of progress) {
+      await db.execute(
+        `INSERT INTO chapter_progress (student_id, track, chapter, stars, next_kind, due_on)
+         VALUES (?, '3eme-2026-2027', ?, ?, ?, DATE_ADD(CURDATE(), INTERVAL ? DAY))`,
+        [user.insertId, p.chapter, p.stars, p.nextKind, p.dueInDays ?? 0],
+      );
+    }
   } finally {
     await db.end();
   }
