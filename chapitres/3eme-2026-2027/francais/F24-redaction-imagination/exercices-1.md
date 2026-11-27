@@ -1,0 +1,43 @@
+---
+titre: La rédaction : sujet d'imagination
+duree: 15 min
+---
+
+## Exercice 1 : Imparfait ou passé simple ?
+
+Coche le temps qui convient (décor ou habitude : imparfait ; action soudaine : passé simple), puis écris le verbe conjugué.
+*Exemple :* La nuit (tomber) doucement sur la ville. → imparfait · *tombait*
+
+| Phrase | Imparfait | Passé simple | Verbe |
+|---|---|---|---|
+| a) Chaque matin, la boulangère (ouvrir) sa boutique. | ☑ | ☐ | [...=ouvrait] |
+| b) Le ciel (être) gris et bas. | ☑ | ☐ | [...=était] |
+| c) Tout à coup, Hugo (se retourner). | ☐ | ☑ | [...=se retourna] |
+
+## Exercice 2 : Les cinq sens
+
+Coche le sens qui perçoit chaque détail. *Exemple :* le grincement de la porte → l'ouïe.
+
+| Détail | Vue | Ouïe | Odorat | Toucher | Goût |
+|---|---|---|---|---|---|
+| a) L'odeur du pain chaud envahissait la rue. | ☐ | ☐ | ☑ | ☐ | ☐ |
+| b) Le métal glacé lui brûlait les doigts. | ☐ | ☐ | ☐ | ☑ | ☐ |
+| c) Au loin, une cloche sonna. | ☐ | ☑ | ☐ | ☐ | ☐ |
+
+## Exercice 3 : Rester cohérent avec le texte
+
+> Dans la plaine rase, sous la nuit sans étoiles, d'une obscurité et d'une épaisseur d'encre, un homme suivait seul la grande route de Marchiennes à Montsou, dix kilomètres de pavé coupant tout droit, à travers les champs de betteraves. — Émile Zola, *Germinal* (1885), première phrase
+
+Coche la bonne réponse. *Exemple :* un texte écrit avec « je » → la suite garde « je ».
+
+a) À quel temps sont les verbes ? ☐ au présent ☑ à l'imparfait ☐ au passé composé
+
+b) Quelle phrase peut ouvrir la suite ?\
+☐ Je sortis mon téléphone pour m'éclairer. ☐ Il fait beau, et l'homme se repose au soleil.\
+☑ Soudain, au loin, l'homme aperçut des feux rouges.
+
+## Exercice 4 : Imagine la suite ⭐
+
+L'homme voit une lumière. Raconte la suite (4 à 6 lignes) à la 3e personne, à l'imparfait et au passé simple, avec un bruit ou une odeur.
+
+[lignes 5]

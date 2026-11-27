@@ -1,0 +1,46 @@
+---
+titre: La dictée : se relire avec une check-list
+duree: 20 min
+---
+
+## Exercice 1 : Quelle ligne de la check-list ?
+
+Le mot en gras est à revoir. Coche ce qui permet de le corriger, puis écris le mot corrigé.
+*Exemple :* Tu **chante** bien. → verbe (accord avec le sujet) · *chantes*
+
+| Phrase | Verbe | é ou er | Homophone | Adjectif | Mot corrigé |
+|---|---|---|---|---|---|
+| a) Ils **mange** une pomme. | ☑ | ☐ | ☐ | ☐ | [...=mangent] |
+| b) Je vais **acheté** du pain. | ☐ | ☑ | ☐ | ☐ | [...=acheter] |
+| c) Il **à** perdu sa clé. | ☐ | ☐ | ☑ | ☐ | [...=a] |
+| d) Des fleurs **rouge** poussent. | ☐ | ☐ | ☐ | ☑ | [...=rouges] |
+| e) Il a **trouver** un trésor. | ☐ | ☑ | ☐ | ☐ | [...=trouvé] |
+
+## Exercice 2 : Le participe passé
+
+Écris le participe passé du verbe entre parenthèses, accordé s'il le faut.
+*Exemple :* Elles sont (venir) en bus. → *venues*
+
+| Phrase | Participe passé |
+|---|---|
+| a) Mes sœurs sont (partir) hier. | [...=parties] |
+| b) Les filles ont (chanter) toute la soirée. | [...=chanté] |
+| c) La lettre est (arriver) ce matin. | [...=arrivée] |
+| d) Nous avons (finir) nos devoirs. | [...=fini] |
+| e) Les gâteaux sont (cuire). | [...=cuits] |
+
+## Exercice 3 : Relire une dictée ⭐
+
+Chaque phrase contient **une** erreur. Écris le mot corrigé.
+
+1\. Ce matin-là, les rues du port étaient désertes et silencieuse. [...=silencieuses]
+
+2\. Tom et sa sœur marchait vers la jetée sans rien dire. [...=marchaient]
+
+3\. Les pêcheurs avaient décidé de rester a terre. [...=à]
+
+4\. Soudain, Tom montra la mer : « Regarde ! Un bateau va accosté ! » [...=accoster]
+
+5\. Sa sœur vit une barque qui dansait sur les vagues, ou un vieil homme ramait. [...=où]
+
+6\. Les deux enfants sont descendu sur la plage pour l'aider. [...=descendus]
