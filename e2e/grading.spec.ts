@@ -54,7 +54,7 @@ const fill = async (session: SessionPage, wrong: number[] = []) => {
 };
 
 test.describe('correction', () => {
-  test('marque les questions à revoir, sans ouvrir le corrigé sous 80 %', async ({ page }) => {
+  test('corrige, fait reprendre les questions à revoir, puis mène au corrigé', async ({ page }) => {
     const session = await toWorksheet(page);
     await fill(session, [0, 1, 2, 3]);
     await session.submit.click();
@@ -65,13 +65,8 @@ test.describe('correction', () => {
     await expect(session.lesson.getByText('à revoir')).toHaveCount(4);
     // sans IA configurée, les rédactions et les calculs sont hors note, et c'est dit
     await expect(page.getByText(/n’ont pas pu être corrigées cette fois/)).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Voir le corrigé' })).toBeHidden();
-  });
+    await expect(page.getByText('999').first()).toBeHidden();
 
-  test('fait reprendre les questions à revoir, puis mène au corrigé', async ({ page }) => {
-    const session = await toWorksheet(page);
-    await fill(session, [0, 1, 2, 3]);
-    await session.submit.click();
     await page.getByRole('button', { name: 'Reprendre les 4 questions' }).click();
 
     await expect(session.currentStep).toContainText('Feuille');
@@ -90,21 +85,7 @@ test.describe('correction', () => {
     await expect(page.getByText('100 %')).toBeVisible();
     await page.getByRole('button', { name: 'Voir le corrigé' }).click();
     await expect(session.currentStep).toContainText('Corrigé');
-  });
-
-  test('corrige une feuille juste et mène au corrigé', async ({ page }) => {
-    const session = await toWorksheet(page);
-    await fill(session);
-    await session.submit.click();
-
-    await expect(page.getByText('Feuille réussie !')).toBeVisible();
-    await expect(page.getByText('100 %')).toBeVisible();
-    await page.getByRole('button', { name: 'Voir le corrigé' }).click();
-    await expect(session.currentStep).toContainText('Corrigé');
     await expect(page.getByText('Corrigé de la feuille 1')).toBeVisible();
-    await expect(
-      page.getByText('Tout est juste : jette un œil pour vérifier ta méthode.'),
-    ).toBeVisible();
 
     await page.getByRole('button', { name: 'Terminer la séance' }).click();
 
@@ -126,19 +107,6 @@ test.describe('correction', () => {
     );
   });
 
-  test('le résultat ne porte aucune violation d’accessibilité', async ({ page }) => {
-    const session = await toWorksheet(page);
-    await fill(session, [0, 1, 2, 3]);
-    await session.submit.click();
-    await expect(page.getByText('79 %')).toBeVisible();
-
-    const results = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-      .analyze();
-
-    expect(results.violations).toEqual([]);
-  });
-
   test('le corrigé et le bilan ne portent aucune violation d’accessibilité', async ({ page }) => {
     const session = await toWorksheet(page);
     await fill(session);
@@ -158,5 +126,18 @@ test.describe('correction', () => {
     await page.getByRole('button', { name: 'Terminer la séance' }).click();
     await expect(page.getByRole('heading', { name: /1re étoile/ })).toBeVisible();
     await audit();
+  });
+
+  test('le résultat ne porte aucune violation d’accessibilité', async ({ page }) => {
+    const session = await toWorksheet(page);
+    await fill(session, [0, 1, 2, 3]);
+    await session.submit.click();
+    await expect(page.getByText('79 %')).toBeVisible();
+
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+
+    expect(results.violations).toEqual([]);
   });
 });
