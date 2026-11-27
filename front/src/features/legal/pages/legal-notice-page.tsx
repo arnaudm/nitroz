@@ -30,8 +30,13 @@ export function LegalNoticePage() {
       </p>
       <h2 className={h2}>Contenus</h2>
       <p>
-        Les fiches de cours et d’exercices sont écrites pour ce site. Les programmes suivis sont
-        ceux du cycle 4 de l’Éducation nationale.
+        Les fiches de cours et d’exercices sont rédigées avec l’aide d’une intelligence
+        artificielle, puis relues une à une avant d’être publiées. Elles suivent les programmes du
+        cycle 4 de l’Éducation nationale. Une erreur, une question ? Écrivez-nous à{' '}
+        <a href="mailto:contact@nitroz.fr" className="underline underline-offset-[3px]">
+          contact@nitroz.fr
+        </a>
+        .
       </p>
     </div>
   );

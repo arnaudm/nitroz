@@ -25,6 +25,7 @@ describe('pages légales', () => {
     expect(document.title).toBe('Mentions légales · Nitroz');
     expect(screen.getByText(/Hetzner Online GmbH/)).toBeInTheDocument();
     expect(screen.getByText(/édité par un particulier/)).toBeInTheDocument();
+    expect(screen.getByText(/relues une à une avant d’être publiées/)).toBeInTheDocument();
     expect(screen.queryByText(/à compléter/i)).not.toBeInTheDocument();
   });
 
