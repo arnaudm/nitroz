@@ -4,6 +4,9 @@ import { afterAll, afterEach, beforeAll } from 'vitest';
 
 import { server } from './msw-server';
 
+// jsdom ne fait pas défiler la page
+window.scrollTo = () => {};
+
 // jsdom ne sait pas ouvrir une <dialog> : on lui prête le strict nécessaire
 if (!HTMLDialogElement.prototype.showModal) {
   HTMLDialogElement.prototype.showModal = function () {

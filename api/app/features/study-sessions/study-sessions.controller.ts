@@ -48,6 +48,7 @@ const respond = async (res: Response<dto.StudySession>, session: StudySessionRow
         described.stars,
         described.lessonHtml,
         described.worksheet,
+        described.result,
       ),
     );
 };
@@ -170,3 +171,24 @@ export const submit: ApiHandler<{ params: typeof dto.SessionId }> = async (
   await respond(res, result.session);
 };
 submit.params = dto.SessionId;
+
+// Le corrigé n'est ouvert qu'après la réussite, ou sur une feuille non notée : avant, 409
+export const openAnswerKey: ApiHandler<{ params: typeof dto.SessionId }> = async (
+  req,
+  res: Response<dto.StudySession>,
+) => {
+  const student = await studentOf(req, res);
+  if (!student) {
+    return;
+  }
+  const session = await ownOngoing(student.id, req.params.id);
+  if (!session) {
+    return void sendProblem(res, 404, { type: SESSION_NOT_FOUND });
+  }
+  const result = await service.openAnswerKey(session);
+  if ('error' in result) {
+    return void sendProblem(res, 409, { type: '/problems/step-not-allowed' });
+  }
+  await respond(res, result.session);
+};
+openAnswerKey.params = dto.SessionId;

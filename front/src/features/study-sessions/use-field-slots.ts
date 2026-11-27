@@ -7,6 +7,8 @@ export interface FieldSlot {
   ref: string;
   option?: number;
   optionLabel?: string;
+  // le dernier emplacement de sa question : la marque et l'indice s'y placent
+  last: boolean;
 }
 
 // Ce que dit une case : l'en-tête de sa colonne, ou le texte qui la suit
@@ -39,11 +41,12 @@ export function useFieldSlots(contentRef: RefObject<HTMLDivElement | null>, html
     }
     const elements = [...content.querySelectorAll<HTMLElement>('[data-q]')];
     setSlots(
-      elements.map((element) => ({
+      elements.map((element, i) => ({
         element,
         ref: element.dataset.q!,
         option: element.dataset.option ? Number(element.dataset.option) : undefined,
         optionLabel: element.dataset.option ? optionLabelOf(element) : undefined,
+        last: elements[i + 1]?.dataset.q !== element.dataset.q,
       })),
     );
   }, [contentRef, html]);

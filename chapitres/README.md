@@ -81,13 +81,32 @@ Une feuille est un **formulaire à l'écran** : chaque champ à remplir est une 
 
 | Marque | Ce qu'elle devient | Pour |
 |---|---|---|
-| `[...]` | un champ texte | un nombre, un mot, une courte réponse |
+| `[...]` | un champ texte | un nombre, un mot, une courte réponse ; la réponse attendue s'écrit dedans : `[...=17]` |
 | `[cadre N]` | une zone de calcul de N lignes | un calcul en plusieurs étapes |
 | `[lignes N]` | une zone de rédaction de N lignes | une phrase ou un paragraphe |
-| `☐` | une case à cocher | un choix ; les cases d'une même ligne ou d'un même tableau vont ensemble |
+| `☐` | une case à cocher | un choix ; les cases d'une même ligne (ou d'une même ligne de tableau) vont ensemble ; la bonne s'écrit `☑` |
 | une cellule de tableau vide | un champ | un tableau à compléter |
 
-La façon d'écrire **la réponse attendue** de chaque champ dans la feuille est en cours de définition. En attendant, c'est le corrigé qui fait foi.
+### Les réponses attendues
+
+La réponse attendue s'écrit **dans la marque du champ**, au plus près de sa question. Le site s'en sert pour corriger ; elle n'est jamais montrée à l'élève, ni imprimée dans le PDF.
+
+| Marque | Réponse attendue |
+|---|---|
+| `[...=17]` | le champ attend `17` |
+| `[...=4,5\|4.5]` | plusieurs formes acceptées, séparées par `\|` |
+| `☑` | la bonne case ; elle s'affiche `☐` comme les autres. Plusieurs `☑` dans un groupe : il faut toutes les cocher, et seulement elles |
+| `[...=nom]` dans une cellule | une cellule à compléter et corriger ; une cellule laissée vide sans marque reste facultative et n'est pas corrigée |
+
+La comparaison est faite par une règle :
+
+- **Un nombre** se compare en valeur : `4,5`, `4.5` et `4,50` sont justes pour `[...=4,5]`. Les espaces des milliers et le signe `−` sont acceptés.
+- **Une fraction** (`[...=2/3]`) se compare telle quelle : `4/6` n'est pas juste pour `2/3`. Pour accepter une forme non simplifiée, l'ajouter avec `|`.
+- **Un mot ou une courte réponse** : sans tenir compte des majuscules, des espaces en trop, du type d'apostrophe ni du point final. Les accents comptent : une autre orthographe acceptée s'ajoute avec `|`.
+
+Les zones de calcul (`[cadre N]`) et de rédaction (`[lignes N]`) n'ont pas de réponse dans la marque : elles seront corrigées par l'IA à partir du corrigé. En attendant, elles ne comptent pas dans la note.
+
+Une feuille sans réponses attendues n'est pas corrigée automatiquement : l'élève est renvoyé au corrigé.
 
 ## Le corrigé
 
@@ -149,5 +168,5 @@ a) $2^4 =$ [...]                  champ à remplir
    - chaque exercice, sauf le ⭐, commence par un exemple résolu ;
    - chaque champ a sa réponse dans le corrigé, aux mêmes numéros ;
    - le ton : tutoiement, rien de culpabilisant, pas de pression.
-3. `pnpm maquette`, puis ouvrir `docs/maquettes/index.html` : le chapitre apparaît dans le ciel, et sa feuille se remplit à l'écran.
+3. `pnpm maquette`, puis ouvrir `docs/02-maquettes/index.html` : le chapitre apparaît dans le ciel, et sa feuille se remplit à l'écran.
 4. Cocher le chapitre dans la liste de la matière.

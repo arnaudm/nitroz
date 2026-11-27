@@ -1,0 +1,117 @@
+import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { http, HttpResponse } from 'msw';
+import { describe, expect, it } from 'vitest';
+
+import { server } from '@/test/msw-server';
+import { renderWithProviders } from '@/test/render';
+
+import type { Result, StudySession, Worksheet } from '../types';
+import { ResultSection } from './result-section';
+
+const worksheet: Worksheet = {
+  number: 1,
+  attempt: 1,
+  html: `<p>a) 5 + 3 × 4 = <span data-q="M01-f1-ex1-a"></span></p>
+    <p>b) (5 + 3) × 4 = <span data-q="M01-f1-ex1-b"></span></p>
+    <div data-q="M01-f1-ex1-c"></div>`,
+  questions: [
+    { ref: 'M01-f1-ex1-a', kind: 'text', required: true, label: 'a) 5 + 3 × 4 =' },
+    { ref: 'M01-f1-ex1-b', kind: 'text', required: true, label: 'b) (5 + 3) × 4 =' },
+    { ref: 'M01-f1-ex1-c', kind: 'calc', required: true, label: 'Calcule', lines: 2 },
+  ],
+  answers: { 'M01-f1-ex1-a': '17', 'M01-f1-ex1-b': '24', 'M01-f1-ex1-c': '30 − 4 = 26' },
+};
+
+const aResult = (overrides: Partial<Result> = {}): Result => ({
+  score: 50,
+  passed: false,
+  attempt: 1,
+  marks: { 'M01-f1-ex1-a': true, 'M01-f1-ex1-b': false, 'M01-f1-ex1-c': null },
+  hints: { 'M01-f1-ex1-b': 'Relis l’encadré « Méthode » de la fiche, puis refais pas à pas.' },
+  redoCount: 1,
+  ...overrides,
+});
+
+const session = (result: Result): StudySession => ({
+  id: 7,
+  kind: 'new',
+  step: 'result',
+  chapter: {
+    code: 'M01',
+    title: 'Calculs de base',
+    subject: 'maths',
+    subjectName: 'Mathématiques',
+  },
+  stars: 0,
+  lessonHtml: '<h2>1. Les priorités opératoires</h2><p>Les parenthèses d’abord.</p>',
+  worksheet,
+  result,
+});
+
+const renderResult = (result = aResult()) =>
+  renderWithProviders(
+    <ResultSection session={session(result)} worksheet={worksheet} result={result} />,
+  );
+
+describe('ResultSection', () => {
+  it('marque chaque réponse juste ou à revoir, sans montrer la bonne réponse', () => {
+    renderResult();
+
+    const right = screen.getByRole('textbox', { name: 'a) 5 + 3 × 4 =' });
+    const wrong = screen.getByRole('textbox', { name: 'b) (5 + 3) × 4 =' });
+    expect(right).toHaveAttribute('readonly');
+    expect(right).toHaveAttribute('data-etat', 'ok');
+    expect(wrong).toHaveAttribute('data-etat', 'redo');
+    expect(wrong).toHaveAttribute('aria-invalid', 'true');
+    expect(wrong).toHaveValue('24');
+    expect(screen.getByText('à revoir')).toBeInTheDocument();
+    expect(screen.getByText(/Relis l’encadré « Méthode »/)).toBeInTheDocument();
+    expect(screen.queryByText('32')).not.toBeInTheDocument();
+    // la zone de calcul est hors note : ni juste, ni à revoir
+    expect(screen.getByRole('textbox', { name: 'Calcule' })).not.toHaveAttribute('data-etat');
+  });
+
+  it('montre la note, sans ouvrir le corrigé sous 80 %', () => {
+    renderResult();
+
+    expect(screen.getByText('50 %')).toBeInTheDocument();
+    expect(screen.getByText(/Une question est à revoir/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Voir le corrigé' })).not.toBeInTheDocument();
+  });
+
+  it('ouvre la fiche de cours sans quitter la séance', async () => {
+    renderResult();
+    const lesson = screen.getByText('Revoir la fiche de cours').closest('details')!;
+    expect(lesson).not.toHaveAttribute('open');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Revoir le cours' }));
+
+    expect(lesson).toHaveAttribute('open');
+    expect(within(lesson).getByText('1. Les priorités opératoires')).toBeInTheDocument();
+  });
+
+  it('annonce l’étoile et le corrigé quand la feuille est réussie', async () => {
+    let opened = false;
+    server.use(
+      http.post('/api/study-sessions/7/answer-key', () => {
+        opened = true;
+        return HttpResponse.json({});
+      }),
+    );
+    renderResult(aResult({ score: 85, passed: true, redoCount: 0 }));
+
+    expect(screen.getByText('Feuille réussie !')).toBeInTheDocument();
+    expect(screen.getByText('La 1re étoile s’allume au bilan.')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Voir le corrigé' }));
+
+    expect(opened).toBe(true);
+  });
+
+  it('dit quand la feuille n’est pas encore corrigée automatiquement', () => {
+    renderResult(aResult({ score: null, passed: null, marks: {}, hints: {} }));
+
+    expect(screen.getByText(/pas encore corrigée automatiquement/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Voir le corrigé' })).toBeInTheDocument();
+  });
+});

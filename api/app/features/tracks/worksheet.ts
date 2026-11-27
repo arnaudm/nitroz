@@ -18,6 +18,10 @@ export interface Question {
   options?: number;
   // zones de calcul et de rédaction : leur hauteur en lignes
   lines?: number;
+  // Réponses attendues, lues dans la feuille ; elles ne quittent jamais le serveur.
+  // Un champ : ses formes acceptées. Des cases : les rangs des bonnes.
+  expected?: string[];
+  correct?: number[];
 }
 
 export interface WorksheetForm {
@@ -52,16 +56,19 @@ export const toForm = (html: string, chapter: string, worksheet: number): Worksh
   const walker = document.createTreeWalker(root, 4 /* NodeFilter.SHOW_TEXT */);
   const boxes: Text[] = [];
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-    if (/[☐□]/.test(n.nodeValue ?? '')) {
+    if (/[☐□☑]/.test(n.nodeValue ?? '')) {
       boxes.push(n as Text);
     }
   }
   for (const node of boxes) {
     const frag = document.createDocumentFragment();
-    for (const part of (node.nodeValue ?? '').split(/([☐□])/)) {
-      if (part === '☐' || part === '□') {
+    for (const part of (node.nodeValue ?? '').split(/([☐□☑])/)) {
+      if (part === '☐' || part === '□' || part === '☑') {
         const box = document.createElement('span');
         box.className = 'coche';
+        if (part === '☑') {
+          box.setAttribute('data-correct', '');
+        }
         frag.append(box);
       } else if (part) {
         frag.append(document.createTextNode(part));
@@ -134,12 +141,28 @@ export const toForm = (html: string, chapter: string, worksheet: number): Worksh
         });
         groups.set(group, q);
       }
+      if (el.hasAttribute('data-correct')) {
+        q.correct = [...(q.correct ?? []), q.options!];
+      }
       el.replaceWith(slot('span', q, q.options!));
       q.options! += 1;
       continue;
     }
     if (el.classList.contains('trou')) {
-      const q = add({ kind: 'text', required: true, label: text(el.closest('li, p, td')) });
+      const expected = el.getAttribute('data-expected');
+      const q = add({
+        kind: 'text',
+        required: true,
+        label: text(el.closest('li, p, td')),
+        ...(expected === null
+          ? {}
+          : {
+              expected: expected
+                .split('|')
+                .map((v) => v.trim())
+                .filter(Boolean),
+            }),
+      });
       el.replaceWith(slot('span', q));
       continue;
     }

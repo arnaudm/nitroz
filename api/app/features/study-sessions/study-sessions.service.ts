@@ -14,6 +14,7 @@ import type { UserRow } from '../../models/User';
 import { getChapterContent, getLessonHtml, getWorksheetForm } from '../tracks/chapters.service';
 import type { Question } from '../tracks/worksheet';
 import { WORKSHEET_OF } from '../today/today.rules';
+import { gradeAnswer, hintOf, scoreOf } from './grading';
 
 // La première étape : le cours pour un nouveau chapitre, l'encadré « À retenir »
 // avant de refaire une feuille, directement la feuille 2
@@ -53,7 +54,8 @@ export const describe = async (session: StudySessionRow) => {
     return null;
   }
   let worksheet = null;
-  if (session.step === 'worksheet') {
+  let result = null;
+  if (session.step === 'worksheet' || session.step === 'result') {
     const form = formOf(session);
     const attempt = await currentAttempt(session);
     const answers = await Answer.where({ attempt_id: attempt.id }).list();
@@ -64,6 +66,18 @@ export const describe = async (session: StudySessionRow) => {
       questions: form.questions,
       answers: Object.fromEntries(answers.map((a) => [a.question_ref, a.value])),
     };
+    if (session.step === 'result' && form) {
+      const marks = Object.fromEntries(answers.map((a) => [a.question_ref, a.correct]));
+      const toRedo = form.questions.filter((q) => marks[q.ref] === false);
+      result = {
+        score: attempt.score,
+        passed: attempt.passed,
+        attempt: attempt.number,
+        marks,
+        hints: Object.fromEntries(toRedo.map((q) => [q.ref, hintOf(q)])),
+        redoCount: toRedo.length,
+      };
+    }
   }
   return {
     session,
@@ -71,6 +85,7 @@ export const describe = async (session: StudySessionRow) => {
     stars: await starsOf(session),
     lessonHtml: getLessonHtml(session.track, session.chapter),
     worksheet,
+    result,
   };
 };
 
@@ -145,8 +160,33 @@ export const submitWorksheet = async (
   if (missing.length > 0) {
     return { missing };
   }
-  await attempt.update({ submitted_at: new Date() });
+  // Correction par règle : juste, à revoir, ou hors note
+  const rows = new Map(
+    (await Answer.where({ attempt_id: attempt.id }).list()).map((a) => [a.question_ref, a]),
+  );
+  const results: (boolean | null)[] = [];
+  for (const question of form?.questions ?? []) {
+    const row = rows.get(question.ref);
+    const correct = filled(question, row?.value) ? gradeAnswer(question, row?.value) : null;
+    results.push(correct);
+    if (row) {
+      await row.update({ correct, graded_by: correct === null ? null : 'rule' });
+    }
+  }
+  const { score, passed } = scoreOf(results);
+  await attempt.update({ submitted_at: new Date(), score, passed });
   return { session: await session.update({ step: 'result' }) };
+};
+
+export type StepResult = { session: Instance<StudySessionRow> } | { error: 'not_allowed' };
+
+// Le corrigé : après la réussite, ou une feuille qui n'est pas corrigée
+export const openAnswerKey = async (session: Instance<StudySessionRow>): Promise<StepResult> => {
+  const attempt = await currentAttempt(session);
+  if (session.step !== 'result' || attempt.passed === false) {
+    return { error: 'not_allowed' };
+  }
+  return { session: await session.update({ step: 'answer_key' }) };
 };
 
 export type StartResult =

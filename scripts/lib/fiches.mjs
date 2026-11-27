@@ -92,7 +92,9 @@ export function parse(file, imageSrc = (p) => pathToFileURL(p).href) {
     .replace(/^\[saut\]$/gm, '<div class="saut"></div>')
     .replace(/^\[lignes (\d+)\]$/gm, (_, n) => `<div class="lignes">${'<div></div>'.repeat(Number(n))}</div>`)
     .replace(/^\[cadre (\d+)\]$/gm, (_, n) => `<div class="cadre" style="--n:${n}"></div>`)
-    .replace(/\[\.\.\.\]/g, '<span class="trou"></span>');
+    // [...=réponse] : la réponse attendue ne s'imprime pas ; ☑ (la bonne case) s'imprime ☐
+    .replace(/\[\.\.\.(?:=[^\]]*)?\]/g, '<span class="trou"></span>')
+    .replace(/☑/g, '☐');
   return { meta, html: md.render(insecables(body)) };
 }
 

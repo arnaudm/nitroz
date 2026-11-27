@@ -292,3 +292,103 @@ describe('api/study-sessions, la feuille', function () {
     assert.strictEqual(late.statusCode, 409);
   });
 });
+
+// Les réponses attendues de la feuille 1 de M01, dans l'ordre des champs à règle
+const M01_F1: Record<string, string> = {
+  'M01-f1-ex1-a': '17',
+  'M01-f1-ex1-b': '32',
+  'M01-f1-ex1-c': '14',
+  'M01-f1-ex1-d': '14',
+  'M01-f1-ex2-a': '-4',
+  'M01-f1-ex2-b': '-10',
+  'M01-f1-ex2-c': '-4',
+  'M01-f1-ex2-d': '5',
+  'M01-f1-ex2-e': '-5',
+  'M01-f1-ex2-f': '0',
+  'M01-f1-ex3-a': '-24',
+  'M01-f1-ex3-b': '35',
+  'M01-f1-ex3-c': '4',
+  'M01-f1-ex3-d': '-7',
+  'M01-f1-ex3-e': '-30',
+  'M01-f1-ex3-f': '1',
+};
+
+// Remplit toute la feuille : les réponses données, sinon une valeur quelconque
+const fillWorksheet = async (
+  userId: number,
+  session: { id: number; worksheet: { questions: { ref: string; required: boolean }[] } },
+  answers: Record<string, string>,
+) => {
+  for (const q of session.worksheet.questions) {
+    if (q.required) {
+      await save(userId, session.id, q.ref, answers[q.ref] ?? 'mon calcul');
+    }
+  }
+};
+
+const submit = (userId: number, id: number) =>
+  agent.post(`/api/study-sessions/${id}/submit`, { session: { userId } });
+
+describe('api/study-sessions, la correction', function () {
+  it('corrige une feuille juste : 100 %, réussie, le corrigé s’ouvre', async () => {
+    const { student, session } = await atWorksheet();
+    await fillWorksheet(student.id, session, M01_F1);
+
+    const res = await submit(student.id, session.id);
+
+    assert.strictEqual(res.data.step, 'result');
+    assert.strictEqual(res.data.result.score, 100);
+    assert.strictEqual(res.data.result.passed, true);
+    // les zones de calcul et de rédaction sont hors note
+    assert.strictEqual(res.data.result.marks['M01-f1-ex1-e'], null);
+    assert.strictEqual(res.data.result.marks['M01-f1-ex1-a'], true);
+    assert.ok(res.data.lessonHtml, 'la fiche pour « Revoir le cours »');
+
+    const key = await agent.post(`/api/study-sessions/${session.id}/answer-key`, {
+      session: { userId: student.id },
+    });
+    assert.strictEqual(key.data.step, 'answer_key');
+  });
+
+  it('marque les questions à revoir, avec un indice et jamais la bonne réponse', async () => {
+    const { student, session } = await atWorksheet();
+    await fillWorksheet(student.id, session, {
+      ...M01_F1,
+      'M01-f1-ex1-a': '32',
+      'M01-f1-ex2-a': '4',
+      'M01-f1-ex3-a': '24',
+      'M01-f1-ex3-b': '-35',
+    });
+
+    const res = await submit(student.id, session.id);
+
+    // 12 justes sur 16 corrigées
+    assert.strictEqual(res.data.result.score, 75);
+    assert.strictEqual(res.data.result.passed, false);
+    assert.strictEqual(res.data.result.redoCount, 4);
+    assert.strictEqual(res.data.result.marks['M01-f1-ex1-a'], false);
+    assert.match(res.data.result.hints['M01-f1-ex1-a'], /Relis/);
+    const body = JSON.stringify(res.data);
+    assert.doesNotMatch(body, /expected|"correct"/);
+    assert.doesNotMatch(res.data.result.hints['M01-f1-ex1-a'], /17/);
+
+    const key = await agent.post(`/api/study-sessions/${session.id}/answer-key`, {
+      session: { userId: student.id },
+    });
+    assert.strictEqual(key.statusCode, 409);
+  });
+
+  it('ne note pas une feuille qui n’a pas encore de réponses attendues', async () => {
+    const student = await createStudent();
+    const started = await start(student.id, 'F01');
+    const read = await agent.post(`/api/study-sessions/${started.data.id}/lesson-read`, {
+      session: { userId: student.id },
+    });
+    await fillWorksheet(student.id, read.data, {});
+
+    const res = await submit(student.id, read.data.id);
+
+    assert.strictEqual(res.data.result.score, null);
+    assert.strictEqual(res.data.result.passed, null);
+  });
+});

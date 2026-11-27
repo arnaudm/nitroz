@@ -7,10 +7,22 @@ type AnswerFieldProps = {
   // case à cocher : son rang, et ce qu'elle dit (« 5 ans »)
   option?: number;
   optionLabel?: string;
+  // gardée d'un essai précédent, ou corrigée : on la lit, on ne la change plus
+  readOnly?: boolean;
+  // juste, ou à revoir
+  state?: 'ok' | 'redo';
 };
 
 // Un champ de la feuille, placé à l'endroit de sa marque dans la fiche
-export function AnswerField({ question, value, onChange, option, optionLabel }: AnswerFieldProps) {
+export function AnswerField({
+  question,
+  value,
+  onChange,
+  option,
+  optionLabel,
+  readOnly = false,
+  state,
+}: AnswerFieldProps) {
   if (question.kind === 'check' && option !== undefined) {
     const checked = Array.isArray(value) && value.includes(option);
     const current = Array.isArray(value) ? value : [];
@@ -18,6 +30,9 @@ export function AnswerField({ question, value, onChange, option, optionLabel }: 
       <input
         type="checkbox"
         className="coche"
+        data-etat={state}
+        aria-invalid={state === 'redo' || undefined}
+        disabled={readOnly}
         aria-label={optionLabel ? `${question.label} : ${optionLabel}` : question.label}
         checked={checked}
         onChange={() =>
@@ -35,6 +50,9 @@ export function AnswerField({ question, value, onChange, option, optionLabel }: 
     return (
       <textarea
         className={`redac${question.kind === 'calc' ? ' calc' : ''}`}
+        data-etat={state}
+        aria-invalid={state === 'redo' || undefined}
+        readOnly={readOnly}
         style={{ ['--l' as string]: question.lines ?? 3 }}
         aria-label={question.label}
         placeholder={question.kind === 'calc' ? 'Ton calcul et ta réponse' : 'Ta réponse'}
@@ -46,6 +64,9 @@ export function AnswerField({ question, value, onChange, option, optionLabel }: 
   return (
     <input
       className="rep"
+      data-etat={state}
+      aria-invalid={state === 'redo' || undefined}
+      readOnly={readOnly}
       aria-label={question.label}
       autoComplete="off"
       spellCheck={question.kind === 'cell' ? false : undefined}

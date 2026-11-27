@@ -9,7 +9,20 @@ export interface StudySession {
   stars: number;
   lessonHtml: string | null;
   worksheet: Worksheet | null;
+  result: Result | null;
 }
+
+// La correction d'un essai : juste (true), à revoir (false), hors note (null)
+export interface Result {
+  score: number | null;
+  passed: boolean | null;
+  attempt: number;
+  marks: Record<string, boolean | null>;
+  hints: Record<string, string>;
+  redoCount: number;
+}
+
+export const PASS_SCORE = 80;
 
 export type QuestionKind = 'text' | 'calc' | 'writing' | 'cell' | 'check';
 

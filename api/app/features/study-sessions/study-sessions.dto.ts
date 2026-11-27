@@ -26,30 +26,54 @@ export const SaveAnswer = z.object({
   value: z.union([z.string().max(5000), z.array(z.number().int().min(0)).max(20)]),
 });
 
+// Une question telle que le navigateur la voit : jamais la réponse attendue
+export interface QuestionView {
+  ref: string;
+  kind: Question['kind'];
+  required: boolean;
+  label: string;
+  options?: number;
+  lines?: number;
+}
+
 export interface StudySession {
   id: number;
   kind: StudySessionKind;
   step: StudySessionStep;
   chapter: { code: string; title: string; subject: string; subjectName: string };
   stars: number;
-  // la fiche de cours, pour l'étape du cours ou du rappel
+  // la fiche de cours : au cours, au rappel, et au résultat pour « Revoir le cours »
   lessonHtml: string | null;
-  // la feuille en formulaire, à l'étape de la feuille
+  // la feuille en formulaire, à la feuille et au résultat ; jamais de réponse attendue
   worksheet: {
     number: number;
     attempt: number;
     html: string;
-    questions: Question[];
+    questions: QuestionView[];
     answers: Record<string, AnswerValue | null>;
   } | null;
+  // la correction de l'essai, au résultat : juste, à revoir, hors note (null)
+  result: {
+    score: number | null;
+    passed: boolean | null;
+    attempt: number;
+    marks: Record<string, boolean | null>;
+    hints: Record<string, string>;
+    redoCount: number;
+  } | null;
 }
+
+type WorksheetData = Omit<NonNullable<StudySession['worksheet']>, 'questions'> & {
+  questions: Question[];
+};
 
 export const serialize = (
   session: StudySessionRow,
   content: ChapterContent,
   stars: number,
   lessonHtml: string | null,
-  worksheet: StudySession['worksheet'],
+  worksheet: WorksheetData | null,
+  result: StudySession['result'],
 ): StudySession => ({
   id: session.id,
   kind: session.kind,
@@ -61,6 +85,17 @@ export const serialize = (
     subjectName: content.subjectName,
   },
   stars,
-  lessonHtml: session.step === 'lesson' || session.step === 'reminder' ? lessonHtml : null,
-  worksheet,
+  lessonHtml: ['lesson', 'reminder', 'result'].includes(session.step) ? lessonHtml : null,
+  worksheet: worksheet && {
+    ...worksheet,
+    questions: worksheet.questions.map((q) => ({
+      ref: q.ref,
+      kind: q.kind,
+      required: q.required,
+      label: q.label,
+      options: q.options,
+      lines: q.lines,
+    })),
+  },
+  result,
 });

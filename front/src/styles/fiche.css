@@ -383,3 +383,65 @@
   outline: 3px solid var(--m);
   outline-offset: 2px;
 }
+
+/* Après correction : juste ou à revoir, sans jamais montrer la bonne réponse */
+.fiche [data-etat='ok'] {
+  border-color: var(--paper-ok) !important;
+  background-color: var(--paper-ok-soft) !important;
+}
+.fiche [data-etat='redo'] {
+  border-color: var(--paper-redo) !important;
+  background-color: var(--paper-redo-soft) !important;
+}
+.fiche .coche[data-etat='ok']:checked {
+  background-color: var(--paper-ok) !important;
+}
+.fiche .coche[data-etat='redo']:checked {
+  background-color: var(--paper-redo) !important;
+}
+.fiche .coche:disabled,
+.fiche .rep:read-only,
+.fiche .redac:read-only {
+  cursor: default;
+  opacity: 1;
+}
+.fiche .mark {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  font-size: var(--t-xs);
+  font-weight: 700;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.fiche .mark.ok {
+  background: var(--paper-ok);
+  color: #fff;
+}
+.fiche .mark.redo {
+  box-shadow: inset 0 0 0 2px var(--paper-redo);
+  color: var(--paper-redo);
+}
+.fiche .indice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 6px 0 12px;
+  padding: 10px 14px;
+  border-radius: var(--r-m);
+  background: var(--paper-redo-soft);
+  color: var(--ink);
+  font-size: var(--t-s);
+}
+.fiche .indice button {
+  color: var(--paper-redo);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

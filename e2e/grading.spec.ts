@@ -1,0 +1,89 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+
+import { createStudent } from './fixtures/accounts';
+import { SessionPage } from './pages/session.page';
+import { TodayPage } from './pages/today.page';
+
+// Les réponses de la feuille 1 de M01, dans l'ordre des champs ; null : zone hors note
+const M01_F1 = [
+  '17',
+  '32',
+  '14',
+  '14',
+  null,
+  '-4',
+  '-10',
+  '-4',
+  '5',
+  '-5',
+  '0',
+  '-24',
+  '35',
+  '4',
+  '-7',
+  '-30',
+  '1',
+  null,
+  null,
+  null,
+];
+
+const toWorksheet = async (page: Page) => {
+  const { token } = await createStudent({ onboarded: true });
+  const today = new TodayPage(page);
+  const session = new SessionPage(page);
+  await today.loginWith(token);
+  await today.start.click();
+  await session.read.click();
+  await expect(session.submit).toBeVisible();
+  return session;
+};
+
+// Remplit la feuille ; `wrong` : les rangs des champs où répondre faux
+const fill = async (session: SessionPage, wrong: number[] = []) => {
+  const boxes = await session.lesson.getByRole('textbox').all();
+  for (const [i, box] of boxes.entries()) {
+    const expected = M01_F1[i];
+    await box.fill(expected === null ? 'mon calcul' : wrong.includes(i) ? '999' : expected);
+  }
+};
+
+test.describe('correction', () => {
+  test('marque les questions à revoir, sans ouvrir le corrigé sous 80 %', async ({ page }) => {
+    const session = await toWorksheet(page);
+    await fill(session, [0, 1, 2, 3]);
+    await session.submit.click();
+
+    // 12 justes sur 16 corrigées
+    await expect(session.currentStep).toContainText('Résultat');
+    await expect(page.getByText('75 %')).toBeVisible();
+    await expect(session.lesson.getByText('à revoir')).toHaveCount(4);
+    await expect(page.getByRole('button', { name: 'Voir le corrigé' })).toBeHidden();
+  });
+
+  test('corrige une feuille juste et mène au corrigé', async ({ page }) => {
+    const session = await toWorksheet(page);
+    await fill(session);
+    await session.submit.click();
+
+    await expect(page.getByText('Feuille réussie !')).toBeVisible();
+    await expect(page.getByText('100 %')).toBeVisible();
+    await page.getByRole('button', { name: 'Voir le corrigé' }).click();
+    await expect(session.currentStep).toContainText('Corrigé');
+  });
+
+  test('le résultat ne porte aucune violation d’accessibilité', async ({ page }) => {
+    const session = await toWorksheet(page);
+    await fill(session, [0, 1, 2, 3]);
+    await session.submit.click();
+    await expect(page.getByText('75 %')).toBeVisible();
+
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+
+    expect(results.violations).toEqual([]);
+  });
+});

@@ -8,41 +8,41 @@ Pas de calculatrice. Donne chaque résultat sous forme de **fraction simplifiée
 ## Exercice 1 : Simplifier
 
 ::::colonnes
-a) $\dfrac{6}{9} =$ [...]
+a) $\dfrac{6}{9} =$ [...=2/3]
 
-b) $\dfrac{15}{25} =$ [...]
+b) $\dfrac{15}{25} =$ [...=3/5]
 
 [colonne]
 
-c) $\dfrac{24}{36} =$ [...]
+c) $\dfrac{24}{36} =$ [...=2/3]
 
-d) $\dfrac{42}{56} =$ [...]
+d) $\dfrac{42}{56} =$ [...=3/4]
 ::::
 
 ## Exercice 2 : Additionner et soustraire
 
 ::::colonnes
-a) $\dfrac{2}{7} + \dfrac{3}{7} =$ [...]
+a) $\dfrac{2}{7} + \dfrac{3}{7} =$ [...=5/7]
 
-b) $\dfrac{1}{2} + \dfrac{1}{3} =$ [...]
+b) $\dfrac{1}{2} + \dfrac{1}{3} =$ [...=5/6]
 
 [colonne]
 
-c) $\dfrac{3}{4} - \dfrac{1}{6} =$ [...]
+c) $\dfrac{3}{4} - \dfrac{1}{6} =$ [...=7/12]
 
-d) $2 + \dfrac{1}{5} =$ [...]
+d) $2 + \dfrac{1}{5} =$ [...=11/5]
 ::::
 
 ## Exercice 3 : Multiplier et diviser
 
 ::::colonnes
-a) $\dfrac{3}{5} \times \dfrac{10}{9} =$ [...]
+a) $\dfrac{3}{5} \times \dfrac{10}{9} =$ [...=2/3]
 
-b) $\dfrac{4}{7} \div \dfrac{2}{3} =$ [...]
+b) $\dfrac{4}{7} \div \dfrac{2}{3} =$ [...=6/7]
 
 [colonne]
 
-c) $-\dfrac{2}{3} \times \dfrac{9}{4} =$ [...]
+c) $-\dfrac{2}{3} \times \dfrac{9}{4} =$ [...=-3/2]
 ::::
 
 ## Exercice 4 : L'argent de poche de Léa

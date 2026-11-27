@@ -53,3 +53,13 @@ export function useSubmitWorksheet() {
     onSuccess: (session) => queryClient.setQueryData(keys.current, session),
   });
 }
+
+// Ouvrir le corrigé : la séance passe à l'étape suivante
+export function useOpenAnswerKey() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) =>
+      apiClient.post<StudySession>(`/api/study-sessions/${id}/answer-key`, {}),
+    onSuccess: (session) => queryClient.setQueryData(keys.current, session),
+  });
+}

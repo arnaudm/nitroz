@@ -53,6 +53,9 @@ const nonBreaking = (text: string) =>
     )
     .join('');
 
+const escapeAttribute = (value: string) =>
+  value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
 // imageUrl(nom) : l'adresse d'une image du dossier figures/ du chapitre
 export const renderFiche = (file: string, imageUrl: (name: string) => string) => {
   const raw = fs.readFileSync(file, 'utf8');
@@ -75,6 +78,12 @@ export const renderFiche = (file: string, imageUrl: (name: string) => string) =>
       (_, n: string) => `<div class="lignes">${'<div></div>'.repeat(Number(n))}</div>`,
     )
     .replace(/^\[cadre (\d+)\]$/gm, (_, n: string) => `<div class="cadre" style="--n:${n}"></div>`)
-    .replace(/\[\.\.\.\]/g, '<span class="trou"></span>');
+    // [...=réponse] : la réponse attendue suit le champ, dans un attribut que la
+    // mise en formulaire retire avant tout envoi au navigateur
+    .replace(/\[\.\.\.(?:=([^\]]*))?\]/g, (_, expected?: string) =>
+      expected === undefined
+        ? '<span class="trou"></span>'
+        : `<span class="trou" data-expected="${escapeAttribute(expected)}"></span>`,
+    );
   return md.render(nonBreaking(html));
 };

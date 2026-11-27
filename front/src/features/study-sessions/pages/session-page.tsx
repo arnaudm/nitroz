@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Navigate } from 'react-router';
 
 import { PageTitle } from '@/components/layout/page-title';
@@ -12,6 +12,7 @@ import { STEPS } from '@/features/today/types';
 import { ApiError } from '@/lib/api-client';
 
 import { useCurrentSession, useMarkLessonRead } from '../api';
+import { ResultSection } from '../sections/result-section';
 import { WorksheetSection } from '../sections/worksheet-section';
 import { STEPS_OF } from '../types';
 import type { StudySession } from '../types';
@@ -72,6 +73,13 @@ function LessonStep({ session }: { session: StudySession }) {
 // La séance en cours, étape par étape
 export function SessionPage() {
   const { data: session, isPending, error } = useCurrentSession();
+  // une nouvelle étape, ou un nouvel essai, s'ouvre en haut de page
+  const position = session && `${session.step}-${session.worksheet?.attempt ?? ''}`;
+  useEffect(() => {
+    if (position) {
+      window.scrollTo(0, 0);
+    }
+  }, [position]);
 
   if (isPending) {
     return <p className="text-muted">Chargement de ta séance…</p>;
@@ -106,6 +114,8 @@ export function SessionPage() {
           session={session}
           worksheet={session.worksheet}
         />
+      ) : session.step === 'result' && session.worksheet && session.result ? (
+        <ResultSection session={session} worksheet={session.worksheet} result={session.result} />
       ) : (
         <Card className="mx-auto flex max-w-140 flex-col items-start gap-3.5">
           <h1 className="font-head text-l font-extrabold">{STEPS[session.step]}</h1>
