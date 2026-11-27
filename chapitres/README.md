@@ -82,7 +82,8 @@ Une feuille est un **formulaire à l'écran** : chaque champ à remplir est une 
 | Marque | Ce qu'elle devient | Pour |
 |---|---|---|
 | `[...]` | un champ texte | un nombre, un mot, une courte réponse ; la réponse attendue s'écrit dedans : `[...=17]` |
-| `[cadre N]` | une zone de calcul de N lignes | un calcul en plusieurs étapes |
+| `[...=$…$]` | un champ mathématique, avec un clavier de maths à l'écran | une expression : puissance, racine, calcul littéral (voir « Les expressions ») |
+| `[cadre N]` | une zone de calcul de N lignes ; en maths, une ligne par étape au clavier de maths | un calcul en plusieurs étapes |
 | `[lignes N]` | une zone de rédaction de N lignes | une phrase ou un paragraphe |
 | `☐` | une case à cocher | un choix ; les cases d'une même ligne (ou d'une même ligne de tableau) vont ensemble ; la bonne s'écrit `☑` |
 | une cellule de tableau vide | un champ | un tableau à compléter |
@@ -95,6 +96,8 @@ La réponse attendue s'écrit **dans la marque du champ**, au plus près de sa q
 |---|---|
 | `[...=17]` | le champ attend `17` |
 | `[...=4,5\|4.5]` | plusieurs formes acceptées, séparées par `\|` |
+| `[...=$x^2+7x+12$]` | le champ attend l'expression écrite en LaTeX entre `$`, comme les formules de la fiche |
+| `[...~$x^2+6x+9$]` | toute écriture égale convient (`~` au lieu de `=`) |
 | `☑` | la bonne case ; elle s'affiche `☐` comme les autres. Plusieurs `☑` dans un groupe : il faut toutes les cocher, et seulement elles |
 | `[...=nom]` dans une cellule | une cellule à compléter et corriger ; une cellule laissée vide sans marque reste facultative et n'est pas corrigée |
 
@@ -103,6 +106,35 @@ La comparaison est faite par une règle :
 - **Un nombre** se compare en valeur : `4,5`, `4.5` et `4,50` sont justes pour `[...=4,5]`. Les espaces des milliers et le signe `−` sont acceptés.
 - **Une fraction** (`[...=2/3]`) se compare telle quelle : `4/6` n'est pas juste pour `2/3`. Pour accepter une forme non simplifiée, l'ajouter avec `|`.
 - **Un mot ou une courte réponse** : sans tenir compte des majuscules, des espaces en trop, du type d'apostrophe ni du point final. Les accents comptent : une autre orthographe acceptée s'ajoute avec `|`.
+- **Une expression** (`[...=$x^2+7x+12$]`) se compare dans la même écriture, à l'ordre près : voir ci-dessous.
+
+### Les expressions
+
+En maths, dès qu'une réponse n'est pas un simple nombre (une puissance, une racine, une expression avec $x$), la réponse attendue s'écrit en LaTeX entre `$` : `[...=$x^2+7x+12$]`. Le champ devient un champ mathématique : quand l'élève le touche, un clavier de maths s'ouvre (x, y, x², xⁿ, √, fraction, chiffres, opérations), et ce qu'il tape s'affiche comme dans le cahier. Un nombre seul garde un champ simple : `[...=17]`.
+
+**La réponse doit avoir la même écriture que la réponse attendue, à l'ordre près.** C'est la forme qui est évaluée : développer, factoriser, réduire.
+
+| Réponse attendue | Juste | À revoir |
+|---|---|---|
+| `[...=$x^2+7x+12$]` (développer) | `x²+7x+12`, `12+7x+x²` | `(x+3)(x+4)` : pas développée ; `x²+3x+4x+12` : pas réduite |
+| `[...=$x(x+3)$]` (factoriser) | `x(x+3)`, `(x+3)x`, `(3+x)×x` | `x²+3x` : pas factorisée |
+| `[...=$(x+5)(x-5)$]` | `(x−5)(x+5)` | `x²−25` |
+| `[...=$-4x+12$]` | `12−4x` | `−4(x−3)` |
+| `[...=$7x$]` (réduire) | `7x`, `7×x` | `3x+4x` |
+
+Ne comptent pas :
+- l'ordre des termes d'une somme et des facteurs d'un produit ;
+- les espaces, le × écrit ou sous-entendu (`3x`, `3×x`), le signe `−` ou `-`, la virgule ou le point décimal ;
+- les parenthèses qui ne changent rien (`(3x)+2`).
+
+Comptent :
+- la forme : une somme n'est pas un produit, une expression non réduite n'est pas réduite ;
+- les fractions, qui se comparent telles quelles, comme dans un champ simple ;
+- les puissances : `x×x` n'est pas `x²`. Une autre forme acceptée s'ajoute avec `|` : `[...=$x^2$|$x\times x$]`.
+
+**Quand n'importe quelle écriture égale convient**, la marque prend `~` au lieu de `=` : `[...~$x^2+6x+9$]`. La réponse est alors comparée au sens mathématique : `(x+3)²` et `x²+6x+9` sont justes. Exemple : « Écris le résultat du programme en fonction de $x$. »
+
+La réponse attendue ne contient ni `]` ni `|` : la racine cubique et la valeur absolue ne sont pas au programme de 3ème.
 
 Les zones de calcul (`[cadre N]`) et de rédaction (`[lignes N]`) n'ont pas de réponse dans la marque : elles seront corrigées par l'IA à partir du corrigé. En attendant, elles ne comptent pas dans la note.
 
