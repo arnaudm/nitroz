@@ -13,6 +13,14 @@ Au brevet, **2 points** de la 2e partie récompensent la clarté du raisonnement
 3. **Donc** : la conclusion, avec le calcul et l'unité.
 :::
 
+::: explication
+C'est comme expliquer à un ami pourquoi tu as gagné une partie : « Je menais 3 à 1 (ce qu'on sait). Or, à la fin du temps, celui qui mène gagne (la règle). Donc j'ai gagné (la conclusion). » Sans la règle au milieu, ton ami ne voit pas le lien entre les deux.
+
+[plus simple]
+
+Les faits, puis la règle par son nom, puis la conclusion.
+:::
+
 [colonne]
 
 ::: exemple
@@ -21,6 +29,14 @@ Au brevet, **2 points** de la 2e partie récompensent la clarté du raisonnement
 **On sait que** $ABC$ est rectangle en $A$.\
 **Or**, d'après le théorème de Pythagore, $BC^2 = AB^2 + AC^2$.\
 **Donc** $BC^2 = 9 + 16 = 25$ et $BC = \sqrt{25} = 5$ cm.
+:::
+
+::: explication
+Chaque ligne a son rôle, comme les étapes d'une recette : les ingrédients (le triangle est rectangle en A), la recette utilisée (Pythagore, citée par son nom), puis le plat (BC = 5 cm). Le correcteur suit chaque étape sans rien deviner.
+
+[plus simple]
+
+Une ligne par temps : on sait que, or, donc.
 :::
 ::::
 
@@ -42,6 +58,14 @@ Au brevet, **2 points** de la 2e partie récompensent la clarté du raisonnement
 3. Je finis par une **phrase** qui répond à la question.
 :::
 
+::: explication
+Imagine que tu expliques un trajet par message. Tu vérifies d'abord où ton ami veut aller, tu donnes chaque étape sans en sauter, avec les distances, et tu finis par « tu es arrivé ». Un problème, c'est pareil : chaque calcul avec son unité, puis une phrase qui répond.
+
+[plus simple]
+
+Chaque calcul en entier avec l'unité, puis une phrase réponse.
+:::
+
 [colonne]
 
 ::: exemple
@@ -50,12 +74,28 @@ Au brevet, **2 points** de la 2e partie récompensent la clarté du raisonnement
 $2 \times 8{,}50 = 17$ €, puis $30 - 17 = 13$ €.\
 **Il reste 13 € à Inès.**
 :::
+
+::: explication
+C'est ce que tu fais à la caisse : deux places à 8,50 €, ça fait 17 €. Tu avais 30 €, il te reste 13 €. La phrase finale répond exactement à la question posée : combien lui reste-t-il ?
+
+[plus simple]
+
+La réponse est une phrase, pas juste un nombre.
+:::
 ::::
 
 ::: piege
 - Calculer sans écrire d'abord « rectangle en … » ou « les droites sont parallèles » : un théorème ne s'applique que si ses conditions sont vraies.
 - Prendre la réciproque pour **calculer**, ou le théorème pour **prouver**.
 - Écrire « = » pour un arrondi : $\sqrt{74} \approx 8{,}6$, avec « ≈ ».
+:::
+
+::: explication
+Un théorème, c'est comme une clé : il n'ouvre que la bonne porte. Pythagore ne marche que dans un triangle rectangle, Thalès que s'il y a des parallèles : écris d'abord que c'est le cas. Le théorème sert à calculer, la réciproque à prouver. Et 8,6 n'est pas exactement √74, c'est une valeur approchée : on écrit « ≈ ».
+
+[plus simple]
+
+La condition avant le théorème. Théorème pour calculer, réciproque pour prouver. Un arrondi s'écrit avec « ≈ ».
 :::
 
 ::: retenir

@@ -7,12 +7,12 @@ duree: 15 min
 
 Complète avec : *ville-centre, banlieue, périurbain, mobilités pendulaires, métropole, étalement urbain*.
 
-1. Une très grande ville qui concentre les emplois et les pouvoirs : [...]
-2. Les trajets quotidiens entre domicile et travail : [...]
-3. Les communes collées à la ville-centre : [...]
-4. L'espace de lotissements au milieu des champs : [...]
-5. Le cœur de la ville, avec les commerces et les monuments : [...]
-6. La ville qui s'agrandit en grignotant les champs : [...]
+1. Une très grande ville qui concentre les emplois et les pouvoirs : [...=métropole|une métropole]
+2. Les trajets quotidiens entre domicile et travail : [...=mobilités pendulaires|les mobilités pendulaires]
+3. Les communes collées à la ville-centre : [...=banlieue|la banlieue]
+4. L'espace de lotissements au milieu des champs : [...=périurbain|le périurbain]
+5. Le cœur de la ville, avec les commerces et les monuments : [...=ville-centre|la ville-centre|ville centre]
+6. La ville qui s'agrandit en grignotant les champs : [...=étalement urbain|l'étalement urbain]
 
 ## Exercice 2 : Compléter la légende du schéma
 
@@ -21,11 +21,13 @@ Complète avec : *ville-centre, banlieue, périurbain, mobilités pendulaires, m
 
 [colonne]
 
-1. [...]
-2. [...]
-3. [...]
-4. [...]
-5. Les flèches : [...]
+Complète avec : *banlieue, couronne périurbaine, espace rural, mobilités pendulaires, ville-centre*.
+
+1. [...=ville-centre|la ville-centre|ville centre]
+2. [...=banlieue|la banlieue]
+3. [...=couronne périurbaine|la couronne périurbaine]
+4. [...=espace rural|l'espace rural]
+5. Les flèches : [...=mobilités pendulaires|les mobilités pendulaires]
 ::::
 
 ## Exercice 3 : La journée de Léa ⭐

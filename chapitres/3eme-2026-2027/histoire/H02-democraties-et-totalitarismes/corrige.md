@@ -5,7 +5,7 @@ titre: Démocraties fragilisées et totalitarismes (1919-1939)
 # Feuille 1
 
 ## Exercice 1 : Les repères
-1. 1917 · 2. de 1924 à 1953 · 3. octobre 1929 · 4. 30 janvier 1933 · 5. 1936 · 6. novembre 1938
+1. 1917 · 2. de 1924 à 1953 · 3. 1929 (en octobre) · 4. 1933 (le 30 janvier) · 5. 1936 · 6. 1938 (en novembre)
 
 ## Exercice 2 : URSS, Allemagne ou les deux ?
 a) les deux · b) URSS · c) Allemagne · d) les deux · e) Allemagne · f) URSS · g) les deux

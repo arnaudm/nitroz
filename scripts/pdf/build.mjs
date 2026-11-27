@@ -12,7 +12,7 @@ const PAGE_MM = 277;
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PROFIL = fs.mkdtempSync(path.join(os.tmpdir(), 'bepc-chrome-'));
 
-const TYPES = { cours: 'Fiche de cours', exercices: 'Exercices', corrige: 'Corrigé' };
+const TYPES = { cours: 'Fiche de cours', exercices: 'Feuille', corrige: 'Corrigé' };
 const BILAN = `<footer class="bilan"><strong>Mon bilan :</strong>
 <span>☐ 😀 facile</span><span>☐ 🙂 moyen</span><span>☐ 😕 difficile</span>
 <span class="revoir">À revoir : ……………………………………</span></footer>`;
@@ -21,9 +21,9 @@ const BILAN = `<footer class="bilan"><strong>Mon bilan :</strong>
 const LOGO = '<svg viewBox="0 0 24 24"><path d="M2 5h5.5l6 7-6 7H2l6-7zM10.5 5H16l6 7-6 7h-5.5l6-7z"/></svg>';
 const GENERE_LE = new Date().toLocaleDateString('fr-FR');
 
-// Réf. du document : M01 / Cours, M01 / Exercices 2, M01 / Corrigé
+// Réf. du document, la même que sur le site : M01-cours, M01-f2, M01-f2-corrige
 const reference = (meta) =>
-  `${meta.code} / ${{ cours: 'Cours', exercices: `Exercices ${meta.numero}`, corrige: 'Corrigé' }[meta.type]}`;
+  `${meta.code}-${{ cours: 'cours', exercices: `f${meta.numero}`, corrige: `f${meta.numero}-corrige` }[meta.type]}`;
 
 // Pied de chaque page, dans la marge du bas
 const footer = (meta) => `<style>@page {
@@ -33,7 +33,9 @@ const footer = (meta) => `<style>@page {
 }</style>`;
 
 function header(meta, matiere) {
-  const type = TYPES[meta.type] + (meta.numero ? ` ${meta.numero}` : '');
+  const type = meta.type === 'corrige'
+    ? `Corrigé · Feuille ${meta.numero}`
+    : TYPES[meta.type] + (meta.numero ? ` ${meta.numero}` : '');
   const right = meta.type === 'exercices'
     ? `<span>⏱ ${meta.duree}</span><span>Date : ………………</span>`
     : meta.type === 'corrige' ? '<span>Pour le parent</span>' : '';
@@ -78,14 +80,26 @@ for (const file of files) {
   const matiere = rel.split(path.sep)[0];
   const theme = path.basename(path.dirname(file));
   const doc = docType(file);
-  const { base, type, numero } = doc;
+  const { type, numero } = doc;
   if (!type) {
     throw new Error(`Nom de fichier inattendu : ${rel}`);
   }
   const parsed = parse(file);
-  const meta = { ...parsed.meta, code: theme.split('-')[0], type, numero };
-  const { html } = parsed;
-  const htmlFile = path.join(BUILD, matiere, theme, `${base}.html`);
+  const code = theme.split('-')[0];
+  // Le corrigé donne un PDF par feuille (« # Feuille N »), servi dès que la feuille est faite
+  const parts = type === 'corrige'
+    ? corrigeParFeuille(parsed.html, rel)
+    : [{ numero, html: parsed.html, doc }];
+  if (type === 'corrige') {
+    fs.rmSync(path.join(OUT, matiere, theme, '9-corrige.pdf'), { force: true });
+  }
+  for (const part of parts) {
+    render({ ...parsed.meta, code, type, numero: part.numero }, matiere, theme, part);
+  }
+}
+
+function render(meta, matiere, theme, { html, doc }) {
+  const htmlFile = path.join(BUILD, matiere, theme, `${doc.base}.html`);
   const pdfFile = path.join(OUT, matiere, theme, pdfName(doc));
   fs.mkdirSync(path.dirname(htmlFile), { recursive: true });
   fs.mkdirSync(path.dirname(pdfFile), { recursive: true });
@@ -103,6 +117,20 @@ for (const file of files) {
   const h = Number(dom.match(/data-h="(\d+)"/)?.[1] ?? 0);
   const warn = pages > 1 && meta.type !== 'corrige';
   console.log(`${warn ? '⚠️ ' : '✓ '} ${path.relative(ROOT, pdfFile)} (${pages} p., contenu ${h} mm / ${PAGE_MM} mm par page)`);
+}
+
+// <h1>Feuille 1</h1> … <h1>Feuille 2</h1> … : une partie par feuille, sans son titre
+function corrigeParFeuille(html, rel) {
+  const blocs = html.split(/<h1[^>]*>\s*Feuille\s+(\d+)\b[^<]*<\/h1>/);
+  if (blocs.length < 3) {
+    throw new Error(`Corrigé sans « # Feuille N » : ${rel}`);
+  }
+  const parts = [];
+  for (let i = 1; i < blocs.length; i += 2) {
+    const numero = blocs[i];
+    parts.push({ numero, html: blocs[i + 1], doc: { base: `corrige-${numero}`, type: 'corrige', numero } });
+  }
+  return parts;
 }
 
 fs.rmSync(PROFIL, { recursive: true, force: true });

@@ -10,11 +10,11 @@ Calculatrice autorisée, en mode degrés.
 Dans un triangle rectangle, coche le rapport à utiliser.
 *Exemple :* on connaît l'angle et l'hypoténuse, on cherche le côté adjacent : **cos**.
 
-a) On connaît l'angle et l'hypoténuse, on cherche le côté opposé : ☐ cos ☐ sin ☐ tan
+a) On connaît l'angle et l'hypoténuse, on cherche le côté opposé : ☐ cos ☑ sin ☐ tan
 
-b) On connaît le côté opposé et le côté adjacent, on cherche l'angle : ☐ cos ☐ sin ☐ tan
+b) On connaît le côté opposé et le côté adjacent, on cherche l'angle : ☐ cos ☐ sin ☑ tan
 
-c) On connaît l'angle et le côté adjacent, on cherche le côté opposé : ☐ cos ☐ sin ☐ tan
+c) On connaît l'angle et le côté adjacent, on cherche le côté opposé : ☐ cos ☐ sin ☑ tan
 
 ## Exercice 2 : Calculer une longueur
 
@@ -23,13 +23,13 @@ Les deux triangles sont rectangles. Calcule $QR$ puis $UW$. Écris le résultat 
 ::::colonnes
 [figure pqr 38mm]
 
-a) $QR \approx$ [...] cm
+a) $QR \approx$ [...=5,1] cm
 
 [colonne]
 
 [figure uvw 34mm]
 
-b) $UW \approx$ [...] cm
+b) $UW \approx$ [...=14] cm
 ::::
 
 ## Exercice 3 : Calculer un angle
@@ -37,15 +37,15 @@ b) $UW \approx$ [...] cm
 Arrondis au degré. *Exemple :* $\tan \widehat{A} = 1$, donc $\widehat{A} = 45°$.
 
 ::::colonnes
-a) $\cos \widehat{A} = 0{,}5$ : $\widehat{A} \approx$ [...]
+a) $\cos \widehat{A} = 0{,}5$ : $\widehat{A} \approx$ [...=60]°
 
-b) $\sin \widehat{B} = 0{,}3$ : $\widehat{B} \approx$ [...]
+b) $\sin \widehat{B} = 0{,}3$ : $\widehat{B} \approx$ [...=17]°
 
 [colonne]
 
 c) $DEF$ est rectangle en $E$, avec $DE = 8$ cm et $EF = 5$ cm. Calcule $\widehat{D}$.
 
-$\widehat{D} \approx$ [...]
+$\widehat{D} \approx$ [...=32]°
 ::::
 
 ## Exercice 4 : La hauteur de l'immeuble ⭐
@@ -57,9 +57,11 @@ Inès se place à 20 m d'un immeuble. Ses yeux sont à 1,5 m du sol. Elle voit l
 
 [cadre 2]
 
+$HS \approx$ [...=14] m
+
 [colonne]
 
 [figure immeuble 66mm]
 ::::
 
-2\. Quelle est la hauteur de l'immeuble ? [...] m
+2\. Hauteur de l'immeuble, arrondie au dixième : [...=15,5] m

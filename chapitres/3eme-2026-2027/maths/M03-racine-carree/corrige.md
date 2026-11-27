@@ -5,7 +5,7 @@ titre: La racine carrée
 # Feuille 1
 
 ## Exercice 1 : Racines qui tombent juste
-a) $7$ · b) $9$ · c) $12$ · d) $0$ · e) $1$ · f) $10$ · g) $20$ (car $20^2 = 400$) · h) **n'existe pas** (nombre négatif)
+a) $7$ · b) $9$ · c) $12$ · d) $0$ · e) $1$ · f) $10$ · g) $20$ (car $20^2 = 400$) · h) **impossible** : la racine d'un nombre négatif n'existe pas
 
 ## Exercice 2 : Calculer
 a) $6$ · b) $\sqrt{25} = 5$ · c) $3 \times 3 = 9$ · d) $6 + 8 = 14$ · e) $\sqrt{100} = 10$
@@ -20,6 +20,8 @@ d) et e) ne donnent pas le même résultat : $\sqrt{36 + 64} \neq \sqrt{36} + \s
 
 ## Exercice 4 : Le carré mystère
 Aire = côté × côté. On cherche le nombre positif dont le carré vaut 64 : $\sqrt{64} = 8$. Le côté mesure **8 m**.
+
+Attendu : aire = côté × côté, le côté est le nombre positif dont le carré vaut 64, donc $\sqrt{64} = 8$, et l'unité (m).
 
 ::: piege Erreurs fréquentes à surveiller
 - Couper une racine sur un « + » : $\sqrt{36 + 64} \neq \sqrt{36} + \sqrt{64}$.
@@ -46,11 +48,11 @@ a) $\sqrt{10} \approx 3{,}2$ ($3{,}162…$) · b) $\sqrt{50} \approx 7{,}1$ ($7{
 - d) $x = \sqrt{20}$ ou $x = -\sqrt{20}$, soit $x \approx 4{,}47$ ou $x \approx -4{,}47$
 
 ## Exercice 4 : Le jardin carré
-1. Côté $= \sqrt{40}$ m (le nombre positif dont le carré vaut 40)
+1. Côté $= \sqrt{40}$ m (le nombre positif dont le carré vaut 40). On accepte aussi $2\sqrt{10}$, la même valeur écrite autrement.
 2. $\sqrt{40} \approx 6{,}3$ m ($6{,}324…$)
-3. Périmètre $= 4 \times \sqrt{40} \approx 25{,}3$ m. Il faut environ **25,3 m** de grillage.
+3. Périmètre $= 4 \times \sqrt{40} = 25{,}298…$, soit **25,3 m** de grillage.
 
-On accepte aussi $4 \times 6{,}3 = 25{,}2$ m : la différence vient de l'arrondi fait trop tôt. C'est l'occasion d'expliquer qu'il vaut mieux arrondir **à la fin**.
+Si tu as trouvé $4 \times 6{,}3 = 25{,}2$ m, tu as arrondi trop tôt : on garde la valeur exacte et on arrondit **à la fin**.
 
 ::: piege Erreurs fréquentes à surveiller
 - $x^2 = 49$ : oublier la solution négative $x = -7$.

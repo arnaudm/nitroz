@@ -12,12 +12,14 @@ a) $1\,000$ mL · b) $250$ cm³ · c) $500$ mL · d) $2$ L · e) $1\,000$ L · f
 - b) $\rho = \dfrac{79}{100} = 0{,}79$ g/mL (c'est la masse volumique de l'éthanol, l'alcool)
 
 ## Exercice 3 : Calculer une masse
-$m = \rho \times V = 0{,}92 \times 1{,}5 = 1{,}38$ kg. L'huile a une masse de **1,38 kg**.
+$m = \rho \times V = 0{,}92 \times 1{,}5 = 1{,}38$ kg. L'huile a une masse de **1,38 kg** (valeur exacte : on n'arrondit pas).
 
 ## Exercice 4 : Flotte ou coule ?
 - Liège : **flotte**, car $0{,}24 < 1{,}00$ (masse volumique plus petite que celle de l'eau).
 - Fer : **coule**, car $7{,}9 > 1{,}00$.
 - Glaçon : **flotte**, car $0{,}92 < 1{,}00$ (c'est pourquoi les icebergs flottent).
+
+Justification modèle : « Un objet flotte si sa masse volumique est plus petite que celle de l'eau, et coule si elle est plus grande. » Elle doit **comparer** la masse volumique de l'objet à celle de l'eau ($1{,}00$ g/cm³).
 
 ::: piege Erreurs fréquentes à surveiller
 - Inverser la formule : $\dfrac{V}{m}$ au lieu de $\dfrac{m}{V}$. Astuce : « **m** sur **V** », comme « **M**on **V**élo ».
@@ -32,13 +34,19 @@ $m = \rho \times V = 0{,}92 \times 1{,}5 = 1{,}38$ kg. L'huile a une masse de **
 3. $\rho = \dfrac{m}{V} = \dfrac{79}{10} = 7{,}9$ g/cm³.
 4. D'après le tableau, $7{,}9$ g/cm³ correspond au **fer**.
 
+Le cadre doit contenir la formule $\rho = \dfrac{m}{V}$, le calcul $\dfrac{79}{10}$ et l'unité.
+
 ## Exercice 2 : Le cocktail à étages
-Du haut vers le bas : **huile** (0,92), **eau** (1,00), **sirop** (1,3). Le liquide le moins dense se place au-dessus, le plus dense au fond.
+Du haut vers le bas : **huile** (0,92), **eau** (1,00), **sirop de grenadine** (1,3). Le liquide le moins dense se place au-dessus, le plus dense au fond.
+
+La justification doit **comparer les masses volumiques** : le liquide à la plus petite masse volumique est en haut, celui à la plus grande est au fond.
 
 ## Exercice 3 : La couronne du roi
-1. $\rho = \dfrac{m}{V} = \dfrac{1\,000}{60} \approx 16{,}7$ g/cm³.
+1. $\rho = \dfrac{m}{V} = \dfrac{1\,000}{60} = 16{,}66\ldots \approx 16{,}7$ g/cm³ (arrondi au dixième).
 2. **Non** : la masse volumique de l'or est de $19{,}3$ g/cm³, et $16{,}7 \neq 19{,}3$. La couronne contient un autre métal, moins dense que l'or (de l'argent par exemple).
-3. $V = \dfrac{m}{\rho} = \dfrac{1\,000}{19{,}3} \approx 51{,}8$ cm³. Une couronne en or pur serait **plus petite**.
+3. $V = \dfrac{m}{\rho} = \dfrac{1\,000}{19{,}3} = 51{,}81\ldots \approx 51{,}8$ cm³ (arrondi au dixième). Une couronne en or pur serait **plus petite**.
+
+Le cadre doit contenir : la formule et le calcul de $\rho$ (question 1), la **comparaison** de $16{,}7$ avec $19{,}3$ g/cm³ (question 2), et le calcul $V = \dfrac{m}{\rho} = \dfrac{1\,000}{19{,}3}$ (question 3).
 
 ::: astuce Pour le parent
 Au brevet, une réponse de calcul complète a 4 parties : **formule**, **calcul avec les valeurs**, **résultat avec l'unité**, **phrase de conclusion**. Si l'une manque, des points sont perdus.

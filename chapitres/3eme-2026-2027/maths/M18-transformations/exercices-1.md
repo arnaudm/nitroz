@@ -5,22 +5,16 @@ duree: 15 min
 
 ## Exercice 1 : Reconnaître la transformation
 
-Écris le nom de la transformation qui envoie la figure grise $F$ sur chaque figure bleue.
-*Exemple :* $F$ → figure « Ex. » : **translation** (elle a glissé, sans tourner).
+Coche la transformation qui envoie $F$ sur chaque figure bleue. *Exemple :* figure « Ex. » : **translation**.
 
-[figure reconnaitre 130mm]
+[figure reconnaitre 124mm]
 
-::::colonnes
-a) $F$ → figure 1 : [...]
-
-b) $F$ → figure 2 : [...]
-
-[colonne]
-
-c) $F$ → figure 3 : [...]
-
-d) $F$ → figure 4 : [...]
-::::
+| | Symétrie axiale | Symétrie centrale | Translation | Rotation | Homothétie |
+|---|---|---|---|---|---|
+| a) $F$ → figure 1 | ☑ | ☐ | ☐ | ☐ | ☐ |
+| b) $F$ → figure 2 | ☐ | ☐ | ☐ | ☑ | ☐ |
+| c) $F$ → figure 3 | ☐ | ☑ | ☐ | ☐ | ☐ |
+| d) $F$ → figure 4 | ☐ | ☐ | ☐ | ☐ | ☑ |
 
 ## Exercice 2 : Trouver l'image d'un point
 
@@ -30,14 +24,14 @@ d) $F$ → figure 4 : [...]
 | Point, transformation | Image |
 |---|---|
 | $A$, symétrie d'axe $(d)$ | $B$ |
-| a) $C$, symétrie d'axe $(d)$ | |
-| b) $E$, symétrie de centre $O$ | |
-| c) $E$, translation qui transforme $M$ en $N$ | |
-| d) $E$, rotation de centre $O$, quart de tour, sens des aiguilles d'une montre | |
+| a) $C$, symétrie d'axe $(d)$ | [...=D] |
+| b) $E$, symétrie de centre $O$ | [...=F] |
+| c) $E$, translation de $M$ vers $N$ | [...=G] |
+| d) $E$, quart de tour de centre $O$, sens horaire | [...=H] |
 
 [colonne]
 
-[figure points 85mm]
+[figure points 76mm]
 ::::
 
 ## Exercice 3 : L'homothétie ⭐
@@ -45,13 +39,13 @@ d) $F$ → figure 4 : [...]
 ::::colonnes
 Une homothétie de centre $O$ transforme $ABC$ en $A'B'C'$. Un carreau mesure 1 cm.
 
-1\. Rapport $k =$ [...]
+1\. Rapport $k =$ [...=3]
 
-2\. $AB = 2$ cm, donc $A'B' =$ [...] cm
+2\. $AB = 2$ cm, donc $A'B' =$ [...=6] cm
 
-3\. L'aire de $ABC$ est 1 cm². Aire de $A'B'C'$ : [...] cm²
+3\. L'aire de $ABC$ est 1 cm². Aire de $A'B'C'$ : [...=9] cm²
 
-4\. Mêmes angles que $ABC$ ? ☐ oui ☐ non
+4\. Mêmes angles que $ABC$ ? ☑ oui ☐ non
 
 [colonne]
 

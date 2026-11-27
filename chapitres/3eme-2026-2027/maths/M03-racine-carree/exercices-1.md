@@ -7,40 +7,44 @@ Pas de calculatrice. Aide-toi du tableau des carrés de la fiche de cours si bes
 
 ## Exercice 1 : Racines qui tombent juste
 
+Écris le résultat, ou « impossible » si la racine n'existe pas. *Exemple :* $\sqrt{25} = 5$
+
 ::::colonnes
-a) $\sqrt{49} =$ [...]
+a) $\sqrt{49} =$ [...=7]
 
-b) $\sqrt{81} =$ [...]
+b) $\sqrt{81} =$ [...=9]
 
-c) $\sqrt{144} =$ [...]
+c) $\sqrt{144} =$ [...=12]
 
-d) $\sqrt{0} =$ [...]
+d) $\sqrt{0} =$ [...=0]
 
 [colonne]
 
-e) $\sqrt{1} =$ [...]
+e) $\sqrt{1} =$ [...=1]
 
-f) $\sqrt{100} =$ [...]
+f) $\sqrt{100} =$ [...=10]
 
-g) $\sqrt{400} =$ [...]
+g) $\sqrt{400} =$ [...=20]
 
-h) $\sqrt{-9} =$ [...]
+h) $\sqrt{-9} =$ [...=impossible]
 ::::
 
 ## Exercice 2 : Calculer
 
+Écris seulement le résultat. *Exemple :* $\sqrt{4} + \sqrt{25} = 7$
+
 ::::colonnes
-a) $\left(\sqrt{6}\right)^2 =$ [...]
+a) $\left(\sqrt{6}\right)^2 =$ [...=6]
 
-b) $\sqrt{5^2} =$ [...]
+b) $\sqrt{5^2} =$ [...=5]
 
-c) $\sqrt{9} \times \sqrt{9} =$ [...]
+c) $\sqrt{9} \times \sqrt{9} =$ [...=9]
 
 [colonne]
 
-d) $\sqrt{36} + \sqrt{64} =$ [...]
+d) $\sqrt{36} + \sqrt{64} =$ [...=14]
 
-e) $\sqrt{36 + 64} =$ [...]
+e) $\sqrt{36 + 64} =$ [...=10]
 ::::
 
 Compare les résultats de d) et e). Que remarques-tu ?
@@ -49,16 +53,18 @@ Compare les résultats de d) et e). Que remarques-tu ?
 
 ## Exercice 3 : Encadrer entre deux entiers qui se suivent
 
-::::colonnes
-a) [...] $< \sqrt{20} <$ [...]
+Écris les deux entiers. *Exemple :* $3 < \sqrt{10} < 4$, car $9 < 10 < 16$.
 
-b) [...] $< \sqrt{55} <$ [...]
+::::colonnes
+a) [...=4] $< \sqrt{20} <$ [...=5]
+
+b) [...=7] $< \sqrt{55} <$ [...=8]
 
 [colonne]
 
-c) [...] $< \sqrt{90} <$ [...]
+c) [...=9] $< \sqrt{90} <$ [...=10]
 
-d) [...] $< \sqrt{130} <$ [...]
+d) [...=11] $< \sqrt{130} <$ [...=12]
 ::::
 
 ## Exercice 4 : Le carré mystère ⭐

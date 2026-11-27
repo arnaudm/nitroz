@@ -9,9 +9,9 @@ Pour chaque phrase, coche le niveau de biodiversité dont il s'agit.
 
 | | Écosystèmes | Espèces | Individus (génétique) |
 |---|---|---|---|
-| a) Dans la commune, il y a une forêt, des prairies et une mare. | ☐ | ☐ | ☐ |
-| b) Trente espèces d'oiseaux vivent dans ce jardin. | ☐ | ☐ | ☐ |
-| c) Les escargots de cette espèce ont des coquilles de couleurs différentes. | ☐ | ☐ | ☐ |
+| a) Dans la commune, il y a une forêt, des prairies et une mare. | ☑ | ☐ | ☐ |
+| b) Trente espèces d'oiseaux vivent dans ce jardin. | ☐ | ☑ | ☐ |
+| c) Les escargots de cette espèce ont des coquilles de couleurs différentes. | ☐ | ☐ | ☑ |
 
 ## Exercice 2 : Les abeilles et les pesticides — comme au brevet ⭐
 

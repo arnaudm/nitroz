@@ -17,8 +17,10 @@ La **lithosphère** est une couche **rigide** découpée en **plaques**. Ces pla
 - d) Vrai
 - e) Vrai
 
+La correction des phrases fausses doit contenir : a) le manteau est **solide** ; c) les volcans sont **alignés le long des frontières de plaques**.
+
 ## Exercice 4 : Des séismes en lignes
-1. Ce sont les **plaques** (plaques lithosphériques, ou plaques tectoniques).
+1. **Plaques** (on dit aussi plaques lithosphériques, ou plaques tectoniques).
 2. Les lignes sont les **frontières des plaques**. Là, deux plaques s'écartent, se rapprochent ou glissent l'une contre l'autre : les roches se déforment puis cassent, ce qui provoque des séismes. Au milieu d'une plaque, tout bouge en bloc, donc il y a peu de séismes.
    La réponse doit contenir : *frontière* (ou *limite*) *de plaques*, et *les plaques bougent les unes par rapport aux autres*.
 
@@ -37,13 +39,18 @@ La **lithosphère** est une couche **rigide** découpée en **plaques**. Ces pla
 | Japon | Subduction (convergence) | Se rapprochent |
 
 ## Exercice 2 : L'Atlantique s'agrandit
-1. $2{,}5 \times 100 = 250$ cm, soit **2,5 m** en 100 ans.
+1. $2{,}5 \times 100 = 250$ cm $= 250 \div 100$ m, soit **2,5 m** en 100 ans.
 2. $5\,000$ km $= 5\,000 \times 100\,000 = 500\,000\,000$ cm. $500\,000\,000 \div 2{,}5 = 200\,000\,000$ ans, soit **200 millions d'années**. C'est bien l'âge approximatif de l'ouverture de l'Atlantique.
+
+Le cadre doit contenir les deux calculs : $2{,}5 \times 100$ et la conversion en mètres (question 1), la conversion des km en cm et la division par $2{,}5$ (question 2).
 
 ## Exercice 3 : Comme au brevet
 1. La **subduction** est le plongement d'une plaque océanique sous une autre plaque, au niveau d'une zone de convergence.
+   La réponse doit contenir : une plaque **océanique** qui **s'enfonce** (plonge) **sous** une autre plaque.
 2. Plus on s'éloigne de la fosse, plus les séismes sont **profonds** : de 10 km au niveau de la fosse à 250 km à 400 km de distance.
+   La réponse doit contenir : le sens de variation (*plus loin, plus profond*) et au moins deux **valeurs** du tableau.
 3. Les séismes se produisent dans la plaque rigide. Leur profondeur augmente régulièrement en s'éloignant de la fosse : ils dessinent donc un **plan incliné** qui s'enfonce sous le Japon. Cela montre que la plaque océanique **plonge** sous l'autre plaque : c'est une subduction.
+   La réponse doit contenir : les séismes suivent la plaque, leur profondeur augmente avec la distance, **donc** la plaque s'enfonce de plus en plus profond sous l'autre.
 
 ::: astuce Pour le parent
 La question 2 attend des **valeurs chiffrées** relevées dans le tableau (« de 10 km à 250 km »), pas seulement « ça augmente ». La question 3 doit relier les données au problème posé (« donc la plaque plonge »).

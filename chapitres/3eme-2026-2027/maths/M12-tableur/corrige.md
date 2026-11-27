@@ -11,9 +11,9 @@ titre: Tableur : lire et écrire une formule
 - d) $17$ : colonne D, ligne 3.
 
 ## Exercice 2 : Écrire une formule
-- a) `=MOYENNE(B2:D2)`. On accepte aussi `=(B2+C2+D2)/3` ou `=SOMME(B2:D2)/3`.
+- a) `=MOYENNE(B2:D2)` : la consigne demande la fonction MOYENNE. (`=(B2+C2+D2)/3` donnerait le même nombre.)
 - b) $12$ : $(12 + 15 + 9) \div 3 = 36 \div 3 = 12$.
-- c) `=MOYENNE(B3:D3)` : en étirant vers le bas, le numéro de ligne passe de 2 à 3. (Ou `=(B3+C3+D3)/3`.)
+- c) `=MOYENNE(B3:D3)` : en étirant vers le bas, le numéro de ligne passe de 2 à 3.
 - d) $13$ : $(8 + 14 + 17) \div 3 = 39 \div 3 = 13$.
 
 ## Exercice 3 : Lire une formule recopiée
@@ -28,7 +28,7 @@ titre: Tableur : lire et écrire une formule
 $3 \times (-2) - 4 = -10$ ; $\;3 \times 0 - 4 = -4$ ; $\;3 \times 1{,}5 - 4 = 0{,}5$ ; $\;3 \times 4 - 4 = 8$.
 
 ## Exercice 4 : Les bracelets d'Ali
-1. `=6*A2-15` : le nombre de bracelets est en A2, chacun rapporte 6 €, et on enlève les 15 € du stand. *Vérification :* $6 \times 5 - 15 = 15$, comme en B3.
+1. `=6*A2-15` (ou `=A2*6-15`) : le nombre de bracelets est en A2, chacun rapporte 6 €, et on enlève les 15 € du stand. *Vérification :* $6 \times 5 - 15 = 15$, comme en B3.
 2. **20 bracelets**. Il faut $6x - 15 \geq 100$, soit $6x \geq 115$, soit $x \geq 115 \div 6 \approx 19{,}2$. Avec 19 bracelets : $6 \times 19 - 15 = 99$ €, pas assez. Avec 20 : $6 \times 20 - 15 = 105$ €.
 
 ::: piege Erreurs fréquentes à surveiller

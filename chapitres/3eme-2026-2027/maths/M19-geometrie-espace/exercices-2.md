@@ -12,11 +12,11 @@ Les parallèles et les méridiens sont tracés tous les 30°. Écris les coordon
 
 *Exemple :* $A$ (30° N ; 30° E)
 
-a) $B$ ( [...] )
+a) $B$ ( [...=30° S ; 30° O|(30° S ; 30° O)] )
 
-b) $C$ ( [...] )
+b) $C$ ( [...=60° N ; 30° E|(60° N ; 30° E)] )
 
-c) $D$ ( [...] )
+c) $D$ ( [...=0° ; 30° O|(0° ; 30° O)] )
 
 [colonne]
 
@@ -27,28 +27,30 @@ c) $D$ ( [...] )
 
 Complète. *Exemple :* un cube de 4 cm d'arête, coupé parallèlement à une face, donne un carré de 4 cm de côté.
 
-a) Un cylindre de rayon 3 cm et de hauteur 10 cm est coupé parallèlement à sa base. La section est un [...] de rayon [...] cm.
+a) Un cylindre de rayon 3 cm et de hauteur 10 cm est coupé parallèlement à sa base. La section est un [...=disque] de rayon [...=3] cm.
 
-b) Un pavé de 6 cm × 4 cm × 3 cm est coupé parallèlement à sa face de 6 cm × 4 cm. La section est un rectangle de [...] cm sur [...] cm.
+b) Un pavé de 6 cm × 4 cm × 3 cm est coupé parallèlement à sa face de 6 cm × 4 cm. La section est un rectangle de longueur [...=6] cm et de largeur [...=4] cm.
 
-c) Une boule de rayon 5 cm est coupée par un plan qui passe par son centre. La section est un disque de rayon [...] cm.
+c) Une boule de rayon 5 cm est coupée par un plan qui passe par son centre. La section est un disque de rayon [...=5] cm.
 
 ## Exercice 3 : Le pavé coupé ⭐
 
 ::::colonnes
 Le pavé droit $ABCDEFGH$ est coupé par le plan qui contient les arêtes $[AE]$ et $[CG]$. La section est $AEGC$.
 
-1\. Quelle est la forme de la section ? [...]
+1\. Quelle est la forme de la section, en un mot ? [...=rectangle]
 
 2\. Calcule $AC$.
 
 [cadre 3]
 
+$AC =$ [...=10] cm
+
 [colonne]
 
 [figure pave-section 72mm]
 
-3\. Calcule l'aire de la section : [...] cm²
+3\. Calcule l'aire de la section : [...=50] cm²
 
-4\. Origine $A$ ; abscisse sur $[AB]$ ; ordonnée sur $[AD]$ ; altitude sur $[AE]$. Coordonnées de $G$ : ( [...] )
+4\. Origine $A$ ; abscisse sur $[AB]$ ; ordonnée sur $[AD]$ ; altitude sur $[AE]$. Coordonnées de $G$ : ( [...=8 ; 6 ; 5|(8 ; 6 ; 5)] )
 ::::

@@ -33,6 +33,8 @@ a) législatif · b) judiciaire · c) exécutif · d) législatif (le Parlement 
 2. La disposition de loi contraire à la Constitution est **abrogée** : elle ne s'applique plus.
 3. Exemple de réponse : *La QPC permet à n'importe quel citoyen jugé devant un tribunal, comme Karim, de contester une loi qui porterait atteinte à ses droits. Le Conseil constitutionnel, indépendant du Parlement et du Gouvernement, vérifie alors si la loi respecte la Constitution, et peut l'abroger. Ainsi, même la loi votée par le Parlement est contrôlée. C'est le principe de la séparation des pouvoirs : aucun pouvoir n'est tout-puissant, chacun est contrôlé par un autre, ce qui empêche les abus. Comme le dit l'article 16 de la Déclaration de 1789, une société sans garantie des droits ni séparation des pouvoirs n'a pas de Constitution.*
 
+Attendu : la **QPC** expliquée avec l'exemple de Karim (document 2) ; le **Conseil constitutionnel** qui vérifie la loi et peut l'**abroger** (document 1) ; la **séparation des pouvoirs** : chaque pouvoir est contrôlé, ce qui évite les abus et protège les **droits** ; une connaissance du cours (législatif, exécutif, judiciaire ou l'article 16 de 1789).
+
 ::: astuce Pour le parent
 La réponse développée doit **citer les documents** (« d'après le document 1… ») **et** ajouter une **connaissance du cours** (séparation des pouvoirs, Conseil constitutionnel). Vérifier qu'il y a bien les deux.
 :::

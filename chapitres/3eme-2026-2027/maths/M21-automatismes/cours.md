@@ -6,8 +6,16 @@ titre: Automatismes : calcul mental et questions flash
 
 ::: definition Comment ça se passe
 - C'est la **1re partie** de l'épreuve de maths : **20 minutes**, **sans calculatrice**, notée sur **6 points** sur 20.
-- Environ **9 questions courtes** sur tout le programme, dont des **QCM** (une seule réponse exacte).
+- Environ **9 questions courtes** sur tout le programme, sans calculatrice et sans justification.
 - Tu écris le **numéro** de la question et **ta réponse**, sans justifier.
+:::
+
+::: explication
+C'est l'échauffement avant le match : des exercices courts et rapides, sans matériel. 20 minutes pour environ 9 questions, ça fait à peu près 2 minutes par question. Personne ne te demande comment tu as trouvé : seule la réponse compte.
+
+[plus simple]
+
+20 minutes, sans calculatrice : le numéro et la réponse, c'est tout.
 :::
 
 ## 2. Les calculs à faire de tête
@@ -23,6 +31,14 @@ titre: Automatismes : calcul mental et questions flash
 
 ::: astuce Les carrés à connaître par cœur
 $1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144$ : pour les racines ($\sqrt{81} = 9$) et Pythagore.
+:::
+
+::: explication
+C'est comme le code de ton casier : à force de le connaître, tu ne le cherches plus, il vient tout seul. Si tu sais que 9 × 9 = 81, tu sais aussi que √81 = 9, sans calculatrice. Et dans Pythagore, des nombres comme 25, 100 ou 144 reviennent sans arrêt.
+
+[plus simple]
+
+Les carrés de 1 à 12, par cœur : ils servent aux racines et à Pythagore.
 :::
 
 ## 3. Les réflexes de géométrie et de données
@@ -49,6 +65,14 @@ $1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144$ : pour les racines ($\sqrt{81} 
 5. J'écris **toujours** une réponse.
 :::
 
+::: explication
+Pense à un quiz en ligne chronométré. Tu lis bien la question pour ne pas répondre à côté. Si une question te bloque, tu passes et tu y reviens après, au lieu d'y perdre tout ton temps. Et tu ne laisses jamais de case vide : vide, c'est zéro à coup sûr, alors qu'une réponse tentée peut être juste.
+
+[plus simple]
+
+Lire en entier, passer si ça bloque, toujours répondre.
+:::
+
 [colonne]
 
 ::: exemple
@@ -56,9 +80,25 @@ $1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144$ : pour les racines ($\sqrt{81} 
 25 % de 40 : $40 \div 4 = 10$, et $40 - 10 = 30$. Sur la copie : « 1) 30 € ».
 :::
 
+::: explication
+Les soldes, tu connais : −25 %, c'est un quart du prix en moins. Le quart de 40 €, c'est 10 €. Le pull coûte donc 40 − 10 = 30 €. Sur la copie, juste le numéro et le prix.
+
+[plus simple]
+
+−25 %, c'est enlever le quart.
+:::
+
 ::: piege
 - 1,5 h = 1 h **30** min, pas 1 h 50.
 - $-3^2 = -9$, mais $(-3)^2 = 9$.
+:::
+
+::: explication
+Une heure, c'est 60 minutes, pas 100 : ce n'est pas comme les euros et les centimes. Une demi-heure, 0,5 h, fait donc 30 min. Pour −3², le carré passe avant le signe moins : 3² = 9, puis on met le moins devant, −9. Avec les parenthèses, (−3)² = (−3) × (−3) = 9.
+
+[plus simple]
+
+0,5 h = 30 min. Sans parenthèses, le carré ne touche pas le moins.
 :::
 ::::
 

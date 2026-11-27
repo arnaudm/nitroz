@@ -9,20 +9,20 @@ duree: 15 min
 *Exemple :* `mettre x à 2` puis `ajouter 5 à x` : x vaut 7.
 
 ::::colonnes
-a) `mettre x à 3` puis `ajouter 4 à x` : [...]
+a) `mettre x à 3` puis `ajouter 4 à x` : [...=7]
 
-b) `mettre x à 3` puis `mettre x à 4` : [...]
+b) `mettre x à 3` puis `mettre x à 4` : [...=4]
 
 [colonne]
 
-c) `mettre x à 6` puis `mettre x à (x * x)` : [...]
+c) `mettre x à 6` puis `mettre x à (x * x)` : [...=36]
 
-d) `mettre x à 10` puis `ajouter -2 à x` : [...]
+d) `mettre x à 10` puis `ajouter -2 à x` : [...=8]
 ::::
 
 ## Exercice 2 : Suivre un programme de calcul
 
-Complète le tableau : écris le nombre que dit le lutin.
+Écris le nombre que dit le lutin.
 *Exemple :* je choisis 1. x vaut 1, puis 2, puis $-3$. Le lutin dit $-3$.
 
 ::::colonnes
@@ -39,9 +39,9 @@ dire x
 
 | Nombre choisi | Le lutin dit |
 |---|---|
-| 4 | |
-| 10 | |
-| $-2$ | |
+| 4 | [...=3] |
+| 10 | [...=15] |
+| $-2$ | [...=-9] |
 ::::
 
 ## Exercice 3 : Compléter un tracé
@@ -51,9 +51,9 @@ Le script `stylo en position d'écriture`, `répéter ? fois` : `avancer de 60 p
 
 | Figure | répéter … fois | tourner de … degrés |
 |---|---|---|
-| triangle équilatéral | | |
-| hexagone régulier (6 côtés) | | |
-| octogone régulier (8 côtés) | | |
+| triangle équilatéral | [...=3] | [...=120] |
+| hexagone régulier (6 côtés) | [...=6] | [...=60] |
+| octogone régulier (8 côtés) | [...=8] | [...=45] |
 
 ## Exercice 4 : Le programme de Nadia ⭐
 
@@ -72,8 +72,10 @@ Le script `stylo en position d'écriture`, `répéter ? fois` : `avancer de 60 p
 1\. Nadia choisit 5. Quel nombre le lutin dit-il ? Écris les étapes.
 
 [cadre 2]
+
+Le lutin dit [...=24].
 ::::
 
-2\. On appelle $x$ le nombre choisi. Écris le résultat en fonction de $x$ : [...]
+2\. On appelle $x$ le nombre choisi. Écris le résultat en fonction de $x$ : [...~$(x+1)(x-1)$]
 
-3\. Coche l'expression égale à ce résultat : ☐ $x^2 + 1$ ☐ $x^2 - 1$ ☐ $2x$ ☐ $x^2 - 2x - 1$
+3\. Coche l'expression égale à ce résultat : ☐ $x^2 + 1$ ☑ $x^2 - 1$ ☐ $2x$ ☐ $x^2 - 2x - 1$

@@ -10,7 +10,7 @@ duree: 15 min
 
 | Événement | Variable | Condition | Boucle |
 |---|---|---|---|
-| | | | |
+| [...=c] | [...=d] | [...=a] | [...=b] |
 
 ## Exercice 2 : Que vaut la variable à la fin ?
 
@@ -21,7 +21,7 @@ répéter 4 fois
     ajouter 3 à score
 ```
 
-score = [...]
+score = [...=12]
 
 [colonne]
 
@@ -31,7 +31,7 @@ mettre x à x × 2
 ajouter 1 à x
 ```
 
-x = [...]
+x = [...=11]
 ::::
 
 ## Exercice 3 : Le chauffage
@@ -46,21 +46,21 @@ répéter indéfiniment
         éteindre le chauffage
 ```
 
-Que fait le chauffage pour chaque température ?
+Que fait le chauffage pour chaque température ? Écris *allumé* ou *éteint*.
 
 | 17 °C | 22 °C | 19 °C |
 |---|---|---|
-| | | |
+| [...=allumé] | [...=éteint] | [...=éteint] |
 
 ## Exercice 4 : ET ou OU ? ⭐
 
-Un four démarre avec le test : *si (porte fermée) **ET** (bouton appuyé) alors démarrer*. Complète.
+Un four démarre avec le test : *si (porte fermée) **ET** (bouton appuyé) alors démarrer*. Complète par *oui* ou *non*.
 
 | Porte fermée ? | Bouton appuyé ? | Le four démarre ? |
 |---|---|---|
-| oui | oui | |
-| oui | non | |
-| non | oui | |
+| oui | oui | [...=oui] |
+| oui | non | [...=non] |
+| non | oui | [...=non] |
 
 Pourquoi le fabricant a-t-il choisi **ET** et pas **OU** ?
 

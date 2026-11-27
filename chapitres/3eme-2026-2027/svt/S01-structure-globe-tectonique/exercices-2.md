@@ -5,22 +5,24 @@ duree: 20 min
 
 ## Exercice 1 : Quelle frontière ?
 
-Complète le tableau.
+Écris le type de frontière (*dorsale*, *subduction* ou *collision*), puis coche le mouvement des plaques.
 
-| Lieu | Type de frontière | Les plaques s'écartent ou se rapprochent ? |
-|---|---|---|
-| L'Islande, au milieu de l'Atlantique | | |
-| L'Himalaya | | |
-| Le Japon (fosse océanique, volcans explosifs) | | |
+| Lieu | Type de frontière | Les plaques s'écartent | Les plaques se rapprochent |
+|---|---|---|---|
+| L'Islande, au milieu de l'Atlantique | [...=dorsale] | ☑ | ☐ |
+| L'Himalaya | [...=collision] | ☐ | ☑ |
+| Le Japon (fosse océanique, volcans explosifs) | [...=subduction] | ☐ | ☑ |
 
 ## Exercice 2 : L'Atlantique s'agrandit
 
-L'océan Atlantique s'élargit d'environ **2,5 cm par an**. Calculatrice autorisée.
+L'océan Atlantique s'élargit d'environ **2,5 cm par an**. Calculatrice autorisée. *Aide : 1 km = 100 000 cm.*
 
 1. De combien s'élargit-il en 100 ans ? Donne le résultat en mètres.
-2. L'Atlantique mesure environ 5 000 km de large. À cette vitesse, combien d'années a-t-il fallu pour l'ouvrir ? *Aide : 1 km = 100 000 cm.*
+2. L'Atlantique mesure environ 5 000 km de large. Combien d'années a-t-il fallu pour l'ouvrir ?
 
 [cadre 2]
+
+Donc l'Atlantique s'élargit de [...=2,5] m en 100 ans, et il a fallu environ [...=200] millions d'années pour l'ouvrir.
 
 ## Exercice 3 : Les séismes du Japon — comme au brevet ⭐
 

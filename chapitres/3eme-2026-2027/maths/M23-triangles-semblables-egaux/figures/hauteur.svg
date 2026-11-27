@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195 118">
+<line x1="10" y1="98" x2="71.2" y2="16.4"/>
+<line x1="71.2" y1="16.4" x2="180" y2="98"/>
+<line x1="180" y1="98" x2="10" y2="98"/>
+<line class="acc" x1="71.2" y1="16.4" x2="71.2" y2="98"/>
+<polyline class="fin" points="66.4,22.8 72.8,27.6 77.6,21.2"/>
+<polyline class="fin" points="71.2,90 79.2,90 79.2,98"/>
+<circle cx="10" cy="98" r="2.5"/>
+<circle cx="71.2" cy="16.4" r="2.5"/>
+<circle cx="180" cy="98" r="2.5"/>
+<circle cx="71.2" cy="98" r="2.5"/>
+<text x="2" y="103" text-anchor="middle">A</text>
+<text x="188" y="103" text-anchor="middle">C</text>
+<text x="71.2" y="9.4" text-anchor="middle">B</text>
+<text x="71.2" y="113" text-anchor="middle">H</text>
+<text class="mesure" x="34.6" y="55.2" text-anchor="end">6 cm</text>
+<text class="mesure" x="131.6" y="55.2" text-anchor="start">8 cm</text>
+<text class="mesure" x="129" y="113" text-anchor="middle">10 cm</text>
+</svg>

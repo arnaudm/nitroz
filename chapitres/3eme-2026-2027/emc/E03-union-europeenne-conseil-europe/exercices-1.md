@@ -10,10 +10,10 @@ duree: 15 min
 ::::colonnes
 | Institution | Lettre |
 |---|---|
-| a) Commission européenne | |
-| b) Parlement européen | |
-| c) Conseil européen | |
-| d) Cour européenne des droits de l'homme | |
+| a) Commission européenne | [...=C] |
+| b) Parlement européen | [...=D] |
+| c) Conseil européen | [...=A] |
+| d) Cour européenne des droits de l'homme | [...=B] |
 
 [colonne]
 
@@ -27,19 +27,19 @@ duree: 15 min
 
 | | Vrai | Faux |
 |---|---|---|
-| a) L'Union européenne compte 27 États membres. | ☐ | ☐ |
-| b) Les députés européens sont élus par les citoyens. | ☐ | ☐ |
-| c) Le Conseil de l'Europe est une institution de l'Union européenne. | ☐ | ☐ |
-| d) Un Français peut aller travailler en Espagne sans autorisation spéciale. | ☐ | ☐ |
-| e) La citoyenneté européenne a été créée par le traité de Maastricht. | ☐ | ☐ |
+| a) L'Union européenne compte 27 États membres. | ☑ | ☐ |
+| b) Les députés européens sont élus par les citoyens. | ☑ | ☐ |
+| c) Le Conseil de l'Europe est une institution de l'Union européenne. | ☐ | ☑ |
+| d) Un Français peut aller travailler en Espagne sans autorisation spéciale. | ☑ | ☐ |
+| e) La citoyenneté européenne a été créée par le traité de Maastricht. | ☑ | ☐ |
 
 ## Exercice 3 : Emma vit à Lisbonne ⭐
 
 Emma, 25 ans, est française. Elle vit et travaille à Lisbonne, au Portugal (pays de l'UE).
 Coche les élections auxquelles elle peut voter **au Portugal**, puis explique.
 
-☐ les élections municipales de Lisbonne\
-☐ les élections européennes\
+☑ les élections municipales de Lisbonne\
+☑ les élections européennes\
 ☐ les élections législatives portugaises (pour élire le Parlement du Portugal)
 
 [lignes 3]

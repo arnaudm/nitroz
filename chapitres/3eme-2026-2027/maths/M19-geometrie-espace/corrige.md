@@ -17,7 +17,7 @@ titre: Géométrie dans l'espace : sections et repérage
 - d) $H$ : 0 sur $[AB]$, 2 sur $[AD]$, 3 en hauteur.
 
 ## Exercice 3 : Latitude et longitude
-- a) **90° N** : le pôle Nord est le plus loin possible de l'équateur.
+- a) **90°** N : le pôle Nord est le plus loin possible de l'équateur.
 - b) **Sud** : la lettre S de « 34° S » le dit.
 - c) **L'équateur** : sa latitude est 0°.
 
@@ -42,7 +42,7 @@ D'après le théorème de Pythagore : $OM^2 = OH^2 + HM^2$, soit $100 = 36 + r^2
 
 ## Exercice 2 : Les dimensions d'une section
 - a) Un **disque** de rayon **3** cm : le même que la base.
-- b) Un rectangle de **6** cm sur **4** cm : la même taille que la face.
+- b) Un rectangle de longueur **6** cm et de largeur **4** cm : la même taille que la face.
 - c) **5** cm : un plan qui passe par le centre donne le plus grand disque possible, de même rayon que la boule.
 
 ## Exercice 3 : Le pavé coupé

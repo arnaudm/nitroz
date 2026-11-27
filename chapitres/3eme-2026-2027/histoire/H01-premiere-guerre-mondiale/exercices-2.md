@@ -29,14 +29,9 @@ duree: 20 min
 
 **Sujet** : Montrez que la Première Guerre mondiale est une **guerre totale**.
 
-Prépare ton plan en notant 2 idées dans chaque case, puis rédige au dos (une dizaine de lignes).
+Rédige 8 à 10 lignes, un paragraphe par thème : **les soldats** ; **l'économie et les femmes** ; **les esprits et les colonies**. Une date ou un exemple par paragraphe.
 
-| Les soldats | L'économie et les femmes | Les esprits et les colonies |
-|---|---|---|
-| | | |
-| | | |
+**Début :** *De 1914 à 1918, la Première Guerre mondiale oppose… On parle de guerre totale car…*\
+**Fin :** *Ainsi, toute la société est mobilisée… Le bilan est très lourd :…*
 
-::: astuce Pour commencer et pour finir
-- **Introduction** : *De 1914 à 1918, la Première Guerre mondiale oppose… On parle de guerre totale car…*
-- **Conclusion** : *Ainsi, toute la société est mobilisée… Le bilan est très lourd :…*
-:::
+[lignes 8]

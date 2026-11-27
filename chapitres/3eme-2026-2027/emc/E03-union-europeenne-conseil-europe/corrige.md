@@ -29,6 +29,8 @@ Elle peut voter aux **municipales de Lisbonne** et aux **européennes** au Portu
 3. La pollution des océans ne s'arrête pas aux frontières : un seul pays ne peut pas régler le problème. Des règles communes à 27 pays ont plus d'effet.
 4. Exemple de réponse : *L'Europe ne se résume pas aux États. Les citoyens élisent eux-mêmes les 720 députés du Parlement européen, qui votent les lois européennes. Ils peuvent aussi demander une nouvelle loi grâce à l'initiative citoyenne européenne, comme veut le faire la classe de 3e B : si un million de citoyens signent, la Commission doit répondre. La citoyenneté européenne apporte aussi des droits concrets : vivre, étudier et travailler dans n'importe quel pays de l'UE, et y voter aux élections municipales et européennes. Enfin, l'UE permet d'agir ensemble sur des problèmes trop grands pour un seul pays, comme la pollution des océans.*
 
+Attendu : une réponse aux élèves (l'Europe sert à quelque chose) ; la participation des citoyens (élection du **Parlement européen**, **initiative citoyenne européenne** et son million de signatures, la **Commission** qui doit répondre) ; les droits du **citoyen européen** (circuler, vivre, étudier, travailler, voter aux municipales et européennes) ; un problème qui dépasse les frontières (les océans).
+
 ::: astuce Pour le parent
 La réponse développée doit **utiliser les documents** (un million de signatures, la Commission) **et** des **connaissances** du cours (Parlement élu, droits du citoyen européen). Deux ou trois arguments bien expliqués valent mieux qu'une longue liste.
 :::

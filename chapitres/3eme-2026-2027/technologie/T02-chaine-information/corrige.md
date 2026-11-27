@@ -22,15 +22,18 @@ Astuce : si la réponse est « oui ou non », c'est logique. Si c'est « combien
 |---|---|---|
 | Capteur de luminosité | information | acquérir |
 | Carte électronique | information | traiter |
-| Batterie | énergie | alimenter (stocker) |
+| Batterie | énergie | alimenter (elle stocke l'énergie) |
 | Transistor | énergie | distribuer |
 
 Pour compléter : la lampe LED **éclaire la rue**, elle est dans la chaîne d'énergie (convertir). Le panneau solaire alimente, le détecteur de présence acquiert.
 
 ## Exercice 2 : La poubelle automatique
 1. **Acquérir** : capteur de distance, capteur de niveau → **Traiter** : carte micro:bit → **Communiquer** : LED verte, écran, module Wi-Fi (et les **ordres** vers le servomoteur, qui est dans la chaîne d'énergie).
+   Le schéma doit contenir : **trois blocs** dans l'ordre acquérir → traiter → communiquer, reliés par des flèches ; sous *acquérir*, le **capteur de distance** et le **capteur de niveau** ; sous *traiter*, la **carte micro:bit** ; sous *communiquer*, la **LED verte**, l'**écran** et le **module Wi-Fi**. Il ne doit contenir ni le servomoteur ni les piles, qui sont dans la chaîne d'énergie.
 2. **Analogique** : le capteur mesure une distance qui peut prendre n'importe quelle valeur (par exemple 37 cm). C'est le **programme** qui la compare à 15 cm pour décider.
+   La justification doit contenir : la distance mesurée peut prendre **beaucoup de valeurs** (pas seulement oui ou non).
 3. Entrées : la distance de la main, le niveau de déchets. Sorties : ouvrir le couvercle (servomoteur), allumer la LED verte, afficher « PLEINE », envoyer la notification. Deux de chaque suffisent.
+   La réponse doit contenir : **deux entrées** (distance de la main, niveau de déchets) et **deux sorties** parmi les quatre.
 
 ::: piege Erreurs fréquentes à surveiller
 - Placer le **servomoteur** ou les **piles** dans la chaîne d'information : ils sont dans la chaîne d'énergie.

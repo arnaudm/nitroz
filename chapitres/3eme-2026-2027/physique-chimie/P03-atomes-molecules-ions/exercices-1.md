@@ -9,34 +9,36 @@ Complète le tableau. Tous les atomes sont électriquement neutres.
 
 | Atome | Symbole | Numéro atomique $Z$ | Nombre de protons | Nombre d'électrons |
 |---|---|---|---|---|
-| Hydrogène | H | 1 | | |
-| Carbone | | 6 | | |
-| Oxygène | O | | 8 | |
-| Sodium | Na | 11 | | |
+| Hydrogène | H | 1 | [...=1] | [...=1] |
+| Carbone | [...=C] | 6 | [...=6] | [...=6] |
+| Oxygène | O | [...=8] | 8 | [...=8] |
+| Sodium | Na | 11 | [...=11] | [...=11] |
 
 ## Exercice 2 : Lire une formule chimique
 
-| Molécule | Formule | Atomes qui la composent (nombre et nom) | Nombre total d'atomes |
-|---|---|---|---|
-| Eau | $\text{H}_2\text{O}$ | | |
-| Dioxyde de carbone | $\text{CO}_2$ | | |
-| Méthane | $\text{CH}_4$ | | |
-| Protoxyde d'azote | $\text{N}_2\text{O}$ | | |
+Écris le nombre d'atomes de chaque sorte, puis le nombre total d'atomes. Un tiret veut dire « aucun ».
+
+| Molécule | Formule | Hydrogène H | Carbone C | Azote N | Oxygène O | Total |
+|---|---|---|---|---|---|---|
+| Eau | $\text{H}_2\text{O}$ | [...=2] | – | – | [...=1] | [...=3] |
+| Dioxyde de carbone | $\text{CO}_2$ | – | [...=1] | – | [...=2] | [...=3] |
+| Méthane | $\text{CH}_4$ | [...=4] | [...=1] | – | – | [...=5] |
+| Protoxyde d'azote | $\text{N}_2\text{O}$ | – | – | [...=2] | [...=1] | [...=3] |
 
 ## Exercice 3 : Les modèles moléculaires ⭐
 
 [figure molecules-abc 110mm]
 
-Écris la formule de chaque molécule, puis son nom.
+Écris la formule de chaque molécule (CO2 pour $\text{CO}_2$), puis son nom.
 
 ::::colonnes
-a) [...]
+a) [...=CO2|CO₂] [...=dioxyde de carbone]
 
-b) [...]
+b) [...=N2|N₂] [...=diazote]
 
 [colonne]
 
-c) [...]
+c) [...=CH4|CH₄] [...=méthane]
 
-d) [...]
+d) [...=H2O|H₂O] [...=eau]
 ::::

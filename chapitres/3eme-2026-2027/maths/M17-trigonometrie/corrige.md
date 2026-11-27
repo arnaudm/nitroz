@@ -22,7 +22,7 @@ Le triangle $EFG$ est rectangle en $F$, donc l'hypoténuse est $EG$.
 ## Exercice 3 : La rampe de skate
 1. Le triangle formé par la rampe, le sol et la hauteur est rectangle. La rampe (3 m) est l'hypoténuse, la hauteur (1,2 m) est le côté opposé à l'angle cherché : j'utilise le **sinus**.
 Je note $x$ l'angle cherché : $\sin x = \dfrac{1{,}2}{3} = 0{,}4$, donc $x = \sin^{-1}(0{,}4) \approx 24°$ ($23{,}6$…).
-2. **Oui**, la rampe convient : $24° < 25°$.
+2. **Oui**, la rampe convient : l'angle mesure environ $24°$, et $24° < 25°$. La réponse doit dire « oui » et comparer l'angle trouvé à 25°.
 
 ::: piege Erreurs fréquentes à surveiller
 - Confondre opposé et adjacent : ils changent quand on change d'angle (ex. 1 e et f).
@@ -50,7 +50,7 @@ Je note $x$ l'angle cherché : $\sin x = \dfrac{1{,}2}{3} = 0{,}4$, donc $x = \s
 ## Exercice 4 : La hauteur de l'immeuble
 1. Le triangle $IHS$ est rectangle en $H$. $IH = 20$ m est adjacent à l'angle de 35°, $HS$ est opposé : j'utilise la **tangente**.
 $\tan 35° = \dfrac{HS}{20}$, donc $HS = 20 \times \tan 35° \approx 14{,}0$ m.
-2. On ajoute la hauteur des yeux : $14{,}0 + 1{,}5 = 15{,}5$ m. L'immeuble mesure environ **15,5 m**.
+2. On ajoute la hauteur des yeux : $14{,}0 + 1{,}5 = 15{,}5$ m, arrondi au dixième. L'immeuble mesure environ **15,5 m**.
 
 ::: piege Erreurs fréquentes à surveiller
 - Ex. 2 b : écrire $UW = 7 \times \cos 60° = 3{,}5$ cm. Ce n'est pas possible : l'hypoténuse est le plus long côté.

@@ -7,19 +7,21 @@ Données : numéros atomiques : O ($Z = 8$), Na ($Z = 11$), Mg ($Z = 12$), Cl ($
 
 ## Exercice 1 : Les ions
 
-| Ion | Électrons perdus ou gagnés ? Combien ? | Nombre de protons | Nombre d'électrons |
-|---|---|---|---|
-| $\text{Na}^+$ | | | |
-| $\text{Cl}^-$ | | | |
-| $\text{Cu}^{2+}$ | | | |
-| $\text{Fe}^{3+}$ | | | |
+Pour chaque ion, coche si l'atome a perdu ou gagné des électrons, puis complète.
+
+| Ion | Perdus | Gagnés | Combien d'électrons ? | Nombre de protons | Nombre d'électrons |
+|---|---|---|---|---|---|
+| $\text{Na}^+$ | ☑ | ☐ | [...=1] | [...=11] | [...=10] |
+| $\text{Cl}^-$ | ☐ | ☑ | [...=1] | [...=17] | [...=18] |
+| $\text{Cu}^{2+}$ | ☑ | ☐ | [...=2] | [...=29] | [...=27] |
+| $\text{Fe}^{3+}$ | ☑ | ☐ | [...=3] | [...=26] | [...=23] |
 
 ## Exercice 2 : Atome ou ion ?
 
-Pour chaque particule, dis s'il s'agit d'un atome ou d'un ion, et donne son symbole. Justifie.
+Coche atome ou ion, écris le symbole (Ca2+ pour $\text{Ca}^{2+}$), puis justifie.
 
-1. Une particule possède 17 protons et 17 électrons.
-2. Une particule possède 12 protons et 10 électrons.
+1. Une particule possède 17 protons et 17 électrons. ☑ atome ☐ ion · Symbole : [...=Cl]
+2. Une particule possède 12 protons et 10 électrons. ☐ atome ☑ ion · Symbole : [...=Mg2+|Mg²⁺]
 
 [lignes 3]
 
@@ -32,3 +34,5 @@ Pour chaque particule, dis s'il s'agit d'un atome ou d'un ion, et donne son symb
 3. Explique pourquoi on dit que la matière est essentiellement constituée de vide.
 
 [cadre 5]
+
+1\. [...=100000|10^5|10⁵] fois plus grand · 2. Diamètre de l'atome : [...=100000] cm, soit [...=1] km

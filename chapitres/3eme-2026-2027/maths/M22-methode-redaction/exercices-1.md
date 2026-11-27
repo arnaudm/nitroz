@@ -10,9 +10,9 @@ Pour chaque phrase de Malik, écris **donnée**, **propriété** ou **conclusion
 
 | Phrase de Malik | Rôle |
 |---|---|
-| a) Le triangle $KLM$ est rectangle en $L$, avec $KL = 5$ cm et $LM = 12$ cm. | |
-| b) D'après le théorème de Pythagore, $KM^2 = KL^2 + LM^2$. | |
-| c) Donc $KM^2 = 25 + 144 = 169$ et $KM = 13$ cm. | |
+| a) Le triangle $KLM$ est rectangle en $L$, avec $KL = 5$ cm et $LM = 12$ cm. | [...=donnée] |
+| b) D'après le théorème de Pythagore, $KM^2 = KL^2 + LM^2$. | [...=propriété] |
+| c) Donc $KM^2 = 25 + 144 = 169$ et $KM = 13$ cm. | [...=conclusion] |
 
 ## Exercice 2 : Choisir la bonne propriété
 
@@ -21,19 +21,19 @@ Pour chaque phrase de Malik, écris **donnée**, **propriété** ou **conclusion
 
 | Situation | Propriété |
 |---|---|
-| a) $EF = 5$, $FG = 12$, $EG = 13$. Le triangle $EFG$ est-il rectangle ? | |
-| b) $(MN) \parallel (BC)$, $AM = 2$, $AB = 5$, $AC = 10$. Calcule $AN$. | |
-| c) $A, M, B$ et $A, N, C$ alignés dans le même ordre, $AM \div AB = AN \div AC$. A-t-on $(MN) \parallel (BC)$ ? | |
-| d) Les côtés de l'angle droit d'un triangle rectangle mesurent 5 et 7. Calcule l'hypoténuse. | |
+| a) $EF = 5$, $FG = 12$, $EG = 13$. Le triangle $EFG$ est-il rectangle ? | [...=réciproque de Pythagore\|réciproque du théorème de Pythagore] |
+| b) $(MN) \parallel (BC)$, $AM = 2$, $AB = 5$, $AC = 10$. Calcule $AN$. | [...=Thalès\|théorème de Thalès] |
+| c) $A, M, B$ et $A, N, C$ alignés dans le même ordre, $AM \div AB = AN \div AC$. A-t-on $(MN) \parallel (BC)$ ? | [...=réciproque de Thalès\|réciproque du théorème de Thalès] |
+| d) Les côtés de l'angle droit d'un triangle rectangle mesurent 5 et 7. Calcule l'hypoténuse. | [...=Pythagore\|théorème de Pythagore] |
 
 ## Exercice 3 : Compléter un raisonnement
 
-$M \in [AB]$, $N \in [AC]$, $(MN) \parallel (BC)$, $AM = 3$ cm, $AB = 9$ cm et $BC = 12$ cm. Complète pour calculer $MN$.
+$M \in [AB]$, $N \in [AC]$, $(MN) \parallel (BC)$, $AM = 3$ cm, $AB = 9$ cm et $BC = 12$ cm. Complète pour calculer $MN$ ; écris les droites dans l'ordre de l'énoncé.
 *Exemple :* « On sait que $ABC$ est rectangle en **$A$**. Or, d'après **le théorème de Pythagore**… »
 
-**On sait que** $A, M, B$ sont alignés, $A, N, C$ aussi, et que les droites [...] et [...] sont parallèles.
+**On sait que** $A, M, B$ sont alignés, $A, N, C$ aussi, et que les droites [...=(MN)|(NM)] et [...=(BC)|(CB)] sont parallèles.
 
-**Or**, d'après [...], $\dfrac{AM}{AB} = \dfrac{AN}{AC} = \dfrac{MN}{BC}$. **Donc** $\dfrac{3}{9} = \dfrac{MN}{12}$, et $MN =$ [...] cm.
+**Or**, d'après [...=le théorème de Thalès|théorème de Thalès|Thalès], $\dfrac{AM}{AB} = \dfrac{AN}{AC} = \dfrac{MN}{BC}$. **Donc** $\dfrac{3}{9} = \dfrac{MN}{12}$, et $MN =$ [...=4] cm.
 
 ## Exercice 4 : Le raccourci de Sami ⭐
 

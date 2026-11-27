@@ -9,7 +9,7 @@ duree: 20 min
 >
 > *Texte écrit pour l'exercice, inspiré du bassin minier du Nord (Lens).*
 
-1\. Quelle était l'activité principale de la ville autrefois ? [...] [...]
+1\. De quoi la ville vivait-elle autrefois ? Recopie les deux activités, dans l'ordre du texte : [...=mines de charbon|ses mines de charbon|les mines de charbon|des mines de charbon] et [...=hauts fourneaux|ses hauts fourneaux|les hauts fourneaux|des hauts fourneaux]
 
 2\. Quel phénomène s'est produit dans les années 1980 ? Donne le mot du cours et ses conséquences.
 

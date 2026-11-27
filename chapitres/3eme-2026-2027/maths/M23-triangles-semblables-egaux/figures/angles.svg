@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 225 100">
+<line x1="14" y1="82" x2="53" y2="82"/>
+<line x1="53" y1="82" x2="14" y2="14.5"/>
+<line x1="14" y1="14.5" x2="14" y2="82"/>
+<line class="acc" x1="174.6" y1="31.3" x2="86.8" y2="82"/>
+<line class="acc" x1="86.8" y1="82" x2="203.8" y2="82"/>
+<line class="acc" x1="203.8" y1="82" x2="174.6" y2="31.3"/>
+<polyline class="fin" points="22,82 22,74 14,74"/>
+<polyline class="fin" points="167.6,35.3 171.6,42.3 178.6,38.3"/>
+<path style="stroke-width:1.2" d="M42,82 A11,11 0 0 1 47.5,72.5"/>
+<path style="stroke-width:1.2" d="M102.4,73 A18,18 0 0 1 104.8,82"/>
+<circle cx="14" cy="82" r="2.5"/>
+<circle cx="53" cy="82" r="2.5"/>
+<circle cx="14" cy="14.5" r="2.5"/>
+<circle cx="174.6" cy="31.3" r="2.5"/>
+<circle cx="86.8" cy="82" r="2.5"/>
+<circle cx="203.8" cy="82" r="2.5"/>
+<text x="6" y="87" text-anchor="middle">A</text>
+<text x="61" y="87" text-anchor="middle">B</text>
+<text x="6" y="14.5" text-anchor="middle">C</text>
+<text x="174.6" y="24.3" text-anchor="middle">D</text>
+<text x="78.8" y="87" text-anchor="middle">E</text>
+<text x="211.8" y="87" text-anchor="middle">F</text>
+<text class="mesure" x="40" y="70" text-anchor="end">60°</text>
+<text class="mesure" x="116.8" y="78" text-anchor="middle">30°</text>
+<text class="mesure" x="33.5" y="97" text-anchor="middle">3 cm</text>
+<text class="mesure" x="39.5" y="46.2" text-anchor="start">6 cm</text>
+<text class="mesure" x="145.3" y="97" text-anchor="middle">9 cm</text>
+</svg>

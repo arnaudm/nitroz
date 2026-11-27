@@ -19,7 +19,7 @@ duree: 20 min
 
 3\. Quels temps sont utilisés pour raconter le souvenir ? Et pour les réflexions de l'adulte ?
 
-[lignes 2]
+[lignes 1]
 
 4\. Qu'a compris l'adulte que l'enfant ne voyait pas ? Pourquoi, d'après toi ?
 
@@ -27,8 +27,8 @@ duree: 20 min
 
 ## Exercice 2 : À toi d'écrire
 
-Raconte un **souvenir d'enfance** en 6 à 8 lignes :
+Raconte un **souvenir d'enfance** en 6 à 8 lignes. *Exemple de début :* *J'avais huit ans quand mon chien est arrivé.*
 - écris à la **1re personne** et aux **temps du passé** ;
-- termine par **une phrase au présent** où tu commentes ce souvenir avec ton regard d'aujourd'hui.
+- termine par **une phrase au présent** qui commente ce souvenir.
 
 [lignes 7]

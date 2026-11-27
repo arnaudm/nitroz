@@ -27,7 +27,7 @@ Pour vérifier une factorisation, on redéveloppe : on doit retrouver l'expressi
 
 ## Exercice 4 : Vrai pour tous les nombres ?
 1. Pour $x = 2$ : d'une part $(2 + 5)(2 - 1) = 7 \times 1 = 7$ ; d'autre part $2^2 + 4 \times 2 - 5 = 4 + 8 - 5 = 7$. On trouve 7 des deux côtés : l'égalité est vraie pour $x = 2$.
-2. On développe le membre de gauche : $(x + 5)(x - 1) = x^2 - x + 5x - 5 = x^2 + 4x - 5$. On retrouve le membre de droite, pour n'importe quel $x$ : Inès a raison.
+2. **$x^2 + 4x - 5$** : c'est le membre de gauche, développé et réduit. On le développe : $(x + 5)(x - 1) = x^2 - x + 5x - 5 = x^2 + 4x - 5$. On retrouve le membre de droite, pour n'importe quel $x$ : Inès a raison.
 
 La question 1 ne suffit pas pour prouver : un seul exemple ne montre pas que c'est vrai pour **tous** les nombres.
 

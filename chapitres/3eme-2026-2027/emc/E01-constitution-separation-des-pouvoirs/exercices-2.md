@@ -7,10 +7,10 @@ duree: 20 min
 
 Coche la bonne réponse.
 
-1. Le Président de la République est élu pour : ☐ 4 ans  ☐ 5 ans  ☐ 7 ans
-2. Le Parlement est formé de : ☐ l'Assemblée nationale et le Sénat  ☐ l'Assemblée nationale et le Gouvernement  ☐ le Sénat et le Conseil constitutionnel
-3. Qui peut renverser le Gouvernement ? ☐ le Sénat  ☐ l'Assemblée nationale  ☐ le Conseil constitutionnel
-4. Notre Constitution date de : ☐ 1789  ☐ 1905  ☐ 1958
+1. Le Président de la République est élu pour : ☐ 4 ans  ☑ 5 ans  ☐ 7 ans
+2. Le Parlement est formé de : ☑ l'Assemblée nationale et le Sénat  ☐ l'Assemblée nationale et le Gouvernement  ☐ le Sénat et le Conseil constitutionnel
+3. Qui peut renverser le Gouvernement ? ☐ le Sénat  ☑ l'Assemblée nationale  ☐ le Conseil constitutionnel
+4. Notre Constitution date de : ☐ 1789  ☐ 1905  ☑ 1958
 
 ## Exercice 2 : Situation pratique — comme au brevet ⭐
 

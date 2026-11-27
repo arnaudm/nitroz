@@ -5,7 +5,7 @@ duree: 20 min
 
 ## Exercice 1 : Remettre dans l'ordre
 
-Le triangle $RST$ a pour côtés $RS = 8$ cm, $ST = 15$ cm et $RT = 17$ cm. Remets les étapes de la démonstration dans l'ordre : écris les lettres.
+Le triangle $RST$ a pour côtés $RS = 8$ cm, $ST = 15$ cm et $RT = 17$ cm. Remets les étapes dans l'ordre : écris les lettres, séparées par des virgules.
 *Exemple :* « **A.** Donc $x = 4$. **B.** $2x = 8$. » : l'ordre est **B, A**.
 
 ::::colonnes
@@ -21,7 +21,7 @@ Le triangle $RST$ a pour côtés $RS = 8$ cm, $ST = 15$ cm et $RT = 17$ cm. Reme
 
 **E.** On constate que $RT^2 = RS^2 + ST^2$.
 
-Ordre : [...]
+Ordre : [...=B, D, C, E, A]
 ::::
 
 ## Exercice 2 : Repérer ce qui manque
@@ -30,10 +30,10 @@ Chaque rédaction oublie **une** chose. Coche ce qui manque.
 *Exemple :* « D'après le théorème de Pythagore, $BC^2 = 25$, donc $BC = 5$ cm. » : il manque « $ABC$ est rectangle en $A$ ».
 
 a) Yanis : « Le triangle $DEF$ est rectangle en $E$. $DF^2 = 36 + 64 = 100$, donc $DF = 10$ cm. »\
-☐ « rectangle en … » ☐ la propriété ☐ l'unité ☐ la phrase de conclusion
+☐ « rectangle en … » ☑ la propriété ☐ l'unité ☐ la phrase de conclusion
 
 b) Chloé : « $KLM$ est rectangle en $K$. D'après le théorème de Pythagore, $LM^2 = 25 + 144 = 169$, donc $LM = 13$. »\
-☐ « rectangle en … » ☐ la propriété ☐ l'unité ☐ la phrase de conclusion
+☐ « rectangle en … » ☐ la propriété ☑ l'unité ☐ la phrase de conclusion
 
 ## Exercice 3 : Rédiger un problème
 

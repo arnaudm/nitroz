@@ -9,21 +9,21 @@ duree: 15 min
 
 | Définition | Le mot qui correspond |
 |---|---|
-| La diversité du vivant : écosystèmes, espèces, individus. | |
-| Les individus d'une même espèce qui vivent dans un même milieu. | |
-| Un milieu de vie, ses êtres vivants et leurs relations. | |
-| Des individus qui peuvent se reproduire entre eux et avoir des descendants fertiles. | |
+| La diversité du vivant : écosystèmes, espèces, individus. | [...=biodiversité] |
+| Les individus d'une même espèce qui vivent dans un même milieu. | [...=population] |
+| Un milieu de vie, ses êtres vivants et leurs relations. | [...=écosystème] |
+| Des individus qui peuvent se reproduire entre eux et avoir des descendants fertiles. | [...=espèce] |
 
 ## Exercice 2 : La chaîne alimentaire de la forêt
 
 *Dans une forêt, les chenilles mangent les feuilles du chêne. Les mésanges mangent les chenilles. L'épervier mange les mésanges.*
 
-1\. Écris les êtres vivants dans l'ordre de la chaîne, en commençant par celui qui est mangé.
+1\. Écris les êtres vivants dans l'ordre de la chaîne, en commençant par celui qui est mangé. Un mot par case, au singulier.
 
-[...] → [...] → [...] → [...]
+[...=chêne] → [...=chenille] → [...=mésange] → [...=épervier]
 
-2\. Écris le producteur : [...]\
-Écris les trois consommateurs : [...] [...] [...]
+2\. Écris le producteur : [...=chêne]\
+Écris les trois consommateurs, dans l'ordre de la chaîne : [...=chenille] [...=mésange] [...=épervier]
 
 3\. Si les mésanges disparaissaient, que deviendraient les chenilles ? Et le chêne ? ⭐
 
@@ -33,9 +33,9 @@ duree: 15 min
 
 | Action | Menace | Protection |
 |---|---|---|
-| a) Planter des haies entre les champs | ☐ | ☐ |
-| b) Utiliser beaucoup de pesticides | ☐ | ☐ |
-| c) Créer un parc national | ☐ | ☐ |
-| d) Relâcher une tortue exotique dans un étang | ☐ | ☐ |
-| e) Pêcher des poissons trop jeunes pour s'être reproduits | ☐ | ☐ |
-| f) Construire un passage pour les animaux sous une autoroute | ☐ | ☐ |
+| a) Planter des haies entre les champs | ☐ | ☑ |
+| b) Utiliser beaucoup de pesticides | ☑ | ☐ |
+| c) Créer un parc national | ☐ | ☑ |
+| d) Relâcher une tortue exotique dans un étang | ☑ | ☐ |
+| e) Pêcher des poissons trop jeunes pour s'être reproduits | ☑ | ☐ |
+| f) Construire un passage pour les animaux sous une autoroute | ☐ | ☑ |

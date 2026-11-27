@@ -18,15 +18,15 @@ titre: Équations : résoudre et mettre en équation
 - e) $7x - 4x = 19 + 2$, donc $3x = 21$, donc $x = 7$. Vérification : $7 \times 7 - 2 = 47$ et $4 \times 7 + 19 = 47$.
 
 ## Exercice 3 : Résoudre une équation produit nul
-- a) $x - 5 = 0$ ou $x + 3 = 0$, donc $x = 5$ ou $x = -3$.
+- a) $x - 5 = 0$ ou $x + 3 = 0$, donc $x = -3$ ou $x = 5$.
 - b) $x = 0$ ou $x - 8 = 0$, donc $x = 0$ ou $x = 8$.
-- c) $2x - 6 = 0$ ou $x + 1 = 0$, donc $x = 3$ ($6 \div 2$) ou $x = -1$.
+- c) $2x - 6 = 0$ ou $x + 1 = 0$, donc $x = -1$ ou $x = 3$ ($6 \div 2$).
 
-Les deux solutions peuvent être écrites dans n'importe quel ordre.
+On écrit la plus petite solution d'abord.
 
 ## Exercice 4 : Les cahiers d'Ilyes
 1. $4x + 7 = 17$ (4 cahiers à $x$ €, plus la trousse à 7 €, font 17 €).
-2. $4x = 17 - 7 = 10$, donc $x = 10 \div 4 = 2{,}5$.
+2. $4x = 17 - 7 = 10$, donc $x = 10 \div 4 = 2{,}5$ (en écriture décimale).
 3. Un cahier coûte **2,50 €**. Vérification : $4 \times 2{,}5 + 7 = 10 + 7 = 17$.
 
 La phrase doit donner le prix d'un cahier, avec l'unité (€).
@@ -45,10 +45,10 @@ La phrase doit donner le prix d'un cahier, avec l'unité (€).
 - b) $4x + 4 = 2x - 6$, donc $4x - 2x = -6 - 4$, donc $2x = -10$, donc $x = -5$. Vérification : $4 \times (-4) = -16$ et $2 \times (-5) - 6 = -16$.
 
 ## Exercice 2 : Combien de solutions ?
-- a) $x = 9$ ou $x = -9$ (car $9^2 = 81$ et $(-9)^2 = 81$)
-- b) $x + 4 = 0$ ou $3x - 12 = 0$, donc $x = -4$ ou $x = 4$
+- a) $-9 ; 9$ (car $(-9)^2 = 81$ et $9^2 = 81$)
+- b) $-4 ; 4$ : $x + 4 = 0$ ou $3x - 12 = 0$, donc $x = -4$ ou $x = 4$
 - c) **aucune** : un carré n'est jamais négatif.
-- d) $x^2 = 49$, donc $x = 7$ ou $x = -7$
+- d) $-7 ; 7$ : $x^2 = 49$, donc $x = -7$ ou $x = 7$
 
 ## Exercice 3 : Le rectangle
 1. $2 \times (x + x + 5) = 38$. On accepte aussi $x + (x + 5) + x + (x + 5) = 38$ ou $4x + 10 = 38$.

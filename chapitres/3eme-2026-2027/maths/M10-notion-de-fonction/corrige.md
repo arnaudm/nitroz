@@ -21,7 +21,7 @@ titre: Notion de fonction : image et antécédent
 - a) $-4$ : sous 4, on lit $-4$.
 - b) $6$ : sous 5, on lit 6.
 - c) $4$ : on trouve $-4$ en bas, au-dessus il y a 4.
-- d) $-1$ et $2$ (dans n'importe quel ordre) : le nombre 2 apparaît deux fois en bas, sous $-1$ et sous 2.
+- d) $-1$ et $2$, du plus petit au plus grand : le nombre 2 apparaît deux fois en bas, sous $-1$ et sous 2.
 
 ## Exercice 4 : Lire un graphique
 1. $3$ : je pars de 2 sur l'axe horizontal, je monte jusqu'à la courbe, je lis 3 sur l'axe vertical.

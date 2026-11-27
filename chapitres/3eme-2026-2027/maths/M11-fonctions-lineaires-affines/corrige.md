@@ -31,6 +31,8 @@ titre: Fonctions linéaires et affines
 1. $12{,}5$ cm : $20 - 2{,}5 \times 3 = 20 - 7{,}5 = 12{,}5$.
 2. $h(x) = 20 - 2{,}5x$ (ou $-2{,}5x + 20$).
 3. **Non**. $h(x) = -2{,}5x + 20$ a un $b = 20$, différent de 0. Au départ ($x = 0$), la hauteur vaut 20 cm et non 0 : la hauteur n'est pas proportionnelle au temps.
+
+   Ce que la réponse doit contenir : $b = 20$ n'est pas nul (ou : à $x = 0$, la hauteur vaut 20 et non 0).
 4. **8 heures**. La bougie est consumée quand $h(x) = 0$ : $20 - 2{,}5x = 0$, donc $2{,}5x = 20$, donc $x = 20 \div 2{,}5 = 8$.
 
 ::: piege Erreurs fréquentes à surveiller

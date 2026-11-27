@@ -23,7 +23,7 @@ titre: Aires et volumes, agrandissement et réduction
 ## Exercice 4 : La piscine
 1. Le rayon est la moitié du diamètre : $r = 1{,}5$ m. La hauteur d'eau est $h = 60$ cm $= 0{,}6$ m (même unité que le rayon).
 $V = \pi \times 1{,}5^2 \times 0{,}6 = 1{,}35\pi \approx 4{,}24$ m³.
-2. $1$ m³ $= 1\,000$ L, donc environ **4 240 L** (4 241 L si on part de la valeur non arrondie : les deux réponses sont justes).
+2. **4 241 L** : $1$ m³ $= 1\,000$ L, et $1{,}35\pi \times 1\,000 \approx 4\,241{,}2$, arrondi au litre. On part de la valeur exacte, pas de 4,24 m³ (qui donnerait 4 240 L, un arrondi fait trop tôt).
 
 ::: piege Erreurs fréquentes à surveiller
 - Prendre le diamètre (3 m) pour le rayon : on trouve alors un volume 4 fois trop grand.

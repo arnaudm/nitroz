@@ -15,7 +15,7 @@ répéter 4 fois
 dire n
 ```
 
-a) Le lutin dit : [...]
+a) Le lutin dit : [...=16]
 
 [colonne]
 
@@ -28,7 +28,7 @@ répéter 3 fois
 dire total
 ```
 
-b) Le lutin dit : [...]
+b) Le lutin dit : [...=6]
 ::::
 
 ## Exercice 2 : Reconnaître la figure
@@ -42,7 +42,7 @@ répéter 3 fois
     tourner ↻ de 120 degrés
 ```
 
-a) ☐ carré ☐ triangle ☐ rectangle ☐ hexagone
+a) ☐ carré ☑ triangle ☐ rectangle ☐ hexagone
 
 [colonne]
 
@@ -52,7 +52,7 @@ répéter 6 fois
     tourner ↻ de 60 degrés
 ```
 
-b) ☐ carré ☐ triangle ☐ rectangle ☐ hexagone
+b) ☐ carré ☐ triangle ☐ rectangle ☑ hexagone
 ::::
 
 ## Exercice 3 : Corriger une ligne
@@ -70,11 +70,11 @@ Tom veut ajouter 3 au nombre choisi, puis multiplier par 4. *Exemple :* s'il cho
 
 [colonne]
 
-a) Avec 2, le lutin dit : [...]
+a) Avec 2, le lutin dit : [...=5]
 
-b) Ligne à corriger n° [...]
+b) Ligne à corriger n° [...=5]
 
-c) Ligne corrigée : [...]
+c) Ligne corrigée : [...=dire y|dire (y)]
 ::::
 
 ## Exercice 4 : Le triangle d'Emma ⭐
@@ -92,13 +92,13 @@ Emma veut tracer un triangle équilatéral de côté 50 pas. Voici son script.
 
 [colonne]
 
-1\. Ce script trace : ☐ un triangle équilatéral ☐ une ligne qui ne se ferme pas ☐ un hexagone
+1\. Ce script trace : ☐ un triangle équilatéral ☑ une ligne qui ne se ferme pas ☐ un hexagone
 
-2\. Ligne à corriger n° [...]
+2\. Ligne à corriger n° [...=5]
 
-3\. Ligne corrigée : [...]
+3\. Angle corrigé : [...=120] degrés
 ::::
 
-4\. Pour un hexagone régulier, il suffit de changer une ligne du script **de départ**. Écris-la avec son numéro : [...]
+4\. Pour un hexagone régulier, une seule ligne du script **de départ** change. Écris-la comme « 4 : avancer de 50 pas » : [...=3 : répéter 6 fois|ligne 3 : répéter 6 fois]
 
-5\. Quelle longueur totale, en pas, le stylo trace-t-il pour cet hexagone ? [...]
+5\. Quelle longueur totale, en pas, le stylo trace-t-il pour cet hexagone ? [...=300]

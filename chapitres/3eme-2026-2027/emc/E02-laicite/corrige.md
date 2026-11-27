@@ -14,6 +14,8 @@ a) **Faux** : chacun est libre de croire ou non · b) **Vrai** (loi de 1905, art
 - d) **Interdit** : « la République ne […] subventionne aucun culte » (loi de 1905).
 - e) **Interdit** : on ne peut pas refuser un enseignement pour des raisons religieuses.
 
+Dans la zone de rédaction : deux de ces justifications, chacune avec sa règle (liberté dans l'espace public, neutralité des agents, loi de 2004, loi de 1905, respect de la loi).
+
 ## Exercice 3 : La loi de 1905
 1. L'État **ne paie pas** les religieux et **ne finance pas** les religions avec l'argent public. Aucune religion n'est officielle.
 2. Pratiquer sa religion ne doit pas troubler l'**ordre public** (la sécurité, la tranquillité de tous).
@@ -33,6 +35,8 @@ a) **Faux** : chacun est libre de croire ou non · b) **Vrai** (loi de 1905, art
 2. **Oui** : au marché, elle est dans l'espace public, pas dans un service public. Elle est libre d'exprimer sa religion tant qu'elle respecte l'ordre public.
 3. Un **agent public** pendant son travail (enseignant, policier, employé de mairie…) ; un **élève** dans une école, un collège ou un lycée public.
 4. Exemple de réponse : *Lucas, la laïcité ne veut pas dire que la France est contre les religions. C'est la séparation de l'État et des religions, depuis la loi de 1905 : l'État est neutre et ne finance aucun culte, mais il garantit à chacun la liberté de croire ou de ne pas croire. Ta voisine peut donc porter son foulard au marché. Seuls les agents publics au travail et les élèves de l'école publique doivent rester neutres. La laïcité permet de mieux vivre ensemble : tout le monde est égal, quelle que soit sa religion, et personne ne peut imposer ses croyances aux autres.*
+
+Attendu : une prise de position (Lucas a tort) ; la définition de la laïcité (**séparation** de l'État et des religions, **neutralité** de l'État, **liberté de conscience**) ; un texte (loi de **1905** ou Constitution) ; la différence entre espace public et service public ; le **vivre ensemble** et l'**égalité**.
 
 ::: astuce Pour le parent
 Pour une situation pratique d'EMC, la bonne réponse **prend position** (« Lucas a tort »), **justifie avec un texte** (loi de 1905, Constitution) et **explique le principe** avec ses mots.

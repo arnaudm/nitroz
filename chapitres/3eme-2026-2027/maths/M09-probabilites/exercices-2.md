@@ -3,49 +3,47 @@ titre: Probabilités
 duree: 20 min
 ---
 
-Calculatrice autorisée. Écris les probabilités en fraction simplifiée.
+Calculatrice autorisée. Écris les probabilités en fraction irréductible.
 
 ## Exercice 1 : Échauffement : une lettre au hasard
 
-Écris seulement le résultat. *Exemple :* une lettre au hasard dans CHAT : $P(\text{A}) = \dfrac{1}{4}$.
+Écris seulement le résultat. *Exemple :* une lettre au hasard dans CHAT : $P(\text{A}) = \tfrac{1}{4}$.
 
 On écrit chaque lettre du mot BASKETBALL sur un carton. Inès tire un carton au hasard.
 
 ::::colonnes
-a) $P(\text{K}) =$ [...]
+a) $P(\text{K}) =$ [...=1/10]
 
-b) $P(\text{B}) =$ [...]
+b) $P(\text{B}) =$ [...=1/5]
 
 [colonne]
 
-c) $P(\text{voyelle}) =$ [...]
+c) $P(\text{voyelle}) =$ [...=3/10]
 
-d) $P(\text{pas une voyelle}) =$ [...]
+d) $P(\text{pas une voyelle}) =$ [...=7/10]
 ::::
 
 ## Exercice 2 : Deux dés à 4 faces
 
-Lucas lance deux dés équilibrés à 4 faces (de 1 à 4) et additionne les nombres. *Exemple :* 1 et 1 donnent 2.
+a) Lucas lance deux dés équilibrés à 4 faces. Complète le tableau des sommes. *Exemple :* 1 + 1 = 2.
 
-::::colonnes
 | + | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| **1** | 2 | 3 | | 5 |
-| **2** | 3 | | 5 | 6 |
-| **3** | | 5 | 6 | |
-| **4** | 5 | 6 | | 8 |
+| **1** | 2 | 3 | [...=4] | 5 |
+| **2** | 3 | [...=4] | 5 | 6 |
+| **3** | [...=4] | 5 | 6 | [...=7] |
+| **4** | 5 | 6 | [...=7] | 8 |
+
+::::colonnes
+b) Nombre d'issues : [...=16]
+
+c) $P(\text{somme} = 5) =$ [...=1/4]
 
 [colonne]
 
-a) Complète le tableau des sommes ci-contre.
+d) $P(\text{somme} \ge 7) =$ [...=3/16]
 
-b) Nombre d'issues : [...]
-
-c) $P(\text{somme} = 5) =$ [...]
-
-d) $P(\text{somme} \ge 7) =$ [...]
-
-e) Somme la plus probable : [...]
+e) Somme la plus probable : [...=5]
 ::::
 
 ## Exercice 3 : Fréquence et probabilité
@@ -55,13 +53,13 @@ e) Somme la plus probable : [...]
 Emma lance une pièce équilibrée 20 fois. Elle obtient 13 fois Pile.
 
 ::::colonnes
-a) Fréquence de Pile : [...]
+a) Fréquence de Pile : [...=0,65]
 
-b) Probabilité de Pile : [...]
+b) Probabilité de Pile : [...=0,5]
 
 [colonne]
 
-c) Sur 10 000 lancers, la fréquence de Pile se rapproche de : [...]
+c) Sur 10 000 lancers, la fréquence de Pile se rapproche de : [...=0,5]
 ::::
 
 ## Exercice 4 : Quel sac choisir ? — comme au brevet ⭐
@@ -69,13 +67,17 @@ c) Sur 10 000 lancers, la fréquence de Pile se rapproche de : [...]
 Sac A : 3 jetons rouges, 2 noirs. Sac B : 7 rouges, 5 noirs. Zoé gagne si elle tire un jeton rouge.
 
 ::::colonnes
-1\. Dans quel sac a-t-elle le plus de chances de gagner ? Justifie.
+1\. Quel sac lui donne le plus de chances ? Justifie.
 
 [cadre 3]
+
+Le meilleur sac : ☑ A ☐ B
 
 [colonne]
 
 2\. On ajoute des jetons rouges dans le sac B. Combien au minimum pour qu'il devienne meilleur que le sac A ?
 
-[cadre 3]
+[cadre 2]
+
+Au minimum : [...=1] jeton rouge
 ::::

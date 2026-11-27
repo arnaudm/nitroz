@@ -16,9 +16,13 @@ titre: Les états de la matière et les changements d'état
 - **B = solide** : les particules sont serrées et rangées de façon ordonnée.
 - **C = liquide** : les particules sont serrées mais en désordre, et restent au fond du récipient.
 
+La justification doit contenir, pour chaque dessin, l'écartement des particules (*serrées* ou *éloignées*) et, pour le solide et le liquide, leur rangement (*ordonnées* ou *en désordre*).
+
 ## Exercice 3 : La glace qui fond
 1. **200 g** : lors d'un changement d'état, la masse se conserve (les particules ne disparaissent pas et aucune n'est ajoutée).
 2. **Non** : le volume change lors d'un changement d'état. L'eau liquide occupe un peu **moins** de place que la glace.
+
+La justification doit contenir : *la masse se conserve* (pour la question 1) et *le volume change*, l'eau liquide prenant moins de place que la glace (pour la question 2).
 
 ::: piege Erreurs fréquentes à surveiller
 - Confondre liquéfaction (gaz → liquide) et solidification (liquide → solide).
@@ -34,11 +38,15 @@ titre: Les états de la matière et les changements d'état
 3. C'est un **corps pur** : sa température reste constante pendant le changement d'état (palier). Un mélange n'aurait pas de palier.
 4. Le palier est à environ **69 °C** : d'après le tableau, c'est l'**acide stéarique**.
 
+Les justifications doivent contenir : le **palier** (température constante) pour la question 2, *palier donc corps pur* pour la question 3, et la **température du palier** (environ 69 °C) comparée au tableau pour la question 4.
+
 ## Exercice 2 : La bouteille qui éclate
 1. La masse de la glace est de **1,0 kg** : d'après le document, la masse ne change pas lors de la solidification (conservation de la masse).
-2. Le volume augmente de 9 % : $V = 1{,}0 \times 1{,}09 = 1{,}09$ L, soit environ **1,1 L**.
+2. Le volume augmente de 9 % : $V = 1{,}0 \times 1{,}09 =$ **1,09 L**. On n'arrondit pas : la consigne demande la valeur exacte.
    (Autre méthode : $9\,\%$ de $1{,}0$ L $= 0{,}09$ L, puis $1{,}0 + 0{,}09 = 1{,}09$ L.)
 3. La glace occupe **plus de place** (1,09 L) que l'eau liquide (1,0 L). La bouteille fermée ne peut contenir qu'environ 1 L : la glace pousse sur les parois en verre, qui ne peuvent pas s'agrandir, et la bouteille **éclate**.
+
+Le cadre doit contenir : la conservation de la masse (question 1), le calcul $1{,}0 \times 1{,}09$ ou $1{,}0 + 0{,}09$ (question 2), et l'idée que la glace prend plus de place que la bouteille n'en offre (question 3).
 
 ::: astuce Pour le parent
 Au brevet de sciences, chaque réponse doit être **rédigée** (il n'y a plus de QCM en 2027) : une phrase qui répond + un argument tiré du document ou du cours. Exemple attendu : « C'est un corps pur **car** la courbe présente un palier. »

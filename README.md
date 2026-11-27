@@ -62,7 +62,7 @@ chapitres/         un dossier par parcours (programme et année), puis un dossie
     maths.md …         liste des chapitres prévus, par matière
     maths/M01-calculs-de-base/
       cours.md  exercices-1.md  exercices-2.md  corrige.md
-      1-cours.pdf  2-exercices-1.pdf  3-exercices-2.pdf  9-corrige.pdf
+      1-cours.pdf  2-exercices-1.pdf  3-exercices-2.pdf  8-corrige-1.pdf  9-corrige-2.pdf
 scripts/lib/       lecture et rendu HTML des fiches, communs aux PDF et à la maquette
 scripts/pdf/       génération des PDF (build.mjs) et mise en page (fiche.css)
 scripts/maquette/  génération des données de la maquette (docs/02-maquettes/fiches-data.js)

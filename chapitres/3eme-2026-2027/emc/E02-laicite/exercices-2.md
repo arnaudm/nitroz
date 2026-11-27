@@ -7,11 +7,11 @@ duree: 20 min
 
 Complète avec : *neutre, conscience, 1905, égaux, ordre public*.
 
-1. La loi de [...] sépare les Églises et l'État.
-2. L'État est [...] : il ne favorise aucune religion.
-3. La liberté de [...] permet de croire ou de ne pas croire.
-4. Tous les citoyens sont [...], quelle que soit leur religion.
-5. On peut pratiquer sa religion tant qu'on respecte l'[...].
+1. La loi de [...=1905] sépare les Églises et l'État.
+2. L'État est [...=neutre] : il ne favorise aucune religion.
+3. La liberté de [...=conscience] permet de croire ou de ne pas croire.
+4. Tous les citoyens sont [...=égaux], quelle que soit leur religion.
+5. On peut pratiquer sa religion tant qu'on respecte l'[...=ordre public].
 
 ## Exercice 2 : Situation pratique — comme au brevet ⭐
 

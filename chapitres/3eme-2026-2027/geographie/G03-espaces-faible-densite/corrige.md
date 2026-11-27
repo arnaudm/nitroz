@@ -13,6 +13,8 @@ a) D · b) A · c) D · d) A · e) A · f) D
 ## Exercice 3 : Vrai ou faux
 a) Vrai · b) **Faux** : certains gagnent des habitants (néoruraux, retraités, tourisme) · c) Vrai · d) **Faux** : elle va du **nord-est** (Ardennes) au **sud-ouest** (Landes)
 
+Phrase corrigée, au choix : *Certains espaces de faible densité gagnent des habitants.* ou *La diagonale des faibles densités va du nord-est au sud-ouest.*
+
 ::: piege Erreurs fréquentes à surveiller
 - Penser que « faible densité » = « personne n'y vit » ou « tout y est en déclin ».
 - Placer la diagonale du nord au sud : elle est bien **en diagonale**, du nord-est au sud-ouest.
@@ -29,6 +31,8 @@ a) Vrai · b) **Faux** : certains gagnent des habitants (néoruraux, retraités,
 ## Exercice 2 : Développement construit
 *Exemple de réponse :*
 Les espaces de faible densité comptent moins de 30 habitants par km². Ce sont surtout des campagnes et des montagnes, comme le Massif central. Ils connaissent des difficultés : la population est souvent âgée, car les jeunes partent en ville, et les services ferment, comme les écoles ou les cabinets médicaux. Il faut souvent la voiture, car ces espaces sont enclavés. Mais ils ont aussi des atouts : des produits agricoles de qualité (le roquefort, le comté), le tourisme vert et de montagne, et l'arrivée de néoruraux qui peuvent télétravailler grâce à la fibre. Ces espaces ne sont donc pas tous en déclin : beaucoup sont en train de se renouveler.
+
+Attendu : la définition (**moins de 30 hab./km²**) ; les **difficultés** (vieillissement, services éloignés ou déserts médicaux, enclavement) ; les **atouts** avec un exemple (AOP, tourisme, énergies renouvelables, néoruraux et télétravail) ; une phrase de conclusion.
 
 ::: astuce Pour le parent
 Le mot-clé du sujet est « **mais aussi** » : il faut **deux parties** qui s'opposent (difficultés / atouts). Vérifier qu'il y a un exemple précis dans chaque partie.

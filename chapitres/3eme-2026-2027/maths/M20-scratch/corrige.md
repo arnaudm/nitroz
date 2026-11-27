@@ -51,8 +51,8 @@ L'angle à tourner est $360 \div$ (nombre de côtés).
 ## Exercice 4 : Le triangle d'Emma
 1. **Une ligne qui ne se ferme pas** : avec 60°, le lutin trace la moitié d'un hexagone, 3 côtés sur 6.
 2. Ligne **5**.
-3. **tourner ↺ de 120 degrés** : pour un triangle équilatéral, $360 \div 3 = 120$.
-4. **Ligne 3 : répéter 6 fois**. La ligne 5 tourne déjà de 60°, l'angle de l'hexagone ($360 \div 6 = 60$).
+3. **120** : la ligne devient `tourner ↺ de 120 degrés` ; pour un triangle équilatéral, $360 \div 3 = 120$.
+4. **3 : répéter 6 fois** (la ligne 3 devient `répéter 6 fois`). La ligne 5 tourne déjà de 60°, l'angle de l'hexagone ($360 \div 6 = 60$).
 5. **300 pas** : 6 côtés de 50 pas, $6 \times 50 = 300$.
 
 ::: piege Erreurs fréquentes à surveiller

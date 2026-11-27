@@ -8,34 +8,38 @@ duree: 15 min
 Écris la fonction de chaque constituant : **alimenter**, **distribuer**, **convertir** ou **transmettre**.
 
 ::::colonnes
-- pile : [...]
-- interrupteur : [...]
-- moteur électrique : [...]
-- engrenages : [...]
+- pile : [...=alimenter]
+- interrupteur : [...=distribuer]
+- moteur électrique : [...=convertir]
+- engrenages : [...=transmettre]
 
 [colonne]
 
-- batterie : [...]
-- relais : [...]
-- lampe LED : [...]
-- poulies et courroie : [...]
+- batterie : [...=alimenter]
+- relais : [...=distribuer]
+- lampe LED : [...=convertir]
+- poulies et courroie : [...=transmettre]
 ::::
 
 ## Exercice 2 : Quelle conversion ?
 
-Complète le tableau.
+Complète le tableau avec un seul mot : *électrique*, *mécanique*, *thermique* ou *lumineuse*.
 
 | Constituant | Énergie reçue | Énergie produite (utile) |
 |---|---|---|
-| Moteur électrique | électrique | |
-| Lampe | | |
-| Radiateur électrique | | |
-| Dynamo de vélo (génératrice) | | |
+| Moteur électrique | électrique | [...=mécanique] |
+| Lampe | [...=électrique] | [...=lumineuse] |
+| Radiateur électrique | [...=électrique] | [...=thermique] |
+| Dynamo de vélo (génératrice) | [...=mécanique] | [...=électrique] |
 
 ## Exercice 3 : La perceuse-visseuse sans fil ⭐
 
 *Document écrit pour l'exercice.* La perceuse est alimentée par une **batterie**. Quand on appuie sur la **gâchette**, un **variateur** envoie plus ou moins d'énergie au **moteur électrique**. Le moteur fait tourner le mandrin par l'intermédiaire d'un **réducteur à engrenages**, qui diminue la vitesse et augmente la force.
 
-Complète le schéma-bloc : écris un constituant sous chaque bloc et la forme d'énergie au-dessus de chaque flèche.
+Complète le schéma-bloc : écris le constituant de chaque bloc (un nom en gras du document) et la forme d'énergie de chaque flèche, de gauche à droite.
 
 [figure chaine-vierge]
+
+Constituants : Alimenter [...=batterie] · Distribuer [...=variateur] · Convertir [...=moteur électrique] · Transmettre [...=réducteur à engrenages]
+
+Énergies : flèche 1 [...=électrique] · flèche 2 [...=électrique] · flèche 3 [...=mécanique] · flèche 4 [...=mécanique]

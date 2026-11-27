@@ -5,23 +5,24 @@ duree: 20 min
 
 ## Exercice 1 : Le vocabulaire
 
-Écris la lettre de la définition qui correspond à chaque mot.
+Écris seulement la lettre de la définition qui correspond à chaque mot. *Exemple :* Premier plan : E
 
 ::::colonnes
-a) Plongée : [...]
+a) Plongée : [...=C]
 
-b) Contre-plongée : [...]
+b) Contre-plongée : [...=D]
 
-c) Gros plan : [...]
+c) Gros plan : [...=A]
 
-d) Arrière-plan : [...]
+d) Arrière-plan : [...=B]
 
 [colonne]
 
 **A.** Le visage occupe toute l'image\
 **B.** Ce qui est au fond de l'image\
 **C.** On voit le sujet d'en haut : il paraît petit\
-**D.** On voit le sujet d'en bas : il paraît grand
+**D.** On voit le sujet d'en bas : il paraît grand\
+**E.** Ce qui est le plus près de nous
 ::::
 
 ## Exercice 2 : Analyser une photographie — comme au brevet ⭐
@@ -46,7 +47,9 @@ d) Arrière-plan : [...]
 
 [lignes 2]
 
-4\. Le noir et blanc renforce quelle impression ? [...] [...]
+4\. Le noir et blanc renforce quelle impression ? Réponds en une phrase.
+
+[lignes 1]
 
 5\. Selon toi, que veut **dénoncer** la photographe ? Réponds en 3 ou 4 lignes, en t'appuyant sur deux détails de l'image.
 

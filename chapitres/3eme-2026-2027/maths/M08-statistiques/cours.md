@@ -2,7 +2,7 @@
 titre: Statistiques : moyenne, médiane, étendue
 ---
 
-## 1. Effectifs et fréquences
+## 1. Effectifs, fréquences, histogramme
 
 ::::colonnes
 ::: definition
@@ -13,14 +13,36 @@ Une **série statistique** : les buts de l'équipe de Lou en 10 matchs.
 | Effectif | 3 | 4 | 2 | 1 |
 
 L'**effectif** d'une valeur : combien de fois elle apparaît. **Effectif total** : 10.
+
+**Fréquence** = effectif ÷ effectif total. « 1 but » : $4 \div 10 = 0{,}4$, soit **40 %**.
+:::
+
+::: explication
+L'effectif, c'est un compteur : en combien de matchs Lou a marqué 0 but, 1 but, 2 buts… L'effectif total, c'est le nombre de matchs : $3 + 4 + 2 + 1 = 10$.
+
+La fréquence dit quelle part du total ça représente : 4 matchs sur 10 avec 1 but, c'est $4 \div 10 = 0{,}4$, soit 40 %.
+
+[plus simple]
+
+Effectif : combien de fois. Fréquence : effectif ÷ effectif total, souvent en %.
 :::
 
 [colonne]
 
-::: definition Fréquence
-$\text{fréquence} = \dfrac{\text{effectif de la valeur}}{\text{effectif total}}$
+::: definition Histogramme
+Valeurs regroupées en **classes** de même amplitude (ici 10 cm). **Hauteur** d'une barre = **effectif** de la classe. Barres **collées**.
 
-Fréquence de « 1 but » : $\dfrac{4}{10} = 0{,}4$, soit **40 %**.
+[figure histogramme-tailles 62mm]
+:::
+
+::: explication
+Quand les valeurs sont trop nombreuses, comme les tailles des élèves d'un collège, on les range dans des tiroirs de même largeur : de 140 à 150 cm, de 150 à 160 cm… Chaque tiroir est une classe.
+
+La hauteur de la barre dit combien d'élèves sont dans le tiroir. Les barres se touchent parce que les tiroirs se suivent sans trou : 150 cm termine l'un et commence le suivant.
+
+[plus simple]
+
+Des classes de même largeur, une barre par classe, hauteur = effectif, barres collées.
 :::
 ::::
 
@@ -34,12 +56,32 @@ Notes : 11 ; 8 ; 15 ; 10 ; 14 ; 9 ; 17\
 $(11 + 8 + 15 + 10 + 14 + 9 + 17) \div 7 = 84 \div 7 = 12$
 :::
 
+::: explication
+La moyenne, c'est ce que chacun aurait si on mettait tout en commun et qu'on partageait à parts égales. 7 amis mettent leur argent de poche dans une cagnotte, 84 € en tout : partagés en 7, ça fait 12 € chacun.
+
+Pour les notes, c'est pareil : 84 points en tout, sur 7 notes, donnent 12 de moyenne.
+
+[plus simple]
+
+J'additionne tout, je divise par le nombre de valeurs.
+:::
+
 [colonne]
 
 ::: methode Moyenne avec des effectifs
 Valeur × effectif, on additionne, puis ÷ **effectif total**.
 
 Buts de Lou : $(0 \times 3 + 1 \times 4 + 2 \times 2 + 3 \times 1) \div 10$ $= 1{,}1$ but par match.
+:::
+
+::: explication
+C'est la moyenne d'une liste, en plus rapide. Au lieu d'écrire 0 ; 0 ; 0 ; 1 ; 1 ; 1 ; 1 ; 2 ; 2 ; 3, on fait $0 \times 3 + 1 \times 4 + 2 \times 2 + 3 \times 1 = 11$ buts en tout.
+
+11 buts en 10 matchs : $11 \div 10 = 1{,}1$ but par match.
+
+[plus simple]
+
+Valeur × effectif pour chaque colonne, j'additionne, je divise par l'effectif total.
 :::
 ::::
 
@@ -51,6 +93,16 @@ Buts de Lou : $(0 \times 3 + 1 \times 4 + 2 \times 2 + 3 \times 1) \div 10$ $= 1
 - **Étendue** = plus grande valeur − plus petite. Petite étendue : valeurs **regroupées**.
 :::
 
+::: explication
+La médiane, c'est la personne du milieu quand on range une file par taille : autant de monde devant que derrière. Avec un nombre pair de personnes, il y en a deux au milieu : on prend la moyenne des deux.
+
+L'étendue, c'est l'écart entre le plus petit et le plus grand. Dans une équipe où le plus petit mesure 1,50 m et le plus grand 1,90 m, l'étendue est de 40 cm.
+
+[plus simple]
+
+Médiane : je range, je prends le milieu. Étendue : la plus grande valeur moins la plus petite.
+:::
+
 [colonne]
 
 ::: exemple
@@ -60,6 +112,16 @@ Buts de Lou : $(0 \times 3 + 1 \times 4 + 2 \times 2 + 3 \times 1) \div 10$ $= 1
   6 valeurs : médiane $= (8 + 12) \div 2 = 10$
 - Étendue des notes : $17 - 8 = 9$
 :::
+
+::: explication
+7 notes : le milieu est la 4e, avec 3 notes avant et 3 après. 6 temps : il n'y a pas une valeur pile au milieu, mais deux, la 3e et la 4e (8 et 12). On prend le nombre à mi-chemin : 10.
+
+L'étendue de 9 veut dire que 9 points séparent la plus basse et la plus haute note.
+
+[plus simple]
+
+Nombre impair de valeurs : celle du milieu. Nombre pair : la moyenne des deux du milieu.
+:::
 ::::
 
 ::: piege
@@ -68,9 +130,21 @@ Buts de Lou : $(0 \times 3 + 1 \times 4 + 2 \times 2 + 3 \times 1) \div 10$ $= 1
 - Confondre la médiane avec le milieu entre la plus petite et la plus grande valeur.
 :::
 
+::: explication
+Chercher la médiane sans ranger, c'est désigner le milieu d'une file où chacun s'est placé n'importe comment : la personne au milieu peut très bien être la plus grande.
+
+Avec des effectifs, Lou a joué 10 matchs, pas 4 : on divise par 10.
+
+Et la médiane n'est pas à mi-chemin entre la plus petite et la plus grande valeur. Pour les notes 8 ; 9 ; 10 ; 11 ; 14 ; 15 ; 17, ce calcul donne $(8 + 17) \div 2 = 12{,}5$, alors que la médiane est 11.
+
+[plus simple]
+
+Je range avant de chercher la médiane. Je divise par l'effectif total.
+:::
+
 ::: retenir
 - Fréquence = effectif ÷ effectif total
-- Moyenne = somme des valeurs ÷ effectif total (chaque valeur comptée autant de fois que son effectif)
-- Médiane : on **range**, puis on prend le milieu ; au moins la moitié des valeurs sont en dessous ou égales
+- Moyenne = somme des valeurs ÷ effectif total (chaque valeur compte autant que son effectif)
+- Médiane : on **range**, on prend le milieu ; au moins la moitié des valeurs sont ≤ médiane
 - Étendue = max − min : elle dit si les valeurs sont **regroupées** ou **dispersées**
 :::

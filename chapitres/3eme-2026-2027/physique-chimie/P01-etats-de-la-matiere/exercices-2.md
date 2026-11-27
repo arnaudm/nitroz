@@ -20,12 +20,14 @@ Un élève laisse refroidir une substance liquide et relève sa température tou
 | Naphtalène | 80 °C |
 ::::
 
-1. Quel est l'état de la substance au début de l'expérience ? Et à la fin ?
-2. Que se passe-t-il entre 3 et 9 minutes ? Comment le vois-tu sur la courbe ?
-3. Cette substance est-elle un corps pur ou un mélange ? Justifie.
-4. À l'aide du tableau, identifie la substance. Justifie.
+1. Quel est l'état de la substance au début de l'expérience ? [...=liquide] Et à la fin ? [...=solide]
+2. Quel changement d'état a lieu entre 3 et 9 minutes ? [...=solidification] Comment le vois-tu sur la courbe ?
+3. Cette substance est-elle un corps pur ou un mélange ? ☑ corps pur ☐ mélange. Justifie.
+4. À l'aide du tableau, identifie la substance : [...=acide stéarique]. Justifie.
 
-[lignes 5]
+Tes justifications pour les questions 2, 3 et 4 :
+
+[lignes 4]
 
 ## Exercice 2 : La bouteille qui éclate — comme au brevet ⭐
 
@@ -34,7 +36,9 @@ Un élève laisse refroidir une substance liquide et relève sa température tou
 Léa place au congélateur une bouteille en verre fermée, remplie de 1,0 L d'eau, soit une masse de 1,0 kg. Le lendemain, la bouteille a éclaté.
 
 1. Quelle est la masse de la glace obtenue ? Justifie.
-2. Calcule le volume de la glace obtenue.
+2. Calcule le volume de la glace obtenue, en L, sans arrondir.
 3. Explique pourquoi la bouteille a éclaté.
 
-[cadre 4]
+[cadre 3]
+
+Donc la masse de la glace est $m =$ [...=1] kg et son volume est $V =$ [...=1,09] L.

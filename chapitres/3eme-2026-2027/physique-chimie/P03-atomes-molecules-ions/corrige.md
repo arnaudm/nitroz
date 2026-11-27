@@ -13,7 +13,7 @@ Un atome est neutre : nombre d'électrons = nombre de protons = $Z$.
 $\text{H}_2\text{O}$ : 2 H + 1 O = **3 atomes** · $\text{CO}_2$ : 1 C + 2 O = **3 atomes** · $\text{CH}_4$ : 1 C + 4 H = **5 atomes** · $\text{N}_2\text{O}$ : 2 N + 1 O = **3 atomes**
 
 ## Exercice 3 : Les modèles moléculaires
-a) $\text{CO}_2$, dioxyde de carbone · b) $\text{N}_2$, diazote · c) $\text{CH}_4$, méthane · d) $\text{H}_2\text{O}$, eau
+a) $\text{CO}_2$ (CO2), dioxyde de carbone · b) $\text{N}_2$ (N2), diazote · c) $\text{CH}_4$ (CH4), méthane · d) $\text{H}_2\text{O}$ (H2O), eau
 
 ::: piege Erreurs fréquentes à surveiller
 - Lire « CO₂ » comme « 1 C et 1 O₂ » : le chiffre ne s'applique qu'à l'atome **juste avant** lui.
@@ -32,12 +32,16 @@ a) $\text{CO}_2$, dioxyde de carbone · b) $\text{N}_2$, diazote · c) $\text{CH
 
 ## Exercice 2 : Atome ou ion ?
 1. Autant de protons que d'électrons : c'est un **atome**, neutre. 17 protons → $Z = 17$ : c'est un atome de **chlore**, Cl.
-2. 12 protons → c'est du magnésium ($Z = 12$). Il a 2 électrons de moins que de protons : il a **perdu 2 électrons**. C'est l'**ion** $\text{Mg}^{2+}$.
+2. 12 protons → c'est du magnésium ($Z = 12$). Il a 2 électrons de moins que de protons : il a **perdu 2 électrons**. C'est l'**ion** $\text{Mg}^{2+}$ (Mg2+).
+
+La justification doit contenir : la comparaison du nombre de protons et d'électrons (*autant* → atome neutre ; *2 électrons de moins* → ion positif), et le lien entre le nombre de protons et le numéro atomique $Z$ pour trouver l'élément.
 
 ## Exercice 3 : De la place dans l'atome
 1. $\dfrac{1 \times 10^{-10}}{1 \times 10^{-15}} = 10^{-10 - (-15)} = 10^{5} = 100\,000$. L'atome est **100 000 fois** plus grand que son noyau.
 2. $1 \text{ cm} \times 100\,000 = 100\,000$ cm $= 1\,000$ m $=$ **1 km**.
 3. Le noyau, qui contient presque toute la masse, est minuscule par rapport à l'atome. Entre le noyau et les électrons, il n'y a **rien** : la plus grande partie de l'atome, et donc de la matière, est du **vide**.
+
+Le cadre doit contenir : le calcul $\dfrac{10^{-10}}{10^{-15}} = 10^5$ (question 1), la multiplication $1 \times 100\,000$ et la conversion en km (question 2), et l'idée que le noyau est **minuscule** par rapport à l'atome, le reste étant **vide** (question 3).
 
 ::: astuce Pour le parent
 L'exercice 3 réutilise les puissances de 10 (fiche de maths M02). Au brevet de sciences, les calculs doivent être **posés** : écrire l'opération avant le résultat.

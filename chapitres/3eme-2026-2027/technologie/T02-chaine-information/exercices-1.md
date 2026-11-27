@@ -10,11 +10,11 @@ duree: 15 min
 ::::colonnes
 | Capteur | Lettre |
 |---|---|
-| a) Capteur de température | |
-| b) Capteur de luminosité | |
-| c) Détecteur de présence infrarouge | |
-| d) Capteur à ultrasons | |
-| e) Capteur de fin de course | |
+| a) Capteur de température | [...=C] |
+| b) Capteur de luminosité | [...=D] |
+| c) Détecteur de présence infrarouge | [...=B] |
+| d) Capteur à ultrasons | [...=E] |
+| e) Capteur de fin de course | [...=A] |
 
 [colonne]
 
@@ -27,20 +27,20 @@ duree: 15 min
 
 ## Exercice 2 : Acquérir, traiter ou communiquer ?
 
-Écris la fonction de chaque constituant.
+Écris la fonction de chaque constituant : *acquérir*, *traiter* ou *communiquer*.
 
 ::::colonnes
-- écran LCD : [...]
-- microcontrôleur : [...]
-- capteur d'humidité : [...]
-- buzzer : [...]
+- écran LCD : [...=communiquer]
+- microcontrôleur : [...=traiter]
+- capteur d'humidité : [...=acquérir]
+- buzzer : [...=communiquer]
 
 [colonne]
 
-- bouton-poussoir : [...]
-- module Wi-Fi qui envoie une alerte : [...]
-- carte programmable : [...]
-- voyant LED « batterie faible » : [...]
+- bouton-poussoir : [...=acquérir]
+- module Wi-Fi qui envoie une alerte : [...=communiquer]
+- carte programmable : [...=traiter]
+- voyant LED « batterie faible » : [...=communiquer]
 ::::
 
 ## Exercice 3 : Logique ou analogique ? ⭐
@@ -49,9 +49,9 @@ Coche le type d'information fournie par chaque capteur.
 
 | Capteur | Logique (0 ou 1) | Analogique (valeur qui varie) |
 |---|---|---|
-| a) Bouton-poussoir | ☐ | ☐ |
-| b) Capteur de température | ☐ | ☐ |
-| c) Détecteur de présence (« personne / pas personne ») | ☐ | ☐ |
-| d) Capteur de luminosité | ☐ | ☐ |
-| e) Capteur de fin de course | ☐ | ☐ |
-| f) Capteur de distance à ultrasons | ☐ | ☐ |
+| a) Bouton-poussoir | ☑ | ☐ |
+| b) Capteur de température | ☐ | ☑ |
+| c) Détecteur de présence (« personne / pas personne ») | ☑ | ☐ |
+| d) Capteur de luminosité | ☐ | ☑ |
+| e) Capteur de fin de course | ☑ | ☐ |
+| f) Capteur de distance à ultrasons | ☐ | ☑ |

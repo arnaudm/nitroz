@@ -19,7 +19,7 @@ L'éclairage d'un couloir s'allume pendant 30 secondes quand le détecteur de p
 | entre 25 et 30 | éteindre le voyant rouge | 50 |
 | 25 ou moins | éteindre le voyant rouge | 0 |
 
-1\. À l'aide du document 1, **écris** ce qui manque aux lignes (a) à (e) du programme.
+1\. À l'aide du document 1, **écris** ce qui manque aux lignes (a) à (e), avec les mots du programme.
 
 ::::colonnes
 ```
@@ -40,17 +40,17 @@ répéter indéfiniment
 
 [colonne]
 
-a) [...]
+a) [...=température > 25]
 
-b) [...]
+b) [...=50]
 
-c) [...]
+c) [...=éteindre le voyant rouge]
 
-d) [...]
+d) [...=0]
 
-e) [...]
+e) [...=éteindre le voyant rouge]
 ::::
 
-2\. Cite la donnée d'**entrée** et les deux **sorties** de ce programme.
+2\. Cite l'**entrée** et les deux **sorties**, dans l'ordre du programme, sans article.
 
-Entrée : [...] Sorties : [...] [...]
+Entrée : [...=température] Sorties : [...=vitesse] [...=voyant rouge]

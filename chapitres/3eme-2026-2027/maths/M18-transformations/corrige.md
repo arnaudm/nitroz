@@ -7,7 +7,7 @@ titre: Symétries, translation, rotation, homothétie
 ## Exercice 1 : Reconnaître la transformation
 - a) **Symétrie axiale** : la figure 1 est retournée, comme dans un miroir (l'axe est vertical, entre les deux figures).
 - b) **Rotation d'un quart de tour** : la figure 2 est couchée, elle a tourné sans se retourner.
-- c) **Symétrie centrale** : la figure 3 a fait un demi-tour (on accepte aussi « rotation d'un demi-tour »).
+- c) **Symétrie centrale** : la figure 3 a fait un demi-tour. C'est aussi une rotation, mais on coche le nom précis : un demi-tour, c'est la symétrie centrale.
 - d) **Homothétie** : la figure 4 est la même forme, en deux fois plus grand (rapport 2).
 
 ## Exercice 2 : Trouver l'image d'un point
@@ -45,7 +45,7 @@ titre: Symétries, translation, rotation, homothétie
 
 ## Exercice 3 : La rosace
 1. **Symétrie axiale**, d'axe $(OB)$ : le triangle 2 est le reflet du triangle 1 de l'autre côté de la diagonale.
-2. **Symétrie centrale**, de centre $O$ (c'est aussi une rotation d'un demi-tour) : $A$ va en $E$ et $B$ en $F$.
+2. **Symétrie centrale**, de centre $O$ (« rotation d'un demi-tour » est juste aussi ; « rotation » seul ne suffit pas) : $A$ va en $E$ et $B$ en $F$.
 3. **Triangle 3** : en tournant d'un quart de tour autour de $O$, $A$ va en $C$ et $B$ en $D$.
 4. La droite $(OA)$ (c'est aussi la droite $(EA)$) : $B$ et $H$ sont symétriques par rapport à elle.
 

@@ -18,7 +18,7 @@ Il y a $5 + 3 + 2 = 10$ billes : 10 issues possibles.
 - d) $0$ : il n'y a pas de bille jaune, l'événement est impossible.
 
 ## Exercice 3 : Deux lancers de pièce
-- a) **PP, PF, FP, FF**
+- a) **PP, PF, FP, FF** : dans n'importe quel ordre. Ce que la réponse doit contenir : les 4 issues, avec PF et FP comptées séparément.
 - b) $\dfrac{2}{4} = \dfrac{1}{2}$ : deux issues, PF et FP.
 - c) $\dfrac{3}{4}$ : PP, PF et FP. Ou bien : le contraire est FF, donc $1 - \dfrac{1}{4} = \dfrac{3}{4}$.
 

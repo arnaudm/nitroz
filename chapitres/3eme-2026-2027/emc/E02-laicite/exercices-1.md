@@ -7,11 +7,11 @@ duree: 15 min
 
 | | Vrai | Faux |
 |---|---|---|
-| a) La laïcité interdit de croire en Dieu. | ☐ | ☐ |
-| b) En France, l'État ne paie pas les religieux (prêtres, imams, rabbins…). | ☐ | ☐ |
-| c) Chacun a le droit de changer de religion. | ☐ | ☐ |
-| d) La loi de séparation des Églises et de l'État date de 1905. | ☐ | ☐ |
-| e) Un professeur de l'école publique peut porter un signe religieux en classe. | ☐ | ☐ |
+| a) La laïcité interdit de croire en Dieu. | ☐ | ☑ |
+| b) En France, l'État ne paie pas les religieux (prêtres, imams, rabbins…). | ☑ | ☐ |
+| c) Chacun a le droit de changer de religion. | ☑ | ☐ |
+| d) La loi de séparation des Églises et de l'État date de 1905. | ☑ | ☐ |
+| e) Un professeur de l'école publique peut porter un signe religieux en classe. | ☐ | ☑ |
 
 ## Exercice 2 : Autorisé ou interdit ?
 
@@ -19,11 +19,11 @@ Pour chaque situation, coche la bonne case.
 
 | Situation | Autorisé | Interdit |
 |---|---|---|
-| a) Une passante porte un foulard dans la rue. | ☐ | ☐ |
-| b) Un employé de mairie porte une grande croix bien visible au guichet. | ☐ | ☐ |
-| c) Un élève de collège public porte une kippa en classe. | ☐ | ☐ |
-| d) Une commune verse de l'argent à une association religieuse pour organiser son culte. | ☐ | ☐ |
-| e) Un élève refuse d'aller en cours de SVT pour des raisons religieuses. | ☐ | ☐ |
+| a) Une passante porte un foulard dans la rue. | ☑ | ☐ |
+| b) Un employé de mairie porte une grande croix bien visible au guichet. | ☐ | ☑ |
+| c) Un élève de collège public porte une kippa en classe. | ☐ | ☑ |
+| d) Une commune verse de l'argent à une association religieuse pour organiser son culte. | ☐ | ☑ |
+| e) Un élève refuse d'aller en cours de SVT pour des raisons religieuses. | ☐ | ☑ |
 
 Justifie **deux** de tes réponses :
 

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 138">
+<line class="pointille" x1="44" y1="94" x2="258" y2="94"/>
+<line class="pointille" x1="44" y1="86" x2="258" y2="86"/>
+<line class="pointille" x1="44" y1="78" x2="258" y2="78"/>
+<line class="pointille" x1="44" y1="70" x2="258" y2="70"/>
+<line class="pointille" x1="44" y1="62" x2="258" y2="62"/>
+<line class="pointille" x1="44" y1="54" x2="258" y2="54"/>
+<line class="pointille" x1="44" y1="46" x2="258" y2="46"/>
+<line class="pointille" x1="44" y1="38" x2="258" y2="38"/>
+<line class="pointille" x1="44" y1="30" x2="258" y2="30"/>
+<line class="pointille" x1="44" y1="22" x2="258" y2="22"/>
+<text class="mesure" x="38" y="106" text-anchor="end">0</text>
+<text class="mesure" x="38" y="90" text-anchor="end">2</text>
+<text class="mesure" x="38" y="74" text-anchor="end">4</text>
+<text class="mesure" x="38" y="58" text-anchor="end">6</text>
+<text class="mesure" x="38" y="42" text-anchor="end">8</text>
+<text class="mesure" x="38" y="26" text-anchor="end">10</text>
+<rect x="60" y="78" width="46" height="24" style="fill:#c9d7f5"/>
+<rect x="106" y="38" width="46" height="64" style="fill:#c9d7f5"/>
+<rect x="152" y="22" width="46" height="80" style="fill:#c9d7f5"/>
+<rect x="198" y="70" width="46" height="32" style="fill:#c9d7f5"/>
+<text class="mesure" x="60" y="118" text-anchor="middle">140</text>
+<text class="mesure" x="106" y="118" text-anchor="middle">150</text>
+<text class="mesure" x="152" y="118" text-anchor="middle">160</text>
+<text class="mesure" x="198" y="118" text-anchor="middle">170</text>
+<text class="mesure" x="244" y="118" text-anchor="middle">180</text>
+<line x1="44" y1="102" x2="258" y2="102"/>
+<line x1="44" y1="102" x2="44" y2="16"/>
+<text class="mesure" x="152.0" y="134" text-anchor="middle">Taille (cm)</text>
+<text class="mesure" x="12" y="62.0" text-anchor="middle" transform="rotate(-90 12 62.0)">Effectif</text>
+</svg>

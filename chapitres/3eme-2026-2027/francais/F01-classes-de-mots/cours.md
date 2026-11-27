@@ -7,6 +7,14 @@ titre: Les classes de mots (la nature)
 **Fonction** = **son rôle** dans la phrase (fiche F02).
 :::
 
+::: explication
+Pense à une équipe de foot. Un joueur est footballeur : c'est ce qu'il est. Mais dans le match, il joue attaquant ou défenseur : c'est son rôle. Pour un mot, c'est pareil : dans « Le chat dort », chat est un nom et il est sujet ; dans « Je vois le chat », c'est toujours un nom, mais il est COD.
+
+[plus simple]
+
+Nature = ce que le mot est. Fonction = ce qu'il fait dans la phrase.
+:::
+
 ## 1. Les mots variables : ils changent de forme
 
 | Classe | Rôle | Exemples | Le test |
@@ -32,12 +40,28 @@ titre: Les classes de mots (la nature)
 - Conjonctions de coordination : « **Mais où est donc Ornicar ?** » → mais, ou, et, donc, or, ni, car
 :::
 
+::: explication
+C'est comme retenir un code grâce à une phrase. « Mais où est donc Ornicar ? » se dit en deux secondes, et chaque mot te donne une conjonction : mais, ou, et, donc, or, ni, car. « Où » et « est » s'écrivent autrement que « ou » et « et » : c'est le son qui compte.
+
+[plus simple]
+
+Une phrase facile à dire = une liste apprise sans effort.
+:::
+
 ## 3. Un même mot peut changer de classe
 
 ::: piege Regarde toujours le mot qui suit
 - *le, la, les, leur* : **déterminant** devant un nom (*le chat, leurs livres*), **pronom** devant un verbe (*je le vois, je leur parle*).
 - *que* : **pronom relatif** après un nom (*le film que j'ai vu*), **conjonction de subordination** après un verbe (*je crois que tu as raison*).
 - *fort* : **adjectif** s'il s'accorde (*une femme forte*), **adverbe** s'il ne change pas (*elles parlent fort*).
+:::
+
+::: explication
+Fais comme un détective : le mot seul ne suffit pas, regarde son voisin. « Le » devant un nom (le chat) annonce ce nom : déterminant. « Le » devant un verbe (je le vois) remplace quelqu'un : pronom. Pour « fort », mets la phrase au féminin : s'il s'accorde (forte), c'est un adjectif ; s'il ne bouge pas, c'est un adverbe.
+
+[plus simple]
+
+Regarde le mot d'à côté : c'est lui qui dit la classe.
 :::
 
 ::: retenir

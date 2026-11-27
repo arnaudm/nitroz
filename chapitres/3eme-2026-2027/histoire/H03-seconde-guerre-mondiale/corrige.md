@@ -13,7 +13,7 @@ titre: La Seconde Guerre mondiale, une guerre d'anéantissement
 6. Hiroshima et Nagasaki (6 et 9 août 1945)
 
 ## Exercice 2 : Le vocabulaire
-1. l'Axe · 2. la Shoah · 3. une guerre d'anéantissement · 4. un centre de mise à mort · 5. le crime contre l'humanité
+1. l'Axe · 2. la Shoah · 3. une guerre d'anéantissement · 4. un centre de mise à mort (on dit aussi un camp d'extermination) · 5. le crime contre l'humanité
 
 ## Exercice 3 : Expliquer
 Plus de la moitié des 60 millions de morts sont des **civils**. Deux exemples parmi : le **génocide** des Juifs (6 millions de morts) et des Tsiganes ; les massacres de civils soviétiques à l'Est ; les **bombardements** de villes (Londres, Dresde, Hiroshima, Nagasaki).
@@ -38,6 +38,8 @@ Exemple de rédaction :
 *Ensuite, les nazis commettent le **génocide des Juifs et des Tsiganes**. Les Juifs sont enfermés dans des ghettos, fusillés à l'Est, puis assassinés dans des centres de mise à mort comme Auschwitz-Birkenau : environ 6 millions de Juifs sont tués.*
 *Enfin, les **bombardements** visent les villes : Londres, Dresde, puis Hiroshima et Nagasaki, détruites par des bombes atomiques les 6 et 9 août 1945.*
 *Le bilan est terrible : environ 60 millions de morts, en majorité des civils. C'est pourquoi, à Nuremberg, des chefs nazis sont jugés pour crime contre l'humanité.*
+
+Attendu : une introduction (1939-1945, définition de la guerre d'anéantissement) ; trois paragraphes : la **guerre à l'Est** (guerre raciste contre l'URSS, civils et prisonniers tués), le **génocide** (ghettos, fusillades, centres de mise à mort, 6 millions de Juifs), les **bombardements** (Londres, Dresde, Hiroshima et Nagasaki, août 1945) ; une conclusion (60 millions de morts, Nuremberg) ; des mots de liaison.
 
 ::: astuce Pour le parent
 Sujet sensible : prendre le temps d'en parler. Pour le brevet, l'essentiel est d'employer le **vocabulaire exact** (génocide, Shoah, centre de mise à mort, crime contre l'humanité) et de donner des **chiffres et des lieux** précis.

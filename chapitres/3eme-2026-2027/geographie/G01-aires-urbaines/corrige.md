@@ -8,7 +8,7 @@ titre: Les aires urbaines
 1. métropole · 2. mobilités pendulaires · 3. banlieue · 4. périurbain · 5. ville-centre · 6. étalement urbain
 
 ## Exercice 2 : La légende du schéma
-1. ville-centre (le centre) · 2. banlieue · 3. couronne périurbaine · 4. espace rural (hors de l'aire urbaine) · 5. les mobilités pendulaires (navettes domicile-travail)
+1. ville-centre (le centre) · 2. banlieue · 3. couronne périurbaine · 4. espace rural (hors de l'aire urbaine) · 5. mobilités pendulaires (navettes domicile-travail)
 
 ## Exercice 3 : La journée de Léa
 1. Elle habite dans la **couronne périurbaine** (lotissement, maison avec jardin, 30 km de Lyon) et travaille dans la **ville-centre** (quartier d'affaires de la Part-Dieu).

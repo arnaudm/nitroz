@@ -17,6 +17,8 @@ a) C : 1915, génocide des Arméniens · b) D : 1916, bataille de Verdun · c) A
 - d) **Faux** : il est commis par l'**Empire ottoman** (allié de l'Allemagne).
 - e) **Vrai** : par exemple les tirailleurs sénégalais.
 
+Dans la zone de rédaction : *La guerre commence en 1914. Le génocide des Arméniens est commis par l'Empire ottoman.* Attendu : les deux phrases fausses (a et d) corrigées, avec **1914** et l'**Empire ottoman**.
+
 # Feuille 2
 
 ## Exercice 1 : Analyser une photographie
@@ -32,6 +34,8 @@ Exemple de rédaction :
 *Ensuite, l'**économie** est tournée vers la guerre : les usines fabriquent des armes et des obus. Les **femmes** remplacent les hommes dans les usines et les champs.*
 *Enfin, les **esprits** sont mobilisés par la **propagande** et la **censure**. Les **colonies** fournissent aussi des soldats et des travailleurs.*
 *Ainsi, toute la société participe à la guerre. Le bilan est très lourd : environ 10 millions de soldats morts.*
+
+Attendu : une introduction (dates 1914-1918, définition de la guerre totale) ; trois paragraphes : les **soldats** (tranchées, violence de masse, Verdun 1916), l'**économie** et les **femmes** (usines d'armement, munitionnettes), les **esprits** et les **colonies** (propagande, censure, tirailleurs sénégalais) ; une conclusion avec le bilan ; des mots de liaison.
 
 ::: astuce Pour le parent
 Au brevet, le développement construit est noté sur l'**organisation** (introduction, paragraphes, conclusion), les **connaissances** précises (dates, exemples, vocabulaire) et l'**expression**. Vérifier qu'il y a au moins **une date** et **un exemple précis** par paragraphe, et des mots de liaison (*d'abord, ensuite, enfin, ainsi*).

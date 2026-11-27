@@ -7,9 +7,9 @@ duree: 20 min
 
 Complète avec : *Conseil européen*, *Conseil de l'Union européenne*, *Conseil de l'Europe*.
 
-1. Le [...] réunit les **chefs d'État et de gouvernement** des 27 pays de l'UE.
-2. Le [...] réunit **46 États** et défend les droits de l'homme.
-3. Le [...] réunit les **ministres** des 27 pays et vote les lois avec le Parlement.
+1. Le [...=Conseil européen] réunit les **chefs d'État et de gouvernement** des 27 pays de l'UE.
+2. Le [...=Conseil de l'Europe] réunit **46 États** et défend les droits de l'homme.
+3. Le [...=Conseil de l'Union européenne|Conseil de l'UE] réunit les **ministres** des 27 pays et vote les lois avec le Parlement.
 
 ## Exercice 2 : Situation pratique — comme au brevet ⭐
 

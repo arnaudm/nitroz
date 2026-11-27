@@ -33,10 +33,11 @@ Priorité : ★★★ très fréquent au brevet, ★★ fréquent, ★ plus rare
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
 | M15 | Théorème de Pythagore et réciproque | ★★★ | ☑ |
-| M16 | Théorème de Thalès et réciproque, triangles semblables | ★★★ | ☑ |
+| M16 | Théorème de Thalès et réciproque | ★★★ | ☑ |
 | M17 | Trigonométrie : cos, sin, tan | ★★★ | ☑ |
 | M18 | Transformations : symétries, translation, rotation, homothétie | ★★ | ☑ |
 | M19 | Géométrie dans l'espace : sections, repérage (pavé, sphère, latitude/longitude) | ★ | ☑ |
+| M23 | Triangles semblables (rapport, agrandissement et réduction) et triangles égaux (cas d'égalité) | ★★ | ☑ |
 
 ## Algorithmique
 | Code | Chapitre | Priorité | État |

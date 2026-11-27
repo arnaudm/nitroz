@@ -12,11 +12,11 @@ duree: 15 min
 
 Nomme les éléments numérotés.
 
-1. La bande en couleur : [...]
-2. [...]
-3. [...]
-4. [...]
-5. [...]
+1. La bande en couleur : [...=diagonale des faibles densités|la diagonale des faibles densités]
+2. [...=Alpes|les Alpes]
+3. [...=Pyrénées|les Pyrénées]
+4. [...=Massif central|le Massif central]
+5. [...=Paris]
 ::::
 
 ## Exercice 2 : Difficulté ou atout ?
@@ -24,29 +24,29 @@ Nomme les éléments numérotés.
 Écris **D** (difficulté) ou **A** (atout).
 
 ::::colonnes
-a) La pharmacie du village a fermé : [...]
+a) La pharmacie du village a fermé : [...=D]
 
-b) Le fromage local a une AOP : [...]
+b) Le fromage local a une AOP : [...=A]
 
-c) Le bus ne passe que deux fois par jour : [...]
+c) Le bus ne passe que deux fois par jour : [...=D]
 
 [colonne]
 
-d) Un couple de Parisiens s'installe et télétravaille : [...]
+d) Un couple de Parisiens s'installe et télétravaille : [...=A]
 
-e) Un parc éolien est construit : [...]
+e) Un parc éolien est construit : [...=A]
 
-f) La moitié des habitants a plus de 60 ans : [...]
+f) La moitié des habitants a plus de 60 ans : [...=D]
 ::::
 
 ## Exercice 3 : Vrai ou faux ? ⭐
 
 | | Vrai | Faux |
 |---|---|---|
-| a) Un espace de faible densité compte moins de 30 habitants par km². | ☐ | ☐ |
-| b) Les espaces de faible densité perdent tous des habitants. | ☐ | ☐ |
-| c) Un néorural est un citadin qui vient vivre à la campagne. | ☐ | ☐ |
-| d) La diagonale des faibles densités va de Lille à Marseille. | ☐ | ☐ |
+| a) Un espace de faible densité compte moins de 30 habitants par km². | ☑ | ☐ |
+| b) Les espaces de faible densité perdent tous des habitants. | ☐ | ☑ |
+| c) Un néorural est un citadin qui vient vivre à la campagne. | ☑ | ☐ |
+| d) La diagonale des faibles densités va de Lille à Marseille. | ☐ | ☑ |
 
 Corrige une phrase fausse :
 

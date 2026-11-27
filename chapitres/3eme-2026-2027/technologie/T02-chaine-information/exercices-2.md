@@ -8,12 +8,14 @@ duree: 20 min
 > *Document écrit pour l'exercice.*\
 > Le jour, un **panneau solaire** recharge une **batterie**. La nuit, quand le **capteur de luminosité** indique qu'il fait sombre, la **carte électronique** allume la **lampe LED** par l'intermédiaire d'un **transistor** (qui joue le rôle d'interrupteur). Un **détecteur de présence** fait passer l'éclairage de 30 % à 100 % quand quelqu'un approche.
 
+Un mot par case. Fonctions : *alimenter, distribuer, convertir, transmettre, acquérir, traiter, communiquer*.
+
 | Constituant | Chaîne (énergie ou information) | Fonction |
 |---|---|---|
-| Capteur de luminosité | | |
-| Carte électronique | | |
-| Batterie | | |
-| Transistor | | |
+| Capteur de luminosité | [...=information] | [...=acquérir] |
+| Carte électronique | [...=information] | [...=traiter] |
+| Batterie | [...=énergie] | [...=alimenter] |
+| Transistor | [...=énergie] | [...=distribuer] |
 
 ## Exercice 2 : La poubelle automatique — comme au brevet ⭐
 
@@ -24,7 +26,7 @@ duree: 20 min
 
 [cadre 3]
 
-2\. Le capteur de distance fournit-il une information **logique** ou **analogique** ? Justifie.
+2\. Le capteur de distance donne une information : ☐ **logique** ☑ **analogique**. Justifie.
 
 [lignes 1]
 

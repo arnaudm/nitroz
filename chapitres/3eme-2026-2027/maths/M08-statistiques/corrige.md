@@ -18,7 +18,7 @@ titre: Statistiques : moyenne, médiane, étendue
 - b) **40,5** : rangées, 38 ; 39 ; **40 ; 41** ; 42 ; 44. 6 valeurs, donc la moyenne des 3e et 4e : $(40 + 41) \div 2 = 40{,}5$.
 - c) **2 °C** : rangées, $-1$ ; 0 ; 2 ; **2** ; 3 ; 5 ; 6. 7 valeurs, la médiane est la 4e.
 
-## Exercice 4 : Jade ou Tom ? ⭐
+## Exercice 4 : Jade ou Tom ?
 1\.
 
 | | Moyenne | Médiane | Étendue |
@@ -33,10 +33,16 @@ titre: Statistiques : moyenne, médiane, étendue
 
 Ce que la réponse doit contenir : le nom de Jade et la comparaison des **étendues** (7 et 13).
 
+## Exercice 5 : Le trajet jusqu'au collège ⭐
+1. **10 élèves** : la barre « de 10 à 20 min » monte jusqu'à 10. C'est la **hauteur** de la barre qui donne l'effectif.
+2. **25 élèves** : on additionne les hauteurs de toutes les barres, $5 + 10 + 7 + 3 = 25$.
+3. **60 %** : moins de 20 min, ce sont les deux premières classes, soit $5 + 10 = 15$ élèves. $15 \div 25 = 0{,}6$, soit 60 %.
+
 ::: piege Erreurs fréquentes à surveiller
 - Ex. 1c : prendre $-1$ comme plus petite valeur, ou calculer $6 - 3 = 3$ au lieu de $6 - (-3) = 9$.
 - Ex. 3 : chercher la médiane sans ranger les valeurs (en 3b, on trouverait $(40 + 39) \div 2$).
 - Ex. 4 : conclure avec la moyenne seule. Ici elle est la même : c'est l'étendue qui départage.
+- Ex. 5 : ne compter que la barre de 10 à 20 min pour « moins de 20 min » (on trouve alors 40 %) : la classe de 0 à 10 min compte aussi.
 :::
 
 # Feuille 2

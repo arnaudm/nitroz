@@ -8,19 +8,19 @@ duree: 15 min
 Écris **A** (agricole), **I** (industriel), **S** (services) ou **T** (touristique).
 
 ::::colonnes
-a) Les vignobles de Champagne : [...]
+a) Les vignobles de Champagne : [...=A]
 
-b) Le quartier d'affaires de La Défense : [...]
+b) Le quartier d'affaires de La Défense : [...=S]
 
-c) Une station de ski des Alpes : [...]
+c) Une station de ski des Alpes : [...=T]
 
 [colonne]
 
-d) La zone industrialo-portuaire du Havre : [...]
+d) La zone industrialo-portuaire du Havre : [...=I]
 
-e) Les usines Airbus à Toulouse : [...]
+e) Les usines Airbus à Toulouse : [...=I]
 
-f) Les champs de blé de la Beauce : [...]
+f) Les champs de blé de la Beauce : [...=A]
 ::::
 
 ## Exercice 2 : Le vocabulaire
@@ -30,10 +30,10 @@ f) Les champs de blé de la Beauce : [...]
 ::::colonnes
 | Mot | Lettre |
 |---|---|
-| a) Technopôle | |
-| b) Désindustrialisation | |
-| c) ZIP | |
-| d) Littoralisation | |
+| a) Technopôle | [...=B] |
+| b) Désindustrialisation | [...=C] |
+| c) ZIP | [...=D] |
+| d) Littoralisation | [...=A] |
 
 [colonne]
 
@@ -50,10 +50,12 @@ f) Les champs de blé de la Beauce : [...]
 
 [colonne]
 
-1. [...]
-2. [...]
-3. [...]
-4. [...]
-5. [...]
-6. [...]
+Complète avec : *autoroute et voie ferrée, entrepôts, porte-conteneurs, raffinerie, terminal à conteneurs, usines*.
+
+1. [...=terminal à conteneurs|le terminal à conteneurs]
+2. [...=raffinerie|la raffinerie]
+3. [...=usines|les usines]
+4. [...=entrepôts|les entrepôts]
+5. [...=autoroute et voie ferrée|l'autoroute et la voie ferrée|voie ferrée et autoroute]
+6. [...=porte-conteneurs|un porte-conteneurs|le porte-conteneurs]
 ::::

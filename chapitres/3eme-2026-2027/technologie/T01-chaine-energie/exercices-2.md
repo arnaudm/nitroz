@@ -5,18 +5,32 @@ duree: 20 min
 
 ## Exercice 1 : Énergie ou information ?
 
-Voici les constituants d'un portail automatique. Range-les dans la bonne colonne : *télécommande, prise secteur 230 V, récepteur radio, carte électronique, relais, moteur électrique, capteur de fin de course, réducteur à engrenages, cellule de détection d'obstacle, pignon et crémaillère*.
+Coche la chaîne de chaque constituant d'un portail automatique.
 
-| Chaîne d'énergie | Chaîne d'information |
-|---|---|
-| | |
-| | |
-| | |
+::::colonnes
+| Constituant | Énergie | Information |
+|---|---|---|
+| télécommande | ☐ | ☑ |
+| prise secteur 230 V | ☑ | ☐ |
+| récepteur radio | ☐ | ☑ |
+| carte électronique | ☐ | ☑ |
+| relais | ☑ | ☐ |
+
+[colonne]
+
+| Constituant | Énergie | Information |
+|---|---|---|
+| moteur électrique | ☑ | ☐ |
+| capteur de fin de course | ☐ | ☑ |
+| réducteur à engrenages | ☑ | ☐ |
+| cellule de détection d'obstacle | ☐ | ☑ |
+| pignon et crémaillère | ☑ | ☐ |
+::::
 
 ## Exercice 2 : Le robot tondeuse — comme au brevet ⭐
 
 > **Document 1 — le robot tondeuse** *(document écrit pour l'exercice)*\
-> Le robot tondeuse est alimenté par une **batterie lithium-ion**, rechargée quand il retourne sur sa station. Une **carte électronique** commande deux **variateurs** qui règlent la vitesse des deux **moteurs de roues**. Chaque moteur entraîne sa **roue** grâce à un **réducteur à engrenages**. Un troisième moteur fait tourner la **lame de coupe**. Le robot repère les limites du jardin grâce à un **fil enterré**, détecte les obstacles avec un **capteur de choc** et rentre à la station quand son **capteur de pluie** détecte de l'eau. On le programme depuis une **application** sur smartphone (liaison Bluetooth).
+> Le robot tondeuse est alimenté par une **batterie lithium-ion**. Une **carte électronique** commande deux **variateurs** qui règlent la vitesse des deux **moteurs de roues**. Chaque moteur entraîne sa **roue** grâce à un **réducteur à engrenages**. Un troisième moteur fait tourner la **lame de coupe**. Le robot repère les limites du jardin grâce à un **fil enterré**, détecte les obstacles avec un **capteur de choc** et rentre à la station quand son **capteur de pluie** détecte de l'eau. On le programme depuis une **application** sur smartphone.
 
 1\. À l'aide du document 1, **identifie** les constituants de la chaîne d'énergie qui permet au robot de **se déplacer**.
 

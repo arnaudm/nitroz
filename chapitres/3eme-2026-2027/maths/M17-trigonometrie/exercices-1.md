@@ -16,17 +16,17 @@ Le triangle $EFG$ est rectangle en $F$. Écris le nom du côté, ou le rapport.
 
 [colonne]
 
-a) Le côté opposé à $\widehat{G}$ : [...]
+a) Le côté opposé à $\widehat{G}$ : [...=EF|FE]
 
-b) Le côté adjacent à $\widehat{G}$ : [...]
+b) Le côté adjacent à $\widehat{G}$ : [...=FG|GF]
 
-c) $\sin \widehat{G} =$ [...]
+c) $\sin \widehat{G} =$ [...=$\dfrac{EF}{EG}$]
 
-d) $\tan \widehat{G} =$ [...]
+d) $\tan \widehat{G} =$ [...=$\dfrac{EF}{FG}$]
 
-e) Le côté opposé à $\widehat{E}$ : [...]
+e) Le côté opposé à $\widehat{E}$ : [...=FG|GF]
 
-f) $\cos \widehat{E} =$ [...]
+f) $\cos \widehat{E} =$ [...=$\dfrac{EF}{EG}$]
 ::::
 
 ## Exercice 2 : Calculer une longueur
@@ -37,17 +37,17 @@ Coche le rapport à utiliser, puis calcule. Arrondis au dixième.
 ::::colonnes
 [figure klm 36mm]
 
-a) Rapport : ☐ cos ☐ sin ☐ tan
+a) Rapport : ☑ cos ☐ sin ☐ tan
 
-b) $LM \approx$ [...] cm
+b) $LM \approx$ [...=7,7] cm
 
 [colonne]
 
 [figure rst 42mm]
 
-c) Rapport : ☐ cos ☐ sin ☐ tan
+c) Rapport : ☐ cos ☐ sin ☑ tan
 
-d) $ST \approx$ [...] cm
+d) $ST \approx$ [...=2,9] cm
 ::::
 
 ## Exercice 3 : La rampe de skate ⭐
@@ -57,7 +57,9 @@ Une rampe de skate mesure 3 m de long. Son sommet est à 1,2 m du sol. Le club v
 
 1\. Calcule l'angle entre la rampe et le sol, arrondi au degré.
 
-[cadre 3]
+[cadre 2]
+
+L'angle mesure environ [...=24] °.
 
 [colonne]
 

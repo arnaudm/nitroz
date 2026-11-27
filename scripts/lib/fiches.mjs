@@ -114,8 +114,8 @@ export function walk(dir) {
   });
 }
 
-// Ordre d'impression : préfixe numérique du nom de PDF (1-cours, 2-exercices-1, 9-corrige)
-const ORDRE = { cours: 1, exercices: 2, corrige: 9 };
+// Ordre d'impression : préfixe numérique du nom de PDF (1-cours, 2-exercices-1, 8-corrige-1, 9-corrige-2)
+const ORDRE = { cours: 1, exercices: 2, corrige: 8 };
 export function pdfName({ base, type, numero }) {
   return `${ORDRE[type] + (numero ? Number(numero) - 1 : 0)}-${base}.pdf`;
 }

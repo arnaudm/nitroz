@@ -6,8 +6,8 @@ titre: Le théorème de Pythagore
 
 ## Exercice 1 : L'hypoténuse
 - $EFG$ rectangle en $F$ : hypoténuse $EG$, $\; EG^2 = EF^2 + FG^2$
-- $RST$ rectangle en $T$ : hypoténuse $RS$, $\; RS^2 = RT^2 + TS^2$
-- $KLM$ rectangle en $M$ : hypoténuse $KL$, $\; KL^2 = KM^2 + ML^2$
+- $RST$ rectangle en $T$ : hypoténuse $RS$, $\; RS^2 = RT^2 + ST^2$
+- $KLM$ rectangle en $M$ : hypoténuse $KL$, $\; KL^2 = KM^2 + LM^2$
 
 Astuce : l'hypoténuse est le côté formé des deux lettres **qui ne sont pas** l'angle droit.
 
