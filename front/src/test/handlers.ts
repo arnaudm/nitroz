@@ -39,25 +39,6 @@ export const aStudent = (overrides: Partial<Me> = {}): Me => ({
   ...overrides,
 });
 
-export const aParent = (overrides: Partial<Me> = {}): Me =>
-  aStudent({ id: 2, role: 'follower', email: 'parent@example.com', firstName: null, ...overrides });
-
-export const someSettings = (overrides: Partial<Settings> = {}): Settings => ({
-  firstName: 'Léo',
-  avatar: 'fox',
-  days: ['mon', 'tue', 'wed', 'thu', 'fri'],
-  reducedMotion: false,
-  ...overrides,
-});
-
-export const anInvitation = (overrides: Partial<Invitation> = {}): Invitation => ({
-  student: { firstName: 'Léo', avatar: 'fox' },
-  access: 'full',
-  consent: true,
-  byStudent: true,
-  ...overrides,
-});
-
 export const aToday = (overrides: Partial<Today> = {}): Today => ({
   firstName: 'Léo',
   date: '2026-11-24',
@@ -76,8 +57,8 @@ export const aToday = (overrides: Partial<Today> = {}): Today => ({
       minutes: 25,
       program: ['Les priorités opératoires', 'Les nombres relatifs', 'Les fractions'],
       exercises: [
-        { label: 'Exercice 1', title: 'Échauffement : les priorités' },
-        { label: 'Exercice 2', title: 'Additionner et soustraire des relatifs' },
+        { label: 'Exercice 1', title: 'Échauffement : les priorités', done: false },
+        { label: 'Exercice 2', title: 'Additionner et soustraire des relatifs', done: false },
       ],
       score: null,
       passed: null,
@@ -115,34 +96,25 @@ export const aToday = (overrides: Partial<Today> = {}): Today => ({
   ...overrides,
 });
 
-export const someFollowers = (overrides: Partial<FollowerList> = {}): FollowerList => ({
-  students: [
-    {
-      student: { id: 1, firstName: 'Léo' },
-      followers: [
-        {
-          id: 1,
-          email: 'parent@example.com',
-          access: 'full',
-          status: 'accepted',
-          consent: true,
-          expired: false,
-        },
-        {
-          id: 2,
-          email: 'mamie@example.com',
-          access: 'encouragement',
-          status: 'invited',
-          consent: false,
-          expired: false,
-        },
-      ],
-    },
-  ],
+export const aParent = (overrides: Partial<Me> = {}): Me =>
+  aStudent({ id: 2, role: 'follower', email: 'parent@example.com', firstName: null, ...overrides });
+
+export const someSettings = (overrides: Partial<Settings> = {}): Settings => ({
+  firstName: 'Léo',
+  avatar: 'fox',
+  days: ['mon', 'tue', 'wed', 'thu', 'fri'],
+  reducedMotion: false,
   ...overrides,
 });
 
-// Document de problème, comme igo le renvoie
+export const anInvitation = (overrides: Partial<Invitation> = {}): Invitation => ({
+  student: { firstName: 'Léo', avatar: 'fox' },
+  access: 'full',
+  consent: true,
+  byStudent: true,
+  ...overrides,
+});
+
 const M01 = {
   code: 'M01',
   title: 'Calculs de base : priorités, relatifs, fractions',
@@ -245,6 +217,34 @@ export const someRewards = (overrides: Partial<RewardList> = {}): RewardList => 
   ...overrides,
 });
 
+export const someFollowers = (overrides: Partial<FollowerList> = {}): FollowerList => ({
+  students: [
+    {
+      student: { id: 1, firstName: 'Léo' },
+      followers: [
+        {
+          id: 1,
+          email: 'parent@example.com',
+          access: 'full',
+          status: 'accepted',
+          consent: true,
+          expired: false,
+        },
+        {
+          id: 2,
+          email: 'mamie@example.com',
+          access: 'encouragement',
+          status: 'invited',
+          consent: false,
+          expired: false,
+        },
+      ],
+    },
+  ],
+  ...overrides,
+});
+
+// Document de problème, comme igo le renvoie
 export const problem = (
   status: number,
   type: string,
@@ -370,4 +370,7 @@ export const handlers = [
   http.post('/api/followers/:id/resend', () => new HttpResponse(null, { status: 204 })),
   http.patch('/api/followers/:id', () => HttpResponse.json({})),
   http.delete('/api/followers/:id', () => new HttpResponse(null, { status: 204 })),
+  http.post('/api/rewards', () => new HttpResponse(null, { status: 204 })),
+  http.delete('/api/rewards/:id', () => new HttpResponse(null, { status: 204 })),
+  http.post('/api/rewards/:id/given', () => new HttpResponse(null, { status: 204 })),
 ];

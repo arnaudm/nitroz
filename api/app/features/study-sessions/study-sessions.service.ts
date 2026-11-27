@@ -130,6 +130,41 @@ const filled = (question: Question, value: AnswerValue | null | undefined) =>
     ? Array.isArray(value) && value.length > 0
     : typeof value === 'string' && value.trim() !== '';
 
+// Les exercices faits (numérotés à partir de 1) : tous une fois la feuille rendue,
+// sinon ceux de l'essai en cours dont chaque champ requis est rempli
+export const doneExercises = async (session: StudySessionRow): Promise<number[]> => {
+  if (session.step === 'lesson' || session.step === 'reminder') {
+    return [];
+  }
+  const form = formOf(session);
+  if (!form) {
+    return [];
+  }
+  const byExercise = new Map<number, Question[]>();
+  for (const q of form.questions) {
+    const n = Number(/-ex(\d+)-/.exec(q.ref)?.[1] ?? 0);
+    if (n > 0) {
+      byExercise.set(n, [...(byExercise.get(n) ?? []), q]);
+    }
+  }
+  if (session.step !== 'worksheet') {
+    return [...byExercise.keys()];
+  }
+  const attempt = await Attempt.where({ study_session_id: session.id })
+    .order('number desc')
+    .first();
+  if (!attempt) {
+    return [];
+  }
+  const answers = new Map(
+    (await Answer.where({ attempt_id: attempt.id }).list()).map((a) => [a.question_ref, a.value]),
+  );
+  const isFilled = (q: Question) => filled(q, answers.get(q.ref));
+  return [...byExercise]
+    .filter(([, qs]) => qs.some(isFilled) && qs.every((q) => !q.required || isFilled(q)))
+    .map(([n]) => n);
+};
+
 const fits = (question: Question, value: AnswerValue) =>
   question.kind === 'check'
     ? Array.isArray(value) &&

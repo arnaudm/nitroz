@@ -10,7 +10,7 @@ export interface Session {
   stars: number;
   minutes: number;
   program: string[];
-  exercises: { label: string; title: string }[];
+  exercises: { label: string; title: string; done: boolean }[];
   score: number | null;
   passed: boolean | null;
   step: Step | null;

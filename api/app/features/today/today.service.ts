@@ -9,6 +9,7 @@ import type { StudySessionKind, StudySessionStep } from '../../models/StudySessi
 import type { UserRow } from '../../models/User';
 import { parisTodayYmd, toYmd } from '../../shared/dates';
 import type { Ymd } from '../../shared/dates';
+import { doneExercises } from '../study-sessions/study-sessions.service';
 import { getChapterContent } from '../tracks/chapters.service';
 import type { ChapterContent } from '../tracks/chapters.service';
 import { getTrack } from '../tracks/tracks.service';
@@ -25,8 +26,9 @@ export interface TodaySession {
   // une séance faite : le score de son dernier essai
   score: number | null;
   passed: boolean | null;
-  // une séance en cours : l'étape où la reprendre
+  // une séance en cours : l'étape où la reprendre, et les exercices déjà faits (à partir de 1)
   step: StudySessionStep | null;
+  exercisesDone: number[];
 }
 
 export const getToday = async (student: Instance<UserRow>, now = new Date()) => {
@@ -71,6 +73,7 @@ export const getToday = async (student: Instance<UserRow>, now = new Date()) => 
       score: null,
       passed: null,
       step: null,
+      exercisesDone: [],
       ...extra,
     };
   };
@@ -94,7 +97,10 @@ export const getToday = async (student: Instance<UserRow>, now = new Date()) => 
   }
   const ongoing = sessions.find((s) => !s.finished_at && !s.abandoned_at);
   if (ongoing) {
-    const c = card(ongoing.chapter, ongoing.kind, 'ongoing', { step: ongoing.step });
+    const c = card(ongoing.chapter, ongoing.kind, 'ongoing', {
+      step: ongoing.step,
+      exercisesDone: await doneExercises(ongoing),
+    });
     if (c) {
       list.push(c);
       taken.add(ongoing.chapter);

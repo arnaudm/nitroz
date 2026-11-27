@@ -37,6 +37,7 @@ export const subjectsFor = async (student: Instance<UserRow>) => {
       score: null,
       passed: null,
       step: null,
+      exercisesDone: [],
     };
   };
 

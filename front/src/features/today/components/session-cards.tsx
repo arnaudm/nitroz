@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { CheckIcon } from '@/components/ui/icons';
 import { Stars } from '@/components/ui/stars';
 
-import { KINDS, STEPS } from '../types';
+import { KINDS } from '../types';
 import type { Session } from '../types';
 
 // Le code dans la couleur de la matière : foncée sur la carte blanche, claire sur le fond
@@ -21,16 +21,68 @@ function ChapterTitle({ session, onLight = false }: { session: Session; onLight?
 
 const tag = 'flex items-center gap-1.5 text-xs font-bold';
 
-// Les étapes : la fiche ou l'encadré « À retenir », puis chaque exercice de la feuille
-const stepsOf = (session: Session) => {
+type Item = { label: string; detail: string; done: boolean };
+
+// Les étapes : la fiche ou l'encadré « À retenir », chaque exercice de la feuille, puis
+// le résultat ; ce qui est fait se coche, d'après l'étape où en est la séance
+const itemsOf = (session: Session): Item[] => {
+  const step = session.status === 'ongoing' ? session.step : null;
+  const past = (steps: string[]) => step !== null && !steps.includes(step);
   const first =
     session.kind === 'new'
-      ? ['Lire la fiche de cours', '']
+      ? 'Lire la fiche de cours'
       : session.kind === 'worksheet2'
         ? null
-        : ['Relire l’encadré « À retenir »', ''];
-  return [...(first ? [first] : []), ...session.exercises.map((e) => [e.label, e.title])];
+        : 'Relire l’encadré « À retenir »';
+  return [
+    ...(first ? [{ label: first, detail: '', done: past(['lesson', 'reminder']) }] : []),
+    ...session.exercises.map((e) => ({
+      label: e.label,
+      detail: e.title,
+      done: step !== null && e.done,
+    })),
+    // une séance en cours n'a pas encore son bilan
+    { label: 'Ton résultat et le corrigé', detail: '', done: false },
+  ];
 };
+
+function Steps({ items, ongoing }: { items: Item[]; ongoing: boolean }) {
+  // là où reprendre : la première étape pas encore faite
+  const current = ongoing ? items.findIndex((item) => !item.done) : -1;
+  return (
+    <ol className="mt-3 mb-4.5 flex flex-col gap-2.5">
+      {items.map(({ label, detail, done }, i) => (
+        <li
+          key={label}
+          aria-current={i === current ? 'step' : undefined}
+          className="grid grid-cols-[30px_minmax(0,1fr)] items-center gap-3"
+        >
+          <span
+            aria-hidden="true"
+            className={`grid size-7.5 place-items-center rounded-full text-xs font-bold ${
+              done
+                ? 'bg-paper-ok text-white'
+                : i === current
+                  ? 'bg-action text-action-ink'
+                  : 'text-quest-muted shadow-[inset_0_0_0_1.5px_#cdc8ef]'
+            }`}
+          >
+            {done ? '✓' : i + 1}
+          </span>
+          <span
+            className={
+              done ? 'text-quest-muted line-through' : i === current ? 'font-bold' : undefined
+            }
+          >
+            {label}
+            {detail && ` · ${detail}`}
+            {done && <span className="sr-only"> (fait)</span>}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 // La séance à faire maintenant, sur la carte blanche : le seul bouton violet de l'écran
 type CurrentSessionCardProps = {
@@ -73,23 +125,11 @@ export function CurrentSessionCard({
       </h2>
       <Stars count={session.stars} goal={KINDS[session.kind].star} size={26} onLight />
       <p className="mt-1.5 mb-3.5 text-quest-muted">
-        {ongoing && session.step
-          ? `Tu en étais à l’étape « ${STEPS[session.step]} ». Tout ce que tu as fait est gardé.`
+        {ongoing
+          ? 'Tu reprends là où tu en étais : tout ce que tu as fait est gardé.'
           : session.program.length > 0 && `Au programme : ${session.program.join(' · ')}`}
       </p>
-      <ol className="mt-3 mb-4.5 flex flex-col gap-2.5">
-        {stepsOf(session).map(([step, detail], i) => (
-          <li key={step} className="grid grid-cols-[30px_minmax(0,1fr)] items-center gap-3">
-            <span className="grid size-7.5 place-items-center rounded-full text-xs font-bold text-quest-muted shadow-[inset_0_0_0_1.5px_#cdc8ef]">
-              {i + 1}
-            </span>
-            <span>
-              {step}
-              {detail && ` · ${detail}`}
-            </span>
-          </li>
-        ))}
-      </ol>
+      <Steps items={itemsOf(session)} ongoing={ongoing} />
       {error && (
         <p role="alert" className="mb-3 text-xs font-bold text-paper-redo">
           {error}

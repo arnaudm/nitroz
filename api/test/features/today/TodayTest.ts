@@ -1,6 +1,8 @@
 import { dev } from '@igojs/server';
 import assert from 'assert';
 
+import { getWorksheetForm } from '../../../app/features/tracks/chapters.service';
+import Answer from '../../../app/models/Answer';
 import Attempt from '../../../app/models/Attempt';
 import ChapterProgress from '../../../app/models/ChapterProgress';
 import Reward from '../../../app/models/Reward';
@@ -64,6 +66,7 @@ describe('api/today', function () {
       assert.deepStrictEqual(first.exercises[0], {
         label: 'Exercice 1',
         title: 'Échauffement : les priorités',
+        done: false,
       });
       // feuille de 15 min et fiche de cours
       assert.strictEqual(first.minutes, 25);
@@ -127,6 +130,61 @@ describe('api/today', function () {
       assert.strictEqual(res.data.sessions[0].status, 'ongoing');
       assert.strictEqual(res.data.sessions[0].chapter.code, 'M02');
       assert.strictEqual(res.data.sessions[0].step, 'worksheet');
+    });
+
+    it('coche les exercices déjà remplis de la séance en cours', async () => {
+      const student = await createStudent();
+      const session = await StudySession.create({
+        student_id: student.id,
+        track: TRACK,
+        chapter: 'M01',
+        worksheet: 1,
+        kind: 'new',
+        origin: 'suggested',
+        step: 'worksheet',
+      });
+      const attempt = await Attempt.create({ study_session_id: session.id, number: 1 });
+      const form = getWorksheetForm(TRACK, 'M01', 1)!;
+      for (const q of form.questions.filter((x) => x.ref.includes('-ex1-'))) {
+        await Answer.create({
+          attempt_id: attempt.id,
+          question_ref: q.ref,
+          question_label: q.label,
+          value: q.kind === 'check' ? [0] : '1',
+        });
+      }
+      // l'exercice 2 commencé seulement
+      const [first] = form.questions.filter((q) => q.ref.includes('-ex2-') && q.required);
+      await Answer.create({
+        attempt_id: attempt.id,
+        question_ref: first.ref,
+        question_label: first.label,
+        value: first.kind === 'check' ? [0] : '1',
+      });
+
+      const res = await getToday(student.id);
+
+      const done = res.data.sessions[0].exercises.map((e: { done: boolean }) => e.done);
+      assert.deepStrictEqual(done.slice(0, 3), [true, false, false]);
+    });
+
+    it('coche tous les exercices une fois la feuille rendue', async () => {
+      const student = await createStudent();
+      await StudySession.create({
+        student_id: student.id,
+        track: TRACK,
+        chapter: 'M01',
+        worksheet: 1,
+        kind: 'new',
+        origin: 'suggested',
+        step: 'result',
+      });
+
+      const res = await getToday(student.id);
+
+      const { exercises } = res.data.sessions[0];
+      assert.ok(exercises.length > 0);
+      assert.ok(exercises.every((e: { done: boolean }) => e.done));
     });
 
     it('montre la prochaine récompense des parents et les séances qui restent', async () => {

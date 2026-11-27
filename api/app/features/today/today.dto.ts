@@ -16,7 +16,7 @@ export interface Session {
   stars: number;
   minutes: number;
   program: string[];
-  exercises: { label: string; title: string }[];
+  exercises: { label: string; title: string; done: boolean }[];
   score: number | null;
   passed: boolean | null;
   step: StudySessionStep | null;
@@ -48,7 +48,9 @@ export const serializeSession = (s: TodaySession): Session => ({
   stars: s.stars,
   minutes: s.minutes,
   program: s.content.program,
-  exercises: s.content.worksheets[s.kind === 'worksheet2' ? 2 : 1]?.exercises ?? [],
+  exercises: (s.content.worksheets[s.kind === 'worksheet2' ? 2 : 1]?.exercises ?? []).map(
+    (e, i) => ({ ...e, done: s.exercisesDone.includes(i + 1) }),
+  ),
   score: s.score,
   passed: s.passed,
   step: s.step,

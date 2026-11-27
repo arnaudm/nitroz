@@ -79,7 +79,19 @@ describe('TodayPage', () => {
         HttpResponse.json(
           aToday({
             sessions: [
-              { ...base.sessions[0], status: 'ongoing', step: 'worksheet' },
+              {
+                ...base.sessions[0],
+                status: 'ongoing',
+                step: 'worksheet',
+                exercises: [
+                  { label: 'Exercice 1', title: 'Échauffement : les priorités', done: true },
+                  {
+                    label: 'Exercice 2',
+                    title: 'Additionner et soustraire des relatifs',
+                    done: false,
+                  },
+                ],
+              },
               base.sessions[1],
             ],
           }),
@@ -90,7 +102,15 @@ describe('TodayPage', () => {
     renderWithProviders(<TodayPage />);
 
     expect(await screen.findByRole('button', { name: 'Reprendre la séance' })).toBeInTheDocument();
-    expect(screen.getByText(/Tu en étais à l’étape « Feuille »/)).toBeInTheDocument();
+    // la fiche et l'exercice 1 sont cochés, on reprend à l'exercice 2
+    const steps = within(screen.getByRole('article')).getAllByRole('listitem');
+    expect(steps).toHaveLength(4);
+    expect(steps[0]).toHaveTextContent('Lire la fiche de cours (fait)');
+    expect(steps[1]).toHaveTextContent('Exercice 1 · Échauffement : les priorités (fait)');
+    expect(steps[2]).not.toHaveTextContent('(fait)');
+    expect(steps[3]).toHaveTextContent('Ton résultat et le corrigé');
+    expect(steps[2]).toHaveAttribute('aria-current', 'step');
+    expect(screen.getByText(/tout ce que tu as fait est gardé/)).toBeInTheDocument();
   });
 
   it('montre la récompense des parents et les séances qui restent', async () => {
