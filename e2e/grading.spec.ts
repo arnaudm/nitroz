@@ -114,6 +114,11 @@ test.describe('correction', () => {
     await page.getByRole('link', { name: 'Voir ma deuxième séance' }).click();
     await expect(page).toHaveURL(/\/aujourdhui$/);
     await expect(page.getByText('Séance 1 · faite')).toBeVisible();
+    // la série compte ce jour : l'en-tête le dit
+    await expect(page.getByText('Ta série : 1 jour de révision d’affilée')).toBeAttached();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Bien joué, Léo. Encore une séance',
+    );
   });
 
   test('le résultat ne porte aucune violation d’accessibilité', async ({ page }) => {

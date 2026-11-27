@@ -1,6 +1,8 @@
 import { NavLink, Navigate } from 'react-router';
 
 import { SiteShell } from '@/components/layout/site-shell';
+import { CheckIcon } from '@/components/ui/icons';
+import { useToday } from '@/features/today/api';
 
 import { useMe } from '../api';
 import { AVATARS, homeOf } from '../types';
@@ -12,6 +14,8 @@ const tab =
 export function StudentLayout() {
   // La garde des pages réservées a déjà chargé le compte
   const me = useMe().data;
+  // la série vient des séances du jour : même requête que la page « Aujourd'hui »
+  const streak = useToday().data?.streak.days;
   if (!me) {
     return null;
   }
@@ -34,12 +38,26 @@ export function StudentLayout() {
         </nav>
       }
       actions={
-        avatar && (
-          <span className="grid size-(--hit) place-items-center rounded-full bg-fill-1 text-[22px]">
-            <span aria-hidden="true">{avatar.emoji}</span>
-            <span className="sr-only">Ton avatar : {avatar.label}</span>
-          </span>
-        )
+        <>
+          {streak !== undefined && (
+            <span
+              title="Jours de révision d’affilée"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-pill bg-fill-1 py-0 pr-3 pl-2.5 font-head font-bold tabular-nums"
+            >
+              <CheckIcon className="size-4.5 text-accent-text" />
+              <span aria-hidden="true">{streak}</span>
+              <span className="sr-only">
+                Ta série : {streak} {streak > 1 ? 'jours' : 'jour'} de révision d’affilée
+              </span>
+            </span>
+          )}
+          {avatar && (
+            <span className="grid size-(--hit) place-items-center rounded-full bg-fill-1 text-[22px]">
+              <span aria-hidden="true">{avatar.emoji}</span>
+              <span className="sr-only">Ton avatar : {avatar.label}</span>
+            </span>
+          )}
+        </>
       }
     />
   );

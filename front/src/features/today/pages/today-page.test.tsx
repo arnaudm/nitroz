@@ -174,6 +174,27 @@ describe('TodayPage', () => {
     expect(screen.getByTestId('location')).toHaveTextContent('/');
   });
 
+  it('dit la série, et qu’un jour manqué hier ne l’a pas cassée', async () => {
+    const today = aToday();
+    server.use(
+      http.get('/api/today', () =>
+        HttpResponse.json(
+          aToday({ streak: { ...today.streak, days: 4, missesLeft: 1, savedYesterday: true } }),
+        ),
+      ),
+    );
+
+    renderWithProviders(<TodayPage />);
+
+    const card = (await screen.findByRole('heading', { name: 'Ta série' })).closest('section')!;
+    expect(within(card).getByText('4')).toBeInTheDocument();
+    expect(within(card).getByText(/jours de révision/)).toBeInTheDocument();
+    expect(
+      screen.getByText('Tu peux encore manquer un jour cette semaine sans la casser.'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Pas de séance hier : ta série continue.')).toBeInTheDocument();
+  });
+
   it('signale une erreur serveur', async () => {
     server.use(http.get('/api/today', () => problem(500, 'about:blank')));
 

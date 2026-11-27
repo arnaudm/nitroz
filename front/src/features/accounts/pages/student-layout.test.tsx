@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 
-import { aStudent } from '@/test/handlers';
+import { aStudent, aToday } from '@/test/handlers';
 import { server } from '@/test/msw-server';
 import { renderWithProviders } from '@/test/render';
 
@@ -23,6 +23,20 @@ describe('StudentLayout', () => {
       'page',
     );
     expect(screen.getByText('Ton avatar : Panda')).toBeInTheDocument();
+  });
+
+  it('montre la série dans l’en-tête', async () => {
+    const today = aToday();
+    server.use(
+      http.get('/api/accounts/me', () => HttpResponse.json(aStudent({ onboarded: true }))),
+      http.get('/api/today', () =>
+        HttpResponse.json(aToday({ streak: { ...today.streak, days: 3 } })),
+      ),
+    );
+
+    renderWithProviders(<StudentLayout />, { route: '/aujourdhui' });
+
+    expect(await screen.findByText('Ta série : 3 jours de révision d’affilée')).toBeInTheDocument();
   });
 
   it('renvoie vers la bienvenue tant qu’elle n’est pas faite', async () => {
