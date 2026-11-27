@@ -2,19 +2,23 @@
 
 Version du 24/11/2026, à relire. Il découle du [plan du site](../01-cadrage/plan-du-site.md), de la [maquette](../02-maquettes/index.html), du [modèle de données](modele-de-donnees.md) et des [consignes de rédaction](../../chapitres/README.md).
 
-Le backlog suit l'histoire d'un élève. Il découvre Nitroz, s'inscrit, fait sa première séance, voit sa barre avancer et gagne sa première étoile : c'est le **scénario nominal** (US-01 à US-11), à livrer en premier, de bout en bout. Puis il revient, deux séances par jour, franchit des paliers, se fait aider (US-12 à US-24). Sa famille le suit, pose des coffres sur ses paliers et voit sa trajectoire (US-25 à US-34). Enfin, ce qui inspire confiance avant l'ouverture (US-35).
+Le backlog suit l'histoire d'un élève. Il découvre Nitroz, s'inscrit, fait sa première séance et gagne sa première étoile : c'est le **scénario nominal** (US-01 à US-11), à livrer en premier, de bout en bout. Puis il revient, deux séances par jour, garde sa série, se fait aider (US-12 à US-24). Sa famille le suit, prévoit une récompense et voit sa trajectoire (US-25 à US-34). Enfin, ce qui inspire confiance avant l'ouverture (US-35).
 
 Chaque user story a un descriptif, ses critères d'acceptation et ses références (la page de la maquette, les tables du modèle). Ce qui n'est pas une user story est en fin de document : les règles valables pour toutes les US, les tâches techniques et les chantiers de contenu.
 
+**Avancement** : une US livrée porte ✅ dans son titre, avec sa date de livraison. Une US commencée dit ce qui reste.
+
 ## Le scénario nominal : la première séance
 
-### US-01 · Découvrir le site
+### US-01 · Découvrir le site ✅
+
+Livrée le 24/11/2026.
 
 **En tant qu'**élève de 3ème qui arrive sur le site, **je veux** comprendre en quelques secondes ce que c'est, **afin d'**avoir envie de m'inscrire.
 
-- « Tout le programme de 3ème, une séance à la fois. », puis « Créer mon compte » et « J'ai déjà un compte ».
-- « Deux séances par jour, à ton rythme. » À côté, une barre de progression qui avance d'une séance au chargement, une seule fois, et le prochain coffre. Pas de séance du jour sur cette page.
-- Ensuite : « Fait pour ceux qui n'aiment pas réviser », « Un chapitre, trois étoiles », « Des coffres, posés par tes parents », « Toutes les matières » (un point par chapitre), la saison pilote, « Et tes parents ? », quelques questions, et « Ton premier palier est à trois séances. ».
+- « Tout le programme de 3ème, par petites séances. », puis « Créer mon compte » et « J'ai déjà un compte ».
+- « Chaque jour, deux courtes séances : le site te dit quoi réviser, et chaque chapitre se gagne en trois étoiles. » Pas de barre, pas de séance du jour : le visiteur n'a encore rien commencé.
+- Ensuite : « Fait pour ceux qui n'aiment pas réviser », « Un chapitre, trois étoiles », « Une récompense de tes parents », « Toutes les matières » (un point par chapitre), la saison pilote, « Et tes parents ? », quelques questions, et « Ta première séance t'attend. ».
 - Pas de durée promise, pas de papier, le brevet seulement comme un fait.
 
 Critères :
@@ -22,9 +26,11 @@ Critères :
 - Pas de défilement horizontal, même avec une barre de défilement classique.
 - Animations coupées si l'appareil le demande.
 
-Références : `#/`.
+Références : `#/` ; `GET /api/tracks` (les matières et leurs chapitres, lus dans `chapitres/`).
 
-### US-02 · Créer mon compte
+### US-02 · Créer mon compte ✅
+
+Livrée le 24/11/2026.
 
 **En tant qu'**élève, **je veux** créer mon compte en quelques secondes et sans mot de passe, **afin de** commencer tout de suite.
 
@@ -37,9 +43,11 @@ Critères :
 - Ce qui est saisi est gardé quand on ouvre la fenêtre « Tes données ».
 - Une adresse qui a déjà un compte d'un autre rôle est refusée, avec un message clair (une personne, un rôle).
 
-Références : `#/inscription` ; `users`, `followers` (`consent`).
+Références : `#/inscription` ; `users`, `followers` (`consent`) ; `POST /api/accounts/signup`, mails `parent-notice` et `login-link`.
 
-### US-03 · Me connecter avec le lien reçu
+### US-03 · Me connecter avec le lien reçu ✅
+
+Livrée le 24/11/2026.
 
 **En tant qu'**élève qui vient de s'inscrire, **je veux** entrer sur le site en cliquant sur le lien reçu par e-mail, ou en tapant le code, **afin de** ne rien avoir à retenir.
 
@@ -51,48 +59,54 @@ Critères :
 - Au bout de 5 codes faux, le lien ne marche plus.
 - Le jeton et le code ne sont jamais stockés en clair.
 
-Références : `#/inscription` (mail envoyé), `#/connexion/lien/:jeton` ; `login_links`.
+Références : `#/inscription` (mail envoyé), `#/connexion/lien/:jeton` ; `login_links` ; `POST /api/accounts/login/token`, `POST /api/accounts/login/code`, `POST /api/accounts/login-links`, `GET /api/accounts/me`.
 
-### US-04 · Personnaliser mon espace
+### US-04 · Personnaliser mon espace ✅
+
+Livrée le 24/11/2026.
 
 **En tant qu'**élève qui arrive pour la première fois, **je veux** choisir mon avatar et mes jours de séance, **afin de** me sentir chez moi et de réviser à mon rythme.
 
-- Deux étapes : l'avatar, puis les jours de séance (« Les autres jours sont des jours de repos : ta série ne bouge pas. Si tu rates un jour prévu, un nitro te fait rattraper : tu en as 2 par semaine. »).
+- Deux étapes : l'avatar, puis les jours de séance (« Les autres jours sont des jours de repos : ta série ne bouge pas. Tu peux manquer 2 jours prévus par semaine sans casser ta série. »).
 - « C'est parti » mène à « Aujourd'hui ».
 
-Références : `#/bienvenue` ; `users` (`avatar`, `onboarded_at`), `study_schedules`.
+Références : `#/bienvenue` ; `users` (`avatar`, `onboarded_at`), `study_schedules` ; `POST /api/accounts/onboarding`.
 
-### US-05 · Voir ma séance du jour
+### US-05 · Voir mes séances du jour ✅
 
-**En tant qu'**élève, **je veux** trouver ma séance du jour prête, et voir où j'en suis de mon palier, **afin de** savoir quoi faire sans avoir à chercher.
+Livrée le 24/11/2026. Les règles (séances proposées, semaine, série) reprennent celles de la maquette, dans `api/app/features/today/today.rules.ts`, en attendant la spec des règles métier.
 
-- **La barre de progression** en haut : « Ta progression : palier 3 », « 2 séances sur 3 », et la récompense qui attend au bout du palier. Jamais le total, jamais de date de fin.
-- **La séance du jour**, sur la carte blanche, « Séance 1 sur 2 aujourd'hui » :
-  - la matière, le code et le titre du chapitre (« M01 · Calculs de base… »), et le type (nouveau chapitre, feuille 2, révision…) ;
-  - le programme du cours (« Au programme : … ») ;
-  - les étoiles du chapitre, celle à gagner en pointillé ;
-  - les étapes (lire la fiche, puis chaque exercice) ;
-  - la durée « environ ».
-- À côté : la série et les nitros (US-13), le prochain coffre (« Ce qu'il contient est une surprise »).
+**En tant qu'**élève, **je veux** trouver mes deux séances du jour prêtes, **afin de** savoir quoi faire sans avoir à chercher.
+
+- **La semaine** en haut : « Cette semaine : 1 séance sur 10 », et une barre avec une case par séance prévue (deux par jour de révision).
+- **Les deux séances**, côte à côte :
+  - celle à faire maintenant sur la carte blanche, « Séance 1 » : la matière, le code et le titre du chapitre (« M01 · Calculs de base… »), le type (nouveau chapitre, feuille 2, révision…), le programme du cours (« Au programme : … »), les étoiles du chapitre (celle à gagner en pointillé), les étapes (lire la fiche, puis chaque exercice), la durée « environ » ;
+  - l'autre, « Séance 2 · ensuite » : le chapitre, le type, la durée. Une fois faite, une séance montre « faite » et ses étoiles.
+- Dessous : la série (US-13), et la récompense des parents s'il y en a une (US-29).
 - Pour un élève qui débute : le premier chapitre de la matière la plus importante (maths ou français).
 - Pas de planning, pas de prochains jours.
 
 Critères :
 - Une seule action principale, en violet : « Lancer la séance ».
+- Les deux séances portent sur deux chapitres différents.
 
-Références : `#/aujourdhui` ; règles métier (séances du jour, paliers).
+Références : `#/aujourdhui` ; règles métier (séances du jour, semaine) ; `GET /api/today`.
 
-### US-06 · Lire la fiche de cours
+### US-06 · Lire la fiche de cours ✅
+
+Livrée le 24/11/2026. Le rappel « À retenir » (avant de refaire une feuille ou de réviser) montre pour l'instant toute la fiche : le filtrage sur les encadrés `retenir` viendra avec US-15.
 
 **En tant qu'**élève qui commence un chapitre, **je veux** lire la fiche de cours, **afin d'**avoir la notion en tête avant les exercices.
 
 - La séance est un tunnel : les étapes en haut (Fiche de cours, Feuille, Résultat, Corrigé, Bilan) et « Quitter, je reprendrai plus tard ». Pas d'onglets.
-- La fiche sur papier clair, avec ses encadrés en couleur. « Pas de chrono : prends le temps qu'il te faut. »
+- La fiche sur papier clair, avec ses encadrés en couleur.
 - « J'ai lu, à la feuille ».
 
-Références : `#/seance/cours` ; `study_sessions` (`step`, `lesson_read_at`).
+Références : `#/seance/cours` ; `study_sessions` (`step`, `lesson_read_at`) ; `POST /api/study-sessions`, `GET /api/study-sessions/current`, `POST /api/study-sessions/:id/lesson-read`.
 
-### US-07 · Remplir ma feuille à l'écran
+### US-07 · Remplir ma feuille à l'écran ✅
+
+Livrée le 24/11/2026. Les questions sont repérées par exercice et par rang du champ dans l'exercice (`M01-f1-ex2-c`), comme dans la maquette, en attendant la spec du format des réponses attendues. « Valider ma feuille » enregistre l'essai et passe au résultat ; la correction viendra avec US-08.
 
 **En tant qu'**élève, **je veux** répondre aux exercices directement à l'écran, **afin de** ne pas avoir à imprimer ni à me corriger moi-même.
 
@@ -104,9 +118,11 @@ Références : `#/seance/cours` ; `study_sessions` (`step`, `lesson_read_at`).
 Critères :
 - La réponse attendue n'est jamais envoyée au navigateur.
 
-Références : `#/seance/feuille` ; `attempts`, `answers`.
+Références : `#/seance/feuille` ; `attempts`, `answers` ; `PUT /api/study-sessions/:id/answers/:ref`, `POST /api/study-sessions/:id/submit`.
 
-### US-08 · Savoir tout de suite ce qui est juste
+### US-08 · Savoir tout de suite ce qui est juste ✅
+
+Livrée le 26/11/2026. Les réponses attendues s'écrivent dans la marque du champ (`[...=17]`, `☑`, voir les consignes de rédaction) ; seul M01 les a pour l'instant : une feuille sans réponses attendues n'est pas notée et renvoie au corrigé. Les zones de calcul et de rédaction sont hors note jusqu'à la correction par l'IA (US-22). Les indices sont génériques, par type de question.
 
 **En tant qu'**élève, **je veux** voir ma feuille corrigée dès que je la valide, **afin de** savoir où j'en suis sans attendre personne.
 
@@ -121,7 +137,9 @@ Critères :
 
 Références : `#/seance/resultat` ; `attempts` (`score`, `passed`), `answers` (`correct`, `graded_by`).
 
-### US-09 · Reprendre les questions à revoir
+### US-09 · Reprendre les questions à revoir ✅
+
+Livrée le 26/11/2026.
 
 **En tant qu'**élève qui n'a pas atteint 80 %, **je veux** refaire seulement les questions à revoir, **afin de** réussir sans tout recommencer.
 
@@ -133,7 +151,9 @@ Critères :
 
 Références : `#/seance/feuille` (essai 2 ou 3).
 
-### US-10 · Lire le corrigé
+### US-10 · Lire le corrigé ✅
+
+Livrée le 26/11/2026.
 
 **En tant qu'**élève qui a réussi, ou qui a fait ses trois essais, **je veux** lire le corrigé, **afin de** comprendre les bonnes réponses.
 
@@ -143,66 +163,75 @@ Références : `#/seance/feuille` (essai 2 ou 3).
 Critères :
 - Le corrigé n'est jamais envoyé avant la réussite ou la fin du 3e essai : demander l'URL avant l'heure renvoie une erreur 403.
 
-Références : `#/seance/corrige`.
+Références : `#/seance/corrige` ; `GET /api/study-sessions/:id/answer-key` (403 avant l'heure).
 
-### US-11 · Voir ma barre avancer et gagner ma première étoile
+### US-11 · Gagner ma première étoile ✅
+
+Livrée le 26/11/2026. Une feuille non notée, faute de réponses attendues, compte comme réussie (décision du 26/11/2026). Faire une autre séance après les deux du jour viendra avec US-19 ; la récompense des parents atteinte au bilan, avec US-29.
 
 **En tant qu'**élève qui termine sa séance, **je veux** voir ce qu'elle m'a rapporté, **afin de** sentir que l'effort compte.
 
-- **La barre avance d'une séance**, toujours, même quand la feuille n'est pas réussie : « 1 séance sur 3 », « Encore 2 séances pour franchir le palier 1 ».
-- « Nouvelle étoile ! » (l'étoile s'anime), ou « Séance terminée » et « l'étoile t'attend » quand la feuille n'est pas réussie.
-- « Ta série : 1 jour de séance d'affilée. »
+- « Feuille réussie : 1re étoile » (l'étoile s'anime), ou « Séance terminée » et « l'étoile t'attend » quand la feuille n'est pas réussie.
+- La semaine : « Cette semaine : 1 séance sur 10 ». La séance compte, réussie ou non.
+- « Ta série : 1 jour de révision d'affilée. »
 - La prochaine étape du chapitre : « Feuille 2, dans 2 jours. »
-- Après la 1re séance du jour : « Voir ma deuxième séance ». Après la 2e : « Retour à l'accueil », « Tes deux séances sont faites », et la possibilité d'en faire une autre.
+- Après la 1re séance du jour : « Voir ma deuxième séance ». Après la 2e : « Retour à l'accueil », « Tu peux t'arrêter là », et la possibilité d'en faire une autre.
 
 Critères :
-- Une séance terminée sans réussite compte quand même pour la série et pour la barre.
-- Les étoiles, les paliers et la prochaine étape du chapitre suivent les règles métier.
+- Une séance terminée sans réussite compte quand même pour la semaine et pour la série.
+- Les étoiles et la prochaine étape du chapitre suivent les règles métier.
 
-Références : `#/seance/bilan` ; `study_sessions` (`finished_at`, `day`), `chapter_progress`.
+Références : `#/seance/bilan` ; `study_sessions` (`finished_at`, `day`), `chapter_progress` ; `POST /api/study-sessions/:id/finish`, `GET /api/study-sessions/:id`.
 
 ## L'élève revient
 
-### US-12 · Quitter et reprendre une séance
+### US-12 · Quitter et reprendre une séance ✅
+
+Livrée le 27/11/2026. La confirmation s'affiche quand on lance une séance alors qu'une autre est en cours (ailleurs, ou depuis les écrans de US-17 et US-19) ; confirmer arrête l'autre (`abandoned_at`).
 
 **En tant qu'**élève, **je veux** pouvoir m'arrêter au milieu d'une séance et la reprendre plus tard, **afin de** ne rien perdre.
 
 - « Quitter, je reprendrai plus tard » ramène à « Aujourd'hui », qui propose « Reprendre la séance » à l'étape où j'étais, avec mes réponses.
 - Une seule séance en cours : en lancer une autre demande de confirmer (« l'autre s'arrête : rien n'est perdu, le chapitre reviendra »).
-- Une séance abandonnée ne fait pas avancer la barre.
+- Une séance abandonnée ne compte pas dans la semaine.
 
-Références : `study_sessions` (`step`, `abandoned_at`, `ongoing`).
+Références : `study_sessions` (`step`, `abandoned_at`, `ongoing`) ; `POST /api/study-sessions` (`replace`).
 
-### US-13 · Garder ma série, avec des nitros
+### US-13 · Garder ma série ✅
 
-**En tant qu'**élève qui revient d'un jour à l'autre, **je veux** voir combien de jours j'ai enchaînés, avec des nitros pour les jours sans, **afin de** garder le rythme sans pression.
+Livrée le 27/11/2026. Les règles reprennent celles de la maquette (`api/app/features/today/today.rules.ts`, avec leurs exemples en tests) en attendant la spec des règles métier.
 
-- Un jour compte dès que la première séance du jour est terminée ; la deuxième fait avancer la barre, pas la série. Seuls les jours de séance comptent ; les jours de repos ne cassent rien.
-- Un jour de séance manqué utilise un nitro, 2 par semaine, toujours. Sans nitro, la série repart de zéro.
-- Le lendemain d'un nitro : « Pas de séance hier ? Un nitro t'a fait rattraper : ta série continue. »
-- Affichée dans l'en-tête (la flamme et le nombre de jours, l'éclair et les nitros restants), sur « Aujourd'hui » (le chiffre, la semaine jour par jour, les nitros restants) et dans le bilan.
+**En tant qu'**élève qui revient d'un jour à l'autre, **je veux** voir combien de jours j'ai enchaînés, sans tout perdre pour un jour sans, **afin de** garder le rythme sans pression.
+
+- Un jour compte dès que la première séance du jour est terminée ; la deuxième compte dans la semaine, pas dans la série. Seuls les jours de révision comptent ; les jours de repos ne cassent rien.
+- On peut manquer 2 jours prévus par semaine sans casser la série, toujours. Au troisième, elle repart de zéro.
+- La phrase le dit, sans nom ni icône : « Tu peux encore manquer un jour cette semaine sans la casser. » Le lendemain d'un jour manqué : « Pas de séance hier : ta série continue. »
+- Affichée dans l'en-tête (une coche et le nombre de jours), sur « Aujourd'hui » (le chiffre, la semaine jour par jour) et dans le bilan.
 
 Critères :
 - Les exemples chiffrés de la spec des règles métier passent tous.
-- Dans les textes du site, « des nitros » ; « Nitroz » n'est que le nom du site.
 
 Références : calculée depuis `study_sessions.day` et `study_schedules`.
 
-### US-14 · Franchir un palier et gagner sa récompense
+### US-14 · Voir ma semaine ✅
 
-**En tant qu'**élève qui enchaîne les séances, **je veux** franchir des paliers et gagner quelque chose à chacun, **afin d'**avoir une prochaine marche toujours proche.
+Livrée le 27/11/2026.
 
-- Trois séances font un palier. Le bilan de la séance qui le franchit l'annonce, avec sa récompense, et la barre repart de zéro pour le palier suivant.
-- Un palier ordinaire donne, à tour de rôle, un badge, un cadre d'avatar ou une couleur. La récompense rejoint « Ma collection ».
-- Les paliers ne s'arrêtent pas : pas de saison, pas de date de fin.
+**En tant qu'**élève, **je veux** voir combien de séances j'ai faites cette semaine, **afin de** savoir si je tiens le rythme, sans voir toute l'année.
+
+- « Cette semaine : 6 séances sur 10 », et une barre avec une case par séance prévue : deux par jour de révision. Elle repart de zéro le lundi.
+- Sur « Aujourd'hui » et dans le bilan.
+- Une séance de plus que prévu remplit la barre et le compte le dit (« 11 séances sur 10 »).
 
 Critères :
-- Un palier franchi reste franchi, une récompense gagnée reste gagnée.
-- La récompense d'un palier déjà franchi ne change jamais.
+- Le nombre de séances prévues suit les jours de révision de la semaine en cours.
+- Pas de palier, de badge ni de niveau : on compte en séances.
 
-Références : `#/seance/bilan`, `#/aujourdhui` ; règles métier (paliers), `users.avatar_frame`.
+Références : `#/aujourdhui`, `#/seance/bilan` ; calculée depuis `study_sessions` et `study_schedules`.
 
-### US-15 · Refaire une feuille, faire la feuille 2, réviser
+### US-15 · Refaire une feuille, faire la feuille 2, réviser ✅
+
+Livrée le 27/11/2026. Les règles reprennent celles de la maquette (`api/app/features/study-sessions/progress.rules.ts`, `api/app/features/today/today.rules.ts`), en attendant la spec des règles métier.
 
 **En tant qu'**élève qui revient sur un chapitre, **je veux** que les séances du jour me proposent la bonne étape au bon moment, **afin de** retenir le chapitre jusqu'à l'examen.
 
@@ -214,23 +243,26 @@ Références : `#/seance/bilan`, `#/aujourdhui` ; règles métier (paliers), `us
 Critères :
 - Les exemples chiffrés de la spec des règles métier passent tous.
 
-Références : `#/seance/rappel` ; `chapter_progress` (`next_kind`, `due_on`).
+Références : `#/seance/rappel` ; `chapter_progress` (`next_kind`, `due_on`) ; `reminderHtml` dans `GET /api/study-sessions/current`.
 
-### US-16 · Voir ma collection
+### US-16 · Voir mes chapitres ✅
 
-**En tant qu'**élève, **je veux** voir ce que j'ai gagné, **afin d'**avoir envie de continuer, sans voir tout ce qui me reste.
+Livrée le 27/11/2026. « Commencer un autre chapitre » mène au choix de la matière, qui vient avec US-19.
 
-- Une carte par chapitre commencé : bronze (1 étoile), argent (2), or (3), ou « en cours ». Le code, le titre, les étoiles.
-- Mes récompenses : les badges, cadres, couleurs et coffres ouverts, avec leur palier.
+**En tant qu'**élève, **je veux** retrouver les chapitres que j'ai commencés, **afin de** voir mes étoiles et ce qui revient bientôt, sans voir tout ce qui me reste.
+
+- Les chapitres commencés : le code, le titre, les étoiles, la prochaine étape (« Feuille 2, dans 2 jours », « Maîtrisé »).
 - « Commencer un autre chapitre » mène au choix de la matière.
 - Rien sur les chapitres pas encore commencés.
 
 Critères :
-- Une collection vide invite à la séance du jour.
+- Une liste vide invite aux séances du jour.
 
-Références : `#/collection` ; `chapter_progress`, `chests`.
+Références : `#/chapitres` ; `chapter_progress` ; `GET /api/chapters`.
 
-### US-17 · Ouvrir un chapitre et le travailler quand je veux
+### US-17 · Ouvrir un chapitre et le travailler quand je veux ✅
+
+Livrée le 27/11/2026.
 
 **En tant qu'**élève, **je veux** voir où j'en suis sur un chapitre et le lancer moi-même, **afin de** choisir ce que je travaille.
 
@@ -239,9 +271,11 @@ Références : `#/collection` ; `chapter_progress`, `chests`.
 - Les PDF à imprimer : fiche de cours et feuilles (pas le corrigé).
 - « Travailler ce chapitre » lance la séance qui correspond à son étape. Un chapitre maîtrisé propose de relire le cours.
 
-Références : `#/chapitre/:code` ; `study_sessions` (`origin = chosen`).
+Références : `#/chapitre/:code` ; `study_sessions` (`origin = chosen`) ; `GET /api/chapters/:code`, `GET /api/tracks/:track/chapters/:code/pdf/:name`.
 
 ### US-18 · Relire un cours hors séance
+
+En cours le 27/11/2026 : la fiche, « Travailler ce chapitre » et le PDF sont faits (`#/chapitre/:code/cours`). Restent les explications « 5 ans », avec US-20.
 
 **En tant qu'**élève, **je veux** relire une fiche de cours quand je veux, **afin de** réviser sans lancer de séance.
 
@@ -254,7 +288,7 @@ Références : `#/chapitre/:code/cours`.
 **En tant qu'**élève qui se sent en retard dans une matière, **je veux** prendre une autre matière que celle proposée, **afin de** rattraper ce retard.
 
 - « Plutôt une autre matière ? » sous la séance du jour.
-- La liste des matières, avec le nombre de cartes dans ma collection et l'indication « proposée aujourd'hui ».
+- La liste des matières, avec le nombre de chapitres commencés et l'indication « proposée aujourd'hui ».
 - En choisir une : le prochain chapitre de cette matière (ce qui est dû d'abord, sinon le suivant dans l'ordre), avec « Lancer la séance ».
 - Les autres chapitres de la matière sont repliés sous « Un autre chapitre de… » : rien n'est verrouillé, mais la liste ne s'affiche que si on la demande.
 
@@ -292,7 +326,9 @@ Références : `confusions`.
 
 Références : `answers` (`graded_by = ai`, `ai_feedback`).
 
-### US-23 · Me reconnecter
+### US-23 · Me reconnecter ✅
+
+Livrée le 24/11/2026.
 
 **En tant qu'**élève (ou parent, ou proche) sur un nouvel appareil, **je veux** me reconnecter avec mon adresse e-mail, **afin de** retrouver mon espace.
 
@@ -304,20 +340,20 @@ Références : `answers` (`graded_by = ai`, `ai_feedback`).
 Critères :
 - Une adresse inconnue reçoit la même réponse qu'une adresse connue : on ne révèle pas qui a un compte.
 
-Références : `#/connexion`, `#/connexion/lien/:jeton`.
+Références : `#/connexion`, `#/connexion/lien/:jeton` ; `POST /api/accounts/login-links`.
 
 ### US-24 · Mes réglages et mon compte
 
-**En tant qu'**élève, **je veux** modifier mon prénom, mon avatar et son cadre, mes jours de séance, les sons et les animations, **afin d'**adapter le site à moi.
+**En tant qu'**élève, **je veux** modifier mon prénom, mon avatar, mes jours de révision, les sons et les animations, **afin d'**adapter le site à moi.
 
-- Réglages : prénom, avatar, cadre d'avatar (parmi ceux gagnés ; « Tu gagnes ton premier cadre au palier 2 » tant qu'il n'y en a pas), jours de séance (pris en compte à partir du jour même), sons, animations réduites. « Enregistrer ».
+- Réglages : prénom, avatar, jours de révision (pris en compte à partir du jour même), sons, animations réduites. « Enregistrer ».
 - Compte (pour tous les rôles) : changer d'adresse (un lien de confirmation part vers la nouvelle), se déconnecter, supprimer son compte (avec confirmation, et ce qui sera effacé).
 
 Critères :
-- Supprimer un compte élève efface toutes ses données, coffres compris.
+- Supprimer un compte élève efface toutes ses données, récompenses comprises.
 - Changer ses jours ne modifie pas la série passée.
 
-Références : `#/reglages`, `#/compte` ; `users` (`avatar`, `avatar_frame`), `study_schedules`.
+Références : `#/reglages`, `#/compte` ; `users` (`avatar`), `study_schedules`.
 
 ## La famille suit
 
@@ -325,7 +361,7 @@ Références : `#/reglages`, `#/compte` ; `users` (`avatar`, `avatar_frame`), `s
 
 **En tant que** parent dont l'enfant vient de s'inscrire, **je veux** être prévenu et pouvoir donner mon accord, **afin de** savoir ce qu'il utilise.
 
-- L'e-mail « Léo s'est inscrit pour réviser sa 3ème », et une page qui dit ce que je verrai et que je pourrai poser des coffres.
+- L'e-mail « Léo s'est inscrit pour réviser sa 3ème », et une page qui dit ce que je verrai et que je pourrai prévoir une récompense.
 - « Je suis d'accord » enregistre l'accord, crée mon compte parent et me connecte.
 - « Je ne suis pas d'accord : supprimer son compte », avec confirmation.
 - Sans réponse : relances au bout de 3 et 10 jours. Le compte de l'élève reste ouvert.
@@ -340,13 +376,13 @@ Références : `#/invitation/accord` ; `users.parent_consent_at`, `followers.con
 **En tant que** parent, **je veux** voir d'un coup d'œil où en est mon enfant, **afin de** l'accompagner sans être sur son dos.
 
 - Par élève suivi :
-  - les séances de la semaine (et combien étaient prévues : deux par jour de séance), le palier en cours et ses séances sur 3, les étoiles, la série et les nitros, la semaine jour par jour ;
-  - le prochain coffre et son contenu, ou les coffres ouverts à donner ;
+  - la semaine (« 6 séances sur 10 ») et sa barre, les séances depuis l'inscription, les étoiles, la série et les jours qu'il peut encore manquer, la semaine jour par jour ;
+  - la récompense à venir et dans combien de séances, ou celles atteintes, à donner ;
   - « Où ça bloque » : les chapitres avec 3 essais sans réussite ;
   - « Pas compris » : les points signalés, avec le chapitre, l'encadré, la date et « Marquer comme vu » ;
   - les dernières séances.
 
-Références : `#/famille` ; `confusions` (`seen_by_parent_at`), `chests`.
+Références : `#/famille` ; `confusions` (`seen_by_parent_at`), `rewards`.
 
 ### US-27 · Suivre la trajectoire jusqu'au brevet
 
@@ -363,42 +399,40 @@ Critères :
 
 Références : `#/famille` ; calculée depuis `study_sessions`, `study_schedules` et la date de l'examen du parcours.
 
-### US-28 · Poser un coffre sur un palier
+### US-28 · Prévoir une récompense
 
-**En tant que** parent, **je veux** cacher une vraie récompense sur un palier à venir, **afin de** motiver mon enfant avec quelque chose qui compte pour lui.
+**En tant que** parent, **je veux** prévoir une vraie récompense au bout d'un nombre de séances, **afin de** motiver mon enfant avec quelque chose qui compte pour lui.
 
-- La barre de progression de l'élève, les coffres à venir (« Palier 9, dans 12 séances ») et ceux ouverts.
-- « Poser un coffre » : un libellé libre (60 caractères), des idées toutes prêtes (choisir le film du soir, 30 min d'écran en plus, choisir le repas, une sortie au choix) et le palier.
-- Un coffre à venir peut être retiré.
-
-Critères :
-- Un coffre se pose au moins deux paliers après le palier en cours, un seul par palier.
-- Le libellé n'est jamais envoyé au navigateur de l'élève avant l'ouverture du coffre.
-- Seul un parent pose des coffres ; un proche ne les voit pas.
-
-Références : `#/famille/coffres` ; `chests`.
-
-### US-29 · Ouvrir un coffre
-
-**En tant qu'**élève, **je veux** voir quand le prochain coffre arrive et découvrir ce qu'ils contiennent quand je les atteins, **afin d'**avoir une vraie surprise au bout de l'effort.
-
-- Sur « Aujourd'hui » : « Prochain coffre : palier 3. Encore 2 séances. Ce qu'il contient est une surprise. » Quand le palier en cours porte un coffre, la barre le dit : « Au palier 3 : un coffre ».
-- Au bilan de la séance qui franchit son palier : « Coffre ouvert ! », la récompense révélée, « Tes parents sont prévenus. »
-- Le coffre ouvert rejoint ma collection.
+- « Les récompenses de Léo » : celles à venir (« Choisir le film du soir, dans 7 séances ») et celles atteintes.
+- « Prévoir une récompense » : un libellé libre (60 caractères), des idées toutes prêtes (choisir le film du soir, 30 min d'écran en plus, choisir le repas, une sortie au choix) et « Dans combien de séances ? » (5, 10, 15, 20, 30 ou 40, avec le nombre de jours de révision que ça fait).
+- Une récompense à venir peut être retirée.
 
 Critères :
-- Le coffre s'ouvre une seule fois, au premier bilan qui franchit son palier.
+- Seul un parent prévoit des récompenses ; un proche ne les voit pas.
 
-Références : `#/seance/bilan`, `#/collection` ; `chests` (`opened_at`).
+Références : `#/famille/recompenses` ; `rewards`.
 
-### US-30 · Donner la récompense d'un coffre ouvert
+### US-29 · Voir la récompense arriver et l'atteindre
 
-**En tant que** parent, **je veux** être prévenu quand un coffre s'ouvre et noter que j'ai donné la récompense, **afin de** tenir parole.
+**En tant qu'**élève, **je veux** voir la récompense prévue par mes parents et combien de séances il me reste, **afin d'**avoir un but concret.
 
-- Un e-mail : « Léo a ouvert un coffre : choisir le film du soir. »
-- Sur « Famille » et dans l'onglet « Coffres » (avec un compteur), les coffres ouverts à donner. « Marquer comme donnée ».
+- Sur « Aujourd'hui » : « Choisir le film du soir. Une récompense de tes parents, dans 7 séances. » Elle dit ce qu'elle est : pas de surprise cachée.
+- Au bilan de la séance qui l'atteint, en or : « Récompense de tes parents : choisir le film du soir. Ils sont prévenus. »
+- Sans récompense prévue, rien ne s'affiche.
 
-Références : `#/famille/coffres` ; `chests` (`given_at`).
+Critères :
+- Une récompense est atteinte une seule fois, au bilan de la séance qui atteint son nombre.
+
+Références : `#/aujourdhui`, `#/seance/bilan` ; `rewards` (`reached_at`).
+
+### US-30 · Donner une récompense atteinte
+
+**En tant que** parent, **je veux** être prévenu quand mon enfant atteint une récompense et noter que je l'ai donnée, **afin de** tenir parole.
+
+- Un e-mail : « Léo a atteint sa récompense : choisir le film du soir. »
+- Sur « Famille » et dans l'onglet « Récompenses » (avec un compteur), les récompenses atteintes à donner. « Marquer comme donnée ».
+
+Références : `#/famille/recompenses` ; `rewards` (`given_at`).
 
 ### US-31 · Voir le détail des essais
 
@@ -435,7 +469,7 @@ Références : `#/invitation/:jeton`.
 
 **En tant que** proche (grand-parent, tuteur), **je veux** voir la série et les progrès de l'élève, **afin de** l'encourager.
 
-- La série, le palier en cours, les étoiles, les séances de la semaine. Jamais les réponses, jamais les coffres.
+- La série, les étoiles, les séances de la semaine. Jamais les réponses, jamais les récompenses.
 
 Références : `#/suivi/:eleve`.
 
@@ -448,7 +482,7 @@ Références : `#/suivi/:eleve`.
 - Mentions légales.
 - « Tes données » : ce qu'on garde, qui le voit, la correction par IA, l'accord du parent, la durée de conservation, les droits.
 - Page introuvable, avec un retour à l'accueil.
-- À compléter : éditeur, hébergeur, service d'IA, durée de conservation.
+- Fixés : correction par un modèle Mistral hébergé chez OVH, suppression après 6 mois sans connexion, contact : contact@nitroz.fr, hébergement chez Hetzner, en Allemagne. À compléter : éditeur, directeur de la publication.
 
 Références : `#/mentions-legales`, `#/confidentialite`.
 
@@ -457,13 +491,13 @@ Références : `#/mentions-legales`, `#/confidentialite`.
 Une US n'est terminée que si elle respecte aussi ces règles :
 
 - **Le ton** : on tutoie l'élève, on décrit sans juger (« à revoir », jamais « faux »), aucune pression (pas de chrono, pas de compte à rebours, pas de date de fin).
-- **Sobre** : une barre de progression, pas de piste ni de cartes de jeu.
-- **Une seule action principale par écran**, en violet. L'or est réservé à ce qui est gagné : étoiles, coffres, cartes en or.
+- **Sobre, sans habillage de jeu** : on compte en séances et en étoiles. Pas de palier, de badge, de cadre, de coffre ni de niveau.
+- **Une seule action principale par écran**, en violet. L'or est réservé à ce qui est gagné : les étoiles, la récompense des parents atteinte.
 - **La prochaine marche, pas tout l'escalier** : l'élève ne voit jamais le programme de l'année ni ce qui lui reste. La vue d'ensemble est pour le parent.
 - **Le code devant le titre** partout où un chapitre est nommé : « M05 · Calcul littéral… ».
 - **Mobile** : tout fonctionne à 390 px de large, sans défilement horizontal de la page.
 - **Accessibilité** : navigation au clavier, focus visible, cibles de 44 px au moins, animations coupées si l'appareil ou le réglage le demande.
-- **Les réponses attendues, les consignes de correction, le corrigé et le contenu des coffres** ne partent jamais vers le navigateur de l'élève avant l'heure.
+- **Les réponses attendues, les consignes de correction et le corrigé** ne partent jamais vers le navigateur de l'élève avant l'heure.
 - **Les e-mails** sont courts, disent ce qui se passe et ce qu'il faut faire.
 
 ## Tâches techniques
@@ -475,10 +509,10 @@ Elles ne sont pas des US : elles servent les US citées et se planifient avec la
 | Lire les fiches Markdown à la demande, les transformer et les garder en cache (catalogue, cours, feuilles, corrigés, questions, explications) | US-01, US-05 à US-10 |
 | Test qui vérifie toutes les fiches en CI (champ sans réponse attendue, identifiant en double, chapitre hors liste, Markdown invalide) | US-07, US-08 |
 | Calcul de la progression d'un chapitre (étoiles, prochaine étape) et des deux séances du jour, selon la spec des règles métier | US-05, US-11, US-15 |
-| Calcul des paliers : séances terminées, palier en cours, récompense de chaque palier, ouverture des coffres | US-05, US-11, US-14, US-29 |
-| Calcul de la série et des nitros | US-11, US-13, US-26 |
+| Calcul de la semaine (séances faites et prévues) et des récompenses atteintes | US-05, US-11, US-14, US-29 |
+| Calcul de la série et des jours qu'on peut manquer | US-11, US-13, US-26 |
 | Calcul de la trajectoire : réel, cible, projection | US-27 |
-| Envoi des e-mails (lien de connexion, accord du parent, relances, invitations, coffre ouvert, changement d'adresse) | US-02, US-03, US-23, US-25, US-30, US-32 |
+| Envoi des e-mails (lien de connexion, accord du parent, relances, invitations, récompense atteinte, changement d'adresse) | US-02, US-03, US-23, US-25, US-30, US-32 |
 | Appel à l'IA pour corriger les rédactions | US-22 |
 | Purges planifiées : liens expirés, comptes inactifs (avec e-mail d'avertissement) | US-03, US-35 |
 
@@ -488,16 +522,14 @@ Elles ne sont pas des US : elles servent les US citées et se planifient avec la
 
 | Chantier | Nécessaire pour |
 |---|---|
-| **Spec du format des réponses attendues** : syntaxe dans la feuille, règles de comparaison, rédactions (consigne pour l'IA), indices, identifiants stables des questions et des encadrés | US-07, US-08 |
-| **Spec des règles métier**, avec exemples chiffrés : étoiles, séances du jour, paliers et récompenses, série et nitros, trajectoire et sa cible | US-05, US-11, US-13 à US-15, US-27 |
+| **Spec du format des réponses attendues** : la syntaxe dans la feuille et les règles de comparaison sont fixées (consignes de rédaction, 26/11/2026). Reste : rédactions (consigne pour l'IA), indices propres à une question, identifiants stables des questions et des encadrés, Les **expressions en maths** sont fixées le 27/11/2026 (consignes de rédaction, « Les expressions ») : `[...=$x^2+7x+12$]`, même écriture à l'ordre près ; `[...~$…$]`, toute écriture égale. La maquette essaie le clavier de maths sur M05 | US-07, US-08, US-22 |
+| **Spec des règles métier**, avec exemples chiffrés : étoiles, séances du jour, semaine, récompenses, série, trajectoire et sa cible | US-05, US-11, US-13 à US-15, US-27 |
 | **Trancher la cible de la saison pilote** : 136 chapitres à trois séances font 408 séances ; à deux séances par jour, 5 jours par semaine, on en fait environ 300 d'ici le brevet | US-27 |
-| **Trancher la taille d'un palier** : trois séances, c'est une centaine de paliers et de récompenses dans l'année | US-14 |
-| **Les récompenses du site** : les badges, cadres d'avatar et couleurs, leurs noms et leurs visuels, en assez grand nombre pour ne pas tourner en rond | US-14 |
-| Écrire les réponses attendues des 28 chapitres existants (56 feuilles) | US-08 |
+| Écrire les réponses attendues des chapitres écrits, au format des [consignes de rédaction](../../chapitres/README.md) (`[...=17]`, `☑`) : M01 est fait, il reste 44 chapitres (88 feuilles) | US-08 |
 | Reprendre les feuilles pour l'écran : consignes impossibles à l'écran (12 feuilles), un exemple par exercice (55 feuilles), consignes de forme sur le bon exercice (P02) | US-07 |
 | Écrire les explications « 5 ans » des encadrés, en commençant par les maths et le français | US-20 |
 | Écrire les 108 chapitres restants : maths 17, français 20, histoire 11, géographie 7, EMC 5, physique-chimie 16, SVT 17, technologie 15 | US-05, US-27 |
 
 ## Hors backlog pour l'instant
 
-Classé « plus tard » dans le plan : badges « boss », nitro boost, squad et salle d'étude, échauffement et homophones, contestations, rythme réglé par le parent, déconnexion de tous les appareils.
+Classé « plus tard » dans le plan : sujet de fin de matière, squad et salle d'étude, échauffement et homophones, contestations, rythme réglé par le parent, déconnexion de tous les appareils.

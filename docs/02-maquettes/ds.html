@@ -46,16 +46,15 @@
 .tok > div { display: flex; flex-direction: column; gap: 8px; font-size: var(--t-xs); }
 .tok .box-r { height: 60px; background: var(--card-2); border: 1px solid var(--line); }
 .fiche-demo { max-width: 720px; }
-.saison-demo { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-.saison-demo .stack { gap: 12px; }
-.bar-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 14px 18px; border-radius: var(--r-l); background: var(--fill-1); }
+.jour-demo { display: grid; gap: 14px; }
+.jour-demo + h4 { margin-top: 22px; }
 @media (max-width: 860px) {
   .doc { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .toc { position: static; flex-direction: row; flex-wrap: wrap; }
   .spec { grid-template-columns: minmax(0, 1fr); }
   .scale > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .mrow { grid-template-columns: 110px repeat(3, minmax(0, 1fr)); }
-  .saison-demo { grid-template-columns: minmax(0, 1fr); }
+  .jour { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 </head>
@@ -67,7 +66,7 @@
   <a href="#texte">Typographie</a>
   <a href="#formes">Formes</a>
   <a href="#actions">Boutons</a>
-  <a href="#saison">Saison</a>
+  <a href="#aujourdhui">Aujourd’hui</a>
   <a href="#progression">Progression</a>
   <a href="#seance">Séance</a>
   <a href="#saisie">Saisie</a>
@@ -78,15 +77,15 @@
 
 <main>
 <section id="principes">
-  <p class="date">Design system, version du 23 novembre 2026</p>
+  <p class="date">Design system, version du 24 novembre 2026</p>
   <h1 class="h1">Nitroz</h1>
-  <p class="lead">Les révisions se jouent comme une saison : des paliers courts à franchir, un défi par jour, de vraies récompenses en route. Le style « Passe de saison », dans sa version sobre, a été choisi par l’élève le 17 novembre ; le nom Nitroz, le 23. Les valeurs vivent dans <code>front/src/tokens.css</code>, seule source : <code>ds.css</code> l’importe pour la maquette, et le <code>@theme</code> de <code>front/src/index.css</code> en fait les classes Tailwind (<code>bg-night</code>, <code>text-gold</code>, <code>text-m</code>, <code>rounded-l</code>…).</p>
+  <p class="lead">Deux séances par jour, une barre pour la semaine, trois étoiles par chapitre. Le style vient de « Passe de saison », choisi par l’élève le 17 novembre, dans une version sobre : pas de piste, pas de niveau, pas de palier, pas de badge à gagner. Le nom Nitroz date du 23. Les valeurs vivent dans <code>front/src/tokens.css</code>, seule source : <code>ds.css</code> l’importe pour la maquette, et le <code>@theme</code> de <code>front/src/index.css</code> en fait les classes Tailwind (<code>bg-night</code>, <code>text-gold</code>, <code>text-m</code>, <code>rounded-l</code>…).</p>
   <h3>Six règles</h3>
   <div class="rules">
-    <div class="card"><b>Une seule chose à faire</b><p>Chaque écran a un seul bouton violet et un seul bloc principal, le défi du jour. Ce qui ne sert pas maintenant est ailleurs.</p></div>
-    <div class="card"><b>Jamais de chrono</b><p>Pas de minuteur ni de compte à rebours, même pour la fin d’une saison. On indique une durée « environ », jamais une limite.</p></div>
-    <div class="card"><b>Montrer la prochaine marche</b><p>La saison montre le palier en cours et les suivants, pas toute l’année. La vue d’ensemble est pour les parents.</p></div>
-    <div class="card"><b>On ne perd jamais rien</b><p>Une feuille ratée revient plus tard, l’étoile attend. Pas de rouge, pas de points ni de niveau retirés.</p></div>
+    <div class="card"><b>Une seule chose à faire</b><p>Chaque écran a un seul bouton violet et un seul bloc principal, la séance à faire. Ce qui ne sert pas maintenant est ailleurs.</p></div>
+    <div class="card"><b>Jamais de chrono</b><p>Pas de minuteur ni de compte à rebours, pas de date de fin. On indique une durée « environ », jamais une limite. Et on ne le dit pas à l’élève : « pas de chrono » laisserait croire qu’il y en a ailleurs.</p></div>
+    <div class="card"><b>Montrer la prochaine marche</b><p>L’élève voit sa semaine et ses deux séances du jour, pas toute l’année. La vue d’ensemble est pour les parents.</p></div>
+    <div class="card"><b>On ne perd jamais rien</b><p>Une feuille ratée revient plus tard, l’étoile attend. Pas de rouge, rien ne se retire.</p></div>
     <div class="card"><b>Lire sans effort</b><p>Atkinson Hyperlegible en 17 px pour tout ce qui se lit. Le 15 px est réservé aux étiquettes de quelques mots.</p></div>
     <div class="card"><b>De l’élan, pas de la vitesse</b><p>Nitroz donne de l’élan quand on réussit, il ne presse jamais. Une animation répond à une action ou à une réussite, une seule fois ; rien ne tourne ni ne clignote en continu.</p></div>
   </div>
@@ -94,14 +93,14 @@
 
 <section id="couleurs">
   <h2>Couleurs</h2>
-  <p class="lead">Le fond est un bleu nuit. Le violet veut dire agir et avancer : le bouton principal, les barres, le palier en cours, le focus clavier. L’or veut dire gagné : les ★ et les paliers de vraies récompenses, rien d’autre. La carte du défi du jour est blanche : c’est elle qu’on voit en premier. Les fiches gardent le papier clair et les couleurs des PDF.</p>
+  <p class="lead">Le fond est un bleu nuit. Le violet veut dire agir et avancer : le bouton principal, la barre, la série, le focus clavier. L’or veut dire gagné : les ★ et la récompense des parents quand elle est atteinte, rien d’autre. La carte de la séance à faire est blanche : c’est elle qu’on voit en premier. Les fiches gardent le papier clair et les couleurs des PDF.</p>
   <h3>Fond et texte</h3>
   <div class="grid" id="sw-base"></div>
   <h3>Violet : agir et avancer</h3>
   <div class="grid" id="sw-violet"></div>
   <h3>Or : ce qui est gagné</h3>
   <div class="grid" id="sw-or"></div>
-  <h3>Carte du défi</h3>
+  <h3>Carte de la séance</h3>
   <div class="grid" id="sw-quest"></div>
   <h3>Voiles</h3>
   <p class="lead" style="margin-bottom:12px">Quatre niveaux de blanc transparent posés sur le fond, et pas d’autre : deux remplissages, deux traits.</p>
@@ -115,12 +114,12 @@
 
 <section id="texte">
   <h2>Typographie</h2>
-  <p class="lead">Rubik pour les titres, les niveaux et les chiffres de jeu : ronde et solide, celle des jeux mobiles. Atkinson Hyperlegible pour tout ce qui se lit : elle est conçue pour distinguer les lettres qui se ressemblent (I, l, 1). Le logo est en Rubik italique, seul endroit où l’on penche.</p>
+  <p class="lead">Rubik pour les titres et les chiffres : ronde et solide. Atkinson Hyperlegible pour tout ce qui se lit : elle est conçue pour distinguer les lettres qui se ressemblent (I, l, 1). Le logo est en Rubik italique, seul endroit où l’on penche.</p>
   <div class="scale">
     <div><small>Chiffre clé, Rubik 800<br><code>--t-xxl</code> 44 px</small><span style="font-family:var(--face-head);font-size:var(--t-xxl);font-weight:800;line-height:1">89 %</span></div>
     <div><small>Titre de page, Rubik 800<br><code>--t-xl</code> 34 px</small><span class="h1" style="margin:0">Ta séance du jour</span></div>
     <div><small>Titre, Rubik 800<br><code>--t-l</code> 27 px</small><span style="font-family:var(--face-head);font-size:var(--t-l);font-weight:800">Nouvelle étoile !</span></div>
-    <div><small>Sous-titre, Rubik 700<br><code>--t-m</code> 21 px, plus petit jamais</small><span class="h2" style="margin:0">Saison d’automne</span></div>
+    <div><small>Sous-titre, Rubik 700<br><code>--t-m</code> 21 px, plus petit jamais</small><span class="h2" style="margin:0">Tes séances du jour</span></div>
     <div><small>Texte, Atkinson 400 et 700<br><code>--t-s</code> 17 px</small><span>Deux jours après la feuille 1 : la feuille 2, sans regarder le cours.</span></div>
     <div><small>Étiquette, Atkinson 700<br><code>--t-xs</code> 15 px, quelques mots</small><span class="chip" data-m="maths" style="justify-self:start"><i class="dot"></i>Maths</span></div>
     <div><small>Fiche papier, Atkinson<br><code>--t-paper</code> 18 px, interligne 1,55</small><span>La fiche se lit comme le PDF imprimé.</span></div>
@@ -129,18 +128,18 @@
 
 <section id="formes">
   <h2>Formes</h2>
-  <p class="lead">Tout est arrondi. Plus un élément est grand, plus son arrondi est grand. Les boutons, les onglets et les paliers ont des coins arrondis ; les étiquettes et les jauges sont en pilule.</p>
+  <p class="lead">Tout est arrondi. Plus un élément est grand, plus son arrondi est grand. Les boutons, les onglets et les cartes ont des coins arrondis ; les étiquettes et les jauges sont en pilule.</p>
   <div class="tok">
     <div><span class="box-r" style="border-radius:var(--r-pill)"></span><b>Pilule</b><code>--r-pill</code> étiquettes, jauges</div>
     <div><span class="box-r" style="border-radius:var(--r-l)"></span><b>Grand</b><code>--r-l</code> 22 px, cartes, papier</div>
-    <div><span class="box-r" style="border-radius:var(--r-m)"></span><b>Moyen</b><code>--r-m</code> 14 px, boutons, paliers, encadrés</div>
+    <div><span class="box-r" style="border-radius:var(--r-m)"></span><b>Moyen</b><code>--r-m</code> 14 px, boutons, encadrés</div>
     <div><span class="box-r" style="border-radius:var(--r-s)"></span><b>Petit</b><code>--r-s</code> 8 px, champs, focus</div>
   </div>
   <h3>Cartes</h3>
   <div class="spec">
     <div class="card panel"><h3 class="h2" style="margin:0">Carte</h3><p class="muted">Fond <code>--card</code> uni, bordure <code>--line</code>. Pour les panneaux secondaires : colonne de séance, liste, réglages.</p></div>
-    <div class="mini"><b>Petite carte</b><p>Voile <code>--fill-1</code> et trait <code>--line</code>. Pour une information à côté du défi : série, prochaine récompense.</p></div>
-    <div class="quest"><span class="qtag">Carte du défi</span><p style="margin-bottom:0">Blanche, une seule par écran : ce qu’il faut faire maintenant. Voir la section Saison.</p></div>
+    <div class="mini"><b>Petite carte</b><p>Voile <code>--fill-1</code> et trait <code>--line</code>. Pour une information à côté des séances : la série, une séance faite ou à venir.</p></div>
+    <div class="quest"><span class="stag">Carte de la séance</span><p style="margin-bottom:0">Blanche, une seule par écran : la séance à faire maintenant. Voir la section Aujourd’hui.</p></div>
   </div>
 </section>
 
@@ -149,51 +148,67 @@
   <p class="lead">Le bouton violet dit exactement ce qui va se passer. Un seul par écran. Il a une tranche plus sombre et s’enfonce quand on appuie. Tout ce qui se touche fait au moins 44 px de haut (<code>--hit</code>).</p>
   <div class="spec">
     <div class="card"><h4>Principal</h4><div class="demo-row"><button class="btn big">Lancer ma séance</button><button class="btn">J’ai lu, à la feuille</button></div></div>
-    <div class="card"><h4>Secondaire et lien</h4><div class="demo-row"><button class="btn ghost">Ouvrir le PDF à imprimer</button><a class="lnk" href="#actions">Retour à la saison</a></div></div>
+    <div class="card"><h4>Secondaire et lien</h4><div class="demo-row"><button class="btn ghost">Ouvrir le PDF à imprimer</button><a class="lnk" href="#actions">Retour à aujourd’hui</a></div></div>
     <div class="card"><h4>Désactivé : la feuille n’est pas finie</h4><div class="demo-row"><button class="btn" disabled>Valider ma feuille</button></div></div>
     <div class="card"><h4>Étiquettes de matière</h4><div class="demo-row"><span class="chip" data-m="maths"><i class="dot"></i>Maths</span><span class="chip" data-m="francais"><i class="dot"></i>Français</span><span class="chip" data-m="histoire"><i class="dot"></i>Histoire</span></div></div>
   </div>
 </section>
 
-<section id="saison">
-  <h2>Saison</h2>
-  <p class="lead">La saison découpe l’année en paliers courts. On voit le palier en cours et les suivants, jamais le total de l’année ni la date de fin. Un palier sur trois ou quatre est une vraie récompense, négociée avec les parents. Une récompense se nomme par ce qu’elle est, sans habillage de jeu : pas de coffre, pas de surprise cachée, pas d’adjectif comme « rare », « néon » ou « flamme ».</p>
-  <h3>Niveau et compteurs</h3>
-  <div class="bar-top">
-    <div class="lvl"><span class="lvl-ring" style="--p:.8"><b>7</b></span><span><b>Niveau 7</b><span class="xp"><i style="width:80%"></i></span><small>240 sur 300 XP</small></span></div>
-    <div class="wallet" aria-label="Compteurs">
-      <span title="Jours de série"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 3.6 5 5.2 5 10a5 5 0 0 1-10 0c0-2.6 1.6-3.8 2-5.6 1 .9 1.8 1.8 2.8 2.1C12.4 7.5 11.3 5.6 12 3z"/></svg>9</span>
-      <span title="Étoiles"><svg viewBox="0 0 24 24" fill="var(--gold)" aria-hidden="true"><path d="M12 2.5l2.8 6.1 6.7.7-5 4.5 1.4 6.6L12 17l-5.9 3.4 1.4-6.6-5-4.5 6.7-.7z"/></svg>7</span>
-      <span title="Jokers"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/></svg>2</span>
+<section id="aujourdhui">
+  <h2>Aujourd’hui</h2>
+  <p class="lead">Ce que l’élève voit en ouvrant Nitroz : sa semaine, ses deux séances du jour, sa série, et la récompense que ses parents ont prévue, s’il y en a une. Aucun habillage de jeu : pas de palier, de badge, de cadre ou de coffre. On compte en séances et en étoiles, ce que tout le monde comprend. Une récompense des parents se nomme par ce qu’elle est (« Choisir le film du soir ») et dit dans combien de séances elle arrive.</p>
+  <h3>Compteur</h3>
+  <p class="lead">Dans l’en-tête, un seul compteur : les jours de révision d’affilée, avec une coche.</p>
+  <div class="wallet" aria-label="Compteurs">
+    <span title="Jours de série" aria-label="9 jours de série"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>9</span>
+  </div>
+  <h3>Barre de la semaine</h3>
+  <p class="lead">Une case par séance prévue cette semaine : deux par jour de révision. Elle se remplit à chaque séance terminée, réussie ou non, et repart à zéro le lundi. La phrase donne le compte, en séances. Le nombre de cases se règle avec <code>--n</code>.</p>
+  <div class="objectif" role="group" aria-label="Cette semaine">
+    <div class="objectif-head"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Cette semaine : <b>6 séances sur 10</b></span><small>2 par jour de révision</small></div>
+    <div class="crans" style="--n:10" role="img" aria-label="6 séances faites sur 10"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <h3>Les deux séances du jour</h3>
+  <p class="lead">Les deux séances sont côte à côte, chacune sur sa carte. Celle à faire maintenant est la carte blanche, avec le seul bouton violet. L’autre attend avec un simple contour, sans bouton, ou montre qu’elle est faite avec ses étoiles. Pas de « Séance 1 sur 2 » : on voit les deux cartes. Chaque séance terminée remplit une case de la barre de la semaine.</p>
+  <div class="jour-demo">
+    <h4>En début de journée</h4>
+    <div class="jour">
+      <article class="quest" data-m="maths"><span class="stag">Séance 1</span>
+        <h2><span class="tcode">M02</span> · Puissances</h2>
+        <span class="q-stars" data-n="1" data-goal="2"></span>
+        <p>Feuille 2, sans regarder le cours. Environ 15 min, à ton rythme.</p>
+        <div class="quest-foot"><button class="btn">Lancer la séance</button></div>
+      </article>
+      <div class="mini seance ensuite" data-m="histoire"><span class="stag">Séance 2 · ensuite</span>
+        <b><span class="tcode">H03</span> · La Première Guerre mondiale</b>
+        <p>Fiche de cours, puis feuille 1. Environ 20 min.</p></div>
     </div>
   </div>
-  <h3>Piste de saison</h3>
-  <p class="lead">Le palier en cours a un contour violet. Les paliers de vraies récompenses sont en or. La barre dessous avance avec les XP. Pas de date de fin. Sur petit écran, la piste défile et s’ouvre sur le palier en cours.</p>
-  <div class="season">
-    <div class="season-head"><b>Saison d’automne</b><small>Palier 7</small></div>
-    <div class="track"><ol class="tiers" id="track-demo" style="--p:.44"></ol></div>
-  </div>
-  <h3>Défi du jour et petites cartes</h3>
-  <p class="lead">Le défi du jour est la carte blanche, avec le seul bouton violet de l’écran. Il remplace la carte <code>.today</code> de la maquette. À côté, des petites cartes calmes : la série avec ses jokers, la prochaine vraie récompense.</p>
-  <div class="saison-demo">
-    <article class="quest" data-m="maths"><span class="qtag">Défi du jour</span>
-      <h2><span class="tcode">M02</span> · Puissances</h2>
-      <span id="quest-stars"></span>
-      <p>Feuille 2, sans regarder le cours. Environ 15 min, à ton rythme.</p>
-      <div class="quest-foot"><span class="loot">+20 XP</span><span class="loot">+1 étoile</span><button class="btn">Lancer le défi</button></div>
+  <h4>Après la première séance</h4>
+  <div class="jour">
+    <div class="mini seance faite" data-m="maths"><span class="stag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Séance 1 · faite</span>
+      <b><span class="tcode">M02</span> · Puissances</b>
+      <span class="q-stars" data-n="2" data-goal="0" data-dark="1"></span></div>
+    <article class="quest" data-m="histoire"><span class="stag">Séance 2</span>
+      <h2><span class="tcode">H03</span> · La Première Guerre mondiale</h2>
+      <span class="q-stars" data-n="0" data-goal="1"></span>
+      <p>Fiche de cours, puis feuille 1. Environ 20 min, à ton rythme.</p>
+      <div class="quest-foot"><button class="btn">Lancer la séance</button></div>
     </article>
-    <div class="stack">
-      <div class="mini"><b>Série de 9 jours</b><p>2 jokers en réserve</p><div class="bars" role="img" aria-label="5 jours faits, 1 joker utilisé, 1 jour à venir"><i class="on"></i><i class="on"></i><i class="on"></i><i class="joker"></i><i class="on"></i><i class="on"></i><i></i></div></div>
-      <div class="mini"><b>Prochaine vraie récompense</b><p>Choisir le repas, palier 8</p></div>
-    </div>
   </div>
+  <h3>Série</h3>
+  <p class="lead">Un jour compte dès la première séance terminée. On peut manquer deux jours prévus par semaine sans casser la série : la phrase dit combien il en reste, sans nom ni icône à part.</p>
+  <div class="mini" style="max-width:360px"><b>Série de 9 jours</b><p>Tu peux encore manquer un jour cette semaine sans la casser.</p><div class="bars" role="img" aria-label="5 jours faits, 1 jour manqué, 1 jour à venir"><i class="on"></i><i class="on"></i><i class="on"></i><i class="manque"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+  <h3>Récompense des parents</h3>
+  <p class="lead">Si un parent en a prévu une : son nom, et dans combien de séances elle arrive. Une petite carte calme ; elle ne passe en or que le jour où elle est atteinte, dans le bilan de la séance.</p>
+  <div class="mini" style="max-width:360px"><b>Choisir le film du soir</b><p>Une récompense de tes parents, dans 7 séances.</p></div>
 </section>
 
 <section id="progression">
   <h2>Progression</h2>
-  <p class="lead">Trois étoiles par thème : feuille 1, feuille 2, puis révision une semaine après. L’étoile en pointillés est celle qu’on peut gagner aujourd’hui. Les étoiles sont en or, la progression en violet.</p>
+  <p class="lead">Trois étoiles par chapitre : feuille 1, feuille 2, puis révision une semaine après. L’étoile en pointillés est celle qu’on peut gagner aujourd’hui. Les étoiles sont en or, la progression en violet.</p>
   <div class="spec">
-    <div class="card"><h4>Étoiles d’un thème</h4>
+    <div class="card"><h4>Étoiles d’un chapitre</h4>
       <div class="demo-row" id="stars-demo" style="gap:26px"></div></div>
     <div class="card"><h4>Anneau : étoiles d’une matière</h4>
       <div class="demo-row" id="ring-demo"></div></div>
@@ -209,7 +224,6 @@
   <p class="lead">Les étapes de la séance, en haut. L’étape en cours est en blanc, les étapes faites sont cochées en vert.</p>
   <div class="stepper"><span class="past"><i>✓</i>Fiche de cours</span><span class="on"><i>2</i>Feuille d’exercices</span><span><i>3</i>Correction</span><span><i>4</i>Bilan</span></div>
   <div class="spec">
-    <div class="card"><h4>Message apaisant</h4><div class="calm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-4 6-4 9 0s6 4 9 0"/></svg><span>Pas de chrono : prends le temps qu’il te faut.</span></div></div>
     <div class="card"><h4>À revoir, en fin de séance</h4><div class="torevise" style="justify-content:flex-start;margin:0"><span>Exercice 2 : fractions</span><span>Exercice 4 : problème</span></div></div>
   </div>
 </section>
@@ -282,15 +296,17 @@
     <div>À revoir</div><div class="no">Faux, erreur</div>
     <div>L’étoile t’attend.</div><div class="no">Tu as échoué.</div>
     <div>Environ 20 min, à ton rythme.</div><div class="no">Il te reste 4 min !</div>
-    <div>Lancer le défi</div><div class="no">Jouer</div>
-    <div>Palier 7</div><div class="no">Plus que 39 jours !</div>
-    <div>Cadre bleu</div><div class="no">Cadre flamme</div>
-    <div>Prochaine récompense : palier 8</div><div class="no">Prochain coffre : palier 8</div>
+    <div>Lancer la séance</div><div class="no">Jouer</div>
+    <div>Encore 2 séances</div><div class="no">Plus que 39 jours !</div>
+    <div>Cette semaine : 6 séances sur 10</div><div class="no">Palier 6 · 2 séances sur 3</div>
+    <div>Deux cartes, une par séance</div><div class="no">Séance 1 sur 2 aujourd’hui</div>
+    <div>Choisir le film du soir, dans 7 séances</div><div class="no">Prochain coffre ! Prochaine récompense : Cadre flamme</div>
+    <div>Tu peux encore manquer un jour cette semaine.</div><div class="no">Il te reste 1 nitro.</div>
     <div>La feuille reviendra dans deux jours.</div><div class="no">Tu dois refaire la feuille.</div>
     <div>Divise le haut et le bas par le même nombre.</div><div class="no">La réponse était 2/3.</div>
   </div>
   <h3>Le code devant le titre</h3>
-  <p class="lead">Partout où un thème est nommé, son code le précède, dans la couleur de la matière (<code>.tcode</code>) : on sait toujours où on en est. Sur le papier et sur la carte du défi, le code prend <code>--m</code> ; sur le fond sombre, <code>--mc</code>. L’étiquette de matière au-dessus ne répète pas le code.</p>
+  <p class="lead">Partout où un chapitre est nommé, son code le précède, dans la couleur de la matière (<code>.tcode</code>) : on sait toujours où on en est. Sur le papier et sur la carte de la séance, le code prend <code>--m</code> ; sur le fond sombre, <code>--mc</code>. L’étiquette de matière au-dessus ne répète pas le code.</p>
   <div class="spec">
     <div class="card panel" data-m="maths"><span class="chip"><i class="dot"></i>Mathématiques</span><p class="h2" style="margin:12px 0 0"><span class="tcode">M05</span> · Calcul littéral</p></div>
     <article class="paper" data-m="francais"><div class="shead"><span class="tag">Français</span><h1><span class="tcode">F02</span> · Fonctions dans la phrase</h1></div></article>
@@ -308,17 +324,17 @@ const v = n => css.getPropertyValue(n).trim();
 const sw = (name, label, use) => `<div class="sw"><i style="background:var(${name})"></i><div><b>${label}</b><code>${name} ${v(name)}</code><br>${use}</div></div>`;
 
 document.getElementById('sw-base').innerHTML = [
-  ['--night', 'Fond', 'bas de page'], ['--night-2', 'Fond haut', 'haut de page, en-tête'], ['--card', 'Palier', 'paliers, cartes'], ['--card-2', 'Palier en cours', 'palier en cours'],
+  ['--night', 'Fond', 'bas de page'], ['--night-2', 'Fond haut', 'haut de page, en-tête'], ['--card', 'Carte', 'cartes, panneaux'], ['--card-2', 'Carte haute', 'survol, carte en avant'],
   ['--ink', 'Encre', 'texte'], ['--muted', 'Gris', 'texte secondaire'], ['--dim', 'Lointain', 'à venir, inactif'],
 ].map(x => sw(...x)).join('');
 document.getElementById('sw-violet').innerHTML = [
-  ['--action', 'Action', 'bouton principal'], ['--action-edge', 'Tranche', 'bas du bouton'], ['--accent', 'Élan', 'barres, niveau, palier en cours, focus'], ['--accent-text', 'Texte violet', 'texte violet sur le fond'],
+  ['--action', 'Action', 'bouton principal'], ['--action-edge', 'Tranche', 'bas du bouton'], ['--accent', 'Élan', 'barre, série, focus'], ['--accent-text', 'Texte violet', 'texte violet sur le fond'],
 ].map(x => sw(...x)).join('');
 document.getElementById('sw-or').innerHTML = [
-  ['--gold', 'Or', '★ gagnées, note réussie'], ['--reward-bg', 'Fond récompense', 'palier de vraie récompense'], ['--reward-ink', 'Texte récompense', 'nom de la récompense'], ['--gold-edge', 'Contour récompense', 'bord du palier'],
+  ['--gold', 'Or', '★ gagnées, note réussie'], ['--reward-bg', 'Fond récompense', 'récompense des parents atteinte, au bilan'], ['--reward-ink', 'Texte récompense', 'nom de la récompense'], ['--gold-edge', 'Contour récompense', 'bord de la récompense atteinte'],
 ].map(x => sw(...x)).join('');
 document.getElementById('sw-quest').innerHTML = [
-  ['--quest', 'Carte', 'fond du défi'], ['--quest-ink', 'Encre', 'titre du défi'], ['--quest-muted', 'Texte', 'consigne'], ['--quest-soft', 'Butin', 'fond des gains'],
+  ['--quest', 'Carte', 'fond de la séance'], ['--quest-ink', 'Encre', 'titre de la séance'], ['--quest-muted', 'Texte', 'consigne'], ['--quest-soft', 'Fond doux', 'zone claire dans la carte'],
 ].map(x => sw(...x)).join('');
 document.getElementById('sw-etat').innerHTML = [
   ['--ok', 'Juste', 'réussi, sur le fond'], ['--redo', 'À revoir', 'à refaire, note sous 80 %, jamais du rouge'],
@@ -348,23 +364,7 @@ const pop = () => { document.getElementById('pop-demo').innerHTML = stars(2, 0, 
 pop();
 document.getElementById('replay').onclick = pop;
 document.getElementById('note-stars').innerHTML = stars(2, 0, 0, 26);
-document.getElementById('quest-stars').innerHTML = stars(1, 2, 0, 26);
-const ICO = {
-  joker: '<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/>',
-  badge: `<path d="${STAR}"/>`,
-  cadre: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M7 19c1-3 3-4 5-4s4 1 5 4"/>',
-  cadeau: '<rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7c2 0 5 .5 5-1.5S13.5 4 12 7"/>',
-  theme: '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/>',
-  cine: '<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 0 0-4V5H3zM9 5v14"/>',
-};
-document.getElementById('track-demo').innerHTML = [
-  [4, 'joker', 'Joker', 'done'], [5, 'badge', 'Badge', 'done'], [6, 'cadre', 'Cadre d’avatar', 'done'], [7, 'joker', 'Joker', 'cur'],
-  [8, 'cadeau', 'Choisir le repas', 'real'], [9, 'badge', 'Badge', ''], [10, 'theme', 'Thème de couleur', ''], [11, 'cine', 'Séance de ciné', 'real'],
-].map(([n, i, t, c]) => `<li class="tier ${c}"${c === 'cur' ? ' aria-current="step"' : ''}><b>${n}</b><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[i]}</svg>${t}</li>`).join('');
-// Sur petit écran, la piste s'ouvre sur le palier précédant le palier en cours
-const piste = document.querySelector('.track');
-const enCours = piste.querySelector('.tier.cur');
-piste.scrollLeft = Math.max(0, enCours.offsetLeft - enCours.offsetWidth - 10);
+document.querySelectorAll('.q-stars').forEach(e => { e.outerHTML = stars(+e.dataset.n, +e.dataset.goal, 0, e.dataset.dark ? 22 : 26); });
 
 document.getElementById('boxes').innerHTML = [
   ['definition', 'Définition', 'Deux nombres sont <b>opposés</b> si leur somme vaut 0.'],

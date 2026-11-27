@@ -1,10 +1,10 @@
 # Modèle de données
 
-Version du 24/11/2026, à relire. Il découle du [plan du site](../01-cadrage/plan-du-site.md) et de la [maquette](../02-maquettes/index.html). C'est le modèle physique (tables, colonnes, types), mais un document de design : aucune migration n'est écrite.
+Version du 24/11/2026, à relire. Il découle du [plan du site](../01-cadrage/plan-du-site.md) et de la [maquette](../02-maquettes/index.html). C'est le modèle physique (tables, colonnes, types). Il est écrit dans la migration [`api/sql/20261124-init.sql`](../../api/sql/20261124-init.sql) et les modèles de [`api/app/models/`](../../api/app/models/).
 
 Base MySQL 8. Les identifiants sont des `INT AUTO_INCREMENT`, comme dans le squelette.
 
-**La base ne contient que ce qui concerne les personnes** : comptes, famille, séances, réponses, progression, coffres. Le contenu (chapitres, fiches, questions, réponses attendues) n'y est pas : le serveur le lit dans les fiches Markdown, à la demande (voir « Contenu »). La base désigne un chapitre par son code (`M05`) et une question par son identifiant (`M05-f1-ex2-c`).
+**La base ne contient que ce qui concerne les personnes** : comptes, famille, séances, réponses, progression, récompenses des parents. Le contenu (chapitres, fiches, questions, réponses attendues) n'y est pas : le serveur le lit dans les fiches Markdown, à la demande (voir « Contenu »). La base désigne un chapitre par son code (`M05`) et une question par son identifiant (`M05-f1-ex2-c`).
 
 ## Langue des noms
 
@@ -34,12 +34,10 @@ Un terme métier a toujours la même traduction :
 | réponse de l'élève | `answer` |
 | note | `score` |
 | étoile, progression | `star`, `progress` |
-| série, nitro | `streak`, `nitro` |
+| série, jour qu'on peut manquer | `streak`, `allowed_miss` |
 | séances du jour | `daily_sessions` |
-| barre de progression | `progress_bar` |
-| séance terminée (dans le calcul des paliers), palier | `notch`, `tier` |
-| récompense, badge, cadre d'avatar, couleur | `reward`, `badge`, `avatar_frame`, `color_theme` |
-| coffre | `chest` |
+| semaine (séances faites sur prévues) | `week_progress` |
+| récompense des parents | `reward` |
 | collection | `collection` |
 | trajectoire, cible, projection | `trajectory`, `target`, `projection` |
 | rappel (encadré « À retenir » avant la feuille) | `reminder` |
@@ -58,8 +56,8 @@ erDiagram
   attempts ||--o{ answers : contient
   users ||--o{ confusions : "élève : n'a pas compris"
   users ||--o{ chapter_progress : "élève : a, par chapitre"
-  users ||--o{ chests : "élève : a sur ses paliers"
-  users ||--o{ chests : "parent : a posé"
+  users ||--o{ rewards : "élève : peut atteindre"
+  users ||--o{ rewards : "parent : a prévu"
 ```
 
 Les domaines correspondent aux dossiers `features/` prévus :
@@ -71,7 +69,7 @@ Les domaines correspondent aux dossiers `features/` prévus :
 | `content` | pas de table : les fiches Markdown de `chapitres/<parcours>/` |
 | `study-sessions` | tables `study_sessions`, `attempts`, `answers` |
 | `progress` | tables `chapter_progress` (recalculable, voir plus bas) et `confusions` |
-| `tiers` | table `chests` ; les paliers eux-mêmes se calculent (voir « Paliers et coffres ») |
+| `rewards` | table `rewards` : les récompenses prévues par les parents |
 
 ## Comptes
 
@@ -90,7 +88,6 @@ Une personne : un élève, un parent ou un proche, selon `role`. Les colonnes pr
 | **Élève seulement** | | |
 | `track` | VARCHAR(40) | code du parcours, fixé à l'inscription : `3eme-2026-2027` pour la saison pilote |
 | `avatar` | VARCHAR(20) | `fox`, `cat`… |
-| `avatar_frame` | VARCHAR(20) | le cadre d'avatar choisi (`neon`, `flame`…), parmi ceux gagnés aux paliers ; NULL pour aucun |
 | `parent_consent_at` | DATETIME | NULL tant que le parent prévenu à l'inscription n'a pas confirmé. Le compte fonctionne quand même : l'élève n'est jamais bloqué |
 | `onboarded_at` | DATETIME | NULL tant que la bienvenue n'est pas faite |
 | `sounds` | BOOL | |
@@ -109,7 +106,7 @@ Les jours de séance choisis par l'élève, avec leur historique. Pour la série
 | `days` | SET(`mon`, `tue`, `wed`, `thu`, `fri`, `sat`, `sun`) | au moins un jour |
 | `since` | DATE | les jours en vigueur une date donnée sont ceux dont `since` est le plus récent |
 
-Les nitros ne sont pas stockés : c'est une constante, 2 par semaine.
+Les jours qu'on peut manquer sans casser la série ne sont pas stockés : c'est une constante, 2 par semaine.
 
 ### `login_links`
 
@@ -142,7 +139,7 @@ Le lien entre un élève et une personne qui le suit : un parent ou un proche. U
 | `student_id` | INT | |
 | `user_id` | INT | le parent ou le proche ; NULL tant que l'invitation n'est pas acceptée. Le compte est créé à l'acceptation, avec le rôle de l'invitation |
 | `email` | VARCHAR(255) | l'adresse invitée |
-| `invited_as` | ENUM(`parent`, `relative`) | le rôle donné au compte créé à l'acceptation. Un parent voit la trajectoire, les séances, les notes et les réponses, et pose les coffres ; un proche voit seulement la série, le palier et les étoiles |
+| `invited_as` | ENUM(`parent`, `relative`) | le rôle donné au compte créé à l'acceptation. Un parent voit la trajectoire, les séances, les notes et les réponses, et prévoit les récompenses ; un proche voit seulement la série, les séances de la semaine et les étoiles |
 | `consent` | BOOL | vrai pour le parent donné à l'inscription : accepter vaut accord (`users.parent_consent_at`), refuser supprime le compte de l'élève |
 | `status` | ENUM(`invited`, `accepted`, `removed`) | |
 | `invited_by` | INT | compte qui a invité : l'élève, ou un parent pour un proche |
@@ -224,7 +221,7 @@ Une séance porte sur un chapitre et sur une feuille. Elle va du lancement jusqu
 | `finished_at` | DATETIME | arrivée au bilan. Chaque séance terminée fait avancer la barre de progression |
 | `day` | DATE | jour de la séance terminée, à l'heure de Paris. C'est ce qui compte pour la série |
 | `abandoned_at` | DATETIME | quand l'élève en lance une autre |
-| `ongoing` | INT | colonne générée : `student_id` tant que la séance n'est ni terminée ni abandonnée, NULL sinon. Un index unique dessus garantit une seule séance en cours par élève |
+| `ongoing` | TINYINT | colonne générée : 1 tant que la séance n'est ni terminée ni abandonnée, NULL sinon. Un index unique sur (`student_id`, `ongoing`) garantit une seule séance en cours par élève (MySQL refuse qu'une colonne générée dérive de `student_id`, qui porte un `ON DELETE CASCADE`) |
 
 ### `attempts`
 
@@ -249,7 +246,7 @@ L'essai est créé quand la feuille s'ouvre. Les réponses sont enregistrées au
 | `attempt_id` | INT | |
 | `question_ref` | VARCHAR(40) | identifiant de la question (`M05-f1-ex2-c`), unique dans l'essai |
 | `question_label` | VARCHAR(255) | copie du libellé de la question au moment de la réponse : l'historique reste lisible même si la fiche change |
-| `value` | JSON | le texte saisi, ou la liste des cases cochées |
+| `value` | TEXT | le texte saisi, ou la liste des cases cochées, en JSON. TEXT plutôt que JSON : le driver décode déjà une colonne JSON, et l’ORM igo la décoderait une seconde fois |
 | `correct` | BOOL | NULL avant la validation, et pour une case facultative laissée vide |
 | `graded_by` | ENUM(`rule`, `ai`, `carried_over`) | `carried_over` : juste à l'essai précédent, recopiée telle quelle dans le nouvel essai |
 | `ai_feedback` | TEXT | pour une réponse corrigée par l'IA : ce qui manque, montré au parent dans le détail |
@@ -296,30 +293,25 @@ Les « Toujours pas compris » : sous l'explication d'un encadré du cours, l'é
 
 Un même encadré signalé deux fois par le même élève ne crée pas de doublon tant que le premier signalement n'a pas été vu : on met à jour la date.
 
-## Paliers et coffres
+## Récompenses des parents
 
-### Les paliers se calculent
+### `rewards`
 
-Chaque séance terminée (`study_sessions.finished_at` renseigné) est un **cran** ; trois crans font un **palier**. Le nombre de crans d'un élève est donc le nombre de ses séances terminées, et son palier en cours en découle : rien n'est stocké.
-
-La récompense d'un **palier ordinaire** se déduit de son numéro : à tour de rôle un badge, un cadre d'avatar, une couleur, pris dans une liste écrite dans le code. Cette liste ne fait que s'allonger, par la fin : la récompense d'un palier déjà franchi ne change jamais. Les cadres gagnés sont donc ceux des paliers franchis, et `users.avatar_frame` doit en faire partie.
-
-### `chests`
-
-Les coffres posés par un parent sur les paliers à venir d'un élève : une vraie récompense, cachée jusqu'à ce que l'élève atteigne le palier.
+Une vraie récompense prévue par un parent (« Choisir le film du soir »), atteinte au bout d'un nombre de séances terminées. L'élève la voit, avec le nombre de séances qui restent : rien n'est caché.
 
 | Colonne | Type | Note |
 |---|---|---|
 | `id` | INT | |
 | `student_id` | INT | |
-| `tier` | INT | le palier qui porte le coffre ; unique avec `student_id`. À la création, au moins deux paliers après le palier en cours |
-| `label` | VARCHAR(60) | la récompense, en texte libre (« Choisir le film du soir »). N'est envoyé au navigateur de l'élève qu'une fois le coffre ouvert |
-| `created_by` | INT | le parent qui l'a posé |
+| `label` | VARCHAR(60) | la récompense, en texte libre |
+| `at_session` | INT | le nombre de séances terminées de l'élève auquel elle est atteinte. Le parent choisit « dans N séances » ; on stocke le total déjà fait + N |
+| `created_by` | INT | le parent qui l'a prévue |
 | `created_at` | DATETIME | |
-| `opened_at` | DATETIME | NULL tant que le palier n'est pas franchi. Renseigné au bilan de la séance qui le franchit ; l'e-mail au parent part à ce moment |
-| `given_at` | DATETIME | quand un parent l'a marqué « donnée » |
+| `reached_at` | DATETIME | NULL tant qu'elle n'est pas atteinte. Renseigné au bilan de la séance qui atteint `at_session` ; l'e-mail au parent part à ce moment |
+| `reached_session_id` | INT | la séance qui l'a atteinte : son bilan l'annonce |
+| `given_at` | DATETIME | quand un parent l'a marquée « donnée » |
 
-Un coffre peut être modifié ou retiré tant que `opened_at` est NULL. Après, il fait partie de la collection de l'élève.
+Une récompense peut être retirée tant que `reached_at` est NULL. Il n'y a ni palier, ni badge, ni cadre : la semaine et la série se calculent depuis les séances.
 
 ## Stocké ou calculé
 
@@ -327,24 +319,24 @@ Un coffre peut être modifié ou retiré tant que `opened_at` est NULL. Après, 
 |---|---|---|
 | Étoiles d'un chapitre, prochaine étape | stockées dans `chapter_progress`, recalculables | la collection et les séances du jour en ont besoin à chaque page |
 | Séances du jour (deux par jour de séance) | calculées | elles dépendent du jour, des séances déjà faites ce jour-là et des chapitres dus ; c'est une règle, pas une donnée |
-| Série et nitros | calculés | à partir de `study_sessions.day`, de `study_schedules` et de la constante de 2 nitros par semaine. Un an de séances, c'est 365 lignes au plus |
-| Crans, palier en cours, récompenses ordinaires | calculés | le nombre de séances terminées, et la liste des récompenses du code |
-| Coffres | stockés dans `chests` | choisis par un parent, ils ne se déduisent de rien |
+| Série et jours qu'on peut manquer | calculés | à partir de `study_sessions.day`, de `study_schedules` et de la constante de 2 jours par semaine. Un an de séances, c'est 365 lignes au plus |
+| Semaine (séances faites et prévues) | calculée | les séances terminées depuis lundi, et deux séances par jour de révision de la semaine (`study_schedules`) |
+| Récompenses des parents | stockées dans `rewards` | choisies par un parent, elles ne se déduisent de rien |
 | Trajectoire (réel, cible, projection) | calculée | le réel : la date de la première séance de chaque chapitre. La cible : le nombre de chapitres du parcours, réparti sur les jours de séance jusqu'à l'examen (`parcours.md`). La projection : le rythme des quatre dernières semaines |
 | Score d'un essai | stocké dans `attempts` | figé à la validation |
 | Chapitres « où ça bloque » (parent) | calculés | dernière séance du chapitre avec 3 essais sans réussite |
 | Activité de l'élève (cours lu, feuille validée, séance finie) | déjà dans `study_sessions` et `attempts` | chaque étape est datée : pas de journal à part |
 
-Les règles elles-mêmes (étoiles, séances du jour, paliers, série, trajectoire, essais) seront écrites dans une spec à part, avec des exemples qui deviendront des tests.
+Les règles elles-mêmes (étoiles, séances du jour, semaine, récompenses, série, trajectoire, essais) seront écrites dans une spec à part, avec des exemples qui deviendront des tests.
 
 ## Suppression et conservation
 
-- **Supprimer un compte élève** efface tout ce qui le concerne : `study_schedules`, `followers`, `study_sessions`, `attempts`, `answers`, `chapter_progress`, `confusions`, `chests`, `login_links`, puis sa ligne `users`. Les clés étrangères sont en `ON DELETE CASCADE` depuis `users`.
-- **Supprimer un compte parent ou proche** efface ses `followers` : l'élève garde tout, coffres compris (`chests.created_by` passe à NULL).
+- **Supprimer un compte élève** efface tout ce qui le concerne : `study_schedules`, `followers`, `study_sessions`, `attempts`, `answers`, `chapter_progress`, `confusions`, `rewards`, `login_links`, puis sa ligne `users`. Les clés étrangères sont en `ON DELETE CASCADE` depuis `users`.
+- **Supprimer un compte parent ou proche** efface ses `followers` : l'élève garde tout, récompenses comprises (`rewards.created_by` passe à NULL).
 - **Parent qui ne répond pas** : le compte de l'élève reste ouvert. Le parent est relancé par e-mail (par exemple au bout de 3 et 10 jours) ; `parent_consent_at` reste vide, ce qui se voit dans les statistiques.
-- **Comptes inactifs** : suppression après une durée sans connexion, précédée d'un e-mail. La durée reste à fixer (elle est aussi annoncée dans la page « Tes données »).
+- **Comptes inactifs** : suppression après 6 mois sans connexion (`users.last_login_at`), précédée d'un e-mail. La durée est annoncée dans la page « Tes données ».
 - Les `login_links` expirés depuis plus de 24 heures sont purgés par une tâche planifiée.
 
 ## Hors du modèle pour l'instant
 
-Ces fonctions sont classées « plus tard » dans le plan, et ce modèle ne les prévoit pas : contestations, rythme réglé par le parent, échauffement, badges « boss », nitro boost.
+Ces fonctions sont classées « plus tard » dans le plan, et ce modèle ne les prévoit pas : contestations, rythme réglé par le parent, échauffement, sujet de fin de matière.

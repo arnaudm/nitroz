@@ -6,6 +6,8 @@
 <title>Nitroz, maquette complète</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive-static.css">
+<script src="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive.min.js"></script>
 <link rel="stylesheet" href="ds.css">
 <style>
 /* Ce que ds.css ne couvre pas encore */
@@ -98,7 +100,7 @@
 .dots i { width: 28px; height: 6px; border-radius: var(--r-pill); background: var(--fill-2); }
 .dots i.on { background: var(--ink); }
 
-/* Série et nitros */
+/* Série */
 .serie .num { display: flex; align-items: center; gap: 14px; }
 .serie .num b { font-family: var(--face-head); font-size: var(--t-xxl); font-weight: 800; line-height: 1; color: var(--accent-text); }
 .serie .num span { color: var(--muted); line-height: 1.3; }
@@ -107,19 +109,13 @@
 .week7 i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--line-2); }
 .week7 svg { width: 16px; height: 16px; }
 .week7 .fait i { background: var(--accent); }
-.week7 .nitro i { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent-text); }
 .week7 .repos i { box-shadow: none; }
 .week7 .repos i::after { content: ""; width: 10px; height: 2px; border-radius: 2px; background: var(--line-2); }
 .week7 .rate i { box-shadow: inset 0 0 0 1.5px var(--line); }
 .week7 .auj { color: var(--ink); font-weight: 700; }
 .week7 .auj i { box-shadow: inset 0 0 0 2.5px var(--ink); }
 .week7 .auj.fait i { box-shadow: inset 0 0 0 2.5px var(--ink); }
-.nitros { display: flex; align-items: center; gap: 8px; color: var(--muted); }
-.nitros .ico { width: 22px; height: 22px; color: var(--accent-text); }
-.nitros .ico.used { color: var(--star-off); }
-.nitros b { color: var(--ink); }
 .sauve { margin-top: 12px; padding: 10px 14px; border-radius: var(--r-m); background: var(--fill-1); color: var(--muted); }
-.key .ico { width: 13px; height: 13px; vertical-align: -1px; }
 .key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; color: var(--dim); font-size: var(--t-xs); }
 
 /* Choisir une matière */
@@ -205,13 +201,11 @@ dialog.long .texte p, dialog.long .texte li { margin-bottom: 0; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 30; background: var(--ink); color: var(--night); padding: 12px 22px; border-radius: var(--r-pill); font-weight: 700; box-shadow: 0 10px 30px -10px rgba(0,0,0,.6); }
 
 /* Page d'accueil : la promesse et la barre en ouverture, puis une idée par section */
-.acc-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; padding: 40px 0 8px; }
+.acc-hero { max-width: 760px; padding: 48px 0 8px; }
 .acc-hero h1 { font-family: var(--face-head); font-weight: 800; font-size: clamp(34px, 4.6vw, 54px); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
 .acc-hero .lead { margin-top: 20px; max-width: 36ch; }
 .acc-hero .actions { margin-top: 30px; }
 .acc-hero .gratuit { margin-top: 16px; color: var(--muted); font-size: var(--t-xs); }
-.acc-demo { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.acc-demo .quest { box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); }
 .acc { display: flex; flex-direction: column; gap: 96px; margin-top: 88px; }
 .acc-sec { display: flex; flex-direction: column; gap: 22px; max-width: 920px; }
 .acc-sec > h2, .acc-faq h2 { font-family: var(--face-head); font-size: var(--t-xl); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; max-width: 20ch; text-wrap: balance; }
@@ -222,9 +216,6 @@ dialog.long .texte p, dialog.long .texte li { margin-bottom: 0; }
 .acc-trois li:not(:last-child)::after { content: ""; position: absolute; top: 31px; left: 80px; right: -12px; border-top: 2px dashed var(--line-2); }
 .acc-trois b { font-family: var(--face-head); font-size: var(--t-m); font-weight: 700; }
 .acc-trois span { color: var(--muted); max-width: 26ch; }
-.acc-coffre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; max-width: none; }
-.acc-coffre .mini { max-width: 420px; }
-.acc-coffre p { color: var(--muted); font-size: var(--t-m); line-height: 1.45; max-width: 40ch; margin-top: 16px; }
 .acc-prog { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; }
 .acc-prog li { display: grid; grid-template-columns: 170px 120px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .acc-prog b { color: var(--mc); }
@@ -245,7 +236,7 @@ dialog.long .texte p, dialog.long .texte li { margin-bottom: 0; }
 .acc-fin { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 8px 0 24px; }
 .acc-fin h2 { font-family: var(--face-head); font-weight: 800; font-size: clamp(30px, 4.6vw, 52px); line-height: 1.05; letter-spacing: -.02em; }
 @media (max-width: 860px) {
-  .acc-hero, .acc-coffre { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .acc-hero { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }
 @media (max-width: 640px) {
   .acc { gap: 72px; margin-top: 64px; }
@@ -307,77 +298,45 @@ a.skylink:hover { background: var(--card-2); }
 .skylink b { display: block; font-weight: 700; }
 .skylink .muted { display: block; font-size: var(--t-xs); }
 
-/* Icônes dessinées : série, nitro, récompenses */
+/* Icônes dessinées */
 .ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.ico.nitro { fill: currentColor; stroke: none; }
-.top .avatar { transition: box-shadow .2s; }
-
-/* Barre de progression : le palier en cours et sa prochaine récompense */
-.prog { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
-.prog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.prog-head b { font-family: var(--face-head); font-weight: 700; font-size: var(--t-m); }
-.prog-head span { color: var(--muted); font-variant-numeric: tabular-nums; }
-.pbar { height: 12px; border-radius: var(--r-pill); background: var(--fill-2); overflow: hidden; }
-.pbar i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width 1s cubic-bezier(.2, .8, .2, 1); }
-.prog-next { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: var(--t-xs); }
-.prog-next .ico { color: var(--accent-text); flex: none; }
-.prog-next.coffre .ico { color: var(--gold); }
-.prog-next b { color: var(--ink); }
-.fin .prog { text-align: left; margin: 22px 0 0; padding: 16px 18px; border-radius: var(--r-m); background: var(--fill-1); }
 
 /* Séance du jour sur la carte blanche */
 .quest .plan { margin: 12px 0 18px; }
 .quest .plan li > span:first-child { box-shadow: inset 0 0 0 1.5px #cdc8ef; color: var(--quest-muted); }
-.quest .qsub { color: var(--quest-muted); font-size: var(--t-xs); font-weight: 700; margin-left: 10px; }
+.quest .qsub { display: block; margin-top: 2px; color: var(--quest-muted); font-size: var(--t-xs); font-weight: 700; }
 .quest .qsmall { margin: 14px 0 0; font-size: var(--t-xs); color: var(--quest-muted); }
 .quest .qsmall a { color: var(--quest-accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .quest .goal-txt { color: var(--quest-muted); }
-.mini .ico { width: 20px; height: 20px; vertical-align: -4px; margin-right: 6px; color: var(--gold); }
-.mini.coffre { background: var(--reward-bg); box-shadow: inset 0 0 0 1.5px var(--gold-edge); }
-.mini.coffre b { color: var(--reward-ink); }
+.mini .ico { width: 20px; height: 20px; vertical-align: -4px; margin-right: 6px; color: var(--accent-text); }
+.mini.gagnee { background: var(--reward-bg); box-shadow: inset 0 0 0 1.5px var(--gold-edge); }
+.mini.gagnee b { color: var(--reward-ink); }
+.mini.gagnee .ico { color: var(--gold); }
+.mini.seance.faite .stars { --s: 20px; }
+.jour { margin-bottom: 22px; }
+.objectif { margin-bottom: 22px; }
+.apres { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 640px) {
+  .jour, .apres { grid-template-columns: minmax(0, 1fr); }
+}
 
-/* Bilan : la barre, le palier et sa récompense */
+/* Bilan : la semaine, la récompense des parents, l’étoile */
 @keyframes ouvre { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
 .fin .gain { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 20px 0 8px; }
 .fin .gain p, .bstars p { color: var(--muted); }
 .fin .gain b { color: var(--ink); }
 .bstars { margin-top: 22px; }
 .bstars .stars { margin-bottom: 8px; }
-.reveal { display: flex; align-items: center; gap: 16px; text-align: left; margin: 20px auto 6px; max-width: 460px; padding: 16px 20px; border-radius: var(--r-l); background: var(--fill-1); box-shadow: inset 0 0 0 1.5px var(--accent); animation: ouvre .8s cubic-bezier(.2, 1.4, .4, 1) .2s both; }
-.reveal .ico { width: 44px; height: 44px; flex: none; color: var(--accent-text); }
-.reveal b { display: block; font-family: var(--face-head); font-size: var(--t-m); color: var(--ink); }
+.reveal { display: flex; align-items: center; gap: 16px; text-align: left; margin: 20px auto 6px; max-width: 460px; padding: 16px 20px; border-radius: var(--r-l); background: var(--reward-bg); box-shadow: inset 0 0 0 1.5px var(--gold-edge); animation: ouvre .8s cubic-bezier(.2, 1.4, .4, 1) .2s both; }
+.reveal .ico { width: 44px; height: 44px; flex: none; color: var(--gold); }
+.reveal b { display: block; font-family: var(--face-head); font-size: var(--t-m); color: var(--reward-ink); }
 .reveal small { display: block; color: var(--muted); font-size: var(--t-xs); }
-.reveal.coffre { background: var(--reward-bg); box-shadow: inset 0 0 0 1.5px var(--gold-edge), 0 0 34px -6px var(--gold-glow); }
-.reveal.coffre .ico { color: var(--gold); }
-.reveal.coffre b { color: var(--reward-ink); }
+.fin .objectif { text-align: left; margin: 22px 0 0; }
 .fin .next .ico { color: var(--accent-text); vertical-align: -3px; }
 
-/* Collection : cartes de chapitres et récompenses */
+/* Mes chapitres */
 .h2 small { font-family: var(--face-read); font-weight: 400; font-size: var(--t-xs); color: var(--muted); margin-left: 8px; }
-.cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
-.ccard { --med: var(--line-2); display: flex; flex-direction: column; gap: 6px; min-height: 160px; padding: 16px 16px 14px; border-radius: var(--r-l); background: var(--card); box-shadow: inset 0 0 0 1.5px var(--med); }
-a.ccard:hover { background: var(--card-2); }
-.ccard .medal { align-self: flex-start; font-size: var(--t-xs); font-weight: 700; color: var(--night); background: var(--med); border-radius: var(--r-pill); padding: 2px 10px; margin-bottom: 4px; }
-.ccard.encours .medal { background: var(--fill-2); color: var(--muted); }
-.ccard.bronze { --med: #d39a6a; }
-.ccard.argent { --med: #cfd3ea; }
-.ccard.or { --med: var(--gold); box-shadow: inset 0 0 0 1.5px var(--gold), 0 0 24px -8px var(--gold-glow); }
-.ccard b { font-family: var(--face-head); font-weight: 700; line-height: 1.25; flex: 1; }
-.ccard .tcode { font-weight: 700; font-size: var(--t-xs); }
-.ccard.plus { justify-content: center; background: transparent; box-shadow: none; border: 1.5px dashed var(--line-2); }
-.ccard.plus b { flex: none; }
-.rgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
-.rcard { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--r-l); background: var(--fill-1); box-shadow: inset 0 0 0 1px var(--line); }
-.rcard .ico { width: 30px; height: 30px; flex: none; color: var(--accent-text); }
-.rcard b { display: block; }
-.rcard small { color: var(--muted); font-size: var(--t-xs); }
-.rcard.coffre { background: var(--reward-bg); box-shadow: inset 0 0 0 1.5px var(--gold-edge); }
-.rcard.coffre .ico { color: var(--gold); }
-.rcard.coffre b { color: var(--reward-ink); }
-.cadres { display: flex; flex-wrap: wrap; gap: 10px; }
-.cadres button { display: inline-flex; align-items: center; gap: 10px; min-height: var(--hit); padding: 0 16px 0 8px; border-radius: var(--r-pill); background: var(--fill-1); color: var(--muted); font-weight: 700; }
-.cadres button i { width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 3px var(--c, var(--line-2)); }
-.cadres button[aria-pressed="true"] { background: var(--fill-2); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.chap small { display: block; color: var(--muted); font-size: var(--t-xs); }
 
 /* Trajectoire du parent : réel, cible, projection */
 .traj-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 24px; margin-bottom: 6px; }
@@ -408,9 +367,18 @@ a.ccard:hover { background: var(--card-2); }
 .traj-table summary { cursor: pointer; color: var(--muted); font-weight: 700; padding: 10px 0 0; font-size: var(--t-xs); }
 
 @media (max-width: 640px) {
-  .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .ccard { min-height: 140px; padding: 12px; }
+  .chap small { display: block; color: var(--muted); font-size: var(--t-xs); }
 }
+
+/* Saisie mathématique (essai sur M05) : un champ MathLive, et un clavier à l'écran qui s'ouvre au toucher */
+math-field.mf { display: inline-block; min-width: 150px; min-height: 40px; vertical-align: middle; font-size: 20px; padding: 2px 8px; border: 0; border-bottom: 2px solid var(--rule); border-radius: var(--r-s) var(--r-s) 0 0; background: #fff; color: var(--ink); --caret-color: var(--m); --selection-background-color: var(--m-soft); --contains-highlight-background-color: transparent; --placeholder-color: var(--paper-muted); }
+math-field.mf:focus-within { outline: none; border-color: var(--m); background: var(--m-soft); }
+math-field.mf::part(menu-toggle), math-field.mf::part(virtual-keyboard-toggle) { display: none; }
+.mf-lignes { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 12px; }
+.mf-lignes math-field.mf { display: block; width: 100%; }
+.astuce-clavier { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r-m); background: var(--fill-1); color: var(--muted); }
+.astuce-clavier b { color: var(--ink); }
+.qtable .ML__latex { font-size: 1.1em; }
 </style>
 </head>
 <body>
@@ -431,10 +399,9 @@ const DISPO = THEMES.filter(t => t.dispo);
 const AVEC = MATS.filter(m => m.themes.some(t => t.dispo));
 const byCode = Object.fromEntries(THEMES.map(t => [t.code, t]));
 const SEUIL = 80;
-const NITROS = 2;
-const CRANS = 3;
+const MANQUES = 2;
 const PAR_JOUR = 2;
-const KEY = 'nitroz-maquette-v3';
+const KEY = 'nitroz-maquette-v4';
 const DUREE_COURS = 10;
 const EXAMEN = new Date('2027-06-24T12:00:00');
 const AVATARS = [['renard', '🦊'], ['chat', '🐱'], ['panda', '🐼'], ['robot', '🤖'], ['dragon', '🐲'], ['pieuvre', '🐙']];
@@ -455,18 +422,11 @@ const starSvg = cls => `<svg viewBox="0 0 24 24" class="${cls}" aria-hidden="tru
 const LOGO = '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h5.5l6 7-6 7H2l6-7zM10.5 5H16l6 7-6 7h-5.5l6-7z"/></svg></i>Nitroz';
 const ICONES = {
   flamme: '<path d="M12 3c.6 3.6 5 5.2 5 10a5 5 0 0 1-10 0c0-2.6 1.6-3.8 2-5.6 1 .9 1.8 1.8 2.8 2.1C12.4 7.5 11.3 5.6 12 3z"/>',
-  nitro: '<path d="M13.5 2 4 14h7l-1.5 8L19 10h-7z"/>',
-  badge: `<path d="${STAR}"/>`,
-  cadre: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M7 19c1-3 3-4 5-4s4 1 5 4"/>',
-  couleur: '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/>',
-  coffre: '<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M5 9V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v1M3 13h18M10.5 12h3v3h-3z"/>',
+  semaine: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  coche: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
   cadeau: '<rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7c2 0 5 .5 5-1.5S13.5 4 12 7"/>',
 };
 const ico = (k, cls = '') => `<svg viewBox="0 0 24 24" class="ico ${k} ${cls}" aria-hidden="true">${ICONES[k]}</svg>`;
-// Récompenses des paliers ordinaires, à tour de rôle : badge, cadre d'avatar, couleur
-const BADGES = ['Premier pas', 'Bien lancé', 'Régulier', 'Tenace', 'Increvable', 'Inarrêtable'];
-const CADRES = [['neon', 'Cadre néon', '#7cf0ff'], ['flamme', 'Cadre flamme', '#ffb26b'], ['menthe', 'Cadre menthe', '#3ee6b5'], ['bonbon', 'Cadre bonbon', '#f49ccd'], ['dore', 'Cadre doré', '#ffc83d']];
-const COULEURS = ['Thème lagon', 'Thème corail', 'Thème forêt', 'Thème aurore', 'Thème sable'];
 const PDF = h => h;
 // Le code de la fiche devant son titre : « M05 · Calculs… »
 const titreCode = t => `<span class="tcode">${t.code}</span> · ${esc(t.titre)}`;
@@ -476,7 +436,7 @@ const nomCode = t => `<span class="tcode">${t.code}</span> · ${esc(t.nom)}`;
 function vide() {
   return {
     start: new Date().toISOString().slice(0, 10), day: 0, role: 'eleve', compte: false, session: null,
-    profil: { prenom: 'Léo', email: 'leo@exemple.fr', avatar: 'renard', cadre: '', bienvenue: true },
+    profil: { prenom: 'Léo', email: 'leo@exemple.fr', avatar: 'renard', bienvenue: true },
     rythme: { jours: [1, 2, 3, 4, 5] },
     reglages: { sons: true, anim: false },
     t: {}, log: [], cur: null,
@@ -484,10 +444,10 @@ function vide() {
       { id: 1, nom: 'Papa', email: 'papa@exemple.fr', role: 'parent', statut: 'acceptee', d: 0 },
       { id: 2, nom: '', email: 'mamie@exemple.fr', role: 'proche', statut: 'attente', d: 0 },
     ],
-    // Coffres posés par le parent : une vraie récompense, cachée jusqu'au palier
-    coffres: [
-      { id: 1, palier: 3, libelle: 'Choisir le film du soir', ouvert: null, donne: false },
-      { id: 2, palier: 6, libelle: 'Une sortie au bowling', ouvert: null, donne: false },
+    // Récompenses prévues par un parent, atteintes au bout d'un nombre de séances terminées
+    recompenses: [
+      { id: 1, seance: 9, libelle: 'Choisir le film du soir', atteinte: null, log: null, donnee: false },
+      { id: 2, seance: 20, libelle: 'Une sortie au bowling', atteinte: null, log: null, donnee: false },
     ],
     seq: 100,
     demo: { note: 'hasard' },
@@ -499,7 +459,7 @@ try {
 } catch (e) {
   P = vide();
 }
-P.coffres = P.coffres || [];
+P.recompenses = P.recompenses || [];
 function save() {
   try {
     localStorage.setItem(KEY, JSON.stringify(P));
@@ -589,9 +549,10 @@ const totalEtoiles = list => list.reduce((s, t) => s + etoiles(t.code), 0);
 const typePour = code => (P.t[code] ? etape(code)?.type ?? null : 'nouveau');
 
 // Nouveau chapitre : la matière la plus en retard sur sa part visée (maths et français pèsent 4 fois plus)
-function nouveauTheme() {
+function nouveauTheme(sauf = new Set()) {
   const POIDS = { maths: 4, francais: 4 };
-  const ouvertes = MATS.filter(m => m.themes.some(t => t.dispo && !P.t[t.code]));
+  const libre = t => t.dispo && !P.t[t.code] && !sauf.has(t.code);
+  const ouvertes = MATS.filter(m => m.themes.some(libre));
   const somme = ouvertes.reduce((n, m) => n + (POIDS[m.matiere] || 1), 0);
   const total = Object.keys(P.t).length + 1;
   let best = null;
@@ -601,18 +562,18 @@ function nouveauTheme() {
     const retard = (POIDS[m.matiere] || 1) / somme * total - commences;
     if (retard > bestRetard) {
       bestRetard = retard;
-      best = m.themes.find(t => t.dispo && !P.t[t.code]).code;
+      best = m.themes.find(libre).code;
     }
   }
   return best;
 }
 // Séance proposée un jour donné : ce qui est dû le plus tôt, sinon un nouveau chapitre
-function seance(day) {
-  const dues = Object.keys(P.t).map(code => ({ code, ...etape(code) })).filter(e => e.type && e.due <= day).sort((a, b) => a.due - b.due);
+function seance(day, sauf = new Set()) {
+  const dues = Object.keys(P.t).filter(code => !sauf.has(code)).map(code => ({ code, ...etape(code) })).filter(e => e.type && e.due <= day).sort((a, b) => a.due - b.due);
   if (dues.length) {
     return dues[0];
   }
-  const code = nouveauTheme();
+  const code = nouveauTheme(sauf);
   return code ? { code, type: 'nouveau', due: day } : null;
 }
 // Prochain chapitre d'une matière choisie par l'élève
@@ -671,8 +632,8 @@ function dureeSeance(s) {
   return f + (s.type === 'nouveau' ? DUREE_COURS : s.type === 'f2' ? 0 : 5);
 }
 
-// ---------- Série et nitros ----------
-// Un jour de séance sans séance terminée prend un nitro ; sans nitro, la série repart de zéro
+// ---------- Série ----------
+// Un jour de séance sans séance terminée est un jour manqué : deux par semaine ne cassent pas la série
 function serieEtat() {
   let n = 0;
   const pris = {};
@@ -684,15 +645,15 @@ function serieEtat() {
       jours[d] = 'fait';
     } else if (d === P.day || !jourSeance(d)) {
       jours[d] = d === P.day && jourSeance(d) ? 'avenir' : 'repos';
-    } else if ((pris[w] || 0) < NITROS) {
+    } else if ((pris[w] || 0) < MANQUES) {
       pris[w] = (pris[w] || 0) + 1;
-      jours[d] = 'nitro';
+      jours[d] = 'manque';
     } else {
       n = 0;
       jours[d] = 'rate';
     }
   }
-  return { n, restants: Math.max(0, NITROS - (pris[lundi(P.day)] || 0)), jours };
+  return { n, restants: Math.max(0, MANQUES - (pris[lundi(P.day)] || 0)), jours };
 }
 function semaine7() {
   const s = serieEtat();
@@ -701,85 +662,77 @@ function semaine7() {
     const d = L + i;
     const etat = d > P.day || d < 0 ? (d >= 0 && jourSeance(d) ? 'avenir' : 'repos') : s.jours[d];
     const lettre = 'DLMMJVS'[dateDe(d).getDay()];
-    return `<span class="${etat}${d === P.day ? ' auj' : ''}" title="${dateLongue(d)}"><i>${etat === 'nitro' ? ico('nitro') : ''}</i>${lettre}</span>`;
+    return `<span class="${etat}${d === P.day ? ' auj' : ''}" title="${dateLongue(d)}"><i></i>${lettre}</span>`;
   }).join('');
 }
-function nitrosHtml() {
-  const s = serieEtat();
-  const icones = [...Array(NITROS).keys()].map(i => ico('nitro', i < s.restants ? '' : 'used')).join('');
-  return `<p class="nitros">${icones}<span><b>${s.restants}</b> nitro${s.restants > 1 ? 's' : ''} sur ${NITROS} cette semaine</span></p>`;
-}
+const restePhrase = r => (r ? `Tu peux encore manquer ${r > 1 ? `${r} jours` : 'un jour'} cette semaine sans la casser.` : 'Cette semaine, un jour de plus sans séance la remettrait à zéro.');
 function carteSerie(titre = 'Ta série', moi = true) {
   const s = serieEtat();
-  const hier = s.jours[P.day - 1] === 'nitro';
+  const hier = s.jours[P.day - 1] === 'manque';
   return `<div class="card panel serie"><h3 class="h2">${titre}</h3>
-    ${s.n ? `<div class="num"><b>${s.n}</b><span>${s.n > 1 ? 'jours de séance' : 'jour de séance'}<br>d’affilée</span></div>` : `<p class="muted">${moi ? 'Ta série commence avec ta première séance terminée.' : 'La série commence avec la première séance terminée.'}</p>`}
-    <div class="week7">${semaine7()}</div>${nitrosHtml()}
-    ${hier && moi ? '<p class="sauve">Pas de séance hier ? Un nitro t’a fait rattraper : ta série continue.</p>' : ''}
-    <p class="key"><span>● séance faite</span><span>${ico('nitro')} nitro utilisé</span><span>– jour de repos</span></p></div>`;
+    ${s.n ? `<div class="num"><b>${s.n}</b><span>${s.n > 1 ? 'jours de révision' : 'jour de révision'}<br>d’affilée</span></div>` : `<p class="muted">${moi ? 'Ta série commence avec ta première séance terminée.' : 'La série commence avec la première séance terminée.'}</p>`}
+    <div class="week7">${semaine7()}</div>
+    <p class="muted">${moi ? restePhrase(s.restants) : `${plural(s.restants, 'jour')} à manquer sans casser la série cette semaine.`}</p>
+    ${hier && moi ? '<p class="sauve">Pas de séance hier : ta série continue.</p>' : ''}</div>`;
 }
 
-// ---------- Progression : une séance terminée = un cran, trois crans = un palier ----------
+// ---------- La semaine : deux séances par jour de révision ----------
 const crans = () => P.log.length;
-const palierEnCours = () => Math.floor(crans() / CRANS) + 1;
-const coffreAu = n => (P.coffres || []).find(c => c.palier === n);
-function recompense(n) {
-  const c = coffreAu(n);
-  if (c) {
-    return { type: 'coffre', nom: c.libelle, coffre: c };
-  }
-  const k = (n - 1) % 3;
-  const i = Math.floor((n - 1) / 3);
-  if (k === 0) {
-    return { type: 'badge', nom: `Badge ${BADGES[i % BADGES.length]}` };
-  }
-  if (k === 1) {
-    const c2 = CADRES[i % CADRES.length];
-    return { type: 'cadre', nom: c2[1], cadre: c2[0] };
-  }
-  return { type: 'couleur', nom: COULEURS[i % COULEURS.length] };
+function semaine() {
+  const L = lundi(P.day);
+  const faites = P.log.filter(l => l.d >= L && l.d <= P.day).length;
+  const prevues = [...Array(7).keys()].filter(i => L + i >= 0 && jourSeance(L + i)).length * PAR_JOUR;
+  return { faites, prevues };
 }
-// Un coffre s'ouvre dès que son palier est franchi
-function ouvrirCoffres() {
-  const cur = palierEnCours();
-  for (const c of P.coffres || []) {
-    if (!c.ouvert && c.palier < cur) {
-      c.ouvert = P.day;
+// Une case par séance prévue cette semaine
+function barreSemaine({ faites, prevues } = semaine(), titre = 'Cette semaine') {
+  const n = Math.max(prevues, faites, 1);
+  return `<div class="objectif" role="group" aria-label="${esc(titre)}"><div class="objectif-head">${ico('semaine')}<span>${esc(titre)} : <b>${plural(faites, 'séance')} sur ${prevues}</b></span><small>${PAR_JOUR} par jour de révision</small></div>
+    <div class="crans" style="--n:${n}" role="img" aria-label="${plural(faites, 'séance')} faite${faites > 1 ? 's' : ''} sur ${prevues}">${[...Array(n).keys()].map(i => `<i class="${i < faites ? 'on' : ''}"></i>`).join('')}</div></div>`;
+}
+
+// ---------- Récompenses prévues par les parents ----------
+// Une récompense est atteinte à la séance terminée dont le numéro égale son seuil
+function atteindreRecompenses(logId) {
+  for (const r of P.recompenses || []) {
+    if (r.atteinte === null && crans() >= r.seance) {
+      r.atteinte = P.day;
+      r.log = logId;
     }
   }
 }
-const gagnees = () => [...Array(palierEnCours() - 1).keys()].map(i => ({ n: i + 1, ...recompense(i + 1) }));
-const cadreDe = k => CADRES.find(c => c[0] === k);
-const cadreStyle = () => (cadreDe(P.profil.cadre) ? `box-shadow:0 0 0 3px ${cadreDe(P.profil.cadre)[2]}` : '');
-// Une barre : les séances du palier en cours et la récompense qui l'attend ; jamais le total
-function barreHtml(k, cur, r, titre, suite = true) {
-  const coffre = r.type === 'coffre';
-  const quoi = coffre ? 'un coffre, ce qu’il contient est une surprise' : `<b>${esc(r.nom)}</b>`;
-  return `<section class="card panel prog" aria-label="${esc(titre)}"><div class="prog-head"><b>${esc(titre)} : palier ${cur}</b><span>${plural(k, 'séance')} sur ${CRANS}</span></div>
-    <div class="pbar" role="progressbar" aria-label="Palier ${cur}" aria-valuemin="0" aria-valuemax="${CRANS}" aria-valuenow="${k}"><i style="width:${(100 * k / CRANS).toFixed(1)}%"></i></div>
-    ${suite ? `<p class="prog-next${coffre ? ' coffre' : ''}">${ico(coffre ? 'coffre' : r.type)}<span>Au palier ${cur} : ${quoi}</span></p>` : ''}</section>`;
-}
-function piste({ titre = 'Ta progression' } = {}) {
-  const cur = palierEnCours();
-  return barreHtml(crans() % CRANS, cur, recompense(cur), titre);
-}
-function carteCoffre(moi = true) {
-  const prochain = (P.coffres || []).filter(c => !c.ouvert).sort((a, b) => a.palier - b.palier)[0];
-  if (!prochain) {
-    return `<div class="mini"><b>Pas de coffre pour l’instant</b><p>${moi ? 'Tes parents peuvent en poser un : une vraie récompense, cachée jusqu’au palier.' : 'Pose un coffre : une vraie récompense, cachée jusqu’au palier.'}</p></div>`;
+const prochaineRecompense = () => (P.recompenses || []).filter(r => r.atteinte === null).sort((a, b) => a.seance - b.seance)[0];
+function carteRecompense(moi = true) {
+  const r = prochaineRecompense();
+  if (!r) {
+    return moi ? '' : '<div class="mini"><b>Pas de récompense prévue</b><p>Tu peux en prévoir une : un film, une sortie… Elle arrive au bout d’un nombre de séances.</p></div>';
   }
-  const n = prochain.palier * CRANS - crans();
-  return `<div class="mini coffre"><b>${ico('coffre')}Prochain coffre : palier ${prochain.palier}</b><p>${moi ? `Encore ${plural(n, 'séance')}. Ce qu’il contient est une surprise.` : `Encore ${plural(n, 'séance')} : « ${esc(prochain.libelle)} ».`}</p></div>`;
+  const n = r.seance - crans();
+  return `<div class="mini">${ico('cadeau')}<b style="display:inline">${esc(r.libelle)}</b><p>${moi ? `Une récompense de tes parents, dans ${plural(n, 'séance')}.` : `Dans ${plural(n, 'séance')}.`}</p></div>`;
 }
 
 // ---------- Feuille à l'écran : les trous, lignes, cadres, cases et cellules vides deviennent des champs ----------
 const CACHE = {};
+// Les chapitres où l'on répond par des expressions (x², racines, fractions) : un essai sur M05
+const SAISIE_MATHS = new Set(['M05']);
+function champMaths(q, ligne = null) {
+  const m = document.createElement('math-field');
+  m.className = 'mf';
+  m.dataset.q = q.id;
+  if (ligne !== null) {
+    m.dataset.l = ligne;
+  }
+  m.setAttribute('math-virtual-keyboard-policy', 'manual');
+  m.setAttribute('aria-label', ligne === null ? q.label : `${q.label}, ligne ${ligne + 1}`);
+  return m;
+}
 function feuille(code, numero) {
   const key = code + '-' + numero;
   if (CACHE[key]) {
     return CACHE[key];
   }
   const f = byCode[code].exercices.find(e => e.numero === numero);
+  const maths = SAISIE_MATHS.has(code);
   const d = document.createElement('div');
   d.innerHTML = f ? f.html : '';
   const walker = document.createTreeWalker(d, NodeFilter.SHOW_TEXT);
@@ -848,6 +801,10 @@ function feuille(code, numero) {
       el.setAttribute('aria-label', 'Case à cocher');
       continue;
     }
+    if (el.classList.contains('trou') && maths) {
+      el.replaceWith(champMaths(nouvelle('expr', true, texte(el.closest('li, p, td')))));
+      continue;
+    }
     if (el.classList.contains('trou')) {
       const q = nouvelle('trou', true, texte(el.closest('li, p, td')));
       const i = document.createElement('input');
@@ -860,6 +817,16 @@ function feuille(code, numero) {
     const cadre = el.classList.contains('cadre');
     const n = cadre ? parseInt(el.style.getPropertyValue('--n'), 10) || 3 : el.children.length;
     const q = nouvelle(cadre ? 'calcul' : 'redaction', true, texte(el.previousElementSibling));
+    if (cadre && maths) {
+      // Une ligne par étape, chacune son champ mathématique
+      const bloc = document.createElement('div');
+      bloc.className = 'mf-lignes';
+      for (let i = 0; i < Math.max(2, n); i++) {
+        bloc.append(champMaths(q, i));
+      }
+      el.replaceWith(bloc);
+      continue;
+    }
     const ta = document.createElement('textarea');
     ta.className = 'redac' + (cadre ? ' calc' : '');
     ta.dataset.q = q.id;
@@ -877,9 +844,18 @@ const repTexte = (q, v) => {
   }
   return q.kind === 'coche' ? `case ${v.map(i => i + 1).join(', ')} cochée` : String(v);
 };
+// Une réponse saisie au clavier de maths s'affiche comme une formule
+function repHtml(q, v) {
+  const mathsLike = q.kind === 'expr' || (q.kind === 'calcul' && /[\\^{]/.test(String(v || '')));
+  if (!mathsLike || !rempli(q, v) || !window.MathLive) {
+    return esc(repTexte(q, v));
+  }
+  return String(v).split('\n').filter(Boolean).map(l => MathLive.convertLatexToMarkup(l)).join('<br>');
+}
 const PAR = q => (q.kind === 'redaction' || q.kind === 'calcul' ? 'IA' : 'règle');
 const INDICE = {
   trou: 'Relis l’encadré « Méthode » de la fiche, puis refais pas à pas.',
+  expr: 'Relis l’encadré « Méthode » de la fiche, puis refais pas à pas.',
   case: 'Relis l’encadré « Méthode » de la fiche, puis refais pas à pas.',
   calcul: 'Écris chaque étape sur une ligne : l’erreur se voit mieux.',
   redaction: 'Relis l’encadré « À retenir » : ta réponse doit reprendre ses mots clés.',
@@ -922,6 +898,8 @@ function hydrater(root, F, rep, { res = null, verrou = () => false, onChange = n
     if (el.classList.contains('coche')) {
       const groupe = champs.filter(x => x.classList.contains('coche') && x.dataset.q === el.dataset.q);
       el.setAttribute('aria-pressed', String(!!(v && v.includes(groupe.indexOf(el)))));
+    } else if (el.tagName === 'MATH-FIELD' && el.dataset.l != null) {
+      el.value = String(v ?? '').split('\n')[+el.dataset.l] ?? '';
     } else {
       el.value = v ?? '';
     }
@@ -940,6 +918,12 @@ function hydrater(root, F, rep, { res = null, verrou = () => false, onChange = n
           el.setAttribute('aria-pressed', String(el.getAttribute('aria-pressed') !== 'true'));
           const groupe = champs.filter(x => x.classList.contains('coche') && x.dataset.q === el.dataset.q);
           rep[q.id] = groupe.map((b, i) => (b.getAttribute('aria-pressed') === 'true' ? i : -1)).filter(i => i >= 0);
+          onChange();
+        };
+      } else if (el.tagName === 'MATH-FIELD' && el.dataset.l != null) {
+        // Un calcul en plusieurs lignes : une ligne par champ, gardées ensemble
+        el.oninput = () => {
+          rep[q.id] = champs.filter(x => x.dataset.q === el.dataset.q).map(x => x.value).join('\n').replace(/\n+$/, '');
           onChange();
         };
       } else {
@@ -982,6 +966,48 @@ function hydrater(root, F, rep, { res = null, verrou = () => false, onChange = n
       }
     }
   }
+}
+
+// ---------- Clavier de maths : s'ouvre quand on touche un champ mathématique ----------
+function clavierMaths() {
+  if (!window.mathVirtualKeyboard || clavierMaths.pret) {
+    return;
+  }
+  clavierMaths.pret = true;
+  // Pas de son aux touches : la maquette reste silencieuse
+  MathfieldElement.soundsDirectory = null;
+  const k = (label, insert, extra = {}) => ({ label, insert, ...extra });
+  mathVirtualKeyboard.layouts = [{
+    label: 'Maths',
+    tooltip: 'Clavier de maths',
+    rows: [
+      [k('x', 'x', { class: 'tex' }), k('y', 'y', { class: 'tex' }), '(', ')', k('x²', '#@^{2}'), k('xⁿ', '#@^{#0}'), k('√', '\\sqrt{#0}')],
+      ['7', '8', '9', k('÷', '\\div'), k('×', '\\times'), k('a/b', '\\frac{#@}{#0}'), '[backspace]'],
+      ['4', '5', '6', k('−', '-'), k('+', '+'), k('=', '='), '[hide-keyboard]'],
+      ['1', '2', '3', '0', k(',', '{,}'), '[left]', '[right]'],
+    ],
+  }];
+  mathVirtualKeyboard.editToolbar = 'none';
+  document.addEventListener('focusin', e => {
+    if (e.target.tagName === 'MATH-FIELD' && !e.target.readOnly) {
+      mathVirtualKeyboard.show();
+      // Le clavier occupe le bas de l'écran : on laisse de la place dessous et on remonte le champ au-dessus
+      setTimeout(() => {
+        document.body.style.paddingBottom = `${Math.round(mathVirtualKeyboard.boundingRect.height || 300)}px`;
+        e.target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }, 120);
+    }
+  });
+  document.addEventListener('focusout', e => {
+    if (e.target.tagName === 'MATH-FIELD') {
+      setTimeout(() => {
+        if (document.activeElement?.tagName !== 'MATH-FIELD') {
+          mathVirtualKeyboard.hide();
+          document.body.style.paddingBottom = '';
+        }
+      }, 80);
+    }
+  });
 }
 
 // ---------- Outils d'interface ----------
@@ -1051,13 +1077,13 @@ function enTete(zone, tab) {
   } else if (role === 'eleve') {
     const s = serieEtat();
     el.innerHTML = `<a class="brand" href="#/aujourdhui">${LOGO}</a>
-      <nav class="tabs" aria-label="Menu">${lien('#/aujourdhui', 'Aujourd’hui', 'aujourdhui')}${lien('#/collection', 'Ma collection', 'collection')}</nav>
-      <span class="sp"></span><span class="wallet" role="img" aria-label="Série de ${plural(s.n, 'jour')}, ${plural(s.restants, 'nitro')} cette semaine"><span title="Jours de série">${ico('flamme')}${s.n}</span><span title="Nitros cette semaine">${ico('nitro')}${s.restants}</span></span>
-      <a class="avatar" href="#/reglages" aria-label="Mes réglages" style="${cadreStyle()}">${avatar(P.profil.avatar)}</a>`;
+      <nav class="tabs" aria-label="Menu">${lien('#/aujourdhui', 'Aujourd’hui', 'aujourdhui')}${lien('#/chapitres', 'Mes chapitres', 'chapitres')}</nav>
+      <span class="sp"></span><span class="wallet"><span title="Jours de révision d’affilée" role="img" aria-label="Série de ${plural(s.n, 'jour')}">${ico('coche')}${s.n}</span></span>
+      <a class="avatar" href="#/reglages" aria-label="Mes réglages">${avatar(P.profil.avatar)}</a>`;
   } else if (role === 'parent') {
-    const aDonner = (P.coffres || []).filter(c => c.ouvert && !c.donne).length;
+    const aDonner = (P.recompenses || []).filter(r => r.atteinte !== null && !r.donnee).length;
     el.innerHTML = `<a class="brand" href="#/famille">${LOGO}</a>
-      <nav class="tabs" aria-label="Menu">${lien('#/famille', 'Famille', 'famille')}${lien('#/famille/coffres', 'Coffres', 'coffres', aDonner ? `<span class="count" aria-label="${plural(aDonner, 'récompense')} à donner">${aDonner}</span>` : '')}${lien('#/famille/invites', 'Invités', 'invites')}</nav>
+      <nav class="tabs" aria-label="Menu">${lien('#/famille', 'Famille', 'famille')}${lien('#/famille/recompenses', 'Récompenses', 'recompenses', aDonner ? `<span class="count" aria-label="${plural(aDonner, 'récompense')} à donner">${aDonner}</span>` : '')}${lien('#/famille/invites', 'Invités', 'invites')}</nav>
       <span class="sp"></span><a class="who" href="#/compte">Mon compte</a>`;
   } else if (role === 'invite') {
     el.innerHTML = `<a class="brand" href="#/suivi/leo">${LOGO}</a><span class="sp"></span><span class="who">Suivi de ${esc(P.profil.prenom)}</span><a class="who" href="#/compte">Mon compte</a>`;
@@ -1130,7 +1156,8 @@ function barreDemo(chemin) {
         if (!q.required || (der && der.res[q.id] === true) || rempli(q, P.cur.rep[q.id])) {
           continue;
         }
-        P.cur.rep[q.id] = q.kind === 'coche' ? [0] : q.kind === 'trou' ? String(10 + q.id) : 'Ma réponse, écrite pour la démonstration.';
+        const maths = SAISIE_MATHS.has(P.cur.code);
+        P.cur.rep[q.id] = q.kind === 'coche' ? [0] : q.kind === 'trou' ? String(10 + q.id) : maths ? (q.kind === 'calcul' ? `x^{2}+${q.id}x\n=x(x+${q.id})` : `${q.id + 2}x^{2}+${q.id}`) : 'Ma réponse, écrite pour la démonstration.';
       }
       save();
       route();
@@ -1159,7 +1186,7 @@ function simuler(n) {
         const rec = { id: P.seq++, d: P.day, code: s.code, type: s.type, k: T.k, feuille: T.feuille, pct, ok: pct >= SEUIL, n: 12, essais };
         x[T.k] = { pct, ok: rec.ok, d: P.day, log: rec.id };
         P.log.push(rec);
-        ouvrirCoffres();
+        atteindreRecompenses(rec.id);
       }
     }
     P.day++;
@@ -1183,11 +1210,11 @@ const PLAN = [
   ['Élève', [
     ['/bienvenue', 'Bienvenue (première connexion)'], ['/aujourdhui', 'Aujourd’hui'], ['/aujourdhui/matieres', 'Choisir une matière'],
     ['/seance', 'Séance : cours ou rappel, feuille, résultat, corrigé, bilan (lancer d’abord une séance)'],
-    ['/collection', 'Ma collection'], ['/chapitre/M01', 'Un chapitre'], ['/chapitre/M01/cours', 'Relire le cours'],
+    ['/chapitres', 'Mes chapitres'], ['/chapitre/M01', 'Un chapitre'], ['/chapitre/M01/cours', 'Relire le cours'],
     ['/reglages', 'Réglages'], ['/reglages/famille', 'Ma famille (inviter un parent ou un proche)'],
   ]],
   ['Parent', [
-    ['/famille', 'Tableau de bord et trajectoire'], ['/famille/coffres', 'Coffres'], ['/famille/eleve/leo', 'Détail d’un élève'],
+    ['/famille', 'Tableau de bord et trajectoire'], ['/famille/recompenses', 'Récompenses'], ['/famille/eleve/leo', 'Détail d’un élève'],
     ['/famille/invites', 'Invités'],
   ]],
   ['Invité et tous les comptes', [['/suivi/leo', 'Suivi en lecture seule'], ['/compte', 'Mon compte']]],
@@ -1200,17 +1227,13 @@ function vuePlan(el) {
 }
 
 // ---------- Public ----------
-// La barre d'ouverture : une séance s'ajoute au chargement, une seule fois
-const barreDemo1 = () => barreHtml(1, 6, { type: 'cadre', nom: 'Cadre flamme' }, 'Ta progression');
 function vuePresentation(el) {
   const N = THEMES.length;
-  el.innerHTML = `<section class="acc-hero"><div>
-      <h1>Tout le programme de 3ème, une séance à la fois.</h1>
-      <p class="lead">${N} chapitres, 8 matières. Deux séances par jour, à ton rythme. Chaque séance terminée fait avancer ta barre : trois séances font un palier, et chaque palier a sa récompense.</p>
+  el.innerHTML = `<section class="acc-hero">
+      <h1>Tout le programme de 3ème, par petites séances.</h1>
+      <p class="lead">${N} chapitres, 8 matières. Chaque jour, deux courtes séances : le site te dit quoi réviser, et chaque chapitre se gagne en trois étoiles.</p>
       <div class="actions"><a class="btn big" href="#/inscription">Créer mon compte</a><a class="lnk" href="#/connexion">J’ai déjà un compte</a></div>
-      <p class="gratuit">Gratuit cette année : la saison pilote est ouverte aux élèves de 3ème.</p></div>
-    <div class="acc-demo" aria-hidden="true">${barreDemo1()}
-      <div class="mini coffre"><b>${ico('coffre')}Prochain coffre : palier 8</b><p>Posé par tes parents. Ce qu’il contient est une surprise.</p></div></div></section>
+      <p class="gratuit">Gratuit cette année : la saison pilote est ouverte aux élèves de 3ème.</p></section>
     <div class="acc">
     <section class="acc-sec acc-accroche"><h2>Fait pour ceux qui n’aiment pas réviser</h2>
       <ul><li>Une seule notion par séance.</li><li>Peu de texte, beaucoup d’air.</li><li>Les premiers exercices sont faciles : tu démarres en réussissant.</li>
@@ -1223,9 +1246,8 @@ function vuePresentation(el) {
         <li>${starSvg('')}<b>La deuxième</b><span>Deux jours plus tard, la feuille 2, sans regarder le cours.</span></li>
         <li>${starSvg('')}<b>La troisième</b><span>Une semaine après, une révision. Le chapitre est maîtrisé.</span></li></ol></section>
 
-    <section class="acc-sec acc-coffre"><div><h2 class="h1" style="margin:0">Des coffres, posés par tes parents</h2>
-      <p>Tes parents peuvent cacher une vraie récompense sur un palier à venir. Tu vois le coffre arriver, pas ce qu’il contient. Il s’ouvre quand tu atteins le palier.</p></div>
-      <div class="mini coffre" aria-hidden="true"><b>${ico('coffre')}Prochain coffre : palier 9</b><p>Encore 4 séances. Ce qu’il contient est une surprise.</p></div></section>
+    <section class="acc-sec"><h2>Une récompense de tes parents</h2>
+      <p>Tes parents peuvent prévoir une vraie récompense : un film, une sortie. Tu vois combien de séances il te reste pour l’avoir.</p></section>
 
     <section class="acc-sec"><h2>Toutes les matières</h2>
       <p>Dans cette première version, tout y est : les ${N} chapitres du brevet 2027, dans les 8 matières des épreuves écrites. Chaque point est un chapitre.</p>
@@ -1236,27 +1258,18 @@ function vuePresentation(el) {
       <p>D’autres programmes suivront.</p></section>
 
     <section class="acc-parents"><h2>Et tes parents ?</h2>
-      <p>À l’inscription, on prévient un parent. Il peut suivre tes séances et poser des coffres sur tes paliers. Tes grands-parents aussi peuvent suivre, si tu les invites.</p></section>
+      <p>À l’inscription, on prévient un parent. Il peut suivre tes séances et prévoir une récompense. Tes grands-parents aussi peuvent suivre, si tu les invites.</p></section>
 
     <section class="acc-faq"><h2>Questions</h2>
       ${[
         ['C’est gratuit ?', 'Oui, pendant toute la saison pilote, pour l’année de 3ème 2026-2027.'],
         ['Ça marche sur téléphone ?', 'Oui : téléphone, tablette ou ordinateur. Rien à installer.'],
-        ['Combien de temps par jour ?', 'Deux séances d’environ 20 minutes, à ton rythme. Il n’y a pas de chrono.'],
-        ['Et si je rate un jour ?', 'Tu as deux nitros par semaine : un jour prévu sans séance, un nitro te fait rattraper et ta série continue.'],
+        ['Combien de temps par jour ?', 'Deux séances, à ton rythme.'],
+        ['Et si je rate un jour ?', 'Tu peux manquer deux jours par semaine sans casser ta série.'],
         ['Et après la 3ème ?', 'D’autres programmes suivront.'],
       ].map(([q, r]) => `<details><summary>${q}</summary><p>${r}</p></details>`).join('')}</section>
 
-    <section class="acc-fin"><h2>Ton premier palier est à trois séances.</h2><a class="btn big" href="#/inscription">Créer mon compte</a></section></div>`;
-  // Une séance de plus sur la barre : le seul mouvement de la page
-  setTimeout(() => {
-    const b = $('.acc-demo .pbar', el);
-    if (b) {
-      b.firstChild.style.width = (100 * 2 / CRANS).toFixed(1) + '%';
-      b.setAttribute('aria-valuenow', 2);
-      $('.acc-demo .prog-head span', el).textContent = '2 séances sur 3';
-    }
-  }, 700);
+    <section class="acc-fin"><h2>Ta première séance t’attend.</h2><a class="btn big" href="#/inscription">Créer mon compte</a></section></div>`;
 }
 
 // Inscription et connexion partagent l'écran « regarde ta boîte mail »
@@ -1410,19 +1423,19 @@ function vueInvitation(el, jeton) {
 }
 function vueMentions(el) {
   el.innerHTML = `<div class="texte"><h1 class="h1">Mentions légales</h1>
-    <h2>Éditeur</h2><p>Site édité par <mark>nom de l’éditeur</mark>, <mark>adresse</mark>. Contact : <mark>adresse e-mail</mark>.</p>
+    <h2>Éditeur</h2><p>Site édité par <mark>nom de l’éditeur</mark>, <mark>adresse</mark>. Contact : contact@nitroz.fr.</p>
     <h2>Directeur de la publication</h2><p><mark>nom</mark>.</p>
-    <h2>Hébergement</h2><p><mark>hébergeur, adresse</mark>. Les données sont hébergées dans l’Union européenne.</p>
+    <h2>Hébergement</h2><p>Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Allemagne. Les données sont hébergées dans l’Union européenne.</p>
     <h2>Contenus</h2><p>Les fiches de cours et d’exercices sont écrites pour ce site. Les programmes suivis sont ceux du cycle 4 de l’Éducation nationale.</p></div>`;
 }
 const TEXTE_DONNEES = `<h1 class="h1">Tes données</h1>
     <p>En bref : on garde le minimum pour que tu puisses réviser et que tes parents puissent suivre, si tu les invites. Pas de publicité, rien n’est vendu.</p>
-    <h2>Ce qu’on garde</h2><ul><li>Ton prénom et ton adresse e-mail.</li><li>Tes séances : dates, réponses aux feuilles, notes, étoiles.</li><li>Les adresses des personnes que tu invites.</li><li>Les appareils sur lesquels tu es connecté.</li></ul>
+    <h2>Ce qu’on garde</h2><ul><li>Ton prénom et ton adresse e-mail.</li><li>Tes séances : dates, réponses aux feuilles, notes, étoiles.</li><li>Les adresses des personnes que tu invites.</li></ul>
     <h2>Qui les voit</h2><ul><li>Toi.</li><li>Un parent que tu as invité : tes séances, tes réponses, les corrections.</li><li>Un proche que tu as invité : tes étoiles et ta série, pas tes réponses.</li></ul>
-    <h2>La correction par IA</h2><p>Les réponses rédigées sont envoyées à un service d’intelligence artificielle pour être corrigées : <mark>nom du service</mark>. On n’envoie que la réponse et la question, jamais ton nom ni ton adresse.</p>
+    <h2>La correction par IA</h2><p>Les réponses rédigées sont envoyées à un service d’intelligence artificielle pour être corrigées : un modèle Mistral, hébergé chez OVH. On n’envoie que la réponse et la question, jamais ton nom ni ton adresse.</p>
     <h2>Ton parent est prévenu</h2><p>À ton inscription, le parent que tu indiques reçoit un e-mail. Il peut confirmer son accord et suivre tes révisions, ou demander la suppression de ton compte.</p>
-    <h2>Combien de temps</h2><p>Tant que ton compte existe. Sans connexion pendant <mark>durée</mark>, il est supprimé, après un e-mail pour te prévenir.</p>
-    <h2>Tes droits</h2><p>Tu peux tout voir et tout supprimer depuis <a class="lnk" href="#/compte">Mon compte</a>. Pour une question : <mark>adresse e-mail</mark>.</p>`;
+    <h2>Combien de temps</h2><p>Tant que ton compte existe. Sans connexion pendant 6 mois, il est supprimé, après un e-mail pour te prévenir.</p>
+    <h2>Tes droits</h2><p>Tu peux tout voir et tout supprimer depuis <a class="lnk" href="#/compte">Mon compte</a>. Pour une question : <a class="lnk" href="mailto:contact@nitroz.fr">contact@nitroz.fr</a>.</p>`;
 function vueConfidentialite(el) {
   el.innerHTML = `<div class="texte">${TEXTE_DONNEES}</div>`;
 }
@@ -1457,7 +1470,7 @@ function vueBienvenue(el) {
     corps = `<h1 class="h1">Quels jours veux-tu réviser ?</h1>
       <p class="muted">Ces jours-là, deux séances d’environ 20 minutes. Les autres jours sont des jours de repos : ta série ne bouge pas.</p>
       <div class="pills">${SEMAINE.map(j => `<button data-j="${j}" aria-pressed="${P.rythme.jours.includes(j)}">${JOUR_NOM[j]}</button>`).join('')}</div>
-      <p class="muted">Si tu rates un jour prévu, un nitro te fait rattraper : tu en as ${NITROS} par semaine.</p>
+      <p class="muted">Tu peux manquer ${MANQUES} jours prévus par semaine sans casser ta série.</p>
       <button class="btn big" id="next" ${P.rythme.jours.length ? '' : 'disabled'}>C’est parti</button>`;
   }
   el.innerHTML = `<div class="solo"><div class="card">${pas}${corps}</div></div>`;
@@ -1488,16 +1501,34 @@ function vueBienvenue(el) {
   };
 }
 
-// La séance du jour, sur la carte blanche : le seul bouton violet de l'écran
+// La séance à faire maintenant, sur la carte blanche : le seul bouton violet de l'écran
 function carteDefi(s, { encours = false, tag = 'Séance du jour', autre = true } = {}) {
   const t = byCode[s.code];
   const T = TYPES[s.type];
-  return `<article class="quest" data-m="${t.matiere}"><span class="qtag">${encours ? 'Séance en cours' : tag}</span><span class="qsub">${MNOM(t.matiere)}, ${T.label.toLowerCase()}</span>
+  return `<article class="quest" data-m="${t.matiere}"><span class="stag">${encours ? `${tag} · en cours` : tag}</span><span class="qsub">${MNOM(t.matiere)}, ${T.label.toLowerCase()}</span>
     <h2>${titreCode(t)}</h2>${stars(etoiles(s.code), { goal: T.star, size: 26 })}
     <p>${encours ? `Tu en étais à l’étape « ${STEP_LABEL[P.cur.step]} ». Tout ce que tu as fait est gardé.` : programme(t)}</p>
     ${etapesHtml(s)}
     <div class="quest-foot"><button class="btn" id="go">${encours ? 'Reprendre la séance' : 'Lancer la séance'}</button></div>
     <p class="qsmall">Environ ${dureeSeance(s)} min, à ton rythme.${autre && !encours ? ' <a href="#/aujourdhui/matieres">Plutôt une autre matière ?</a>' : ''}</p></article>`;
+}
+// Les séances du jour : celles faites, celle en cours, puis les suivantes, sur des chapitres différents
+function seancesDuJour() {
+  const out = P.log.filter(l => l.d === P.day).map(l => ({ code: l.code, type: l.type, faite: l }));
+  const pris = new Set(out.map(x => x.code));
+  if (P.cur) {
+    out.push({ code: P.cur.code, type: P.cur.type, encours: true });
+    pris.add(P.cur.code);
+  }
+  while (out.length < PAR_JOUR) {
+    const s = seance(P.day, pris);
+    if (!s) {
+      break;
+    }
+    out.push(s);
+    pris.add(s.code);
+  }
+  return out;
 }
 function vueAujourdhui(el) {
   if (!P.profil.bienvenue) {
@@ -1508,42 +1539,50 @@ function vueAujourdhui(el) {
     P.cur = null;
     save();
   }
-  const n = faitesLe(P.day);
-  const fait = n >= PAR_JOUR;
-  const s = P.cur ? { code: P.cur.code, type: P.cur.type } : fait ? null : seance(P.day);
   const prenom = esc(P.profil.prenom);
-  let main;
-  if (s) {
-    main = carteDefi(s, { encours: !!P.cur, tag: `Séance ${Math.min(n + 1, PAR_JOUR)} sur ${PAR_JOUR} aujourd’hui` });
-  } else if (fait) {
-    const l = P.log.filter(x => x.d === P.day).at(-1);
-    const t = byCode[l.code];
-    main = `<div class="card done" data-m="${t.matiere}">${stars(etoiles(l.code), { size: 34 })}<h2>Tes deux séances sont faites</h2>
-      <p class="muted">Dernière : ${titreCode(t)}, ${l.pct} %. ${l.ok ? 'Une étoile de plus dans ta collection.' : 'La feuille reviendra, l’étoile t’attend.'}</p>
-      <p class="muted" style="margin-top:14px">Tu peux t’arrêter là pour aujourd’hui.</p>
-      <p style="margin-top:22px"><a class="btn ghost" href="#/aujourdhui/matieres">Faire une autre séance</a></p></div>`;
+  const liste = seancesDuJour();
+  const faites = liste.filter(x => x.faite).length;
+  const aFaireIdx = liste.findIndex(x => !x.faite);
+  const carte = (x, i) => {
+    const t = byCode[x.code];
+    const num = `Séance ${i + 1}`;
+    if (x.faite) {
+      return `<div class="mini seance faite" data-m="${t.matiere}"><span class="stag">${ico('coche')}${num} · faite</span><b>${titreCode(t)}</b>${stars(etoiles(x.code))}<p>${x.faite.pct} %. ${x.faite.ok ? 'Feuille réussie.' : 'La feuille reviendra, l’étoile t’attend.'}</p></div>`;
+    }
+    if (i === aFaireIdx) {
+      return carteDefi(x, { encours: !!x.encours, tag: num });
+    }
+    return `<div class="mini seance ensuite" data-m="${t.matiere}"><span class="stag">${num} · ensuite</span><b>${titreCode(t)}</b><p>${TYPES[x.type].label}. Environ ${dureeSeance(x)} min.</p></div>`;
+  };
+  let jour;
+  if (!liste.length) {
+    jour = '<div class="card done"><h2>Tous les chapitres disponibles sont acquis</h2><p class="muted">De nouvelles fiches arrivent bientôt.</p></div>';
   } else {
-    main = '<div class="card done"><h2>Tous les chapitres disponibles sont acquis</h2><p class="muted">De nouvelles fiches arrivent bientôt.</p></div>';
+    jour = `<div class="jour">${liste.slice(0, Math.max(PAR_JOUR, aFaireIdx + 1)).map(carte).join('')}</div>`;
+    if (aFaireIdx < 0) {
+      jour += '<p class="muted" style="margin:-8px 0 22px">Tu peux t’arrêter là pour aujourd’hui. <a class="lnk" href="#/aujourdhui/matieres">Faire une autre séance</a></p>';
+    }
   }
-  const titre = fait && !P.cur ? `Bien joué, ${prenom}` : n && !P.cur ? `Bien joué, ${prenom}. Encore une séance` : `Salut ${prenom}, voici ta séance`;
+  const titre = aFaireIdx < 0 ? `Bien joué, ${prenom} : tes deux séances sont faites` : faites ? `Bien joué, ${prenom}. Encore une séance` : `Salut ${prenom}, voici tes séances`;
   el.innerHTML = `<p class="date">${dateLongue(P.day)}</p><h1 class="h1">${titre}</h1>
-    ${piste()}
-    <div class="cols">${main}<div class="stack">${carteSerie()}${carteCoffre()}</div></div>`;
+    ${barreSemaine()}${jour}
+    <div class="apres">${carteSerie()}<div class="stack">${carteRecompense()}</div></div>`;
   const g = $('#go', el);
   if (g) {
-    g.onclick = () => lancer(s.code, s.type);
+    const x = liste[aFaireIdx];
+    g.onclick = () => lancer(x.code, x.type);
   }
 }
 
 let MAT_SEL = null;
 function vueMatieres(el) {
-  const prop = P.cur || faitesLe(P.day) >= PAR_JOUR ? null : seance(P.day);
+  const prop = seancesDuJour().find(x => !x.faite) || null;
   const rows = AVEC.map(m => {
     const d = m.themes.filter(t => t.dispo);
     const cartes = d.filter(t => P.t[t.code]).length;
     const fin = !proposition(m.matiere);
     return `<button data-k="${m.matiere}" data-m="${m.matiere}" aria-pressed="${MAT_SEL === m.matiere}"><i class="dot"></i>
-      <span><b>${MNOM(m.matiere)}</b><small>${cartes ? `${plural(cartes, 'carte')} dans ta collection` : 'Pas encore commencée'}${fin ? ' · tout est acquis' : ''}</small></span>
+      <span><b>${MNOM(m.matiere)}</b><small>${cartes ? `${plural(cartes, 'chapitre')} commencé${cartes > 1 ? 's' : ''}` : 'Pas encore commencée'}${fin ? ' · tout est acquis' : ''}</small></span>
       <span class="tagp">${prop && byCode[prop.code].matiere === m.matiere ? 'proposée aujourd’hui' : ''}</span></button>`;
   }).join('');
   let droite;
@@ -1592,7 +1631,7 @@ function terminer() {
   x[T.k] = { pct: rec.pct, ok: rec.ok, d: P.day, log: rec.id };
   P.log.push(rec);
   s.log = rec.id;
-  ouvrirCoffres();
+  atteindreRecompenses(rec.id);
 }
 // « Explique-moi comme si j'avais 5 ans » : dans le site, chaque explication est écrite à l'avance dans la fiche,
 // juste après l'encadré qu'elle explique, à deux niveaux. M01 reprend les textes de l'écran voté (features.html).
@@ -1712,7 +1751,6 @@ function vueSeance(el, stepUrl) {
   const idx = T.steps.indexOf(s.step);
   const stepper = `<div class="stepper">${T.steps.map((x, i) => `<span class="${i === idx ? 'on' : i < idx ? 'past' : ''}"><i>${i < idx ? '✓' : i + 1}</i>${STEP_LABEL[x]}</span>`).join('')}</div>`;
   const papier = (type, body, cls = '') => `<article class="paper"><div class="shead"><span class="tag">${MNOM(t.matiere)}</span><h1>${titreCode(t)}</h1><div class="meta">${type}</div></div><div class="fiche ${cls}">${body}</div></article>`;
-  const calme = '<div class="calm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-4 6-4 9 0s6 4 9 0"/></svg><span>Pas de chrono : prends le temps qu’il te faut.</span></div>';
   const coursPli = `<details class="corr" id="pli"><summary>Revoir la fiche de cours</summary><div class="paper"><div class="fiche">${t.cours.html}</div></div></details>`;
   const aller = step => {
     s.step = step;
@@ -1734,7 +1772,7 @@ function vueSeance(el, stepUrl) {
     }
     el.innerHTML = stepper + `<div class="reader" data-m="${t.matiere}"><div class="stack">${papier(titre, corps)}${s.step === 'rappel' ? coursPli : ''}</div>
       <aside class="side"><div class="card panel"><h3>${s.step === 'cours' ? 'Lis la fiche de cours' : 'Avant la feuille'}</h3>
-        <p>${s.step === 'cours' ? 'Les encadrés « À retenir » sont l’essentiel. Un encadré pas clair ? Appuie sur la bulle : on te le réexplique avec des mots simples.' : 'Relis ces encadrés, puis fais la feuille sans regarder le cours.'}</p>${calme}
+        <p>${s.step === 'cours' ? 'Les encadrés « À retenir » sont l’essentiel. Un encadré pas clair ? Appuie sur la bulle : on te le réexplique avec des mots simples.' : 'Relis ces encadrés, puis fais la feuille sans regarder le cours.'}</p>
         <button class="btn" id="next">${s.step === 'cours' ? 'J’ai lu, à la feuille' : 'C’est bon, à la feuille'}</button></div></aside></div>`;
     $('#next', el).onclick = () => aller('feuille');
     brancherEncadres($('.paper .fiche', el), t);
@@ -1749,8 +1787,8 @@ function vueSeance(el, stepUrl) {
         <h3>${s.essai === 1 ? 'Remplis toute la feuille' : `Reprends ${aRemplir.length > 1 ? `les ${aRemplir.length} questions` : 'la question'} à revoir`}</h3>
         <div class="remplies"><span id="cpt"></span><span class="bar"><i id="bar"></i></span></div>
         <button class="btn" id="valider" disabled>Valider ma feuille</button>
+        ${SAISIE_MATHS.has(s.code) ? '<p class="astuce-clavier"><span>Touche une case : un <b>clavier de maths</b> s’ouvre, avec x², √ et les fractions. Pour un calcul, une étape par ligne.</span></p>' : ''}
         <p>${s.essai === 1 ? 'Tu peux changer tes réponses tant que tu n’as pas validé.' : 'Tes réponses justes sont gardées, en vert. Refais seulement celles en orange.'}</p>
-        ${calme}
         <div class="goalrow" style="margin:0">${stars(etoiles(s.code), { goal: T.star, size: 24 })}<p class="small">80 % de réponses justes allument la ${ORD[T.star]} étoile.</p></div></div></aside></div>`;
     const maj = () => {
       const n = aRemplir.filter(q => rempli(q, s.rep[q.id])).length;
@@ -1824,27 +1862,20 @@ function vueSeance(el, stepUrl) {
     return;
   }
 
-  // Bilan : le cran gagné, le palier franchi et sa récompense, puis l'étoile
+  // Bilan : l'étoile, la semaine, la récompense des parents si elle est atteinte
   const l = P.log.find(x => x.id === s.log);
   const n = etoiles(s.code);
   const e = etape(s.code);
   const se = serieEtat();
-  const total = P.log.indexOf(l) + 1;
-  const k = total % CRANS;
-  const franchi = k === 0 ? total / CRANS : 0;
-  const r = franchi ? recompense(franchi) : null;
-  const titre = r && r.type === 'coffre' ? 'Coffre ouvert !' : l.ok ? 'Nouvelle étoile !' : franchi ? `Palier ${franchi} franchi` : 'Séance terminée';
-  const plein = k || CRANS;
-  const recHtml = !r ? '' : r.type === 'coffre'
-    ? `<div class="reveal coffre">${ico('cadeau')}<span><small>Dans le coffre du palier ${franchi}</small><b>${esc(r.nom)}</b><small>Tes parents sont prévenus.</small></span></div>`
-    : `<div class="reveal">${ico(r.type)}<span><small>Récompense du palier ${franchi}</small><b>${esc(r.nom)}</b><small>Elle t’attend dans ta collection.</small></span></div>`;
+  const atteintes = (P.recompenses || []).filter(r => r.log === l.id);
+  const recHtml = atteintes.map(r => `<div class="reveal">${ico('cadeau')}<span><small>Récompense de tes parents</small><b>${esc(r.libelle)}</b><small>Ils sont prévenus.</small></span></div>`).join('');
   const encore = faitesLe(P.day) < PAR_JOUR;
-  el.innerHTML = stepper + `<div class="card fin" data-m="${t.matiere}"><h1>${titre}</h1>${recHtml}
-    ${barreHtml(plein, franchi || Math.floor(total / CRANS) + 1, recompense(franchi || Math.floor(total / CRANS) + 1), 'Ta progression', !franchi)}
-    <p class="muted" style="margin-top:10px">${franchi ? `Palier ${franchi} franchi : le palier ${franchi + 1} commence.` : `Encore ${plural(CRANS - k, 'séance')} pour franchir le palier ${Math.floor(total / CRANS) + 1}.`}</p>
-    <div class="bstars">${stars(n, { pop: l.ok ? n : 0, goal: l.ok ? 0 : T.star, size: 40 })}<p>${titreCode(t)} : ${l.pct} %${l.essais.length > 1 ? ` en ${l.essais.length} essais` : ' du premier coup'}. ${l.ok ? BRAVO[n] : 'La feuille reviendra bientôt, après un rappel du cours. L’étoile t’attend.'}</p></div>
-    <div class="next"><p>${ico('flamme')} Ta série : <b>${plural(se.n, 'jour')}</b> de séance d’affilée.</p>
-      <p style="margin-top:6px">${e ? `Prochaine étape pour ce chapitre : <b>${TYPES[e.type].label.toLowerCase()}</b>, ${quand(e.due)}.` : '<b>Les trois étoiles brillent.</b> La carte du chapitre passe en or.'}</p></div>
+  el.innerHTML = stepper + `<div class="card fin" data-m="${t.matiere}">${stars(n, { pop: l.ok ? n : 0, goal: l.ok ? 0 : T.star, size: 48 })}
+    <h1>${l.ok ? `Feuille réussie : ${ORD[n]} étoile` : 'Séance terminée'}</h1>
+    <p>${titreCode(t)} : ${l.pct} %${l.essais.length > 1 ? ` en ${l.essais.length} essais` : ' du premier coup'}. ${l.ok ? BRAVO[n] : 'La feuille reviendra bientôt, après un rappel du cours. L’étoile t’attend.'}</p>
+    ${recHtml}${barreSemaine()}
+    <div class="next"><p>Ta série : <b>${plural(se.n, 'jour')}</b> de révision d’affilée.</p>
+      <p style="margin-top:6px">${e ? `Prochaine étape pour ce chapitre : <b>${TYPES[e.type].label.toLowerCase()}</b>, ${quand(e.due)}.` : '<b>Les trois étoiles sont gagnées.</b> Le chapitre est maîtrisé.'}</p></div>
     <a class="btn big" href="#/aujourdhui" id="end">${encore ? 'Voir ma deuxième séance' : 'Retour à l’accueil'}</a></div>`;
   $('#end', el).onclick = () => {
     P.cur = null;
@@ -1852,30 +1883,25 @@ function vueSeance(el, stepUrl) {
   };
 }
 
-// ---------- Collection : ce que l'élève a gagné, jamais ce qui lui reste ----------
+// ---------- Mes chapitres : les chapitres commencés, leurs étoiles et leur prochaine étape ----------
 function anneau(n, max) {
   const r = 40;
   const c = 2 * Math.PI * r;
   return `<svg class="ring" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><circle class="trk" cx="48" cy="48" r="${r}"/>
     <circle class="arc" cx="48" cy="48" r="${r}" stroke-dasharray="${c * n / max} ${c}"/><text x="48" y="56" text-anchor="middle">${n}</text></svg>`;
 }
-const MEDAILLE = [['encours', 'En cours'], ['bronze', 'Bronze'], ['argent', 'Argent'], ['or', 'Or']];
-function vueCollection(el) {
+function vueChapitres(el) {
   const codes = Object.keys(P.t).filter(c => byCode[c]).sort();
-  const cartes = codes.map(c => {
+  const ligne = c => {
     const t = byCode[c];
-    const n = etoiles(c);
-    return `<a class="ccard ${MEDAILLE[n][0]}" href="#/chapitre/${c}" data-m="${t.matiere}"><span class="medal">${MEDAILLE[n][1]}</span><span class="tcode">${t.code}</span><b>${esc(t.titre)}</b>${stars(n, { size: 20 })}</a>`;
-  }).join('');
-  const recs = gagnees().reverse();
-  el.innerHTML = `<p class="date">${dateLongue(P.day)}</p><h1 class="h1">Ta collection</h1>
-    <section><h2 class="h2">Tes chapitres${codes.length ? `<small>${plural(codes.length, 'carte')}</small>` : ''}</h2>
-      ${codes.length ? `<div class="cgrid">${cartes}<a class="ccard plus" href="#/aujourdhui/matieres"><b>Commencer un autre chapitre</b><span class="muted">Choisis une matière</span></a></div>`
-        : '<p class="empty">Ta première carte arrive avec ta première séance. <a class="lnk" href="#/aujourdhui">Voir ta séance du jour</a></p>'}
-      <p class="muted small" style="margin-top:14px">Une étoile : bronze. Deux : argent. Trois : or.</p></section>
-    <section style="margin-top:44px"><h2 class="h2">Tes récompenses</h2>
-      ${recs.length ? `<div class="rgrid">${recs.map(r => `<div class="rcard ${r.type}">${ico(r.type === 'coffre' ? 'cadeau' : r.type)}<span><b>${esc(r.nom)}</b><small>${r.type === 'coffre' ? `Coffre du palier ${r.n}` : `Palier ${r.n}`}</small></span></div>`).join('')}</div>`
-        : `<p class="empty">Ta première récompense arrive au palier 1 : encore ${plural(CRANS - crans(), 'séance')}.</p>`}</section>`;
+    const e = etape(c);
+    const suite = e ? `${TYPES[e.type].label}, ${quand(e.due)}` : 'Maîtrisé';
+    return `<li><a href="#/chapitre/${c}" data-m="${t.matiere}"><span class="code">${c}</span><span class="chap">${esc(t.titre)}<small>${suite}</small></span>${stars(etoiles(c), { size: 18 })}</a></li>`;
+  };
+  el.innerHTML = `<p class="date">${dateLongue(P.day)}</p><h1 class="h1">Mes chapitres</h1>
+    ${codes.length ? `<div class="aslist" style="margin-top:0"><ul>${codes.map(ligne).join('')}</ul></div>
+      <p style="margin-top:20px"><a class="lnk" href="#/aujourdhui/matieres">Commencer un autre chapitre</a></p>`
+      : '<p class="empty">Tes chapitres apparaissent ici dès ta première séance. <a class="lnk" href="#/aujourdhui">Voir tes séances du jour</a></p>'}`;
 }
 
 // ---------- Chapitre ----------
@@ -1912,7 +1938,7 @@ function vueTheme(el, code) {
   const etat = !P.t[code] ? 'Pas encore commencé. Tu peux le commencer quand tu veux.' : n === 3 ? 'Chapitre maîtrisé.' : e ? `Prochaine étape : ${TYPES[e.type].label.toLowerCase()}, ${quand(e.due)}.` : '';
   const essais = P.log.filter(l => l.code === code).reverse();
   const pdf = [t.cours.pdf && ['Fiche de cours', t.cours.pdf], ...t.exercices.map(f => [`Feuille d’exercices ${f.numero}`, f.pdf])].filter(Boolean);
-  el.innerHTML = `<a class="back" href="#/collection">Ma collection</a>
+  el.innerHTML = `<a class="back" href="#/chapitres">Mes chapitres</a>
     <div class="cols" data-m="${t.matiere}"><div class="stack"><div class="card panel thead"><span class="chip"><i class="dot"></i>${MNOM(t.matiere)}, ${t.code}</span>
         <h1 class="h1" style="margin:16px 0 0;font-size:var(--t-l)">${titreCode(t)}</h1>${stars(n)}<p class="muted">${etat}</p>
         <ul class="timeline">${ligne('f1', '1re étoile : feuille 1', 'juste après le cours')}${ligne('f2', '2e étoile : feuille 2', 'deux jours plus tard, sans le cours')}${ligne('rev', '3e étoile : révision', 'une semaine après, rappel puis feuille 1')}</ul>
@@ -1938,17 +1964,14 @@ function vueThemeCours(el, code) {
 
 // ---------- Réglages de l'élève ----------
 function vueReglages(el) {
-  const R = { prenom: P.profil.prenom, avatar: P.profil.avatar, cadre: P.profil.cadre || '', jours: [...P.rythme.jours], sons: P.reglages.sons, anim: P.reglages.anim };
-  const cadres = gagnees().filter(r => r.type === 'cadre');
+  const R = { prenom: P.profil.prenom, avatar: P.profil.avatar, jours: [...P.rythme.jours], sons: P.reglages.sons, anim: P.reglages.anim };
   const rendre = () => {
     el.innerHTML = `<a class="back" href="#/aujourdhui">Aujourd’hui</a><h1 class="h1">Tes réglages</h1>
       <div class="cols"><form class="card form-card" id="f">
         <label class="champ"><span>Prénom</span><input name="prenom" value="${esc(R.prenom)}"></label>
         <div class="champ"><span>Avatar</span><div class="avatars">${AVATARS.map(([k, e]) => `<button type="button" data-a="${k}" aria-pressed="${R.avatar === k}" aria-label="${k}">${e}</button>`).join('')}</div></div>
-        <div class="champ"><span>Cadre d’avatar</span>${cadres.length ? `<div class="cadres"><button type="button" data-c="" aria-pressed="${!R.cadre}"><i></i>Aucun</button>${cadres.map(r => `<button type="button" data-c="${r.cadre}" aria-pressed="${R.cadre === r.cadre}"><i style="--c:${cadreDe(r.cadre)[2]}"></i>${esc(r.nom)}</button>`).join('')}</div>`
-          : '<small>Tu gagnes ton premier cadre au palier 2.</small>'}</div>
         <div class="champ"><span>Mes jours de séance</span><div class="pills">${SEMAINE.map(j => `<button type="button" data-j="${j}" aria-pressed="${R.jours.includes(j)}">${JOUR_NOM[j].slice(0, 3)}.</button>`).join('')}</div>
-          <small>Si tu rates un jour prévu, un nitro te fait rattraper : tu en as ${NITROS} par semaine.</small></div>
+          <small>Tu peux manquer ${MANQUES} jours prévus par semaine sans casser ta série.</small></div>
         <hr class="sep">
         <label class="switch"><span>Sons<small>Un petit son quand une étoile s’allume.</small></span><input type="checkbox" name="sons" ${R.sons ? 'checked' : ''}></label>
         <label class="switch"><span>Animations réduites<small>Moins de mouvement à l’écran.</small></span><input type="checkbox" name="anim" ${R.anim ? 'checked' : ''}></label>
@@ -1963,10 +1986,6 @@ function vueReglages(el) {
       R.avatar = b.dataset.a;
       rendre();
     }));
-    $$('[data-c]', el).forEach(b => (b.onclick = () => {
-      R.cadre = b.dataset.c;
-      rendre();
-    }));
     $$('[data-j]', el).forEach(b => (b.onclick = () => {
       const j = +b.dataset.j;
       R.jours = R.jours.includes(j) ? R.jours.filter(x => x !== j) : [...R.jours, j];
@@ -1976,7 +1995,6 @@ function vueReglages(el) {
       e.preventDefault();
       P.profil.prenom = R.prenom.trim() || P.profil.prenom;
       P.profil.avatar = R.avatar;
-      P.profil.cadre = R.cadre;
       P.rythme.jours = R.jours.length ? R.jours : P.rythme.jours;
       P.reglages.sons = R.sons;
       P.reglages.anim = R.anim;
@@ -2137,25 +2155,24 @@ function trajectoire() {
   };
 }
 function vueFamille(el) {
-  const L = lundi(P.day);
-  const sem = P.log.filter(l => l.d >= L);
-  const prevus = [...Array(7).keys()].filter(i => L + i >= 0 && jourSeance(L + i)).length;
   const se = serieEtat();
+  const sem = semaine();
   const bl = bloques();
   const p = P.profil;
   const tr = trajectoire();
-  const aDonner = (P.coffres || []).filter(c => c.ouvert && !c.donne);
+  const aDonner = (P.recompenses || []).filter(r => r.atteinte !== null && !r.donnee);
   el.innerHTML = `<p class="date">${dateLongue(P.day)}</p><h1 class="h1">La famille</h1>
     <div class="stack">${tr.html}
     <div class="cols"><div class="card panel" style="display:flex;flex-direction:column;gap:20px">
-        <div class="eleve-head"><span class="av" style="${cadreStyle()}">${avatar(p.avatar)}</span><div><h2>${esc(p.prenom)}</h2><p class="muted">3ème, 2026-2027 · brevet 2027</p></div></div>
-        <div class="kpis"><div class="kpi"><b>${sem.length}</b><span>séance${sem.length > 1 ? 's' : ''} cette semaine, ${prevus * PAR_JOUR} prévues</span></div>
-          <div class="kpi"><b>Palier ${palierEnCours()}</b><span>${plural(crans() % CRANS, 'séance')} sur ${CRANS}, ${plural(totalEtoiles(DISPO), 'étoile')} en tout</span></div>
-          <div class="kpi"><b>${plural(se.n, 'jour')}</b><span>de série, ${plural(se.restants, 'nitro')} restant${se.restants > 1 ? 's' : ''}</span></div></div>
+        <div class="eleve-head"><span class="av">${avatar(p.avatar)}</span><div><h2>${esc(p.prenom)}</h2><p class="muted">3ème, 2026-2027 · brevet 2027</p></div></div>
+        ${barreSemaine(sem)}
+        <div class="kpis"><div class="kpi"><b>${plural(crans(), 'séance')}</b><span>depuis l’inscription</span></div>
+          <div class="kpi"><b>${totalEtoiles(DISPO)} ★</b><span>étoiles gagnées</span></div>
+          <div class="kpi"><b>${plural(se.n, 'jour')}</b><span>de série, ${plural(se.restants, 'jour')} à manquer cette semaine</span></div></div>
         <div class="week7" style="margin:0">${semaine7()}</div>
         <div><h3 class="h2">Où ça bloque</h3>${bl.length ? `<ul class="rows">${bl.map(l => `<li data-m="${byCode[l.code].matiere}"><span class="chip"><i class="dot"></i>${MNOM(byCode[l.code].matiere)}</span><span class="grow">${titreCode(byCode[l.code])}<small>${TYPES[l.type].label}, 3 essais sans réussir (${l.pct} %)</small></span></li>`).join('')}</ul>` : '<p class="muted">Rien de bloqué pour l’instant.</p>'}</div>
         <div><a class="btn" href="#/famille/eleve/leo">Voir le détail</a></div></div>
-      <div class="stack">${aDonner.length ? `<div class="mini coffre"><b>${ico('cadeau')}${esc(p.prenom)} a ouvert ${aDonner.length > 1 ? `${aDonner.length} coffres` : 'un coffre'}</b><p>${aDonner.map(c => `« ${esc(c.libelle)} »`).join(', ')} : à lui donner. <a class="lnk" href="#/famille/coffres">Marquer comme donnée</a></p></div>` : carteCoffre(false)}
+      <div class="stack">${aDonner.length ? `<div class="mini gagnee">${ico('cadeau')}<b style="display:inline">${esc(p.prenom)} a atteint ${aDonner.length > 1 ? `${aDonner.length} récompenses` : 'sa récompense'}</b><p>${aDonner.map(r => `« ${esc(r.libelle)} »`).join(', ')} : à lui donner. <a class="lnk" href="#/famille/recompenses">Marquer comme donnée</a></p></div>` : carteRecompense(false)}
         ${carteConfusions()}
         <div class="card panel"><h3 class="h2">Dernières séances</h3>${P.log.length ? `<ul class="rows">${P.log.slice(-6).reverse().map(l => `<li data-m="${byCode[l.code].matiere}"><span class="grow">${nomCode(byCode[l.code])}<small>${dateCourte(l.d)} · ${MNOM(byCode[l.code].matiere)} · ${TYPES[l.type].label}</small></span><span class="res ${l.ok ? 'ok' : 'redo'}">${l.pct} %</span></li>`).join('')}</ul>` : '<p class="muted">Pas encore de séance.</p>'}</div></div></div></div>`;
   tr.brancher(el);
@@ -2166,34 +2183,26 @@ function vueFamille(el) {
   }));
 }
 
-// Coffres : le parent cache une vraie récompense sur un palier à venir
+// Récompenses : le parent prévoit une vraie récompense, atteinte au bout d'un nombre de séances
 const IDEES = ['Choisir le film du soir', '30 min d’écran en plus', 'Choisir le repas', 'Une sortie au choix'];
-function vueCoffres(el) {
+const DANS = [5, 10, 15, 20, 30, 40];
+function vueRecompenses(el) {
   const prenom = esc(P.profil.prenom);
-  const cur = palierEnCours();
-  const pris = new Set(P.coffres.map(c => c.palier));
-  const libres = [];
-  for (let n = cur + 2; libres.length < 12; n++) {
-    if (!pris.has(n)) {
-      libres.push(n);
-    }
-  }
-  const avenir = P.coffres.filter(c => !c.ouvert).sort((a, b) => a.palier - b.palier);
-  const ouverts = P.coffres.filter(c => c.ouvert).sort((a, b) => b.ouvert - a.ouvert);
-  const seances = n => plural(n * CRANS - crans(), 'séance');
-  el.innerHTML = `<p class="date">${dateLongue(P.day)}</p><h1 class="h1">Les coffres de ${prenom}</h1>
-    ${piste({ titre: `Progression de ${P.profil.prenom}` })}
+  const avenir = P.recompenses.filter(r => r.atteinte === null).sort((a, b) => a.seance - b.seance);
+  const atteintes = P.recompenses.filter(r => r.atteinte !== null).sort((a, b) => b.atteinte - a.atteinte);
+  const dans = r => plural(r.seance - crans(), 'séance');
+  el.innerHTML = `<p class="date">${dateLongue(P.day)}</p><h1 class="h1">Les récompenses de ${prenom}</h1>
+    <p class="muted" style="margin:-14px 0 22px">${prenom} a terminé ${plural(crans(), 'séance')} depuis son inscription.</p>
     <div class="cols"><div class="stack">
-      <div class="card panel"><h3 class="h2">Ouverts</h3>${ouverts.length ? `<ul class="rows">${ouverts.map(c => `<li><span class="grow"><b>${esc(c.libelle)}</b><small>Palier ${c.palier}, ouvert ${c.ouvert === P.day ? 'aujourd’hui' : `le ${dateCourte(c.ouvert)}`}</small></span>
-          ${c.donne ? '<span class="pill ok">donnée</span>' : `<button class="btn ghost" data-donne="${c.id}">Marquer comme donnée</button>`}</li>`).join('')}</ul>` : '<p class="muted">Aucun coffre ouvert pour l’instant. Tu reçois un e-mail quand un coffre s’ouvre.</p>'}</div>
-      <div class="card panel"><h3 class="h2">À venir</h3>${avenir.length ? `<ul class="rows">${avenir.map(c => `<li><span class="grow"><b>${esc(c.libelle)}</b><small>Palier ${c.palier}, dans ${seances(c.palier)}</small></span><button class="lnkbtn" data-retire="${c.id}">Retirer</button></li>`).join('')}</ul>` : '<p class="muted">Aucun coffre à venir.</p>'}</div></div>
-      <form class="card form-card" id="f"><h2>Poser un coffre</h2>
-        <p class="muted">${prenom} voit qu’un coffre l’attend à ce palier, sans savoir ce qu’il contient. Il s’ouvre quand il atteint le palier, et tu reçois un e-mail.</p>
+      <div class="card panel"><h3 class="h2">Atteintes</h3>${atteintes.length ? `<ul class="rows">${atteintes.map(r => `<li><span class="grow"><b>${esc(r.libelle)}</b><small>Atteinte ${r.atteinte === P.day ? 'aujourd’hui' : `le ${dateCourte(r.atteinte)}`}, à la ${r.seance}e séance</small></span>
+          ${r.donnee ? '<span class="pill ok">donnée</span>' : `<button class="btn ghost" data-donne="${r.id}">Marquer comme donnée</button>`}</li>`).join('')}</ul>` : '<p class="muted">Aucune pour l’instant. Tu reçois un e-mail quand une récompense est atteinte.</p>'}</div>
+      <div class="card panel"><h3 class="h2">À venir</h3>${avenir.length ? `<ul class="rows">${avenir.map(r => `<li><span class="grow"><b>${esc(r.libelle)}</b><small>Dans ${dans(r)}, à la ${r.seance}e</small></span><button class="lnkbtn" data-retire="${r.id}">Retirer</button></li>`).join('')}</ul>` : '<p class="muted">Aucune récompense prévue.</p>'}</div></div>
+      <form class="card form-card" id="f"><h2>Prévoir une récompense</h2>
+        <p class="muted">${prenom} la voit sur son écran, avec le nombre de séances qui restent. Tu reçois un e-mail quand il l’atteint.</p>
         <label class="champ"><span>La récompense</span><input name="lib" maxlength="60" autocomplete="off"></label>
         <div class="pills">${IDEES.map(i => `<button type="button" data-idee="${esc(i)}">${i}</button>`).join('')}</div>
-        <label class="champ"><span>Sur quel palier ?</span><select name="palier">${libres.map(n => `<option value="${n}">Palier ${n}, dans ${seances(n)}</option>`).join('')}</select>
-          <small>Au moins deux paliers après le palier en cours (${cur}) : ${prenom} a le temps de le voir venir.</small></label>
-        <button class="btn" id="go" disabled>Poser le coffre</button></form></div>`;
+        <label class="champ"><span>Dans combien de séances ?</span><select name="dans">${DANS.map(n => `<option value="${n}">${n} séances, environ ${Math.ceil(n / PAR_JOUR)} jours de révision</option>`).join('')}</select></label>
+        <button class="btn" id="go" disabled>Ajouter la récompense</button></form></div>`;
   const f = $('#f', el);
   const maj = () => ($('#go', el).disabled = !f.lib.value.trim());
   f.lib.oninput = maj;
@@ -2203,21 +2212,21 @@ function vueCoffres(el) {
   }));
   f.onsubmit = e => {
     e.preventDefault();
-    P.coffres.push({ id: P.seq++, palier: +f.palier.value, libelle: f.lib.value.trim(), ouvert: null, donne: false });
+    P.recompenses.push({ id: P.seq++, seance: crans() + +f.dans.value, libelle: f.lib.value.trim(), atteinte: null, log: null, donnee: false });
     save();
     route();
-    toast('Coffre posé');
+    toast('Récompense ajoutée');
   };
   $$('[data-donne]', el).forEach(b => (b.onclick = () => {
-    P.coffres.find(c => c.id === +b.dataset.donne).donne = true;
+    P.recompenses.find(r => r.id === +b.dataset.donne).donnee = true;
     save();
     route();
   }));
   $$('[data-retire]', el).forEach(b => (b.onclick = () => {
-    P.coffres = P.coffres.filter(c => c.id !== +b.dataset.retire);
+    P.recompenses = P.recompenses.filter(r => r.id !== +b.dataset.retire);
     save();
     route();
-    toast('Coffre retiré');
+    toast('Récompense retirée');
   }));
 }
 let PM = null;
@@ -2234,7 +2243,7 @@ function vueEleve(el) {
       const F = feuille(l.code, l.feuille);
       return `<details class="essai-detail"><summary>${dateCourte(l.d)} · ${TYPES[l.type].label} <small>${plural(l.essais.length, 'essai')}</small><span class="res ${l.ok ? 'ok' : 'redo'}">${l.pct} % ${l.ok ? '✓' : '↻'}</span></summary>
         ${l.essais.map((e, i) => `<p style="margin:12px 0 0"><b>Essai ${i + 1} : ${e.pct} %</b></p>${e.res ? `<div class="tblwrap"><table class="qtable"><thead><tr><th>Question</th><th>Réponse</th><th>Correction</th></tr></thead><tbody>
-          ${F.qs.filter(q => e.res[q.id] != null).map(q => `<tr><td>Ex. ${q.ex}, ${esc(q.label)}</td><td>${esc(repTexte(q, e.rep[q.id]))}</td><td><span class="res ${e.res[q.id] ? 'ok' : 'redo'}">${e.res[q.id] ? 'juste' : 'à revoir'}</span> <span class="pill">${PAR(q)}</span></td></tr>`).join('')}</tbody></table></div>`
+          ${F.qs.filter(q => e.res[q.id] != null).map(q => `<tr><td>Ex. ${q.ex}, ${esc(q.label)}</td><td>${repHtml(q, e.rep[q.id])}</td><td><span class="res ${e.res[q.id] ? 'ok' : 'redo'}">${e.res[q.id] ? 'juste' : 'à revoir'}</span> <span class="pill">${PAR(q)}</span></td></tr>`).join('')}</tbody></table></div>`
           : '<p class="muted small">Séance simulée : pas de réponses enregistrées.</p>'}`).join('')}</details>`;
     }).join('');
   };
@@ -2271,7 +2280,7 @@ function vueSuivi(el) {
   const got = totalEtoiles(DISPO);
   el.innerHTML = `<p class="date">${dateLongue(P.day)}</p><h1 class="h1">Les révisions de ${esc(P.profil.prenom)}</h1>
     <div class="cols"><div class="stack"><div class="card panel"><h3 class="h2">Cette semaine</h3>${sem.length ? `<ul class="rows">${sem.map(l => `<li data-m="${byCode[l.code].matiere}"><span class="chip"><i class="dot"></i>${MNOM(byCode[l.code].matiere)}</span><span class="grow">${nomCode(byCode[l.code])}<small>${dateLongue(l.d)}</small></span><span class="muted small">${l.ok ? '★ étoile gagnée' : 'séance faite'}</span></li>`).join('')}</ul>` : '<p class="muted">Pas encore de séance cette semaine.</p>'}</div>
-        <div class="card panel"><h3 class="h2">Sa progression</h3><p class="muted">Palier ${palierEnCours()}, ${plural(got, 'étoile')} gagnée${got > 1 ? 's' : ''}, ${plural(Object.keys(P.t).length, 'chapitre')} commencé${Object.keys(P.t).length > 1 ? 's' : ''}.</p></div></div>
+        <div class="card panel"><h3 class="h2">Sa progression</h3><p class="muted">${plural(semaine().faites, 'séance')} cette semaine, ${plural(got, 'étoile')} gagnée${got > 1 ? 's' : ''}, ${plural(Object.keys(P.t).length, 'chapitre')} commencé${Object.keys(P.t).length > 1 ? 's' : ''}.</p></div></div>
       ${carteSerie('Sa série', false)}</div>`;
 }
 
@@ -2323,13 +2332,13 @@ const ROUTES = [
   [/^\/aujourdhui$/, 'eleve', vueAujourdhui, 'aujourdhui'],
   [/^\/aujourdhui\/matieres$/, 'eleve', vueMatieres, 'aujourdhui'],
   [/^\/seance(?:\/(\w+))?$/, 'seance', vueSeance],
-  [/^\/collection$/, 'eleve', vueCollection, 'collection'],
-  [/^\/chapitre\/([A-Z]\d{2})$/, 'eleve', vueTheme, 'collection'],
-  [/^\/chapitre\/([A-Z]\d{2})\/cours$/, 'eleve', vueThemeCours, 'collection'],
+  [/^\/chapitres$/, 'eleve', vueChapitres, 'chapitres'],
+  [/^\/chapitre\/([A-Z]\d{2})$/, 'eleve', vueTheme, 'chapitres'],
+  [/^\/chapitre\/([A-Z]\d{2})\/cours$/, 'eleve', vueThemeCours, 'chapitres'],
   [/^\/reglages$/, 'eleve', vueReglages],
   [/^\/reglages\/famille$/, 'eleve', vueMaFamille],
   [/^\/famille$/, 'parent', vueFamille, 'famille'],
-  [/^\/famille\/coffres$/, 'parent', vueCoffres, 'coffres'],
+  [/^\/famille\/recompenses$/, 'parent', vueRecompenses, 'recompenses'],
   [/^\/famille\/eleve\/(\w+)$/, 'parent', vueEleve, 'famille'],
   [/^\/famille\/invites$/, 'parent', vueInvites, 'invites'],
   [/^\/suivi\/(\w+)$/, 'invite', vueSuivi],
@@ -2340,13 +2349,17 @@ function route() {
   if (!location.hash.startsWith('#/')) {
     // Adresses de la première maquette (#seance, #theme-M01…) : on suit vers la page équivalente
     const v1 = location.hash.match(/^#(aujourdhui|seance|avancement|theme-([A-Z]\d{2}))$/);
-    const suite = !v1 ? '#/' : v1[2] ? `#/chapitre/${v1[2]}` : v1[1] === 'avancement' ? '#/collection' : `#/${v1[1]}`;
+    const suite = !v1 ? '#/' : v1[2] ? `#/chapitre/${v1[2]}` : v1[1] === 'avancement' ? '#/chapitres' : `#/${v1[1]}`;
     location.replace(suite);
     return;
   }
-  // Le ciel de la version Observatoire est devenu la collection
-  if (/^#\/ciel(\/|$)/.test(location.hash)) {
-    location.replace('#/collection');
+  // Anciennes adresses : le ciel et la collection sont devenus « Mes chapitres », les coffres les récompenses
+  if (/^#\/(ciel|collection)(\/|$)/.test(location.hash)) {
+    location.replace('#/chapitres');
+    return;
+  }
+  if (location.hash === '#/famille/coffres') {
+    location.replace('#/famille/recompenses');
     return;
   }
   const chemin = location.hash.slice(1).split('?')[0];
@@ -2387,6 +2400,11 @@ function route() {
     vue404(el);
   }
   document.body.classList.toggle('reduit', !!P.reglages.anim);
+  clavierMaths();
+  if (window.mathVirtualKeyboard && !$('math-field', el)) {
+    mathVirtualKeyboard.hide();
+    document.body.style.paddingBottom = '';
+  }
   enTete(zone, tab);
   piedDePage(zone);
   barreDemo(location.hash.slice(1));
