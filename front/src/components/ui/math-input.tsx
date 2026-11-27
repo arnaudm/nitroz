@@ -74,10 +74,19 @@ type MathInputProps = {
   label: string;
   readOnly?: boolean;
   state?: 'ok' | 'redo';
+  // largeur de départ, en caractères ; le champ grandit avec l'expression
+  width?: number;
 };
 
 // Un champ mathématique : la réponse s'écrit comme dans le cahier, au clavier de maths
-export function MathInput({ value, onChange, label, readOnly = false, state }: MathInputProps) {
+export function MathInput({
+  value,
+  onChange,
+  label,
+  readOnly = false,
+  state,
+  width,
+}: MathInputProps) {
   const ref = useRef<MathFieldNode>(null);
   const changed = useRef(onChange);
   // une propriété posée avant que MathLive n'active le champ masquerait la sienne
@@ -143,6 +152,7 @@ export function MathInput({ value, onChange, label, readOnly = false, state }: M
     <math-field
       ref={ref as React.Ref<HTMLElement>}
       className="mf"
+      style={width ? { ['--w' as string]: `${width}ch` } : undefined}
       data-etat={state}
       aria-label={label}
       aria-invalid={state === 'redo' || undefined}

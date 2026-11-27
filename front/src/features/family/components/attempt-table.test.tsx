@@ -9,7 +9,7 @@ const answer = (value: string | number[], ref = 'q') => ({
   value,
   correct: true,
   gradedBy: 'rule' as const,
-  aiFeedback: null,
+  feedback: null,
 });
 
 describe('AttemptTable', () => {

@@ -25,7 +25,16 @@ import { streak, weekProgress, WORKSHEET_OF } from '../today/today.rules';
 import { outcomeOf } from './progress.rules';
 import { gradeExpressionWithAi, gradeWithAi } from './ai-grading';
 import { reachRewards } from '../rewards/rewards.service';
-import { AI_GRADED, MAX_ATTEMPTS, UNREADABLE, gradeAnswer, hintOf, scoreOf } from './grading';
+import {
+  AI_GRADED,
+  MAX_ATTEMPTS,
+  UNREADABLE,
+  feedbackFor,
+  gradeAnswer,
+  gradeCalc,
+  hintOf,
+  scoreOf,
+} from './grading';
 
 // La première étape : le cours pour un nouveau chapitre, l'encadré « À retenir »
 // avant de refaire une feuille, directement la feuille 2
@@ -38,6 +47,15 @@ const FIRST_STEP: Record<StudySessionKind, StudySessionStep> = {
 
 export const findOngoing = (studentId: number) =>
   StudySession.where({ student_id: studentId, finished_at: null, abandoned_at: null }).first();
+
+// La dernière séance terminée sur un chapitre : son bilan se relit
+export const findLastFinished = (studentId: number, chapter: string) =>
+  StudySession.where('student_id = ? AND chapter = ? AND finished_at IS NOT NULL', [
+    studentId,
+    chapter,
+  ])
+    .order('finished_at desc')
+    .first();
 
 const starsOf = async (session: StudySessionRow) =>
   (
@@ -57,6 +75,14 @@ export const currentAttempt = async (session: StudySessionRow) => {
   return last ?? Attempt.create({ study_session_id: session.id, number: 1 });
 };
 
+// L'étoile est gagnée au premier essai réussi : un essai suivant ne la retire pas
+const starWon = async (session: StudySessionRow) =>
+  !!(await Attempt.where({ study_session_id: session.id, passed: true }).first());
+
+// La réussite de la séance : celle de son dernier essai, ou d'un essai d'avant
+const passedOf = async (session: StudySessionRow, attempt: { passed: boolean | null }) =>
+  attempt.passed === null ? null : attempt.passed || (await starWon(session));
+
 // Ce que l'écran de séance montre : le chapitre, la fiche au cours, la feuille et
 // les réponses déjà saisies à la feuille
 export const describe = async (session: StudySessionRow) => {
@@ -75,11 +101,10 @@ export const describe = async (session: StudySessionRow) => {
       attempt.number > 1
         ? await Attempt.where({ study_session_id: session.id, number: attempt.number - 1 }).first()
         : null;
-    const redo = previous
-      ? (await Answer.where({ attempt_id: previous.id, correct: false }).list()).map(
-          (a) => a.question_ref,
-        )
+    const redoAnswers = previous
+      ? await Answer.where({ attempt_id: previous.id, correct: false }).list()
       : [];
+    const redo = redoAnswers.map((a) => a.question_ref);
     worksheet = form && {
       number: session.worksheet,
       attempt: attempt.number,
@@ -88,18 +113,41 @@ export const describe = async (session: StudySessionRow) => {
       answers: Object.fromEntries(answers.map((a) => [a.question_ref, a.value])),
       locked: answers.filter((a) => a.graded_by === 'carried_over').map((a) => a.question_ref),
       redo,
+      // l'ancienne réponse, en gris sous le champ, et son indice
+      previous: Object.fromEntries(redoAnswers.map((a) => [a.question_ref, a.value])),
+      hints: Object.fromEntries(
+        redoAnswers.flatMap((a) => {
+          const question = form.questions.find((q) => q.ref === a.question_ref);
+          const hint = question && (feedbackFor(question, a, form.questions) ?? hintOf(question));
+          return hint ? [[a.question_ref, hint]] : [];
+        }),
+      ),
     };
     if ((session.step === 'result' || session.step === 'answer_key') && form) {
       const marks = Object.fromEntries(answers.map((a) => [a.question_ref, a.correct]));
       const toRedo = form.questions.filter((q) => marks[q.ref] === false);
+      const improved =
+        previous &&
+        redo.filter((ref) => answers.some((a) => a.question_ref === ref && a.correct === true))
+          .length;
       result = {
         score: attempt.score,
-        passed: attempt.passed,
+        passed: await passedOf(session, attempt),
         attempt: attempt.number,
+        // les questions à revoir de l'essai d'avant, justes à celui-ci
+        improved: previous ? improved : null,
         marks,
         hints: Object.fromEntries(toRedo.map((q) => [q.ref, hintOf(q)])),
+        feedback: Object.fromEntries(
+          toRedo.flatMap((q) => {
+            const answer = answers.find((a) => a.question_ref === q.ref);
+            const shown = feedbackFor(q, answer, form.questions);
+            return shown ? [[q.ref, shown]] : [];
+          }),
+        ),
         redoCount: toRedo.length,
-        canRetry: attempt.passed === false && attempt.number < MAX_ATTEMPTS,
+        // réussie ou non, une feuille qui a des questions à revoir se reprend, 3 essais au plus
+        canRetry: toRedo.length > 0 && attempt.number < MAX_ATTEMPTS,
         // rédactions remplies que l'IA n'a pas pu corriger, sur une feuille notée
         aiUngraded:
           attempt.score === null
@@ -252,8 +300,18 @@ export const submitWorksheet = async (
       }
       if (AI_GRADED.has(question.kind)) {
         if (!prepared) {
-          await row.update({ correct: null, graded_by: null, ai_feedback: null });
+          await row.update({ correct: null, graded_by: null, feedback: null });
           return null;
+        }
+        const byRule =
+          question.kind === 'calc' ? gradeCalc(question.label, String(row.value)) : null;
+        if (byRule !== null) {
+          await row.update({
+            correct: byRule.correct,
+            graded_by: 'rule',
+            feedback: byRule.feedback,
+          });
+          return byRule.correct;
         }
         try {
           const grade = await gradeWithAi(
@@ -266,12 +324,12 @@ export const submitWorksheet = async (
           await row.update({
             correct: grade.correct,
             graded_by: 'ai',
-            ai_feedback: grade.missing || null,
+            feedback: grade.missing || null,
           });
           return grade.correct;
         } catch {
           // l'IA n'a pas répondu : la feuille n'est pas bloquée, la réponse est hors note
-          await row.update({ correct: null, graded_by: null, ai_feedback: null });
+          await row.update({ correct: null, graded_by: null, feedback: null });
           return null;
         }
       }
@@ -280,10 +338,10 @@ export const submitWorksheet = async (
         // une expression que la règle ne sait pas lire : l'IA tranche, sinon hors note
         try {
           const ok = await gradeExpressionWithAi(question, String(row.value));
-          await row.update({ correct: ok, graded_by: 'ai', ai_feedback: null });
+          await row.update({ correct: ok, graded_by: 'ai', feedback: null });
           return ok;
         } catch {
-          await row.update({ correct: null, graded_by: null, ai_feedback: null });
+          await row.update({ correct: null, graded_by: null, feedback: null });
           return null;
         }
       }
@@ -302,7 +360,9 @@ export type RetryResult = { session: Instance<StudySessionRow> } | { error: 'not
 // verrouillées, les hors-note recopiées, les autres vides
 export const retry = async (session: Instance<StudySessionRow>): Promise<RetryResult> => {
   const attempt = await currentAttempt(session);
-  if (session.step !== 'result' || attempt.passed !== false || attempt.number >= MAX_ATTEMPTS) {
+  const toRedo = await Answer.where({ attempt_id: attempt.id, correct: false }).first();
+  // une fois le corrigé ouvert, l'étape n'est plus le résultat : plus d'essai
+  if (session.step !== 'result' || !toRedo || attempt.number >= MAX_ATTEMPTS) {
     return { error: 'not_allowed' };
   }
   const next = await Attempt.create({ study_session_id: session.id, number: attempt.number + 1 });
@@ -326,7 +386,8 @@ export const retry = async (session: Instance<StudySessionRow>): Promise<RetryRe
 export const openAnswerKey = async (session: Instance<StudySessionRow>): Promise<RetryResult> => {
   const attempt = await currentAttempt(session);
   const allowed =
-    session.step === 'result' && (attempt.passed !== false || attempt.number >= MAX_ATTEMPTS);
+    session.step === 'result' &&
+    ((await passedOf(session, attempt)) !== false || attempt.number >= MAX_ATTEMPTS);
   if (!allowed) {
     return { error: 'not_allowed' };
   }
@@ -396,7 +457,7 @@ const answerKeyOpen = async (session: StudySessionRow) => {
     return false;
   }
   const attempt = await currentAttempt(session);
-  return attempt.passed !== false || attempt.number >= MAX_ATTEMPTS;
+  return (await passedOf(session, attempt)) !== false || attempt.number >= MAX_ATTEMPTS;
 };
 
 export type AnswerKeyResult =
@@ -428,7 +489,8 @@ export const finish = async (session: Instance<StudySessionRow>): Promise<Finish
     return { error: 'not_allowed' };
   }
   const attempt = await currentAttempt(session);
-  const outcome = outcomeOf(session.kind, attempt.passed);
+  const passed = await passedOf(session, attempt);
+  const outcome = outcomeOf(session.kind, passed);
   const today = parisTodayYmd();
   const values = {
     next_kind: outcome.nextKind,
@@ -458,7 +520,8 @@ export const finish = async (session: Instance<StudySessionRow>): Promise<Finish
 // Le bilan : l'étoile, la semaine, la série, la prochaine étape, la suite de la journée
 export const summaryOf = async (session: StudySessionRow) => {
   const attempt = await currentAttempt(session);
-  const outcome = outcomeOf(session.kind, attempt.passed);
+  const passed = await passedOf(session, attempt);
+  const outcome = outcomeOf(session.kind, passed);
   const today = parisTodayYmd();
   const [schedules, finished, rewards] = await Promise.all([
     StudySchedule.where({ student_id: session.student_id }).list(),
@@ -468,7 +531,7 @@ export const summaryOf = async (session: StudySessionRow) => {
   const schedule = schedules.map((s) => ({ since: toYmd(s.since), days: s.days }));
   const days = finished.filter((s) => s.finished_at && s.day).map((s) => toYmd(s.day!));
   return {
-    passed: attempt.passed !== false,
+    passed: passed !== false,
     graded: attempt.score !== null,
     score: attempt.score,
     attempts: attempt.number,

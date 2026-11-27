@@ -9,9 +9,16 @@ import type { Question } from '../tracks/worksheet';
 const SYSTEM = `Tu corriges la réponse d'un élève de 3ème à une question d'une feuille d'exercices.
 Tu reçois l'énoncé de l'exercice, son corrigé (la réponse modèle et ce qu'elle doit contenir), la question et la réponse de l'élève.
 Ne juge que cette question : les autres questions de l'exercice sont corrigées à part, ne reproche jamais ce qui leur appartient.
-Une rédaction est juste si elle contient l'essentiel attendu par le corrigé, même avec d'autres mots, des fautes d'orthographe ou une présentation différente.
-Une zone de calcul est juste si les étapes qui mènent au résultat de cette question ne contiennent pas d'erreur et que le résultat est le bon, même si le résultat est aussi demandé dans un autre champ.
-Réponds uniquement en JSON : {"juste": true ou false, "manque": "ce qui manque ou ce qui est faux, en une phrase, vide si c'est juste"}.`;
+
+Rédaction : elle est juste si elle donne la bonne idée, même plus courte que le corrigé, avec d'autres mots, des fautes d'orthographe ou une présentation différente. Elle est fausse si l'idée est fausse, hors sujet ou absente.
+
+Zone de calcul : l'élève y écrit ses étapes. Le résultat final se saisit dans un champ à part, corrigé à part : ne l'exige jamais ici.
+L'élève écrit au clavier : * ou x pour ×, / ou : pour ÷ ; « -3 -8 » se lit -3 - 8.
+- Juste : chaque étape écrite est exacte et va vers le résultat de la question, même en une seule ligne, avec des étapes regroupées ou sautées, dans un autre ordre valable, ou en calculant des morceaux à part (« 4+6=10 » puis « 2×10=20 »).
+- Fausse : une étape contient une erreur de calcul, de signe ou de priorité, ou la zone ne montre aucune étape (le résultat seul).
+Exemple : pour 30 − 2 × (4 + 6) ÷ 5, « 30 - 2 * 2 » est juste (2 × 10 ÷ 5 = 2 × 2) ; « 28 * 10 / 5 » est faux (30 − 2 calculé avant la multiplication).
+
+Réponds uniquement en JSON : {"juste": true ou false, "manque": "ce qui est faux ou ce qui manque, en une phrase adressée à l'élève en le tutoyant, sans donner le résultat ; vide si c'est juste"}.`;
 
 export interface AiGrade {
   correct: boolean;

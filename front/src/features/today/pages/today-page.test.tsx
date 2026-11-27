@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 
-import { aToday, problem } from '@/test/handlers';
+import { aStudySession, aToday, problem } from '@/test/handlers';
 import { server } from '@/test/msw-server';
 import { renderWithProviders } from '@/test/render';
 
@@ -133,14 +133,16 @@ describe('TodayPage', () => {
     server.use(
       http.post('/api/study-sessions', async ({ request }) => {
         body = await request.json();
-        return HttpResponse.json({}, { status: 201 });
+        return HttpResponse.json(aStudySession(), { status: 201 });
       }),
     );
     renderWithProviders(<TodayPage />);
 
     await userEvent.click(await screen.findByRole('button', { name: 'Lancer la séance' }));
 
-    await expect.poll(() => screen.getByTestId('location').textContent).toBe('/seance');
+    await expect
+      .poll(() => screen.getByTestId('location').textContent)
+      .toBe('/chapitre/M01/seance/cours');
     expect(body).toEqual({ chapter: 'M01', origin: 'suggested' });
   });
 
@@ -160,7 +162,7 @@ describe('TodayPage', () => {
         const body = (await request.json()) as { replace?: boolean };
         bodies.push(body);
         return body.replace
-          ? HttpResponse.json({}, { status: 201 })
+          ? HttpResponse.json(aStudySession(), { status: 201 })
           : problem(409, '/problems/other-session-ongoing');
       }),
     );
@@ -178,7 +180,9 @@ describe('TodayPage', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Lancer celle-ci' }));
 
-    await expect.poll(() => screen.getByTestId('location').textContent).toBe('/seance');
+    await expect
+      .poll(() => screen.getByTestId('location').textContent)
+      .toBe('/chapitre/M01/seance/cours');
     expect(bodies).toEqual([
       { chapter: 'M01', origin: 'suggested' },
       { chapter: 'M01', origin: 'suggested', replace: true },

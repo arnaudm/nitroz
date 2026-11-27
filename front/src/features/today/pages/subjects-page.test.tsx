@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 
-import { aToday, problem } from '@/test/handlers';
+import { aStudySession, aToday, problem } from '@/test/handlers';
 import { server } from '@/test/msw-server';
 import { renderWithProviders } from '@/test/render';
 
@@ -53,7 +53,7 @@ describe('SubjectsPage', () => {
     server.use(
       http.post('/api/study-sessions', async ({ request }) => {
         body = await request.json();
-        return HttpResponse.json({}, { status: 201 });
+        return HttpResponse.json(aStudySession(), { status: 201 });
       }),
     );
     renderPage();
@@ -72,7 +72,9 @@ describe('SubjectsPage', () => {
     );
 
     await userEvent.click(screen.getByRole('button', { name: 'Lancer la séance' }));
-    await expect.poll(() => screen.getByTestId('location').textContent).toBe('/seance');
+    await expect
+      .poll(() => screen.getByTestId('location').textContent)
+      .toBe('/chapitre/M01/seance/cours');
     expect(body).toEqual({ chapter: 'M01', origin: 'subject' });
   });
 

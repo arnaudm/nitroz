@@ -43,7 +43,11 @@ export interface Result {
   attempt: number;
   marks: Record<string, boolean | null>;
   hints: Record<string, string>;
+  // ce que l'IA a relevé, question par question
+  feedback: Record<string, string>;
   redoCount: number;
+  // essai 2 ou 3 : combien de questions à revoir sont devenues justes
+  improved: number | null;
   canRetry: boolean;
   // rédactions remplies que l'IA n'a pas pu corriger : hors note
   aiUngraded: number;
@@ -63,6 +67,8 @@ export interface Question {
   lines?: number;
   // un champ mathématique : clavier de maths, réponse en LaTeX
   math: boolean;
+  // un champ court : sa largeur de départ, en caractères
+  width?: number;
 }
 
 // Le texte saisi, ou les rangs des cases cochées
@@ -77,6 +83,9 @@ export interface Worksheet {
   // essai 2 ou 3 : les justes gardées (verrouillées), les questions à revoir
   locked: string[];
   redo: string[];
+  // essai 2 ou 3 : l'ancienne réponse et l'indice de chaque question à revoir
+  previous: Record<string, AnswerValue | null>;
+  hints: Record<string, string>;
 }
 
 export const isFilled = (question: Question, value: AnswerValue | null | undefined) =>

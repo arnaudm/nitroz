@@ -323,7 +323,8 @@
   border-bottom: 2px solid var(--rule);
   border-radius: var(--r-s) var(--r-s) 0 0;
   padding: 1px 8px;
-  min-width: 110px;
+  /* --w : la largeur prévue pour la réponse (Question.width) */
+  min-width: var(--w, 110px);
   max-width: 100%;
   min-height: 36px;
 }
@@ -339,7 +340,7 @@
 /* Un champ mathématique (MathLive) : la réponse s'écrit comme dans le cahier */
 .fiche math-field.mf {
   display: inline-block;
-  min-width: 150px;
+  min-width: var(--w, 150px);
   max-width: 100%;
   min-height: 40px;
   vertical-align: middle;
@@ -465,6 +466,9 @@
   background: var(--paper-redo-soft);
   color: var(--ink);
   font-size: var(--t-s);
+}
+.fiche .indice .avant {
+  color: var(--paper-muted);
 }
 .fiche .indice button {
   color: var(--paper-redo);

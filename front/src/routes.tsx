@@ -112,12 +112,27 @@ const routes = createBrowserRouter([
             element: <SessionLayout />,
             children: [
               {
-                path: 'seance',
+                path: 'chapitre/:code/seance/bilan',
+                lazy: () => import('@/features/study-sessions/pages/summary-page'),
+              },
+              {
+                path: 'chapitre/:code/seance/:etape',
                 lazy: () => import('@/features/study-sessions/pages/session-page'),
               },
               {
+                // les anciennes adresses
+                path: 'seance',
+                lazy: () =>
+                  import('@/features/study-sessions/pages/legacy-redirects').then((m) => ({
+                    Component: m.CurrentSessionRedirect,
+                  })),
+              },
+              {
                 path: 'seance/bilan/:id',
-                lazy: () => import('@/features/study-sessions/pages/summary-page'),
+                lazy: () =>
+                  import('@/features/study-sessions/pages/legacy-redirects').then((m) => ({
+                    Component: m.SummaryRedirect,
+                  })),
               },
             ],
           },

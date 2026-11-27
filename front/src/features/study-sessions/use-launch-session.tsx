@@ -6,6 +6,7 @@ import { ApiError } from '@/lib/api-client';
 import { OTHER_SESSION_ONGOING, useStartSession } from './api';
 import type { StartSession } from './api';
 import { ReplaceSessionDialog } from './components/replace-session-dialog';
+import { currentPath } from './paths';
 
 // Lancer une séance et l'ouvrir. Si une autre est en cours, on demande d'abord :
 // la fenêtre de confirmation est à rendre par l'écran qui lance.
@@ -16,7 +17,7 @@ export function useLaunchSession() {
 
   const launch = (body: StartSession) =>
     start.mutate(body, {
-      onSuccess: () => navigate('/seance'),
+      onSuccess: (session) => navigate(currentPath(session)),
       onError: (error) => {
         if (error instanceof ApiError && error.problem.type === OTHER_SESSION_ONGOING) {
           setToConfirm(body);

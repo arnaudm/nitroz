@@ -351,7 +351,7 @@ describe('api/family', function () {
         value: 'parce que',
         correct: false,
         graded_by: 'ai',
-        ai_feedback: 'Il faut dire que la multiplication passe avant.',
+        feedback: 'Il faut dire que la multiplication passe avant.',
       });
 
       const res = await agent.get(`/api/family/students/${student.id}`, {
@@ -376,7 +376,7 @@ describe('api/family', function () {
         value: 'parce que',
         correct: false,
         gradedBy: 'ai',
-        aiFeedback: 'Il faut dire que la multiplication passe avant.',
+        feedback: 'Il faut dire que la multiplication passe avant.',
       });
     });
 

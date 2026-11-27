@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 
-import { problem } from '@/test/handlers';
+import { aStudySession, problem } from '@/test/handlers';
 import { server } from '@/test/msw-server';
 import { renderWithProviders } from '@/test/render';
 
@@ -63,24 +63,29 @@ describe('ChapterPage', () => {
     server.use(
       http.post('/api/study-sessions', async ({ request }) => {
         body = await request.json();
-        return HttpResponse.json({}, { status: 201 });
+        return HttpResponse.json(aStudySession(), { status: 201 });
       }),
     );
     renderChapter(aChapter());
 
     await userEvent.click(await screen.findByRole('button', { name: 'Travailler ce chapitre' }));
 
-    await expect.poll(() => screen.getByTestId('location').textContent).toBe('/seance');
+    await expect
+      .poll(() => screen.getByTestId('location').textContent)
+      .toBe('/chapitre/M01/seance/cours');
     expect(body).toEqual({ chapter: 'M01', origin: 'chosen' });
   });
 
-  it('propose de reprendre une séance en cours sur ce chapitre', async () => {
+  it('propose de reprendre une séance en cours, à son étape', async () => {
+    server.use(
+      http.get('/api/study-sessions/current', () =>
+        HttpResponse.json(aStudySession({ step: 'result' })),
+      ),
+    );
     renderChapter(aChapter({ ongoing: true }));
 
-    expect(await screen.findByRole('link', { name: 'Reprendre ma séance' })).toHaveAttribute(
-      'href',
-      '/seance',
-    );
+    const resume = await screen.findByRole('link', { name: 'Reprendre ma séance' });
+    await expect.poll(() => resume.getAttribute('href')).toBe('/chapitre/M01/seance/resultat');
     expect(
       screen.queryByRole('button', { name: 'Travailler ce chapitre' }),
     ).not.toBeInTheDocument();

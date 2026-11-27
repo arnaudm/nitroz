@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
@@ -23,6 +23,8 @@ const worksheet: Worksheet = {
   answers: { 'M01-f1-ex1-a': '17', 'M01-f1-ex1-b': '24', 'M01-f1-ex1-c': '30 − 4 = 26' },
   locked: [],
   redo: [],
+  previous: {},
+  hints: {},
 };
 
 const aResult = (overrides: Partial<Result> = {}): Result => ({
@@ -31,7 +33,9 @@ const aResult = (overrides: Partial<Result> = {}): Result => ({
   attempt: 1,
   marks: { 'M01-f1-ex1-a': true, 'M01-f1-ex1-b': false, 'M01-f1-ex1-c': null },
   hints: { 'M01-f1-ex1-b': 'Relis l’encadré « Méthode » de la fiche, puis refais pas à pas.' },
+  feedback: {},
   redoCount: 1,
+  improved: null,
   canRetry: true,
   aiUngraded: 0,
   ...overrides,
@@ -55,12 +59,42 @@ const session = (result: Result): StudySession => ({
   summary: null,
 });
 
-const renderResult = (result = aResult()) =>
+const renderResult = (result = aResult(), back?: { to: string; label: string }) =>
   renderWithProviders(
-    <ResultSection session={session(result)} worksheet={worksheet} result={result} />,
+    <ResultSection session={session(result)} worksheet={worksheet} result={result} back={back} />,
   );
 
 describe('ResultSection', () => {
+  it('une feuille réussie avec des questions à revoir propose de les corriger, sans y obliger', async () => {
+    let retried = false;
+    server.use(
+      http.post('/api/study-sessions/7/retry', () => {
+        retried = true;
+        return HttpResponse.json({});
+      }),
+    );
+    renderResult(aResult({ score: 85, passed: true, canRetry: true, redoCount: 2 }));
+
+    expect(screen.getByRole('button', { name: 'Voir le corrigé' })).toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Corriger les 2 questions à revoir' }),
+    );
+
+    expect(retried).toBe(true);
+  });
+
+  it('une feuille réussie partout ne propose que le corrigé', () => {
+    renderResult(aResult({ score: 100, passed: true, canRetry: false, redoCount: 0 }));
+
+    expect(screen.queryByRole('button', { name: /^Corriger/ })).not.toBeInTheDocument();
+  });
+
+  it('dit ce qui a changé depuis l’essai d’avant', () => {
+    renderResult(aResult({ attempt: 2, score: 100, passed: true, improved: 2, redoCount: 0 }));
+
+    expect(screen.getByText('2 questions de plus sont justes.')).toBeInTheDocument();
+  });
+
   it('marque chaque réponse juste ou à revoir, sans montrer la bonne réponse', () => {
     renderResult();
 
@@ -76,6 +110,20 @@ describe('ResultSection', () => {
     expect(screen.queryByText('32')).not.toBeInTheDocument();
     // la zone de calcul est hors note : ni juste, ni à revoir
     expect(screen.getByRole('textbox', { name: 'Calcule' })).not.toHaveAttribute('data-etat');
+  });
+
+  it('montre sous la question ce que l’IA a relevé, à la place de l’indice', () => {
+    renderResult(
+      aResult({
+        marks: { 'M01-f1-ex1-a': true, 'M01-f1-ex1-b': true, 'M01-f1-ex1-c': false },
+        hints: { 'M01-f1-ex1-c': 'Écris chaque étape sur une ligne : l’erreur se voit mieux.' },
+        feedback: { 'M01-f1-ex1-c': 'Tu as fait la soustraction avant la division.' },
+      }),
+    );
+
+    expect(screen.getByText('Tu as fait la soustraction avant la division.')).toBeInTheDocument();
+    expect(screen.queryByText(/Écris chaque étape/)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Revoir le cours' })).toBeInTheDocument();
   });
 
   it('montre la note, la jauge et propose de reprendre les questions à revoir', async () => {
@@ -95,15 +143,25 @@ describe('ResultSection', () => {
     expect(retried).toBe(true);
   });
 
-  it('ouvre la fiche de cours sans quitter la séance', async () => {
+  it('mène à la fiche de cours, depuis l’indice comme depuis le lien', async () => {
     renderResult();
-    const lesson = screen.getByText('Revoir la fiche de cours').closest('details')!;
-    expect(lesson).not.toHaveAttribute('open');
+    expect(screen.getByRole('link', { name: 'Relire la fiche' })).toHaveAttribute(
+      'href',
+      '/chapitre/M01/seance/cours',
+    );
 
     await userEvent.click(screen.getByRole('button', { name: 'Revoir le cours' }));
 
-    expect(lesson).toHaveAttribute('open');
-    expect(within(lesson).getByText('1. Les priorités opératoires')).toBeInTheDocument();
+    await expect
+      .poll(() => screen.getByTestId('location').textContent)
+      .toBe('/chapitre/M01/seance/cours');
+  });
+
+  it('relu depuis le corrigé, ne propose plus que le retour', () => {
+    renderResult(aResult(), { to: '/chapitre/M01/seance/corrige', label: 'Retour au corrigé' });
+
+    expect(screen.getByRole('link', { name: 'Retour au corrigé' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Reprendre/ })).not.toBeInTheDocument();
   });
 
   it('annonce l’étoile et le corrigé quand la feuille est réussie', async () => {
@@ -144,7 +202,9 @@ describe('ResultSection', () => {
   });
 
   it('dit quand la feuille n’est pas encore corrigée automatiquement', () => {
-    renderResult(aResult({ score: null, passed: null, canRetry: false, marks: {}, hints: {} }));
+    renderResult(
+      aResult({ score: null, passed: null, canRetry: false, marks: {}, hints: {}, feedback: {} }),
+    );
 
     expect(screen.getByText(/pas encore corrigée automatiquement/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Voir le corrigé' })).toBeInTheDocument();

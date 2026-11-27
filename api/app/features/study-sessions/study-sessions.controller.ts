@@ -18,6 +18,8 @@ const OTHER_SESSION_ONGOING = '/problems/other-session-ongoing';
 const NOT_AT_WORKSHEET = '/problems/not-at-worksheet';
 const UNKNOWN_QUESTION = '/problems/unknown-question';
 const MISSING_ANSWERS = '/problems/missing-answers';
+// une autre séance a été lancée ailleurs : celle-ci est arrêtée
+const SESSION_STOPPED = '/problems/study-session-stopped';
 
 // L'élève connecté, ou la réponse qui dit pourquoi pas
 const studentOf = async <P>(req: Request<P>, res: Response) => {
@@ -88,6 +90,41 @@ export const current: ApiHandler = async (req, res: Response<dto.StudySession>) 
   await respond(res, session);
 };
 
+// Le bilan de la dernière séance terminée sur un chapitre
+export const lastFinished: ApiHandler<{ query: typeof dto.LastFinishedQuery }> = async (
+  req,
+  res: Response<dto.StudySession>,
+) => {
+  const student = await studentOf(req, res);
+  if (!student) {
+    return;
+  }
+  const session = await service.findLastFinished(student.id, req.query.chapter);
+  if (!session) {
+    return void sendProblem(res, 404, { type: SESSION_NOT_FOUND });
+  }
+  await respond(res, session);
+};
+lastFinished.query = dto.LastFinishedQuery;
+
+// La séance de l'élève, en cours ; celle d'un autre élève n'existe pas pour lui. Une
+// séance arrêtée ailleurs le dit : rien ne s'y enregistre plus.
+const ownOngoing = async (studentId: number, id: number, res: Response) => {
+  const session = await StudySession.find(id);
+  if (!session || session.student_id !== studentId || session.finished_at) {
+    sendProblem(res, 404, { type: SESSION_NOT_FOUND });
+    return null;
+  }
+  if (session.abandoned_at) {
+    sendProblem(res, 409, {
+      type: SESSION_STOPPED,
+      detail: 'Cette séance a été arrêtée : tu en as lancé une autre.',
+    });
+    return null;
+  }
+  return session;
+};
+
 export const markLessonRead: ApiHandler<{ params: typeof dto.SessionId }> = async (
   req,
   res: Response<dto.StudySession>,
@@ -96,25 +133,13 @@ export const markLessonRead: ApiHandler<{ params: typeof dto.SessionId }> = asyn
   if (!student) {
     return;
   }
-  const session = await StudySession.find(req.params.id);
-  // la séance d'un autre élève n'existe pas pour celui-ci
-  if (!session || session.student_id !== student.id) {
-    return void sendProblem(res, 404, { type: SESSION_NOT_FOUND });
+  const session = await ownOngoing(student.id, req.params.id, res);
+  if (!session) {
+    return;
   }
   await respond(res, await service.markLessonRead(session));
 };
 markLessonRead.params = dto.SessionId;
-
-// La séance de l'élève, en cours ; celle d'un autre élève n'existe pas pour lui
-const ownOngoing = async (studentId: number, id: number) => {
-  const session = await StudySession.find(id);
-  return session &&
-    session.student_id === studentId &&
-    !session.finished_at &&
-    !session.abandoned_at
-    ? session
-    : null;
-};
 
 export const saveAnswer: ApiHandler<{
   params: typeof dto.AnswerParams;
@@ -124,9 +149,9 @@ export const saveAnswer: ApiHandler<{
   if (!student) {
     return;
   }
-  const session = await ownOngoing(student.id, req.params.id);
+  const session = await ownOngoing(student.id, req.params.id, res);
   if (!session) {
-    return void sendProblem(res, 404, { type: SESSION_NOT_FOUND });
+    return;
   }
   const result = await service.saveAnswer(session, req.params.ref, req.body.value);
   if ('error' in result) {
@@ -152,9 +177,9 @@ export const submit: ApiHandler<{ params: typeof dto.SessionId }> = async (
   if (!student) {
     return;
   }
-  const session = await ownOngoing(student.id, req.params.id);
+  const session = await ownOngoing(student.id, req.params.id, res);
   if (!session) {
-    return void sendProblem(res, 404, { type: SESSION_NOT_FOUND });
+    return;
   }
   const result = await service.submitWorksheet(session);
   if ('error' in result) {
@@ -182,9 +207,9 @@ const afterResult =
     if (!student) {
       return;
     }
-    const session = await ownOngoing(student.id, req.params.id);
+    const session = await ownOngoing(student.id, req.params.id, res);
     if (!session) {
-      return void sendProblem(res, 404, { type: SESSION_NOT_FOUND });
+      return;
     }
     const result = await move(session);
     if ('error' in result) {

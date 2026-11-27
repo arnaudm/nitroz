@@ -1,25 +1,18 @@
-import { useRef, useState } from 'react';
+import { useNavigate } from 'react-router';
 
 import { Button } from '@/components/ui/button';
+import { ButtonLink } from '@/components/ui/button-link';
 import { Card } from '@/components/ui/card';
-import { Paper } from '@/components/ui/paper';
 import { Stars } from '@/components/ui/stars';
 import { KINDS } from '@/features/today/types';
 
 import { useOpenAnswerKey, useRetry } from '../api';
 import { CorrectedSheet } from '../components/corrected-sheet';
+import { canView, sessionPath } from '../paths';
 import { MAX_ATTEMPTS, PASS_SCORE } from '../types';
 import type { Result, StudySession, Worksheet } from '../types';
 
 const ORDINALS = ['', '1re', '2e', '3e'];
-
-function ChapterTitle({ session }: { session: StudySession }) {
-  return (
-    <>
-      <span className="text-m tabular-nums">{session.chapter.code}</span> · {session.chapter.title}
-    </>
-  );
-}
 
 // La note sur une jauge, avec le seuil qui allume l'étoile
 function Gauge({ score }: { score: number }) {
@@ -74,6 +67,16 @@ function Verdict({
       </>
     );
   }
+  // essai 2 ou 3 : ce qui a changé depuis l'essai d'avant
+  const changed = result.improved !== null && (
+    <p className="text-muted">
+      {result.improved > 1
+        ? `${result.improved} questions de plus sont justes.`
+        : result.improved === 1
+          ? 'Une question de plus est juste.'
+          : 'Pas de question de plus juste cette fois.'}
+    </p>
+  );
   const score = (
     <>
       <p className="font-head text-xxl leading-none font-extrabold">{result.score} %</p>
@@ -81,10 +84,12 @@ function Verdict({
     </>
   );
   if (result.passed) {
+    const n = result.redoCount;
     return (
       <>
         <h2 className="font-bold">Feuille réussie !</h2>
         {score}
+        {changed}
         <div className="flex items-center gap-3.5 rounded-m bg-fill-1 px-4.5 py-3.5">
           <Stars count={session.stars} goal={star} size={24} />
           <p className="text-xs text-muted">La {ORDINALS[star]} étoile s’allume au bilan.</p>
@@ -92,6 +97,12 @@ function Verdict({
         <Button disabled={pending} onClick={onAnswerKey}>
           Voir le corrigé
         </Button>
+        {/* l'étoile est gagnée : corriger le reste est un choix, jamais une obligation */}
+        {result.canRetry && (
+          <Button variant="ghost" disabled={pending} onClick={onRetry}>
+            {n > 1 ? `Corriger les ${n} questions à revoir` : 'Corriger la question à revoir'}
+          </Button>
+        )}
       </>
     );
   }
@@ -101,6 +112,7 @@ function Verdict({
       <>
         <h2 className="font-bold">Encore un petit effort</h2>
         {score}
+        {changed}
         <p className="text-muted">
           {n > 1 ? `${n} questions sont à revoir` : 'Une question est à revoir'}, en orange. Tes
           réponses justes sont gardées. {PASS_SCORE} % allument l’étoile.
@@ -118,6 +130,7 @@ function Verdict({
     <>
       <h2 className="font-bold">Le corrigé va t’aider à comprendre</h2>
       {score}
+      {changed}
       <p className="text-muted">Le chapitre reviendra bientôt : l’étoile t’attend.</p>
       <Button disabled={pending} onClick={onAnswerKey}>
         Voir le corrigé
@@ -126,24 +139,23 @@ function Verdict({
   );
 }
 
-// Le résultat : la feuille corrigée, juste ou à revoir, jamais la bonne réponse
+// Le résultat : la feuille corrigée, juste ou à revoir, jamais la bonne réponse. Relu
+// depuis le corrigé, il est en lecture seule : `back` y ramène.
 export function ResultSection({
   session,
   worksheet,
   result,
+  back,
 }: {
   session: StudySession;
   worksheet: Worksheet;
   result: Result;
+  back?: { to: string; label: string };
 }) {
-  const lessonRef = useRef<HTMLDetailsElement>(null);
-  const [lessonOpen, setLessonOpen] = useState(false);
+  const navigate = useNavigate();
   const retry = useRetry();
   const answerKey = useOpenAnswerKey();
-  const showLesson = () => {
-    setLessonOpen(true);
-    requestAnimationFrame(() => lessonRef.current?.scrollIntoView({ behavior: 'smooth' }));
-  };
+  const lesson = canView(session, 'cours') ? sessionPath(session.chapter.code, 'cours') : null;
 
   return (
     <div
@@ -155,41 +167,34 @@ export function ResultSection({
           session={session}
           worksheet={worksheet}
           result={result}
-          onShowLesson={showLesson}
+          onShowLesson={lesson ? () => navigate(lesson) : undefined}
         />
-
-        {session.lessonHtml && (
-          <details
-            ref={lessonRef}
-            open={lessonOpen}
-            onToggle={(event) => setLessonOpen(event.currentTarget.open)}
-            className="rounded-(--r-l) border border-line bg-card"
-          >
-            <summary className="flex min-h-(--hit) cursor-pointer items-center px-5.5 py-3.5 font-bold">
-              Revoir la fiche de cours
-            </summary>
-            <div className="px-3 pb-3">
-              <Paper
-                subject={session.chapter.subject}
-                subjectName={session.chapter.subjectName}
-                title={<ChapterTitle session={session} />}
-                kind="Fiche de cours"
-                html={session.lessonHtml}
-              />
-            </div>
-          </details>
-        )}
       </div>
 
       <aside className="flex flex-col gap-3.5 min-[861px]:sticky min-[861px]:top-23.5">
         <Card className="flex flex-col gap-3.5 sm:px-5.5 sm:py-5" aria-live="polite">
-          <Verdict
-            session={session}
-            result={result}
-            pending={retry.isPending || answerKey.isPending}
-            onRetry={() => retry.mutate(session.id)}
-            onAnswerKey={() => answerKey.mutate(session.id)}
-          />
+          {back ? (
+            <>
+              <h2 className="font-bold">Ton résultat, essai {result.attempt}</h2>
+              {result.score !== null && (
+                <p className="font-head text-xxl leading-none font-extrabold">{result.score} %</p>
+              )}
+              <ButtonLink to={back.to}>{back.label}</ButtonLink>
+            </>
+          ) : (
+            <Verdict
+              session={session}
+              result={result}
+              pending={retry.isPending || answerKey.isPending}
+              onRetry={() => retry.mutate(session.id)}
+              onAnswerKey={() => answerKey.mutate(session.id)}
+            />
+          )}
+          {lesson && result.redoCount > 0 && (
+            <ButtonLink to={lesson} variant="ghost">
+              Relire la fiche
+            </ButtonLink>
+          )}
           {result.aiUngraded > 0 && (
             <p className="rounded-m bg-fill-1 px-3.5 py-2.5 text-xs text-muted">
               {result.aiUngraded > 1

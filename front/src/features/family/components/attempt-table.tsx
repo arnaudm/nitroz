@@ -59,7 +59,7 @@ export function AttemptTable({ answers }: { answers: DetailAnswer[] }) {
                   </span>
                 )}
                 {a.gradedBy && <span className="text-muted"> · {GRADERS[a.gradedBy]}</span>}
-                {a.aiFeedback && <p className="mt-1 text-muted">{a.aiFeedback}</p>}
+                {a.feedback && <p className="mt-1 text-muted">{a.feedback}</p>}
               </td>
             </tr>
           ))}

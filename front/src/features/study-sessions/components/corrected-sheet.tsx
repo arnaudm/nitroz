@@ -20,12 +20,13 @@ export function CorrectedSheet({ session, worksheet, result, onShowLesson }: Cor
   const contentRef = useRef<HTMLDivElement>(null);
   const slots = useFieldSlots(contentRef, worksheet.html);
   const byRef = new Map(worksheet.questions.map((q) => [q.ref, q]));
-  // un indice par exercice, sous sa première question à revoir
+  // le message de l'IA sous sa question ; sinon un indice par exercice, sous sa
+  // première question à revoir sans message
   const hinted = new Set<string>();
   const seen = new Set<string>();
   for (const q of worksheet.questions) {
     const exercise = /-ex(\d+)-/.exec(q.ref)?.[1] ?? '';
-    if (result.marks[q.ref] === false && !seen.has(exercise)) {
+    if (result.marks[q.ref] === false && !result.feedback[q.ref] && !seen.has(exercise)) {
       seen.add(exercise);
       hinted.add(q.ref);
     }
@@ -71,9 +72,9 @@ export function CorrectedSheet({ session, worksheet, result, onShowLesson }: Cor
             {slot.last && mark === false && (
               <>
                 <span className="mark redo">à revoir</span>
-                {onShowLesson && hinted.has(slot.ref) && (
+                {onShowLesson && (result.feedback[slot.ref] || hinted.has(slot.ref)) && (
                   <span className="indice">
-                    {result.hints[slot.ref]}
+                    {result.feedback[slot.ref] ?? result.hints[slot.ref]}
                     {session.lessonHtml && (
                       <button type="button" onClick={onShowLesson}>
                         Revoir le cours

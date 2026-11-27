@@ -6,6 +6,7 @@ import { Paper } from '@/components/ui/paper';
 
 import { useAnswerKey, useFinish } from '../api';
 import { CorrectedSheet } from '../components/corrected-sheet';
+import { sessionPath } from '../paths';
 import type { StudySession } from '../types';
 
 // Le corrigé : à comparer avec ses réponses, les questions à revoir d'abord
@@ -82,7 +83,7 @@ export function AnswerKeySection({ session }: { session: StudySession }) {
             disabled={finish.isPending}
             onClick={() =>
               finish.mutate(session.id, {
-                onSuccess: (done) => navigate(`/seance/bilan/${done.id}`),
+                onSuccess: (done) => navigate(sessionPath(done.chapter.code, 'bilan')),
               })
             }
           >

@@ -35,6 +35,8 @@ const aWorksheet = (overrides: Partial<Worksheet> = {}): Worksheet => ({
   answers: {},
   locked: [],
   redo: [],
+  previous: {},
+  hints: {},
   ...overrides,
 });
 
@@ -60,6 +62,20 @@ const renderSection = (worksheet = aWorksheet()) =>
   renderWithProviders(<WorksheetSection session={aSession(worksheet)} worksheet={worksheet} />);
 
 describe('WorksheetSection', () => {
+  it('à l’essai suivant, montre sous chaque question l’ancienne réponse et son indice', () => {
+    const worksheet = aWorksheet({
+      attempt: 2,
+      redo: ['M01-f1-ex1-a'],
+      previous: { 'M01-f1-ex1-a': '9' },
+      hints: { 'M01-f1-ex1-a': 'Relis l’encadré « Méthode » de la fiche.' },
+    });
+
+    renderWithProviders(<WorksheetSection session={aSession(worksheet)} worksheet={worksheet} />);
+
+    expect(screen.getByText('Ta réponse d’avant : 9')).toBeInTheDocument();
+    expect(screen.getByText('Relis l’encadré « Méthode » de la fiche.')).toBeInTheDocument();
+  });
+
   it('place un champ à chaque marque de la feuille', () => {
     renderSection();
 
@@ -148,6 +164,8 @@ describe('WorksheetSection', () => {
         answers: { 'M01-f1-ex1-b': '5 + 3 = 8', 'M01-f1-ex2-a': [0] },
         locked: ['M01-f1-ex1-b', 'M01-f1-ex2-a'],
         redo: ['M01-f1-ex1-a'],
+        previous: {},
+        hints: {},
       }),
     );
 

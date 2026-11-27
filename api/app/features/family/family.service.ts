@@ -271,7 +271,7 @@ export const detailOf = async (student: UserRow) => {
             value: ans.value,
             correct: ans.correct,
             gradedBy: ans.graded_by,
-            aiFeedback: ans.ai_feedback,
+            feedback: ans.feedback,
           })),
       })),
   });

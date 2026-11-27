@@ -5,6 +5,7 @@ import type { Family, FamilyStudent, FollowerList, RewardList } from '@/features
 import type { Invitation } from '@/features/invitations/types';
 import type { Today } from '@/features/today/types';
 import type { Track } from '@/features/tracks/types';
+import type { StudySession } from '@/features/study-sessions/types';
 
 export const aTrack = (overrides: Partial<Track> = {}): Track => ({
   code: '3eme-2026-2027',
@@ -314,7 +315,7 @@ export const handlers = [
                           value: 'parce que',
                           correct: false,
                           gradedBy: 'ai',
-                          aiFeedback: 'Il faut dire que la multiplication passe avant.',
+                          feedback: 'Il faut dire que la multiplication passe avant.',
                         },
                       ],
                     },
@@ -374,3 +375,23 @@ export const handlers = [
   http.delete('/api/rewards/:id', () => new HttpResponse(null, { status: 204 })),
   http.post('/api/rewards/:id/given', () => new HttpResponse(null, { status: 204 })),
 ];
+
+// Une séance qui s'ouvre sur la fiche de M01
+export const aStudySession = (overrides: Partial<StudySession> = {}): StudySession => ({
+  id: 7,
+  kind: 'new',
+  step: 'lesson',
+  chapter: {
+    code: 'M01',
+    title: 'Calculs de base : priorités, relatifs, fractions',
+    subject: 'maths',
+    subjectName: 'Mathématiques',
+  },
+  stars: 0,
+  lessonHtml: '<h2>1. Les priorités opératoires</h2>',
+  reminderHtml: null,
+  worksheet: null,
+  result: null,
+  summary: null,
+  ...overrides,
+});

@@ -8,6 +8,7 @@ import { Card } from '@/components/ui/card';
 import { ExplainBoxes } from '@/components/ui/explain-boxes';
 import { Paper } from '@/components/ui/paper';
 import { TextLink } from '@/components/ui/typography';
+import { useResumePath } from '@/features/study-sessions/api';
 import { useLaunchSession } from '@/features/study-sessions/use-launch-session';
 import { ApiError } from '@/lib/api-client';
 
@@ -19,6 +20,7 @@ export function LessonPage() {
   const chapter = useChapter(code);
   const lesson = useLesson(code);
   const { launch, starting, failed, dialog } = useLaunchSession();
+  const resume = useResumePath(!!chapter.data?.ongoing);
   const contentRef = useRef<HTMLDivElement>(null);
   const confusion = useReportConfusion(code);
 
@@ -54,24 +56,26 @@ export function LessonPage() {
         data-m={c.subject}
         className="grid items-start gap-6.5 min-[861px]:grid-cols-[minmax(0,1fr)_300px]"
       >
-        <Paper
-          subject={c.subject}
-          subjectName={c.subjectName}
-          title={
-            <>
-              <span className="text-m tabular-nums">{c.code}</span> · {c.title}
-            </>
-          }
-          kind="Fiche de cours"
-          html={lesson.data.html}
-          contentRef={contentRef}
-        >
-          <ExplainBoxes
-            contentRef={contentRef}
+        <div className="flex min-w-0 flex-col gap-3">
+          <Paper
+            subject={c.subject}
+            subjectName={c.subjectName}
+            title={
+              <>
+                <span className="text-m tabular-nums">{c.code}</span> · {c.title}
+              </>
+            }
+            kind="Fiche de cours"
             html={lesson.data.html}
-            onStillConfused={(box, level) => confusion.mutateAsync({ box, level })}
-          />
-        </Paper>
+            contentRef={contentRef}
+          >
+            <ExplainBoxes
+              contentRef={contentRef}
+              html={lesson.data.html}
+              onStillConfused={(box, level) => confusion.mutateAsync({ box, level })}
+            />
+          </Paper>
+        </div>
         <aside className="flex flex-col gap-3.5 min-[861px]:sticky min-[861px]:top-23.5">
           <Card className="flex flex-col gap-3.5 sm:px-5.5 sm:py-5">
             <h2 className="font-bold">Relis à ton rythme</h2>
@@ -85,7 +89,7 @@ export function LessonPage() {
               </p>
             )}
             {c.ongoing ? (
-              <ButtonLink to="/seance">Reprendre ma séance</ButtonLink>
+              <ButtonLink to={resume}>Reprendre ma séance</ButtonLink>
             ) : (
               !c.mastered && (
                 <Button

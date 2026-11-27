@@ -370,6 +370,9 @@ const variables = (e: Expr, found = new Set<string>()): Set<string> => {
   return found;
 };
 
+// Une expression sans lettre (π compte comme un nombre)
+export const isNumeric = (e: Expr) => e.type !== 'eq' && variables(e).size === 0;
+
 const evaluate = (e: Expr, values: Record<string, number>): number => {
   switch (e.type) {
     case 'num':

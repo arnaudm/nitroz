@@ -34,6 +34,21 @@ export interface WorksheetForm {
   questions: Question[];
 }
 
+// La largeur d'un champ court, en caractères, d'après sa plus longue réponse attendue :
+// par paliers, pour ne pas souffler la longueur exacte. Le champ grandit ensuite à la saisie.
+const WIDTHS = [6, 10, 14, 20];
+
+export const fieldWidth = (q: Question): number | undefined => {
+  if (q.kind !== 'text' || !q.expected?.length) {
+    return undefined;
+  }
+  // une expression se mesure à ce qui s'affiche : sans $, commandes ni accolades
+  const longest = Math.max(
+    ...q.expected.map((v) => v.replace(/^\$|\$$/g, '').replace(/\\[a-zA-Z]+|[{}\s]/g, '').length),
+  );
+  return WIDTHS.find((w) => longest <= w - 3) ?? WIDTHS.at(-1);
+};
+
 // a, b, … z, puis aa, ab…
 const letter = (i: number): string =>
   i < 26 ? String.fromCharCode(97 + i) : letter(Math.floor(i / 26) - 1) + letter(i % 26);

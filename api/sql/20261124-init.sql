@@ -139,7 +139,7 @@ CREATE TABLE `answers` (
   `value`           TEXT          NULL,
   `correct`         TINYINT(1)    NULL,
   `graded_by`       ENUM('rule', 'ai', 'carried_over') NULL,
-  `ai_feedback`     TEXT          NULL,
+  `feedback`        TEXT          NULL,
   `updated_at`      DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `answers_attempt_question` (`attempt_id`, `question_ref`),

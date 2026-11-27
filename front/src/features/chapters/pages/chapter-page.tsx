@@ -7,6 +7,7 @@ import { Card } from '@/components/ui/card';
 import { StarIcon } from '@/components/ui/icons';
 import { Stars } from '@/components/ui/stars';
 import { TextLink } from '@/components/ui/typography';
+import { useResumePath } from '@/features/study-sessions/api';
 import { useLaunchSession } from '@/features/study-sessions/use-launch-session';
 import { KINDS } from '@/features/today/types';
 import { ApiError } from '@/lib/api-client';
@@ -52,6 +53,7 @@ export function ChapterPage() {
   const code = useParams().code ?? '';
   const { data: chapter, isPending, error } = useChapter(code);
   const { launch, starting, failed, dialog } = useLaunchSession();
+  const resume = useResumePath(!!chapter?.ongoing);
 
   if (isPending) {
     return <p className="text-muted">Chargement du chapitre…</p>;
@@ -136,7 +138,7 @@ export function ChapterPage() {
           )}
           <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3.5">
             {chapter.ongoing ? (
-              <ButtonLink to="/seance" size="big">
+              <ButtonLink to={resume} size="big">
                 Reprendre ma séance
               </ButtonLink>
             ) : (

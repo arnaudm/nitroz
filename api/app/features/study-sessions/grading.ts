@@ -1,10 +1,11 @@
 import type { AnswerValue } from '../../models/Answer';
 import type { Question } from '../tracks/worksheet';
-import { asMath, matchesExpression } from './math';
+import { asMath, isNumeric, matchesExpression, parseExpression, sameForm, sameValue } from './math';
+import type { Expr } from './math';
 
 // La correction par règle, réponse par réponse : juste, à revoir, ou hors note
-// (null) quand la feuille ne donne pas de réponse attendue. Les zones de calcul
-// et de rédaction attendent l'IA (US-22) : hors note en attendant.
+// (null) quand la feuille ne donne pas de réponse attendue. Une zone de calcul
+// numérique se vérifie ici ; les autres, et les rédactions, passent par l'IA.
 
 export const PASS_SCORE = 80;
 
@@ -93,6 +94,66 @@ export const gradeAnswer = (
   return null;
 };
 
+const isPlainNumber = (e: Expr) => e.type === 'num' || (e.type === 'neg' && e.arg.type === 'num');
+
+// Une zone de calcul numérique se vérifie sans IA. Le libellé porte l'expression
+// (« e) 30−2×(4+6)÷5 : », « A=−3+4×(−2) ») ; chaque membre écrit doit la valoir.
+// Juste : des étapes, toutes égales ; faux : une égalité fausse, ou ni étape ni
+// calcul (le résultat seul, l'énoncé recopié) ; null : l'IA tranche.
+export const gradeCalc = (
+  label: string,
+  answer: string,
+): { correct: boolean; feedback: string | null } | null => {
+  const target = parseExpression(
+    label
+      .replace(/^\s*[a-z]\)\s*/i, '')
+      .replace(/^\s*[A-Z]\s*=/, '')
+      .replace(/[\s:=]+$/, ''),
+  );
+  if (!target || !isNumeric(target) || isPlainNumber(target)) {
+    return null;
+  }
+  const lines: { text: string; members: Expr[] }[] = [];
+  for (const line of answer.split('\n')) {
+    // « A = -3 + (-8) » : le nom de l'expression n'est pas une étape
+    const members = line
+      .split('=')
+      .map((m) => m.trim())
+      .filter(Boolean)
+      .filter((m, i) => i > 0 || !/^[A-Z]$/.test(m));
+    const parsed = members.map(parseExpression);
+    if (parsed.some((e) => !e || !isNumeric(e))) {
+      return null;
+    }
+    if (parsed.length > 0) {
+      lines.push({ text: line.trim(), members: parsed as Expr[] });
+    }
+  }
+  const wrong = lines.find(({ members }) => members.some((m) => !sameValue(m, members[0])));
+  if (wrong) {
+    return { correct: false, feedback: `La ligne « ${wrong.text} » est fausse : vérifie-la.` };
+  }
+  const all = lines.flatMap((l) => l.members);
+  if (all.length === 0 || !all.every((m) => sameValue(m, target))) {
+    // des calculs posés à part (« 4+6=10 », « 2×10=20 ») : l'IA suit le fil
+    return null;
+  }
+  if (all.some((m) => !isPlainNumber(m) && !sameForm(m, target))) {
+    return { correct: true, feedback: null };
+  }
+  const copied = all.some((m) => !isPlainNumber(m));
+  const result = all.some(isPlainNumber);
+  return {
+    correct: false,
+    feedback:
+      copied && result
+        ? 'Écris les étapes entre le calcul de départ et le résultat.'
+        : copied
+          ? 'Continue le calcul : recopier l’énoncé ne suffit pas.'
+          : 'Écris les étapes de ton calcul, pas seulement le résultat.',
+  };
+};
+
 // La note : les réponses justes sur les réponses corrigées ; null si rien n'est corrigé
 export const scoreOf = (results: (boolean | null)[]) => {
   const graded = results.filter((r) => r !== null);
@@ -113,3 +174,34 @@ const HINTS: Record<Question['kind'], string> = {
 };
 
 export const hintOf = (question: Question) => HINTS[question.kind];
+
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// Ce qui manque, montré à l'élève. Celui de la règle ne cite que sa propre ligne ;
+// celui de l'IA est caché s'il contient une réponse attendue de l'exercice.
+export const feedbackFor = (
+  question: Question,
+  answer: { feedback: string | null; graded_by: string | null } | undefined,
+  questions: Question[],
+) => {
+  const feedback = answer?.feedback;
+  const prefix = /^.*-ex\d+-/.exec(question.ref)?.[0];
+  if (!feedback || !prefix) {
+    return null;
+  }
+  if (answer.graded_by === 'rule') {
+    return feedback;
+  }
+  const text = feedback.replace(MINUS, '-');
+  const leaks = questions
+    .filter((q) => q.ref.startsWith(prefix))
+    .flatMap((q) => q.expected ?? [])
+    .map((v) => (asMath(v) ?? v).replace(MINUS, '-').trim())
+    .filter(Boolean)
+    .some((v) =>
+      new RegExp(`(?<![\\p{L}\\p{N}.,])${escapeRegExp(v)}(?![\\p{L}\\p{N}]|[.,]\\d)`, 'iu').test(
+        text,
+      ),
+    );
+  return leaks ? null : feedback;
+};

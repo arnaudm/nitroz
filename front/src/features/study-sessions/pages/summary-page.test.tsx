@@ -41,12 +41,17 @@ const finished = (summary: Summary | null, stars = 1): StudySession => ({
   summary,
 });
 
-const renderSummary = (session: StudySession) => {
-  server.use(http.get('/api/study-sessions/7', () => HttpResponse.json(session)));
-  return renderWithProviders(<SummaryPage />, {
-    path: '/seance/bilan/:id',
-    route: '/seance/bilan/7',
+const LAST_FINISHED = '/api/study-sessions/last-finished';
+
+const renderAt = () =>
+  renderWithProviders(<SummaryPage />, {
+    path: '/chapitre/:code/seance/bilan',
+    route: '/chapitre/M01/seance/bilan',
   });
+
+const renderSummary = (session: StudySession) => {
+  server.use(http.get(LAST_FINISHED, () => HttpResponse.json(session)));
+  return renderAt();
 };
 
 describe('SummaryPage', () => {
@@ -121,15 +126,18 @@ describe('SummaryPage', () => {
     expect(await screen.findByText(/Feuille faite\./)).toBeInTheDocument();
   });
 
-  it('reprend une séance pas encore terminée', async () => {
-    renderSummary(finished(null));
+  it('sans séance terminée sur le chapitre, mène à la séance', async () => {
+    server.use(http.get(LAST_FINISHED, () => problem(404, '/problems/study-session-not-found')));
+    renderAt();
 
-    await expect.poll(() => screen.getByTestId('location').textContent).toBe('/seance');
+    await expect
+      .poll(() => screen.getByTestId('location').textContent)
+      .toBe('/chapitre/M01/seance/cours');
   });
 
   it('signale une erreur serveur', async () => {
-    server.use(http.get('/api/study-sessions/7', () => problem(500, 'about:blank')));
-    renderWithProviders(<SummaryPage />, { path: '/seance/bilan/:id', route: '/seance/bilan/7' });
+    server.use(http.get(LAST_FINISHED, () => problem(500, 'about:blank')));
+    renderAt();
 
     expect(await screen.findByRole('alert')).toHaveTextContent(/n’a pas pu être chargé/);
   });

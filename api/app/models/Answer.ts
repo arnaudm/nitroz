@@ -13,7 +13,7 @@ export interface AnswerRow {
   value: AnswerValue | null;
   correct: boolean | null;
   graded_by: GradedBy | null;
-  ai_feedback: string | null;
+  feedback: string | null;
   updated_at: Date;
 }
 
@@ -27,7 +27,7 @@ class Answer extends Model<AnswerRow>({
     { name: 'value', type: 'json' },
     { name: 'correct', type: 'boolean' },
     'graded_by',
-    'ai_feedback',
+    'feedback',
     'updated_at',
   ],
 }) {}

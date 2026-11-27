@@ -9,7 +9,8 @@ import { WeekBar } from '@/components/ui/week-bar';
 import { KINDS, STEPS } from '@/features/today/types';
 import { ApiError } from '@/lib/api-client';
 
-import { useStudySession } from '../api';
+import { useLastFinished } from '../api';
+import { sessionPath } from '../paths';
 import { STEPS_OF } from '../types';
 import type { Summary } from '../types';
 
@@ -38,17 +39,18 @@ const detailOf = (summary: Summary) => {
   return `${summary.score} %${summary.attempts > 1 ? ` en ${summary.attempts} essais` : ' du premier coup'}.`;
 };
 
-// Le bilan d'une séance : ce qu'elle a rapporté, et la suite
+// Le bilan de la dernière séance terminée sur le chapitre : ce qu'elle a rapporté, et la suite
 export function SummaryPage() {
-  const id = Number(useParams().id);
-  const { data: session, isPending, error } = useStudySession(id);
+  const { code = '' } = useParams();
+  const { data: session, isPending, error } = useLastFinished(code);
 
   if (isPending) {
     return <p className="text-muted">Chargement du bilan…</p>;
   }
   if (error) {
-    if (error instanceof ApiError && error.problem.status === 404) {
-      return <Navigate to="/aujourdhui" replace />;
+    // pas encore de séance terminée ici : la séance en cours, ou le chapitre
+    if (error instanceof ApiError && [400, 404].includes(error.problem.status)) {
+      return <Navigate to={sessionPath(code, 'cours')} replace />;
     }
     return (
       <>
@@ -61,8 +63,7 @@ export function SummaryPage() {
   }
   const summary = session.summary;
   if (!summary) {
-    // la séance n'est pas encore terminée : elle se reprend où elle en était
-    return <Navigate to="/seance" replace />;
+    return <Navigate to={sessionPath(code, 'cours')} replace />;
   }
 
   const steps = STEPS_OF[session.kind];
@@ -71,7 +72,7 @@ export function SummaryPage() {
 
   return (
     <>
-      <PageTitle>Bilan</PageTitle>
+      <PageTitle>{`Bilan · ${code}`}</PageTitle>
       <Stepper steps={steps.map((s) => STEPS[s])} current={steps.length - 1} />
       <section
         data-m={session.chapter.subject}

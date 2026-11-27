@@ -71,12 +71,16 @@ export function AnswerField({
         label={question.label}
         readOnly={readOnly}
         state={state}
+        width={question.width}
       />
     );
   }
   return (
     <input
       className="rep"
+      // part de la largeur prévue, puis grandit avec ce qui est tapé
+      style={question.width ? { ['--w' as string]: `${question.width}ch` } : undefined}
+      size={Math.max(1, text.length)}
       data-etat={state}
       aria-invalid={state === 'redo' || undefined}
       readOnly={readOnly}

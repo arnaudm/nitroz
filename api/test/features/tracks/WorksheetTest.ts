@@ -1,6 +1,7 @@
 import assert from 'assert';
 
-import { toForm } from '../../../app/features/tracks/worksheet';
+import { fieldWidth, toForm } from '../../../app/features/tracks/worksheet';
+import type { Question } from '../../../app/features/tracks/worksheet';
 
 const HTML = `
 <p>Pas de calculatrice.</p>
@@ -86,5 +87,32 @@ describe('tracks/worksheet, un champ dans une cellule', function () {
 
   it('se nomme par sa ligne et sa colonne, comme une cellule vide', () => {
     assert.strictEqual(form.questions[0].label, 'maison · Classe');
+  });
+});
+
+const q = (expected?: string[], kind: Question['kind'] = 'text'): Question => ({
+  ref: 'M01-f1-ex1-a',
+  kind,
+  required: true,
+  label: '',
+  ...(expected ? { expected } : {}),
+});
+
+describe('tracks/worksheet, la largeur d’un champ', function () {
+  it('se règle sur la plus longue réponse attendue, par paliers', () => {
+    assert.strictEqual(fieldWidth(q(['-4'])), 6);
+    assert.strictEqual(fieldWidth(q(['-10', '−10'])), 6);
+    assert.strictEqual(fieldWidth(q(['3,75', '15/4'])), 10);
+    assert.strictEqual(fieldWidth(q(['complément du nom'])), 20);
+  });
+
+  it('mesure une expression à ce qui s’affiche', () => {
+    assert.strictEqual(fieldWidth(q(['$\\frac{3}{4}$'])), 6);
+    assert.strictEqual(fieldWidth(q(['$3x^{2} + 6x$'])), 10);
+  });
+
+  it('laisse la largeur par défaut sans réponse attendue, et aux autres champs', () => {
+    assert.strictEqual(fieldWidth(q()), undefined);
+    assert.strictEqual(fieldWidth(q(['4'], 'cell')), undefined);
   });
 });

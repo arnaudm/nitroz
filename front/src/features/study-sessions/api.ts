@@ -1,11 +1,30 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { QueryClient } from '@tanstack/react-query';
 
-import { apiClient } from '@/lib/api-client';
+import { ApiError, apiClient } from '@/lib/api-client';
 
+import { currentPath } from './paths';
 import type { AnswerKey, AnswerValue, StudySession } from './types';
 
+// La séance en cours, en cache : la feuille y laisse ce qu'elle a saisi en partant
+export const CURRENT_SESSION = ['study-session', 'current'] as const;
+
+// La dernière séance lancée depuis cet onglet
+export const LAUNCHED_HERE = ['study-session', 'launched-here'] as const;
+
 const keys = {
-  current: ['study-session', 'current'] as const,
+  current: CURRENT_SESSION,
+  lastFinished: (chapter: string) => ['study-session', 'last-finished', chapter] as const,
+};
+
+// Une autre séance a été lancée ailleurs : celle-ci n'enregistre plus rien
+export const SESSION_STOPPED = '/problems/study-session-stopped';
+
+// La séance en cours se relit : l'écran de séance mène alors à celle lancée ailleurs
+const onStopped = (queryClient: QueryClient) => (error: Error) => {
+  if (error instanceof ApiError && error.problem.type === SESSION_STOPPED) {
+    void queryClient.invalidateQueries({ queryKey: keys.current });
+  }
 };
 
 export function useCurrentSession() {
@@ -13,6 +32,16 @@ export function useCurrentSession() {
     queryKey: keys.current,
     queryFn: () => apiClient.get<StudySession>('/api/study-sessions/current'),
   });
+}
+
+// « Reprendre ma séance » mène droit à l'étape en cours
+export function useResumePath(enabled: boolean) {
+  const { data } = useQuery({
+    queryKey: keys.current,
+    queryFn: () => apiClient.get<StudySession>('/api/study-sessions/current'),
+    enabled,
+  });
+  return data ? currentPath(data) : '/seance';
 }
 
 // Lancer une séance, ou reprendre celle en cours sur le même chapitre
@@ -31,6 +60,8 @@ export function useStartSession() {
   return useMutation({
     mutationFn: (body: StartSession) => apiClient.post<StudySession>('/api/study-sessions', body),
     onSuccess: (session) => {
+      // lancée ici : l'écran de séance ne la prend pas pour une séance lancée ailleurs
+      queryClient.setQueryData(LAUNCHED_HERE, session.id);
       queryClient.setQueryData(keys.current, session);
       return queryClient.invalidateQueries({ queryKey: ['today'] });
     },
@@ -43,14 +74,33 @@ export function useMarkLessonRead() {
     mutationFn: (id: number) =>
       apiClient.post<StudySession>(`/api/study-sessions/${id}/lesson-read`, {}),
     onSuccess: (session) => queryClient.setQueryData(keys.current, session),
+    onError: onStopped(queryClient),
   });
 }
 
-// Une réponse, enregistrée au fil de la saisie ; le cache n'a rien à savoir
+// Une réponse, enregistrée au fil de la saisie
+export const SAVE_ANSWER = ['study-session', 'save-answer'] as const;
+
 export function useSaveAnswer(sessionId: number) {
+  const queryClient = useQueryClient();
   return useMutation({
+    mutationKey: SAVE_ANSWER,
     mutationFn: ({ ref, value }: { ref: string; value: AnswerValue }) =>
       apiClient.put<void>(`/api/study-sessions/${sessionId}/answers/${ref}`, { value }),
+    // la feuille rouverte retrouve la réponse, même si la séance a été relue entre-temps
+    onSuccess: (_, { ref, value }) =>
+      queryClient.setQueryData<StudySession>(CURRENT_SESSION, (cached) =>
+        cached?.id === sessionId && cached.worksheet
+          ? {
+              ...cached,
+              worksheet: {
+                ...cached.worksheet,
+                answers: { ...cached.worksheet.answers, [ref]: value },
+              },
+            }
+          : cached,
+      ),
+    onError: onStopped(queryClient),
   });
 }
 
@@ -60,6 +110,7 @@ export function useSubmitWorksheet() {
     mutationFn: (id: number) =>
       apiClient.post<StudySession>(`/api/study-sessions/${id}/submit`, {}),
     onSuccess: (session) => queryClient.setQueryData(keys.current, session),
+    onError: onStopped(queryClient),
   });
 }
 
@@ -70,6 +121,7 @@ function useStep(path: 'retry' | 'answer-key') {
     mutationFn: (id: number) =>
       apiClient.post<StudySession>(`/api/study-sessions/${id}/${path}`, {}),
     onSuccess: (session) => queryClient.setQueryData(keys.current, session),
+    onError: onStopped(queryClient),
   });
 }
 
@@ -81,6 +133,15 @@ export function useStudySession(id: number) {
   return useQuery({
     queryKey: ['study-session', id],
     queryFn: () => apiClient.get<StudySession>(`/api/study-sessions/${id}`),
+  });
+}
+
+// Le bilan de la dernière séance terminée sur un chapitre
+export function useLastFinished(chapter: string) {
+  return useQuery({
+    queryKey: keys.lastFinished(chapter),
+    queryFn: () =>
+      apiClient.get<StudySession>(`/api/study-sessions/last-finished?chapter=${chapter}`),
   });
 }
 
@@ -100,8 +161,10 @@ export function useFinish() {
       apiClient.post<StudySession>(`/api/study-sessions/${id}/finish`, {}),
     onSuccess: (session) => {
       queryClient.setQueryData(['study-session', session.id], session);
+      queryClient.setQueryData(keys.lastFinished(session.chapter.code), session);
       queryClient.removeQueries({ queryKey: keys.current });
       return queryClient.invalidateQueries({ queryKey: ['today'] });
     },
+    onError: onStopped(queryClient),
   });
 }

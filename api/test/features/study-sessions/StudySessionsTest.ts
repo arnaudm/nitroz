@@ -13,6 +13,7 @@ import type { Message } from '../../../app/shared/ai';
 
 import { getWorksheetForm } from '../../../app/features/tracks/chapters.service';
 import { getTrack } from '../../../app/features/tracks/tracks.service';
+
 import { outbox } from '../../../app/shared/mail';
 
 dev.test();
@@ -224,7 +225,8 @@ describe('api/study-sessions', function () {
 
       assert.strictEqual(res.statusCode, 200);
       assert.strictEqual(res.data.step, 'worksheet');
-      assert.strictEqual(res.data.lessonHtml, null);
+      // la fiche se relit pendant la feuille
+      assert.match(res.data.lessonHtml, /class="box methode"/);
       const session = await StudySession.find(started.data.id);
       assert.ok(session?.lesson_read_at);
     });
@@ -283,8 +285,11 @@ describe('api/study-sessions, la feuille', function () {
       'math',
       'ref',
       'required',
+      'width',
     ]);
     assert.strictEqual(first.ref, 'M01-f1-ex1-a');
+    // une largeur par paliers, pas la longueur de la réponse attendue
+    assert.strictEqual(first.width, 6);
     assert.match(session.worksheet.html, /data-q="M01-f1-ex1-a"/);
     assert.strictEqual(await Attempt.count(), 1);
   });
@@ -731,6 +736,143 @@ describe('api/study-sessions, le corrigé et le bilan', function () {
   });
 });
 
+// une feuille réussie avec une question à revoir : la 1re
+const passedWithOneWrong = async () => {
+  const { student, session } = await atWorksheet();
+  await fillWorksheet(student.id, session, { ...M01_F1, 'M01-f1-ex1-a': '12' });
+  const res = await submit(student.id, session.id);
+  return { student, session, res };
+};
+
+describe('api/study-sessions, corriger une feuille réussie', function () {
+  it('propose de reprendre les questions à revoir, sans y obliger', async () => {
+    const { res } = await passedWithOneWrong();
+
+    assert.strictEqual(res.data.result.passed, true);
+    assert.strictEqual(res.data.result.redoCount, 1);
+    assert.strictEqual(res.data.result.canRetry, true);
+    assert.strictEqual(res.data.result.improved, null);
+  });
+
+  it('rouvre la question avec l’ancienne réponse et son indice, puis dit ce qui a changé', async () => {
+    const { student, session } = await passedWithOneWrong();
+
+    const again = await post(student.id, session.id, 'retry');
+
+    assert.strictEqual(again.statusCode, 200);
+    assert.strictEqual(again.data.worksheet.attempt, 2);
+    assert.deepStrictEqual(again.data.worksheet.redo, ['M01-f1-ex1-a']);
+    assert.deepStrictEqual(again.data.worksheet.previous, { 'M01-f1-ex1-a': '12' });
+    assert.ok(again.data.worksheet.hints['M01-f1-ex1-a']);
+    await save(student.id, session.id, 'M01-f1-ex1-a', '17');
+    const res = await submit(student.id, session.id);
+    assert.strictEqual(res.data.result.score, 100);
+    assert.strictEqual(res.data.result.improved, 1);
+    assert.strictEqual(res.data.result.canRetry, false);
+
+    await post(student.id, session.id, 'answer-key');
+    const done = await post(student.id, session.id, 'finish');
+    assert.strictEqual(done.data.summary.star, 1);
+    assert.strictEqual(done.data.summary.attempts, 2);
+  });
+
+  it('garde l’étoile d’un essai réussi, même si le suivant est moins bon', async () => {
+    const { student, session } = await passedWithOneWrong();
+    await post(student.id, session.id, 'retry');
+    await save(student.id, session.id, 'M01-f1-ex1-a', '99');
+    const res = await submit(student.id, session.id);
+
+    assert.strictEqual(res.data.result.passed, true);
+    const key = await post(student.id, session.id, 'answer-key');
+    assert.strictEqual(key.statusCode, 200);
+    const done = await post(student.id, session.id, 'finish');
+    assert.strictEqual(done.data.summary.star, 1);
+    assert.strictEqual(done.data.summary.passed, true);
+  });
+
+  it('ne propose rien de plus à une feuille juste partout', async () => {
+    const { student, session } = await atWorksheet();
+    await fillWorksheet(student.id, session, M01_F1);
+    await submit(student.id, session.id);
+
+    const res = await post(student.id, session.id, 'retry');
+
+    assert.strictEqual(res.statusCode, 409);
+  });
+
+  it('refuse un nouvel essai une fois le corrigé ouvert (409)', async () => {
+    const { student, session } = await passedWithOneWrong();
+    await post(student.id, session.id, 'answer-key');
+
+    const res = await post(student.id, session.id, 'retry');
+
+    assert.strictEqual(res.statusCode, 409);
+  });
+});
+
+describe('api/study-sessions, une séance arrêtée ailleurs', function () {
+  it('n’enregistre plus rien sur une séance arrêtée, et le dit (409)', async () => {
+    const { student, session } = await atWorksheet();
+    await agent.post('/api/study-sessions', {
+      session: { userId: student.id },
+      body: { chapter: 'F01', origin: 'chosen', replace: true },
+    });
+
+    const saved = await save(student.id, session.id, 'M01-f1-ex1-a', '17');
+    const submitted = await submit(student.id, session.id);
+
+    assert.strictEqual(saved.statusCode, 409);
+    assert.strictEqual(saved.data.type, '/problems/study-session-stopped');
+    assert.strictEqual(submitted.statusCode, 409);
+    const answers = await Answer.where({ question_ref: 'M01-f1-ex1-a' }).list();
+    assert.deepStrictEqual(answers, []);
+  });
+});
+
+const lastFinished = (userId: number | null, chapter: string) =>
+  agent.get(
+    `/api/study-sessions/last-finished?chapter=${chapter}`,
+    userId ? { session: { userId } } : {},
+  );
+
+describe('GET /api/study-sessions/last-finished', function () {
+  it('donne le bilan de la dernière séance terminée sur le chapitre', async () => {
+    const { student, session } = await atWorksheet();
+    await fillWorksheet(student.id, session, M01_F1);
+    await submit(student.id, session.id);
+    await post(student.id, session.id, 'answer-key');
+    await post(student.id, session.id, 'finish');
+
+    const res = await lastFinished(student.id, 'M01');
+
+    assert.strictEqual(res.statusCode, 200);
+    assert.strictEqual(res.data.id, session.id);
+    assert.strictEqual(res.data.summary.star, 1);
+  });
+
+  it('répond 404 sans séance terminée sur ce chapitre', async () => {
+    const { student } = await atWorksheet();
+
+    const res = await lastFinished(student.id, 'M01');
+
+    assert.strictEqual(res.statusCode, 404);
+  });
+
+  it('refuse un code de chapitre mal formé (400)', async () => {
+    const student = await createStudent();
+
+    const res = await lastFinished(student.id, 'nimporte');
+
+    assert.strictEqual(res.statusCode, 400);
+  });
+
+  it('répond 401 sans session', async () => {
+    const res = await lastFinished(null, 'M01');
+
+    assert.strictEqual(res.statusCode, 401);
+  });
+});
+
 describe('api/study-sessions, revenir sur un chapitre', function () {
   it('feuille 1 à refaire : le rappel « À retenir » d’abord, la fiche entière à déplier', async () => {
     const student = await createStudent();
@@ -811,12 +953,40 @@ describe('api/study-sessions, les rédactions corrigées par l’IA', function (
     assert.strictEqual(answer?.graded_by, 'ai');
   });
 
-  it('marque à revoir et garde ce qui manque pour le parent, sans rien de l’élève', async () => {
-    fakeAi((prompt) =>
-      prompt.includes('Pourquoi')
-        ? '{"juste": false, "manque": "Il faut dire que la multiplication passe avant."}'
-        : '{"juste": true, "manque": ""}',
+  it('vérifie une zone de calcul numérique sans l’IA', async () => {
+    fakeAi(() => '{"juste": false, "manque": "faux"}');
+    const { student, session } = await atWorksheet();
+    await fillWorksheet(student.id, session, {
+      ...M01_F1,
+      'M01-f1-ex1-e': '30 - 2 * 2',
+      'M01-f1-ex4-a': '-3 -8',
+      'M01-f1-ex4-c': '2 × 10 = 30',
+    });
+
+    const res = await submit(student.id, session.id);
+
+    assert.strictEqual(res.data.result.marks['M01-f1-ex1-e'], true);
+    assert.strictEqual(res.data.result.marks['M01-f1-ex4-a'], true);
+    assert.strictEqual(res.data.result.marks['M01-f1-ex4-c'], false);
+    assert.strictEqual(
+      res.data.result.feedback['M01-f1-ex4-c'],
+      'La ligne « 2 × 10 = 30 » est fausse : vérifie-la.',
     );
+    // seule la rédaction part à l'IA
+    assert.strictEqual(sent.length, 1);
+    const answer = await Answer.where({ question_ref: 'M01-f1-ex1-e' }).first();
+    assert.strictEqual(answer?.graded_by, 'rule');
+  });
+
+  it('marque à revoir et montre ce qui manque, sans rien de l’élève', async () => {
+    fakeAi((prompt) => {
+      if (prompt.includes('zone de calcul) : B=')) {
+        return '{"juste": false, "manque": "Tu trouves -2 et non -11."}';
+      }
+      return prompt.includes('rédaction) : Pourquoi')
+        ? '{"juste": false, "manque": "Il faut dire que la multiplication passe avant."}'
+        : '{"juste": true, "manque": ""}';
+    });
     const { student, session } = await atWorksheet();
     await fillWorksheet(student.id, session, M01_F1);
 
@@ -825,9 +995,15 @@ describe('api/study-sessions, les rédactions corrigées par l’IA', function (
     assert.strictEqual(res.data.result.marks['M01-f1-ex4-e'], false);
     assert.match(res.data.result.hints['M01-f1-ex4-e'], /mots clés/);
     const answer = await Answer.where({ question_ref: 'M01-f1-ex4-e' }).first();
-    assert.strictEqual(answer?.ai_feedback, 'Il faut dire que la multiplication passe avant.');
-    // ce qui manque est pour le parent, pas dans la réponse envoyée à l'élève
-    assert.doesNotMatch(JSON.stringify(res.data), /Il faut dire que/);
+    assert.strictEqual(answer?.feedback, 'Il faut dire que la multiplication passe avant.');
+    assert.strictEqual(
+      res.data.result.feedback['M01-f1-ex4-e'],
+      'Il faut dire que la multiplication passe avant.',
+    );
+    // un message qui donne une réponse attendue de l'exercice n'est pas montré
+    assert.strictEqual(res.data.result.marks['M01-f1-ex4-c'], false);
+    assert.strictEqual(res.data.result.feedback['M01-f1-ex4-c'], undefined);
+    assert.match(res.data.result.hints['M01-f1-ex4-c'], /chaque étape/);
     // l'IA reçoit l'énoncé, le corrigé, la question et la réponse ; jamais le nom ni l'adresse
     const prompts = JSON.stringify(sent);
     assert.match(prompts, /Corrigé/);

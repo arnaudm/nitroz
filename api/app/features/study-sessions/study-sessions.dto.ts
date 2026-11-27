@@ -8,6 +8,7 @@ import type {
 import type { AnswerValue } from '../../models/Answer';
 import type { ChapterContent } from '../tracks/chapters.service';
 import { getReminderHtml } from '../tracks/chapters.service';
+import { fieldWidth } from '../tracks/worksheet';
 import type { Question } from '../tracks/worksheet';
 
 export const StartSession = z.object({
@@ -18,6 +19,8 @@ export const StartSession = z.object({
 });
 
 export const SessionId = z.object({ id: z.coerce.number().int().positive() });
+
+export const LastFinishedQuery = z.object({ chapter: z.string().regex(/^[A-Z]\d{2}$/) });
 
 export const AnswerParams = z.object({
   id: z.coerce.number().int().positive(),
@@ -39,6 +42,8 @@ export interface QuestionView {
   lines?: number;
   // un champ mathématique : clavier de maths, réponse en LaTeX
   math: boolean;
+  // un champ court : sa largeur de départ, en caractères
+  width?: number;
 }
 
 export interface StudySession {
@@ -61,6 +66,9 @@ export interface StudySession {
     // essai 2 ou 3 : les justes gardées (verrouillées), les questions à revoir
     locked: string[];
     redo: string[];
+    // essai 2 ou 3 : l'ancienne réponse et l'indice de chaque question à revoir
+    previous: Record<string, AnswerValue | null>;
+    hints: Record<string, string>;
   } | null;
   // la correction de l'essai, au résultat : juste, à revoir, hors note (null)
   result: {
@@ -69,7 +77,11 @@ export interface StudySession {
     attempt: number;
     marks: Record<string, boolean | null>;
     hints: Record<string, string>;
+    // ce que l'IA a relevé, question par question, quand il ne donne pas la réponse
+    feedback: Record<string, string>;
     redoCount: number;
+    // essai 2 ou 3 : combien de questions à revoir sont devenues justes
+    improved: number | null;
     canRetry: boolean;
     aiUngraded: number;
   } | null;
@@ -98,6 +110,17 @@ type WorksheetData = Omit<NonNullable<StudySession['worksheet']>, 'questions'> &
   questions: Question[];
 };
 
+// La fiche se relit à tout moment d'une séance qui l'a montrée ; la feuille 2 se fait de
+// mémoire, la fiche ne revient qu'avec des questions à revoir
+const lessonOpen = (
+  session: StudySessionRow,
+  worksheet: WorksheetData | null,
+  result: StudySession['result'],
+) =>
+  session.kind !== 'worksheet2' ||
+  (session.step === 'worksheet' && (worksheet?.attempt ?? 1) > 1) ||
+  (result?.redoCount ?? 0) > 0;
+
 export const serialize = (
   session: StudySessionRow,
   content: ChapterContent,
@@ -117,9 +140,11 @@ export const serialize = (
     subjectName: content.subjectName,
   },
   stars,
-  lessonHtml: ['lesson', 'reminder', 'result'].includes(session.step) ? lessonHtml : null,
+  lessonHtml: lessonOpen(session, worksheet, result) ? lessonHtml : null,
   reminderHtml:
-    session.step === 'reminder' ? getReminderHtml(session.track, session.chapter) : null,
+    session.kind === 'retry' || session.kind === 'review'
+      ? getReminderHtml(session.track, session.chapter)
+      : null,
   worksheet: worksheet && {
     ...worksheet,
     questions: worksheet.questions.map((q) => ({
@@ -130,6 +155,7 @@ export const serialize = (
       options: q.options,
       lines: q.lines,
       math: q.math ?? false,
+      width: fieldWidth(q),
     })),
   },
   result,

@@ -67,9 +67,15 @@ test.describe('correction', () => {
     await expect(page.getByText(/n’ont pas pu être corrigées cette fois/)).toBeVisible();
     await expect(page.getByText('999').first()).toBeHidden();
 
+    await expect(page).toHaveURL(/\/seance\/resultat$/);
     await page.getByRole('button', { name: 'Reprendre les 4 questions' }).click();
 
     await expect(session.currentStep).toContainText('Feuille');
+    await expect(page).toHaveURL(/\/seance\/feuille-1$/);
+    // la feuille validée n'est plus dans l'historique : Retour mène à la fiche
+    await page.goBack();
+    await expect(page).toHaveURL(/\/seance\/cours$/);
+    await page.getByRole('link', { name: 'Retour à ma feuille' }).click();
     await expect(page.getByText('Reprends les 4 questions à revoir')).toBeVisible();
     const boxes = session.lesson.getByRole('textbox');
     // les justes sont gardées et verrouillées, les autres sont à refaire
@@ -85,11 +91,11 @@ test.describe('correction', () => {
     await expect(page.getByText('100 %')).toBeVisible();
     await page.getByRole('button', { name: 'Voir le corrigé' }).click();
     await expect(session.currentStep).toContainText('Corrigé');
-    await expect(page.getByText('Corrigé de la feuille 1')).toBeVisible();
+    await expect(page.getByText('Corrigé de la feuille 1', { exact: true })).toBeVisible();
 
     await page.getByRole('button', { name: 'Terminer la séance' }).click();
 
-    await expect(page).toHaveURL(/\/seance\/bilan\/\d+$/);
+    await expect(page).toHaveURL(/\/chapitre\/M01\/seance\/bilan$/);
     await expect(page.getByRole('heading', { name: 'Feuille réussie : 1re étoile' })).toBeVisible();
     await expect(page.getByText('1 séance sur')).toBeVisible();
     await expect(session.quit).toBeHidden();
@@ -107,12 +113,36 @@ test.describe('correction', () => {
     );
   });
 
+  test('une feuille réussie se corrige si on le veut, l’étoile reste gagnée', async ({ page }) => {
+    const session = await toWorksheet(page);
+    await fill(session, [0]);
+    await session.submit.click();
+
+    await expect(page.getByText('Feuille réussie !')).toBeVisible();
+    await page.getByRole('button', { name: 'Corriger la question à revoir' }).click();
+
+    await expect(page).toHaveURL(/\/seance\/feuille-1$/);
+    await expect(page.getByText('Ta réponse d’avant : 999')).toBeVisible();
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    expect(results.violations).toEqual([]);
+    await session.lesson.getByRole('textbox').nth(0).fill(M01_F1[0]!);
+    await session.submit.click();
+
+    await expect(page.getByText('Une question de plus est juste.')).toBeVisible();
+    await expect(page.getByText('100 %')).toBeVisible();
+    await page.getByRole('button', { name: 'Voir le corrigé' }).click();
+    await page.getByRole('button', { name: 'Terminer la séance' }).click();
+    await expect(page.getByRole('heading', { name: 'Feuille réussie : 1re étoile' })).toBeVisible();
+  });
+
   test('le corrigé et le bilan ne portent aucune violation d’accessibilité', async ({ page }) => {
     const session = await toWorksheet(page);
     await fill(session);
     await session.submit.click();
     await page.getByRole('button', { name: 'Voir le corrigé' }).click();
-    await expect(page.getByText('Corrigé de la feuille 1')).toBeVisible();
+    await expect(page.getByText('Corrigé de la feuille 1', { exact: true })).toBeVisible();
     const audit = async () =>
       expect(
         (

@@ -170,7 +170,7 @@ export interface DetailAnswer {
   value: string | number[] | null;
   correct: boolean | null;
   gradedBy: 'rule' | 'ai' | 'carried_over' | null;
-  aiFeedback: string | null;
+  feedback: string | null;
 }
 
 export interface DetailSession {

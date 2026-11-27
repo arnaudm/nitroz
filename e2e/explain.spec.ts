@@ -55,7 +55,7 @@ test.describe('explications et autre matière', () => {
     expect(results.violations).toEqual([]);
 
     await page.getByRole('button', { name: 'Lancer la séance' }).click();
-    await expect(page).toHaveURL(/\/seance$/);
+    await expect(page).toHaveURL(/\/chapitre\/F01\/seance\/cours$/);
     await expect(page.getByRole('heading', { name: /^F01 · / })).toBeVisible();
   });
 });

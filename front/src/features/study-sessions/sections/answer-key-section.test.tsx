@@ -33,6 +33,8 @@ const session: StudySession = {
     answers: { 'M01-f1-ex1-a': '32' },
     locked: [],
     redo: [],
+    previous: {},
+    hints: {},
   },
   result: {
     score: 0,
@@ -40,7 +42,9 @@ const session: StudySession = {
     attempt: 3,
     marks: { 'M01-f1-ex1-a': false },
     hints: {},
+    feedback: {},
     redoCount: 1,
+    improved: null,
     canRetry: false,
     aiUngraded: 0,
   },
@@ -89,7 +93,9 @@ describe('AnswerKeySection', () => {
 
     await userEvent.click(await screen.findByRole('button', { name: 'Terminer la séance' }));
 
-    await expect.poll(() => screen.getByTestId('location').textContent).toBe('/seance/bilan/7');
+    await expect
+      .poll(() => screen.getByTestId('location').textContent)
+      .toBe('/chapitre/M01/seance/bilan');
   });
 
   it('signale un corrigé qui ne se charge pas', async () => {

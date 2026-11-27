@@ -7,6 +7,7 @@ const router = express.Router();
 
 router.post('/', requireAuth, controller.start);
 router.get('/current', requireAuth, controller.current);
+router.get('/last-finished', requireAuth, controller.lastFinished);
 router.post('/:id/lesson-read', requireAuth, controller.markLessonRead);
 router.put('/:id/answers/:ref', requireAuth, controller.saveAnswer);
 router.post('/:id/submit', requireAuth, controller.submit);

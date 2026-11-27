@@ -1,6 +1,12 @@
 import assert from 'assert';
 
-import { gradeAnswer, matches, scoreOf } from '../../../app/features/study-sessions/grading';
+import {
+  feedbackFor,
+  gradeAnswer,
+  gradeCalc,
+  matches,
+  scoreOf,
+} from '../../../app/features/study-sessions/grading';
 import type { Question } from '../../../app/features/tracks/worksheet';
 
 const text = (expected?: string[]): Question => ({
@@ -10,6 +16,8 @@ const text = (expected?: string[]): Question => ({
   label: 'a)',
   expected,
 });
+
+const byAi = (feedback: string | null) => ({ feedback, graded_by: 'ai' });
 
 describe('study-sessions/grading', function () {
   describe('un nombre se compare en valeur', function () {
@@ -85,6 +93,86 @@ describe('study-sessions/grading', function () {
       assert.strictEqual(gradeAnswer(check, [2, 0]), true);
       assert.strictEqual(gradeAnswer(check, [0]), false);
       assert.strictEqual(gradeAnswer(check, [0, 1, 2]), false);
+    });
+  });
+
+  describe('une zone de calcul numérique', function () {
+    const e = 'e) 30−2×(4+6)÷5 :';
+    const A = 'A=−3+4×(−2)';
+
+    const ok = { correct: true, feedback: null };
+
+    it('accepte des étapes justes, même condensées et sans le résultat', () => {
+      assert.deepStrictEqual(gradeCalc(e, '30 - 2 * 2'), ok);
+      assert.deepStrictEqual(gradeCalc(A, '-3 -8'), ok);
+      assert.deepStrictEqual(gradeCalc('B=(−3+4)×(−2)', '1 * -2'), ok);
+      assert.deepStrictEqual(gradeCalc(e, '30 − 2×10÷5\n= 30 − 20÷5\n= 30 − 4\n= 26'), ok);
+      assert.deepStrictEqual(gradeCalc(A, 'A = -3 + (-8)\nA = -11'), ok);
+      // l'énoncé recopié en tête, puis des étapes
+      assert.deepStrictEqual(gradeCalc(A, '-3 + 4 × (-2) = -3 - 8 = -11'), ok);
+    });
+
+    it('refuse une égalité fausse, en citant la ligne', () => {
+      assert.deepStrictEqual(gradeCalc(e, '30 - 20 ÷ 5\n2 × 10 = 30'), {
+        correct: false,
+        feedback: 'La ligne « 2 × 10 = 30 » est fausse : vérifie-la.',
+      });
+      assert.strictEqual(gradeCalc(A, '-3 + 8 = -11')?.correct, false);
+    });
+
+    it('refuse une zone sans étape : le résultat seul, l’énoncé recopié', () => {
+      assert.deepStrictEqual(gradeCalc(e, '26'), {
+        correct: false,
+        feedback: 'Écris les étapes de ton calcul, pas seulement le résultat.',
+      });
+      assert.deepStrictEqual(gradeCalc(e, '30 − 2 × (4 + 6) ÷ 5'), {
+        correct: false,
+        feedback: 'Continue le calcul : recopier l’énoncé ne suffit pas.',
+      });
+      assert.deepStrictEqual(gradeCalc(A, '-3+4*(-2) = -11'), {
+        correct: false,
+        feedback: 'Écris les étapes entre le calcul de départ et le résultat.',
+      });
+    });
+
+    it('laisse l’IA trancher ce qu’elle ne sait pas lire', () => {
+      // une étape d'une autre valeur : une erreur, ou un calcul posé à part
+      assert.strictEqual(gradeCalc(e, '4+6=10\n2×10=20\n20÷5=4\n30-4=26'), null);
+      assert.strictEqual(gradeCalc(A, '1 * -2'), null);
+      assert.strictEqual(gradeCalc(A, 'je fais 4 fois -2'), null);
+      assert.strictEqual(gradeCalc('a) Développe 5(2x+3)', '10x + 15'), null);
+      assert.strictEqual(gradeCalc('Justifie ta réponse', '3 + 4'), null);
+    });
+  });
+
+  describe('ce qui manque, montré à l’élève', function () {
+    const questions: Question[] = [
+      { ref: 'M01-f1-ex4-a', kind: 'calc', required: true, label: 'A=−3+4×(−2)' },
+      { ...text(['-11']), ref: 'M01-f1-ex4-b' },
+      { ...text(['$10x+15$']), ref: 'M01-f1-ex4-d' },
+      { ...text(['26']), ref: 'M01-f1-ex1-f' },
+    ];
+    const calc = questions[0];
+
+    it('est montré tel quel quand il ne donne pas la réponse', () => {
+      assert.strictEqual(
+        feedbackFor(calc, byAi('Tu as oublié le signe de 4 × (−2).'), questions),
+        'Tu as oublié le signe de 4 × (−2).',
+      );
+      // une réponse attendue d'un autre exercice ne compte pas
+      assert.ok(feedbackFor(calc, byAi('Il manque 26 étapes.'), questions));
+      assert.ok(feedbackFor(calc, byAi('Ce n’est pas -110.'), questions));
+    });
+
+    it('est caché s’il donne une réponse attendue de l’exercice', () => {
+      assert.strictEqual(feedbackFor(calc, byAi('Le résultat est −11.'), questions), null);
+      assert.strictEqual(feedbackFor(calc, byAi('On trouve 10x+15'), questions), null);
+      assert.strictEqual(feedbackFor(calc, byAi(null), questions), null);
+    });
+
+    it('vient de la règle : montré tel quel, même s’il cite la réponse de l’élève', () => {
+      const line = 'La ligne « -3 + 8 = -11 » est fausse : vérifie-la.';
+      assert.strictEqual(feedbackFor(calc, { feedback: line, graded_by: 'rule' }, questions), line);
     });
   });
 

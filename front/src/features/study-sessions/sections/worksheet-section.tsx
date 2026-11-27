@@ -1,14 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useQueryClient } from '@tanstack/react-query';
 
 import { Button } from '@/components/ui/button';
+import { ButtonLink } from '@/components/ui/button-link';
 import { Card } from '@/components/ui/card';
 import { Paper } from '@/components/ui/paper';
 import { Stars } from '@/components/ui/stars';
 import { KINDS } from '@/features/today/types';
 
-import { useSaveAnswer, useSubmitWorksheet } from '../api';
+import { CURRENT_SESSION, useSaveAnswer, useSubmitWorksheet } from '../api';
 import { AnswerField } from '../components/answer-field';
+import { PreviousAnswer } from '../components/previous-answer';
+import { canView, sessionPath } from '../paths';
 import { isFilled, MAX_ATTEMPTS } from '../types';
 import { useFieldSlots } from '../use-field-slots';
 import type { AnswerValue, StudySession, Worksheet } from '../types';
@@ -69,8 +73,24 @@ export function WorksheetSection({
     pending.current.set(ref, { timer, value });
   };
 
-  // En quittant la feuille (« Quitter », autre page), ce qui attend part tout de suite
-  useEffect(() => () => void flush(), [flush]);
+  // En quittant la feuille (« Quitter », la fiche), ce qui attend part tout de suite, et
+  // la feuille rouverte retrouve ce qui a été tapé
+  const answersRef = useRef(answers);
+  useEffect(() => {
+    answersRef.current = answers;
+  }, [answers]);
+  const queryClient = useQueryClient();
+  useEffect(
+    () => () => {
+      void flush();
+      queryClient.setQueryData<StudySession>(CURRENT_SESSION, (cached) =>
+        cached?.worksheet
+          ? { ...cached, worksheet: { ...cached.worksheet, answers: answersRef.current } }
+          : cached,
+      );
+    },
+    [flush, queryClient],
+  );
 
   const flushAndSubmit = async () => {
     await flush();
@@ -94,41 +114,52 @@ export function WorksheetSection({
       data-m={session.chapter.subject}
       className="grid items-start gap-6.5 min-[861px]:grid-cols-[minmax(0,1fr)_300px]"
     >
-      <Paper
-        subject={session.chapter.subject}
-        subjectName={session.chapter.subjectName}
-        title={
-          <>
-            <span className="text-m tabular-nums">{session.chapter.code}</span> ·{' '}
-            {session.chapter.title}
-          </>
-        }
-        kind={`Feuille d’exercices ${worksheet.number}${
-          retrying ? `, essai ${worksheet.attempt} sur ${MAX_ATTEMPTS}` : ''
-        }`}
-        html={worksheet.html}
-        contentRef={contentRef}
-      >
-        {slots.map((slot) => {
-          const question = byRef.get(slot.ref);
-          return (
-            question &&
-            createPortal(
-              <AnswerField
-                question={question}
-                value={answers[slot.ref]}
-                option={slot.option}
-                optionLabel={slot.optionLabel}
-                readOnly={locked.has(slot.ref)}
-                state={locked.has(slot.ref) ? 'ok' : redo.has(slot.ref) ? 'redo' : undefined}
-                onChange={(value) => change(slot.ref, value)}
-              />,
-              slot.element,
-              `${slot.ref}-${slot.option ?? ''}`,
-            )
-          );
-        })}
-      </Paper>
+      <div className="flex min-w-0 flex-col gap-3">
+        <Paper
+          subject={session.chapter.subject}
+          subjectName={session.chapter.subjectName}
+          title={
+            <>
+              <span className="text-m tabular-nums">{session.chapter.code}</span> ·{' '}
+              {session.chapter.title}
+            </>
+          }
+          kind={`Feuille d’exercices ${worksheet.number}${
+            retrying ? `, essai ${worksheet.attempt} sur ${MAX_ATTEMPTS}` : ''
+          }`}
+          html={worksheet.html}
+          contentRef={contentRef}
+        >
+          {slots.map((slot) => {
+            const question = byRef.get(slot.ref);
+            return (
+              question &&
+              createPortal(
+                <>
+                  <AnswerField
+                    question={question}
+                    value={answers[slot.ref]}
+                    option={slot.option}
+                    optionLabel={slot.optionLabel}
+                    readOnly={locked.has(slot.ref)}
+                    state={locked.has(slot.ref) ? 'ok' : redo.has(slot.ref) ? 'redo' : undefined}
+                    onChange={(value) => change(slot.ref, value)}
+                  />
+                  {slot.last && redo.has(slot.ref) && (
+                    <PreviousAnswer
+                      question={question}
+                      value={worksheet.previous[slot.ref]}
+                      hint={worksheet.hints[slot.ref]}
+                    />
+                  )}
+                </>,
+                slot.element,
+                `${slot.ref}-${slot.option ?? ''}`,
+              )
+            );
+          })}
+        </Paper>
+      </div>
 
       <aside className="flex flex-col gap-3.5 min-[861px]:sticky min-[861px]:top-23.5">
         <Card className="flex flex-col gap-3.5 sm:px-5.5 sm:py-5">
@@ -170,6 +201,11 @@ export function WorksheetSection({
               ? 'Tes réponses justes sont gardées, en vert. Refais seulement celles en orange.'
               : 'Tu peux changer tes réponses tant que tu n’as pas validé.'}
           </p>
+          {retrying && canView(session, 'cours') && (
+            <ButtonLink to={sessionPath(session.chapter.code, 'cours')} variant="ghost">
+              Relire la fiche
+            </ButtonLink>
+          )}
           <div className="flex items-center gap-3.5 rounded-m bg-fill-1 px-4.5 py-3.5">
             <Stars count={session.stars} goal={star} size={24} />
             <p className="text-xs text-muted">
