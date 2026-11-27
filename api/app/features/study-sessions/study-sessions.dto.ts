@@ -67,6 +67,12 @@ export interface StudySession {
   } | null;
 }
 
+export interface AnswerKey {
+  html: string;
+  // les questions à revoir du dernier essai, pour les regarder en premier
+  toReview: { ref: string; label: string }[];
+}
+
 type WorksheetData = Omit<NonNullable<StudySession['worksheet']>, 'questions'> & {
   questions: Question[];
 };

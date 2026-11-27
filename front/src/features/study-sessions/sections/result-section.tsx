@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -8,10 +7,9 @@ import { Stars } from '@/components/ui/stars';
 import { KINDS } from '@/features/today/types';
 
 import { useOpenAnswerKey, useRetry } from '../api';
-import { AnswerField } from '../components/answer-field';
+import { CorrectedSheet } from '../components/corrected-sheet';
 import { MAX_ATTEMPTS, PASS_SCORE } from '../types';
 import type { Result, StudySession, Worksheet } from '../types';
-import { useFieldSlots } from '../use-field-slots';
 
 const ORDINALS = ['', '1re', '2e', '3e'];
 
@@ -138,24 +136,10 @@ export function ResultSection({
   worksheet: Worksheet;
   result: Result;
 }) {
-  const contentRef = useRef<HTMLDivElement>(null);
   const lessonRef = useRef<HTMLDetailsElement>(null);
-  const slots = useFieldSlots(contentRef, worksheet.html);
   const [lessonOpen, setLessonOpen] = useState(false);
   const retry = useRetry();
   const answerKey = useOpenAnswerKey();
-  const byRef = new Map(worksheet.questions.map((q) => [q.ref, q]));
-  // un indice par exercice, sous sa première question à revoir
-  const hinted = new Set<string>();
-  const seen = new Set<string>();
-  for (const q of worksheet.questions) {
-    const exercise = /-ex(\d+)-/.exec(q.ref)?.[1] ?? '';
-    if (result.marks[q.ref] === false && !seen.has(exercise)) {
-      seen.add(exercise);
-      hinted.add(q.ref);
-    }
-  }
-
   const showLesson = () => {
     setLessonOpen(true);
     requestAnimationFrame(() => lessonRef.current?.scrollIntoView({ behavior: 'smooth' }));
@@ -167,58 +151,12 @@ export function ResultSection({
       className="grid items-start gap-6.5 min-[861px]:grid-cols-[minmax(0,1fr)_300px]"
     >
       <div className="flex min-w-0 flex-col gap-5">
-        <Paper
-          subject={session.chapter.subject}
-          subjectName={session.chapter.subjectName}
-          title={<ChapterTitle session={session} />}
-          kind={`Feuille d’exercices ${worksheet.number}, corrigée`}
-          html={worksheet.html}
-          contentRef={contentRef}
-        >
-          {slots.map((slot) => {
-            const question = byRef.get(slot.ref);
-            if (!question) {
-              return null;
-            }
-            const mark = result.marks[slot.ref];
-            const state = mark === true ? 'ok' : mark === false ? 'redo' : undefined;
-            return createPortal(
-              <>
-                <AnswerField
-                  question={question}
-                  value={worksheet.answers[slot.ref]}
-                  option={slot.option}
-                  optionLabel={slot.optionLabel}
-                  readOnly
-                  state={state}
-                  onChange={() => {}}
-                />
-                {slot.last && mark === true && (
-                  <span className="mark ok">
-                    ✓<span className="sr-only"> juste</span>
-                  </span>
-                )}
-                {slot.last && mark === false && (
-                  <>
-                    <span className="mark redo">à revoir</span>
-                    {hinted.has(slot.ref) && (
-                      <span className="indice">
-                        {result.hints[slot.ref]}
-                        {session.lessonHtml && (
-                          <button type="button" onClick={showLesson}>
-                            Revoir le cours
-                          </button>
-                        )}
-                      </span>
-                    )}
-                  </>
-                )}
-              </>,
-              slot.element,
-              `${slot.ref}-${slot.option ?? ''}`,
-            );
-          })}
-        </Paper>
+        <CorrectedSheet
+          session={session}
+          worksheet={worksheet}
+          result={result}
+          onShowLesson={showLesson}
+        />
 
         {session.lessonHtml && (
           <details

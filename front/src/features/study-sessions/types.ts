@@ -12,6 +12,11 @@ export interface StudySession {
   result: Result | null;
 }
 
+export interface AnswerKey {
+  html: string;
+  toReview: { ref: string; label: string }[];
+}
+
 // La correction d'un essai : juste (true), à revoir (false), hors note (null)
 export interface Result {
   score: number | null;

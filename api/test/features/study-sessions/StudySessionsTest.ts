@@ -480,3 +480,35 @@ describe('api/study-sessions, la correction', function () {
     assert.strictEqual(res.data.result.canRetry, false);
   });
 });
+
+describe('api/study-sessions, le corrigé', function () {
+  it('refuse le corrigé avant l’heure (403), puis le donne avec les questions à revoir', async () => {
+    const { student, session } = await atWorksheet();
+    const early = await agent.get(`/api/study-sessions/${session.id}/answer-key`, {
+      session: { userId: student.id },
+    });
+    assert.strictEqual(early.statusCode, 403);
+
+    await fillWorksheet(student.id, session, { ...M01_F1, 'M01-f1-ex1-a': '0' });
+    await submit(student.id, session.id);
+
+    const res = await agent.get(`/api/study-sessions/${session.id}/answer-key`, {
+      session: { userId: student.id },
+    });
+    assert.strictEqual(res.statusCode, 200);
+    assert.match(res.data.html, /<h2>Exercice 1/);
+    assert.doesNotMatch(res.data.html, /Feuille 2|<h1/);
+    assert.deepStrictEqual(res.data.toReview, [{ ref: 'M01-f1-ex1-a', label: 'a) 5+3×4=' }]);
+  });
+
+  it('ne montre pas le corrigé d’un autre élève', async () => {
+    const { session } = await atWorksheet();
+    const other = await createStudent('ines@example.com');
+
+    const key = await agent.get(`/api/study-sessions/${session.id}/answer-key`, {
+      session: { userId: other.id },
+    });
+
+    assert.strictEqual(key.statusCode, 404);
+  });
+});

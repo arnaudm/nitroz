@@ -12,6 +12,7 @@ import { STEPS } from '@/features/today/types';
 import { ApiError } from '@/lib/api-client';
 
 import { useCurrentSession, useMarkLessonRead } from '../api';
+import { AnswerKeySection } from '../sections/answer-key-section';
 import { ResultSection } from '../sections/result-section';
 import { WorksheetSection } from '../sections/worksheet-section';
 import { STEPS_OF } from '../types';
@@ -114,6 +115,8 @@ export function SessionPage() {
           session={session}
           worksheet={session.worksheet}
         />
+      ) : session.step === 'answer_key' ? (
+        <AnswerKeySection session={session} />
       ) : session.step === 'result' && session.worksheet && session.result ? (
         <ResultSection session={session} worksheet={session.worksheet} result={session.result} />
       ) : (

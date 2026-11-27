@@ -96,6 +96,10 @@ test.describe('correction', () => {
     await expect(page.getByText('100 %')).toBeVisible();
     await page.getByRole('button', { name: 'Voir le corrigé' }).click();
     await expect(session.currentStep).toContainText('Corrigé');
+    await expect(page.getByText('Corrigé de la feuille 1')).toBeVisible();
+    await expect(
+      page.getByText('Tout est juste : jette un œil pour vérifier ta méthode.'),
+    ).toBeVisible();
   });
 
   test('le résultat ne porte aucune violation d’accessibilité', async ({ page }) => {
@@ -103,6 +107,20 @@ test.describe('correction', () => {
     await fill(session, [0, 1, 2, 3]);
     await session.submit.click();
     await expect(page.getByText('75 %')).toBeVisible();
+
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+
+    expect(results.violations).toEqual([]);
+  });
+
+  test('le corrigé ne porte aucune violation d’accessibilité', async ({ page }) => {
+    const session = await toWorksheet(page);
+    await fill(session);
+    await session.submit.click();
+    await page.getByRole('button', { name: 'Voir le corrigé' }).click();
+    await expect(page.getByText('Corrigé de la feuille 1')).toBeVisible();
 
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])

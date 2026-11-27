@@ -156,3 +156,33 @@ export const getWorksheetForm = (
   forms.set(key, form);
   return form;
 };
+
+const answerKeys = new Map<string, string | null>();
+
+// Le corrigé d'une feuille : la partie « # Feuille N » de corrige.md
+export const getAnswerKeyHtml = (trackCode: string, code: string, worksheet: number) => {
+  const key = `${trackCode}/${code}/${worksheet}`;
+  if (answerKeys.has(key)) {
+    return answerKeys.get(key)!;
+  }
+  const chapter = getTrack(trackCode)
+    ?.subjects.flatMap((s) => s.chapters)
+    .find((c) => c.code === code);
+  const file = chapter?.dir
+    ? path.join(findChaptersDir(), trackCode, chapter.dir, 'corrige.md')
+    : null;
+  let html: string | null = null;
+  if (file && fs.existsSync(file)) {
+    const rendered = renderFiche(
+      file,
+      (name) => `/api/tracks/${trackCode}/chapters/${code}/figures/${name}`,
+    );
+    // chaque partie commence par son titre <h1>Feuille N</h1>
+    const part = rendered
+      .split(/(?=<h1[^>]*>)/)
+      .find((p) => new RegExp(`^<h1[^>]*>\\s*Feuille ${worksheet}\\b`).test(p));
+    html = part ? part.replace(/^<h1[^>]*>[\s\S]*?<\/h1>\s*/, '') : null;
+  }
+  answerKeys.set(key, html);
+  return html;
+};

@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { apiClient } from '@/lib/api-client';
 
-import type { AnswerValue, StudySession } from './types';
+import type { AnswerKey, AnswerValue, StudySession } from './types';
 
 const keys = {
   current: ['study-session', 'current'] as const,
@@ -66,3 +66,11 @@ function useStep(path: 'retry' | 'answer-key') {
 
 export const useRetry = () => useStep('retry');
 export const useOpenAnswerKey = () => useStep('answer-key');
+
+// Le corrigé n'arrive qu'à son étape : avant, l'API répond 403
+export function useAnswerKey(id: number) {
+  return useQuery({
+    queryKey: ['study-session', id, 'answer-key'],
+    queryFn: () => apiClient.get<AnswerKey>(`/api/study-sessions/${id}/answer-key`),
+  });
+}

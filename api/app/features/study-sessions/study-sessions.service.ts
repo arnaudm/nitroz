@@ -11,7 +11,12 @@ import type {
   StudySessionStep,
 } from '../../models/StudySession';
 import type { UserRow } from '../../models/User';
-import { getChapterContent, getLessonHtml, getWorksheetForm } from '../tracks/chapters.service';
+import {
+  getAnswerKeyHtml,
+  getChapterContent,
+  getLessonHtml,
+  getWorksheetForm,
+} from '../tracks/chapters.service';
 import type { Question } from '../tracks/worksheet';
 import { WORKSHEET_OF } from '../today/today.rules';
 import { MAX_ATTEMPTS, gradeAnswer, hintOf, scoreOf } from './grading';
@@ -55,7 +60,7 @@ export const describe = async (session: StudySessionRow) => {
   }
   let worksheet = null;
   let result = null;
-  if (session.step === 'worksheet' || session.step === 'result') {
+  if (['worksheet', 'result', 'answer_key'].includes(session.step)) {
     const form = formOf(session);
     const attempt = await currentAttempt(session);
     const answers = await Answer.where({ attempt_id: attempt.id }).list();
@@ -78,7 +83,7 @@ export const describe = async (session: StudySessionRow) => {
       locked: answers.filter((a) => a.graded_by === 'carried_over').map((a) => a.question_ref),
       redo,
     };
-    if (session.step === 'result' && form) {
+    if ((session.step === 'result' || session.step === 'answer_key') && form) {
       const marks = Object.fromEntries(answers.map((a) => [a.question_ref, a.correct]));
       const toRedo = form.questions.filter((q) => marks[q.ref] === false);
       result = {
@@ -279,4 +284,36 @@ export const markLessonRead = async (session: Instance<StudySessionRow>) => {
   const updated = await session.update({ lesson_read_at: new Date(), step: 'worksheet' });
   await currentAttempt(updated);
   return updated;
+};
+
+// Le corrigé est fermé avant la réussite ou le 3e essai ; une feuille non notée l'ouvre
+const answerKeyOpen = async (session: StudySessionRow) => {
+  if (session.step === 'answer_key' || session.step === 'summary') {
+    return true;
+  }
+  if (session.step !== 'result') {
+    return false;
+  }
+  const attempt = await currentAttempt(session);
+  return attempt.passed !== false || attempt.number >= MAX_ATTEMPTS;
+};
+
+export type AnswerKeyResult =
+  | { html: string; toReview: { ref: string; label: string }[] }
+  | { error: 'forbidden' | 'missing' };
+
+// Le corrigé de la feuille, avec un rappel des questions à revoir du dernier essai
+export const answerKey = async (session: StudySessionRow): Promise<AnswerKeyResult> => {
+  if (!(await answerKeyOpen(session))) {
+    return { error: 'forbidden' };
+  }
+  const html = getAnswerKeyHtml(session.track, session.chapter, session.worksheet);
+  if (!html) {
+    return { error: 'missing' };
+  }
+  const attempt = await currentAttempt(session);
+  const toReview = (await Answer.where({ attempt_id: attempt.id, correct: false }).list()).map(
+    (a) => ({ ref: a.question_ref, label: a.question_label }),
+  );
+  return { html, toReview };
 };

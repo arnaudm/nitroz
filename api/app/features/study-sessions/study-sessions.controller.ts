@@ -198,3 +198,32 @@ retry.params = dto.SessionId;
 // Le corrigé n'est ouvert qu'après la réussite ou le 3e essai : avant, 409
 export const openAnswerKey = afterResult(service.openAnswerKey);
 openAnswerKey.params = dto.SessionId;
+
+// Une séance de l'élève, en cours ou terminée ; celle d'un autre élève n'existe pas pour lui
+const own = async (studentId: number, id: number) => {
+  const session = await StudySession.find(id);
+  return session && session.student_id === studentId ? session : null;
+};
+
+// Le corrigé : 403 avant la réussite ou le 3e essai
+export const answerKey: ApiHandler<{ params: typeof dto.SessionId }> = async (
+  req,
+  res: Response<dto.AnswerKey>,
+) => {
+  const student = await studentOf(req, res);
+  if (!student) {
+    return;
+  }
+  const session = await own(student.id, req.params.id);
+  if (!session) {
+    return void sendProblem(res, 404, { type: SESSION_NOT_FOUND });
+  }
+  const result = await service.answerKey(session);
+  if ('error' in result) {
+    return void (result.error === 'forbidden'
+      ? sendProblem(res, 403, { type: '/problems/answer-key-not-yet' })
+      : sendProblem(res, 404, { type: '/problems/answer-key-missing' }));
+  }
+  res.json(result);
+};
+answerKey.params = dto.SessionId;
