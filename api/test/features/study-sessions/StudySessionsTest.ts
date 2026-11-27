@@ -10,6 +10,7 @@ import StudySession from '../../../app/models/StudySession';
 import User from '../../../app/models/User';
 import { aiClient } from '../../../app/shared/ai';
 import type { Message } from '../../../app/shared/ai';
+import { outbox } from '../../../app/shared/mail';
 
 dev.test();
 
@@ -597,7 +598,7 @@ describe('api/study-sessions, le corrigé et le bilan', function () {
     assert.strictEqual(current.statusCode, 404);
   });
 
-  it('atteint la récompense des parents au bilan de la séance, une seule fois', async () => {
+  it('atteint la récompense des parents au bilan de la séance, une seule fois, et les prévient', async () => {
     const { student, session } = await atWorksheet();
     const parent = await User.create({ role: 'follower', email: 'parent@example.com' });
     await Follower.create({
@@ -613,6 +614,7 @@ describe('api/study-sessions, le corrigé et le bilan', function () {
       at_session: 1,
     });
     await Reward.create({ student_id: student.id, label: 'Une sortie', at_session: 2 });
+    outbox.length = 0;
     await fillWorksheet(student.id, session, M01_F1);
     await submit(student.id, session.id);
     await post(student.id, session.id, 'answer-key');
@@ -623,6 +625,10 @@ describe('api/study-sessions, le corrigé et le bilan', function () {
     const reached = await Reward.where({ label: 'Choisir le film du soir' }).first();
     assert.strictEqual(reached?.reached_session_id, session.id);
     assert.strictEqual((await Reward.where({ label: 'Une sortie' }).first())?.reached_at, null);
+    assert.deepStrictEqual(
+      outbox.map((m) => [m.template, m.to]),
+      [['reward-reached', 'parent@example.com']],
+    );
   });
 
   it('après trois essais manqués : pas d’étoile, la feuille revient le lendemain', async () => {

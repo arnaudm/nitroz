@@ -200,6 +200,7 @@ export const someRewards = (overrides: Partial<RewardList> = {}): RewardList => 
           atSession: 15,
           sessionsLeft: 3,
           reachedAt: null,
+          given: false,
         },
       ],
       reached: [
@@ -209,6 +210,7 @@ export const someRewards = (overrides: Partial<RewardList> = {}): RewardList => 
           atSession: 10,
           sessionsLeft: 0,
           reachedAt: '2026-11-25T18:00:00.000Z',
+          given: false,
         },
       ],
     },

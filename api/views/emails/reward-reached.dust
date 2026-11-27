@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="fr">
+<body style="font-family: Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.5; color: #22263f;">
+  <p style="font-size: 22px; font-weight: bold;">{firstName} a atteint sa récompense : {label}</p>
+  <p>{firstName} vient de terminer la séance qui l’atteint, et le sait : c’est écrit sur son bilan.</p>
+  <p>Une fois la récompense donnée, notez-le sur Nitroz.</p>
+  <p><a href="{link}" style="font-weight: bold; color: #5b4ee8;">Voir les récompenses</a></p>
+</body>
+</html>

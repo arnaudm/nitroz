@@ -75,6 +75,7 @@ export interface Reward {
   atSession: number;
   sessionsLeft: number;
   reachedAt: string | null;
+  given: boolean;
 }
 
 export interface StudentRewards {

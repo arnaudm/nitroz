@@ -30,6 +30,28 @@ describe('FamilyLayout', () => {
 
     await expect.poll(() => screen.getByTestId('location').textContent).toBe('/aujourdhui');
   });
+  it('compte les récompenses à donner dans l’onglet « Récompenses »', async () => {
+    const student = aFamilyStudent();
+    server.use(
+      http.get('/api/accounts/me', () => HttpResponse.json(aParent())),
+      http.get('/api/family', () =>
+        HttpResponse.json(
+          aFamily({
+            students: [
+              { ...student, full: { ...student.full!, rewardsToGive: [{ label: 'Un film' }] } },
+            ],
+          }),
+        ),
+      ),
+    );
+
+    renderWithProviders(<FamilyLayout />, { route: '/famille' });
+
+    const tab = await screen.findByRole('link', { name: /^Récompenses/ });
+    expect(tab).toHaveAttribute('href', '/famille/recompenses');
+    await expect.poll(() => tab.textContent).toMatch(/1\s*à donner/);
+  });
+
   it('n’offre pas les onglets du suivi complet en encouragement', async () => {
     server.use(
       http.get('/api/accounts/me', () => HttpResponse.json(aParent())),

@@ -55,3 +55,11 @@ export function useRemoveReward() {
     onSuccess: refresh,
   });
 }
+
+export function useMarkRewardGiven() {
+  const refresh = useRefreshRewards();
+  return useMutation({
+    mutationFn: (id: number) => apiClient.post<void>(`/api/rewards/${id}/given`, {}),
+    onSuccess: refresh,
+  });
+}

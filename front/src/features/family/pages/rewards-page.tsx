@@ -1,9 +1,10 @@
 import { PageTitle } from '@/components/layout/page-title';
 import { Button } from '@/components/ui/button';
+import { Pill } from '@/components/ui/pill';
 import { PageHeading } from '@/components/ui/typography';
 import { plural } from '@/features/today/types';
 
-import { useRemoveReward, useRewards } from '../api';
+import { useMarkRewardGiven, useRemoveReward, useRewards } from '../api';
 import { NewRewardSection } from '../sections/new-reward-section';
 import type { StudentRewards } from '../types';
 
@@ -20,10 +21,12 @@ const shortDate = (iso: string) =>
 
 function StudentRewardsBlock({
   data,
+  onGiven,
   onRemove,
   busy,
 }: {
   data: StudentRewards;
+  onGiven: (id: number) => void;
   onRemove: (id: number) => void;
   busy: boolean;
 }) {
@@ -56,6 +59,18 @@ function StudentRewardsBlock({
                         Atteinte le {shortDate(r.reachedAt!)}, à la {r.atSession}e séance
                       </small>
                     </span>
+                    {r.given ? (
+                      <Pill>donnée</Pill>
+                    ) : (
+                      <Button
+                        variant="ghost"
+                        disabled={busy}
+                        onClick={() => onGiven(r.id)}
+                        aria-label={`Marquer comme donnée : ${r.label}`}
+                      >
+                        Marquer comme donnée
+                      </Button>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -98,6 +113,7 @@ function StudentRewardsBlock({
 // Les récompenses : prévues par un adulte en suivi complet, atteintes au fil des séances
 export function RewardsPage() {
   const rewards = useRewards();
+  const given = useMarkRewardGiven();
   const remove = useRemoveReward();
 
   if (rewards.isPending) {
@@ -123,7 +139,7 @@ export function RewardsPage() {
           Les récompenses se prévoient en suivi complet. Vous ne suivez aucun élève à ce niveau.
         </p>
       )}
-      {remove.isError && (
+      {(given.isError || remove.isError) && (
         <p role="alert" className="mb-3.5 text-xs font-bold text-redo">
           Ça n’a pas marché. Réessayez dans un instant.
         </p>
@@ -133,8 +149,9 @@ export function RewardsPage() {
           <StudentRewardsBlock
             key={data.student.id}
             data={data}
+            onGiven={(id) => given.mutate(id)}
             onRemove={(id) => remove.mutate(id)}
-            busy={remove.isPending}
+            busy={given.isPending || remove.isPending}
           />
         ))}
       </div>

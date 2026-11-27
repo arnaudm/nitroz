@@ -8,5 +8,6 @@ const router = express.Router();
 router.get('/', requireAuth, controller.list);
 router.post('/', requireAuth, controller.create);
 router.delete('/:id', requireAuth, controller.remove);
+router.post('/:id/given', requireAuth, controller.markGiven);
 
 export default router;

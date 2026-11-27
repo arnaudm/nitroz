@@ -45,9 +45,13 @@ describe('RewardsPage', () => {
     expect(body).toEqual({ studentId: 1, label: 'Choisir le repas', sessions: 20 });
   });
 
-  it('retire une récompense à venir', async () => {
+  it('marque une récompense comme donnée et en retire une à venir', async () => {
     const calls: string[] = [];
     server.use(
+      http.post('/api/rewards/:id/given', ({ params }) => {
+        calls.push(`given ${params.id}`);
+        return new HttpResponse(null, { status: 204 });
+      }),
       http.delete('/api/rewards/:id', ({ params }) => {
         calls.push(`delete ${params.id}`);
         return new HttpResponse(null, { status: 204 });
@@ -56,10 +60,13 @@ describe('RewardsPage', () => {
     renderPage();
 
     await userEvent.click(
-      await screen.findByRole('button', { name: 'Retirer : Choisir le film du soir' }),
+      await screen.findByRole('button', { name: 'Marquer comme donnée : Une sortie au choix' }),
+    );
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Retirer : Choisir le film du soir' }),
     );
 
-    await expect.poll(() => calls).toEqual(['delete 4']);
+    await expect.poll(() => calls).toEqual(['given 3', 'delete 4']);
   });
 
   it('affiche l’erreur du serveur sous le libellé', async () => {

@@ -28,6 +28,7 @@ export interface Reward {
   atSession: number;
   sessionsLeft: number;
   reachedAt: string | null;
+  given: boolean;
 }
 
 export interface StudentRewards {
@@ -49,6 +50,7 @@ export const serialize = (list: Awaited<ReturnType<typeof rewardsOf>>[]): Reward
       atSession: r.at_session,
       sessionsLeft: Math.max(0, r.at_session - done),
       reachedAt: r.reached_at ? r.reached_at.toISOString() : null,
+      given: r.given_at !== null,
     });
     return {
       student: { id: student.id, firstName: student.first_name },

@@ -54,7 +54,13 @@ function RewardPanel({ full, name }: { full: FullView; name: string }) {
             : `${name} a atteint sa récompense`}
         </b>
         <p className="text-muted">
-          {full.rewardsToGive.map((r) => `« ${r.label} »`).join(', ')} : à donner.
+          {full.rewardsToGive.map((r) => `« ${r.label} »`).join(', ')} : à donner.{' '}
+          <Link
+            to="/famille/recompenses"
+            className="font-bold text-ink underline underline-offset-4"
+          >
+            Marquer comme donnée
+          </Link>
         </p>
       </div>
     );

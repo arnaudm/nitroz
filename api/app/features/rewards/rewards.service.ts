@@ -1,7 +1,13 @@
+import { logger } from '@igojs/server';
+
+import Follower from '../../models/Follower';
 import Reward from '../../models/Reward';
+import type { RewardRow } from '../../models/Reward';
 import StudySession from '../../models/StudySession';
 import type { StudySessionRow } from '../../models/StudySession';
+import User from '../../models/User';
 import type { UserRow } from '../../models/User';
+import { appUrl, sendMail } from '../../shared/mail';
 import { followedStudents } from '../family/family.service';
 
 export const SESSION_STEPS = [5, 10, 15, 20, 30, 40] as const;
@@ -50,5 +56,35 @@ export const reachRewards = async (session: StudySessionRow) => {
   for (const reward of reached) {
     await reward.update({ reached_at: now, reached_session_id: session.id });
   }
+  await notifyAdults(session.student_id, reached);
   return reached;
+};
+
+// Les adultes en suivi complet sont prévenus par e-mail
+const notifyAdults = async (studentId: number, reached: RewardRow[]) => {
+  const student = await User.find(studentId);
+  const links = await Follower.where({
+    student_id: studentId,
+    status: 'accepted',
+    access: 'full',
+  }).list();
+  const adults: UserRow[] = [];
+  for (const link of links) {
+    const adult = link.user_id ? await User.find(link.user_id) : null;
+    if (adult) {
+      adults.push(adult);
+    }
+  }
+  const name = student?.first_name ?? '';
+  for (const reward of reached) {
+    for (const adult of adults) {
+      await sendMail({
+        template: 'reward-reached',
+        to: adult.email,
+        subject: `${name} a atteint sa récompense : ${reward.label}`,
+        data: { firstName: name, label: reward.label, link: appUrl('/famille/recompenses') },
+      });
+    }
+  }
+  logger.info('rewards reached', { student_id: studentId, count: reached.length });
 };

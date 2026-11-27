@@ -12,6 +12,7 @@ import * as service from './rewards.service';
 const FULL_ACCESS_ONLY = '/problems/full-access-only';
 const REWARD_NOT_FOUND = '/problems/reward-not-found';
 const REWARD_REACHED = '/problems/reward-reached';
+const REWARD_NOT_REACHED = '/problems/reward-not-reached';
 
 const currentAdult = async <P>(req: Request<P>, res: Response) => {
   const user = await User.find(req.session!.userId!);
@@ -78,3 +79,18 @@ export const remove: ApiHandler<{ params: typeof dto.RewardParams }> = async (re
   res.status(204).end();
 };
 remove.params = dto.RewardParams;
+
+export const markGiven: ApiHandler<{ params: typeof dto.RewardParams }> = async (req, res) => {
+  const reward = await ownedReward(req, res, req.params.id);
+  if (!reward) {
+    return;
+  }
+  if (!reward.reached_at) {
+    return void sendProblem(res, 409, { type: REWARD_NOT_REACHED });
+  }
+  if (!reward.given_at) {
+    await reward.update({ given_at: new Date() });
+  }
+  res.status(204).end();
+};
+markGiven.params = dto.RewardParams;

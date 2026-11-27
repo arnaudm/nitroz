@@ -66,6 +66,7 @@ describe('api/rewards', function () {
         [['Un film', 7]],
       );
       assert.strictEqual(leo.reached[0].label, 'Une sortie');
+      assert.strictEqual(leo.reached[0].given, false);
     });
 
     it('ne montre rien en encouragement', async () => {
@@ -198,6 +199,40 @@ describe('api/rewards', function () {
       const res = await agent.delete('/api/rewards/abc', { session: { userId: adult.id } });
 
       assert.strictEqual(res.statusCode, 400);
+    });
+  });
+
+  describe('POST /api/rewards/:id/given', function () {
+    it('note qu’une récompense atteinte a été donnée', async () => {
+      const { student, adult } = await setup();
+      const reward = await Reward.create({
+        student_id: student.id,
+        label: 'Un film',
+        at_session: 1,
+        reached_at: new Date(),
+      });
+
+      const res = await agent.post(`/api/rewards/${reward.id}/given`, {
+        session: { userId: adult.id },
+      });
+
+      assert.strictEqual(res.statusCode, 204);
+      assert.ok((await Reward.find(reward.id))?.given_at);
+    });
+
+    it('refuse une récompense pas encore atteinte', async () => {
+      const { student, adult } = await setup();
+      const reward = await Reward.create({
+        student_id: student.id,
+        label: 'Un film',
+        at_session: 9,
+      });
+
+      const res = await agent.post(`/api/rewards/${reward.id}/given`, {
+        session: { userId: adult.id },
+      });
+
+      assert.strictEqual(res.statusCode, 409);
     });
   });
 });

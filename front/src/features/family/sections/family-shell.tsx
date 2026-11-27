@@ -10,7 +10,9 @@ const tab =
 // La coquille de l'espace famille, pour tous les adultes qui suivent un élève ;
 // les onglets du suivi complet n'apparaissent qu'à ce niveau
 export function FamilyShell() {
-  const full = (useFamily().data?.students ?? []).filter((s) => s.full);
+  const students = useFamily().data?.students ?? [];
+  const full = students.filter((s) => s.full);
+  const toGive = full.reduce((sum, s) => sum + s.full!.rewardsToGive.length, 0);
   return (
     <SiteShell
       brandTo="/famille"
@@ -22,6 +24,12 @@ export function FamilyShell() {
           {full.length > 0 && (
             <NavLink to="/famille/recompenses" className={tab}>
               Récompenses
+              {toGive > 0 && (
+                <span className="grid min-w-5.5 place-items-center rounded-pill bg-gold px-1.5 text-xs text-gold-ink">
+                  {toGive}
+                  <span className="sr-only"> à donner</span>
+                </span>
+              )}
             </NavLink>
           )}
         </nav>
