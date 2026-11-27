@@ -13,6 +13,11 @@ CREATE TABLE `users` (
   `first_name`         VARCHAR(80)   NULL,
   `created_at`         DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `last_login_at`      DATETIME      NULL,
+  -- dernière visite, au plus une fois par jour : sert à la suppression des comptes inactifs
+  `last_seen_at`       DATETIME      NULL,
+  -- avertissements avant suppression pour inactivité ; remis à NULL par une visite
+  `deletion_warned_at`   DATETIME    NULL,
+  `deletion_reminded_at` DATETIME    NULL,
   `track`              VARCHAR(40)   NULL,
   `avatar`             VARCHAR(20)   NULL,
   `parent_consent_at`  DATETIME      NULL,

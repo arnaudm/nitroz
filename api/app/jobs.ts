@@ -1,5 +1,6 @@
 import { logger } from '@igojs/server';
 
+import { purgeAccounts } from './features/accounts/retention.service';
 import { sendConsentReminders } from './features/invitations/invitations.service';
 
 const HOUR = 60 * 60 * 1000;
@@ -11,6 +12,11 @@ const run = async () => {
     await sendConsentReminders();
   } catch (err) {
     logger.error('job failed', { job: 'consent-reminders', error: String(err) });
+  }
+  try {
+    await purgeAccounts();
+  } catch (err) {
+    logger.error('job failed', { job: 'purge-accounts', error: String(err) });
   }
 };
 

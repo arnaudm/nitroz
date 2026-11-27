@@ -66,21 +66,13 @@ function Failure({ error }: { error: unknown }) {
       </Message>
     );
   }
-  if (type === '/problems/invitation-expired') {
+  // un lien inconnu a pu être remplacé, ou purgé après expiration : même message
+  if (type === '/problems/invitation-expired' || type === '/problems/invitation-not-found') {
     return (
-      <Message icon="⌛" title="Cette invitation a expiré">
+      <Message icon="⌛" title="Ce lien ne marche plus">
         <p className="text-muted">
-          Un lien d’invitation marche 7 jours. Si vous avez reçu un e-mail plus récent de Nitroz,
-          utilisez son lien.
-        </p>
-      </Message>
-    );
-  }
-  if (type === '/problems/invitation-not-found') {
-    return (
-      <Message icon="🔗" title="Ce lien ne marche plus">
-        <p className="text-muted">
-          Il a peut-être été remplacé par celui d’un e-mail plus récent de Nitroz.
+          Un lien d’invitation marche 7 jours, et chaque e-mail de Nitroz remplace le lien du
+          précédent : utilisez le plus récent.
         </p>
       </Message>
     );

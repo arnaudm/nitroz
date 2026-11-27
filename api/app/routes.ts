@@ -1,3 +1,4 @@
+import { config } from '@igojs/server';
 import type { Express } from 'express';
 
 import accounts from './features/accounts/accounts.routes';
@@ -10,8 +11,10 @@ import rewards from './features/rewards/rewards.routes';
 import studySessions from './features/study-sessions/study-sessions.routes';
 import today from './features/today/today.routes';
 import tracks from './features/tracks/tracks.routes';
+import { trackVisit } from './shared/last-seen';
 
 export const init = (app: Express) => {
+  app.use(config.api.prefix, trackVisit);
   app.api('/accounts', accounts);
   app.api('/chapters', chapters);
   app.api('/confusions', confusions);

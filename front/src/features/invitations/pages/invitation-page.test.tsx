@@ -88,7 +88,18 @@ describe('InvitationPage', () => {
     renderPage();
 
     expect(
-      await screen.findByRole('heading', { name: 'Cette invitation a expiré' }),
+      await screen.findByRole('heading', { name: 'Ce lien ne marche plus' }),
+    ).toBeInTheDocument();
+  });
+
+  it('dit la même chose d’un lien purgé ou remplacé', async () => {
+    server.use(
+      http.get('/api/invitations/:token', () => problem(404, '/problems/invitation-not-found')),
+    );
+    renderPage();
+
+    expect(
+      await screen.findByRole('heading', { name: 'Ce lien ne marche plus' }),
     ).toBeInTheDocument();
   });
 

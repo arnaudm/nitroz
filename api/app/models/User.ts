@@ -13,6 +13,9 @@ export interface UserRow {
   first_name: string | null;
   created_at: Date;
   last_login_at: Date | null;
+  last_seen_at: Date | null;
+  deletion_warned_at: Date | null;
+  deletion_reminded_at: Date | null;
   track: string | null;
   avatar: string | null;
   parent_consent_at: Date | null;
@@ -29,6 +32,9 @@ class User extends Model<UserRow>({
     'first_name',
     'created_at',
     'last_login_at',
+    'last_seen_at',
+    'deletion_warned_at',
+    'deletion_reminded_at',
     'track',
     'avatar',
     'parent_consent_at',

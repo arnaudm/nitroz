@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="fr">
+<body style="font-family: Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.5; color: #22263f;">
+{?formal}
+  <p style="font-size: 22px; font-weight: bold;">Le compte de {firstName} sera supprimé le {date}</p>
+  <p>{firstName} n’a pas ouvert Nitroz depuis {months} mois. Sans visite d’ici le {date}, son compte sera supprimé, avec ses séances, ses étoiles et les récompenses prévues.</p>
+  <p>Pour le garder, il suffit que {firstName} revienne sur Nitroz.</p>
+{:else}
+  <p style="font-size: 22px; font-weight: bold;">Salut {firstName} !</p>
+  <p>Ça fait {months} mois que tu n’as pas ouvert Nitroz. Sans visite d’ici le {date}, ton compte sera supprimé, avec tes séances et tes étoiles.</p>
+  <p>Pour le garder, il suffit de revenir sur Nitroz :</p>
+  <p><a href="{link}" style="font-weight: bold; color: #5b4ee8;">Revenir sur Nitroz</a></p>
+{/formal}
+</body>
+</html>
