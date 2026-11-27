@@ -520,10 +520,8 @@ Livrée le 27/11/2026. Les mentions légales ne nomment que l'hébergeur (décid
 - « Tes données » : ce qu'on garde, qui le voit, la correction par IA, l'accord du parent, la durée de conservation, les droits.
 - Page introuvable, avec un retour à l'accueil.
 - Fixés : correction par un modèle open source hébergé chez OVH, suppression après 6 mois sans connexion, contact : contact@nitroz.fr, hébergement chez Hetzner, en Allemagne.
-- **Repris le 27/11/2026** : les mentions légales disent que les fiches sont écrites avec une IA et relues, comme « Tes données » le dit déjà de la correction. La section « Contenus » devient :
-  > Les fiches de cours et d'exercices sont rédigées avec l'aide d'une intelligence artificielle, puis relues une à une avant d'être publiées. Elles suivent les programmes du cycle 4 de l'Éducation nationale. Une erreur, une question ? Écrivez-nous à contact@nitroz.fr.
-
-  La relecture est une étape des [consignes de rédaction](../../chapitres/README.md) (« Avant de dire qu'un chapitre est fini ») : la phrase n'est vraie que si aucun chapitre n'est publié sans elle.
+- **Repris le 27/11/2026** : les mentions légales disent que les fiches sont écrites avec une IA, comme « Tes données » le dit déjà de la correction. La relecture obligatoire de chaque fiche a été abandonnée le même jour : les mentions ne promettent donc pas de relecture. La section « Contenus » devient :
+  > Les fiches de cours et d'exercices sont rédigées avec l'aide d'une intelligence artificielle. Elles suivent les programmes du cycle 4 de l'Éducation nationale. Une erreur peut s'y glisser : signalez-la avec le lien « Signaler une erreur » sous chaque fiche, ou écrivez-nous à contact@nitroz.fr.
 
 Références : `#/mentions-legales`, `#/confidentialite`.
 
@@ -604,7 +602,7 @@ Ajoutée le 27/11/2026.
 
 **En tant qu'**élève ou adulte qui le suit, **je veux** signaler une erreur dans une fiche là où je la vois, **afin qu'**elle soit corrigée sans que j'aie à chercher à qui écrire.
 
-Les fiches sont écrites avec une IA puis relues (US-35) : une erreur peut passer, et c'est l'élève qui la verra en premier. Le signalement doit lui coûter moins qu'abandonner la question.
+Les fiches sont écrites avec une IA, sans relecture systématique (US-35) : une erreur peut passer, et c'est l'élève qui la verra en premier. Le signalement doit lui coûter moins qu'abandonner la question.
 
 **Où**
 - Un lien discret « Signaler une erreur » au pied de chaque fiche lue à l'écran : la fiche de cours, la feuille, le résultat, le corrigé, en séance comme hors séance (US-17, US-18) et côté adulte (US-36). Jamais un bouton principal.
@@ -755,7 +753,6 @@ Elles ne sont pas des US : elles servent les US citées et se planifient avec la
 | Écrire les réponses attendues des chapitres écrits, au format des [consignes de rédaction](../../chapitres/README.md) (`[...=17]`, `☑`) : M01 est fait, il reste 44 chapitres (88 feuilles) | US-08 |
 | Reprendre les feuilles pour l'écran : consignes impossibles à l'écran (12 feuilles), un exemple par exercice (55 feuilles), consignes de forme sur le bon exercice (P02) | US-07 |
 | Écrire les explications « 5 ans » des encadrés (`::: explication`, voir les consignes de rédaction), en commençant par les maths et le français : M01 est fait | US-20 |
-| **Relire les chapitres déjà cochés** : la relecture par l'éditeur est devenue une étape le 27/11/2026 (consignes de rédaction, « Avant de dire qu'un chapitre est fini ») ; les chapitres cochés avant cette date l'ont-ils eue ? Sinon, à faire avant l'ouverture | US-35 |
 | Écrire les 108 chapitres restants : maths 17, français 20, histoire 11, géographie 7, EMC 5, physique-chimie 16, SVT 17, technologie 15 | US-05, US-27 |
 
 ## Plus tard

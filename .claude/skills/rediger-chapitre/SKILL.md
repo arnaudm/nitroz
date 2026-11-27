@@ -18,7 +18,7 @@ Les règles (rôle de chaque fiche, structure, ton, syntaxe) sont dans `chapitre
 4. **Écrire le corrigé** (`corrige.md`) : `# Feuille 1`, `# Feuille 2`, les mêmes numéros d'exercices et de questions, une réponse expliquée par champ, et un encadré « Erreurs fréquentes » à la fin de chaque feuille.
 5. **Générer et vérifier** : `pnpm pdf <CODE>`, puis le test des fiches (`cd api && npx mocha test/features/tracks/ContentTest.ts`), qui doit passer pour le chapitre. Regarder le PDF des feuilles : une ligne trop longue coupe une fraction ou un champ. Si un ⚠️ apparaît, raccourcir la fiche (moins de texte, des colonnes) plutôt que réduire les marges ou la police.
 6. **Relire** avec la liste « Avant de dire qu'un chapitre est fini » du README, puis `pnpm maquette`.
-7. **Ne pas cocher** le chapitre : dire à l'éditeur du site qu'il est prêt à relire. Il le coche après sa relecture (étape 5 du README).
+7. **Cocher** le chapitre dans la liste de la matière.
 
 ## Points d'attention
 

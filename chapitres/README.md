@@ -246,5 +246,4 @@ a) $2^4 =$ [...]                  champ à remplir
    - chaque champ a sa réponse dans le corrigé, aux mêmes numéros ;
    - le ton : tutoiement, rien de culpabilisant, pas de pression.
 4. `pnpm maquette`, puis ouvrir `docs/02-maquettes/index.html` : le chapitre apparaît dans le ciel, et sa feuille se remplit à l'écran.
-5. **Relecture par l'éditeur du site**, fiche par fiche, avant de cocher le chapitre : les mentions légales promettent que les fiches écrites avec l'IA sont relues une à une avant d'être publiées. Une IA qui rédige ne coche pas cette étape.
-6. Cocher le chapitre dans la liste de la matière.
+5. Cocher le chapitre dans la liste de la matière.
