@@ -213,3 +213,38 @@ export const getBoxLabel = (trackCode: string, code: string, box: number): strin
         .trim()
     : null;
 };
+
+// Une partie « ## Exercice N » d'un Markdown (feuille, ou une feuille du corrigé)
+const exerciseOf = (markdown: string, exercise: number) =>
+  markdown
+    .split(/^(?=## )/m)
+    .find((part) => new RegExp(`^## Exercice ${exercise}\\b`).test(part))
+    ?.trim() ?? null;
+
+// Pour corriger une rédaction : l'énoncé de l'exercice et sa partie du corrigé,
+// en Markdown, sans réponse attendue en marque ni explication
+export const getExerciseForAi = (
+  trackCode: string,
+  code: string,
+  worksheet: number,
+  exercise: number,
+) => {
+  const chapter = getTrack(trackCode)
+    ?.subjects.flatMap((s) => s.chapters)
+    .find((c) => c.code === code);
+  if (!chapter?.dir) {
+    return null;
+  }
+  const dir = path.join(findChaptersDir(), trackCode, chapter.dir);
+  const read = (name: string) =>
+    fs.existsSync(path.join(dir, name)) ? fs.readFileSync(path.join(dir, name), 'utf8') : '';
+  const statement = exerciseOf(
+    read(`exercices-${worksheet}.md`).replace(/\[\.\.\.(?:[=~][^\]]*)?\]/g, '[...]'),
+    exercise,
+  );
+  const keyPart = read('corrige.md')
+    .split(/^(?=# )/m)
+    .find((part) => new RegExp(`^# Feuille ${worksheet}\\b`).test(part));
+  const answerKey = keyPart ? exerciseOf(keyPart, exercise) : null;
+  return statement && answerKey ? { statement, answerKey } : null;
+};

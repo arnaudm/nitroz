@@ -55,8 +55,12 @@ Léa dépense $\dfrac{1}{4}$ de son argent de poche pour un livre et $\dfrac{2}{
 
 [cadre 3]
 
+Réponses : 1. [...=13/20] · 2. [...=7/20] · 3. [...=14] €
+
 ## Exercice 5 : Comme au brevet ⭐
 
 Calcule $A = \dfrac{2}{3} + \dfrac{1}{3} \times \dfrac{5}{2}$ en détaillant les étapes.
 
-[cadre 3]
+[cadre 2]
+
+$A =$ [...=3/2]

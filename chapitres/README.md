@@ -98,6 +98,7 @@ Une feuille est un **formulaire à l'écran** : chaque champ à remplir est une 
 - **En tête de feuille, seulement ce qui vaut pour toute la feuille** : calculatrice autorisée ou non, données utiles. Une consigne sur la forme des réponses (« écris les étapes ») va sur l'exercice concerné : un champ simple n'attend que le résultat, seule une zone de calcul reçoit des étapes.
 - **Des consignes faisables à l'écran comme sur papier.** Pas de « entoure », « souligne », « relie », « colorie » ou « dessine » : ces gestes n'existent pas dans un formulaire. On écrit plutôt « écris le mot », « coche la bonne réponse », « recopie le verbe ».
 - **Un champ par réponse attendue.** Chaque question est repérée par une lettre (`a)`, `b)`…) ou un numéro (`1.`, `2.`), dans l'ordre. Une question qui attend deux réponses a deux champs.
+- **Une zone de calcul est suivie d'un champ de résultat** qui porte la réponse attendue : `$A =$ [...=-11]`, `Donc $BC =$ [...=7,5] cm`. Les étapes de la zone attendent l'IA ; le résultat, lui, est noté tout de suite. Une conclusion oui/non se coche : `☐ oui ☑ non`.
 - Pas de question ouverte sans réponse précise possible, sauf en rédaction (`[lignes N]`), qui est corrigée par l'IA à partir du corrigé.
 
 ### Les champs

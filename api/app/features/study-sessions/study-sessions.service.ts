@@ -22,7 +22,8 @@ import {
 import type { Question } from '../tracks/worksheet';
 import { streak, weekProgress, WORKSHEET_OF } from '../today/today.rules';
 import { outcomeOf } from './progress.rules';
-import { MAX_ATTEMPTS, gradeAnswer, hintOf, scoreOf } from './grading';
+import { gradeWithAi } from './ai-grading';
+import { AI_GRADED, MAX_ATTEMPTS, gradeAnswer, hintOf, scoreOf } from './grading';
 
 // La première étape : le cours pour un nouveau chapitre, l'encadré « À retenir »
 // avant de refaire une feuille, directement la feuille 2
@@ -97,6 +98,17 @@ export const describe = async (session: StudySessionRow) => {
         hints: Object.fromEntries(toRedo.map((q) => [q.ref, hintOf(q)])),
         redoCount: toRedo.length,
         canRetry: attempt.passed === false && attempt.number < MAX_ATTEMPTS,
+        // rédactions remplies que l'IA n'a pas pu corriger, sur une feuille notée
+        aiUngraded:
+          attempt.score === null
+            ? 0
+            : form.questions.filter(
+                (q) =>
+                  AI_GRADED.has(q.kind) &&
+                  answers.some(
+                    (a) => a.question_ref === q.ref && a.correct === null && filled(q, a.value),
+                  ),
+              ).length,
       };
     }
   }
@@ -185,23 +197,52 @@ export const submitWorksheet = async (
   if (missing.length > 0) {
     return { missing };
   }
-  // Correction par règle : juste, à revoir, ou hors note ; les justes gardées restent justes
+  // Correction par règle : juste, à revoir, ou hors note ; les justes gardées restent justes.
+  // Les rédactions et les calculs passent par l'IA, sur une feuille qui a ses réponses
+  // attendues : une feuille pas encore préparée n'est pas notée sur une seule rédaction.
   const rows = new Map(
     (await Answer.where({ attempt_id: attempt.id }).list()).map((a) => [a.question_ref, a]),
   );
-  const results: (boolean | null)[] = [];
-  for (const question of form?.questions ?? []) {
-    const row = rows.get(question.ref);
-    if (row?.graded_by === 'carried_over') {
-      results.push(true);
-      continue;
-    }
-    const correct = filled(question, row?.value) ? gradeAnswer(question, row?.value) : null;
-    results.push(correct);
-    if (row) {
+  const prepared = (form?.questions ?? []).some((q) => q.expected?.length || q.correct?.length);
+  const results = await Promise.all(
+    (form?.questions ?? []).map(async (question): Promise<boolean | null> => {
+      const row = rows.get(question.ref);
+      if (row?.graded_by === 'carried_over') {
+        return true;
+      }
+      if (!row || !filled(question, row.value)) {
+        return null;
+      }
+      if (AI_GRADED.has(question.kind)) {
+        if (!prepared) {
+          await row.update({ correct: null, graded_by: null, ai_feedback: null });
+          return null;
+        }
+        try {
+          const grade = await gradeWithAi(
+            session.track,
+            session.chapter,
+            session.worksheet,
+            question,
+            String(row.value),
+          );
+          await row.update({
+            correct: grade.correct,
+            graded_by: 'ai',
+            ai_feedback: grade.missing || null,
+          });
+          return grade.correct;
+        } catch {
+          // l'IA n'a pas répondu : la feuille n'est pas bloquée, la réponse est hors note
+          await row.update({ correct: null, graded_by: null, ai_feedback: null });
+          return null;
+        }
+      }
+      const correct = gradeAnswer(question, row.value);
       await row.update({ correct, graded_by: correct === null ? null : 'rule' });
-    }
-  }
+      return correct;
+    }),
+  );
   const { score, passed } = scoreOf(results);
   await attempt.update({ submitted_at: new Date(), score, passed });
   return { session: await session.update({ step: 'result' }) };

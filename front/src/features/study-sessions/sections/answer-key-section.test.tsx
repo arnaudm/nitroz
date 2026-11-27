@@ -40,6 +40,7 @@ const session: StudySession = {
     hints: {},
     redoCount: 1,
     canRetry: false,
+    aiUngraded: 0,
   },
   summary: null,
 };

@@ -33,6 +33,7 @@ const aResult = (overrides: Partial<Result> = {}): Result => ({
   hints: { 'M01-f1-ex1-b': 'Relis l’encadré « Méthode » de la fiche, puis refais pas à pas.' },
   redoCount: 1,
   canRetry: true,
+  aiUngraded: 0,
   ...overrides,
 });
 
@@ -130,6 +131,16 @@ describe('ResultSection', () => {
       screen.getByText('Le chapitre reviendra bientôt : l’étoile t’attend.'),
     ).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Reprendre/ })).not.toBeInTheDocument();
+  });
+
+  it('dit quand une rédaction n’a pas pu être corrigée par l’IA', () => {
+    renderResult(aResult({ aiUngraded: 1 }));
+
+    expect(
+      screen.getByText(
+        'Ta réponse rédigée n’a pas pu être corrigée cette fois : elle ne compte pas dans la note.',
+      ),
+    ).toBeInTheDocument();
   });
 
   it('dit quand la feuille n’est pas encore corrigée automatiquement', () => {

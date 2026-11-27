@@ -43,6 +43,8 @@ export interface Result {
   hints: Record<string, string>;
   redoCount: number;
   canRetry: boolean;
+  // rédactions remplies que l'IA n'a pas pu corriger : hors note
+  aiUngraded: number;
 }
 
 export const PASS_SCORE = 80;

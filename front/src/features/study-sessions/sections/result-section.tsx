@@ -190,6 +190,13 @@ export function ResultSection({
             onRetry={() => retry.mutate(session.id)}
             onAnswerKey={() => answerKey.mutate(session.id)}
           />
+          {result.aiUngraded > 0 && (
+            <p className="rounded-m bg-fill-1 px-3.5 py-2.5 text-xs text-muted">
+              {result.aiUngraded > 1
+                ? 'Tes réponses rédigées n’ont pas pu être corrigées cette fois : elles ne comptent pas dans la note.'
+                : 'Ta réponse rédigée n’a pas pu être corrigée cette fois : elle ne compte pas dans la note.'}
+            </p>
+          )}
           {(retry.isError || answerKey.isError) && (
             <p role="alert" className="text-xs font-bold text-redo">
               Ça n’a pas marché. Réessaie dans un instant.

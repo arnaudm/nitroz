@@ -6,6 +6,8 @@ import Attempt from '../../../app/models/Attempt';
 import ChapterProgress from '../../../app/models/ChapterProgress';
 import StudySession from '../../../app/models/StudySession';
 import User from '../../../app/models/User';
+import { aiClient } from '../../../app/shared/ai';
+import type { Message } from '../../../app/shared/ai';
 
 dev.test();
 
@@ -344,6 +346,7 @@ const M01_F1: Record<string, string> = {
   'M01-f1-ex1-b': '32',
   'M01-f1-ex1-c': '14',
   'M01-f1-ex1-d': '14',
+  'M01-f1-ex1-f': '26',
   'M01-f1-ex2-a': '-4',
   'M01-f1-ex2-b': '-10',
   'M01-f1-ex2-c': '-4',
@@ -356,6 +359,8 @@ const M01_F1: Record<string, string> = {
   'M01-f1-ex3-d': '-7',
   'M01-f1-ex3-e': '-30',
   'M01-f1-ex3-f': '1',
+  'M01-f1-ex4-b': '-11',
+  'M01-f1-ex4-d': '-2',
 };
 
 // Remplit toute la feuille : les réponses données, sinon une valeur quelconque
@@ -408,8 +413,8 @@ describe('api/study-sessions, la correction', function () {
 
     const res = await submit(student.id, session.id);
 
-    // 12 justes sur 16 corrigées
-    assert.strictEqual(res.data.result.score, 75);
+    // 15 justes sur 19 corrigées
+    assert.strictEqual(res.data.result.score, 79);
     assert.strictEqual(res.data.result.passed, false);
     assert.strictEqual(res.data.result.canRetry, true);
     assert.strictEqual(res.data.result.redoCount, 4);
@@ -704,5 +709,96 @@ describe('api/study-sessions, revenir sur un chapitre', function () {
     assert.strictEqual(res.data.worksheet.number, 2);
     assert.strictEqual(res.data.lessonHtml, null);
     assert.strictEqual(res.data.reminderHtml, null);
+  });
+});
+
+describe('api/study-sessions, les rédactions corrigées par l’IA', function () {
+  const original = aiClient.complete;
+  let sent: Message[][] = [];
+
+  afterEach(() => {
+    aiClient.complete = original;
+    sent = [];
+  });
+
+  // un faux service d'IA : il répond selon la question, et garde ce qu'il a reçu
+  const fakeAi = (answer: (prompt: string) => string) => {
+    aiClient.complete = async (messages) => {
+      sent.push(messages);
+      return answer(messages[1].content);
+    };
+  };
+
+  it('compte une rédaction juste dans la note', async () => {
+    fakeAi(() => '{"juste": true, "manque": ""}');
+    const { student, session } = await atWorksheet();
+    await fillWorksheet(student.id, session, M01_F1);
+
+    const res = await submit(student.id, session.id);
+
+    assert.strictEqual(res.data.result.marks['M01-f1-ex1-e'], true);
+    assert.strictEqual(res.data.result.marks['M01-f1-ex4-c'], true);
+    assert.strictEqual(res.data.result.score, 100);
+    assert.strictEqual(res.data.result.aiUngraded, 0);
+    // une zone de calcul et une rédaction par appel : 4 sur la feuille 1 de M01
+    assert.strictEqual(sent.length, 4);
+    const answer = await Answer.where({ question_ref: 'M01-f1-ex4-c' }).first();
+    assert.strictEqual(answer?.graded_by, 'ai');
+  });
+
+  it('marque à revoir et garde ce qui manque pour le parent, sans rien de l’élève', async () => {
+    fakeAi((prompt) =>
+      prompt.includes('Pourquoi')
+        ? '{"juste": false, "manque": "Il faut dire que la multiplication passe avant."}'
+        : '{"juste": true, "manque": ""}',
+    );
+    const { student, session } = await atWorksheet();
+    await fillWorksheet(student.id, session, M01_F1);
+
+    const res = await submit(student.id, session.id);
+
+    assert.strictEqual(res.data.result.marks['M01-f1-ex4-e'], false);
+    assert.match(res.data.result.hints['M01-f1-ex4-e'], /mots clés/);
+    const answer = await Answer.where({ question_ref: 'M01-f1-ex4-e' }).first();
+    assert.strictEqual(answer?.ai_feedback, 'Il faut dire que la multiplication passe avant.');
+    // ce qui manque est pour le parent, pas dans la réponse envoyée à l'élève
+    assert.doesNotMatch(JSON.stringify(res.data), /Il faut dire que/);
+    // l'IA reçoit l'énoncé, le corrigé, la question et la réponse ; jamais le nom ni l'adresse
+    const prompts = JSON.stringify(sent);
+    assert.match(prompts, /Corrigé/);
+    assert.match(prompts, /mon calcul/);
+    assert.doesNotMatch(prompts, /Léo|leo@example\.com/);
+  });
+
+  it('ne bloque pas la feuille quand l’IA ne répond pas : nouvelle tentative, puis hors note', async () => {
+    let calls = 0;
+    aiClient.complete = async () => {
+      calls++;
+      throw new Error('délai dépassé');
+    };
+    const { student, session } = await atWorksheet();
+    await fillWorksheet(student.id, session, M01_F1);
+
+    const res = await submit(student.id, session.id);
+
+    assert.strictEqual(res.data.step, 'result');
+    assert.strictEqual(res.data.result.score, 100);
+    assert.strictEqual(res.data.result.marks['M01-f1-ex4-c'], null);
+    assert.strictEqual(res.data.result.aiUngraded, 4);
+    // deux tentatives par réponse
+    assert.strictEqual(calls, 8);
+  });
+
+  it('n’appelle pas l’IA sur une feuille qui n’a pas encore ses réponses attendues', async () => {
+    fakeAi(() => '{"juste": true, "manque": ""}');
+    const student = await createStudent();
+    const started = await start(student.id, 'F01');
+    const read = await post(student.id, started.data.id, 'lesson-read');
+    await fillWorksheet(student.id, read.data, {});
+
+    const res = await submit(student.id, read.data.id);
+
+    assert.strictEqual(res.data.result.score, null);
+    assert.strictEqual(sent.length, 0);
   });
 });

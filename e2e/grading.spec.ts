@@ -13,6 +13,7 @@ const M01_F1 = [
   '14',
   '14',
   null,
+  '26',
   '-4',
   '-10',
   '-4',
@@ -26,7 +27,9 @@ const M01_F1 = [
   '-30',
   '1',
   null,
+  '-11',
   null,
+  '-2',
   null,
 ];
 
@@ -56,10 +59,12 @@ test.describe('correction', () => {
     await fill(session, [0, 1, 2, 3]);
     await session.submit.click();
 
-    // 12 justes sur 16 corrigées
+    // 15 justes sur 19 corrigées
     await expect(session.currentStep).toContainText('Résultat');
-    await expect(page.getByText('75 %')).toBeVisible();
+    await expect(page.getByText('79 %')).toBeVisible();
     await expect(session.lesson.getByText('à revoir')).toHaveCount(4);
+    // sans IA configurée, les rédactions et les calculs sont hors note, et c'est dit
+    await expect(page.getByText(/n’ont pas pu être corrigées cette fois/)).toBeVisible();
     await expect(page.getByRole('button', { name: 'Voir le corrigé' })).toBeHidden();
   });
 
@@ -73,7 +78,7 @@ test.describe('correction', () => {
     await expect(page.getByText('Reprends les 4 questions à revoir')).toBeVisible();
     const boxes = session.lesson.getByRole('textbox');
     // les justes sont gardées et verrouillées, les autres sont à refaire
-    await expect(boxes.nth(5)).toHaveValue('-4');
+    await expect(boxes.nth(5)).toHaveValue('26');
     await expect(boxes.nth(5)).toHaveAttribute('readonly');
     await expect(boxes.nth(0)).toHaveValue('');
     for (const i of [0, 1, 2, 3]) {
@@ -125,7 +130,7 @@ test.describe('correction', () => {
     const session = await toWorksheet(page);
     await fill(session, [0, 1, 2, 3]);
     await session.submit.click();
-    await expect(page.getByText('75 %')).toBeVisible();
+    await expect(page.getByText('79 %')).toBeVisible();
 
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])

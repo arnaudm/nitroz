@@ -69,6 +69,7 @@ export interface StudySession {
     hints: Record<string, string>;
     redoCount: number;
     canRetry: boolean;
+    aiUngraded: number;
   } | null;
   // le bilan, une fois la séance terminée
   summary: {

@@ -6,6 +6,9 @@ import type { Question } from '../tracks/worksheet';
 // et de rédaction attendent l'IA (US-22) : hors note en attendant.
 
 export const PASS_SCORE = 80;
+
+// Les zones de calcul et de rédaction : corrigées par l'IA (US-22)
+export const AI_GRADED = new Set(['calc', 'writing']);
 export const MAX_ATTEMPTS = 3;
 
 const MINUS = /[−–—]/g;
@@ -80,7 +83,12 @@ export const scoreOf = (results: (boolean | null)[]) => {
 };
 
 // L'indice d'une question à revoir, selon son type ; jamais la réponse
-export const hintOf = (question: Question) =>
-  question.kind === 'check'
-    ? 'Relis les définitions de la fiche de cours.'
-    : 'Relis l’encadré « Méthode » de la fiche, puis refais pas à pas.';
+const HINTS: Record<Question['kind'], string> = {
+  text: 'Relis l’encadré « Méthode » de la fiche, puis refais pas à pas.',
+  cell: 'Relis l’encadré « Méthode » de la fiche, puis refais pas à pas.',
+  check: 'Relis les définitions de la fiche de cours.',
+  calc: 'Écris chaque étape sur une ligne : l’erreur se voit mieux.',
+  writing: 'Relis l’encadré « À retenir » : ta réponse doit reprendre ses mots clés.',
+};
+
+export const hintOf = (question: Question) => HINTS[question.kind];

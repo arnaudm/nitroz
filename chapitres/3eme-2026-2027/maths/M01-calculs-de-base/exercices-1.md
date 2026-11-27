@@ -25,6 +25,8 @@ e) $30 - 2 \times (4 + 6) \div 5$ :
 
 [cadre 2]
 
+Résultat : [...=26]
+
 ::::
 
 ## Exercice 2 : Additionner et soustraire des relatifs
@@ -79,13 +81,17 @@ Calcule. Écris les étapes, une par ligne.
 
 $A = -3 + 4 \times (-2)$
 
-[cadre 2]
+[cadre 1]
+
+$A =$ [...=-11]
 
 [colonne]
 
 $B = (-3 + 4) \times (-2)$
 
-[cadre 2]
+[cadre 1]
+
+$B =$ [...=-2]
 
 ::::
 
