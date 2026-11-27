@@ -14,7 +14,7 @@ import type { UserRow } from '../../models/User';
 import { getChapterContent, getLessonHtml, getWorksheetForm } from '../tracks/chapters.service';
 import type { Question } from '../tracks/worksheet';
 import { WORKSHEET_OF } from '../today/today.rules';
-import { gradeAnswer, hintOf, scoreOf } from './grading';
+import { MAX_ATTEMPTS, gradeAnswer, hintOf, scoreOf } from './grading';
 
 // La première étape : le cours pour un nouveau chapitre, l'encadré « À retenir »
 // avant de refaire une feuille, directement la feuille 2
@@ -59,12 +59,24 @@ export const describe = async (session: StudySessionRow) => {
     const form = formOf(session);
     const attempt = await currentAttempt(session);
     const answers = await Answer.where({ attempt_id: attempt.id }).list();
+    // à l'essai suivant : les justes sont gardées et verrouillées, les autres à revoir
+    const previous =
+      attempt.number > 1
+        ? await Attempt.where({ study_session_id: session.id, number: attempt.number - 1 }).first()
+        : null;
+    const redo = previous
+      ? (await Answer.where({ attempt_id: previous.id, correct: false }).list()).map(
+          (a) => a.question_ref,
+        )
+      : [];
     worksheet = form && {
       number: session.worksheet,
       attempt: attempt.number,
       html: form.html,
       questions: form.questions,
       answers: Object.fromEntries(answers.map((a) => [a.question_ref, a.value])),
+      locked: answers.filter((a) => a.graded_by === 'carried_over').map((a) => a.question_ref),
+      redo,
     };
     if (session.step === 'result' && form) {
       const marks = Object.fromEntries(answers.map((a) => [a.question_ref, a.correct]));
@@ -76,6 +88,7 @@ export const describe = async (session: StudySessionRow) => {
         marks,
         hints: Object.fromEntries(toRedo.map((q) => [q.ref, hintOf(q)])),
         redoCount: toRedo.length,
+        canRetry: attempt.passed === false && attempt.number < MAX_ATTEMPTS,
       };
     }
   }
@@ -103,7 +116,7 @@ const fits = (question: Question, value: AnswerValue) =>
 
 export type AnswerResult =
   | { ok: true }
-  | { error: 'not_worksheet' | 'unknown_question' | 'invalid' };
+  | { error: 'not_worksheet' | 'unknown_question' | 'invalid' | 'locked' };
 
 // Une réponse enregistrée au fil de la saisie, dans l'essai en cours
 export const saveAnswer = async (
@@ -123,6 +136,9 @@ export const saveAnswer = async (
   }
   const attempt = await currentAttempt(session);
   const existing = await Answer.where({ attempt_id: attempt.id, question_ref: ref }).first();
+  if (existing?.graded_by === 'carried_over') {
+    return { error: 'locked' };
+  }
   if (existing) {
     await existing.update({ value });
   } else {
@@ -160,13 +176,17 @@ export const submitWorksheet = async (
   if (missing.length > 0) {
     return { missing };
   }
-  // Correction par règle : juste, à revoir, ou hors note
+  // Correction par règle : juste, à revoir, ou hors note ; les justes gardées restent justes
   const rows = new Map(
     (await Answer.where({ attempt_id: attempt.id }).list()).map((a) => [a.question_ref, a]),
   );
   const results: (boolean | null)[] = [];
   for (const question of form?.questions ?? []) {
     const row = rows.get(question.ref);
+    if (row?.graded_by === 'carried_over') {
+      results.push(true);
+      continue;
+    }
     const correct = filled(question, row?.value) ? gradeAnswer(question, row?.value) : null;
     results.push(correct);
     if (row) {
@@ -178,12 +198,38 @@ export const submitWorksheet = async (
   return { session: await session.update({ step: 'result' }) };
 };
 
-export type StepResult = { session: Instance<StudySessionRow> } | { error: 'not_allowed' };
+export type RetryResult = { session: Instance<StudySessionRow> } | { error: 'not_allowed' };
 
-// Le corrigé : après la réussite, ou une feuille qui n'est pas corrigée
-export const openAnswerKey = async (session: Instance<StudySessionRow>): Promise<StepResult> => {
+// Reprendre les questions à revoir : un nouvel essai, où les justes sont gardées et
+// verrouillées, les hors-note recopiées, les autres vides
+export const retry = async (session: Instance<StudySessionRow>): Promise<RetryResult> => {
   const attempt = await currentAttempt(session);
-  if (session.step !== 'result' || attempt.passed === false) {
+  if (session.step !== 'result' || attempt.passed !== false || attempt.number >= MAX_ATTEMPTS) {
+    return { error: 'not_allowed' };
+  }
+  const next = await Attempt.create({ study_session_id: session.id, number: attempt.number + 1 });
+  for (const answer of await Answer.where({ attempt_id: attempt.id }).list()) {
+    if (answer.correct === false) {
+      continue;
+    }
+    await Answer.create({
+      attempt_id: next.id,
+      question_ref: answer.question_ref,
+      question_label: answer.question_label,
+      value: answer.value,
+      correct: answer.correct,
+      graded_by: answer.correct ? 'carried_over' : null,
+    });
+  }
+  return { session: await session.update({ step: 'worksheet' }) };
+};
+
+// Le corrigé : après la réussite, le 3e essai, ou une feuille qui n'est pas corrigée
+export const openAnswerKey = async (session: Instance<StudySessionRow>): Promise<RetryResult> => {
+  const attempt = await currentAttempt(session);
+  const allowed =
+    session.step === 'result' && (attempt.passed !== false || attempt.number >= MAX_ATTEMPTS);
+  if (!allowed) {
     return { error: 'not_allowed' };
   }
   return { session: await session.update({ step: 'answer_key' }) };

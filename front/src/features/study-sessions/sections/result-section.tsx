@@ -7,9 +7,9 @@ import { Paper } from '@/components/ui/paper';
 import { Stars } from '@/components/ui/stars';
 import { KINDS } from '@/features/today/types';
 
-import { useOpenAnswerKey } from '../api';
+import { useOpenAnswerKey, useRetry } from '../api';
 import { AnswerField } from '../components/answer-field';
-import { PASS_SCORE } from '../types';
+import { MAX_ATTEMPTS, PASS_SCORE } from '../types';
 import type { Result, StudySession, Worksheet } from '../types';
 import { useFieldSlots } from '../use-field-slots';
 
@@ -51,11 +51,13 @@ function Gauge({ score }: { score: number }) {
 function Verdict({
   session,
   result,
+  onRetry,
   onAnswerKey,
   pending,
 }: {
   session: StudySession;
   result: Result;
+  onRetry: () => void;
   onAnswerKey: () => void;
   pending: boolean;
 }) {
@@ -95,15 +97,33 @@ function Verdict({
       </>
     );
   }
-  const n = result.redoCount;
+  if (result.canRetry) {
+    const n = result.redoCount;
+    return (
+      <>
+        <h2 className="font-bold">Encore un petit effort</h2>
+        {score}
+        <p className="text-muted">
+          {n > 1 ? `${n} questions sont à revoir` : 'Une question est à revoir'}, en orange. Tes
+          réponses justes sont gardées. {PASS_SCORE} % allument l’étoile.
+        </p>
+        <Button disabled={pending} onClick={onRetry}>
+          {n > 1 ? `Reprendre les ${n} questions` : 'Reprendre la question'}
+        </Button>
+        <p className="text-xs text-muted">
+          Essai {result.attempt} sur {MAX_ATTEMPTS}.
+        </p>
+      </>
+    );
+  }
   return (
     <>
-      <h2 className="font-bold">Encore un petit effort</h2>
+      <h2 className="font-bold">Le corrigé va t’aider à comprendre</h2>
       {score}
-      <p className="text-muted">
-        {n > 1 ? `${n} questions sont à revoir` : 'Une question est à revoir'}, en orange.{' '}
-        {PASS_SCORE} % allument l’étoile.
-      </p>
+      <p className="text-muted">Le chapitre reviendra bientôt : l’étoile t’attend.</p>
+      <Button disabled={pending} onClick={onAnswerKey}>
+        Voir le corrigé
+      </Button>
     </>
   );
 }
@@ -122,6 +142,7 @@ export function ResultSection({
   const lessonRef = useRef<HTMLDetailsElement>(null);
   const slots = useFieldSlots(contentRef, worksheet.html);
   const [lessonOpen, setLessonOpen] = useState(false);
+  const retry = useRetry();
   const answerKey = useOpenAnswerKey();
   const byRef = new Map(worksheet.questions.map((q) => [q.ref, q]));
   // un indice par exercice, sous sa première question à revoir
@@ -227,10 +248,11 @@ export function ResultSection({
           <Verdict
             session={session}
             result={result}
-            pending={answerKey.isPending}
+            pending={retry.isPending || answerKey.isPending}
+            onRetry={() => retry.mutate(session.id)}
             onAnswerKey={() => answerKey.mutate(session.id)}
           />
-          {answerKey.isError && (
+          {(retry.isError || answerKey.isError) && (
             <p role="alert" className="text-xs font-bold text-redo">
               Ça n’a pas marché. Réessaie dans un instant.
             </p>

@@ -9,7 +9,7 @@ import { KINDS } from '@/features/today/types';
 
 import { useSaveAnswer, useSubmitWorksheet } from '../api';
 import { AnswerField } from '../components/answer-field';
-import { isFilled } from '../types';
+import { isFilled, MAX_ATTEMPTS } from '../types';
 import { useFieldSlots } from '../use-field-slots';
 import type { AnswerValue, StudySession, Worksheet } from '../types';
 
@@ -77,9 +77,15 @@ export function WorksheetSection({
     submit.mutate(session.id);
   };
 
-  const required = worksheet.questions.filter((q) => q.required);
-  const done = required.filter((q) => isFilled(q, answers[q.ref])).length;
-  const complete = done === required.length;
+  const locked = new Set(worksheet.locked);
+  const redo = new Set(worksheet.redo);
+  const retrying = worksheet.attempt > 1;
+  // à l'essai suivant, seules les questions non gardées restent à remplir
+  const required = worksheet.questions.filter((q) => q.required && !locked.has(q.ref));
+  const complete = required.every((q) => isFilled(q, answers[q.ref]));
+  // le compteur porte sur ce qu'il reste à faire : toute la feuille, ou les questions à revoir
+  const toFill = retrying ? worksheet.questions.filter((q) => redo.has(q.ref)) : required;
+  const done = toFill.filter((q) => isFilled(q, answers[q.ref])).length;
   const byRef = new Map(worksheet.questions.map((q) => [q.ref, q]));
   const star = KINDS[session.kind].star;
 
@@ -97,7 +103,9 @@ export function WorksheetSection({
             {session.chapter.title}
           </>
         }
-        kind={`Feuille d’exercices ${worksheet.number}`}
+        kind={`Feuille d’exercices ${worksheet.number}${
+          retrying ? `, essai ${worksheet.attempt} sur ${MAX_ATTEMPTS}` : ''
+        }`}
         html={worksheet.html}
         contentRef={contentRef}
       >
@@ -111,6 +119,8 @@ export function WorksheetSection({
                 value={answers[slot.ref]}
                 option={slot.option}
                 optionLabel={slot.optionLabel}
+                readOnly={locked.has(slot.ref)}
+                state={locked.has(slot.ref) ? 'ok' : redo.has(slot.ref) ? 'redo' : undefined}
                 onChange={(value) => change(slot.ref, value)}
               />,
               slot.element,
@@ -122,10 +132,14 @@ export function WorksheetSection({
 
       <aside className="flex flex-col gap-3.5 min-[861px]:sticky min-[861px]:top-23.5">
         <Card className="flex flex-col gap-3.5 sm:px-5.5 sm:py-5">
-          <h2 className="font-bold">Remplis toute la feuille</h2>
+          <h2 className="font-bold">
+            {retrying
+              ? `Reprends ${toFill.length > 1 ? `les ${toFill.length} questions` : 'la question'} à revoir`
+              : 'Remplis toute la feuille'}
+          </h2>
           <div className="flex items-center gap-2.5 text-xs text-muted">
             <span aria-live="polite">
-              {done} {done > 1 ? 'réponses' : 'réponse'} sur {required.length}
+              {done} {done > 1 ? 'réponses' : 'réponse'} sur {toFill.length}
             </span>
             <span
               className="h-1.5 flex-1 overflow-hidden rounded-pill bg-fill-2"
@@ -133,7 +147,7 @@ export function WorksheetSection({
             >
               <i
                 className="block h-full rounded-pill bg-m-night"
-                style={{ width: `${required.length ? (100 * done) / required.length : 100}%` }}
+                style={{ width: `${toFill.length ? (100 * done) / toFill.length : 100}%` }}
               />
             </span>
           </div>
@@ -151,7 +165,11 @@ export function WorksheetSection({
           <Button disabled={!complete || submit.isPending} onClick={() => void flushAndSubmit()}>
             Valider ma feuille
           </Button>
-          <p className="text-muted">Tu peux changer tes réponses tant que tu n’as pas validé.</p>
+          <p className="text-muted">
+            {retrying
+              ? 'Tes réponses justes sont gardées, en vert. Refais seulement celles en orange.'
+              : 'Tu peux changer tes réponses tant que tu n’as pas validé.'}
+          </p>
           <div className="flex items-center gap-3.5 rounded-m bg-fill-1 px-4.5 py-3.5">
             <Stars count={session.stars} goal={star} size={24} />
             <p className="text-xs text-muted">

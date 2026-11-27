@@ -20,9 +20,11 @@ export interface Result {
   marks: Record<string, boolean | null>;
   hints: Record<string, string>;
   redoCount: number;
+  canRetry: boolean;
 }
 
 export const PASS_SCORE = 80;
+export const MAX_ATTEMPTS = 3;
 
 export type QuestionKind = 'text' | 'calc' | 'writing' | 'cell' | 'check';
 
@@ -44,6 +46,9 @@ export interface Worksheet {
   html: string;
   questions: Question[];
   answers: Record<string, AnswerValue | null>;
+  // essai 2 ou 3 : les justes gardées (verrouillées), les questions à revoir
+  locked: string[];
+  redo: string[];
 }
 
 export const isFilled = (question: Question, value: AnswerValue | null | undefined) =>

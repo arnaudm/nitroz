@@ -26,6 +26,8 @@ const aWorksheet = (overrides: Partial<Worksheet> = {}): Worksheet => ({
     { ref: 'M01-f1-ex2-b', kind: 'cell', required: false, label: 'vite · Classe' },
   ],
   answers: {},
+  locked: [],
+  redo: [],
   ...overrides,
 });
 
@@ -128,6 +130,27 @@ describe('WorksheetSection', () => {
     await userEvent.type(screen.getByRole('textbox', { name: 'a) 5 + 3 =' }), '8');
 
     expect(await screen.findByRole('alert')).toHaveTextContent(/n’a pas pu être enregistrée/);
+  });
+
+  it('à l’essai suivant, garde les justes et fait reprendre seulement les autres', () => {
+    renderSection(
+      aWorksheet({
+        attempt: 2,
+        answers: { 'M01-f1-ex1-b': '5 + 3 = 8', 'M01-f1-ex2-a': [0] },
+        locked: ['M01-f1-ex1-b', 'M01-f1-ex2-a'],
+        redo: ['M01-f1-ex1-a'],
+      }),
+    );
+
+    expect(screen.getByText('Reprends la question à revoir')).toBeInTheDocument();
+    expect(screen.getByText('0 réponse sur 1')).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Calcule' })).toHaveAttribute('readonly');
+    expect(screen.getByRole('checkbox', { name: '1. Élu pour : 5 ans' })).toBeDisabled();
+    expect(screen.getByRole('textbox', { name: 'a) 5 + 3 =' })).toHaveAttribute(
+      'data-etat',
+      'redo',
+    );
+    expect(screen.getByText(/essai 2 sur 3/)).toBeInTheDocument();
   });
 
   it('prévient quand la feuille n’a pas pu être validée', async () => {

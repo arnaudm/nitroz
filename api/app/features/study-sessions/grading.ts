@@ -6,6 +6,7 @@ import type { Question } from '../tracks/worksheet';
 // et de rédaction attendent l'IA (US-22) : hors note en attendant.
 
 export const PASS_SCORE = 80;
+export const MAX_ATTEMPTS = 3;
 
 const MINUS = /[−–—]/g;
 const SPACES = /[\s  ]/g;

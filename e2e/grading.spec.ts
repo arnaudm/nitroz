@@ -63,6 +63,30 @@ test.describe('correction', () => {
     await expect(page.getByRole('button', { name: 'Voir le corrigé' })).toBeHidden();
   });
 
+  test('fait reprendre les questions à revoir, puis mène au corrigé', async ({ page }) => {
+    const session = await toWorksheet(page);
+    await fill(session, [0, 1, 2, 3]);
+    await session.submit.click();
+    await page.getByRole('button', { name: 'Reprendre les 4 questions' }).click();
+
+    await expect(session.currentStep).toContainText('Feuille');
+    await expect(page.getByText('Reprends les 4 questions à revoir')).toBeVisible();
+    const boxes = session.lesson.getByRole('textbox');
+    // les justes sont gardées et verrouillées, les autres sont à refaire
+    await expect(boxes.nth(5)).toHaveValue('-4');
+    await expect(boxes.nth(5)).toHaveAttribute('readonly');
+    await expect(boxes.nth(0)).toHaveValue('');
+    for (const i of [0, 1, 2, 3]) {
+      await boxes.nth(i).fill(M01_F1[i]!);
+    }
+    await session.submit.click();
+
+    await expect(page.getByText('Feuille réussie !')).toBeVisible();
+    await expect(page.getByText('100 %')).toBeVisible();
+    await page.getByRole('button', { name: 'Voir le corrigé' }).click();
+    await expect(session.currentStep).toContainText('Corrigé');
+  });
+
   test('corrige une feuille juste et mène au corrigé', async ({ page }) => {
     const session = await toWorksheet(page);
     await fill(session);

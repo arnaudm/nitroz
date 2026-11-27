@@ -51,6 +51,9 @@ export interface StudySession {
     html: string;
     questions: QuestionView[];
     answers: Record<string, AnswerValue | null>;
+    // essai 2 ou 3 : les justes gardées (verrouillées), les questions à revoir
+    locked: string[];
+    redo: string[];
   } | null;
   // la correction de l'essai, au résultat : juste, à revoir, hors note (null)
   result: {
@@ -60,6 +63,7 @@ export interface StudySession {
     marks: Record<string, boolean | null>;
     hints: Record<string, string>;
     redoCount: number;
+    canRetry: boolean;
   } | null;
 }
 

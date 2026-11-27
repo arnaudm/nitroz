@@ -21,6 +21,8 @@ const worksheet: Worksheet = {
     { ref: 'M01-f1-ex1-c', kind: 'calc', required: true, label: 'Calcule', lines: 2 },
   ],
   answers: { 'M01-f1-ex1-a': '17', 'M01-f1-ex1-b': '24', 'M01-f1-ex1-c': '30 − 4 = 26' },
+  locked: [],
+  redo: [],
 };
 
 const aResult = (overrides: Partial<Result> = {}): Result => ({
@@ -30,6 +32,7 @@ const aResult = (overrides: Partial<Result> = {}): Result => ({
   marks: { 'M01-f1-ex1-a': true, 'M01-f1-ex1-b': false, 'M01-f1-ex1-c': null },
   hints: { 'M01-f1-ex1-b': 'Relis l’encadré « Méthode » de la fiche, puis refais pas à pas.' },
   redoCount: 1,
+  canRetry: true,
   ...overrides,
 });
 
@@ -72,12 +75,21 @@ describe('ResultSection', () => {
     expect(screen.getByRole('textbox', { name: 'Calcule' })).not.toHaveAttribute('data-etat');
   });
 
-  it('montre la note, sans ouvrir le corrigé sous 80 %', () => {
+  it('montre la note, la jauge et propose de reprendre les questions à revoir', async () => {
+    let retried = false;
+    server.use(
+      http.post('/api/study-sessions/7/retry', () => {
+        retried = true;
+        return HttpResponse.json({});
+      }),
+    );
     renderResult();
 
     expect(screen.getByText('50 %')).toBeInTheDocument();
-    expect(screen.getByText(/Une question est à revoir/)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Voir le corrigé' })).not.toBeInTheDocument();
+    expect(screen.getByText('Essai 1 sur 3.')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Reprendre la question' }));
+
+    expect(retried).toBe(true);
   });
 
   it('ouvre la fiche de cours sans quitter la séance', async () => {
@@ -99,7 +111,7 @@ describe('ResultSection', () => {
         return HttpResponse.json({});
       }),
     );
-    renderResult(aResult({ score: 85, passed: true, redoCount: 0 }));
+    renderResult(aResult({ score: 85, passed: true, canRetry: false, redoCount: 0 }));
 
     expect(screen.getByText('Feuille réussie !')).toBeInTheDocument();
     expect(screen.getByText('La 1re étoile s’allume au bilan.')).toBeInTheDocument();
@@ -108,8 +120,18 @@ describe('ResultSection', () => {
     expect(opened).toBe(true);
   });
 
+  it('renvoie au corrigé après le 3e essai, l’étoile attend', () => {
+    renderResult(aResult({ attempt: 3, canRetry: false }));
+
+    expect(screen.getByText('Le corrigé va t’aider à comprendre')).toBeInTheDocument();
+    expect(
+      screen.getByText('Le chapitre reviendra bientôt : l’étoile t’attend.'),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Reprendre/ })).not.toBeInTheDocument();
+  });
+
   it('dit quand la feuille n’est pas encore corrigée automatiquement', () => {
-    renderResult(aResult({ score: null, passed: null, marks: {}, hints: {} }));
+    renderResult(aResult({ score: null, passed: null, canRetry: false, marks: {}, hints: {} }));
 
     expect(screen.getByText(/pas encore corrigée automatiquement/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Voir le corrigé' })).toBeInTheDocument();

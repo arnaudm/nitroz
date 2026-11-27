@@ -339,6 +339,7 @@ describe('api/study-sessions, la correction', function () {
     assert.strictEqual(res.data.step, 'result');
     assert.strictEqual(res.data.result.score, 100);
     assert.strictEqual(res.data.result.passed, true);
+    assert.strictEqual(res.data.result.canRetry, false);
     // les zones de calcul et de rédaction sont hors note
     assert.strictEqual(res.data.result.marks['M01-f1-ex1-e'], null);
     assert.strictEqual(res.data.result.marks['M01-f1-ex1-a'], true);
@@ -365,6 +366,7 @@ describe('api/study-sessions, la correction', function () {
     // 12 justes sur 16 corrigées
     assert.strictEqual(res.data.result.score, 75);
     assert.strictEqual(res.data.result.passed, false);
+    assert.strictEqual(res.data.result.canRetry, true);
     assert.strictEqual(res.data.result.redoCount, 4);
     assert.strictEqual(res.data.result.marks['M01-f1-ex1-a'], false);
     assert.match(res.data.result.hints['M01-f1-ex1-a'], /Relis/);
@@ -376,6 +378,91 @@ describe('api/study-sessions, la correction', function () {
       session: { userId: student.id },
     });
     assert.strictEqual(key.statusCode, 409);
+  });
+
+  it('fait reprendre seulement les questions à revoir, les justes gardées', async () => {
+    const { student, session } = await atWorksheet();
+    await fillWorksheet(student.id, session, { ...M01_F1, 'M01-f1-ex1-a': '32' });
+    await fillWorksheet(student.id, session, {
+      ...M01_F1,
+      'M01-f1-ex1-a': '32',
+      'M01-f1-ex1-b': '1',
+      'M01-f1-ex1-c': '1',
+      'M01-f1-ex1-d': '1',
+    });
+    await submit(student.id, session.id);
+
+    const res = await agent.post(`/api/study-sessions/${session.id}/retry`, {
+      session: { userId: student.id },
+    });
+
+    assert.strictEqual(res.data.step, 'worksheet');
+    const worksheet = res.data.worksheet;
+    assert.strictEqual(worksheet.attempt, 2);
+    assert.deepStrictEqual(worksheet.redo.toSorted(), [
+      'M01-f1-ex1-a',
+      'M01-f1-ex1-b',
+      'M01-f1-ex1-c',
+      'M01-f1-ex1-d',
+    ]);
+    assert.ok(worksheet.locked.includes('M01-f1-ex2-a'));
+    assert.strictEqual(worksheet.answers['M01-f1-ex2-a'], '-4');
+    assert.strictEqual(worksheet.answers['M01-f1-ex1-a'], undefined);
+    // la zone de calcul, hors note, est recopiée sans être verrouillée
+    assert.strictEqual(worksheet.answers['M01-f1-ex1-e'], 'mon calcul');
+    assert.ok(!worksheet.locked.includes('M01-f1-ex1-e'));
+
+    const locked = await save(student.id, session.id, 'M01-f1-ex2-a', '0');
+    assert.strictEqual(locked.statusCode, 409);
+
+    for (const ref of worksheet.redo) {
+      await save(student.id, session.id, ref, M01_F1[ref]);
+    }
+    const second = await submit(student.id, session.id);
+    assert.strictEqual(second.data.result.attempt, 2);
+    assert.strictEqual(second.data.result.score, 100);
+    assert.strictEqual(second.data.result.passed, true);
+    const carried = await Answer.where({
+      question_ref: 'M01-f1-ex2-a',
+      graded_by: 'carried_over',
+    }).count();
+    assert.strictEqual(carried, 1);
+  });
+
+  it('s’arrête au 3e essai, et ouvre alors le corrigé', async () => {
+    const { student, session } = await atWorksheet();
+    const wrong = {
+      ...M01_F1,
+      'M01-f1-ex1-a': '0',
+      'M01-f1-ex1-b': '0',
+      'M01-f1-ex1-c': '0',
+      'M01-f1-ex1-d': '0',
+    };
+    await fillWorksheet(student.id, session, wrong);
+    await submit(student.id, session.id);
+    for (let i = 0; i < 2; i++) {
+      const again = await agent.post(`/api/study-sessions/${session.id}/retry`, {
+        session: { userId: student.id },
+      });
+      for (const ref of again.data.worksheet.redo) {
+        await save(student.id, session.id, ref, '0');
+      }
+      await submit(student.id, session.id);
+    }
+
+    const current = await agent.get('/api/study-sessions/current', {
+      session: { userId: student.id },
+    });
+    assert.strictEqual(current.data.result.attempt, 3);
+    assert.strictEqual(current.data.result.canRetry, false);
+    const fourth = await agent.post(`/api/study-sessions/${session.id}/retry`, {
+      session: { userId: student.id },
+    });
+    assert.strictEqual(fourth.statusCode, 409);
+    const key = await agent.post(`/api/study-sessions/${session.id}/answer-key`, {
+      session: { userId: student.id },
+    });
+    assert.strictEqual(key.data.step, 'answer_key');
   });
 
   it('ne note pas une feuille qui n’a pas encore de réponses attendues', async () => {
@@ -390,5 +477,6 @@ describe('api/study-sessions, la correction', function () {
 
     assert.strictEqual(res.data.result.score, null);
     assert.strictEqual(res.data.result.passed, null);
+    assert.strictEqual(res.data.result.canRetry, false);
   });
 });

@@ -54,12 +54,15 @@ export function useSubmitWorksheet() {
   });
 }
 
-// Ouvrir le corrigé : la séance passe à l'étape suivante
-export function useOpenAnswerKey() {
+// Reprendre les questions à revoir, ou ouvrir le corrigé : la séance avance d'une étape
+function useStep(path: 'retry' | 'answer-key') {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: number) =>
-      apiClient.post<StudySession>(`/api/study-sessions/${id}/answer-key`, {}),
+      apiClient.post<StudySession>(`/api/study-sessions/${id}/${path}`, {}),
     onSuccess: (session) => queryClient.setQueryData(keys.current, session),
   });
 }
+
+export const useRetry = () => useStep('retry');
+export const useOpenAnswerKey = () => useStep('answer-key');

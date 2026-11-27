@@ -131,6 +131,7 @@ export const saveAnswer: ApiHandler<{
   if ('error' in result) {
     const problems = {
       not_worksheet: [409, NOT_AT_WORKSHEET],
+      locked: [409, '/problems/answer-locked'],
       unknown_question: [404, UNKNOWN_QUESTION],
       invalid: [400, 'urn:igo:validation-failed'],
     } as const;
@@ -172,23 +173,28 @@ export const submit: ApiHandler<{ params: typeof dto.SessionId }> = async (
 };
 submit.params = dto.SessionId;
 
-// Le corrigé n'est ouvert qu'après la réussite, ou sur une feuille non notée : avant, 409
-export const openAnswerKey: ApiHandler<{ params: typeof dto.SessionId }> = async (
-  req,
-  res: Response<dto.StudySession>,
-) => {
-  const student = await studentOf(req, res);
-  if (!student) {
-    return;
-  }
-  const session = await ownOngoing(student.id, req.params.id);
-  if (!session) {
-    return void sendProblem(res, 404, { type: SESSION_NOT_FOUND });
-  }
-  const result = await service.openAnswerKey(session);
-  if ('error' in result) {
-    return void sendProblem(res, 409, { type: '/problems/step-not-allowed' });
-  }
-  await respond(res, result.session);
-};
+// Une étape qui suit le résultat : reprendre les questions à revoir, ou le corrigé
+const afterResult =
+  (move: typeof service.retry): ApiHandler<{ params: typeof dto.SessionId }> =>
+  async (req, res: Response<dto.StudySession>) => {
+    const student = await studentOf(req, res);
+    if (!student) {
+      return;
+    }
+    const session = await ownOngoing(student.id, req.params.id);
+    if (!session) {
+      return void sendProblem(res, 404, { type: SESSION_NOT_FOUND });
+    }
+    const result = await move(session);
+    if ('error' in result) {
+      return void sendProblem(res, 409, { type: '/problems/step-not-allowed' });
+    }
+    await respond(res, result.session);
+  };
+
+export const retry = afterResult(service.retry);
+retry.params = dto.SessionId;
+
+// Le corrigé n'est ouvert qu'après la réussite ou le 3e essai : avant, 409
+export const openAnswerKey = afterResult(service.openAnswerKey);
 openAnswerKey.params = dto.SessionId;
