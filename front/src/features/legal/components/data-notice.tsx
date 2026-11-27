@@ -1,5 +1,4 @@
-// « Tes données » : le même texte sert la fenêtre de l'inscription et, plus
-// tard, la page de confidentialité.
+// « Tes données » : le même texte sert la fenêtre de l'inscription et la page de confidentialité
 const h2 = 'mt-5 mb-1.5 font-head text-(length:--t-m) font-medium';
 const list = 'list-disc space-y-1 pl-5';
 
@@ -22,24 +21,32 @@ export function DataNotice({ titleId }: { titleId?: string }) {
       <h2 className={h2}>Qui les voit</h2>
       <ul className={list}>
         <li>Toi.</li>
-        <li>Un parent que tu as invité : tes séances, tes réponses, les corrections.</li>
-        <li>Un proche que tu as invité : tes étoiles et ta série, pas tes réponses.</li>
+        <li>
+          Un adulte en suivi complet, comme le parent que tu indiques à l’inscription : tes séances,
+          tes réponses, les corrections.
+        </li>
+        <li>
+          Un adulte en encouragement : ta semaine, ta série, tes chapitres et leurs étoiles, pas tes
+          réponses.
+        </li>
       </ul>
       <h2 className={h2}>La correction par IA</h2>
       <p>
         Les réponses rédigées sont envoyées à un service d’intelligence artificielle pour être
-        corrigées : un modèle Mistral, hébergé chez OVH. On n’envoie que la réponse et la question,
-        jamais ton nom ni ton adresse.
+        corrigées : un modèle open source, hébergé chez OVH. On n’envoie que la réponse et la
+        question, jamais ton nom ni ton adresse.
       </p>
       <h2 className={h2}>Ton parent est prévenu</h2>
       <p>
         À ton inscription, le parent que tu indiques reçoit un e-mail. Il peut confirmer son accord
         et suivre tes révisions, ou demander la suppression de ton compte.
       </p>
+      <h2 className={h2}>Où elles sont</h2>
+      <p>Chez Hetzner, en Allemagne : tes données restent dans l’Union européenne.</p>
       <h2 className={h2}>Combien de temps</h2>
       <p>
-        Tant que ton compte existe. Sans connexion pendant 6 mois, il est supprimé, après un e-mail
-        pour te prévenir.
+        Tant que ton compte existe. Sans venir sur le site pendant 6 mois, il est supprimé, après un
+        e-mail pour te prévenir.
       </p>
       <h2 className={h2}>Tes droits</h2>
       <p>

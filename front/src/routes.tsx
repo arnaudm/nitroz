@@ -31,6 +31,12 @@ const routes = createBrowserRouter([
             path: 'invitation/:token',
             lazy: () => import('@/features/invitations/pages/invitation-page'),
           },
+          {
+            path: 'mentions-legales',
+            lazy: () => import('@/features/legal/pages/legal-notice-page'),
+          },
+          { path: 'confidentialite', lazy: () => import('@/features/legal/pages/privacy-page') },
+          { path: '*', lazy: () => import('@/features/legal/pages/not-found-page') },
         ],
       },
       {

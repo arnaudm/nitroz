@@ -104,3 +104,24 @@ test.describe('suivre un élève', () => {
     await expect(page.getByText(/Une récompense de tes parents, dans 10 séances/)).toBeVisible();
   });
 });
+
+test.describe('pages légales', () => {
+  test('les mentions, « Tes données » et une page introuvable ne portent aucune violation', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Mentions légales' }).click();
+    await expect(page.getByRole('heading', { name: 'Mentions légales' })).toBeVisible();
+    await audit(page);
+
+    await page.getByRole('link', { name: 'Confidentialité' }).click();
+    await expect(page.getByRole('heading', { name: 'Tes données', level: 1 })).toBeVisible();
+    await audit(page);
+
+    await page.goto('/une-page-qui-n-existe-pas');
+    await expect(page.getByRole('heading', { name: 'Cette page n’existe pas' })).toBeVisible();
+    await audit(page);
+    await page.getByRole('link', { name: 'Retour à l’accueil' }).click();
+    await expect(page).toHaveURL(/\/$/);
+  });
+});
