@@ -36,7 +36,7 @@ export interface Today {
   reward: { label: string; sessionsLeft: number } | null;
 }
 
-const serializeSession = (s: TodaySession): Session => ({
+export const serializeSession = (s: TodaySession): Session => ({
   status: s.status,
   kind: s.kind,
   chapter: {
@@ -69,4 +69,31 @@ export const serialize = (
     week: today.streak.week.map((d) => ({ date: d.day, state: d.state, today: d.today })),
   },
   reward: today.reward,
+});
+
+export interface Subject {
+  code: string;
+  name: string;
+  started: number;
+  proposedToday: boolean;
+  // null : tout est acquis dans la matière
+  proposal: Session | null;
+  others: { code: string; title: string; stars: number }[];
+}
+
+export interface SubjectList {
+  subjects: Subject[];
+}
+
+export const serializeSubjects = (
+  subjects: Awaited<ReturnType<typeof import('./subjects.service').subjectsFor>>,
+): SubjectList => ({
+  subjects: subjects.map((s) => ({
+    code: s.code,
+    name: s.name,
+    started: s.started,
+    proposedToday: s.proposedToday,
+    proposal: s.proposal && serializeSession(s.proposal),
+    others: s.others,
+  })),
 });

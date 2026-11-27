@@ -92,6 +92,7 @@ export function TodayPage() {
                       : undefined
                   }
                   onStart={() => launch({ chapter: session.chapter.code, origin: 'suggested' })}
+                  otherSubject
                 />
               );
             }

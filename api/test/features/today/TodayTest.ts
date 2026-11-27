@@ -161,3 +161,69 @@ describe('api/today', function () {
     });
   });
 });
+
+describe('api/today/subjects', function () {
+  it('propose le premier chapitre de chaque matière à un élève qui débute', async () => {
+    const student = await createStudent();
+
+    const res = await agent.get('/api/today/subjects', { session: { userId: student.id } });
+
+    assert.strictEqual(res.statusCode, 200);
+    const maths = res.data.subjects.find((s: { code: string }) => s.code === 'maths');
+    assert.strictEqual(maths.started, 0);
+    assert.strictEqual(maths.proposedToday, true);
+    assert.strictEqual(maths.proposal.chapter.code, 'M01');
+    assert.strictEqual(maths.proposal.kind, 'new');
+    assert.ok(maths.others.every((c: { code: string }) => c.code !== 'M01'));
+    const francais = res.data.subjects.find((s: { code: string }) => s.code === 'francais');
+    assert.strictEqual(francais.proposedToday, false);
+    assert.strictEqual(francais.proposal.chapter.code, 'F01');
+  });
+
+  it('propose d’abord ce qui revient dans la matière, puis le chapitre suivant', async () => {
+    const student = await createStudent();
+    await ChapterProgress.create({
+      student_id: student.id,
+      track: TRACK,
+      chapter: 'F01',
+      stars: 1,
+      next_kind: 'worksheet2',
+      due_on: parisToday(),
+    });
+
+    const res = await agent.get('/api/today/subjects', { session: { userId: student.id } });
+
+    const francais = res.data.subjects.find((s: { code: string }) => s.code === 'francais');
+    assert.strictEqual(francais.started, 1);
+    assert.strictEqual(francais.proposal.chapter.code, 'F01');
+    assert.strictEqual(francais.proposal.kind, 'worksheet2');
+  });
+
+  it('ne propose rien dans une matière où tout est acquis', async () => {
+    const student = await createStudent();
+    const res0 = await agent.get('/api/today/subjects', { session: { userId: student.id } });
+    const emc = res0.data.subjects.find((s: { code: string }) => s.code === 'emc');
+    for (const c of [emc.proposal.chapter, ...emc.others]) {
+      await ChapterProgress.create({
+        student_id: student.id,
+        track: TRACK,
+        chapter: c.code,
+        stars: 3,
+        next_kind: null,
+      });
+    }
+
+    const res = await agent.get('/api/today/subjects', { session: { userId: student.id } });
+
+    const done = res.data.subjects.find((s: { code: string }) => s.code === 'emc');
+    assert.strictEqual(done.proposal, null);
+  });
+
+  it('répond 401 sans session et 403 à un parent', async () => {
+    const parent = await User.create({ role: 'parent', email: 'parent@example.com' });
+
+    assert.strictEqual((await agent.get('/api/today/subjects')).statusCode, 401);
+    const res = await agent.get('/api/today/subjects', { session: { userId: parent.id } });
+    assert.strictEqual(res.statusCode, 403);
+  });
+});

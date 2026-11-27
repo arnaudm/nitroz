@@ -1,3 +1,5 @@
+import { Link } from 'react-router';
+
 import { Button } from '@/components/ui/button';
 import { CheckIcon } from '@/components/ui/icons';
 import { Stars } from '@/components/ui/stars';
@@ -38,6 +40,10 @@ type CurrentSessionCardProps = {
   starting?: boolean;
   // la séance n'a pas pu être lancée
   error?: string;
+  // ce qu'affiche l'étiquette, à la place de « Séance N »
+  tag?: string;
+  // « Plutôt une autre matière ? » sous la séance du jour
+  otherSubject?: boolean;
 };
 
 export function CurrentSessionCard({
@@ -46,6 +52,8 @@ export function CurrentSessionCard({
   onStart,
   starting = false,
   error,
+  tag: label,
+  otherSubject = false,
 }: CurrentSessionCardProps) {
   const ongoing = session.status === 'ongoing';
   return (
@@ -54,7 +62,7 @@ export function CurrentSessionCard({
       className="flex flex-col rounded-(--r-l) bg-quest px-5.5 py-5 text-quest-ink"
     >
       <span className={`${tag} text-action`}>
-        Séance {number}
+        {label ?? `Séance ${number}`}
         {ongoing && ' · en cours'}
       </span>
       <span className="mt-0.5 text-xs font-bold text-quest-muted">
@@ -70,13 +78,13 @@ export function CurrentSessionCard({
           : session.program.length > 0 && `Au programme : ${session.program.join(' · ')}`}
       </p>
       <ol className="mt-3 mb-4.5 flex flex-col gap-2.5">
-        {stepsOf(session).map(([label, detail], i) => (
-          <li key={label} className="grid grid-cols-[30px_minmax(0,1fr)] items-center gap-3">
+        {stepsOf(session).map(([step, detail], i) => (
+          <li key={step} className="grid grid-cols-[30px_minmax(0,1fr)] items-center gap-3">
             <span className="grid size-7.5 place-items-center rounded-full text-xs font-bold text-quest-muted shadow-[inset_0_0_0_1.5px_#cdc8ef]">
               {i + 1}
             </span>
             <span>
-              {label}
+              {step}
               {detail && ` · ${detail}`}
             </span>
           </li>
@@ -98,6 +106,17 @@ export function CurrentSessionCard({
       </div>
       <p className="mt-3.5 text-xs text-quest-muted">
         Environ {session.minutes} min, à ton rythme.
+        {otherSubject && !ongoing && (
+          <>
+            {' '}
+            <Link
+              to="/aujourdhui/matieres"
+              className="font-bold text-quest-accent underline underline-offset-[3px]"
+            >
+              Plutôt une autre matière ?
+            </Link>
+          </>
+        )}
       </p>
     </article>
   );

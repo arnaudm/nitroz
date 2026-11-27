@@ -36,6 +36,10 @@ describe('TodayPage', () => {
     // une seule action principale
     expect(screen.getAllByRole('button', { name: /séance/ })).toHaveLength(1);
     expect(screen.getByRole('button', { name: 'Lancer la séance' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Plutôt une autre matière ?' })).toHaveAttribute(
+      'href',
+      '/aujourdhui/matieres',
+    );
     expect(screen.getByText('Séance 2 · ensuite')).toBeInTheDocument();
     expect(
       screen.getByText('Ta série commence avec ta première séance terminée.'),

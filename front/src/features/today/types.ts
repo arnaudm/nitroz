@@ -47,3 +47,14 @@ export const STEPS: Record<Step, string> = {
 };
 
 export const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : ''}`;
+
+// « Plutôt une autre matière ? » : reflète SubjectList dans api/app/features/today/today.dto.ts
+export interface Subject {
+  code: string;
+  name: string;
+  started: number;
+  proposedToday: boolean;
+  // null : tout est acquis dans la matière
+  proposal: Session | null;
+  others: { code: string; title: string; stars: number }[];
+}
