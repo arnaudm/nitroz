@@ -22,16 +22,32 @@ const md = new MarkdownIt({ html: true });
 md.use(texmath, { engine: katex, delimiters: 'dollars' });
 for (const [name, label] of Object.entries(BOXES)) {
   md.use(container, name, {
-    render(tokens: { nesting: number; info: string }[], idx: number) {
+    // chaque encadré porte son rang dans la fiche (data-box), qui le désigne : M01-c3
+    render(
+      tokens: { nesting: number; info: string }[],
+      idx: number,
+      _options: unknown,
+      env: { boxes?: number },
+    ) {
       const t = tokens[idx];
       if (t.nesting !== 1) {
         return '</div>\n';
       }
+      env.boxes = (env.boxes ?? 0) + 1;
       const custom = t.info.trim().slice(name.length).trim();
-      return `<div class="box ${name}"><div class="box-title">${md.renderInline(custom || label)}</div>\n`;
+      return `<div class="box ${name}" data-box="${env.boxes}"><div class="box-title">${md.renderInline(custom || label)}</div>\n`;
     },
   });
 }
+// ::: explication … [plus simple] … ::: : l'explication d'un encadré, en un ou deux
+// niveaux, cachée ; le site l'ouvre sous l'encadré qui la précède
+md.use(container, 'explication', {
+  render(tokens: { nesting: number }[], idx: number) {
+    return tokens[idx].nesting === 1
+      ? '<div class="explication" hidden><div class="niveau" data-niveau="1">\n'
+      : '</div></div>\n';
+  },
+});
 // ::::colonnes … [colonne] … :::: : deux colonnes
 md.use(container, 'colonnes', {
   render(tokens: { nesting: number }[], idx: number) {
@@ -72,6 +88,7 @@ export const renderFiche = (file: string, imageUrl: (name: string) => string) =>
       return `<div class="figure image" style="width:${width ?? '100%'}"><img src="${imageUrl(name)}" alt=""></div>`;
     })
     .replace(/^\[colonne\]$/gm, '</div><div>')
+    .replace(/^\[plus simple\]$/gm, '\n</div><div class="niveau" data-niveau="2">\n')
     .replace(/^\[saut\]$/gm, '<div class="saut"></div>')
     .replace(
       /^\[lignes (\d+)\]$/gm,
@@ -85,5 +102,5 @@ export const renderFiche = (file: string, imageUrl: (name: string) => string) =>
         ? '<span class="trou"></span>'
         : `<span class="trou" data-expected="${escapeAttribute(expected)}"></span>`,
     );
-  return md.render(nonBreaking(html));
+  return md.render(nonBreaking(html), {});
 };

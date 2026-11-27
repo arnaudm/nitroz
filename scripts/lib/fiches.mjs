@@ -86,6 +86,8 @@ export function parse(file, imageSrc = (p) => pathToFileURL(p).href) {
   };
   // [lignes N] : N lignes de réponse ; [cadre N] : zone de calcul de N lignes
   const body = m[2]
+    // ::: explication … ::: (« Explique-moi comme si j'avais 5 ans ») : seulement sur le site
+    .replace(/^::: explication\n[\s\S]*?\n:::$/gm, '')
     .replace(/^\[figure ([\w-]+)(?: (\S+))?\]$/gm, figure)
     .replace(/^\[image ([\w.-]+)(?: (\S+))?\]$/gm, image)
     .replace(/^\[colonne\]$/gm, '</div><div>')

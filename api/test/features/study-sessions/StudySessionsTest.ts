@@ -38,7 +38,7 @@ describe('api/study-sessions', function () {
       assert.strictEqual(res.data.kind, 'new');
       assert.strictEqual(res.data.step, 'lesson');
       assert.strictEqual(res.data.chapter.code, 'M01');
-      assert.match(res.data.lessonHtml, /<div class="box methode">/);
+      assert.match(res.data.lessonHtml, /class="box methode"/);
       assert.match(res.data.lessonHtml, /class="katex"/);
       const session = await StudySession.where({ student_id: student.id }).first();
       assert.strictEqual(session?.worksheet, 1);

@@ -1,0 +1,127 @@
+import { useLayoutEffect, useState } from 'react';
+import type { RefObject } from 'react';
+import { createPortal } from 'react-dom';
+
+// « Explique-moi comme si j'avais 5 ans » : sur chaque encadré qui a une explication
+// (bloc .explication rendu juste après lui, caché), une bulle l'ouvre sous l'encadré.
+
+const LABEL = 'Explique-moi comme si j’avais 5 ans';
+const LEVELS = ['', 'Dit autrement', 'Encore plus simple'];
+
+interface Explained {
+  id: string;
+  // où vont la bulle (dans l'encadré) et l'explication (après l'encadré)
+  button: HTMLElement;
+  panel: HTMLElement;
+  levels: string[];
+}
+
+function Bubble() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 20.5l1.4-5A8.5 8.5 0 1 1 21 11.5z" />
+      <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" />
+    </svg>
+  );
+}
+
+// Les emplacements sont créés une fois par élément : refaire l'effet (mode strict) les retrouve
+const slot = (parent: Element, className: string, where: 'prepend' | 'after') => {
+  const existing =
+    where === 'prepend'
+      ? parent.querySelector(`:scope > .${className}`)
+      : parent.nextElementSibling?.classList.contains(className)
+        ? parent.nextElementSibling
+        : null;
+  if (existing) {
+    return existing as HTMLElement;
+  }
+  const el = document.createElement(where === 'prepend' ? 'span' : 'div');
+  el.className = className;
+  if (where === 'prepend') {
+    parent.prepend(el);
+  } else {
+    parent.after(el);
+  }
+  return el;
+};
+
+export function ExplainBoxes({
+  contentRef,
+  html,
+}: {
+  contentRef: RefObject<HTMLDivElement | null>;
+  html: string;
+}) {
+  const [explained, setExplained] = useState<Explained[]>([]);
+  // le niveau ouvert de chaque explication ; absent : fermée
+  const [open, setOpen] = useState<Record<string, number>>({});
+
+  useLayoutEffect(() => {
+    const root = contentRef.current;
+    if (!root || !html) {
+      return;
+    }
+    const found: Explained[] = [];
+    root.querySelectorAll('.explication').forEach((block, i) => {
+      const box = block.previousElementSibling;
+      // pas d'explication sur « À retenir » : il résume déjà la fiche
+      if (!box?.classList.contains('box') || box.classList.contains('retenir')) {
+        return;
+      }
+      found.push({
+        id: `explication-${i + 1}`,
+        button: slot(box, 'eli-slot', 'prepend'),
+        panel: slot(block, 'eli-panel', 'after'),
+        levels: [...block.querySelectorAll(':scope > .niveau')].map((n) => n.innerHTML),
+      });
+    });
+    setExplained(found);
+  }, [contentRef, html]);
+
+  const close = (id: string) => setOpen(({ [id]: _closed, ...rest }) => rest);
+
+  return explained.map(({ id, button, panel, levels }) => {
+    const level = open[id] ?? 0;
+    return [
+      createPortal(
+        <button
+          type="button"
+          className="eli-btn"
+          aria-label={LABEL}
+          title={LABEL}
+          aria-expanded={level > 0}
+          aria-controls={id}
+          onClick={() => (level > 0 ? close(id) : setOpen({ ...open, [id]: 1 }))}
+        >
+          <Bubble />
+        </button>,
+        button,
+        `${id}-bulle`,
+      ),
+      level > 0 &&
+        createPortal(
+          <div id={id} className="eli-box" aria-live="polite">
+            <div className="qui">
+              <Bubble />
+              {LEVELS[level]}
+            </div>
+            {/* écrite à l'avance dans la fiche, comme le reste du contenu */}
+            <div dangerouslySetInnerHTML={{ __html: levels[level - 1] ?? '' }} />
+            <div className="eli-acts">
+              <button type="button" onClick={() => close(id)}>
+                J’ai compris
+              </button>
+              {levels[level] && (
+                <button type="button" onClick={() => setOpen({ ...open, [id]: level + 1 })}>
+                  Encore plus simple
+                </button>
+              )}
+            </div>
+          </div>,
+          panel,
+          `${id}-texte`,
+        ),
+    ];
+  });
+}

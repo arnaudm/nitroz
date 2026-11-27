@@ -1,9 +1,11 @@
+import { useRef } from 'react';
 import { Navigate, useParams } from 'react-router';
 
 import { PageTitle } from '@/components/layout/page-title';
 import { Button } from '@/components/ui/button';
 import { ButtonLink } from '@/components/ui/button-link';
 import { Card } from '@/components/ui/card';
+import { ExplainBoxes } from '@/components/ui/explain-boxes';
 import { Paper } from '@/components/ui/paper';
 import { TextLink } from '@/components/ui/typography';
 import { useLaunchSession } from '@/features/study-sessions/use-launch-session';
@@ -17,6 +19,7 @@ export function LessonPage() {
   const chapter = useChapter(code);
   const lesson = useLesson(code);
   const { launch, starting, failed, dialog } = useLaunchSession();
+  const contentRef = useRef<HTMLDivElement>(null);
 
   const error = chapter.error ?? lesson.error;
   if (error instanceof ApiError && [400, 404].includes(error.problem.status)) {
@@ -60,10 +63,17 @@ export function LessonPage() {
           }
           kind="Fiche de cours"
           html={lesson.data.html}
-        />
+          contentRef={contentRef}
+        >
+          <ExplainBoxes contentRef={contentRef} html={lesson.data.html} />
+        </Paper>
         <aside className="flex flex-col gap-3.5 min-[861px]:sticky min-[861px]:top-23.5">
           <Card className="flex flex-col gap-3.5 sm:px-5.5 sm:py-5">
             <h2 className="font-bold">Relis à ton rythme</h2>
+            <p className="text-muted">
+              Un encadré pas clair ? Appuie sur la bulle : on te le réexplique avec des mots
+              simples.
+            </p>
             {failed && (
               <p role="alert" className="text-xs font-bold text-redo">
                 La séance n’a pas pu être lancée. Réessaie dans un instant.

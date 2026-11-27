@@ -62,6 +62,29 @@ Elle tient sur **une page A4** : `pnpm pdf` affiche ⚠️ si elle déborde.
 - **Un encadré « À retenir » pour finir, de 3 à 5 points.** Il sert de rappel avant la feuille quand l'élève refait le chapitre : il doit se suffire à lui-même.
 - Peu de texte en dehors des encadrés : une phrase d'introduction au plus par partie.
 
+### Les explications « Explique-moi comme si j'avais 5 ans »
+
+Un encadré du cours peut avoir une explication, écrite juste après lui dans un bloc `::: explication`. Sur le site, une bulle sur l'encadré l'ouvre ; le PDF ne l'imprime pas.
+
+```markdown
+::: methode Dans quel ordre calculer ?
+…
+:::
+
+::: explication
+Un calcul, c'est comme une recette : on ne met pas le gâteau au four avant d'avoir mélangé.
+
+[plus simple]
+
+D'abord les boîtes, ensuite les ×, à la fin les +.
+:::
+```
+
+- **« Dit autrement »** : le premier niveau, avec des mots simples et un exemple de tous les jours (argent, recette, trajet).
+- **« Encore plus simple »** : après `[plus simple]`, facultatif. Une ou deux phrases à retenir.
+- Pas d'explication sur l'encadré « À retenir » : il résume déjà la fiche.
+- Le bloc suit directement son encadré, dans la même colonne s'il y en a.
+
 ## Les feuilles d'exercices
 
 Une feuille est un **formulaire à l'écran** : chaque champ à remplir est une question, corrigée automatiquement. Elle tient aussi sur **une page A4** pour l'impression.

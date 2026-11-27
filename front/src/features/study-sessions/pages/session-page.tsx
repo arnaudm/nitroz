@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Navigate } from 'react-router';
 
 import { PageTitle } from '@/components/layout/page-title';
@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { ButtonLink } from '@/components/ui/button-link';
 import { Card } from '@/components/ui/card';
 import { FicheOutline, outlineFiche } from '@/components/ui/fiche-outline';
+import { ExplainBoxes } from '@/components/ui/explain-boxes';
 import { Paper } from '@/components/ui/paper';
 import { Stepper } from '@/components/ui/stepper';
 import { STEPS } from '@/features/today/types';
@@ -31,6 +32,7 @@ function ChapterTitle({ session }: { session: StudySession }) {
 function LessonStep({ session }: { session: StudySession }) {
   const read = useMarkLessonRead();
   const lesson = session.step === 'lesson';
+  const contentRef = useRef<HTMLDivElement>(null);
   // au rappel, seulement les encadrés « À retenir » ; la fiche entière se déplie dessous
   const shown = lesson ? session.lessonHtml : (session.reminderHtml ?? session.lessonHtml);
   const fiche = useMemo(() => outlineFiche(shown ?? ''), [shown]);
@@ -51,7 +53,10 @@ function LessonStep({ session }: { session: StudySession }) {
           title={<ChapterTitle session={session} />}
           kind={lesson ? 'Fiche de cours' : 'Rappel : à retenir'}
           html={fiche.html}
-        />
+          contentRef={contentRef}
+        >
+          <ExplainBoxes contentRef={contentRef} html={fiche.html} />
+        </Paper>
         {!lesson && session.lessonHtml && (
           <details className="rounded-(--r-l) border border-line bg-card">
             <summary className="flex min-h-(--hit) cursor-pointer items-center px-5.5 py-3.5 font-bold">
@@ -74,7 +79,7 @@ function LessonStep({ session }: { session: StudySession }) {
           <h2 className="font-bold">{lesson ? 'Lis la fiche de cours' : 'Avant la feuille'}</h2>
           <p className="text-muted">
             {lesson
-              ? 'Les encadrés « À retenir » sont l’essentiel.'
+              ? 'Les encadrés « À retenir » sont l’essentiel. Un encadré pas clair ? Appuie sur la bulle : on te le réexplique avec des mots simples.'
               : 'Relis ces encadrés, puis fais la feuille sans regarder le cours.'}
           </p>
           {read.isError && (

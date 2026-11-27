@@ -4,7 +4,35 @@ import { expect, test } from '@playwright/test';
 import { createStudent } from './fixtures/accounts';
 import { TodayPage } from './pages/today.page';
 
+const LABEL = 'Explique-moi comme si j’avais 5 ans';
+
 test.describe('explications et autre matière', () => {
+  test('réexplique un encadré de la fiche, avec des mots simples', async ({ page }) => {
+    const { token } = await createStudent({ onboarded: true });
+    const today = new TodayPage(page);
+    await today.loginWith(token);
+    await today.start.click();
+
+    const bubbles = page.getByRole('button', { name: LABEL });
+    await expect(bubbles).toHaveCount(5);
+    await bubbles.first().click();
+
+    await expect(page.getByText('Dit autrement')).toBeVisible();
+    await expect(page.getByText(/c'est comme une recette/).filter({ visible: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Encore plus simple' }).click();
+    await expect(
+      page.getByText(/d'abord les boîtes, ensuite les ×/).filter({ visible: true }),
+    ).toBeVisible();
+
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    expect(results.violations).toEqual([]);
+
+    await page.getByRole('button', { name: 'J’ai compris' }).click();
+    await expect(page.getByText('Dit autrement')).toBeHidden();
+  });
+
   test('choisit une autre matière que celle proposée et la lance', async ({ page }) => {
     const { token } = await createStudent({ onboarded: true });
     const today = new TodayPage(page);

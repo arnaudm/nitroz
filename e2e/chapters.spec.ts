@@ -51,6 +51,9 @@ test.describe('mes chapitres', () => {
 
     await page.getByRole('link', { name: 'Relire le cours' }).click();
     await expect(page.getByRole('heading', { name: '1. Les priorités opératoires' })).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: 'Explique-moi comme si j’avais 5 ans' }),
+    ).toHaveCount(5);
     await audit(page);
 
     await page.getByRole('button', { name: 'Travailler ce chapitre' }).click();
