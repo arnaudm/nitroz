@@ -4,6 +4,8 @@ import assert from 'assert';
 import Answer from '../../../app/models/Answer';
 import Attempt from '../../../app/models/Attempt';
 import ChapterProgress from '../../../app/models/ChapterProgress';
+import Follower from '../../../app/models/Follower';
+import Reward from '../../../app/models/Reward';
 import StudySession from '../../../app/models/StudySession';
 import User from '../../../app/models/User';
 import { aiClient } from '../../../app/shared/ai';
@@ -573,6 +575,7 @@ describe('api/study-sessions, le corrigé et le bilan', function () {
       week: { done: 1, planned: 0 },
       streakDays: 0,
       sessionsToday: 1,
+      rewards: [],
     });
     const progress = await ChapterProgress.where({
       student_id: student.id,
@@ -592,6 +595,34 @@ describe('api/study-sessions, le corrigé et le bilan', function () {
       session: { userId: student.id },
     });
     assert.strictEqual(current.statusCode, 404);
+  });
+
+  it('atteint la récompense des parents au bilan de la séance, une seule fois', async () => {
+    const { student, session } = await atWorksheet();
+    const parent = await User.create({ role: 'follower', email: 'parent@example.com' });
+    await Follower.create({
+      student_id: student.id,
+      user_id: parent.id,
+      email: parent.email,
+      access: 'full',
+      status: 'accepted',
+    });
+    await Reward.create({
+      student_id: student.id,
+      label: 'Choisir le film du soir',
+      at_session: 1,
+    });
+    await Reward.create({ student_id: student.id, label: 'Une sortie', at_session: 2 });
+    await fillWorksheet(student.id, session, M01_F1);
+    await submit(student.id, session.id);
+    await post(student.id, session.id, 'answer-key');
+
+    const res = await post(student.id, session.id, 'finish');
+
+    assert.deepStrictEqual(res.data.summary.rewards, ['Choisir le film du soir']);
+    const reached = await Reward.where({ label: 'Choisir le film du soir' }).first();
+    assert.strictEqual(reached?.reached_session_id, session.id);
+    assert.strictEqual((await Reward.where({ label: 'Une sortie' }).first())?.reached_at, null);
   });
 
   it('après trois essais manqués : pas d’étoile, la feuille revient le lendemain', async () => {

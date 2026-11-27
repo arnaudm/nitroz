@@ -82,6 +82,7 @@ export interface StudySession {
     week: { done: number; planned: number };
     streakDays: number;
     sessionsToday: number;
+    rewards: string[];
   } | null;
 }
 

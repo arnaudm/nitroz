@@ -4,6 +4,7 @@ import Answer from '../../models/Answer';
 import type { AnswerValue } from '../../models/Answer';
 import Attempt from '../../models/Attempt';
 import ChapterProgress from '../../models/ChapterProgress';
+import Reward from '../../models/Reward';
 import StudySession from '../../models/StudySession';
 import type {
   StudySessionKind,
@@ -23,6 +24,7 @@ import type { Question } from '../tracks/worksheet';
 import { streak, weekProgress, WORKSHEET_OF } from '../today/today.rules';
 import { outcomeOf } from './progress.rules';
 import { gradeWithAi } from './ai-grading';
+import { reachRewards } from '../rewards/rewards.service';
 import { AI_GRADED, MAX_ATTEMPTS, gradeAnswer, hintOf, scoreOf } from './grading';
 
 // La première étape : le cours pour un nouveau chapitre, l'encadré « À retenir »
@@ -398,13 +400,13 @@ export const finish = async (session: Instance<StudySessionRow>): Promise<Finish
       started_at: session.started_at,
     });
   }
-  return {
-    session: await session.update({
-      step: 'summary',
-      finished_at: new Date(),
-      day: parisToday(),
-    }),
-  };
+  const finished = await session.update({
+    step: 'summary',
+    finished_at: new Date(),
+    day: parisToday(),
+  });
+  await reachRewards(finished);
+  return { session: finished };
 };
 
 // Le bilan : l'étoile, la semaine, la série, la prochaine étape, la suite de la journée
@@ -412,9 +414,10 @@ export const summaryOf = async (session: StudySessionRow) => {
   const attempt = await currentAttempt(session);
   const outcome = outcomeOf(session.kind, attempt.passed);
   const today = parisTodayYmd();
-  const [schedules, finished] = await Promise.all([
+  const [schedules, finished, rewards] = await Promise.all([
     StudySchedule.where({ student_id: session.student_id }).list(),
     StudySession.where({ student_id: session.student_id }).list(),
+    Reward.where({ reached_session_id: session.id }).list(),
   ]);
   const schedule = schedules.map((s) => ({ since: toYmd(s.since), days: s.days }));
   const days = finished.filter((s) => s.finished_at && s.day).map((s) => toYmd(s.day!));
@@ -428,5 +431,7 @@ export const summaryOf = async (session: StudySessionRow) => {
     week: weekProgress(today, schedule, days),
     streakDays: streak(today, schedule, days).days,
     sessionsToday: days.filter((d) => d === today).length,
+    // les récompenses des parents que cette séance a atteintes
+    rewards: rewards.map((r) => r.label),
   };
 };

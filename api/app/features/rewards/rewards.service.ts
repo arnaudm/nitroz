@@ -1,5 +1,6 @@
 import Reward from '../../models/Reward';
 import StudySession from '../../models/StudySession';
+import type { StudySessionRow } from '../../models/StudySession';
 import type { UserRow } from '../../models/User';
 import { followedStudents } from '../family/family.service';
 
@@ -34,3 +35,20 @@ export const create = async (
     at_session: (await sessionsDone(studentId)) + input.sessions,
     created_by: adult.id,
   });
+
+// Au bilan : les récompenses que cette séance atteint, une seule fois chacune
+export const reachRewards = async (session: StudySessionRow) => {
+  const done = await sessionsDone(session.student_id);
+  const reached = await Reward.where('student_id = ? AND reached_at IS NULL AND at_session <= ?', [
+    session.student_id,
+    done,
+  ]).list();
+  if (reached.length === 0) {
+    return [];
+  }
+  const now = new Date();
+  for (const reward of reached) {
+    await reward.update({ reached_at: now, reached_session_id: session.id });
+  }
+  return reached;
+};

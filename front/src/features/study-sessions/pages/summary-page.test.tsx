@@ -19,6 +19,7 @@ const aSummary = (overrides: Partial<Summary> = {}): Summary => ({
   week: { done: 1, planned: 10 },
   streakDays: 1,
   sessionsToday: 1,
+  rewards: [],
   ...overrides,
 });
 
@@ -83,6 +84,22 @@ describe('SummaryPage', () => {
     expect(await screen.findByRole('heading', { name: 'Séance terminée' })).toBeInTheDocument();
     expect(screen.getByText(/60 % en 3 essais\. La feuille reviendra bientôt/)).toBeInTheDocument();
     expect(screen.getByText(/demain/)).toBeInTheDocument();
+  });
+
+  it('annonce en or la récompense des parents atteinte', async () => {
+    renderSummary(finished(aSummary({ rewards: ['Choisir le film du soir'] })));
+
+    expect(
+      await screen.findByText('Récompense de tes parents : Choisir le film du soir.'),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Ils sont prévenus/)).toBeInTheDocument();
+  });
+
+  it('n’affiche rien sans récompense atteinte', async () => {
+    renderSummary(finished(aSummary()));
+
+    await screen.findByText(/Ta série/);
+    expect(screen.queryByText(/Récompense de tes parents/)).not.toBeInTheDocument();
   });
 
   it('après la 2e séance du jour, propose de s’arrêter là', async () => {

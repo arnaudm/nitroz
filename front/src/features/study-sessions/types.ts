@@ -25,6 +25,8 @@ export interface Summary {
   star: number | null;
   next: { kind: Kind; inDays: number } | null;
   week: { done: number; planned: number };
+  // les récompenses des parents que cette séance a atteintes
+  rewards: string[];
   streakDays: number;
   sessionsToday: number;
 }

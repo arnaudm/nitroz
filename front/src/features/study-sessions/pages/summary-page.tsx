@@ -1,6 +1,7 @@
 import { Navigate, useParams } from 'react-router';
 
 import { PageTitle } from '@/components/layout/page-title';
+import { GiftIcon } from '@/components/ui/icons';
 import { ButtonLink } from '@/components/ui/button-link';
 import { Stars } from '@/components/ui/stars';
 import { Stepper } from '@/components/ui/stepper';
@@ -92,6 +93,18 @@ export function SummaryPage() {
             ? BRAVO[summary.star]
             : 'La feuille reviendra bientôt, après un rappel du cours. L’étoile t’attend.'}
         </p>
+
+        {summary.rewards.map((label) => (
+          <p
+            key={label}
+            className="flex w-full items-center gap-2.5 rounded-m bg-fill-1 px-4.5 py-3.5 text-left shadow-[inset_0_0_0_1.5px_var(--gold)]"
+          >
+            <GiftIcon className="size-6 flex-none text-gold" />
+            <span>
+              <b className="text-gold">Récompense de tes parents : {label}.</b> Ils sont prévenus.
+            </span>
+          </p>
+        ))}
 
         <div className="w-full text-left">
           <WeekBar done={summary.week.done} planned={summary.week.planned} />
