@@ -111,3 +111,81 @@ body {
     opacity: 1;
   }
 }
+
+/* Accueil : un mot ou une lettre qui monte (AnimatedText) */
+@keyframes rise {
+  from {
+    transform: translateY(0.45em);
+    opacity: 0;
+  }
+}
+
+/* Accueil : une étoile éteinte qui s'allume */
+@keyframes light {
+  from {
+    fill: var(--star-off);
+    filter: none;
+    transform: scale(0.75);
+  }
+  55% {
+    fill: var(--gold);
+    transform: scale(1.18) rotate(8deg);
+  }
+}
+
+/* Accueil : un point de chapitre qui apparaît */
+@keyframes dot {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+
+@keyframes shine {
+  to {
+    transform: translateX(110%);
+  }
+}
+
+/* Un reflet traverse le bouton une fois ; --shine-delay le décale */
+@utility shine {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.35) 50%,
+      transparent 70%
+    );
+    transform: translateX(-110%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &::after {
+      animation: shine 0.9s ease-in-out var(--shine-delay, 0s) both;
+    }
+  }
+}
+
+/* Les animations d'une section Reveal attendent qu'elle entre à l'écran */
+[data-reveal]:not([data-inview]) *,
+[data-reveal]:not([data-inview]) *::after {
+  animation-play-state: paused;
+}
+
+/* Accueil : le pointillé qui relie deux étoiles se trace, en ligne puis en colonne sur téléphone */
+@keyframes draw-x {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes draw-y {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+}

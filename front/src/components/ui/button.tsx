@@ -20,7 +20,7 @@ const variants: Record<ButtonVariant, string> = {
 
 const sizes: Record<ButtonSize, string> = {
   normal: '',
-  big: 'min-h-14.5 px-8.5 py-3 text-(length:--t-m)',
+  big: 'min-h-14.5 px-8.5 py-3 text-(length:--t-m) max-sm:w-full',
 };
 
 export const buttonClass = (variant: ButtonVariant, size: ButtonSize = 'normal') =>

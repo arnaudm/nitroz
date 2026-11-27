@@ -65,3 +65,46 @@ export function GiftIcon({ className }: IconProps) {
     </StrokeIcon>
   );
 }
+
+export function TargetIcon({ className }: IconProps) {
+  return (
+    <StrokeIcon className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="12" r="1" />
+    </StrokeIcon>
+  );
+}
+
+export function ShortTextIcon({ className }: IconProps) {
+  return (
+    <StrokeIcon className={className}>
+      <path d="M5 7h14M5 12h10M5 17h6" />
+    </StrokeIcon>
+  );
+}
+
+export function StairsIcon({ className }: IconProps) {
+  return (
+    <StrokeIcon className={className}>
+      <path d="M3 20h5v-5h5v-5h5V5h3" />
+    </StrokeIcon>
+  );
+}
+
+export function NoClockIcon({ className }: IconProps) {
+  return (
+    <StrokeIcon className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2M4.5 4.5l15 15" />
+    </StrokeIcon>
+  );
+}
+
+export function TrendIcon({ className }: IconProps) {
+  return (
+    <StrokeIcon className={className}>
+      <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />
+    </StrokeIcon>
+  );
+}

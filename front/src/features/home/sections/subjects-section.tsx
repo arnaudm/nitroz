@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/ui/reveal';
 import { Lead, SectionTitle } from '@/components/ui/typography';
 import { useOpenTracks } from '@/features/tracks/api';
 import { chapterCount } from '@/features/tracks/types';
@@ -11,7 +12,7 @@ export function SubjectsSection() {
   const track = data?.tracks[0];
 
   return (
-    <section className="flex max-w-230 flex-col gap-5.5">
+    <Reveal className="flex flex-col gap-5.5">
       <SectionTitle>Toutes les matières</SectionTitle>
       {isPending && <p className="text-muted">Chargement des matières…</p>}
       {isError && (
@@ -29,6 +30,6 @@ export function SubjectsSection() {
           <SubjectsList subjects={track.subjects} />
         </>
       )}
-    </section>
+    </Reveal>
   );
 }

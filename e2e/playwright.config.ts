@@ -19,6 +19,8 @@ export default defineConfig({
     baseURL: BASE_URL,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
+    // Sans animation : axe mesure les contrastes sur l'état final, pas sur un texte à demi transparent
+    reducedMotion: 'reduce',
     // De vraies barres de défilement, qui prennent de la place : sans elles,
     // un débordement horizontal qu'elles provoqueraient passe inaperçu
     launchOptions: {

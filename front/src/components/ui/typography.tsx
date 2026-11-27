@@ -52,22 +52,6 @@ export function TextLink({ className = '', ...props }: LinkProps) {
   );
 }
 
-// Liste à puces carrées violettes, en texte de titre
-export function BulletList({ items }: { items: string[] }) {
-  return (
-    <ul className="flex flex-col gap-3.5">
-      {items.map((item) => (
-        <li
-          key={item}
-          className="flex items-baseline gap-3.5 font-head text-(length:--t-m) leading-[1.3] font-medium before:size-2.5 before:flex-none before:-translate-y-0.5 before:rounded-[3px] before:bg-accent before:content-['']"
-        >
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 // Questions et réponses repliables
 export function Faq({ items }: { items: [question: string, answer: string][] }) {
   return (

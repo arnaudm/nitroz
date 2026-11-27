@@ -3,7 +3,8 @@ import { Link, Outlet, ScrollRestoration } from 'react-router';
 
 import { LogoMark } from '@/components/ui/icons';
 
-const wrap = 'mx-auto w-full max-w-270 px-4';
+// une colonne centrée, la même pour l'en-tête, le contenu et le pied de page ; chaque page borne ses textes
+const wrap = 'mx-auto w-full max-w-360 px-4 sm:px-6 lg:px-10';
 
 function Brand() {
   return (
@@ -35,7 +36,9 @@ export function SiteShell({ brandTo, nav, actions, footer = true }: SiteShellPro
   return (
     <>
       <header className="sticky top-0 z-10 border-b border-line bg-night/90 backdrop-blur-md">
-        <div className={`${wrap} flex h-17.5 items-center gap-4 sm:gap-7`}>
+        <div
+          className={`${wrap} flex min-h-17.5 flex-wrap items-center gap-3 py-3 sm:flex-nowrap sm:gap-7 sm:py-0`}
+        >
           {brandTo ? (
             <Link to={brandTo} className={brandClass}>
               <Brand />
@@ -51,7 +54,7 @@ export function SiteShell({ brandTo, nav, actions, footer = true }: SiteShellPro
         </div>
       </header>
 
-      <main className={`${wrap} pt-9 pb-20`}>
+      <main className={`${wrap} pt-6 pb-20 sm:pt-9`}>
         <Outlet />
       </main>
       {/* une nouvelle page s'ouvre en haut ; un retour arrière retrouve sa position */}

@@ -30,6 +30,33 @@ describe('HomePage', () => {
     ).toBeInTheDocument();
   });
 
+  it('montre un exercice corrigé, présenté comme un exemple', () => {
+    renderWithProviders(<HomePage />);
+
+    const example = screen.getByRole('figure');
+    expect(example).toHaveTextContent('Exemple d’exercice');
+    expect(example).toHaveTextContent('Développe 3(x + 2)');
+    expect(example).toHaveTextContent('Juste !');
+  });
+
+  it('donne les raisons en tuiles et les trois étoiles sur une frise', () => {
+    renderWithProviders(<HomePage />);
+
+    expect(screen.getByText('Pas de chrono')).toBeInTheDocument();
+    expect(screen.getByText('Corrigé tout de suite')).toBeInTheDocument();
+    for (const when of ['Jour 1', '2 jours après', '1 semaine après']) {
+      expect(screen.getByText(when)).toBeInTheDocument();
+    }
+  });
+
+  it('présente la récompense et le suivi des parents comme des exemples', () => {
+    renderWithProviders(<HomePage />);
+
+    expect(screen.getByRole('heading', { name: 'Tes parents t’encouragent' })).toBeInTheDocument();
+    expect(screen.getByText('Exemple')).toBeInTheDocument();
+    expect(screen.getByText('Ce que voient tes parents')).toBeInTheDocument();
+  });
+
   it('ne montre pas le nombre de chapitres en accroche', () => {
     renderWithProviders(<HomePage />);
 
