@@ -29,12 +29,12 @@
     "concurrently": "^10.0.6",
     "husky": "^9.1.7",
     "katex": "^0.16.47",
-    "lint-staged": "^17.6.0",
+    "lint-staged": "^17.6.2",
     "markdown-it": "^14.3.3",
     "markdown-it-container": "^4.0.0",
     "markdown-it-texmath": "^1.0.0",
     "oxfmt": "^0.76.0",
-    "oxlint": "^1.91.0"
+    "oxlint": "^1.95.0"
   },
   "engines": {
     "node": ">=24"
