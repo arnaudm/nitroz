@@ -109,7 +109,7 @@ describe('api/chapters', function () {
     });
 
     it('répond 401 sans session et 403 à un parent', async () => {
-      const parent = await User.create({ role: 'parent', email: 'parent@example.com' });
+      const parent = await User.create({ role: 'follower', email: 'parent@example.com' });
 
       assert.strictEqual((await agent.get('/api/chapters')).statusCode, 401);
       const res = await agent.get('/api/chapters', { session: { userId: parent.id } });

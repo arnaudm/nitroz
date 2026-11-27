@@ -106,12 +106,12 @@ describe('models', function () {
 
   it('efface tout ce qui concerne un élève supprimé, et garde ses récompenses sans parent', async () => {
     const student = await createStudent();
-    const parent = await User.create({ role: 'parent', email: 'parent@example.com' });
+    const parent = await User.create({ role: 'follower', email: 'parent@example.com' });
     await Follower.create({
       student_id: student.id,
       user_id: parent.id,
       email: parent.email,
-      invited_as: 'parent',
+      access: 'full',
       consent: true,
       invited_by: student.id,
     });

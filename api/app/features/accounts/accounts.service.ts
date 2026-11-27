@@ -12,7 +12,7 @@ import { appUrl, sendMail } from '../../shared/mail';
 import { randomCode, randomToken, sameHash, sha256 } from '../../shared/tokens';
 
 const LOGIN_LINK_TTL = 15 * 60 * 1000;
-const INVITATION_TTL = 7 * 24 * 60 * 60 * 1000;
+export const INVITATION_TTL = 7 * 24 * 60 * 60 * 1000;
 const EMAIL_CHANGE_TTL = 24 * 60 * 60 * 1000;
 export const MAX_CODE_ATTEMPTS = 5;
 
@@ -31,8 +31,17 @@ export const sendLoginLink = async (user: UserRow) => {
   await sendMail({
     template: 'login-link',
     to: user.email,
-    subject: `Ton lien pour te connecter à Nitroz : ${code}`,
-    data: { firstName: user.first_name, link: appUrl(`/connexion/lien/${token}`), code },
+    subject:
+      user.role === 'follower'
+        ? `Votre lien pour vous connecter à Nitroz : ${code}`
+        : `Ton lien pour te connecter à Nitroz : ${code}`,
+    // on tutoie l'élève, on vouvoie les adultes
+    data: {
+      firstName: user.first_name,
+      formal: user.role === 'follower',
+      link: appUrl(`/connexion/lien/${token}`),
+      code,
+    },
   });
 };
 
@@ -73,23 +82,29 @@ export const signUpStudent = async (input: {
   await Follower.create({
     student_id: student.id,
     email: input.parentEmail,
-    invited_as: 'parent',
+    access: 'full',
     consent: true,
     status: 'invited',
     invited_by: student.id,
     token_hash: sha256(token),
     expires_at: new Date(Date.now() + INVITATION_TTL),
   });
-  await sendMail({
-    template: 'parent-notice',
-    to: input.parentEmail,
-    subject: `${input.firstName} a créé son compte pour réviser sa 3ème`,
-    data: { firstName: input.firstName, link: appUrl(`/invitation/${token}`) },
-  });
+  await sendParentNotice(input.parentEmail, input.firstName, token, false);
 
   await sendLoginLink(student);
   return { ok: true };
 };
+
+// Le parent prévenu, et ses relances : chaque mail porte un nouveau lien, valable 7 jours
+export const sendParentNotice = (to: string, firstName: string, token: string, reminder: boolean) =>
+  sendMail({
+    template: 'parent-notice',
+    to,
+    subject: reminder
+      ? `Rappel : ${firstName} révise sa 3ème sur Nitroz`
+      : `${firstName} a créé son compte pour réviser sa 3ème`,
+    data: { firstName, reminder, link: appUrl(`/invitation/${token}`) },
+  });
 
 export type LoginResult =
   | { user: UserRow }
@@ -210,12 +225,12 @@ export const requestEmailChange = async (
     template: 'email-change',
     to: email,
     subject:
-      user.role === 'student'
-        ? 'Confirme ta nouvelle adresse sur Nitroz'
-        : 'Confirmez votre nouvelle adresse sur Nitroz',
+      user.role === 'follower'
+        ? 'Confirmez votre nouvelle adresse sur Nitroz'
+        : 'Confirme ta nouvelle adresse sur Nitroz',
     data: {
       firstName: user.first_name,
-      formal: user.role !== 'student',
+      formal: user.role === 'follower',
       link: appUrl(`/compte/adresse/${token}`),
     },
   });

@@ -1,5 +1,6 @@
 // Reflète api/app/features/accounts/accounts.dto.ts
-export type Role = 'student' | 'parent' | 'relative';
+// Un élève, ou un adulte qui suit des élèves
+export type Role = 'student' | 'follower';
 
 export interface Me {
   id: number;
@@ -47,11 +48,8 @@ export interface Onboarding {
 
 // L'espace où arrive un compte qui vient de se connecter
 export const homeOf = (me: Me) => {
-  if (me.role === 'parent') {
+  if (me.role === 'follower') {
     return '/famille';
-  }
-  if (me.role === 'relative') {
-    return '/suivi';
   }
   return me.onboarded ? '/aujourdhui' : '/bienvenue';
 };

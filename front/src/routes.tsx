@@ -27,6 +27,10 @@ const routes = createBrowserRouter([
             path: 'compte/adresse/:token',
             lazy: () => import('@/features/accounts/pages/email-confirm-page'),
           },
+          {
+            path: 'invitation/:token',
+            lazy: () => import('@/features/invitations/pages/invitation-page'),
+          },
         ],
       },
       {

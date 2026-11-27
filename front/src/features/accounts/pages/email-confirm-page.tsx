@@ -47,13 +47,13 @@ export function EmailConfirmPage() {
     return (
       <Message
         title={
-          confirm.data.role !== 'student'
+          confirm.data.role === 'follower'
             ? 'C’est fait, votre adresse a changé'
             : 'C’est fait, ton adresse a changé'
         }
       >
         <p className="text-muted">
-          {confirm.data.role !== 'student' ? 'Vos' : 'Tes'} prochains liens de connexion arriveront
+          {confirm.data.role === 'follower' ? 'Vos' : 'Tes'} prochains liens de connexion arriveront
           à <b className="text-ink">{confirm.data.email}</b>.
         </p>
         <ButtonLink to={homeOf(confirm.data)}>Continuer</ButtonLink>

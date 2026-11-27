@@ -71,7 +71,7 @@ describe('api/confusions', function () {
   });
 
   it('répond 401 sans session et 403 à un parent', async () => {
-    const parent = await User.create({ role: 'parent', email: 'parent@example.com' });
+    const parent = await User.create({ role: 'follower', email: 'parent@example.com' });
 
     assert.strictEqual((await agent.post('/api/confusions', { body: {} })).statusCode, 401);
     const res = await report(parent.id, { chapter: 'M01', box: 1, level: 1 });

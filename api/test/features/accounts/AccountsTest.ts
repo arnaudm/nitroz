@@ -71,7 +71,7 @@ describe('api/accounts', function () {
 
       const follower = await Follower.where({ student_id: student.id }).first();
       assert.strictEqual(follower?.email, 'parent@example.com');
-      assert.strictEqual(follower?.invited_as, 'parent');
+      assert.strictEqual(follower?.access, 'full');
       assert.strictEqual(follower?.consent, true);
       assert.strictEqual(follower?.status, 'invited');
 
@@ -131,7 +131,7 @@ describe('api/accounts', function () {
     });
 
     it('refuse l’adresse d’un compte parent pour un élève : une personne, un rôle', async () => {
-      await User.create({ role: 'parent', email: 'leo@example.com' });
+      await User.create({ role: 'follower', email: 'leo@example.com' });
 
       const res = await signUp();
 
@@ -162,6 +162,17 @@ describe('api/accounts', function () {
 
       assert.strictEqual(res.statusCode, 204);
       assert.strictEqual(lastLoginMail().to, 'leo@example.com');
+      assert.strictEqual(outbox.at(-1)?.data.formal, false);
+    });
+
+    it('vouvoie un adulte', async () => {
+      await User.create({ role: 'follower', email: 'parent@example.com' });
+
+      await agent.post('/api/accounts/login-links', { body: { email: 'parent@example.com' } });
+
+      const mail = outbox.at(-1);
+      assert.strictEqual(mail?.data.formal, true);
+      assert.match(String(mail?.subject), /^Votre lien pour vous connecter/);
     });
 
     it('répond pareil pour une adresse inconnue, sans rien envoyer', async () => {
@@ -352,7 +363,7 @@ describe('api/accounts', function () {
     });
 
     it('répond 403 à un parent', async () => {
-      const parent = await User.create({ role: 'parent', email: 'parent@example.com' });
+      const parent = await User.create({ role: 'follower', email: 'parent@example.com' });
 
       const res = await agent.post('/api/accounts/onboarding', {
         session: { userId: parent.id },
@@ -398,6 +409,7 @@ describe('api/accounts', function () {
       assert.strictEqual(res.statusCode, 401);
     });
   });
+
   describe('GET /api/accounts/settings', function () {
     it('donne le prénom, l’avatar, les jours en vigueur et les préférences', async () => {
       const student = await createStudent();
@@ -420,7 +432,7 @@ describe('api/accounts', function () {
     });
 
     it('répond 403 à un parent', async () => {
-      const parent = await User.create({ role: 'parent', email: 'parent@example.com' });
+      const parent = await User.create({ role: 'follower', email: 'parent@example.com' });
 
       const res = await agent.get('/api/accounts/settings', { session: { userId: parent.id } });
 
@@ -536,7 +548,7 @@ describe('api/accounts', function () {
 
     it('refuse l’adresse d’un autre compte', async () => {
       const student = await createStudent();
-      await User.create({ role: 'parent', email: 'parent@example.com' });
+      await User.create({ role: 'follower', email: 'parent@example.com' });
 
       const res = await agent.post('/api/accounts/email', {
         session: { userId: student.id },
@@ -558,12 +570,12 @@ describe('api/accounts', function () {
   describe('POST /api/accounts/email/confirm', function () {
     it('change l’adresse, y compris dans les suivis, et connecte', async () => {
       const student = await createStudent();
-      const parent = await User.create({ role: 'parent', email: 'parent@example.com' });
+      const parent = await User.create({ role: 'follower', email: 'parent@example.com' });
       await Follower.create({
         student_id: student.id,
         user_id: parent.id,
         email: 'parent@example.com',
-        invited_as: 'parent',
+        access: 'full',
         status: 'accepted',
       });
       const token = await requestChange(parent.id, 'papa@example.com');
@@ -601,7 +613,7 @@ describe('api/accounts', function () {
     it('refuse si l’adresse a été prise entre-temps', async () => {
       const student = await createStudent();
       const token = await requestChange(student.id);
-      await User.create({ role: 'parent', email: 'nouveau@example.com' });
+      await User.create({ role: 'follower', email: 'nouveau@example.com' });
 
       const res = await agent.post('/api/accounts/email/confirm', { body: { token } });
 
@@ -638,7 +650,7 @@ describe('api/accounts', function () {
       await Follower.create({
         student_id: student.id,
         email: 'mamie@example.com',
-        invited_as: 'relative',
+        access: 'encouragement',
         status: 'accepted',
       });
       await StudySchedule.create({ student_id: student.id, days: ['mon'], since: new Date() });
@@ -659,7 +671,7 @@ describe('api/accounts', function () {
       await Follower.create({
         student_id: student.id,
         email: 'parent@example.com',
-        invited_as: 'parent',
+        access: 'full',
       });
       await Reward.create({ student_id: student.id, label: 'Un film', at_session: 5 });
 
@@ -681,12 +693,12 @@ describe('api/accounts', function () {
 
     it('un parent qui part ne suit plus personne ; l’élève garde tout', async () => {
       const student = await createStudent();
-      const parent = await User.create({ role: 'parent', email: 'parent@example.com' });
+      const parent = await User.create({ role: 'follower', email: 'parent@example.com' });
       await Follower.create({
         student_id: student.id,
         user_id: parent.id,
         email: 'parent@example.com',
-        invited_as: 'parent',
+        access: 'full',
         status: 'accepted',
       });
 

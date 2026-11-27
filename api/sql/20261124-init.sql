@@ -6,7 +6,9 @@
 
 CREATE TABLE `users` (
   `id`                 INT           NOT NULL AUTO_INCREMENT,
-  `role`               ENUM('student', 'parent', 'relative') NOT NULL,
+  -- un adulte qui suit un élève est `follower` ; ce qu'il voit dépend de son
+  -- niveau d'accès pour chaque élève (followers.access)
+  `role`               ENUM('student', 'follower') NOT NULL,
   `email`              VARCHAR(255)  NOT NULL,
   `first_name`         VARCHAR(80)   NULL,
   `created_at`         DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -67,8 +69,10 @@ CREATE TABLE `followers` (
   `student_id`   INT           NOT NULL,
   `user_id`      INT           NULL,
   `email`        VARCHAR(255)  NOT NULL,
-  `invited_as`   ENUM('parent', 'relative') NOT NULL,
+  `access`       ENUM('full', 'encouragement') NOT NULL DEFAULT 'full',
   `consent`      TINYINT(1)    NOT NULL DEFAULT 0,
+  -- relances du parent prévenu à l'inscription
+  `reminders`    TINYINT       NOT NULL DEFAULT 0,
   `status`       ENUM('invited', 'accepted', 'removed') NOT NULL DEFAULT 'invited',
   `invited_by`   INT           NULL,
   `token_hash`   CHAR(64)      NULL,

@@ -12,7 +12,7 @@ export function AccountLayout() {
   if (!me) {
     return null;
   }
-  if (me.role !== 'student') {
+  if (me.role === 'follower') {
     return <SiteShell />;
   }
   if (!me.onboarded) {

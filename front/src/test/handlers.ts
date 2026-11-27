@@ -1,6 +1,7 @@
 import { http, HttpResponse } from 'msw';
 
 import type { Me, Settings } from '@/features/accounts/types';
+import type { Invitation } from '@/features/invitations/types';
 import type { Today } from '@/features/today/types';
 import type { Track } from '@/features/tracks/types';
 
@@ -38,13 +39,21 @@ export const aStudent = (overrides: Partial<Me> = {}): Me => ({
 });
 
 export const aParent = (overrides: Partial<Me> = {}): Me =>
-  aStudent({ id: 2, role: 'parent', email: 'parent@example.com', firstName: null, ...overrides });
+  aStudent({ id: 2, role: 'follower', email: 'parent@example.com', firstName: null, ...overrides });
 
 export const someSettings = (overrides: Partial<Settings> = {}): Settings => ({
   firstName: 'Léo',
   avatar: 'fox',
   days: ['mon', 'tue', 'wed', 'thu', 'fri'],
   reducedMotion: false,
+  ...overrides,
+});
+
+export const anInvitation = (overrides: Partial<Invitation> = {}): Invitation => ({
+  student: { firstName: 'Léo', avatar: 'fox' },
+  access: 'full',
+  consent: true,
+  byStudent: true,
   ...overrides,
 });
 
@@ -135,4 +144,7 @@ export const handlers = [
   ),
   http.post('/api/accounts/logout', () => new HttpResponse(null, { status: 204 })),
   http.delete('/api/accounts/me', () => new HttpResponse(null, { status: 204 })),
+  http.get('/api/invitations/:token', () => HttpResponse.json(anInvitation())),
+  http.post('/api/invitations/:token/accept', () => HttpResponse.json(aParent())),
+  http.post('/api/invitations/:token/refuse', () => new HttpResponse(null, { status: 204 })),
 ];

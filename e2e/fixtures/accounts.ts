@@ -37,6 +37,7 @@ export async function createStudent({ onboarded = false, progress = [] as Progre
   const email = `leo-${id}@nitroz.test`;
   const token = randomBytes(32).toString('base64url');
   const db = await connect();
+  let studentId = 0;
   try {
     const [user] = await db.execute<mysql.ResultSetHeader>(
       `INSERT INTO users (role, email, first_name, track, avatar, reduced_motion, onboarded_at)
@@ -63,8 +64,32 @@ export async function createStudent({ onboarded = false, progress = [] as Progre
         [user.insertId, p.chapter, p.stars, p.nextKind, p.dueInDays ?? 0],
       );
     }
+    studentId = user.insertId;
   } finally {
     await db.end();
   }
-  return { email, token };
+  return { id: studentId, email, token };
+}
+
+// Le parent prévenu à l'inscription d'un élève, et le jeton du lien de son e-mail
+export async function createParentNotice() {
+  const student = await createStudent({ onboarded: true });
+  const invitation = randomBytes(32).toString('base64url');
+  const db = await connect();
+  try {
+    await db.execute(
+      `INSERT INTO followers (student_id, email, access, consent, status, invited_by, token_hash, expires_at)
+       VALUES (?, ?, 'full', 1, 'invited', ?, ?, ?)`,
+      [
+        student.id,
+        `parent-${student.id}-${randomBytes(4).toString('hex')}@nitroz.test`,
+        student.id,
+        sha256(invitation),
+        new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+      ],
+    );
+  } finally {
+    await db.end();
+  }
+  return { student, invitation };
 }

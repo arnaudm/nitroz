@@ -1,6 +1,8 @@
 import { Model } from '@igojs/db';
 
-export type FollowerRole = 'parent' | 'relative';
+// Suivi complet, ou encouragement : la semaine, la série, les chapitres et leurs étoiles
+export const ACCESS = ['full', 'encouragement'] as const;
+export type Access = (typeof ACCESS)[number];
 export type FollowerStatus = 'invited' | 'accepted' | 'removed';
 
 // Le parent donné à l'inscription est une ligne comme les autres, avec consent.
@@ -9,8 +11,11 @@ export interface FollowerRow {
   student_id: number;
   user_id: number | null;
   email: string;
-  invited_as: FollowerRole;
+  // toujours `full` pour le parent prévenu à l'inscription (`consent`)
+  access: Access;
   consent: boolean;
+  // relances du parent prévenu à l'inscription, déjà parties
+  reminders: number;
   status: FollowerStatus;
   invited_by: number | null;
   token_hash: string | null;
@@ -26,8 +31,9 @@ class Follower extends Model<FollowerRow>({
     'student_id',
     'user_id',
     'email',
-    'invited_as',
+    'access',
     { name: 'consent', type: 'boolean' },
+    'reminders',
     'status',
     'invited_by',
     'token_hash',

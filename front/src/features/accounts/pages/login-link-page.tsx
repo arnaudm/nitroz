@@ -49,9 +49,18 @@ export function LoginLinkPage() {
 
   if (login.isSuccess) {
     return (
-      <Message icon="✨" title="C’est bon, tu es connecté">
+      <Message
+        icon="✨"
+        title={
+          login.data.role === 'follower'
+            ? 'C’est bon, vous êtes connecté'
+            : 'C’est bon, tu es connecté'
+        }
+      >
         <p className="text-muted">
-          Tu le resteras sur cet appareil : pas besoin de recommencer demain.
+          {login.data.role === 'follower'
+            ? 'Vous le resterez sur cet appareil : pas besoin de recommencer demain.'
+            : 'Tu le resteras sur cet appareil : pas besoin de recommencer demain.'}
         </p>
         <ButtonLink to={homeOf(login.data)} size="big">
           Continuer

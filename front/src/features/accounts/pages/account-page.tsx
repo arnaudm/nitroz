@@ -14,7 +14,7 @@ import type { Me } from '../types';
 const cardTitle = 'mb-2 font-head text-(length:--t-m) font-bold';
 
 function EmailCard({ me }: { me: Me }) {
-  const vous = me.role !== 'student';
+  const vous = me.role === 'follower';
   const change = useChangeEmail();
   const [email, setEmail] = useState(me.email);
   const error = change.error instanceof ApiError ? change.error : undefined;
@@ -134,7 +134,7 @@ function DeleteCard({ me }: { me: Me }) {
       </div>
       {remove.isError && (
         <p role="alert" className="mt-3 text-xs font-bold text-redo">
-          Le compte n’a pas pu être supprimé. {me.role !== 'student' ? 'Réessayez' : 'Réessaie'}{' '}
+          Le compte n’a pas pu être supprimé. {me.role === 'follower' ? 'Réessayez' : 'Réessaie'}{' '}
           dans un instant.
         </p>
       )}
@@ -149,7 +149,7 @@ export function AccountPage() {
   if (!me) {
     return null;
   }
-  const title = me.role !== 'student' ? 'Votre compte' : 'Ton compte';
+  const title = me.role === 'follower' ? 'Votre compte' : 'Ton compte';
   return (
     <>
       <PageTitle>{title}</PageTitle>
@@ -157,7 +157,7 @@ export function AccountPage() {
       <div className="grid items-start gap-3.5 lg:grid-cols-2">
         <div className="grid gap-3.5">
           <EmailCard me={me} />
-          <LogoutCard vous={me.role !== 'student'} />
+          <LogoutCard vous={me.role === 'follower'} />
         </div>
         <DeleteCard me={me} />
       </div>

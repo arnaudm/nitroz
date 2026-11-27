@@ -1,10 +1,11 @@
 import { Model } from '@igojs/db';
 
-export type Role = 'student' | 'parent' | 'relative';
+// Un élève, ou un adulte qui suit des élèves : ce qu'il voit dépend de `followers.access`
+export type Role = 'student' | 'follower';
 
 export const AVATARS = ['fox', 'cat', 'panda', 'robot', 'dragon', 'octopus'] as const;
 
-// Les colonnes « élève seulement » restent NULL pour un parent ou un proche.
+// Les colonnes « élève seulement » restent NULL pour un adulte.
 export interface UserRow {
   id: number;
   role: Role;
