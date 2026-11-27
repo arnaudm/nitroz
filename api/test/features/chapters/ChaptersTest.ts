@@ -176,6 +176,25 @@ describe('api/chapters', function () {
     });
   });
 
+  describe('GET /api/chapters/:code/lesson', function () {
+    it('donne la fiche de cours à relire', async () => {
+      const student = await createStudent();
+
+      const res = await agent.get('/api/chapters/M01/lesson', { session: { userId: student.id } });
+
+      assert.strictEqual(res.statusCode, 200);
+      assert.match(res.data.html, /class="box methode"/);
+    });
+
+    it('ne connaît pas un chapitre sans fiches', async () => {
+      const student = await createStudent();
+
+      const res = await agent.get('/api/chapters/M99/lesson', { session: { userId: student.id } });
+
+      assert.strictEqual(res.statusCode, 404);
+    });
+  });
+
   describe('les PDF', function () {
     it('sert la fiche et les feuilles, jamais le corrigé', async () => {
       const student = await createStudent();

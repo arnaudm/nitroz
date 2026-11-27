@@ -1,0 +1,97 @@
+import { Navigate, useParams } from 'react-router';
+
+import { PageTitle } from '@/components/layout/page-title';
+import { Button } from '@/components/ui/button';
+import { ButtonLink } from '@/components/ui/button-link';
+import { Card } from '@/components/ui/card';
+import { Paper } from '@/components/ui/paper';
+import { TextLink } from '@/components/ui/typography';
+import { useLaunchSession } from '@/features/study-sessions/use-launch-session';
+import { ApiError } from '@/lib/api-client';
+
+import { useChapter, useLesson } from '../api';
+
+// Relire la fiche de cours hors séance
+export function LessonPage() {
+  const code = useParams().code ?? '';
+  const chapter = useChapter(code);
+  const lesson = useLesson(code);
+  const { launch, starting, failed, dialog } = useLaunchSession();
+
+  const error = chapter.error ?? lesson.error;
+  if (error instanceof ApiError && [400, 404].includes(error.problem.status)) {
+    return <Navigate to="/chapitres" replace />;
+  }
+  if (error) {
+    return (
+      <>
+        <PageTitle>Fiche de cours</PageTitle>
+        <p role="alert" className="text-muted">
+          La fiche n’a pas pu être chargée. Recharge la page pour réessayer.
+        </p>
+      </>
+    );
+  }
+  if (!chapter.data || !lesson.data) {
+    return <p className="text-muted">Chargement de la fiche…</p>;
+  }
+  const c = chapter.data;
+  const pdf = c.pdfs.find((p) => p.label === 'Fiche de cours');
+
+  return (
+    <>
+      <PageTitle>{`${c.code} · Fiche de cours`}</PageTitle>
+      <p className="mb-4">
+        <TextLink to={`/chapitre/${c.code}`}>
+          {c.code} · {c.title}
+        </TextLink>
+      </p>
+      <div
+        data-m={c.subject}
+        className="grid items-start gap-6.5 min-[861px]:grid-cols-[minmax(0,1fr)_300px]"
+      >
+        <Paper
+          subject={c.subject}
+          subjectName={c.subjectName}
+          title={
+            <>
+              <span className="text-m tabular-nums">{c.code}</span> · {c.title}
+            </>
+          }
+          kind="Fiche de cours"
+          html={lesson.data.html}
+        />
+        <aside className="flex flex-col gap-3.5 min-[861px]:sticky min-[861px]:top-23.5">
+          <Card className="flex flex-col gap-3.5 sm:px-5.5 sm:py-5">
+            <h2 className="font-bold">Relis à ton rythme</h2>
+            {failed && (
+              <p role="alert" className="text-xs font-bold text-redo">
+                La séance n’a pas pu être lancée. Réessaie dans un instant.
+              </p>
+            )}
+            {c.ongoing ? (
+              <ButtonLink to="/seance">Reprendre ma séance</ButtonLink>
+            ) : (
+              !c.mastered && (
+                <Button
+                  disabled={starting}
+                  onClick={() => launch({ chapter: c.code, origin: 'chosen' })}
+                >
+                  Travailler ce chapitre
+                </Button>
+              )
+            )}
+            {pdf && (
+              <ButtonLink to={pdf.url} variant="ghost" target="_blank" reloadDocument>
+                Imprimer la fiche (PDF)
+              </ButtonLink>
+            )}
+          </Card>
+        </aside>
+      </div>
+      {dialog}
+    </>
+  );
+}
+
+export const Component = LessonPage;

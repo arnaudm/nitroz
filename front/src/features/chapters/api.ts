@@ -17,3 +17,11 @@ export function useChapter(code: string) {
     queryFn: () => apiClient.get<Chapter>(`/api/chapters/${code}`),
   });
 }
+
+export function useLesson(code: string) {
+  return useQuery({
+    queryKey: ['chapters', code, 'lesson'],
+    queryFn: () => apiClient.get<{ html: string }>(`/api/chapters/${code}/lesson`),
+    staleTime: Infinity,
+  });
+}

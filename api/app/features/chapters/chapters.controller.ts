@@ -6,6 +6,7 @@ import User from '../../models/User';
 import { UNAUTHENTICATED } from '../../shared/authentication';
 import { parisTodayYmd } from '../../shared/dates';
 import * as dto from './chapters.dto';
+import { getLessonHtml } from '../tracks/chapters.service';
 import * as service from './chapters.service';
 
 const studentOf = async <P>(req: Request<P>, res: Response) => {
@@ -45,3 +46,20 @@ export const show: ApiHandler<{ params: typeof dto.ChapterCode }> = async (
   res.json(dto.serialize(detail));
 };
 show.params = dto.ChapterCode;
+
+// La fiche de cours, à relire hors séance
+export const lesson: ApiHandler<{ params: typeof dto.ChapterCode }> = async (
+  req,
+  res: Response<dto.Lesson>,
+) => {
+  const student = await studentOf(req, res);
+  if (!student) {
+    return;
+  }
+  const html = getLessonHtml(student.track ?? '', req.params.code);
+  if (!html) {
+    return void sendProblem(res, 404, { type: '/problems/chapter-not-found' });
+  }
+  res.json({ html });
+};
+lesson.params = dto.ChapterCode;

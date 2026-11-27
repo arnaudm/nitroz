@@ -47,6 +47,10 @@ const routes = createBrowserRouter([
                 path: 'chapitre/:code',
                 lazy: () => import('@/features/chapters/pages/chapter-page'),
               },
+              {
+                path: 'chapitre/:code/cours',
+                lazy: () => import('@/features/chapters/pages/lesson-page'),
+              },
             ],
           },
           {

@@ -23,7 +23,7 @@ test.describe('mes chapitres', () => {
     await expect(page.getByText(/apparaissent ici dès ta première séance/)).toBeVisible();
   });
 
-  test('retrouve un chapitre et le travaille quand on veut', async ({ page }) => {
+  test('retrouve un chapitre, le relit et le travaille quand on veut', async ({ page }) => {
     const { token } = await createStudent({
       onboarded: true,
       progress: [{ chapter: 'M01', stars: 1, nextKind: 'worksheet2', dueInDays: 2 }],
@@ -47,6 +47,10 @@ test.describe('mes chapitres', () => {
     const response = await page.request.get((await pdf.getAttribute('href'))!);
     expect(response.headers()['content-type']).toContain('pdf');
     await expect(page.getByRole('link', { name: /corrigé/i })).toHaveCount(0);
+    await audit(page);
+
+    await page.getByRole('link', { name: 'Relire le cours' }).click();
+    await expect(page.getByRole('heading', { name: '1. Les priorités opératoires' })).toBeVisible();
     await audit(page);
 
     await page.getByRole('button', { name: 'Travailler ce chapitre' }).click();

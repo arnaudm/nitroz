@@ -74,3 +74,7 @@ export const serialize = (
   history: detail.history,
   pdfs: detail.pdfs,
 });
+
+export interface Lesson {
+  html: string;
+}
