@@ -65,6 +65,10 @@ const routes = createBrowserRouter([
                 lazy: () => import('@/features/chapters/pages/lesson-page'),
               },
               { path: 'reglages', lazy: () => import('@/features/accounts/pages/settings-page') },
+              {
+                path: 'reglages/famille',
+                lazy: () => import('@/features/family/pages/my-family-page'),
+              },
             ],
           },
           {
@@ -75,6 +79,10 @@ const routes = createBrowserRouter([
               {
                 path: 'famille/recompenses',
                 lazy: () => import('@/features/family/pages/rewards-page'),
+              },
+              {
+                path: 'famille/invites',
+                lazy: () => import('@/features/family/pages/guests-page'),
               },
               {
                 path: 'famille/eleve/:id',

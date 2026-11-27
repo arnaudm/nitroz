@@ -13,6 +13,7 @@ export function FamilyShell() {
   const students = useFamily().data?.students ?? [];
   const full = students.filter((s) => s.full);
   const toGive = full.reduce((sum, s) => sum + s.full!.rewardsToGive.length, 0);
+
   return (
     <SiteShell
       brandTo="/famille"
@@ -22,15 +23,20 @@ export function FamilyShell() {
             Famille
           </NavLink>
           {full.length > 0 && (
-            <NavLink to="/famille/recompenses" className={tab}>
-              Récompenses
-              {toGive > 0 && (
-                <span className="grid min-w-5.5 place-items-center rounded-pill bg-gold px-1.5 text-xs text-gold-ink">
-                  {toGive}
-                  <span className="sr-only"> à donner</span>
-                </span>
-              )}
-            </NavLink>
+            <>
+              <NavLink to="/famille/recompenses" className={tab}>
+                Récompenses
+                {toGive > 0 && (
+                  <span className="grid min-w-5.5 place-items-center rounded-pill bg-gold px-1.5 text-xs text-gold-ink">
+                    {toGive}
+                    <span className="sr-only"> à donner</span>
+                  </span>
+                )}
+              </NavLink>
+              <NavLink to="/famille/invites" className={tab}>
+                Invités
+              </NavLink>
+            </>
           )}
         </nav>
       }

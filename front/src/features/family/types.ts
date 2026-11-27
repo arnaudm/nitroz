@@ -104,6 +104,50 @@ export const REWARD_IDEAS = [
 
 export const REWARD_STEPS = [5, 10, 15, 20, 30, 40];
 
+// Reflète api/app/features/followers/followers.dto.ts
+export interface FollowerView {
+  id: number;
+  email: string;
+  access: Access;
+  status: 'invited' | 'accepted';
+  // le parent prévenu à l'inscription : toujours en suivi complet, ni retiré ni changé
+  consent: boolean;
+  expired: boolean;
+}
+
+export interface StudentFollowers {
+  student: { id: number; firstName: string | null };
+  followers: FollowerView[];
+}
+
+export interface FollowerList {
+  students: StudentFollowers[];
+}
+
+export interface NewInvitation {
+  studentId?: number;
+  email: string;
+  access: Access;
+}
+
+// Ce que chaque niveau permet de voir ; `you` : l'élève parle de lui
+export const ACCESS_LABELS: Record<Access, { label: string; sees: (you: boolean) => string }> = {
+  full: {
+    label: 'Suivi complet',
+    sees: (you) =>
+      you
+        ? 'Tout, comme un parent : tes séances, tes réponses et tes notes. Peut prévoir une récompense.'
+        : 'Tout, comme un parent : séances, réponses et notes. Peut prévoir une récompense.',
+  },
+  encouragement: {
+    label: 'Encouragement',
+    sees: (you) =>
+      you
+        ? 'Ta semaine, ta série, tes chapitres et leurs étoiles, les cours, les feuilles et les corrigés.'
+        : 'Sa semaine, sa série, ses chapitres et leurs étoiles, les cours, les feuilles et les corrigés.',
+  },
+};
+
 // Le détail des essais, pour le suivi complet : reflète StudentDetail dans family.dto.ts
 export interface DetailAnswer {
   ref: string;

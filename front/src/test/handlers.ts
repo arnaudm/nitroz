@@ -1,7 +1,7 @@
 import { http, HttpResponse } from 'msw';
 
 import type { Me, Settings } from '@/features/accounts/types';
-import type { Family, FamilyStudent, RewardList } from '@/features/family/types';
+import type { Family, FamilyStudent, FollowerList, RewardList } from '@/features/family/types';
 import type { Invitation } from '@/features/invitations/types';
 import type { Today } from '@/features/today/types';
 import type { Track } from '@/features/tracks/types';
@@ -112,6 +112,33 @@ export const aToday = (overrides: Partial<Today> = {}): Today => ({
     })),
   },
   reward: null,
+  ...overrides,
+});
+
+export const someFollowers = (overrides: Partial<FollowerList> = {}): FollowerList => ({
+  students: [
+    {
+      student: { id: 1, firstName: 'Léo' },
+      followers: [
+        {
+          id: 1,
+          email: 'parent@example.com',
+          access: 'full',
+          status: 'accepted',
+          consent: true,
+          expired: false,
+        },
+        {
+          id: 2,
+          email: 'mamie@example.com',
+          access: 'encouragement',
+          status: 'invited',
+          consent: false,
+          expired: false,
+        },
+      ],
+    },
+  ],
   ...overrides,
 });
 
@@ -253,6 +280,7 @@ export const handlers = [
   http.get('/api/family', () => HttpResponse.json(aFamily())),
   http.post('/api/family/confusions/:id/seen', () => new HttpResponse(null, { status: 204 })),
   http.get('/api/rewards', () => HttpResponse.json(someRewards())),
+  http.get('/api/followers', () => HttpResponse.json(someFollowers())),
   http.get('/api/family/students/:id', () =>
     HttpResponse.json({
       student: { id: 1, firstName: 'Léo' },
@@ -312,4 +340,14 @@ export const handlers = [
       ],
     }),
   ),
+  http.post('/api/followers', async ({ request }) => {
+    const body = (await request.json()) as { email: string; access: 'full' | 'encouragement' };
+    return HttpResponse.json(
+      { id: 9, ...body, status: 'invited', consent: false, expired: false },
+      { status: 201 },
+    );
+  }),
+  http.post('/api/followers/:id/resend', () => new HttpResponse(null, { status: 204 })),
+  http.patch('/api/followers/:id', () => HttpResponse.json({})),
+  http.delete('/api/followers/:id', () => new HttpResponse(null, { status: 204 })),
 ];

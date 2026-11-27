@@ -18,6 +18,24 @@ const loginWith = async (page: Page, token: string) => {
 };
 
 test.describe('suivre un élève', () => {
+  test('l’élève invite un adulte en encouragement depuis « Ma famille »', async ({ page }) => {
+    const { token } = await createStudent({ onboarded: true });
+    await new TodayPage(page).loginWith(token);
+
+    await page.getByRole('link', { name: 'Mes réglages' }).click();
+    await page.getByRole('link', { name: /Ma famille/ }).click();
+    await expect(page.getByRole('heading', { name: 'Ta famille' })).toBeVisible();
+    await page
+      .getByRole('textbox', { name: 'Son adresse e-mail' })
+      .fill(`mamie-${Date.now()}@nitroz.test`);
+    await page.getByRole('radio', { name: 'Encouragement' }).check();
+    await page.getByRole('button', { name: 'Envoyer l’invitation' }).click();
+
+    await expect(page.getByText(/Invitation envoyée à mamie-/)).toBeVisible();
+    await expect(page.getByText('invitation envoyée', { exact: true })).toBeVisible();
+    await audit(page);
+  });
+
   test('un adulte en suivi complet prévoit une récompense et voit le détail', async ({ page }) => {
     const student = await createStudent({
       onboarded: true,
@@ -37,6 +55,10 @@ test.describe('suivre un élève', () => {
     await page.getByRole('link', { name: 'Famille', exact: true }).click();
     await page.getByRole('link', { name: 'Voir le détail des essais' }).click();
     await expect(page.getByRole('heading', { name: 'Léo, en détail' })).toBeVisible();
+    await audit(page);
+
+    await page.getByRole('link', { name: 'Invités' }).click();
+    await expect(page.getByRole('heading', { name: 'Qui suit Léo' })).toBeVisible();
     await audit(page);
   });
 

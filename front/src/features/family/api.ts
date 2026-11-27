@@ -2,7 +2,16 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { apiClient } from '@/lib/api-client';
 
-import type { Family, NewReward, RewardList, StudentDetail } from './types';
+import type {
+  Access,
+  Family,
+  FollowerList,
+  FollowerView,
+  NewInvitation,
+  NewReward,
+  RewardList,
+  StudentDetail,
+} from './types';
 
 const familyKey = ['family'] as const;
 
@@ -60,6 +69,53 @@ export function useMarkRewardGiven() {
   const refresh = useRefreshRewards();
   return useMutation({
     mutationFn: (id: number) => apiClient.post<void>(`/api/rewards/${id}/given`, {}),
+    onSuccess: refresh,
+  });
+}
+
+const followersKey = ['followers'] as const;
+
+export function useFollowers() {
+  return useQuery({
+    queryKey: followersKey,
+    queryFn: () => apiClient.get<FollowerList>('/api/followers'),
+  });
+}
+
+function useRefreshFollowers() {
+  const queryClient = useQueryClient();
+  return () => queryClient.invalidateQueries({ queryKey: followersKey });
+}
+
+export function useInvite() {
+  const refresh = useRefreshFollowers();
+  return useMutation({
+    mutationFn: (body: NewInvitation) => apiClient.post<FollowerView>('/api/followers', body),
+    onSuccess: refresh,
+  });
+}
+
+export function useResendInvitation() {
+  const refresh = useRefreshFollowers();
+  return useMutation({
+    mutationFn: (id: number) => apiClient.post<void>(`/api/followers/${id}/resend`, {}),
+    onSuccess: refresh,
+  });
+}
+
+export function useChangeAccess() {
+  const refresh = useRefreshFollowers();
+  return useMutation({
+    mutationFn: ({ id, access }: { id: number; access: Access }) =>
+      apiClient.patch<FollowerView>(`/api/followers/${id}`, { access }),
+    onSuccess: refresh,
+  });
+}
+
+export function useRemoveFollower() {
+  const refresh = useRefreshFollowers();
+  return useMutation({
+    mutationFn: (id: number) => apiClient.delete<void>(`/api/followers/${id}`),
     onSuccess: refresh,
   });
 }
