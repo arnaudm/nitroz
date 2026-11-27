@@ -222,6 +222,11 @@ describe('SessionPage', () => {
       'href',
       '/chapitre/M01/seance/feuille-1',
     );
+    // l'étape en cours, dans le fil, ramène aussi à la feuille
+    expect(screen.getByRole('link', { name: 'Feuille' })).toHaveAttribute(
+      'href',
+      '/chapitre/M01/seance/feuille-1',
+    );
     expect(screen.queryByRole('button', { name: 'J’ai lu, à la feuille' })).not.toBeInTheDocument();
   });
 
