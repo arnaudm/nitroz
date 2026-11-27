@@ -26,6 +26,8 @@ services:
     restart: unless-stopped
     environment:
       ENVIRONMENT: production
+      # les liens des e-mails (connexion, invitations…) pointent vers le site
+      APP_URL: https://${SITE_HOST:?}
       LOG_FORMAT: json
       LOG_LEVEL: ${LOG_LEVEL:-info}
       COOKIE_SECRET: ${COOKIE_SECRET:?}
