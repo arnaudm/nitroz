@@ -283,12 +283,10 @@ export const submitWorksheet = async (
     return { missing };
   }
   // Correction par règle : juste, à revoir, ou hors note ; les justes gardées restent justes.
-  // Les rédactions et les calculs passent par l'IA, sur une feuille qui a ses réponses
-  // attendues : une feuille pas encore préparée n'est pas notée sur une seule rédaction.
+  // Les rédactions et les calculs passent par l'IA.
   const rows = new Map(
     (await Answer.where({ attempt_id: attempt.id }).list()).map((a) => [a.question_ref, a]),
   );
-  const prepared = (form?.questions ?? []).some((q) => q.expected?.length || q.correct?.length);
   const results = await Promise.all(
     (form?.questions ?? []).map(async (question): Promise<boolean | null> => {
       const row = rows.get(question.ref);
@@ -299,10 +297,6 @@ export const submitWorksheet = async (
         return null;
       }
       if (AI_GRADED.has(question.kind)) {
-        if (!prepared) {
-          await row.update({ correct: null, graded_by: null, feedback: null });
-          return null;
-        }
         const byRule =
           question.kind === 'calc' ? gradeCalc(question.label, String(row.value)) : null;
         if (byRule !== null) {
