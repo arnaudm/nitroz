@@ -29,6 +29,12 @@ test.describe('explications et autre matière', () => {
       .analyze();
     expect(results.violations).toEqual([]);
 
+    // toujours pas compris : le parent le verra
+    await page.getByRole('button', { name: 'Toujours pas compris' }).click();
+    await expect(
+      page.getByText('Noté : ton parent verra que ce point est à reprendre ensemble.'),
+    ).toBeVisible();
+
     await page.getByRole('button', { name: 'J’ai compris' }).click();
     await expect(page.getByText('Dit autrement')).toBeHidden();
   });

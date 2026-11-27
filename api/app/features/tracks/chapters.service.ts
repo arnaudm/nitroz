@@ -199,3 +199,17 @@ export const getReminderHtml = (trackCode: string, code: string): string | null 
   }
   return reminders.get(key)!;
 };
+
+// Le titre d'un encadré de la fiche de cours, désigné par son rang (data-box)
+export const getBoxLabel = (trackCode: string, code: string, box: number): string | null => {
+  const html = getLessonHtml(trackCode, code);
+  const match = html?.match(
+    new RegExp(`data-box="${box}"><div class="box-title">([\\s\\S]*?)</div>`),
+  );
+  return match
+    ? match[1]
+        .replace(/<[^>]+>/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+    : null;
+};

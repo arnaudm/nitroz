@@ -11,7 +11,7 @@ import { TextLink } from '@/components/ui/typography';
 import { useLaunchSession } from '@/features/study-sessions/use-launch-session';
 import { ApiError } from '@/lib/api-client';
 
-import { useChapter, useLesson } from '../api';
+import { useChapter, useLesson, useReportConfusion } from '../api';
 
 // Relire la fiche de cours hors séance
 export function LessonPage() {
@@ -20,6 +20,7 @@ export function LessonPage() {
   const lesson = useLesson(code);
   const { launch, starting, failed, dialog } = useLaunchSession();
   const contentRef = useRef<HTMLDivElement>(null);
+  const confusion = useReportConfusion(code);
 
   const error = chapter.error ?? lesson.error;
   if (error instanceof ApiError && [400, 404].includes(error.problem.status)) {
@@ -65,7 +66,11 @@ export function LessonPage() {
           html={lesson.data.html}
           contentRef={contentRef}
         >
-          <ExplainBoxes contentRef={contentRef} html={lesson.data.html} />
+          <ExplainBoxes
+            contentRef={contentRef}
+            html={lesson.data.html}
+            onStillConfused={(box, level) => confusion.mutateAsync({ box, level })}
+          />
         </Paper>
         <aside className="flex flex-col gap-3.5 min-[861px]:sticky min-[861px]:top-23.5">
           <Card className="flex flex-col gap-3.5 sm:px-5.5 sm:py-5">

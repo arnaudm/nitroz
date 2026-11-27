@@ -7,6 +7,7 @@ import { ButtonLink } from '@/components/ui/button-link';
 import { Card } from '@/components/ui/card';
 import { FicheOutline, outlineFiche } from '@/components/ui/fiche-outline';
 import { ExplainBoxes } from '@/components/ui/explain-boxes';
+import { useReportConfusion } from '@/features/chapters/api';
 import { Paper } from '@/components/ui/paper';
 import { Stepper } from '@/components/ui/stepper';
 import { STEPS } from '@/features/today/types';
@@ -33,6 +34,7 @@ function LessonStep({ session }: { session: StudySession }) {
   const read = useMarkLessonRead();
   const lesson = session.step === 'lesson';
   const contentRef = useRef<HTMLDivElement>(null);
+  const confusion = useReportConfusion(session.chapter.code);
   // au rappel, seulement les encadrés « À retenir » ; la fiche entière se déplie dessous
   const shown = lesson ? session.lessonHtml : (session.reminderHtml ?? session.lessonHtml);
   const fiche = useMemo(() => outlineFiche(shown ?? ''), [shown]);
@@ -55,7 +57,11 @@ function LessonStep({ session }: { session: StudySession }) {
           html={fiche.html}
           contentRef={contentRef}
         >
-          <ExplainBoxes contentRef={contentRef} html={fiche.html} />
+          <ExplainBoxes
+            contentRef={contentRef}
+            html={fiche.html}
+            onStillConfused={(box, level) => confusion.mutateAsync({ box, level })}
+          />
         </Paper>
         {!lesson && session.lessonHtml && (
           <details className="rounded-(--r-l) border border-line bg-card">

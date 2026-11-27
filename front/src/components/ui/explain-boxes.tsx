@@ -10,6 +10,8 @@ const LEVELS = ['', 'Dit autrement', 'Encore plus simple'];
 
 interface Explained {
   id: string;
+  // le rang de l'encadré dans la fiche (data-box)
+  box: number;
   // où vont la bulle (dans l'encadré) et l'explication (après l'encadré)
   button: HTMLElement;
   panel: HTMLElement;
@@ -49,13 +51,29 @@ const slot = (parent: Element, className: string, where: 'prepend' | 'after') =>
 export function ExplainBoxes({
   contentRef,
   html,
+  onStillConfused,
 }: {
   contentRef: RefObject<HTMLDivElement | null>;
   html: string;
+  // « Toujours pas compris » : prévenir le parent ; sans lui, le bouton n'apparaît pas
+  onStillConfused?: (box: number, level: number) => Promise<unknown>;
 }) {
   const [explained, setExplained] = useState<Explained[]>([]);
   // le niveau ouvert de chaque explication ; absent : fermée
   const [open, setOpen] = useState<Record<string, number>>({});
+  // les encadrés signalés ; le signalement en cours ou en échec
+  const [reported, setReported] = useState<Record<string, 'pending' | 'done' | 'failed'>>({});
+
+  const stillConfused = (id: string, box: number, level: number) => {
+    if (!onStillConfused) {
+      return;
+    }
+    setReported((r) => ({ ...r, [id]: 'pending' }));
+    onStillConfused(box, level).then(
+      () => setReported((r) => ({ ...r, [id]: 'done' })),
+      () => setReported((r) => ({ ...r, [id]: 'failed' })),
+    );
+  };
 
   useLayoutEffect(() => {
     const root = contentRef.current;
@@ -71,6 +89,7 @@ export function ExplainBoxes({
       }
       found.push({
         id: `explication-${i + 1}`,
+        box: Number((box as HTMLElement).dataset.box ?? 0),
         button: slot(box, 'eli-slot', 'prepend'),
         panel: slot(block, 'eli-panel', 'after'),
         levels: [...block.querySelectorAll(':scope > .niveau')].map((n) => n.innerHTML),
@@ -81,7 +100,7 @@ export function ExplainBoxes({
 
   const close = (id: string) => setOpen(({ [id]: _closed, ...rest }) => rest);
 
-  return explained.map(({ id, button, panel, levels }) => {
+  return explained.map(({ id, box, button, panel, levels }) => {
     const level = open[id] ?? 0;
     return [
       createPortal(
@@ -117,7 +136,26 @@ export function ExplainBoxes({
                   Encore plus simple
                 </button>
               )}
+              {onStillConfused && reported[id] !== 'done' && (
+                <button
+                  type="button"
+                  disabled={reported[id] === 'pending'}
+                  onClick={() => stillConfused(id, box, level)}
+                >
+                  Toujours pas compris
+                </button>
+              )}
             </div>
+            {reported[id] === 'done' && (
+              <p className="eli-note">
+                Noté : ton parent verra que ce point est à reprendre ensemble.
+              </p>
+            )}
+            {reported[id] === 'failed' && (
+              <p className="eli-note" role="alert">
+                Ça n’a pas marché. Réessaie dans un instant.
+              </p>
+            )}
           </div>,
           panel,
           `${id}-texte`,
