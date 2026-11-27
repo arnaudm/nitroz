@@ -10,6 +10,48 @@ export const ConfusionParams = z.object({
   id: z.coerce.number().int().positive(),
 });
 
+export const StudentParams = z.object({
+  id: z.coerce.number().int().positive(),
+});
+
+export interface DetailAnswer {
+  ref: string;
+  label: string;
+  // le texte saisi, ou les rangs des cases cochées
+  value: string | number[] | null;
+  correct: boolean | null;
+  gradedBy: 'rule' | 'ai' | 'carried_over' | null;
+  aiFeedback: string | null;
+}
+
+export interface StudentDetail {
+  student: { id: number; firstName: string | null };
+  subjects: {
+    code: string;
+    name: string;
+    stars: number;
+    chapters: {
+      chapter: ChapterRef;
+      available: boolean;
+      started: boolean;
+      stars: number;
+      sessions: {
+        id: number;
+        kind: StudySessionKind;
+        worksheet: number;
+        date: string;
+        finished: boolean;
+        attempts: {
+          number: number;
+          score: number | null;
+          passed: boolean | null;
+          answers: DetailAnswer[];
+        }[];
+      }[];
+    }[];
+  }[];
+}
+
 // Ce que voit un adulte en suivi complet, en plus de l'encouragement
 export interface Trajectory {
   start: string;

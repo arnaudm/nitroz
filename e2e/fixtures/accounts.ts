@@ -93,3 +93,29 @@ export async function createParentNotice() {
   }
   return { student, invitation };
 }
+
+// Un adulte qui suit déjà l'élève, au niveau donné, et le jeton d'un lien pour s'y connecter
+export async function createFollower(studentId: number, access: 'full' | 'encouragement') {
+  const email = `adulte-${studentId}-${randomBytes(4).toString('hex')}@nitroz.test`;
+  const token = randomBytes(32).toString('base64url');
+  const db = await connect();
+  try {
+    const [user] = await db.execute<mysql.ResultSetHeader>(
+      `INSERT INTO users (role, email) VALUES ('follower', ?)`,
+      [email],
+    );
+    await db.execute(
+      `INSERT INTO followers (student_id, user_id, email, access, status, accepted_at)
+       VALUES (?, ?, ?, ?, 'accepted', NOW())`,
+      [studentId, user.insertId, email, access],
+    );
+    await db.execute(
+      `INSERT INTO login_links (user_id, token_hash, code_hash, expires_at)
+       VALUES (?, ?, ?, ?)`,
+      [user.insertId, sha256(token), sha256('000000'), new Date(Date.now() + 15 * 60 * 1000)],
+    );
+  } finally {
+    await db.end();
+  }
+  return { email, token };
+}

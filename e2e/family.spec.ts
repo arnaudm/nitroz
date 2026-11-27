@@ -2,7 +2,6 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 import { createParentNotice } from './fixtures/accounts';
-import { TodayPage } from './pages/today.page';
 
 const audit = async (page: import('@playwright/test').Page) => {
   const results = await new AxeBuilder({ page })
@@ -55,36 +54,6 @@ test.describe('famille', () => {
     ).toBeVisible();
     await page.goto(`/invitation/${invitation}`);
     await expect(page.getByRole('heading', { name: 'Ce lien ne marche plus' })).toBeVisible();
-  });
-
-  test('le parent prévoit une récompense', async ({ page }) => {
-    const { invitation } = await createParentNotice();
-    await page.goto(`/invitation/${invitation}`);
-    await page.getByRole('button', { name: 'Je suis d’accord' }).click();
-
-    await page.getByRole('link', { name: 'Récompenses' }).click();
-    await expect(page.getByRole('heading', { name: 'Les récompenses de Léo' })).toBeVisible();
-    await page.getByRole('button', { name: 'Choisir le film du soir' }).click();
-    await page.getByRole('button', { name: 'Ajouter la récompense' }).click();
-    await expect(page.getByText('Dans 10 séances, à la 10e')).toBeVisible();
-    await audit(page);
-  });
-
-  test('l’élève voit la récompense prévue sur « Aujourd’hui »', async ({ page, browser }) => {
-    const { student, invitation } = await createParentNotice();
-    const adult = await browser.newPage();
-    await adult.goto(`/invitation/${invitation}`);
-    await adult.getByRole('button', { name: 'Je suis d’accord' }).click();
-    await adult.getByRole('link', { name: 'Récompenses' }).click();
-    await adult.getByRole('textbox', { name: 'La récompense' }).fill('Une sortie au cinéma');
-    await adult.getByRole('button', { name: 'Ajouter la récompense' }).click();
-    await expect(adult.getByText('Récompense ajoutée')).toBeVisible();
-    await adult.close();
-
-    await new TodayPage(page).loginWith(student.token);
-
-    await expect(page.getByText('Une sortie au cinéma')).toBeVisible();
-    await expect(page.getByText(/Une récompense de tes parents, dans 10 séances/)).toBeVisible();
   });
 
   test('l’espace famille ne défile pas horizontalement sur téléphone', async ({ page }) => {

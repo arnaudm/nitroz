@@ -103,3 +103,40 @@ export const REWARD_IDEAS = [
 ];
 
 export const REWARD_STEPS = [5, 10, 15, 20, 30, 40];
+
+// Le détail des essais, pour le suivi complet : reflète StudentDetail dans family.dto.ts
+export interface DetailAnswer {
+  ref: string;
+  label: string;
+  value: string | number[] | null;
+  correct: boolean | null;
+  gradedBy: 'rule' | 'ai' | 'carried_over' | null;
+  aiFeedback: string | null;
+}
+
+export interface DetailSession {
+  id: number;
+  kind: Kind;
+  worksheet: number;
+  date: string;
+  finished: boolean;
+  attempts: {
+    number: number;
+    score: number | null;
+    passed: boolean | null;
+    answers: DetailAnswer[];
+  }[];
+}
+
+export interface DetailChapter {
+  chapter: ChapterRef;
+  available: boolean;
+  started: boolean;
+  stars: number;
+  sessions: DetailSession[];
+}
+
+export interface StudentDetail {
+  student: { id: number; firstName: string | null };
+  subjects: { code: string; name: string; stars: number; chapters: DetailChapter[] }[];
+}

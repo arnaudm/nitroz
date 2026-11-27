@@ -7,5 +7,6 @@ const router = express.Router();
 
 router.get('/', requireAuth, controller.show);
 router.post('/confusions/:id/seen', requireAuth, controller.markConfusionSeen);
+router.get('/students/:id', requireAuth, controller.detail);
 
 export default router;

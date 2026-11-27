@@ -76,6 +76,10 @@ const routes = createBrowserRouter([
                 path: 'famille/recompenses',
                 lazy: () => import('@/features/family/pages/rewards-page'),
               },
+              {
+                path: 'famille/eleve/:id',
+                lazy: () => import('@/features/family/pages/student-detail-page'),
+              },
             ],
           },
           {

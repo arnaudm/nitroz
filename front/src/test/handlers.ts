@@ -253,4 +253,63 @@ export const handlers = [
   http.get('/api/family', () => HttpResponse.json(aFamily())),
   http.post('/api/family/confusions/:id/seen', () => new HttpResponse(null, { status: 204 })),
   http.get('/api/rewards', () => HttpResponse.json(someRewards())),
+  http.get('/api/family/students/:id', () =>
+    HttpResponse.json({
+      student: { id: 1, firstName: 'Léo' },
+      subjects: [
+        {
+          code: 'maths',
+          name: 'Mathématiques',
+          stars: 1,
+          chapters: [
+            {
+              chapter: M01,
+              available: true,
+              started: true,
+              stars: 1,
+              sessions: [
+                {
+                  id: 3,
+                  kind: 'new',
+                  worksheet: 1,
+                  date: '2026-11-27',
+                  finished: true,
+                  attempts: [
+                    {
+                      number: 1,
+                      score: 50,
+                      passed: false,
+                      answers: [
+                        {
+                          ref: 'M01-f1-ex4-e',
+                          label: 'Pourquoi A et B ne sont-ils pas égaux ?',
+                          value: 'parce que',
+                          correct: false,
+                          gradedBy: 'ai',
+                          aiFeedback: 'Il faut dire que la multiplication passe avant.',
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              chapter: {
+                code: 'M02',
+                title: 'Puissances',
+                subject: 'maths',
+                subjectName: 'Mathématiques',
+              },
+              available: true,
+              started: false,
+              stars: 0,
+              sessions: [],
+            },
+          ],
+        },
+        { code: 'francais', name: 'Français', stars: 0, chapters: [] },
+      ],
+    }),
+  ),
 ];

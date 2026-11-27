@@ -1,6 +1,7 @@
 import { dev } from '@igojs/server';
 import assert from 'assert';
 
+import Answer from '../../../app/models/Answer';
 import Attempt from '../../../app/models/Attempt';
 import ChapterProgress from '../../../app/models/ChapterProgress';
 import Confusion from '../../../app/models/Confusion';
@@ -250,6 +251,80 @@ describe('api/family', function () {
       const res = await agent.post('/api/family/confusions/1/seen');
 
       assert.strictEqual(res.statusCode, 401);
+    });
+  });
+
+  describe('GET /api/family/students/:id', function () {
+    it('donne chaque chapitre du programme, ses séances, chaque essai et chaque réponse', async () => {
+      const student = await createStudent();
+      const parent = await follow(student.id);
+      const session = await finishSession(student.id, 'M01', [50]);
+      const attempt = (await Attempt.where({ study_session_id: session.id }).first())!;
+      await Answer.create({
+        attempt_id: attempt.id,
+        question_ref: 'M01-f1-ex4-e',
+        question_label: 'Pourquoi A et B ne sont-ils pas égaux ?',
+        value: 'parce que',
+        correct: false,
+        graded_by: 'ai',
+        ai_feedback: 'Il faut dire que la multiplication passe avant.',
+      });
+
+      const res = await agent.get(`/api/family/students/${student.id}`, {
+        session: { userId: parent.id },
+      });
+
+      assert.strictEqual(res.statusCode, 200);
+      const maths = res.data.subjects.find((s: { code: string }) => s.code === 'maths');
+      const m01 = maths.chapters.find(
+        (c: { chapter: { code: string } }) => c.chapter.code === 'M01',
+      );
+      const m02 = maths.chapters.find(
+        (c: { chapter: { code: string } }) => c.chapter.code === 'M02',
+      );
+      assert.strictEqual(m01.started, true);
+      assert.strictEqual(m02.started, false);
+      const [essai] = m01.sessions[0].attempts;
+      assert.strictEqual(essai.score, 50);
+      assert.deepStrictEqual(essai.answers[0], {
+        ref: 'M01-f1-ex4-e',
+        label: 'Pourquoi A et B ne sont-ils pas égaux ?',
+        value: 'parce que',
+        correct: false,
+        gradedBy: 'ai',
+        aiFeedback: 'Il faut dire que la multiplication passe avant.',
+      });
+    });
+
+    it('répond 403 en encouragement', async () => {
+      const student = await createStudent();
+      const mamie = await follow(student.id, 'encouragement');
+
+      const res = await agent.get(`/api/family/students/${student.id}`, {
+        session: { userId: mamie.id },
+      });
+
+      assert.strictEqual(res.statusCode, 403);
+    });
+
+    it('répond 403 à un adulte qui ne suit pas l’élève', async () => {
+      const student = await createStudent();
+      const other = await User.create({ role: 'follower', email: 'autre@example.com' });
+
+      const res = await agent.get(`/api/family/students/${student.id}`, {
+        session: { userId: other.id },
+      });
+
+      assert.strictEqual(res.statusCode, 403);
+    });
+
+    it('refuse un identifiant qui n’est pas un nombre', async () => {
+      const student = await createStudent();
+      const parent = await follow(student.id);
+
+      const res = await agent.get('/api/family/students/abc', { session: { userId: parent.id } });
+
+      assert.strictEqual(res.statusCode, 400);
     });
   });
 });

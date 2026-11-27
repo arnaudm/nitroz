@@ -1,3 +1,4 @@
+import Answer from '../../models/Answer';
 import Attempt from '../../models/Attempt';
 import type { AttemptRow } from '../../models/Attempt';
 import ChapterProgress from '../../models/ChapterProgress';
@@ -205,3 +206,71 @@ export const markConfusionSeen = async (adult: UserRow, id: number): Promise<See
 export const accessTo = async (adultId: number, studentId: number) =>
   (await Follower.where({ user_id: adultId, student_id: studentId, status: 'accepted' }).first())
     ?.access ?? null;
+
+// Le détail, pour le suivi complet : chaque chapitre du programme, ses séances, chaque essai et chaque réponse
+export const detailOf = async (student: UserRow) => {
+  const track = student.track ?? '';
+  const [progress, sessions] = await Promise.all([
+    ChapterProgress.where({ student_id: student.id, track }).list(),
+    StudySession.where({ student_id: student.id, track }).order('started_at').list(),
+  ]);
+  const shown = sessions.filter((s) => s.finished_at || !s.abandoned_at);
+  const attempts =
+    shown.length > 0
+      ? await Attempt.where({ study_session_id: shown.map((s) => s.id) })
+          .order('number')
+          .list()
+      : [];
+  const submitted = attempts.filter((a) => a.submitted_at);
+  const answers =
+    submitted.length > 0
+      ? await Answer.where({ attempt_id: submitted.map((a) => a.id) })
+          .order('id')
+          .list()
+      : [];
+
+  const sessionView = (s: StudySessionRow) => ({
+    id: s.id,
+    kind: s.kind,
+    worksheet: s.worksheet,
+    date: toYmd(s.day ?? s.started_at),
+    finished: s.finished_at !== null,
+    attempts: submitted
+      .filter((a) => a.study_session_id === s.id)
+      .map((a) => ({
+        number: a.number,
+        score: a.score,
+        passed: a.passed,
+        answers: answers
+          .filter((ans) => ans.attempt_id === a.id)
+          .map((ans) => ({
+            ref: ans.question_ref,
+            label: ans.question_label,
+            value: ans.value,
+            correct: ans.correct,
+            gradedBy: ans.graded_by,
+            aiFeedback: ans.ai_feedback,
+          })),
+      })),
+  });
+
+  return (getTrack(track)?.subjects ?? []).map((subject) => {
+    const chapters = subject.chapters.map((c) => {
+      const p = progress.find((row) => row.chapter === c.code);
+      const own = shown.filter((s) => s.chapter === c.code);
+      return {
+        chapter: chapterRef(track, c.code),
+        available: c.available,
+        started: !!p || own.length > 0,
+        stars: p?.stars ?? 0,
+        sessions: own.toReversed().map(sessionView),
+      };
+    });
+    return {
+      code: subject.code as string,
+      name: subject.name,
+      stars: chapters.reduce((sum, c) => sum + c.stars, 0),
+      chapters,
+    };
+  });
+};

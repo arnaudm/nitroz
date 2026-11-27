@@ -197,6 +197,14 @@ export function StudentOverview({ student, onSeen, seeing }: Props) {
                   ))}
                 </ul>
               )}
+              {full && (
+                <Link
+                  to={`/famille/eleve/${student.id}`}
+                  className="self-start font-bold underline underline-offset-4"
+                >
+                  Voir le détail des essais
+                </Link>
+              )}
             </section>
           )}
         </div>

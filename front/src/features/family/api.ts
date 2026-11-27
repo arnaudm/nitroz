@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { apiClient } from '@/lib/api-client';
 
-import type { Family, NewReward, RewardList } from './types';
+import type { Family, NewReward, RewardList, StudentDetail } from './types';
 
 const familyKey = ['family'] as const;
 
@@ -61,5 +61,12 @@ export function useMarkRewardGiven() {
   return useMutation({
     mutationFn: (id: number) => apiClient.post<void>(`/api/rewards/${id}/given`, {}),
     onSuccess: refresh,
+  });
+}
+
+export function useStudentDetail(studentId: number) {
+  return useQuery({
+    queryKey: ['family', 'detail', studentId],
+    queryFn: () => apiClient.get<StudentDetail>(`/api/family/students/${studentId}`),
   });
 }

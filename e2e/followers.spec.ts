@@ -1,0 +1,59 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+
+import { createFollower, createStudent } from './fixtures/accounts';
+import { TodayPage } from './pages/today.page';
+
+const audit = async (page: Page) => {
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(results.violations).toEqual([]);
+};
+
+const loginWith = async (page: Page, token: string) => {
+  await page.goto(`/connexion/lien/${token}`);
+  await page.getByRole('link', { name: 'Continuer' }).click();
+};
+
+test.describe('suivre un élève', () => {
+  test('un adulte en suivi complet prévoit une récompense et voit le détail', async ({ page }) => {
+    const student = await createStudent({
+      onboarded: true,
+      progress: [{ chapter: 'M01', stars: 1, nextKind: 'worksheet2', dueInDays: 2 }],
+    });
+    const { token } = await createFollower(student.id, 'full');
+    await loginWith(page, token);
+
+    await expect(page.getByText(/sur la cible/)).toBeVisible();
+    await page.getByRole('link', { name: 'Récompenses' }).click();
+    await expect(page.getByRole('heading', { name: 'Les récompenses de Léo' })).toBeVisible();
+    await page.getByRole('button', { name: 'Choisir le film du soir' }).click();
+    await page.getByRole('button', { name: 'Ajouter la récompense' }).click();
+    await expect(page.getByText('Dans 10 séances, à la 10e')).toBeVisible();
+    await audit(page);
+
+    await page.getByRole('link', { name: 'Famille', exact: true }).click();
+    await page.getByRole('link', { name: 'Voir le détail des essais' }).click();
+    await expect(page.getByRole('heading', { name: 'Léo, en détail' })).toBeVisible();
+    await audit(page);
+  });
+
+  test('l’élève voit la récompense prévue sur « Aujourd’hui »', async ({ page, browser }) => {
+    const student = await createStudent({ onboarded: true });
+    const { token: adultToken } = await createFollower(student.id, 'full');
+    const adult = await browser.newPage();
+    await loginWith(adult, adultToken);
+    await adult.getByRole('link', { name: 'Récompenses' }).click();
+    await adult.getByRole('textbox', { name: 'La récompense' }).fill('Une sortie au cinéma');
+    await adult.getByRole('button', { name: 'Ajouter la récompense' }).click();
+    await expect(adult.getByText('Récompense ajoutée')).toBeVisible();
+    await adult.close();
+
+    await new TodayPage(page).loginWith(student.token);
+
+    await expect(page.getByText('Une sortie au cinéma')).toBeVisible();
+    await expect(page.getByText(/Une récompense de tes parents, dans 10 séances/)).toBeVisible();
+  });
+});
