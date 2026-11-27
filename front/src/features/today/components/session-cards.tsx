@@ -183,19 +183,21 @@ export function NextSessionCard({ session, number }: { session: Session; number:
   );
 }
 
-// Une séance terminée aujourd'hui
+// Une séance terminée aujourd'hui : toute la carte mène au chapitre, pour revoir où on en est
 export function DoneSessionCard({ session, number }: { session: Session; number: number }) {
   return (
     <div
       data-m={session.chapter.subject}
-      className={`${mini} bg-fill-1 shadow-[inset_0_0_0_1px_var(--line)]`}
+      className={`${mini} relative bg-fill-1 shadow-[inset_0_0_0_1px_var(--line)] transition hover:bg-fill-2`}
     >
       <span className={`${tag} text-muted`}>
         <CheckIcon className="size-4.5 text-ok" />
         Séance {number} · faite
       </span>
       <b>
-        <ChapterTitle session={session} />
+        <Link to={`/chapitre/${session.chapter.code}`} className="after:absolute after:inset-0">
+          <ChapterTitle session={session} />
+        </Link>
       </b>
       <Stars count={session.stars} />
       <p className="text-muted">
@@ -206,6 +208,9 @@ export function DoneSessionCard({ session, number }: { session: Session; number:
             ? 'Feuille réussie.'
             : 'La feuille reviendra, l’étoile t’attend.'}
       </p>
+      <span aria-hidden="true" className="text-xs font-bold text-accent-text">
+        Voir mon avancement →
+      </span>
     </div>
   );
 }

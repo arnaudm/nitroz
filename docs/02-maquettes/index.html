@@ -306,6 +306,11 @@ a.skylink:hover { background: var(--card-2); }
 .mini.gagnee b { color: var(--reward-ink); }
 .mini.gagnee .ico { color: var(--gold); }
 .mini.seance.faite .stars { --s: 20px; }
+/* Une séance faite mène à son chapitre : toute la carte est cliquable */
+.mini.seance.faite { position: relative; transition: background .15s; }
+.mini.seance.faite:hover { background: var(--fill-2); }
+.mini.seance.faite b a::after { content: ""; position: absolute; inset: 0; }
+.mini.seance.faite .voir { font-size: var(--t-xs); font-weight: 700; color: var(--accent-text); }
 .jour { margin-bottom: 22px; }
 .objectif { margin-bottom: 22px; }
 .apres { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
@@ -1536,7 +1541,7 @@ function vueAujourdhui(el) {
     const t = byCode[x.code];
     const num = `Séance ${i + 1}`;
     if (x.faite) {
-      return `<div class="mini seance faite" data-m="${t.matiere}"><span class="stag">${ico('coche')}${num} · faite</span><b>${titreCode(t)}</b>${stars(etoiles(x.code))}<p>${x.faite.pct} %. ${x.faite.ok ? 'Feuille réussie.' : 'La feuille reviendra, l’étoile t’attend.'}</p></div>`;
+      return `<div class="mini seance faite" data-m="${t.matiere}"><span class="stag">${ico('coche')}${num} · faite</span><b><a href="#/chapitre/${x.code}">${titreCode(t)}</a></b>${stars(etoiles(x.code))}<p>${x.faite.pct} %. ${x.faite.ok ? 'Feuille réussie.' : 'La feuille reviendra, l’étoile t’attend.'}</p><span class="voir" aria-hidden="true">Voir mon avancement →</span></div>`;
     }
     if (i === aFaireIdx) {
       return carteDefi(x, { encours: !!x.encours, tag: num });

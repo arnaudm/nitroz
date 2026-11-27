@@ -67,6 +67,8 @@ describe('TodayPage', () => {
 
     expect(await screen.findByText('Bien joué, Léo. Encore une séance')).toBeInTheDocument();
     expect(screen.getByText('Séance 1 · faite')).toBeInTheDocument();
+    // la séance faite mène à son chapitre, pour revoir où on en est
+    expect(screen.getByRole('link', { name: /^M01 · / })).toHaveAttribute('href', '/chapitre/M01');
     expect(screen.getByText('85 %. Feuille réussie.')).toBeInTheDocument();
     expect(within(screen.getByRole('article')).getByText('Séance 2')).toBeInTheDocument();
     expect(screen.getByText('1 séance sur 10')).toBeInTheDocument();
