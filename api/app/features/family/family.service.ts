@@ -11,10 +11,12 @@ import type { StudySessionRow } from '../../models/StudySession';
 import User from '../../models/User';
 import type { UserRow } from '../../models/User';
 import { mondayOf, parisTodayYmd, toYmd } from '../../shared/dates';
+import type { Ymd } from '../../shared/dates';
 import { MAX_ATTEMPTS } from '../study-sessions/grading';
 import { getChapterContent } from '../tracks/chapters.service';
 import { getTrack } from '../tracks/tracks.service';
 import * as rules from '../today/today.rules';
+import { trajectory } from './trajectory.rules';
 
 const RECENT = 6;
 const CONFUSIONS = 10;
@@ -128,7 +130,20 @@ export const overview = async (student: UserRow, access: Access, now = new Date(
   if (access !== 'full') {
     return { ...base, full: null };
   }
+  // le premier jour de chaque chapitre commencé
+  const firstStarts = new Map<string, Ymd>();
+  for (const s of sessions) {
+    if (s.track === track && !firstStarts.has(s.chapter)) {
+      firstStarts.set(s.chapter, toYmd(s.started_at));
+    }
+  }
+  const total = trackInfo?.subjects.reduce((sum, sub) => sum + sub.chapters.length, 0) ?? 0;
   const full = {
+    trajectory: trackInfo?.examDate
+      ? trajectory(toYmd(student.created_at), trackInfo.examDate, today, total, [
+          ...firstStarts.values(),
+        ])
+      : null,
     sessionsTotal: finished.length,
     reward: next
       ? { label: next.label, sessionsLeft: Math.max(0, next.at_session - finished.length) }

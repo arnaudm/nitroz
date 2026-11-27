@@ -36,6 +36,8 @@ export interface Track {
   code: string;
   name: string;
   exam: string;
+  // la première épreuve, « AAAA-MM-JJ » : la fin de la trajectoire ; null si inconnue
+  examDate: string | null;
   open: boolean;
   subjects: Subject[];
 }
@@ -113,6 +115,7 @@ const readTrack = (root: string, code: string): Track | null => {
     code,
     name: meta.nom ?? code,
     exam: meta.examen ?? '',
+    examDate: /^\d{4}-\d{2}-\d{2}$/.test(meta['date-examen'] ?? '') ? meta['date-examen'] : null,
     open: meta.ouvert === 'oui',
     subjects: SUBJECTS.map((s) => ({
       ...s,

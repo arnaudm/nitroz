@@ -11,7 +11,21 @@ export const ConfusionParams = z.object({
 });
 
 // Ce que voit un adulte en suivi complet, en plus de l'encouragement
+export interface Trajectory {
+  start: string;
+  exam: string;
+  today: string;
+  total: number;
+  started: number;
+  target: number;
+  projection: number;
+  gap: number;
+  firstStarts: string[];
+}
+
 export interface FullView {
+  // jusqu'à l'examen du parcours ; null sans date d'examen
+  trajectory: Trajectory | null;
   sessionsTotal: number;
   reward: { label: string; sessionsLeft: number } | null;
   rewardsToGive: { label: string }[];
@@ -77,6 +91,7 @@ export const serialize = (family: Awaited<ReturnType<typeof getFamily>>): Family
     chapters: o.chapters,
     weekSessions: o.weekSessions,
     full: o.full && {
+      trajectory: o.full.trajectory,
       sessionsTotal: o.full.sessionsTotal,
       reward: o.full.reward,
       rewardsToGive: o.full.rewardsToGive,

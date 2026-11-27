@@ -27,6 +27,7 @@ describe('FamilyPage', () => {
     expect(within(leo).getByText(/3 essais sans réussir \(60 %\)/)).toBeInTheDocument();
     expect(within(leo).getByText(/Dans quel ordre calculer \?/)).toBeInTheDocument();
     expect(within(leo).getByText('90 %')).toBeInTheDocument();
+    expect(within(leo).getByText('12 chapitres de retard sur la cible')).toBeInTheDocument();
   });
 
   it('marque un point pas compris comme vu', async () => {

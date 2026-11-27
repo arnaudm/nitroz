@@ -2,6 +2,7 @@
 nom: 3ème, 2026-2027
 programme: 3ème
 examen: Brevet 2027
+date-examen: 2027-06-24
 ouvert: oui
 ---
 
@@ -13,6 +14,6 @@ Un parcours, c'est un programme et une année. Le programme de 3ème change d'un
 
 ## Contenu du dossier
 
-- `parcours.md` : ce fichier. L'en-tête est lu par le site.
+- `parcours.md` : ce fichier. L'en-tête est lu par le site ; `date-examen` borne la trajectoire que voient les parents, sans jamais être affichée. C'est une estimation (la première épreuve d'après `brevet-2027.md`, sources secondaires) : la corriger dès que le calendrier officiel paraît.
 - `<matiere>.md` : la liste des chapitres prévus dans la matière (code, nom, thème du programme, priorité). C'est elle qui donne l'ordre conseillé.
 - `<matiere>/<CODE>-<nom>/` : un dossier par chapitre, avec ses fiches (`cours.md`, `exercices-1.md`, `exercices-2.md`, `corrige.md`), ses figures et ses PDF.

@@ -7,6 +7,7 @@ import { StreakCard } from '@/features/today/components/streak-card';
 import { KINDS, plural } from '@/features/today/types';
 
 import type { FamilyStudent, FullView } from '../types';
+import { TrajectoryChart } from './trajectory-chart';
 
 const panel = 'rounded-(--r-l) border border-line bg-card px-5.5 py-5';
 const panelTitle = 'mb-3 font-head text-(length:--t-m) leading-[1.25] font-bold';
@@ -115,6 +116,7 @@ export function StudentOverview({ student, onSeen, seeing }: Props) {
         </div>
       </header>
 
+      {full?.trajectory && <TrajectoryChart data={full.trajectory} />}
       <div className="grid items-start gap-3.5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="flex flex-col gap-3.5">
           <WeekBar done={student.week.done} planned={student.week.planned} />

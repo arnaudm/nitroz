@@ -6,7 +6,21 @@ import type { DayState, Kind, Session } from '@/features/today/types';
 
 type ChapterRef = Session['chapter'];
 
+export interface Trajectory {
+  start: string;
+  exam: string;
+  today: string;
+  total: number;
+  started: number;
+  target: number;
+  projection: number;
+  // positif : en avance sur la cible
+  gap: number;
+  firstStarts: string[];
+}
+
 export interface FullView {
+  trajectory: Trajectory | null;
   sessionsTotal: number;
   reward: { label: string; sessionsLeft: number } | null;
   rewardsToGive: { label: string }[];

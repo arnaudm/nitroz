@@ -152,6 +152,17 @@ export const aFamilyStudent = (overrides: Partial<FamilyStudent> = {}): FamilySt
   ],
   weekSessions: [{ id: 3, chapter: M01, date: '2026-11-27' }],
   full: {
+    trajectory: {
+      start: '2026-11-02',
+      exam: '2027-06-24',
+      today: '2026-11-27',
+      total: 136,
+      started: 3,
+      target: 15,
+      projection: 30,
+      gap: -12,
+      firstStarts: ['2026-11-05', '2026-11-12', '2026-11-20'],
+    },
     sessionsTotal: 12,
     reward: { label: 'Choisir le film du soir', sessionsLeft: 3 },
     rewardsToGive: [],
