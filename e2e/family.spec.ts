@@ -11,7 +11,7 @@ const audit = async (page: import('@playwright/test').Page) => {
 };
 
 test.describe('famille', () => {
-  test('le parent prévenu donne son accord, et le lien ne sert qu’une fois', async ({ page }) => {
+  test('le parent prévenu donne son accord et voit où en est l’élève', async ({ page }) => {
     const { invitation } = await createParentNotice();
 
     await page.goto(`/invitation/${invitation}`);
@@ -22,6 +22,12 @@ test.describe('famille', () => {
     await page.getByRole('button', { name: 'Je suis d’accord' }).click();
 
     await expect(page).toHaveURL(/\/famille$/);
+    await expect(page.getByRole('heading', { name: 'La famille', level: 1 })).toBeVisible();
+    const leo = page.getByRole('article', { name: 'Léo' });
+    await expect(leo.getByText(/0 séance sur \d+/)).toBeVisible();
+    await expect(leo.getByRole('heading', { name: 'Sa série' })).toBeVisible();
+    await expect(leo.getByRole('heading', { name: 'Dernières séances' })).toBeVisible();
+    await audit(page);
 
     // le lien a servi : le revoir dit qu'il suffit de se connecter
     await page.goto(`/invitation/${invitation}`);
@@ -48,5 +54,18 @@ test.describe('famille', () => {
     ).toBeVisible();
     await page.goto(`/invitation/${invitation}`);
     await expect(page.getByRole('heading', { name: 'Ce lien ne marche plus' })).toBeVisible();
+  });
+
+  test('l’espace famille ne défile pas horizontalement sur téléphone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const { invitation } = await createParentNotice();
+    await page.goto(`/invitation/${invitation}`);
+    await page.getByRole('button', { name: 'Je suis d’accord' }).click();
+    await expect(page.getByRole('article', { name: 'Léo' })).toBeVisible();
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(0);
   });
 });

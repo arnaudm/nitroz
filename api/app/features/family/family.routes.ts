@@ -1,0 +1,11 @@
+import { express } from '@igojs/server';
+
+import { requireAuth } from '../../shared/authentication';
+import * as controller from './family.controller';
+
+const router = express.Router();
+
+router.get('/', requireAuth, controller.show);
+router.post('/confusions/:id/seen', requireAuth, controller.markConfusionSeen);
+
+export default router;

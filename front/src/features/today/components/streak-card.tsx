@@ -11,16 +11,24 @@ const STATE_LABELS = {
   upcoming: 'à venir',
 };
 
-const leftSentence = (left: number) =>
+const leftSentence = (left: number, name?: string) =>
   left === 0
     ? 'Cette semaine, un jour de plus sans séance la remettrait à zéro.'
-    : `Tu peux encore manquer ${left > 1 ? `${left} jours` : 'un jour'} cette semaine sans la casser.`;
+    : `${name ? `${name} peut` : 'Tu peux'} encore manquer ${left > 1 ? `${left} jours` : 'un jour'} cette semaine sans la casser.`;
+
+type StreakCardProps = {
+  streak: Pick<Today['streak'], 'days' | 'missesLeft' | 'week'> & { savedYesterday?: boolean };
+  // la série d'un élève vue par un adulte : on parle de lui, pas à lui
+  name?: string;
+};
 
 // La série : les jours de révision d'affilée, et la semaine jour par jour
-export function StreakCard({ streak }: { streak: Today['streak'] }) {
+export function StreakCard({ streak, name }: StreakCardProps) {
   return (
     <section className="rounded-(--r-l) border border-line bg-card px-5.5 py-5">
-      <h2 className="mb-3.5 font-head text-(length:--t-m) leading-[1.25] font-bold">Ta série</h2>
+      <h2 className="mb-3.5 font-head text-(length:--t-m) leading-[1.25] font-bold">
+        {name ? 'Sa série' : 'Ta série'}
+      </h2>
       {streak.days > 0 ? (
         <div className="flex items-center gap-3.5">
           <b className="font-head text-xxl leading-none font-extrabold text-accent-text">
@@ -33,7 +41,11 @@ export function StreakCard({ streak }: { streak: Today['streak'] }) {
           </span>
         </div>
       ) : (
-        <p className="text-muted">Ta série commence avec ta première séance terminée.</p>
+        <p className="text-muted">
+          {name
+            ? 'La série commence avec sa première séance terminée.'
+            : 'Ta série commence avec ta première séance terminée.'}
+        </p>
       )}
       <ol className="my-4.5 grid grid-cols-7 gap-1">
         {streak.week.map((day, i) => (
@@ -61,10 +73,10 @@ export function StreakCard({ streak }: { streak: Today['streak'] }) {
           </li>
         ))}
       </ol>
-      <p className="text-muted">{leftSentence(streak.missesLeft)}</p>
+      <p className="text-muted">{leftSentence(streak.missesLeft, name)}</p>
       {streak.savedYesterday && (
         <p className="mt-3 rounded-m bg-fill-1 px-3.5 py-2.5 text-muted">
-          Pas de séance hier : ta série continue.
+          Pas de séance hier : {name ? 'sa' : 'ta'} série continue.
         </p>
       )}
     </section>

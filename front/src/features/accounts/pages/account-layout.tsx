@@ -1,6 +1,6 @@
 import { Navigate } from 'react-router';
 
-import { SiteShell } from '@/components/layout/site-shell';
+import { FamilyShell } from '@/features/family/sections/family-shell';
 
 import { useMe } from '../api';
 import { StudentShell } from '../sections/student-shell';
@@ -13,7 +13,7 @@ export function AccountLayout() {
     return null;
   }
   if (me.role === 'follower') {
-    return <SiteShell />;
+    return <FamilyShell />;
   }
   if (!me.onboarded) {
     return <Navigate to="/bienvenue" replace />;

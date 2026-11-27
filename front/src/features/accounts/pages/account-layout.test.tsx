@@ -19,12 +19,11 @@ describe('AccountLayout', () => {
     expect(await screen.findByRole('link', { name: 'Aujourd’hui' })).toBeInTheDocument();
   });
 
-  it('ne met pas un adulte dans l’espace élève', async () => {
+  it('garde un adulte dans l’espace famille', async () => {
     server.use(http.get('/api/accounts/me', () => HttpResponse.json(aParent())));
 
     renderWithProviders(<AccountLayout />, { route: '/compte' });
 
-    expect(await screen.findByRole('banner')).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Aujourd’hui' })).not.toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: 'Famille' })).toBeInTheDocument();
   });
 });

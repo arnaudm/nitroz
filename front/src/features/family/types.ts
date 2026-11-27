@@ -1,0 +1,55 @@
+// Reflète api/app/features/family/family.dto.ts
+import type { Access } from '@/features/invitations/types';
+
+export type { Access };
+import type { DayState, Kind, Session } from '@/features/today/types';
+
+type ChapterRef = Session['chapter'];
+
+export interface FullView {
+  sessionsTotal: number;
+  reward: { label: string; sessionsLeft: number } | null;
+  rewardsToGive: { label: string }[];
+  blocked: { chapter: ChapterRef; kind: Kind; score: number | null }[];
+  confusions: {
+    id: number;
+    chapter: ChapterRef;
+    label: string;
+    level: number;
+    date: string;
+    seen: boolean;
+  }[];
+  recent: {
+    id: number;
+    chapter: ChapterRef;
+    kind: Kind;
+    date: string;
+    score: number | null;
+    passed: boolean | null;
+  }[];
+}
+
+export interface FamilyStudent {
+  id: number;
+  firstName: string | null;
+  avatar: string | null;
+  access: Access;
+  track: { name: string; exam: string } | null;
+  week: { done: number; planned: number };
+  streak: {
+    days: number;
+    missesLeft: number;
+    week: { date: string; state: DayState; today: boolean }[];
+  };
+  chaptersStarted: number;
+  stars: number;
+  chapters: { chapter: ChapterRef; stars: number }[];
+  weekSessions: { id: number; chapter: ChapterRef; date: string }[];
+  // ce que voit le suivi complet ; null en encouragement
+  full: FullView | null;
+}
+
+export interface Family {
+  date: string;
+  students: FamilyStudent[];
+}

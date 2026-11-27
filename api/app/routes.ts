@@ -3,6 +3,7 @@ import type { Express } from 'express';
 import accounts from './features/accounts/accounts.routes';
 import chapters from './features/chapters/chapters.routes';
 import confusions from './features/confusions/confusions.routes';
+import family from './features/family/family.routes';
 import invitations from './features/invitations/invitations.routes';
 import studySessions from './features/study-sessions/study-sessions.routes';
 import today from './features/today/today.routes';
@@ -12,6 +13,7 @@ export const init = (app: Express) => {
   app.api('/accounts', accounts);
   app.api('/chapters', chapters);
   app.api('/confusions', confusions);
+  app.api('/family', family);
   app.api('/invitations', invitations);
   app.api('/study-sessions', studySessions);
   app.api('/today', today);

@@ -1,0 +1,187 @@
+import Attempt from '../../models/Attempt';
+import type { AttemptRow } from '../../models/Attempt';
+import ChapterProgress from '../../models/ChapterProgress';
+import Confusion from '../../models/Confusion';
+import Follower from '../../models/Follower';
+import type { Access } from '../../models/Follower';
+import Reward from '../../models/Reward';
+import StudySchedule from '../../models/StudySchedule';
+import StudySession from '../../models/StudySession';
+import type { StudySessionRow } from '../../models/StudySession';
+import User from '../../models/User';
+import type { UserRow } from '../../models/User';
+import { mondayOf, parisTodayYmd, toYmd } from '../../shared/dates';
+import { MAX_ATTEMPTS } from '../study-sessions/grading';
+import { getChapterContent } from '../tracks/chapters.service';
+import { getTrack } from '../tracks/tracks.service';
+import * as rules from '../today/today.rules';
+
+const RECENT = 6;
+const CONFUSIONS = 10;
+
+// Un chapitre nommé par son code et son titre, même sans fiche écrite
+export const chapterRef = (track: string, code: string) => {
+  const content = getChapterContent(track, code);
+  if (content) {
+    return {
+      code,
+      title: content.title,
+      subject: content.subject as string,
+      subjectName: content.subjectName,
+    };
+  }
+  const subject = getTrack(track)?.subjects.find((s) => s.chapters.some((c) => c.code === code));
+  return {
+    code,
+    title: subject?.chapters.find((c) => c.code === code)?.name ?? code,
+    subject: subject?.code ?? '',
+    subjectName: subject?.name ?? '',
+  };
+};
+
+// Les élèves qu'un adulte suit, une fois l'invitation acceptée, avec son niveau d'accès pour chacun
+export const followedStudents = async (adult: UserRow) => {
+  const links = await Follower.where({ user_id: adult.id, status: 'accepted' }).order('id').list();
+  const followed: { student: UserRow; access: Access }[] = [];
+  for (const link of links) {
+    const student = await User.find(link.student_id);
+    if (student) {
+      followed.push({ student, access: link.access });
+    }
+  }
+  return followed;
+};
+
+const lastAttempts = async (sessions: StudySessionRow[]) => {
+  const byId = new Map<number, AttemptRow[]>();
+  if (sessions.length === 0) {
+    return byId;
+  }
+  const attempts = await Attempt.where({ study_session_id: sessions.map((s) => s.id) })
+    .order('number')
+    .list();
+  for (const a of attempts) {
+    byId.set(a.study_session_id, [...(byId.get(a.study_session_id) ?? []), a]);
+  }
+  return byId;
+};
+
+// Le tableau de bord d'un élève : l'encouragement s'arrête à la semaine, la série et les étoiles
+export const overview = async (student: UserRow, access: Access, now = new Date()) => {
+  const today = parisTodayYmd(now);
+  const track = student.track ?? '';
+  const [schedules, sessions, progress, rewards, confusions] = await Promise.all([
+    StudySchedule.where({ student_id: student.id }).list(),
+    StudySession.where({ student_id: student.id }).order('started_at').list(),
+    ChapterProgress.where({ student_id: student.id, track }).list(),
+    Reward.where({ student_id: student.id }).order('at_session').list(),
+    Confusion.where({ student_id: student.id }).order('created_at desc').limit(CONFUSIONS).list(),
+  ]);
+
+  const schedule = schedules.map((s) => ({ since: toYmd(s.since), days: s.days }));
+  const finished = sessions
+    .filter((s) => s.finished_at && s.day)
+    .toSorted((a, b) => a.finished_at!.getTime() - b.finished_at!.getTime());
+  const finishedDays = finished.map((s) => toYmd(s.day!));
+  const attempts = await lastAttempts(finished);
+  const last = (s: StudySessionRow) => attempts.get(s.id)?.at(-1) ?? null;
+
+  // Où ça bloque : la dernière séance du chapitre a épuisé ses essais sans réussir
+  const latest = new Map<string, StudySessionRow>();
+  for (const s of finished) {
+    latest.set(s.chapter, s);
+  }
+  const blocked = [...latest.values()]
+    .filter((s) => (attempts.get(s.id)?.length ?? 0) >= MAX_ATTEMPTS && last(s)?.passed === false)
+    .map((s) => ({
+      chapter: chapterRef(track, s.chapter),
+      kind: s.kind,
+      score: last(s)?.score ?? null,
+    }));
+
+  const next = rewards.find((r) => !r.reached_at);
+  const trackInfo = getTrack(track);
+
+  const monday = mondayOf(today);
+  const ongoing = sessions.find((s) => !s.finished_at && !s.abandoned_at && s.track === track);
+  const startedCodes = new Set(progress.map((p) => p.chapter));
+  if (ongoing) {
+    startedCodes.add(ongoing.chapter);
+  }
+  const base = {
+    student,
+    access,
+    chapters: [...startedCodes].toSorted().map((code) => ({
+      chapter: chapterRef(track, code),
+      stars: progress.find((p) => p.chapter === code)?.stars ?? 0,
+    })),
+    weekSessions: finished
+      .filter((s) => toYmd(s.day!) >= monday)
+      .toReversed()
+      .map((s) => ({ id: s.id, chapter: chapterRef(track, s.chapter), date: toYmd(s.day!) })),
+    track: trackInfo ? { name: trackInfo.name, exam: trackInfo.exam } : null,
+    week: rules.weekProgress(today, schedule, finishedDays),
+    streak: rules.streak(today, schedule, finishedDays),
+    chaptersStarted: progress.length,
+    stars: progress.reduce((sum, p) => sum + p.stars, 0),
+  };
+  if (access !== 'full') {
+    return { ...base, full: null };
+  }
+  const full = {
+    sessionsTotal: finished.length,
+    reward: next
+      ? { label: next.label, sessionsLeft: Math.max(0, next.at_session - finished.length) }
+      : null,
+    rewardsToGive: rewards
+      .filter((r) => r.reached_at && !r.given_at)
+      .map((r) => ({ label: r.label })),
+    blocked,
+    confusions: confusions.map((c) => ({
+      id: c.id,
+      chapter: chapterRef(c.track, c.chapter),
+      label: c.box_label,
+      level: c.level,
+      date: c.created_at,
+      seen: c.seen_by_parent_at !== null,
+    })),
+    recent: finished
+      .slice(-RECENT)
+      .toReversed()
+      .map((s) => ({
+        id: s.id,
+        chapter: chapterRef(track, s.chapter),
+        kind: s.kind,
+        day: toYmd(s.day!),
+        score: last(s)?.score ?? null,
+        passed: last(s)?.passed ?? null,
+      })),
+  };
+  return { ...base, full };
+};
+
+export const getFamily = async (adult: UserRow, now = new Date()) => {
+  const followed = await followedStudents(adult);
+  return {
+    today: parisTodayYmd(now),
+    students: await Promise.all(followed.map((f) => overview(f.student, f.access, now))),
+  };
+};
+
+export type SeenResult = { ok: true } | { error: 'not_found' | 'forbidden' };
+
+// Un point « pas compris » vu par un adulte en suivi complet de l'élève
+export const markConfusionSeen = async (adult: UserRow, id: number): Promise<SeenResult> => {
+  const confusion = await Confusion.find(id);
+  if (!confusion) {
+    return { error: 'not_found' };
+  }
+  const followed = await followedStudents(adult);
+  if (!followed.some((f) => f.student.id === confusion.student_id && f.access === 'full')) {
+    return { error: 'forbidden' };
+  }
+  if (!confusion.seen_by_parent_at) {
+    await confusion.update({ seen_by_parent_at: new Date() });
+  }
+  return { ok: true };
+};

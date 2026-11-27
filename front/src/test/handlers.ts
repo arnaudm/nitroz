@@ -1,6 +1,7 @@
 import { http, HttpResponse } from 'msw';
 
 import type { Me, Settings } from '@/features/accounts/types';
+import type { Family, FamilyStudent } from '@/features/family/types';
 import type { Invitation } from '@/features/invitations/types';
 import type { Today } from '@/features/today/types';
 import type { Track } from '@/features/tracks/types';
@@ -115,6 +116,67 @@ export const aToday = (overrides: Partial<Today> = {}): Today => ({
 });
 
 // Document de problème, comme igo le renvoie
+const M01 = {
+  code: 'M01',
+  title: 'Calculs de base : priorités, relatifs, fractions',
+  subject: 'maths',
+  subjectName: 'Mathématiques',
+};
+const F01 = { code: 'F01', title: 'Classes de mots', subject: 'francais', subjectName: 'Français' };
+
+export const aFamilyStudent = (overrides: Partial<FamilyStudent> = {}): FamilyStudent => ({
+  id: 1,
+  firstName: 'Léo',
+  avatar: 'fox',
+  access: 'full',
+  track: { name: '3ème, 2026-2027', exam: 'Brevet 2027' },
+  week: { done: 6, planned: 10 },
+  streak: {
+    days: 4,
+    missesLeft: 1,
+    week: [
+      '2026-11-23',
+      '2026-11-24',
+      '2026-11-25',
+      '2026-11-26',
+      '2026-11-27',
+      '2026-11-28',
+      '2026-11-29',
+    ].map((date, i) => ({ date, state: i < 4 ? 'done' : 'upcoming', today: i === 4 })),
+  },
+  chaptersStarted: 3,
+  stars: 5,
+  chapters: [
+    { chapter: M01, stars: 2 },
+    { chapter: F01, stars: 0 },
+  ],
+  weekSessions: [{ id: 3, chapter: M01, date: '2026-11-27' }],
+  full: {
+    sessionsTotal: 12,
+    reward: { label: 'Choisir le film du soir', sessionsLeft: 3 },
+    rewardsToGive: [],
+    blocked: [{ chapter: F01, kind: 'new', score: 60 }],
+    confusions: [
+      {
+        id: 7,
+        chapter: M01,
+        label: 'Dans quel ordre calculer ?',
+        level: 2,
+        date: '2026-11-26T17:30:00.000Z',
+        seen: false,
+      },
+    ],
+    recent: [{ id: 3, chapter: M01, kind: 'new', date: '2026-11-27', score: 90, passed: true }],
+  },
+  ...overrides,
+});
+
+export const aFamily = (overrides: Partial<Family> = {}): Family => ({
+  date: '2026-11-27',
+  students: [aFamilyStudent()],
+  ...overrides,
+});
+
 export const problem = (
   status: number,
   type: string,
@@ -147,4 +209,6 @@ export const handlers = [
   http.get('/api/invitations/:token', () => HttpResponse.json(anInvitation())),
   http.post('/api/invitations/:token/accept', () => HttpResponse.json(aParent())),
   http.post('/api/invitations/:token/refuse', () => new HttpResponse(null, { status: 204 })),
+  http.get('/api/family', () => HttpResponse.json(aFamily())),
+  http.post('/api/family/confusions/:id/seen', () => new HttpResponse(null, { status: 204 })),
 ];

@@ -1,0 +1,88 @@
+import { z } from 'zod';
+
+import type { Access } from '../../models/Follower';
+import type { StudySessionKind } from '../../models/StudySession';
+import type { ChapterRef } from '../today/today.dto';
+import type { DayState } from '../today/today.rules';
+import type { getFamily } from './family.service';
+
+export const ConfusionParams = z.object({
+  id: z.coerce.number().int().positive(),
+});
+
+// Ce que voit un adulte en suivi complet, en plus de l'encouragement
+export interface FullView {
+  sessionsTotal: number;
+  reward: { label: string; sessionsLeft: number } | null;
+  rewardsToGive: { label: string }[];
+  blocked: { chapter: ChapterRef; kind: StudySessionKind; score: number | null }[];
+  confusions: {
+    id: number;
+    chapter: ChapterRef;
+    label: string;
+    level: number;
+    date: string;
+    seen: boolean;
+  }[];
+  recent: {
+    id: number;
+    chapter: ChapterRef;
+    kind: StudySessionKind;
+    date: string;
+    score: number | null;
+    passed: boolean | null;
+  }[];
+}
+
+export interface FamilyStudent {
+  id: number;
+  firstName: string | null;
+  avatar: string | null;
+  access: Access;
+  track: { name: string; exam: string } | null;
+  week: { done: number; planned: number };
+  streak: {
+    days: number;
+    missesLeft: number;
+    week: { date: string; state: DayState; today: boolean }[];
+  };
+  chaptersStarted: number;
+  stars: number;
+  chapters: { chapter: ChapterRef; stars: number }[];
+  weekSessions: { id: number; chapter: ChapterRef; date: string }[];
+  full: FullView | null;
+}
+
+export interface Family {
+  date: string;
+  students: FamilyStudent[];
+}
+
+export const serialize = (family: Awaited<ReturnType<typeof getFamily>>): Family => ({
+  date: family.today,
+  students: family.students.map((o) => ({
+    id: o.student.id,
+    firstName: o.student.first_name,
+    avatar: o.student.avatar,
+    access: o.access,
+    track: o.track,
+    week: o.week,
+    streak: {
+      days: o.streak.days,
+      missesLeft: o.streak.missesLeft,
+      week: o.streak.week.map((d) => ({ date: d.day, state: d.state, today: d.today })),
+    },
+    chaptersStarted: o.chaptersStarted,
+    stars: o.stars,
+    chapters: o.chapters,
+    weekSessions: o.weekSessions,
+    full: o.full && {
+      sessionsTotal: o.full.sessionsTotal,
+      reward: o.full.reward,
+      rewardsToGive: o.full.rewardsToGive,
+      blocked: o.full.blocked,
+      confusions: o.full.confusions.map((c) => ({ ...c, date: c.date.toISOString() })),
+      recent: o.full.recent.map(({ day, ...s }) => ({ ...s, date: day })),
+    },
+  })),
+});

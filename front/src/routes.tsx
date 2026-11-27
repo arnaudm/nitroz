@@ -68,6 +68,13 @@ const routes = createBrowserRouter([
             ],
           },
           {
+            // L'espace famille, pour les adultes qui suivent un élève
+            lazy: () => import('@/features/family/pages/family-layout'),
+            children: [
+              { path: 'famille', lazy: () => import('@/features/family/pages/family-page') },
+            ],
+          },
+          {
             // Mon compte, dans l'espace de chacun
             lazy: () => import('@/features/accounts/pages/account-layout'),
             children: [
