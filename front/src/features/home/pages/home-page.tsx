@@ -10,49 +10,47 @@ import {
   TextLink,
 } from '@/components/ui/typography';
 
-import { useOpenTracks } from '@/features/tracks/api';
-import { chapterCount } from '@/features/tracks/types';
-
 import { SubjectsSection } from '../sections/subjects-section';
 
 const section = 'flex max-w-230 flex-col gap-5.5';
 
 const HOOKS = [
   'Une seule notion par séance.',
-  'Peu de texte, beaucoup d’air.',
+  'Peu de texte à lire.',
   'Les premiers exercices sont faciles : tu démarres en réussissant.',
+  'Tu sais tout de suite si c’est juste, avec un indice quand ça ne l’est pas.',
   'Pas de chrono, pas de classement.',
   'Chaque séance terminée te fait avancer, même quand tout n’est pas juste.',
 ];
 
 const STARS = [
-  ['La première', 'Tu lis le cours, puis tu fais la feuille 1.'],
-  ['La deuxième', 'Deux jours plus tard, la feuille 2, sans regarder le cours.'],
+  ['La première', 'Tu lis le cours et tu réussis la feuille 1.'],
+  ['La deuxième', 'Deux jours plus tard, la feuille 2, sans le cours.'],
   ['La troisième', 'Une semaine après, une révision. Le chapitre est maîtrisé.'],
 ];
 
 const FAQ: [string, string][] = [
   ['C’est gratuit ?', 'Oui, pendant toute la saison pilote, pour l’année de 3ème 2026-2027.'],
   ['Ça marche sur téléphone ?', 'Oui : téléphone, tablette ou ordinateur. Rien à installer.'],
-  ['Combien de temps par jour ?', 'Deux séances, à ton rythme. Il n’y a pas de chrono.'],
+  [
+    'Il faut réviser combien ?',
+    'Deux courtes séances par jour de révision. Tu choisis tes jours, et tu peux t’arrêter après la deuxième.',
+  ],
   ['Et si je rate un jour ?', 'Tu peux manquer deux jours par semaine sans casser ta série.'],
   ['Et après la 3ème ?', 'D’autres programmes suivront.'],
 ];
 
 // L'accueil d'un visiteur : pas de barre ni de séance, il n'a encore rien commencé.
+// Pas de nombre de chapitres en accroche : on montre la prochaine marche, pas l'escalier.
 export function HomePage() {
-  // Les nombres de l'accroche viennent du parcours ; sans eux, la phrase tient seule
-  const track = useOpenTracks().data?.tracks[0];
-
   return (
     <>
       <PageTitle>Tout le programme de 3ème, par petites séances</PageTitle>
       <section className="max-w-190 pt-10 pb-2">
         <DisplayTitle>Tout le programme de 3ème, par petites séances.</DisplayTitle>
         <Lead className="mt-5 max-w-[40ch]">
-          {track && `${chapterCount(track)} chapitres, ${track.subjects.length} matières. `}
-          Chaque jour, deux courtes séances : le site te dit quoi réviser, et chaque chapitre se
-          gagne en trois étoiles.
+          Deux courtes séances par jour de révision : le site te dit quoi réviser, et chaque
+          chapitre a trois étoiles à gagner.
         </Lead>
         <div className="mt-7.5 flex flex-wrap items-center gap-x-5 gap-y-3.5">
           <ButtonLink to="/inscription" size="big">
@@ -74,7 +72,7 @@ export function HomePage() {
         <section className={section}>
           <SectionTitle>Un chapitre, trois étoiles</SectionTitle>
           <Lead>
-            Tu reviens sur chaque chapitre au bon moment. C’est ce qui le fait rester, jusqu’à
+            Tu reviens sur chaque chapitre au bon moment. C’est comme ça qu’il reste en tête jusqu’à
             l’examen.
           </Lead>
           <ol className="mt-4.5 grid gap-7 sm:grid-cols-3">
@@ -89,6 +87,9 @@ export function HomePage() {
               </li>
             ))}
           </ol>
+          <p className="text-muted">
+            Pas réussi du premier coup ? Tu réessaies, et ta séance compte quand même.
+          </p>
         </section>
 
         <section className={section}>
@@ -101,19 +102,12 @@ export function HomePage() {
 
         <SubjectsSection />
 
-        <section className={section}>
-          <SectionTitle>La saison pilote</SectionTitle>
-          <Lead>
-            Cette année, le site s’ouvre aux élèves de 3ème, pour l’année 2026-2027. C’est gratuit.
-          </Lead>
-          <Lead>D’autres programmes suivront.</Lead>
-        </section>
-
         <section className="flex max-w-[54ch] flex-col gap-2.5 text-muted">
           <h2 className="font-head text-l font-extrabold text-ink">Et tes parents ?</h2>
           <p>
-            À l’inscription, on prévient un parent. Il peut suivre tes séances et prévoir une
-            récompense. Tes grands-parents aussi peuvent suivre, si tu les invites.
+            À l’inscription, tu donnes l’e-mail d’un parent. Il voit tes séances, tes étoiles et tes
+            réponses, et peut prévoir une récompense. Tes grands-parents aussi peuvent suivre, si tu
+            les invites.
           </p>
         </section>
 

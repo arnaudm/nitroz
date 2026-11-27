@@ -22,9 +22,9 @@ export function SubjectsSection() {
       {track && (
         <>
           <Lead>
-            Dans cette première version, tout y est : les {chapterCount(track)} chapitres du{' '}
-            {lowerFirst(track.exam)}, dans les {track.subjects.length} matières des épreuves
-            écrites. Chaque point est un chapitre.
+            Les {chapterCount(track)} chapitres du {lowerFirst(track.exam)}, dans les{' '}
+            {track.subjects.length} matières des épreuves écrites. Ils arrivent au fil de l’année,
+            en commençant par les maths. Chaque point est un chapitre.
           </Lead>
           <SubjectsList subjects={track.subjects} />
         </>

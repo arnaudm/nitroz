@@ -80,7 +80,7 @@ Tous les comptes
 
 | Page | Ce qu'on y voit | Action principale |
 |---|---|---|
-| Présentation | Pour l'élève de 3ème : « Tout le programme de 3ème, par petites séances », puis « chaque jour, deux courtes séances ». Pas de barre ni de séance : le visiteur n'a encore rien commencé. Puis « Fait pour ceux qui n'aiment pas réviser », un chapitre et ses trois étoiles, une récompense des parents, toutes les matières, la saison pilote, une phrase pour les parents, quelques questions. Pas de durée promise, pas de papier, le brevet n'apparaît que comme un fait | Créer mon compte |
+| Présentation | Pour l'élève de 3ème : « Tout le programme de 3ème, par petites séances », puis « deux courtes séances par jour de révision », sans nombre de chapitres. Pas de barre ni de séance : le visiteur n'a encore rien commencé. Puis « Fait pour ceux qui n'aiment pas réviser », un chapitre et ses trois étoiles (à réussir, avec « ta séance compte quand même »), une récompense des parents, toutes les matières (qui arrivent au fil de l'année, en commençant par les maths), ce que le parent voit, quelques questions. La saison pilote tient dans une ligne sous le bouton et dans les questions. Pas de durée promise, pas de papier, pas de fonction promise avant d'exister, le brevet n'apparaît que comme un fait | Créer mon compte |
 | Inscription | Prénom, e-mail, programme (3ème, 2026-2027), e-mail d'un parent (toujours demandé, pour le prévenir) | Recevoir mon lien |
 | Connexion | E-mail. Après envoi : « regarde ta boîte mail », champ pour le code à 6 chiffres, renvoyer le lien | Recevoir mon lien, puis Me connecter |
 | Arrivée par le lien | « C'est bon, tu es connecté », ou lien expiré, ou lien déjà utilisé (avec « Recevoir un nouveau lien ») | Continuer |

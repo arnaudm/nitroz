@@ -26,8 +26,14 @@ describe('HomePage', () => {
     expect(await screen.findByText('Mathématiques')).toBeInTheDocument();
     expect(document.title).toBe('Tout le programme de 3ème, par petites séances · Nitroz');
     expect(
-      screen.getByText(/^3 chapitres, 2 matières\. Chaque jour, deux courtes séances/),
+      screen.getByText(/^Deux courtes séances par jour de révision : le site te dit quoi réviser/),
     ).toBeInTheDocument();
+  });
+
+  it('ne montre pas le nombre de chapitres en accroche', () => {
+    renderWithProviders(<HomePage />);
+
+    expect(screen.queryByText(/^\d+ chapitres, \d+ matières/)).not.toBeInTheDocument();
   });
 
   it('ne promet pas de durée', () => {

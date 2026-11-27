@@ -16,7 +16,7 @@ describe('SubjectsSection', () => {
     expect(screen.getByText('2 chapitres')).toBeInTheDocument();
     expect(screen.getByText('1 chapitre')).toBeInTheDocument();
     expect(
-      screen.getByText(/les 3 chapitres du brevet 2027, dans les 2 matières/),
+      screen.getByText(/Les 3 chapitres du brevet 2027, dans les 2 matières/),
     ).toBeInTheDocument();
     expect(
       screen.getByTitle('M01 · Relatifs, fractions, priorités opératoires'),

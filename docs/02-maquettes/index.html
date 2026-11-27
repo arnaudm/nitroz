@@ -1231,40 +1231,37 @@ function vuePresentation(el) {
   const N = THEMES.length;
   el.innerHTML = `<section class="acc-hero">
       <h1>Tout le programme de 3ème, par petites séances.</h1>
-      <p class="lead">${N} chapitres, 8 matières. Chaque jour, deux courtes séances : le site te dit quoi réviser, et chaque chapitre se gagne en trois étoiles.</p>
+      <p class="lead">Deux courtes séances par jour de révision : le site te dit quoi réviser, et chaque chapitre a trois étoiles à gagner.</p>
       <div class="actions"><a class="btn big" href="#/inscription">Créer mon compte</a><a class="lnk" href="#/connexion">J’ai déjà un compte</a></div>
       <p class="gratuit">Gratuit cette année : la saison pilote est ouverte aux élèves de 3ème.</p></section>
     <div class="acc">
     <section class="acc-sec acc-accroche"><h2>Fait pour ceux qui n’aiment pas réviser</h2>
-      <ul><li>Une seule notion par séance.</li><li>Peu de texte, beaucoup d’air.</li><li>Les premiers exercices sont faciles : tu démarres en réussissant.</li>
-        <li>Pas de chrono, pas de classement.</li><li>Chaque séance terminée te fait avancer, même quand tout n’est pas juste.</li></ul></section>
+      <ul><li>Une seule notion par séance.</li><li>Peu de texte à lire.</li><li>Les premiers exercices sont faciles : tu démarres en réussissant.</li>
+        <li>Tu sais tout de suite si c’est juste, avec un indice quand ça ne l’est pas.</li><li>Pas de chrono, pas de classement.</li><li>Chaque séance terminée te fait avancer, même quand tout n’est pas juste.</li></ul></section>
 
     <section class="acc-sec"><h2>Un chapitre, trois étoiles</h2>
-      <p>Tu reviens sur chaque chapitre au bon moment. C’est ce qui le fait rester, jusqu’à l’examen.</p>
+      <p>Tu reviens sur chaque chapitre au bon moment. C’est comme ça qu’il reste en tête jusqu’à l’examen.</p>
       <ol class="acc-trois">
-        <li>${starSvg('')}<b>La première</b><span>Tu lis le cours, puis tu fais la feuille 1.</span></li>
-        <li>${starSvg('')}<b>La deuxième</b><span>Deux jours plus tard, la feuille 2, sans regarder le cours.</span></li>
-        <li>${starSvg('')}<b>La troisième</b><span>Une semaine après, une révision. Le chapitre est maîtrisé.</span></li></ol></section>
+        <li>${starSvg('')}<b>La première</b><span>Tu lis le cours et tu réussis la feuille 1.</span></li>
+        <li>${starSvg('')}<b>La deuxième</b><span>Deux jours plus tard, la feuille 2, sans le cours.</span></li>
+        <li>${starSvg('')}<b>La troisième</b><span>Une semaine après, une révision. Le chapitre est maîtrisé.</span></li></ol>
+      <p>Pas réussi du premier coup ? Tu réessaies, et ta séance compte quand même.</p></section>
 
     <section class="acc-sec"><h2>Une récompense de tes parents</h2>
       <p>Tes parents peuvent prévoir une vraie récompense : un film, une sortie. Tu vois combien de séances il te reste pour l’avoir.</p></section>
 
     <section class="acc-sec"><h2>Toutes les matières</h2>
-      <p>Dans cette première version, tout y est : les ${N} chapitres du brevet 2027, dans les 8 matières des épreuves écrites. Chaque point est un chapitre.</p>
+      <p>Les ${N} chapitres du brevet 2027, dans les 8 matières des épreuves écrites. Ils arrivent au fil de l’année, en commençant par les maths. Chaque point est un chapitre.</p>
       <ul class="acc-prog">${MATS.map(m => `<li data-m="${m.matiere}"><b>${MNOM(m.matiere)}</b><small>${plural(m.themes.length, 'chapitre')}</small><span class="pts">${m.themes.map(x => `<i title="${esc(x.code + ' ' + x.nom)}"></i>`).join('')}</span></li>`).join('')}</ul></section>
 
-    <section class="acc-sec acc-pilote"><h2>La saison pilote</h2>
-      <p>Cette année, le site s’ouvre aux élèves de 3ème, pour l’année 2026-2027. C’est gratuit.</p>
-      <p>D’autres programmes suivront.</p></section>
-
     <section class="acc-parents"><h2>Et tes parents ?</h2>
-      <p>À l’inscription, on prévient un parent. Il peut suivre tes séances et prévoir une récompense. Tes grands-parents aussi peuvent suivre, si tu les invites.</p></section>
+      <p>À l’inscription, tu donnes l’e-mail d’un parent. Il voit tes séances, tes étoiles et tes réponses, et peut prévoir une récompense. Tes grands-parents aussi peuvent suivre, si tu les invites.</p></section>
 
     <section class="acc-faq"><h2>Questions</h2>
       ${[
         ['C’est gratuit ?', 'Oui, pendant toute la saison pilote, pour l’année de 3ème 2026-2027.'],
         ['Ça marche sur téléphone ?', 'Oui : téléphone, tablette ou ordinateur. Rien à installer.'],
-        ['Combien de temps par jour ?', 'Deux séances, à ton rythme.'],
+        ['Il faut réviser combien ?', 'Deux courtes séances par jour de révision. Tu choisis tes jours, et tu peux t’arrêter après la deuxième.'],
         ['Et si je rate un jour ?', 'Tu peux manquer deux jours par semaine sans casser ta série.'],
         ['Et après la 3ème ?', 'D’autres programmes suivront.'],
       ].map(([q, r]) => `<details><summary>${q}</summary><p>${r}</p></details>`).join('')}</section>
