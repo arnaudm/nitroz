@@ -55,6 +55,16 @@ describe('les expressions', function () {
       assert.strictEqual(form('−(x−7)', '-x+7'), false);
     });
 
+    it('lit une grandeur indicée comme une variable à part', function () {
+      assert.strictEqual(matchesExpression('I=I_1+I_2', 'I = I_1 + I_2', 'form'), true);
+      assert.strictEqual(matchesExpression('I=I_{2}+I_{1}', 'I = I_1 + I_2', 'form'), true);
+      assert.strictEqual(matchesExpression('I = I1 + I2', 'I = I_1 + I_2', 'form'), true);
+      assert.strictEqual(matchesExpression('I=I_1-I_2', 'I = I_1 + I_2', 'form'), false);
+      assert.strictEqual(matchesExpression('U=U_1+U_2', 'I = I_1 + I_2', 'form'), false);
+      // en minuscule, x2 reste x × 2
+      assert.strictEqual(matchesExpression('x2', '2x', 'form'), true);
+    });
+
     it('lit les lettres grecques comme des variables, en LaTeX ou tapées', function () {
       assert.strictEqual(matchesExpression('m=ρ×V', 'm = \\rho \\times V', 'form'), true);
       assert.strictEqual(matchesExpression('m=V\\rho', 'm = \\rho \\times V', 'form'), true);

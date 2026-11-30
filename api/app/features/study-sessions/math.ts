@@ -101,8 +101,17 @@ const tokenize = (input: string): Token[] | null => {
       tokens.push({ t: 'frac' });
       i += 5;
     } else if (/[a-zA-Z]/.test(c)) {
-      tokens.push({ t: 'var', name: c });
-      i++;
+      // une grandeur indicée est une variable à part : I_1, I_{1}, et I1 tapé en majuscule
+      const index =
+        /^_(?:\{([A-Za-z0-9]+)\}|([A-Za-z0-9]))/.exec(s.slice(i + 1)) ??
+        (/[A-Z]/.test(c) ? /^()(\d+)/.exec(s.slice(i + 1)) : null);
+      if (index) {
+        tokens.push({ t: 'var', name: `${c}_${index[1] || index[2]}` });
+        i += 1 + index[0].length;
+      } else {
+        tokens.push({ t: 'var', name: c });
+        i++;
+      }
     } else if ('+-*/^'.includes(c)) {
       tokens.push({ t: 'op', op: c as '+' | '-' | '*' | '/' | '^' });
       i++;
