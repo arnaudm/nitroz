@@ -8,6 +8,7 @@ Une US n'est terminée que si elle respecte aussi ces règles :
 - **La prochaine marche, pas tout l'escalier** : l'élève ne voit jamais le programme de l'année ni ce qui lui reste. La vue d'ensemble est pour le parent.
 - **Le code devant le titre** partout où un chapitre est nommé : « M05 · Calcul littéral… ».
 - **Mobile** : tout fonctionne à 390 px de large, sans défilement horizontal de la page.
+- **La mascotte** n'apparaît qu'aux endroits fixés par [US-44](us/US-44.md), une par écran au plus, jamais triste, jamais pendant qu'on lit ou qu'on répond. Une nouvelle US qui l'ajoute à un écran dit la pose, la taille et la bulle.
 - **Accessibilité** : navigation au clavier, focus visible, cibles de 44 px au moins, animations coupées si l'appareil le demande.
 - **Les réponses attendues, les consignes de correction et le corrigé** ne partent jamais vers le navigateur de l'élève avant l'heure.
 - **Les e-mails** sont courts, disent ce qui se passe et ce qu'il faut faire.

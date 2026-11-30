@@ -50,9 +50,13 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 | [US-38](us/US-38.md) | Signaler une erreur dans une fiche | ✅ Livrée le 27/11/2026 |
 | [US-39](us/US-39.md) | Savoir où j'en suis dans la séance, et revenir à la fiche | ✅ Livrée le 27/11/2026 |
 | [US-40](us/US-40.md) | Corriger mes réponses à revoir, même quand la feuille est réussie | ✅ Livrée le 27/11/2026 |
-| [US-41](us/US-41.md) | Corriger mes réponses à revoir là où je les vois | À faire |
-| [US-42](us/US-42.md) | M'inscrire en 4ème | À faire |
-| [US-43](us/US-43.md) | Retrouver d'abord ce qui revient, puis ce que j'ai terminé | À faire |
+| [US-41](us/US-41.md) | Corriger mes réponses à revoir là où je les vois | ✅ Livrée le 30/11/2026 |
+| [US-42](us/US-42.md) | M'inscrire en 4ème | ✅ Livrée le 30/11/2026 (code ; la 4ème ouvre avec son contenu) |
+| [US-43](us/US-43.md) | Retrouver d'abord ce qui revient, puis ce que j'ai terminé | ✅ Livrée le 30/11/2026 |
+| [US-44](us/US-44.md) | Retrouver le renard qui m'encourage aux moments clés | ✅ Livrée le 30/11/2026 (sans les bulles) |
+| [US-45](us/US-45.md) | Suivre les inscriptions et l'activité du site | ✅ Livrée le 30/11/2026 |
+| [US-46](us/US-46.md) | Dépanner un compte | ✅ Livrée le 30/11/2026 |
+| [US-47](us/US-47.md) | Recopier l'unité sans être compté à revoir | ✅ Livrée le 30/11/2026 |
 
 ## À lire avec les US
 

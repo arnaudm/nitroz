@@ -24,14 +24,27 @@ Trois chantiers validés par l'utilisateur le 27/11/2026 pour une prochaine vers
 - **Validé le 30/11/2026** : l'élève préfère ce renard. Une seule couleur de pull et de baskets pour toutes les expressions : on reconnaît une mascotte à sa silhouette et à ses couleurs fixes. La ressemblance avec le logo de Firefox ne gêne pas.
 - **À garder** : les couleurs du site, l'éclair et l'élan, un personnage identique d'une expression à l'autre, aucune expression triste. L'expression « à revoir » encourage, poing levé.
 - **Version retenue le 30/11/2026** ([planche](../01-cadrage/mascotte/planche-renard-2026-11-30.png), rangée du haut) : pull gris clair chiné avec l'éclair doré, pantalon violet, baskets blanches à lacets violets, queue en flamme. Elle a 8 poses et une tête seule pour les petites tailles. Le pull gris se détache du fond du site, ce que le bleu nuit (rangée du bas) ne fait pas.
-- **SVG provisoires** dans [mascotte/svg/](../01-cadrage/mascotte/svg/) : `renard-presente`, `-bravo`, `-etoile`, `-a-revoir`, `-reflechit`, `-elan`, `-emerveille`, `-serein`, `-tete`. Ils sont tracés automatiquement depuis la planche, sans les halos, et suffisent pour la maquette et un premier composant. Ce ne sont pas des dessins finaux : environ 250 Ko et des milliers de tracés chacun, des contours un peu granuleux, et pas de calques séparés pour l'animation.
+- **SVG provisoires** dans [mascotte/svg/v2/](../01-cadrage/mascotte/svg/v2/) : `renard-presente`, `-bravo`, `-etoile`, `-a-revoir`, `-reflechit`, `-elan`, `-emerveille`, `-serein`, `-tete`. Retenus le 30/11/2026 parmi quatre essais ([comparaison](../01-cadrage/mascotte/svg/comparaison.html)) : tracés depuis la planche, ramenés à 13 couleurs en aplats et une soixantaine de formes, environ 40 Ko chacun. Ils suffisent pour la maquette et un premier composant, mais restent des tracés automatiques, sans calques séparés pour l'animation. Le premier tracé, granuleux et à 250 Ko, est gardé dans `v0/`.
 - **À reprendre pour la version finale** :
   - un vrai dessin vectoriel, léger, avec la queue, les bras et les yeux sur des calques séparés pour l'animer ;
   - le « ? » et les « ! » en blanc ou en violet clair, pas en or : l'or reste à l'éclair et à l'étoile, ce qui est gagné ;
   - un violet un peu plus sombre pour le pantalon, pour le séparer du pelage (secondaire) ;
-  - vérifier la tête seule à 48 px dans le site.
+  - vérifier la tête seule à 48 px dans le site (un critère d'US-44).
 - **L'avatar par défaut** reste le renard (🦊) : il rejoint la mascotte, c'est voulu (30/11/2026).
 - **À faire** : faire choisir le nom à l'élève.
+- **Elle entre dans le site avec [US-44](us/US-44.md)** (30/11/2026), avec les SVG de `v2/` : les endroits où elle apparaît, sa pose, sa taille et sa bulle. Les accessoires, son nom et ses animations par calques restent pour plus tard.
+
+### Poses qui manquent
+
+Les situations du parcours qu'aucune des 9 poses ne couvre bien (30/11/2026). Le même personnage, les mêmes couleurs, aucune expression triste. Dans l'ordre où elles manquent le plus :
+
+1. **Coucou** : debout, une main levée qui salue, grand sourire. Pour la bienvenue et « C'est bon, tu es connecté », et pour accueillir un élève qui revient après plusieurs jours sans séance, sans reproche. `presente` le remplace à la bienvenue ; ailleurs, rien.
+2. **Explique** : tient une petite fiche et la montre du doigt, bouche ouverte, comme en train d'expliquer. Pour « Explique-moi comme si j'avais 5 ans » en grand (aujourd'hui la tête seule) et pour « Le corrigé va t'aider à comprendre » : `reflechit` et son « ? » peuvent se lire comme un doute.
+3. **Cadeau** : tient un paquet à ruban doré, yeux pétillants. Pour la récompense des parents atteinte au bilan, et sa carte sur « Aujourd'hui ». `emerveille` le remplace au bilan.
+4. **Courrier** : tient une enveloppe ouverte, ou un téléphone marqué d'un éclair. Pour « Regarde ta boîte mail », à l'inscription et à la connexion, où il n'y a pas de mascotte en attendant.
+5. **Corrige** : lit une feuille, un crayon à la main, attentif et souriant. Pour l'attente de la correction, où `reflechit` sert en attendant.
+6. **Clin d'œil** : un clin d'œil, la main ouverte, l'air de dire « tranquille ». Pour « Pas de séance hier : ta série continue. », aujourd'hui dit par la pose du jour.
+7. **Longue-vue** : regarde au loin à la longue-vue, ou suit une étoile filante. Pour la page introuvable (« Elle est peut-être partie avec une étoile filante. »), où `reflechit` sert en attendant.
 
 ## Badges et succès
 
@@ -63,5 +76,7 @@ Elle correspond aux écrans « squad » et « salle d'étude » que l'élève a 
 ## Hors backlog pour l'instant
 
 Classé « plus tard » dans le plan : sujet de fin de matière, échauffement et homophones, contestations, rythme réglé par le parent, déconnexion de tous les appareils.
+
+**Envoyer les e-mails depuis l'Union européenne** (noté le 30/11/2026) : Mandrill est américain, et « Tes données » le dit depuis le 30/11 (US-35). Un service d'envoi européen (Brevo, Mailjet) rendrait vraie la promesse « tout reste dans l'UE », simple à donner aux parents d'élèves mineurs. Le changement ne touche que la configuration de l'envoi.
 
 **Passer de la 4ème à la 3ème** (noté le 30/11/2026, après US-42) : à la rentrée 2027, un élève de 4ème de la saison pilote doit continuer en 3ème avec le même compte, sans écrire au contact. C'est le moment où l'on garde ou perd les élèves : une US avant la rentrée 2027.

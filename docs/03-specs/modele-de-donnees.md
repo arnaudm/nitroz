@@ -250,7 +250,7 @@ Un passage de la feuille, trois au plus par séance.
 | `id` | INT | |
 | `study_session_id` | INT | |
 | `number` | TINYINT | 1, 2 ou 3 ; unique dans la séance |
-| `submitted_at` | DATETIME | NULL tant que l'élève remplit la feuille |
+| `submitted_at` | DATETIME | NULL tant que l'élève remplit la feuille, ou corrige sur le résultat (US-41) : un essai n'est compté qu'une fois validé, et celui qui n'est pas validé est supprimé à l'ouverture du corrigé |
 | `score` | TINYINT | pourcentage de réponses justes, calculé à la validation |
 | `passed` | BOOL | score ≥ 80 |
 
@@ -331,6 +331,24 @@ Une vraie récompense prévue par un parent (« Choisir le film du soir »), att
 
 Une récompense peut être retirée tant que `reached_at` est NULL. Il n'y a ni palier, ni badge, ni cadre : la semaine et la série se calculent depuis les séances.
 
+## Signalements
+
+### `error_reports`
+
+Une erreur signalée dans une fiche (US-38), par un élève ou un adulte qui le suit. Elle part par e-mail à l'équipe, et se garde pour l'administration (US-45), qui la marque traitée.
+
+| Colonne | Type | Note |
+|---|---|---|
+| `id` | INT | |
+| `user_id` | INT | qui a signalé ; supprimé avec son compte |
+| `track`, `chapter` | | la fiche |
+| `sheet` | VARCHAR | `cours`, `feuille-1`, `feuille-2`, `corrige-1`, `corrige-2` |
+| `question_ref`, `question_label` | | la question, pour « Je pense que ma réponse est juste » |
+| `given_answer`, `expected_answer` | VARCHAR | copiées au moment du signalement : la fiche peut être corrigée depuis |
+| `message` | VARCHAR(2000) | facultatif |
+| `created_at` | DATETIME | au plus 10 par personne et par jour, comptés ici |
+| `handled_at` | DATETIME | traité par l'éditeur ; NULL : à traiter |
+
 ## Stocké ou calculé
 
 | Information | Choix | Pourquoi |
@@ -349,8 +367,8 @@ Les règles elles-mêmes (étoiles, séances du jour, semaine, récompenses, sé
 
 ## Suppression et conservation
 
-- **Supprimer un compte élève** efface tout ce qui le concerne : `study_schedules`, `followers`, `study_sessions`, `attempts`, `answers`, `chapter_progress`, `confusions`, `rewards`, `login_links`, puis sa ligne `users`. Les clés étrangères sont en `ON DELETE CASCADE` depuis `users`.
-- **Supprimer un compte adulte** efface ses `followers` : l'élève garde tout, récompenses comprises (`rewards.created_by` passe à NULL).
+- **Supprimer un compte élève** efface tout ce qui le concerne : `study_schedules`, `followers`, `study_sessions`, `attempts`, `answers`, `chapter_progress`, `confusions`, `rewards`, `login_links`, `error_reports`, puis sa ligne `users`. Les clés étrangères sont en `ON DELETE CASCADE` depuis `users`.
+- **Supprimer un compte adulte** efface ses `followers` et ses `error_reports` : l'élève garde tout, récompenses comprises (`rewards.created_by` passe à NULL).
 - **Parent qui ne répond pas** : le compte de l'élève reste ouvert. Le parent est relancé par e-mail au bout de 3 et 10 jours (`followers.reminders`), par une tâche qui tourne toutes les heures dans le processus de l'API ; `parent_consent_at` reste vide, ce qui se voit dans les statistiques.
 - **Comptes inactifs** (US-37) : un élève est supprimé après 6 mois sans visite (`users.last_seen_at`), averti 30 jours puis 7 jours avant. Un élève jamais activé l'est au bout de 30 jours. Un adulte l'est quand le dernier élève qu'il suit est supprimé. La durée est annoncée dans la page « Tes données ».
 - La même tâche purge les `login_links` et `email_changes` expirés depuis plus de 24 heures, et les invitations expirées depuis plus de 30 jours. L'accord du parent prévenu (`consent = 1`) reste attaché à l'élève, même expiré.

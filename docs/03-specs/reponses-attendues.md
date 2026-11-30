@@ -17,7 +17,7 @@ La syntaxe des fiches appartient aux [consignes de rédaction](../../chapitres/R
 Les consignes de rédaction (26 et 27/11/2026) fixent, et le code applique :
 
 - **la marque** de chaque champ et sa réponse : `[...=17]`, `[...=4,5|4.5]`, `☑`, `[...=nom]` dans une cellule, `[...=$x^2+7x+12$]` (même écriture, à l'ordre près), `[...~$x^2+6x+9$]` (toute écriture égale) ;
-- **la comparaison par règle** : un nombre en valeur, une fraction telle quelle, un mot sans casse ni espaces en trop mais avec ses accents, une expression selon sa forme ;
+- **la comparaison par règle** : un nombre en valeur, une fraction telle quelle, un mot sans casse ni espaces en trop mais avec ses accents, une expression selon sa forme. Un nombre ou une fraction peut être suivi de l'unité écrite juste après le champ, si elle est dans la liste des unités ([US-47](us/US-47.md), à faire) ;
 - **les cases** : toutes les `☑` du groupe, et seulement elles ;
 - **la réponse attendue ne quitte jamais le serveur** : le formulaire envoyé au navigateur n'en contient aucune, la largeur d'un champ est arrondie par paliers pour ne pas souffler la longueur ;
 - **une expression que la règle ne sait pas lire** est comparée par l'IA à l'expression attendue, selon la même règle (même écriture ou même valeur) ; si l'IA ne répond pas, elle est hors note.
