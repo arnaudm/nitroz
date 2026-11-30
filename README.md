@@ -247,4 +247,4 @@ Puis ouvrir `docs/02-maquettes/index.html` : la maquette s’ouvre sur l’accue
 
 ### Écrire une fiche
 
-Les consignes (rôle de chaque fiche, structure, ton, syntaxe, vérifications) sont dans [chapitres/README.md](chapitres/README.md). Pour Claude, le skill `rediger-chapitre` (`.claude/skills/`) donne la marche à suivre et renvoie à ce fichier.
+Les consignes (rôle de chaque fiche, structure, ton, syntaxe, vérifications) sont dans [chapitres/README.md](chapitres/README.md). Pour Claude, l'agent `content` (`.claude/agents/content.md`) donne la marche à suivre et renvoie à ce fichier.

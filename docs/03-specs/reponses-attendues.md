@@ -1,0 +1,166 @@
+# Les réponses attendues
+
+Version du 30/11/2026. Comment une feuille d'exercices porte ce qu'il faut pour corriger chaque question sans personne : la réponse attendue, la consigne pour l'IA, l'indice, l'identifiant. Elle sert US-07, US-08, US-09, US-22, US-38 et US-40.
+
+La syntaxe des fiches appartient aux [consignes de rédaction](../../chapitres/README.md), tenues par **content** : ce qui touche au format des fiches est proposé ici, et content l'écrit là-bas. Le code de référence : [`worksheet.ts`](../../api/app/features/tracks/worksheet.ts) (la feuille devient un formulaire), [`grading.ts`](../../api/app/features/study-sessions/grading.ts) et [`math.ts`](../../api/app/features/study-sessions/math.ts) (la correction par règle), [`ai-grading.ts`](../../api/app/features/study-sessions/ai-grading.ts) (la correction par l'IA), le test des fiches [`ContentTest.ts`](../../api/test/features/tracks/ContentTest.ts).
+
+## Où on en est au 30/11/2026
+
+- **66 chapitres ouverts** (cours et feuille 1 écrits) : les 23 de maths, les 25 de français, et 3 dans chacune des six autres matières. Tous ont leurs deux feuilles.
+- **132 feuilles, 2 070 questions, 432 exercices**, environ 16 questions par feuille.
+- **Toutes portent leurs réponses attendues** : aucun champ sans réponse, aucun groupe de cases sans `☑`. Le test des fiches passe (68 tests sur 68).
+- **235 questions sont corrigées par l'IA** : 167 zones de rédaction (dans 86 feuilles) et 68 zones de calcul (dans 40 feuilles, dont 58 en maths). 7 feuilles ne sont corrigées que par l'IA : la feuille 2 de F16, H01, H02, H03, G01, G03 et S02.
+- **48 fiches de cours ont leurs explications** `::: explication` : tout le français et toutes les maths.
+
+## Ce qui est fixé
+
+Les consignes de rédaction (26 et 27/11/2026) fixent, et le code applique :
+
+- **la marque** de chaque champ et sa réponse : `[...=17]`, `[...=4,5|4.5]`, `☑`, `[...=nom]` dans une cellule, `[...=$x^2+7x+12$]` (même écriture, à l'ordre près), `[...~$x^2+6x+9$]` (toute écriture égale) ;
+- **la comparaison par règle** : un nombre en valeur, une fraction telle quelle, un mot sans casse ni espaces en trop mais avec ses accents, une expression selon sa forme ;
+- **les cases** : toutes les `☑` du groupe, et seulement elles ;
+- **la réponse attendue ne quitte jamais le serveur** : le formulaire envoyé au navigateur n'en contient aucune, la largeur d'un champ est arrondie par paliers pour ne pas souffler la longueur ;
+- **une expression que la règle ne sait pas lire** est comparée par l'IA à l'expression attendue, selon la même règle (même écriture ou même valeur) ; si l'IA ne répond pas, elle est hors note.
+
+Restent trois manques, cités par le backlog : la consigne pour l'IA sur les rédactions et les zones de calcul, les indices propres à une question, les identifiants stables.
+
+## 1. La consigne pour l'IA : rédactions et zones de calcul
+
+### Ce qui existe
+
+**Dans le code.** Une zone de calcul passe d'abord par une règle (`gradeCalc`) : si la question porte un calcul numérique (« e) 30−2×(4+6)÷5 : »), chaque membre de chaque ligne doit le valoir ; une ligne fausse est à revoir, avec « La ligne « … » est fausse : vérifie-la. » ; le résultat seul ou l'énoncé recopié est à revoir aussi. Quand la règle ne sait pas trancher (une expression avec une lettre, des calculs posés à part), la zone va à l'IA, comme toute zone de rédaction.
+
+L'IA reçoit :
+- une consigne générale, la même pour toutes les feuilles : juger seulement cette question ; une rédaction est juste si elle donne la bonne idée, même plus courte, avec d'autres mots, des fautes d'orthographe ou une autre présentation ; une zone de calcul est juste si chaque étape écrite est exacte et va vers le résultat, le résultat lui-même étant corrigé dans son champ à part ;
+- l'énoncé de l'exercice, sans les réponses attendues des champs ;
+- la partie du corrigé qui porte sur l'exercice (`# Feuille N`, puis `## Exercice N`) ;
+- le type de la question (rédaction ou zone de calcul) et son libellé : le texte qui précède la zone ;
+- la réponse de l'élève. Jamais son nom ni son adresse.
+
+Elle répond juste ou à revoir, et ce qui manque en une phrase adressée à l'élève. Ce retour est caché s'il contient une réponse attendue d'un champ de l'exercice. Température 0, 20 secondes au plus, une nouvelle tentative ; sans réponse, la question est hors note et le résultat le dit (US-22).
+
+**Dans les consignes de rédaction.** « Pour une rédaction : une réponse modèle, puis ce qu'elle doit contenir (les mots clés, les idées attendues). C'est à partir de ces éléments que l'IA corrige. » Une zone de calcul est toujours suivie d'un champ de résultat qui porte la réponse attendue.
+
+**Dans les fiches.** Le corrigé suit cette consigne de façon inégale : « Réponse modèle » apparaît 25 fois et une ligne « Attendu : » dans 31 corrigés, pour 167 zones de rédaction. Ailleurs, la réponse est écrite dans le fil du corrigé, sans dire ce qui est indispensable. Exemple, M03 feuille 1, exercice 2 (« Compare les résultats de d) et e). Que remarques-tu ? ») : le corrigé donne l'explication, sans ligne « Attendu ». À l'inverse, F24 feuille 1, exercice 4, donne une réponse modèle et cinq éléments attendus, dont un marqué « un plus ».
+
+### Ce qui manque
+
+1. **Ce qui rend une rédaction juste quand le corrigé attend plusieurs éléments.** La consigne générale dit « la bonne idée » ; elle ne dit pas s'il faut tous les éléments attendus, la plupart, ou l'essentiel. Deux corrections d'une même réponse peuvent donc différer d'une feuille à l'autre (décision D6).
+2. **Un format du corrigé que l'IA lit sans ambiguïté**, le même pour toutes les zones. Proposé à content, pour les consignes de rédaction :
+
+   ```markdown
+   ## Exercice 4 : Imagine la suite
+   Réponse modèle : *L'homme marchait depuis des heures quand…*
+
+   Attendu :
+   - la 3e personne du début à la fin ;
+   - l'imparfait pour le décor, le passé simple pour les actions ;
+   - au moins un bruit ou une odeur.
+
+   Un plus : d'autres détails des sens.
+   ```
+
+   - **« Attendu : »** liste ce sans quoi la réponse est à revoir, un élément par ligne, vérifiable dans la réponse (une idée, un mot du cours, une étape). Trois éléments au plus pour une réponse de 1 ou 2 lignes.
+   - **« Un plus : »**, facultatif, ce qui améliore la réponse sans être exigé. L'IA ne s'en sert pas pour corriger.
+   - Un exercice à plusieurs zones répète le bloc par question, après sa lettre ou son numéro (`a)`, `2.`), comme dans la feuille.
+   - **Une zone de calcul** donne les étapes attendues, une par ligne, puis le résultat. « Attendu : » n'y est utile que si une méthode est imposée (« avec le théorème de Pythagore »).
+3. **L'orthographe et la longueur.** La consigne générale ignore les fautes et accepte une réponse plus courte que le modèle. C'est juste pour une question de compréhension ou d'histoire ; c'est discutable pour une rédaction de français où la consigne fixe une longueur (« 4 à 6 lignes ») (décision D7).
+4. **Une vérification avant le déploiement.** Une zone dont l'exercice n'a pas sa partie dans le corrigé n'est jamais corrigée : l'IA n'est pas appelée et la question reste hors note, sans que personne le voie. Le test des fiches doit le signaler, et, une fois le format adopté, signaler une zone de rédaction sans « Attendu : ».
+5. **Un jeu d'essai pour l'IA.** Le modèle a été choisi en comparant des réponses d'élèves, mais ce jeu n'est pas dans le dépôt : un changement de consigne ou de modèle ne peut pas être vérifié. Il faut une liste de réponses (une vingtaine par type : rédaction courte, rédaction longue, zone de calcul), chacune avec la correction attendue, et un script qui la rejoue contre l'IA configurée. Il se lance à la main, pas en CI : il appelle un service payant, hors du réseau des tests.
+6. **Les consignes de rédaction sont en retard sur le code** : elles disent encore que les zones de calcul et de rédaction « ne comptent pas dans la note » en attendant l'IA. C'est faux depuis US-22.
+
+### Ce qui se vérifie
+
+- Une zone de rédaction dont la réponse contient tous les éléments « Attendu », avec d'autres mots, est juste ; il en manque un : à revoir, et le retour dit lequel, sans donner la réponse.
+- « Un plus » absent ne rend jamais une réponse à revoir.
+- Une zone de calcul juste en une ligne, ou avec des calculs posés à part, est juste ; le résultat seul est à revoir.
+- Le test des fiches échoue sur une zone dont l'exercice n'a pas sa partie dans le corrigé.
+- Le jeu d'essai donne la correction attendue pour au moins 9 réponses sur 10 avant qu'un changement de consigne ou de modèle soit déployé.
+
+## 2. Les indices
+
+### Ce qui existe
+
+- **Un indice par type de question**, le même dans toutes les fiches (`HINTS`) : « Relis l'encadré « Méthode » de la fiche, puis refais pas à pas. » pour un champ ou une cellule, « Relis les définitions de la fiche de cours. » pour des cases, « Écris chaque étape sur une ligne : l'erreur se voit mieux. » pour une zone de calcul, « Relis l'encadré « À retenir » : ta réponse doit reprendre ses mots clés. » pour une rédaction.
+- **Le retour de la correction**, quand il y en a un : celui de la règle (une ligne de calcul fausse) ou celui de l'IA (ce qui manque). Le résultat montre l'indice et le retour ; la feuille de l'essai suivant montre le retour, sinon l'indice.
+- **Un écart** : 14 fiches de cours sur 66 n'ont pas d'encadré « Méthode » (E02, E03, F01, F05, F13, F17, F19, F20, G01, H01, H02, P03, S01, S03). L'indice d'un champ y renvoie à un encadré qui n'existe pas. Toutes ont un « À retenir ».
+
+### Ce qui manque
+
+Un indice écrit pour la question, qui dit par où reprendre. Proposé :
+
+- **Un indice par exercice, facultatif**, écrit dans la feuille. Il vaut pour toutes les questions à revoir de l'exercice. Un exercice porte une seule notion et une seule méthode : c'est à ce niveau que l'indice aide (« Commence par la parenthèse, puis la multiplication »). Il en faut environ 430, contre plus de 2 000 par question (décision D8).
+- **Syntaxe** proposée à content : un bloc juste après la consigne de l'exercice, que le formulaire n'affiche pas et que le PDF n'imprime pas, comme `::: explication` dans le cours :
+
+  ```markdown
+  ## Exercice 2 : Calculer avec des parenthèses
+
+  Calcule. Écris seulement le résultat.
+  *Exemple :* $2 \times (3 + 1) = 8$
+
+  ::: indice
+  Commence par ce qui est entre parenthèses, puis les × et les ÷, et les + et les − à la fin.
+  :::
+  ```
+
+- **Ce qu'il dit** : une ou deux phrases, tutoiement, une action (« Commence par… », « Cherche dans le texte le mot qui… »). Il peut nommer un encadré du cours par son titre (« Relis l'encadré « Dans quel ordre calculer ? » »). Jamais la réponse ni une partie de la réponse.
+- **Ce qui s'affiche**, sur le résultat et sur la feuille de l'essai suivant, sous chaque question à revoir : le retour de la correction s'il y en a un, puis l'indice de l'exercice ; sans indice d'exercice, l'indice du type de question.
+- **L'indice du type de question** ne nomme plus que ce qui existe : « Relis l'encadré « Méthode » de la fiche » seulement si la fiche en a un, sinon « Relis la fiche de cours, puis refais pas à pas. »
+- **Il ne quitte le serveur qu'avec le résultat**, comme aujourd'hui l'indice générique : jamais avec la feuille du premier essai.
+
+Les feuilles à reprendre en premier : celles des 14 chapitres sans « Méthode », puis les exercices les plus souvent à revoir, que les réponses en base permettront de repérer.
+
+### Ce qui se vérifie
+
+- Une question à revoir dans un exercice qui a un indice affiche cet indice ; dans un exercice sans indice, l'indice de son type.
+- Dans un chapitre sans encadré « Méthode », aucun indice ne parle d'un encadré « Méthode ».
+- Le test des fiches échoue si un indice contient une réponse attendue d'un champ de son exercice (la même vérification que pour le retour de l'IA).
+- L'indice n'apparaît ni dans la feuille du premier essai envoyée au navigateur, ni dans le PDF.
+
+## 3. Les identifiants des questions et des encadrés
+
+### Ce qui existe
+
+- **Une question** se nomme `M01-f1-ex3-c` : le chapitre, la feuille, le rang de l'exercice, le **rang du champ** dans l'exercice. La règle de rédaction : après le déploiement, on ajoute un champ à la fin de l'exercice, jamais au milieu.
+- **Une réponse** garde l'identifiant et une copie du libellé de la question (`answers.question_label`) : l'historique du parent reste lisible même si la fiche change.
+- **Un encadré** se nomme `M05-c3` (rang dans la fiche de cours) ; un « pas compris » garde une copie de son titre (`confusions.box_label`).
+- **Le test des fiches** vérifie qu'un identifiant n'est pas en double, pas qu'il est resté le même.
+
+### Ce qui peut se passer
+
+Les fiches sont écrites avec une IA, sans relecture systématique (US-35), et les signalements (US-38) vont les faire corriger. Un champ ajouté au milieu d'un exercice décale les identifiants de ceux qui suivent. Pour une feuille déjà travaillée :
+
+- l'historique ne bouge pas : chaque réponse garde le libellé de sa question ;
+- **un essai en cours** retrouve ses réponses sous le mauvais champ (enregistrées au fil de la saisie, US-07) ;
+- **un essai suivant** recopie et verrouille une réponse juste sur une question que l'élève n'a pas faite (US-09) ;
+- plus tard, compter les questions les plus souvent à revoir mélangerait deux questions.
+
+Un encadré ajouté au milieu d'un cours ne gêne que le regroupement des « pas compris » : le parent lit le titre copié.
+
+### Ce qui est décidé
+
+Décidé par specs le 30/11/2026, sans changement pour l'élève ni pour le parent hors du cas rare d'une fiche corrigée pendant qu'il la fait :
+
+- **On garde les identifiants par rang.** Ils sont lisibles, ce sont les références des PDF et des consignes de rédaction, et un identifiant écrit dans chaque marque alourdirait 2 000 champs pour un cas rare.
+- **Le serveur vérifie le libellé.** Quand il reprend une réponse d'un essai en cours, ou qu'il recopie une réponse juste dans l'essai suivant, il compare le libellé copié au libellé actuel de la question. S'ils diffèrent, la fiche a changé : la réponse n'est pas reprise, le champ revient vide et n'est pas verrouillé. L'élève la retape ; rien d'autre ne change.
+- **La règle de rédaction reste** : un champ s'ajoute à la fin de l'exercice, un exercice à la fin de la feuille.
+- **Les encadrés** gardent leur rang : la copie du titre suffit.
+
+### Ce qui se vérifie
+
+- Une feuille modifiée (un champ inséré dans l'exercice 2) pendant qu'un élève la remplit : à son retour, les champs de l'exercice 2 dont le libellé a changé sont vides ; les autres réponses sont là.
+- Une feuille modifiée entre l'essai 1 et l'essai 2 : une réponse juste dont le libellé a changé n'est ni recopiée ni verrouillée.
+- Le détail des essais (US-31) montre toujours le libellé tel qu'il était quand l'élève a répondu.
+
+## Les décisions à prendre
+
+**D6 · Ce qui rend une rédaction juste.** Recommandation : **juste si la réponse contient tous les éléments « Attendu »**, avec ses mots ; « Un plus » ne compte pas. C'est prévisible pour l'élève, et le retour peut dire précisément ce qui manque. L'autre option, « la bonne idée générale », est plus indulgente mais varie d'une correction à l'autre.
+
+**D7 · L'orthographe et la longueur dans une zone de rédaction.** Recommandation : **ne pas les compter**, sauf si « Attendu » les cite. L'orthographe se travaille et se corrige par règle dans les champs courts (F08 accords, F09 homophones, F22 réécriture, F23 dictée) ; la compter dans chaque rédaction ferait échouer un élève avec un TDAH sur ce qu'on ne lui demande pas. Une longueur exigée (« 4 à 6 lignes », pour s'entraîner à la rédaction du brevet) s'écrit dans « Attendu ».
+
+**D8 · Un indice par exercice ou par question.** Recommandation : **par exercice**, comme proposé ci-dessus ; un indice par question pourra s'ajouter plus tard aux questions qui en ont besoin, repérées par les réponses en base.
+
+## Ce qui reste à faire
+
+- **content** : les consignes de rédaction, avec le format « Attendu / Un plus » (après D6 et D7) et le bloc `::: indice` (après D8) ; retirer la phrase sur les zones « hors note en attendant l'IA » ; reprendre les corrigés des 235 zones corrigées par l'IA, puis écrire les indices, en commençant par les 14 chapitres sans « Méthode ».
+- **dev** : la vérification du libellé (décidée) ; l'indice générique qui ne nomme que ce qui existe ; le test des fiches (zone sans partie dans le corrigé) ; le jeu d'essai de l'IA et son script ; après les décisions, la consigne de l'IA (D6, D7) et l'indice d'exercice (D8).

@@ -135,6 +135,19 @@
 .feuille .coche[data-etat="ok"][aria-pressed="true"] { background: var(--paper-ok) !important; }
 .feuille .coche[data-etat="redo"][aria-pressed="true"] { background: var(--paper-redo) !important; }
 .feuille [data-etat="ok"] { pointer-events: none; }
+/* US-41 : une question à revoir qui se corrige sur place se voit autrement que par la couleur : un pointillé et un crayon */
+.feuille .modif[data-etat="redo"] { outline: 2px dashed var(--paper-redo); outline-offset: 2px; cursor: text; }
+.feuille .coche.modif[data-etat="redo"] { cursor: pointer; }
+.mark.modif { font-size: 15px; }
+.gain-essai { font-weight: 700; }
+/* « Valider mes corrections » reste à portée : sur téléphone, dans une barre en bas de l'écran */
+@media (max-width: 860px) {
+  .valider-barre { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: color-mix(in srgb, var(--night) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
+  .valider-barre .btn { width: 100%; }
+  body:has(.valider-barre) main { padding-bottom: 96px; }
+  /* la barre de démo de la maquette passe au-dessus, sans la cacher */
+  body:has(.valider-barre) .demobar { bottom: 88px; }
+}
 .feuille .vide { box-shadow: 0 0 0 2px var(--paper-redo); }
 .feuille .indice { margin-top: 8px; }
 .compteur { display: flex; flex-direction: column; gap: 6px; }
@@ -886,7 +899,8 @@ const noteDe = res => {
   return v.length ? Math.round(100 * v.filter(Boolean).length / v.length) : 0;
 };
 // Remplit les champs d'une feuille affichée ; mode « corrigé » : lecture seule, juste ou à revoir
-function hydrater(root, F, rep, { res = null, verrou = () => false, onChange = null, indices = false } = {}) {
+// modifiable : sur le résultat, une question à revoir qui se corrige sur place (US-41)
+function hydrater(root, F, rep, { res = null, verrou = () => false, onChange = null, indices = false, modifiable = () => false } = {}) {
   const champs = $$('[data-q]', root);
   for (const el of champs) {
     const q = F.qs[+el.dataset.q];
@@ -903,7 +917,11 @@ function hydrater(root, F, rep, { res = null, verrou = () => false, onChange = n
     if (etat) {
       el.dataset.etat = etat;
     }
-    if (res || verrou(q)) {
+    const libre = res ? res[q.id] === false && modifiable(q) : !verrou(q);
+    if (libre && res) {
+      el.classList.add('modif');
+    }
+    if (!libre) {
       if (el.tagName === 'BUTTON') {
         el.disabled = true;
       } else {
@@ -944,9 +962,10 @@ function hydrater(root, F, rep, { res = null, verrou = () => false, onChange = n
     }
     vus.add(q.id);
     const m = document.createElement('span');
-    m.className = 'mark ' + (res[q.id] ? 'ok' : 'redo');
-    m.textContent = res[q.id] ? '✓' : '↻';
-    m.setAttribute('aria-label', res[q.id] ? 'Juste' : 'À revoir');
+    const modif = !res[q.id] && modifiable(q);
+    m.className = 'mark ' + (res[q.id] ? 'ok' : 'redo') + (modif ? ' modif' : '');
+    m.textContent = res[q.id] ? '✓' : modif ? '✎' : '↻';
+    m.setAttribute('aria-label', res[q.id] ? 'Juste' : modif ? 'À revoir, modifiable' : 'À revoir');
     el.after(m);
     if (indices && !res[q.id]) {
       const bloc = el.closest('table') || el.closest('li, p') || el;
@@ -1810,33 +1829,76 @@ function vueSeance(el, stepUrl) {
 
   if (s.step === 'resultat') {
     const ok = der.pct >= SEUIL;
-    const fin = ok || s.essai >= 3;
     const redo = F.qs.filter(q => der.res[q.id] === false);
+    // US-41 : les questions à revoir se corrigent sur place, tant qu'il reste un essai
+    const corrigeable = s.essai < 3 && redo.length > 0;
+    const fin = !ok && !corrigeable;
+    if (corrigeable && !s.brouillon) {
+      s.brouillon = JSON.parse(JSON.stringify(der.rep));
+    }
+    const modifie = () => corrigeable && redo.some(q => JSON.stringify(s.brouillon[q.id] ?? null) !== JSON.stringify(der.rep[q.id] ?? null));
+    const carte = () => {
+      const change = modifie();
+      // ce qu'a changé la dernière validation, jusqu'à la correction suivante
+      const gain = s.gain == null || change ? ''
+        : `<p class="gain-essai">${s.gain ? `${plural(s.gain, 'question')} de plus ${s.gain > 1 ? 'sont justes' : 'est juste'}.` : 'Pas de question de plus juste cette fois.'}</p>`;
+      const valider = change ? '<div class="valider-barre"><button class="btn" id="valider">Valider mes corrections</button></div>' : '';
+      const note = `<div class="note"><b>${der.pct} %</b><div class="jauge${ok ? ' ok' : ''}"><i style="width:${der.pct}%"></i><span></span></div><small><span>Essai ${s.essai} sur 3</span><span>80 % pour réussir</span></small></div>`;
+      if (ok) {
+        return `<h3>Feuille réussie !</h3>${note}${gain}<div class="goalrow" style="margin:0">${stars(etoiles(s.code), { goal: T.star, size: 26 })}<p>La <b>${ORD[T.star]} étoile</b> s’allume au bilan.</p></div>
+          ${corrigeable ? '<p>Tu peux encore corriger les questions en orange.</p>' : ''}${valider}
+          <button class="btn${change ? ' ghost' : ''}" id="suite">Voir le corrigé</button>`;
+      }
+      if (fin) {
+        return `${note}${gain}<p>C’était le 3e essai. Le corrigé va t’aider à comprendre. Le chapitre reviendra bientôt : l’étoile t’attend.</p>
+          <button class="btn" id="suite">Voir le corrigé</button>`;
+      }
+      return `${note}${gain}<p><b>Corrige les questions en orange, puis valide.</b></p>
+        <p>${plural(redo.length, 'question')} à revoir. Les autres sont gardées.</p>${valider}`;
+    };
     el.innerHTML = stepper + `<div class="reader" data-m="${t.matiere}"><div class="stack">${papier(`Feuille d’exercices ${T.feuille}, essai ${s.essai} sur 3 : corrigée`, F.html, 'feuille')}${coursPli}</div>
-      <aside class="side"><div class="card panel">
-        <div class="note"><b>${der.pct} %</b><div class="jauge${ok ? ' ok' : ''}"><i style="width:${der.pct}%"></i><span></span></div><small><span>Essai ${s.essai}</span><span>80 % pour réussir</span></small></div>
-        ${ok ? `<div class="goalrow" style="margin:0">${stars(etoiles(s.code), { goal: T.star, size: 26 })}<p>La <b>${ORD[T.star]} étoile</b> s’allume au bilan.</p></div>`
-          : fin ? '<p>C’était le 3e essai. Le corrigé va t’aider à comprendre. Le chapitre reviendra bientôt : l’étoile t’attend.</p>'
-          : `<div class="essais">${[1, 2, 3].map(i => `<i class="${i <= s.essai ? 'fait' : ''}${i === s.essai + 1 ? ' cur' : ''}"></i>`).join('')}<span>Essai ${s.essai + 1} sur 3 ensuite</span></div>
-             <p>${plural(redo.length, 'question')} à revoir. Les autres sont gardées.</p>`}
-        <button class="btn" id="suite">${fin ? 'Voir le corrigé' : `Reprendre ${redo.length > 1 ? `les ${redo.length} questions` : 'la question'}`}</button></div></aside></div>`;
-    hydrater($('.fiche', el), F, der.rep, { res: der.res, indices: true });
+      <aside class="side"><div class="card panel" id="carte" aria-live="polite">${carte()}</div></aside></div>`;
+    const valider = () => {
+      // l'essai suivant, noté comme la feuille : les justes restent justes
+      s.essai++;
+      const res = corriger(s.code, T.feuille, F.qs, s.brouillon, s.essai, der.res);
+      s.gain = redo.filter(q => res[q.id] === true).length;
+      s.rep = JSON.parse(JSON.stringify(s.brouillon));
+      s.essais.push({ rep: JSON.parse(JSON.stringify(s.brouillon)), res, pct: noteDe(res) });
+      s.brouillon = null;
+      aller('resultat');
+    };
+    const brancher = () => {
+      const suite = $('#suite', el);
+      if (suite) {
+        // des corrections pas validées sont abandonnées : le corrigé suit le dernier essai
+        suite.onclick = () => {
+          s.brouillon = null;
+          s.gain = null;
+          aller('corrige');
+        };
+      }
+      const v = $('#valider', el);
+      if (v) {
+        v.onclick = valider;
+      }
+    };
+    brancher();
+    hydrater($('.fiche', el), F, corrigeable ? s.brouillon : der.rep, {
+      res: der.res,
+      indices: true,
+      modifiable: () => corrigeable,
+      onChange: () => {
+        save();
+        $('#carte', el).innerHTML = carte();
+        brancher();
+      },
+    });
     $$('[data-cours]', el).forEach(a => (a.onclick = e => {
       e.preventDefault();
       $('#pli', el).open = true;
       $('#pli', el).scrollIntoView({ behavior: 'smooth' });
     }));
-    $('#suite', el).onclick = () => {
-      if (fin) {
-        aller('corrige');
-        return;
-      }
-      for (const q of redo) {
-        delete s.rep[q.id];
-      }
-      s.essai++;
-      aller('feuille');
-    };
     return;
   }
 

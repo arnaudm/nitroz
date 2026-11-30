@@ -1,0 +1,67 @@
+# Plus tard
+
+Trois chantiers validés par l'utilisateur le 27/11/2026 pour une prochaine version. Ce sont des pistes à reprendre, pas des US : on ne les développe pas maintenant.
+
+## Une mascotte, compagnon de l'élève
+
+**Ce qu'elle fait** : elle apparaît à quelques moments clés, pas sur chaque écran.
+- Sur « Aujourd'hui », elle annonce la séance du jour.
+- Au bilan, elle félicite l'effort, même quand la feuille est à revoir.
+- Elle dit les phrases de la série (« Pas de séance hier : ta série continue »).
+- Elle porte « Explique-moi comme si j'avais 5 ans » : c'est elle qui réexplique l'encadré.
+
+**Règles** :
+- Elle ne culpabilise jamais : pas de mascotte triste ou malade quand l'élève ne révise pas. Elle rassure toujours, comme le veut le principe « on ne perd jamais rien ».
+- Elle peut incarner l'élan de Nitroz (turbo, flamme).
+
+**Pistes** :
+- Des accessoires gagnés au fil des séances : une façon douce de remettre un peu de jeu.
+- L'élève la nomme ou la dessine.
+
+**Fabrication** : un illustrateur dessine le personnage et 6 à 10 expressions. Les animations sont en SVG ou en Lottie et sont coupées si l'appareil demande moins d'animations. Côté front, un composant avec plusieurs états et une bulle de texte.
+
+**Première piste (27/11/2026)** : un renard violet en sweat à capuche marqué d'un éclair, dont la queue est une flamme, en 8 expressions ([image](../01-cadrage/mascotte/piste-renard-2026-11-27.png)). Elle a été générée par une IA d'images : c'est une piste, pas le dessin final.
+- **Validé le 30/11/2026** : l'élève préfère ce renard. Une seule couleur de pull et de baskets pour toutes les expressions : on reconnaît une mascotte à sa silhouette et à ses couleurs fixes. La ressemblance avec le logo de Firefox ne gêne pas.
+- **À garder** : les couleurs du site, l'éclair et l'élan, un personnage identique d'une expression à l'autre, aucune expression triste. L'expression « à revoir » encourage, poing levé.
+- **Version retenue le 30/11/2026** ([planche](../01-cadrage/mascotte/planche-renard-2026-11-30.png), rangée du haut) : pull gris clair chiné avec l'éclair doré, pantalon violet, baskets blanches à lacets violets, queue en flamme. Elle a 8 poses et une tête seule pour les petites tailles. Le pull gris se détache du fond du site, ce que le bleu nuit (rangée du bas) ne fait pas.
+- **SVG provisoires** dans [mascotte/svg/](../01-cadrage/mascotte/svg/) : `renard-presente`, `-bravo`, `-etoile`, `-a-revoir`, `-reflechit`, `-elan`, `-emerveille`, `-serein`, `-tete`. Ils sont tracés automatiquement depuis la planche, sans les halos, et suffisent pour la maquette et un premier composant. Ce ne sont pas des dessins finaux : environ 250 Ko et des milliers de tracés chacun, des contours un peu granuleux, et pas de calques séparés pour l'animation.
+- **À reprendre pour la version finale** :
+  - un vrai dessin vectoriel, léger, avec la queue, les bras et les yeux sur des calques séparés pour l'animer ;
+  - le « ? » et les « ! » en blanc ou en violet clair, pas en or : l'or reste à l'éclair et à l'étoile, ce qui est gagné ;
+  - un violet un peu plus sombre pour le pantalon, pour le séparer du pelage (secondaire) ;
+  - vérifier la tête seule à 48 px dans le site.
+- **L'avatar par défaut** reste le renard (🦊) : il rejoint la mascotte, c'est voulu (30/11/2026).
+- **À faire** : faire choisir le nom à l'élève.
+
+## Badges et succès
+
+Retirés de la première version le 24/11/2026, à réintégrer.
+
+**Principes** :
+- Récompenser l'effort et la régularité, pas la note.
+- Quelques badges cachés, pour la surprise.
+- Ne jamais rien retirer.
+- Renouveler les badges régulièrement. À trancher : le plan a écarté les saisons, parce qu'une date de fin fait compte à rebours. Un renouvellement sans date affichée reste possible.
+- Réintégrer les badges « boss » : un sujet type brevet réussi en fin de matière.
+
+**Ce qui est déjà prêt** : les badges pourront être calculés après coup, y compris pour ce qui a été fait avant leur arrivée, sans rien enregistrer de plus. Le modèle garde déjà tous les événements utiles :
+- chaque séance terminée (`study_sessions.finished_at`, `day`) ;
+- chaque feuille réussie, donc chaque étoile (`attempts.passed`) ;
+- les jours de série, qui se déduisent des séances et des jours de révision (`study_schedules`).
+
+## Squad : voir l'avancement de ses amis
+
+Elle correspond aux écrans « squad » et « salle d'étude » que l'élève a aimés dans les maquettes.
+
+- On rejoint une squad d'amis par un code d'invitation, avec l'accord du parent : beaucoup d'élèves ont moins de 15 ans (RGPD).
+- On voit l'effort, jamais les notes : séances de la semaine, série, étoiles. Ni réponses, ni pourcentages.
+- Des encouragements prédéfinis (un emoji, « Bien joué ! »), pas de texte libre : ni modération ni harcèlement possibles. Ça reste cohérent avec « pas de chat ».
+- Un objectif commun plutôt qu'une compétition : « La squad a fait 38 séances cette semaine, objectif 50 ».
+- Aucun classement.
+
+
+## Hors backlog pour l'instant
+
+Classé « plus tard » dans le plan : sujet de fin de matière, échauffement et homophones, contestations, rythme réglé par le parent, déconnexion de tous les appareils.
+
+**Passer de la 4ème à la 3ème** (noté le 30/11/2026, après US-42) : à la rentrée 2027, un élève de 4ème de la saison pilote doit continuer en 3ème avec le même compte, sans écrire au contact. C'est le moment où l'on garde ou perd les élèves : une US avant la rentrée 2027.

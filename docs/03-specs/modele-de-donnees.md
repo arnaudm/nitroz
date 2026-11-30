@@ -89,7 +89,7 @@ Une personne : un élève ou un adulte qui suit des élèves, selon `role`. Les 
 | `deletion_warned_at` | DATETIME | premier e-mail d'avertissement avant suppression pour inactivité ; remis à NULL par une visite |
 | `deletion_reminded_at` | DATETIME | rappel, 7 jours avant la suppression ; remis à NULL par une visite. La date annoncée ne vient jamais moins de 30 jours après le premier e-mail ni 7 jours après le rappel |
 | **Élève seulement** | | |
-| `track` | VARCHAR(40) | code du parcours, fixé à l'inscription : `3eme-2026-2027` pour la saison pilote |
+| `track` | VARCHAR(40) | code du parcours, choisi à l'inscription et fixé ensuite : `3eme-2026-2027`, `4eme-2026-2027` (US-42) |
 | `avatar` | VARCHAR(20) | `fox`, `cat`… |
 | `parent_consent_at` | DATETIME | NULL tant que le parent prévenu à l'inscription n'a pas confirmé. Le compte fonctionne quand même : l'élève n'est jamais bloqué |
 | `onboarded_at` | DATETIME | NULL tant que la bienvenue n'est pas faite |
@@ -205,9 +205,9 @@ Rendre une fiche prend environ 5 ms. Pour 10 classes (environ 1 400 chapitres), 
 
 ### Les questions
 
-Une feuille d'exercices est un formulaire web : chaque champ est une question. Chaque champ doit connaître sa réponse attendue, pour corriger sans intervention. Le format pour l'écrire dans le Markdown reste à définir : c'est la spec suivante.
+Une feuille d'exercices est un formulaire web : chaque champ est une question. Chaque champ doit connaître sa réponse attendue, pour corriger sans intervention. Le format pour l'écrire dans le Markdown est dans les [consignes de rédaction](../../chapitres/README.md) ; ce qui reste à fixer (consigne pour l'IA, indices, identifiants) est dans [les réponses attendues](reponses-attendues.md).
 
-- **Identifiant** : `M05-f1-ex2-c` (chapitre, feuille, exercice, question), unique dans le parcours. La séance de l'essai donne le parcours. Il doit rester stable : modifier une feuille déjà travaillée ne doit pas décaler les identifiants des questions qui suivent.
+- **Identifiant** : `M05-f1-ex2-c` (chapitre, feuille, exercice, question), unique dans le parcours. La séance de l'essai donne le parcours. C'est le rang du champ dans l'exercice : un champ s'ajoute à la fin de l'exercice. Comme une modification peut quand même décaler les suivants, le serveur compare `answers.question_label` au libellé actuel avant de reprendre une réponse d'un essai en cours ou de la recopier dans l'essai suivant : s'ils diffèrent, la réponse n'est pas reprise (décidé le 30/11/2026, voir [les réponses attendues](reponses-attendues.md#3-les-identifiants-des-questions-et-des-encadrés)).
 - **Ne quittent jamais le serveur** : la réponse attendue et la consigne pour l'IA. L'API envoie la feuille sans elles, et le corrigé seulement après la réussite ou le 3e essai.
 
 ### Les explications « Explique-moi comme si j'avais 5 ans »
@@ -303,7 +303,7 @@ Les « Toujours pas compris » : sous l'explication d'un encadré du cours, l'é
 | `student_id` | INT | |
 | `track` | VARCHAR(40) | code du parcours |
 | `chapter` | CHAR(3) | code du chapitre |
-| `box_ref` | VARCHAR(40) | identifiant de l'encadré dans la fiche de cours (`M05-c3`). Comme pour les questions, il doit rester stable : sa forme sera fixée avec le format des fiches |
+| `box_ref` | VARCHAR(40) | identifiant de l'encadré dans la fiche de cours (`M05-c3`). C'est le rang de l'encadré dans la fiche ; la copie du titre (`box_label`) suffit si la fiche change (30/11/2026) |
 | `box_label` | VARCHAR(255) | copie du titre de l'encadré (« Méthode : dans quel ordre calculer ? »), lisible même si la fiche change |
 | `level` | TINYINT | niveau d'explication atteint avant de signaler : 1 « Dit autrement », 2 « Encore plus simple » |
 | `created_at` | DATETIME | |
@@ -340,12 +340,12 @@ Une récompense peut être retirée tant que `reached_at` est NULL. Il n'y a ni 
 | Série et jours qu'on peut manquer | calculés | à partir de `study_sessions.day`, de `study_schedules` et de la constante de 2 jours par semaine. Un an de séances, c'est 365 lignes au plus |
 | Semaine (séances faites et prévues) | calculée | les séances terminées depuis lundi, et deux séances par jour de révision de la semaine (`study_schedules`) |
 | Récompenses des parents | stockées dans `rewards` | choisies par un parent, elles ne se déduisent de rien |
-| Trajectoire (réel, cible, projection) | calculée | le réel : la date de la première séance de chaque chapitre. La cible : le nombre de chapitres du parcours, réparti sur les jours de séance jusqu'à l'examen (`parcours.md`). La projection : le rythme des quatre dernières semaines |
+| Trajectoire (réel, cible, projection) | calculée | le réel : la date de la première séance de chaque chapitre (lancée, aujourd'hui ; terminée, si la décision D2 est retenue). La cible : aujourd'hui, le nombre de chapitres du parcours en ligne droite sur le calendrier jusqu'à l'examen (`parcours.md`) ; sa règle est à trancher (décision D1 des [règles métier](regles-metier.md)). La projection : le rythme des quatre dernières semaines |
 | Score d'un essai | stocké dans `attempts` | figé à la validation |
-| Chapitres « où ça bloque » (parent) | calculés | dernière séance du chapitre avec 3 essais sans réussite |
+| Chapitres « où ça bloque » (parent) | calculés | dernière séance terminée du chapitre, avec 3 essais et sans étoile (précisé le 30/11/2026, [règles métier](regles-metier.md), R6) |
 | Activité de l'élève (cours lu, feuille validée, séance finie) | déjà dans `study_sessions` et `attempts` | chaque étape est datée : pas de journal à part |
 
-Les règles elles-mêmes (étoiles, séances du jour, semaine, récompenses, série, trajectoire, essais) seront écrites dans une spec à part, avec des exemples qui deviendront des tests.
+Les règles elles-mêmes (étoiles, séances du jour, semaine, récompenses, série, trajectoire, essais) sont dans [les règles métier](regles-metier.md), avec des exemples qui deviennent des tests.
 
 ## Suppression et conservation
 

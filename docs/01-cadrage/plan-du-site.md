@@ -48,14 +48,14 @@ Public
 ├── /bienvenue                Première connexion : avatar, jours de séance
 ├── /aujourdhui               La semaine, les deux séances du jour, la série, la récompense des parents
 ├── /aujourdhui/matieres      Choisir une autre matière, puis un autre chapitre
-├── /chapitres                Les chapitres commencés, leurs étoiles et leur prochaine étape
+├── /chapitres                Les chapitres en cours par prochaine séance, puis les terminés, repliés (US-43)
 ├── /chapitre/:code           Un chapitre : ses 3 étoiles, historique des essais, PDF
 ├── /chapitre/:code/cours     Relire la fiche de cours, hors séance, avec « Explique-moi comme si j'avais 5 ans »
 ├── /chapitre/:code/seance    Séance en cours sur ce chapitre (tunnel), une seule à la fois ; une URL par étape (US-39)
 │   ├── /cours                Fiche de cours (nouveau chapitre)
 │   ├── /rappel               Encadrés « À retenir » (refaire, révision)
 │   ├── /feuille-1, /feuille-2  Feuille à l'écran, saisie des réponses, « Valider ma feuille »
-│   ├── /resultat             Note en %, questions à revoir, nouvel essai (3 au plus)
+│   ├── /resultat             Note en %, questions à revoir corrigées sur place (3 essais au plus, US-41)
 │   ├── /corrige              Corrigé complet, après réussite ou après le 3e essai
 │   └── /bilan                L'étoile, la semaine, la récompense des parents si elle est atteinte
 ├── /reglages                 Prénom, avatar, jours de séance
@@ -80,7 +80,7 @@ Tous les comptes
 | Page | Ce qu'on y voit | Action principale |
 |---|---|---|
 | Présentation | Pour l'élève de 3ème : « Tout le programme de 3ème, par petites séances », puis « deux courtes séances par jour de révision », sans nombre de chapitres. Pas de barre ni de séance : le visiteur n'a encore rien commencé. Puis « Fait pour ceux qui n'aiment pas réviser », un chapitre et ses trois étoiles (à réussir, avec « ta séance compte quand même »), une récompense des parents, toutes les matières (qui arrivent au fil de l'année, en commençant par les maths), ce que le parent voit, quelques questions. La saison pilote tient dans une ligne sous le bouton et dans les questions. Pas de durée promise, pas de papier, pas de fonction promise avant d'exister, le brevet n'apparaît que comme un fait | Créer mon compte |
-| Inscription | Prénom, e-mail, programme (3ème, 2026-2027), e-mail d'un parent (toujours demandé, pour le prévenir) | Recevoir mon lien |
+| Inscription | Prénom, e-mail, classe (« 4ème » ou « 3ème », dès que la 4ème est ouverte, US-42 ; sinon la 3ème, sans choix), e-mail d'un parent (toujours demandé, pour le prévenir) | Recevoir mon lien |
 | Connexion | E-mail. Après envoi : « regarde ta boîte mail », champ pour le code à 6 chiffres, renvoyer le lien | Recevoir mon lien, puis Me connecter |
 | Arrivée par le lien | « C'est bon, tu es connecté », ou lien expiré, ou lien déjà utilisé (avec « Recevoir un nouveau lien ») | Continuer |
 | Invitation | « Léo t'invite à suivre ses révisions », le niveau d'accès et ce qu'il permet de voir | Accepter l'invitation |
@@ -94,12 +94,12 @@ Tous les comptes
 | Choisir une matière | Les matières. En choisir une : le site propose le prochain chapitre de cette matière ; les autres chapitres de la matière sont repliés sous « Un autre chapitre » | Lancer la séance |
 | Séance, cours | La fiche de cours sur papier clair. Sur chaque encadré, un bouton « Explique-moi comme si j'avais 5 ans » : l'explication, écrite à l'avance dans la fiche, s'ouvre sous l'encadré (« Dit autrement », puis « Encore plus simple »), avec « J'ai compris » ou « Toujours pas compris », qui prévient le parent | J'ai lu, à la feuille |
 | Séance, feuille | La feuille avec les champs de réponse, le compteur « 7 réponses sur 9 ». En maths, les champs qui attendent une expression s'ouvrent avec un clavier de maths à l'écran (x², √, fractions), et une zone de calcul a une ligne par étape : essai sur M05 | Valider ma feuille (actif quand tout est rempli) |
-| Séance, résultat | La feuille avec « juste » ou « à revoir » sur chaque question et un indice (et « Je pense que ma réponse est juste », qui signale la question), la note en %, la jauge avec le seuil de 80 %, l'essai en cours sur 3 | Reprendre les questions à revoir, ou Voir le corrigé |
+| Séance, résultat | La feuille avec « juste » ou « à revoir » sur chaque question et un indice (et « Je pense que ma réponse est juste », qui signale la question), la note en %, la jauge avec le seuil de 80 %, l'essai en cours sur 3. Tant qu'il reste un essai, les questions à revoir se corrigent sur place (US-41) | Valider mes corrections, ou Voir le corrigé |
 | Séance, corrigé | Le corrigé complet de la feuille | Terminer la séance |
 | Séance, bilan | L'étoile qui s'allume (« Feuille réussie : 2e étoile ») ou celle qui attend (« Séance terminée »), la récompense des parents si cette séance l'atteint, la semaine, la série, la prochaine étape du chapitre | Voir ma deuxième séance, ou Retour à l'accueil |
-| Mes chapitres | Les chapitres commencés : code, titre, étoiles, prochaine étape (« Feuille 2, dans 2 jours », « Maîtrisé »). Rien sur les chapitres pas encore commencés | Ouvrir un chapitre |
+| Mes chapitres | Les chapitres en cours, triés par prochaine séance : code, titre, étoiles, prochaine étape (« Feuille 2, dans 2 jours »). Dessous, « Terminés (N) », replié : les chapitres à 3 étoiles, par matière (US-43). Rien sur les chapitres pas encore commencés | Ouvrir un chapitre |
 | Chapitre | Les 3 étoiles et leurs dates, les essais, les PDF à imprimer | Travailler ce chapitre |
-| Réglages | Prénom, avatar, jours de séance. Pas de réglage des animations : seul celui de l'appareil les coupe | Enregistrer |
+| Réglages | Prénom, avatar, jours de séance. La classe s'affiche sans se changer (US-42). Pas de réglage des animations : seul celui de l'appareil les coupe | Enregistrer |
 | Ma famille | Les adultes qui me suivent et leur niveau d'accès, les invitations en attente | Inviter, Changer le niveau |
 
 ### Parent
@@ -125,7 +125,7 @@ Aujourd'hui ── Lancer la séance          (séance du jour, autre matière o
                               ▼
                            résultat
                     ≥ 80 % │      │ < 80 %
-                           │      └─► reprendre les questions à revoir (essai 2, puis 3)
+                           │      └─► corriger sur place les questions à revoir (essai 2, puis 3)
                            ▼             │ après le 3e essai
                          corrigé ◄───────┘
                            ▼
@@ -159,16 +159,17 @@ Aujourd'hui ── Lancer la séance          (séance du jour, autre matière o
 ## La série
 
 - Un jour compte dans la série dès que **la première séance** est terminée (jusqu'au bilan), réussie ou non. La deuxième compte dans la semaine et la trajectoire, pas dans la série : on ne punit pas un jour à une seule séance.
-- Seuls les **jours de révision** comptent. Un jour de repos ne casse rien. L'élève choisit ses jours à la bienvenue et peut les changer dans ses réglages.
+- Seuls les **jours de révision** peuvent être manqués : un jour de repos ne casse rien, et un jour de repos où l'élève fait quand même une séance compte dans la série (précisé le 30/11/2026, comme le font la maquette et le code). L'élève choisit ses jours à la bienvenue et peut les changer dans ses réglages.
 - **Deux jours prévus manqués par semaine ne cassent pas la série**, toujours : ce n'est pas réglable. Au troisième, elle repart de zéro. La phrase le dit, sans nom ni icône : « Tu peux encore manquer un jour cette semaine sans la casser. » Le lendemain d'un jour manqué : « Pas de séance hier : ta série continue. »
 - L'élève voit sa série dans l'en-tête (une coche et un nombre), sur « Aujourd'hui » et dans le bilan.
 
 ## La trajectoire, côté parent
 
-- **Le graphe** va de l'inscription de l'élève au brevet. En abscisse, les semaines ; en ordonnée, les chapitres commencés (cours lu et feuille 1 faite).
+- **Le graphe** va de l'inscription de l'élève au brevet, ou à la fin de l'année scolaire pour une classe sans examen (4ème, US-42). En abscisse, les semaines ; en ordonnée, les chapitres commencés (cours lu et feuille 1 faite).
 - **La cible** répartit les chapitres du parcours sur les jours de séance qui restent jusqu'au brevet. Elle est recalculée quand l'élève change ses jours de séance.
 - **Le réel** est le nombre de chapitres commencés à chaque date. **La projection** prolonge le rythme des quatre dernières semaines jusqu'au brevet.
 - Le graphe dit les choses sans juger : « En avance de 3 chapitres », « 5 chapitres de retard sur la cible ».
+- Le code calcule aujourd'hui une cible en ligne droite sur le calendrier, et compte un chapitre commencé au lancement de sa première séance : les deux points sont à trancher, voir les décisions D1 et D2 des [règles métier](../03-specs/regles-metier.md).
 
 ## Comptes
 
@@ -203,8 +204,8 @@ Les fiches restent écrites en Markdown dans `chapitres/<parcours>/`. Il n'y a p
 
 ## À trancher avant de valider la maquette
 
-- **Deux séances par jour ne suffisent pas encore cette année.** 136 chapitres à trois séances chacun font 408 séances. Entre fin novembre et le brevet (30 semaines), deux séances 5 jours par semaine en font environ 300 ; il en faudrait 7 jours sur 7. Dès la rentrée de septembre (42 semaines), 5 jours suffisent. Pour la saison pilote : une cible limitée aux chapitres ★★★, une cible qui ne compte que la 1re étoile, ou des séances le week-end.
-- **Règle des 3 étoiles** : la maquette reprend feuille 1 juste après le cours, feuille 2 à J+2, révision à J+7. Faut-il un retour à J+21 ?
+- **Deux séances par jour ne suffisent pas encore cette année.** 137 chapitres à trois séances chacun font 411 séances. Du 30/11/2026 au brevet (148 jours du lundi au vendredi), deux séances 5 jours par semaine en font 296 ; il en faudrait 7 jours sur 7. Dès la rentrée de septembre (212 jours de semaine), 5 jours suffisent. Les options sont chiffrées dans [les règles métier](../03-specs/regles-metier.md#10-la-cible-de-la-saison-pilote) (décision D1).
+- **Règle des 3 étoiles** : la maquette reprend feuille 1 juste après le cours, feuille 2 à J+2, révision à J+7. Faut-il un retour à J+21 ? Voir la décision D4 des [règles métier](../03-specs/regles-metier.md).
 - **Nombre d'exercices par feuille** : il varie aujourd'hui (feuille 1 : 3 ou 4, feuille 2 : 2 à 5). Faut-il le fixer ?
 
 ## Plus tard
@@ -212,7 +213,7 @@ Les fiches restent écrites en Markdown dans `chapitres/<parcours>/`. Il n'y a p
 - **Rythme réglé par le parent** (jours de révision, jours qu'on peut manquer) : retiré de la première version.
 - **Contestations** : « Je ne suis pas d'accord » sur une correction, tranché par le parent. Retiré de la première version.
 - **Sujet de fin de matière** : un sujet type brevet quand une matière est maîtrisée.
-- **Mascotte, badges et succès, squad** : validés le 27/11 pour une prochaine version, décrits dans la section « Plus tard » du [backlog](../03-specs/backlog.md). La squad montre l'effort des amis sans notes, sans texte libre ni classement.
+- **Mascotte, badges et succès, squad** : validés le 27/11 pour une prochaine version, décrits dans [Plus tard](../03-specs/plus-tard.md). La squad montre l'effort des amis sans notes, sans texte libre ni classement.
 - **Échauffement** (2 ou 3 questions faciles en début de séance) et **homophones express** : aimés, à placer dans la séance ou dans une page « Entraînement ».
 
 ## Écarté
