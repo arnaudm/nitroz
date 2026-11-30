@@ -2,6 +2,8 @@ import { useLayoutEffect, useState } from 'react';
 import type { RefObject } from 'react';
 import { createPortal } from 'react-dom';
 
+import { Tooltip } from './tooltip';
+
 // « Explique-moi comme si j'avais 5 ans » : sur chaque encadré qui a une explication
 // (bloc .explication rendu juste après lui, caché), une bulle l'ouvre sous l'encadré.
 
@@ -104,17 +106,19 @@ export function ExplainBoxes({
     const level = open[id] ?? 0;
     return [
       createPortal(
-        <button
-          type="button"
-          className="eli-btn"
-          aria-label={LABEL}
-          title={LABEL}
-          aria-expanded={level > 0}
-          aria-controls={id}
-          onClick={() => (level > 0 ? close(id) : setOpen({ ...open, [id]: 1 }))}
-        >
-          <Bubble />
-        </button>,
+        <span className="group relative block">
+          <button
+            type="button"
+            className="eli-btn"
+            aria-label={LABEL}
+            aria-expanded={level > 0}
+            aria-controls={id}
+            onClick={() => (level > 0 ? close(id) : setOpen({ ...open, [id]: 1 }))}
+          >
+            <Bubble />
+          </button>
+          <Tooltip label={LABEL} />
+        </span>,
         button,
         `${id}-bulle`,
       ),

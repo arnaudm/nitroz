@@ -20,7 +20,10 @@ describe('ReportError', () => {
     );
     renderWithProviders(<ReportError chapter="M05" sheet="feuille-2" />);
 
-    await userEvent.click(screen.getByRole('button', { name: 'Signaler une erreur' }));
+    // une icône seule : sa phrase est dans l'infobulle
+    const trigger = screen.getByRole('button', { name: 'Signaler une erreur' });
+    expect(trigger).toHaveTextContent(/^$/);
+    await userEvent.click(trigger);
     expect(screen.getByText('M05 · Feuille 2')).toBeInTheDocument();
     await userEvent.type(
       screen.getByRole('textbox', { name: /Qu’est-ce qui ne va pas/ }),
@@ -44,9 +47,9 @@ describe('ReportError', () => {
     );
     renderWithProviders(<ReportError chapter="M01" sheet="feuille-1" question="M01-f1-ex1-a" />);
 
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Je pense que ma réponse est juste' }),
-    );
+    const trigger = screen.getByRole('button', { name: 'Je pense que ma réponse est juste' });
+    expect(trigger).toHaveTextContent(/^$/);
+    await userEvent.click(trigger);
     await userEvent.click(screen.getByRole('button', { name: 'Envoyer' }));
 
     await screen.findByText(/Merci, c’est envoyé/);

@@ -108,3 +108,11 @@ export function TrendIcon({ className }: IconProps) {
     </StrokeIcon>
   );
 }
+
+export function FlagIcon({ className }: IconProps) {
+  return (
+    <StrokeIcon className={className}>
+      <path d="M5 21V4M5 4h12l-2.5 4.5L17 13H5" />
+    </StrokeIcon>
+  );
+}

@@ -479,9 +479,12 @@
 }
 
 /* « Explique-moi comme si j'avais 5 ans » (docs/02-maquettes/index.html) */
-.fiche .eli-btn {
+/* l'emplacement flotte à droite de l'encadré : le bouton et son infobulle y tiennent */
+.fiche .eli-slot {
   float: right;
   margin: -4px -4px 6px 12px;
+}
+.fiche .eli-btn {
   display: grid;
   place-items: center;
   width: var(--hit);

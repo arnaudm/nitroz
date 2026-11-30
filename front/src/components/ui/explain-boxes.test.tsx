@@ -33,7 +33,8 @@ describe('ExplainBoxes', () => {
 
     const bubbles = screen.getAllByRole('button', { name: LABEL });
     expect(bubbles).toHaveLength(1);
-    expect(bubbles[0]).toHaveAttribute('title', LABEL);
+    // son infobulle, à côté d'elle
+    expect(bubbles[0].parentElement).toHaveTextContent(LABEL);
     expect(bubbles[0]).toHaveAttribute('aria-expanded', 'false');
   });
 

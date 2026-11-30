@@ -3,6 +3,8 @@ import { useId, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { inputClass } from '@/components/ui/field';
+import { FlagIcon } from '@/components/ui/icons';
+import { Tooltip } from '@/components/ui/tooltip';
 import { ApiError } from '@/lib/api-client';
 
 import { useReportError } from '../api';
@@ -26,7 +28,8 @@ type ReportErrorProps = {
   className?: string;
 };
 
-// Un lien discret au pied d'une fiche, et une petite fenêtre : on ne quitte pas la page
+// Une icône discrète, au pied d'une fiche ou sous une question, avec son infobulle ;
+// une petite fenêtre s'ouvre : on ne quitte pas la page
 export function ReportError({
   chapter,
   sheet,
@@ -57,14 +60,28 @@ export function ReportError({
 
   return (
     <>
-      <Button
-        ref={trigger}
-        variant="text"
-        className={`self-start ${className}`}
-        onClick={() => setOpen(true)}
+      <span
+        className={`group relative inline-flex align-middle ${question ? '' : 'self-start'} ${className}`}
       >
-        {label}
-      </Button>
+        <button
+          ref={trigger}
+          type="button"
+          aria-label={label}
+          onClick={() => setOpen(true)}
+          className={`grid size-11 cursor-pointer place-items-center rounded-full transition ${
+            question
+              ? '-my-2.5 text-paper-muted hover:bg-black/5 hover:text-paper-ink'
+              : '-ml-3 text-muted hover:bg-fill-2 hover:text-ink'
+          }`}
+        >
+          <FlagIcon className="size-5" />
+        </button>
+        <Tooltip
+          label={label}
+          align={question ? 'end' : 'start'}
+          tone={question ? 'paper' : 'night'}
+        />
+      </span>
       <Dialog open={open} onClose={close} label={label}>
         <h2 className="mb-1 font-head text-(length:--t-m) font-bold">{label}</h2>
         <p className="mb-4 text-xs text-muted">
