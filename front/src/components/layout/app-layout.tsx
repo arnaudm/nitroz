@@ -12,6 +12,8 @@ export function AppLayout() {
   return (
     <SiteShell
       brandTo="/"
+      // l'invitation s'adresse à un adulte
+      mascot={!pathname.startsWith('/invitation/')}
       actions={
         <>
           {pathname !== '/connexion' && (

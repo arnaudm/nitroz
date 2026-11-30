@@ -26,10 +26,11 @@ const POSES = {
 
 export type MascotPose = keyof typeof POSES;
 
-// En hauteur : la tête 48 px ; une pose moyenne 96 px sur téléphone, 120 px au-delà ;
+// En hauteur : la tête 40 px pour le logo, 48 px ailleurs ; une pose moyenne 96 px sur téléphone, 120 px au-delà ;
 // une grande 120 px puis 180 px ; derrière une carte 224 px puis 320 px, ou 160 puis 192 ; celle de
 // l'accueil, en fond, 320 px puis 460 px
 const SIZES = {
+  logo: 'h-10',
   head: 'h-12',
   medium: 'h-24 sm:h-30',
   large: 'h-30 sm:h-45',

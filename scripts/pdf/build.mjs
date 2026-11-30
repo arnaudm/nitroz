@@ -17,8 +17,8 @@ const BILAN = `<footer class="bilan"><strong>Mon bilan :</strong>
 <span>☐ 😀 facile</span><span>☐ 🙂 moyen</span><span>☐ 😕 difficile</span>
 <span class="revoir">À revoir : ……………………………………</span></footer>`;
 
-// Les deux chevrons du logo du site (front/src/components/ui/icons.tsx)
-const LOGO = '<svg viewBox="0 0 24 24"><path d="M2 5h5.5l6 7-6 7H2l6-7zM10.5 5H16l6 7-6 7h-5.5l6-7z"/></svg>';
+// La tête du renard, logo du site (front/src/components/layout/site-shell.tsx)
+const LOGO = `<img class="logo" src="${pathToFileURL(path.join(ROOT, 'front/src/assets/mascotte/renard-tete.svg')).href}" alt="">`;
 const GENERE_LE = new Date().toLocaleDateString('fr-FR');
 
 // Réf. du document, la même que sur le site : M01-cours, M01-f2, M01-f2-corrige
@@ -40,7 +40,7 @@ function header(meta, matiere) {
     ? `<span>⏱ ${meta.duree}</span><span>Date : ………………</span>`
     : meta.type === 'corrige' ? '<span>Pour le parent</span>' : '';
   return `<header class="${meta.type}">
-  <div class="marque"><span class="logo">${LOGO}</span>Nitroz</div>
+  <div class="marque">${LOGO}Nitroz</div>
   <div class="tag">${MATIERES[matiere]} · ${meta.code}</div>
   <h1>${meta.titre}</h1>
   <div class="sub"><span class="type">${type}</span>${right}</div>
