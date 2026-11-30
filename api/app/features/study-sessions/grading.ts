@@ -28,11 +28,11 @@ const asFraction = (value: string) => {
   return /^[+-]?\d+\/[+-]?\d+$/.test(s) ? s.replace(/^\+/, '') : null;
 };
 
-// Un mot ou une courte réponse : sans casse, espaces en trop, guillemets ni point final
+// Un mot ou une courte réponse : sans espaces en trop, guillemets ni point final ; la
+// casse se compare à part (sameLetters)
 const asText = (value: string) =>
   value
     .normalize('NFC')
-    .toLowerCase()
     .replace(/[’‘`´]/g, "'")
     .replace(/[«»“”"]/g, '')
     .replace(MINUS, '-')
@@ -55,7 +55,24 @@ export const matches = (value: string, expected: string) => {
   if (fraction !== null) {
     return asFraction(value) === fraction;
   }
-  return asText(value) === asText(expected);
+  return sameLetters(asText(value), asText(expected));
+};
+
+const withoutAccent = (letter: string) => letter.normalize('NFD').replace(/\p{M}/gu, '');
+
+// Sans casse, et une majuscule sans accent vaut la lettre accentuée (« Etat », « ETAT »
+// pour « État ») : c'est l'usage au clavier. Une minuscule garde son accent.
+const sameLetters = (given: string, expected: string) => {
+  const g = [...given];
+  const e = [...expected];
+  return (
+    g.length === e.length &&
+    g.every(
+      (c, i) =>
+        c.toLowerCase() === e[i].toLowerCase() ||
+        (/[A-Z]/.test(c) && c.toLowerCase() === withoutAccent(e[i]).toLowerCase()),
+    )
+  );
 };
 
 // Une expression que la règle ne sait pas lire : l'IA tranche (voir submitWorksheet)

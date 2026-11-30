@@ -21,6 +21,26 @@ const byAi = (feedback: string | null) => ({ feedback, graded_by: 'ai' });
 
 describe('study-sessions/grading', function () {
   describe('un nombre se compare en valeur', function () {
+    it('accepte une majuscule sans accent, jamais une minuscule', () => {
+      assert.ok(matches('Etat', 'État'));
+      assert.ok(matches('ETAT', 'État'));
+      assert.ok(matches('Ecosse', 'Écosse'));
+      assert.ok(matches('A Paris', 'À Paris'));
+      assert.ok(matches('Elysée', 'Élysée'));
+      assert.ok(matches('ÉLYSÉE', 'Élysée'));
+      assert.ok(matches('ELYSEE', 'Élysée'));
+      assert.ok(!matches('Elysee', 'Élysée'));
+      assert.ok(!matches('etat', 'État'));
+      assert.ok(matches('état', 'État'));
+      assert.ok(matches('CA VA', 'Ça va'));
+    });
+
+    it('ne tient pas compte des espaces en trop, même à la suite', () => {
+      assert.ok(matches('ancêtre  commun', 'ancêtre commun'));
+      assert.ok(matches(' ancêtre \t commun ', 'ancêtre commun'));
+      assert.ok(!matches('ancêtrecommun', 'ancêtre commun'));
+    });
+
     it('accepte la virgule, le point, les zéros et le signe moins typographique', () => {
       assert.ok(matches('4,5', '4,5'));
       assert.ok(matches('4.5', '4,5'));
@@ -60,12 +80,6 @@ describe('study-sessions/grading', function () {
       assert.ok(matches('25%', '25 %'));
       assert.ok(matches('température>25', 'température > 25'));
       assert.ok(!matches('1;2', '1 ; 2 ; 3'));
-    });
-
-    it('ne tient pas compte des espaces en trop, même à la suite', () => {
-      assert.ok(matches('ancêtre  commun', 'ancêtre commun'));
-      assert.ok(matches(' ancêtre \t commun ', 'ancêtre commun'));
-      assert.ok(!matches('ancêtrecommun', 'ancêtre commun'));
     });
 
     it('garde les accents', () => {
