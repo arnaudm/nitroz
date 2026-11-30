@@ -62,6 +62,12 @@ describe('study-sessions/grading', function () {
       assert.ok(!matches('1;2', '1 ; 2 ; 3'));
     });
 
+    it('ne tient pas compte des espaces en trop, même à la suite', () => {
+      assert.ok(matches('ancêtre  commun', 'ancêtre commun'));
+      assert.ok(matches(' ancêtre \t commun ', 'ancêtre commun'));
+      assert.ok(!matches('ancêtrecommun', 'ancêtre commun'));
+    });
+
     it('garde les accents', () => {
       assert.ok(!matches('preposition', 'préposition'));
     });

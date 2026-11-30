@@ -36,7 +36,8 @@ const asText = (value: string) =>
     .replace(/[’‘`´]/g, "'")
     .replace(/[«»“”"]/g, '')
     .replace(MINUS, '-')
-    .replace(SPACES, ' ')
+    // les espaces qui se suivent n'en font qu'une
+    .replace(/[\s  ]+/g, ' ')
     // « 1;2;3 » vaut « 1 ; 2 ; 3 », « 25% » vaut « 25 % »
     .replace(/ ?([;,:%<>=]) ?/g, '$1')
     .trim()
