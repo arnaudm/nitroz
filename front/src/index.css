@@ -76,6 +76,19 @@ body {
   color: var(--ink);
 }
 
+/* Tailwind 4 laisse le curseur par défaut sur les boutons : le DS veut la main (ds.css) */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  summary,
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
 :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
@@ -101,6 +114,21 @@ body {
   to {
     transform: none;
     opacity: 1;
+  }
+}
+
+/* Le renard qui arrive (Mascot) : une fois, puis immobile */
+@keyframes mascot-in {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
+/* Le renard qui sort de derrière une carte (MascotBehindCard) */
+@keyframes mascot-peek {
+  from {
+    transform: translateY(45%);
   }
 }
 
@@ -179,20 +207,5 @@ body {
 @keyframes draw-y {
   from {
     clip-path: inset(0 0 100% 0);
-  }
-}
-
-/* Le renard qui arrive (Mascot) : une fois, puis immobile */
-@keyframes mascot-in {
-  from {
-    transform: translateY(12px);
-    opacity: 0;
-  }
-}
-
-/* Le renard qui sort de derrière une carte (MascotBehindCard) */
-@keyframes mascot-peek {
-  from {
-    transform: translateY(45%);
   }
 }

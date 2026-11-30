@@ -1,0 +1,84 @@
+import { useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+
+import { Button } from '@/components/ui/button';
+import { Paper } from '@/components/ui/paper';
+import { AnswerField } from '@/features/study-sessions/components/answer-field';
+import { CorrectedSheet } from '@/features/study-sessions/components/corrected-sheet';
+import { isFilled } from '@/features/study-sessions/types';
+import type { AnswerValue } from '@/features/study-sessions/types';
+import { useFieldSlots } from '@/features/study-sessions/use-field-slots';
+
+import { CORRECTED, QUESTIONS, STUDY_SESSION, WORKSHEET } from '../samples';
+import { Specimen } from './ds-section';
+
+const title = (
+  <>
+    <span className="text-m tabular-nums">M02</span> · Puissances
+  </>
+);
+
+// La feuille à remplir : les vrais champs, placés dans le HTML de la feuille
+export function WorksheetDemo() {
+  const contentRef = useRef<HTMLDivElement>(null);
+  const slots = useFieldSlots(contentRef, WORKSHEET.html);
+  const [answers, setAnswers] = useState<Record<string, AnswerValue | null>>({
+    'ds-ex1-a': '-24',
+    'ds-ex2-a': 'Shoah',
+  });
+  const filled = QUESTIONS.filter((q) => isFilled(q, answers[q.ref])).length;
+  const byRef = new Map(QUESTIONS.map((q) => [q.ref, q]));
+
+  return (
+    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <Paper
+        subject="maths"
+        subjectName="Mathématiques"
+        title={title}
+        kind="Feuille d’exercices 1"
+        html={WORKSHEET.html}
+        contentRef={contentRef}
+      >
+        {slots.map((slot) => {
+          const question = byRef.get(slot.ref);
+          return (
+            question &&
+            createPortal(
+              <AnswerField
+                question={question}
+                value={answers[slot.ref]}
+                option={slot.option}
+                optionLabel={slot.optionLabel}
+                onChange={(value) => setAnswers((a) => ({ ...a, [slot.ref]: value }))}
+              />,
+              slot.element,
+              `${slot.ref}-${slot.option ?? ''}`,
+            )
+          );
+        })}
+      </Paper>
+      <Specimen label="Avant de valider" className="lg:sticky lg:top-24">
+        <p aria-live="polite" className="font-head font-bold">
+          {filled} {filled > 1 ? 'réponses' : 'réponse'} sur {QUESTIONS.length}
+        </p>
+        <Button disabled={filled < QUESTIONS.length}>Valider ma feuille</Button>
+        <p className="text-muted">
+          Les réponses vides sont entourées. Tu peux revenir sur toutes tes réponses tant que tu
+          n’as pas validé.
+        </p>
+      </Specimen>
+    </div>
+  );
+}
+
+// La même feuille après validation : juste ou à revoir, jamais la bonne réponse
+export function CorrectedDemo() {
+  return (
+    <CorrectedSheet
+      session={STUDY_SESSION}
+      worksheet={CORRECTED.worksheet}
+      result={CORRECTED.result}
+      onShowLesson={() => {}}
+    />
+  );
+}

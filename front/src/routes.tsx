@@ -36,6 +36,15 @@ const routes = createBrowserRouter([
             lazy: () => import('@/features/legal/pages/legal-notice-page'),
           },
           { path: 'confidentialite', lazy: () => import('@/features/legal/pages/privacy-page') },
+          // le design system vivant, en développement seulement : absent du build de production
+          ...(import.meta.env.DEV
+            ? [
+                {
+                  path: 'ds',
+                  lazy: () => import('@/features/design-system/pages/design-system-page'),
+                },
+              ]
+            : []),
           { path: '*', lazy: () => import('@/features/legal/pages/not-found-page') },
         ],
       },

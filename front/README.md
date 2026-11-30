@@ -138,8 +138,10 @@ optionnelle, seule sa persistance l'est.
 ## Système de design
 
 Le design system est celui de Nitroz, style « Passe de saison » : sa référence
-est [`docs/02-maquettes/ds.html`](../docs/02-maquettes/ds.html) (règles, couleurs,
-typographie, composants, ton). Le violet sert à agir et avancer, l'or à ce qui est
+est la page `/ds`, en développement (http://localhost:5173/ds) : règles, couleurs,
+typographie, composants et ton, rendus par les vrais composants du front. Elle
+n'est enregistrée que sous `import.meta.env.DEV` et n'existe pas dans le build de
+production. Le violet sert à agir et avancer, l'or à ce qui est
 gagné. Les titres sont en Rubik, le texte en Atkinson Hyperlegible. Les jetons vivent dans
 `src/tokens.css`, seule source, que la maquette importe aussi. Le `@theme inline`
 de `src/index.css` en fait des classes : `bg-night`, `bg-fill-1`, `text-gold`,
