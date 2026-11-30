@@ -181,3 +181,18 @@ body {
     clip-path: inset(0 0 100% 0);
   }
 }
+
+/* Le renard qui arrive (Mascot) : une fois, puis immobile */
+@keyframes mascot-in {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
+/* Le renard qui sort de derrière une carte (MascotBehindCard) */
+@keyframes mascot-peek {
+  from {
+    transform: translateY(45%);
+  }
+}

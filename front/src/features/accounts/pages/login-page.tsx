@@ -4,8 +4,9 @@ import { PageTitle } from '@/components/layout/page-title';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { TextField } from '@/components/ui/field';
-import { Lead, PageHeading, TextLink } from '@/components/ui/typography';
+import { PageHeading, TextLink } from '@/components/ui/typography';
 import { ApiError } from '@/lib/api-client';
+import { MascotBehindCard } from '@/components/ui/mascot';
 
 import { useSendLoginLink } from '../api';
 import { CheckEmailSection } from '../sections/check-email-section';
@@ -33,43 +34,43 @@ export function LoginPage() {
   return (
     <div className="mx-auto max-w-140">
       <PageTitle>Se connecter</PageTitle>
-      <PageHeading>Se connecter</PageHeading>
-      <Lead className="mt-2 mb-5.5">
-        Donne ton adresse : on t’envoie un lien pour entrer. Pas de mot de passe à retenir.
-      </Lead>
-
-      <Card>
-        <form
-          className="flex flex-col gap-5"
-          noValidate
-          onSubmit={(event) => {
-            event.preventDefault();
-            send.mutate(email.trim());
-          }}
-        >
-          <TextField
-            label="Adresse e-mail"
-            required
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            error={emailError}
-          />
-          {send.isError && !emailError && (
-            <p role="alert" className="text-xs font-bold text-redo">
-              Le lien n’a pas pu être envoyé. Réessaie dans un instant.
-            </p>
-          )}
-          <Button
-            type="submit"
-            disabled={!looksLikeEmail(email) || send.isPending}
-            className="self-start"
+      <MascotBehindCard pose="presente" heading={<PageHeading>Se connecter</PageHeading>}>
+        <Card>
+          <p className="mb-5 text-muted">
+            Donne ton adresse : on t’envoie un lien pour entrer. Pas de mot de passe à retenir.
+          </p>
+          <form
+            className="flex flex-col gap-5"
+            noValidate
+            onSubmit={(event) => {
+              event.preventDefault();
+              send.mutate(email.trim());
+            }}
           >
-            Recevoir mon lien
-          </Button>
-        </form>
-      </Card>
+            <TextField
+              label="Adresse e-mail"
+              required
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              error={emailError}
+            />
+            {send.isError && !emailError && (
+              <p role="alert" className="text-xs font-bold text-redo">
+                Le lien n’a pas pu être envoyé. Réessaie dans un instant.
+              </p>
+            )}
+            <Button
+              type="submit"
+              disabled={!looksLikeEmail(email) || send.isPending}
+              className="self-start"
+            >
+              Recevoir mon lien
+            </Button>
+          </form>
+        </Card>
+      </MascotBehindCard>
 
       <p className="mt-4.5 text-muted">
         Pas encore de compte ? <TextLink to="/inscription">Créer mon compte</TextLink>

@@ -2,12 +2,15 @@
 const h2 = 'mt-5 mb-1.5 font-head text-(length:--t-m) font-medium';
 const list = 'list-disc space-y-1 pl-5';
 
-export function DataNotice({ titleId }: { titleId?: string }) {
+// La page de confidentialité pose son propre titre, avec le renard
+export function DataNotice({ titleId, titled = true }: { titleId?: string; titled?: boolean }) {
   return (
     <div className="text-muted [&_li]:text-ink [&_p]:text-ink">
-      <h1 id={titleId} className="mb-3 font-head text-l font-extrabold text-ink">
-        Tes données
-      </h1>
+      {titled && (
+        <h1 id={titleId} className="mb-3 font-head text-l font-extrabold text-ink">
+          Tes données
+        </h1>
+      )}
       <p>
         En bref : on garde le minimum pour que tu puisses réviser et que tes parents puissent
         suivre, si tu les invites. Pas de publicité, rien n’est vendu.

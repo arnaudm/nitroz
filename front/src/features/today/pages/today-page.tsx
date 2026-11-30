@@ -3,6 +3,8 @@ import { pageHeadingClass } from '@/components/ui/typography';
 import { WeekBar } from '@/components/ui/week-bar';
 
 import { useLaunchSession } from '@/features/study-sessions/use-launch-session';
+import { MascotBehindCard } from '@/components/ui/mascot';
+import type { MascotPose } from '@/components/ui/mascot';
 
 import { useToday } from '../api';
 import { CurrentSessionCard, DoneSessionCard, NextSessionCard } from '../components/session-cards';
@@ -31,6 +33,16 @@ const titleOf = (today: Today) => {
   return done > 0 ? `Bien joué, ${name}. Encore une séance` : `Salut ${name}, voici tes séances`;
 };
 
+// Le renard suit la journée : il présente, il pousse, il se repose
+const poseOf = (today: Today): MascotPose => {
+  const done = today.sessions.filter((s) => s.status === 'done').length;
+  const left = today.sessions.some((s) => s.status !== 'done');
+  if (!left) {
+    return 'serein';
+  }
+  return done > 0 ? 'elan' : 'presente';
+};
+
 // Aujourd'hui : la semaine, les deux séances du jour, la série, la récompense des parents
 export function TodayPage() {
   const { data, isPending, isError } = useToday();
@@ -56,12 +68,19 @@ export function TodayPage() {
   return (
     <>
       <PageTitle>Aujourd’hui</PageTitle>
-      <p className="text-muted">{longDate(data.date)}</p>
-      <h1 className={`mt-1.5 mb-6.5 ${pageHeadingClass}`}>{title}</h1>
-
-      <div className="mb-5.5">
+      <MascotBehindCard
+        pose={poseOf(data)}
+        size="compact"
+        className="mb-5.5"
+        heading={
+          <>
+            <p className="text-muted">{longDate(data.date)}</p>
+            <h1 className={`mt-1.5 ${pageHeadingClass}`}>{title}</h1>
+          </>
+        }
+      >
         <WeekBar done={data.week.done} planned={data.week.planned} />
-      </div>
+      </MascotBehindCard>
 
       {/* les séances l'une sous l'autre ; sur grand écran, la série et la récompense à droite */}
       <div className="grid items-start lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-3.5">

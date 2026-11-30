@@ -62,6 +62,7 @@ describe('SummaryPage', () => {
       await screen.findByRole('heading', { name: 'Feuille réussie : 1re étoile' }),
     ).toBeInTheDocument();
     expect(screen.getByText(/85 % du premier coup\. Première étoile/)).toBeInTheDocument();
+    expect(document.querySelectorAll('[data-mascot="etoile"]')).toHaveLength(1);
     expect(screen.getByText('1 séance sur 10')).toBeInTheDocument();
     expect(screen.getByText('1 jour')).toBeInTheDocument();
     expect(screen.getByText('feuille 2')).toBeInTheDocument();
@@ -118,6 +119,7 @@ describe('SummaryPage', () => {
     renderSummary(finished(aSummary({ star: 3, next: null }), 3));
 
     expect(await screen.findByText('Les trois étoiles sont gagnées.')).toBeInTheDocument();
+    expect(document.querySelector('[data-mascot]')).toHaveAttribute('data-mascot', 'emerveille');
   });
 
   it('dit « feuille faite » pour une feuille non notée', async () => {

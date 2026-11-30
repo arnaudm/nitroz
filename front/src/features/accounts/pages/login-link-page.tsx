@@ -6,29 +6,27 @@ import { ButtonLink } from '@/components/ui/button-link';
 import { Card } from '@/components/ui/card';
 import { PageHeading } from '@/components/ui/typography';
 import { ApiError } from '@/lib/api-client';
+import { MascotBehindCard } from '@/components/ui/mascot';
+import type { MascotPose } from '@/components/ui/mascot';
 
 import { useLoginWithToken } from '../api';
 import { homeOf } from '../types';
 
 function Message({
-  icon,
+  pose,
   title,
   children,
 }: {
-  icon: string;
+  pose: MascotPose;
   title: string;
   children: React.ReactNode;
 }) {
   return (
     <div className="mx-auto max-w-140">
       <PageTitle>{title}</PageTitle>
-      <Card className="flex flex-col items-center gap-4.5 text-center">
-        <span aria-hidden="true" className="text-[56px] leading-none">
-          {icon}
-        </span>
-        <PageHeading>{title}</PageHeading>
-        {children}
-      </Card>
+      <MascotBehindCard pose={pose} heading={<PageHeading>{title}</PageHeading>}>
+        <Card className="flex flex-col items-start gap-4.5">{children}</Card>
+      </MascotBehindCard>
     </div>
   );
 }
@@ -50,7 +48,7 @@ export function LoginLinkPage() {
   if (login.isSuccess) {
     return (
       <Message
-        icon="✨"
+        pose="bravo"
         title={
           login.data.role === 'follower'
             ? 'C’est bon, vous êtes connecté'
@@ -73,7 +71,7 @@ export function LoginLinkPage() {
     const used =
       login.error instanceof ApiError && login.error.problem.type === '/problems/login-link-used';
     return (
-      <Message icon="⌛" title={used ? 'Ce lien a déjà servi' : 'Ce lien ne marche plus'}>
+      <Message pose="reflechit" title={used ? 'Ce lien a déjà servi' : 'Ce lien ne marche plus'}>
         <p className="text-muted">
           {used
             ? 'Chaque lien ne marche qu’une fois. Tu es peut-être déjà connecté sur un autre appareil.'

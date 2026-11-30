@@ -5,6 +5,8 @@ import { PageTitle } from '@/components/layout/page-title';
 import { Stars } from '@/components/ui/stars';
 import { PageHeading, TextLink } from '@/components/ui/typography';
 import { KINDS } from '@/features/today/types';
+import { Card } from '@/components/ui/card';
+import { MascotBehindCard } from '@/components/ui/mascot';
 
 import { useChapters } from '../api';
 import { SUBJECT_ORDER, when } from '../types';
@@ -103,38 +105,49 @@ export function ChaptersPage() {
   return (
     <>
       <PageTitle>Mes chapitres</PageTitle>
-      <PageHeading className="mb-6.5">Mes chapitres</PageHeading>
-      {isPending && <p className="text-muted">Chargement de tes chapitres…</p>}
-      {isError && (
-        <p role="alert" className="text-muted">
-          Tes chapitres n’ont pas pu être chargés. Recharge la page pour réessayer.
-        </p>
-      )}
-      {data && data.chapters.length === 0 && (
-        <p className="py-7.5 text-muted">
-          Tes chapitres apparaissent ici dès ta première séance.{' '}
-          <TextLink to="/aujourdhui">Voir tes séances du jour</TextLink>
-        </p>
-      )}
-      {data && data.chapters.length > 0 && (
-        <>
-          {current.length > 0 ? (
-            <ul className="flex max-w-180 flex-col gap-2.5">
-              {current.map((chapter) => (
-                <li key={chapter.code}>
-                  <ChapterRow chapter={chapter} detail={nextLabel(data.today, chapter)} />
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="text-muted">Tu n’as pas de chapitre en cours.</p>
-          )}
-          <p className="mt-5">
-            <TextLink to="/aujourdhui/matieres">Commencer un autre chapitre</TextLink>
+      <MascotBehindCard
+        pose="serein"
+        size="compact"
+        ready={Boolean(data)}
+        heading={<PageHeading>Mes chapitres</PageHeading>}
+        className="max-w-180"
+      >
+        {isPending && <p className="text-muted">Chargement de tes chapitres…</p>}
+        {isError && (
+          <p role="alert" className="text-muted">
+            Tes chapitres n’ont pas pu être chargés. Recharge la page pour réessayer.
           </p>
-          {finished.length > 0 && <Finished chapters={finished} />}
-        </>
-      )}
+        )}
+        {data && data.chapters.length === 0 && (
+          <Card>
+            <p className="text-muted">
+              Tes chapitres apparaissent ici dès ta première séance.{' '}
+              <TextLink to="/aujourdhui">Voir tes séances du jour</TextLink>
+            </p>
+          </Card>
+        )}
+        {data && data.chapters.length > 0 && (
+          <>
+            {current.length > 0 ? (
+              <ul className="flex max-w-180 flex-col gap-2.5">
+                {current.map((chapter) => (
+                  <li key={chapter.code}>
+                    <ChapterRow chapter={chapter} detail={nextLabel(data.today, chapter)} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Card>
+                <p className="text-muted">Tu n’as pas de chapitre en cours.</p>
+              </Card>
+            )}
+            <p className="mt-5">
+              <TextLink to="/aujourdhui/matieres">Commencer un autre chapitre</TextLink>
+            </p>
+            {finished.length > 0 && <Finished chapters={finished} />}
+          </>
+        )}
+      </MascotBehindCard>
     </>
   );
 }

@@ -1,4 +1,6 @@
 import { PageTitle } from '@/components/layout/page-title';
+import { MascotBehindCard } from '@/components/ui/mascot';
+import { PageHeading } from '@/components/ui/typography';
 
 import { DataNotice } from '../components/data-notice';
 
@@ -7,7 +9,16 @@ export function PrivacyPage() {
   return (
     <div className="max-w-[62ch]">
       <PageTitle>Tes données</PageTitle>
-      <DataNotice />
+      {/* le renard dépasse du trait sous le titre */}
+      <MascotBehindCard
+        pose="reflechit"
+        size="compact"
+        heading={<PageHeading>Tes données</PageHeading>}
+      >
+        <div className="border-t border-line-2 pt-1">
+          <DataNotice titled={false} />
+        </div>
+      </MascotBehindCard>
     </div>
   );
 }

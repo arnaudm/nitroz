@@ -7,10 +7,11 @@ import { Dialog } from '@/components/ui/dialog';
 import { ChoiceCard } from '@/components/ui/choice';
 import { CheckboxField, TextField } from '@/components/ui/field';
 import { Pill } from '@/components/ui/pill';
-import { Lead, PageHeading, TextLink } from '@/components/ui/typography';
+import { PageHeading, TextLink } from '@/components/ui/typography';
 import { DataNotice } from '@/features/legal/components/data-notice';
 import { useOpenTracks } from '@/features/tracks/api';
 import { ApiError } from '@/lib/api-client';
+import { MascotBehindCard } from '@/components/ui/mascot';
 
 import { useSignUp } from '../api';
 import { CheckEmailSection } from '../sections/check-email-section';
@@ -65,110 +66,110 @@ export function SignUpPage() {
   return (
     <div className="mx-auto max-w-140">
       <PageTitle>Créer mon compte</PageTitle>
-      <PageHeading>Créer mon compte</PageHeading>
-      <Lead className="mt-2 mb-5.5">Pas de mot de passe : on t’envoie un lien par e-mail.</Lead>
-
-      <Card className="flex flex-col gap-5">
-        <form onSubmit={submit} className="flex flex-col gap-5" noValidate>
-          <TextField
-            label="Ton prénom"
-            required
-            autoComplete="given-name"
-            value={form.firstName}
-            onChange={set('firstName')}
-            error={fieldError('firstName')}
-          />
-          <TextField
-            label="Ton adresse e-mail"
-            required
-            type="email"
-            autoComplete="email"
-            value={form.email}
-            onChange={set('email')}
-            hint="Celle que tu consultes souvent : tu y recevras tes liens de connexion."
-            error={fieldError('email')}
-          />
-          {choosing ? (
-            <fieldset className="flex flex-col gap-2">
-              <legend className="mb-2 font-bold">
-                Ta classe
-                <span aria-hidden="true" className="ml-1 text-required">
-                  *
-                </span>
-              </legend>
-              <div className="grid gap-2.5 sm:grid-cols-2">
-                {open
-                  .toSorted((a, b) => b.code.localeCompare(a.code))
-                  .map((t) => (
-                    <ChoiceCard
-                      key={t.code}
-                      type="radio"
-                      name="track"
-                      value={t.code}
-                      checked={chosen === t.code}
-                      aria-invalid={fieldError('track') ? true : undefined}
-                      onChange={() => setChosen(t.code)}
-                    >
-                      <b className="font-head font-bold">{t.programme}</b>{' '}
-                      <span className="text-xs text-muted">
-                        {t.exam || `Programme de ${t.programme}`}
-                      </span>
-                    </ChoiceCard>
-                  ))}
+      <MascotBehindCard pose="elan" heading={<PageHeading>Créer mon compte</PageHeading>}>
+        <Card className="flex flex-col gap-5">
+          <p className="text-muted">Pas de mot de passe : on t’envoie un lien par e-mail.</p>
+          <form onSubmit={submit} className="flex flex-col gap-5" noValidate>
+            <TextField
+              label="Ton prénom"
+              required
+              autoComplete="given-name"
+              value={form.firstName}
+              onChange={set('firstName')}
+              error={fieldError('firstName')}
+            />
+            <TextField
+              label="Ton adresse e-mail"
+              required
+              type="email"
+              autoComplete="email"
+              value={form.email}
+              onChange={set('email')}
+              hint="Celle que tu consultes souvent : tu y recevras tes liens de connexion."
+              error={fieldError('email')}
+            />
+            {choosing ? (
+              <fieldset className="flex flex-col gap-2">
+                <legend className="mb-2 font-bold">
+                  Ta classe
+                  <span aria-hidden="true" className="ml-1 text-required">
+                    *
+                  </span>
+                </legend>
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  {open
+                    .toSorted((a, b) => b.code.localeCompare(a.code))
+                    .map((t) => (
+                      <ChoiceCard
+                        key={t.code}
+                        type="radio"
+                        name="track"
+                        value={t.code}
+                        checked={chosen === t.code}
+                        aria-invalid={fieldError('track') ? true : undefined}
+                        onChange={() => setChosen(t.code)}
+                      >
+                        <b className="font-head font-bold">{t.programme}</b>{' '}
+                        <span className="text-xs text-muted">
+                          {t.exam || `Programme de ${t.programme}`}
+                        </span>
+                      </ChoiceCard>
+                    ))}
+                </div>
+                {fieldError('track') && (
+                  <p role="alert" className="text-xs font-bold text-redo">
+                    {fieldError('track')}
+                  </p>
+                )}
+              </fieldset>
+            ) : (
+              <div className="flex flex-col gap-2">
+                <span className="font-bold">Ton programme</span>
+                {tracks.isPending && <p className="text-muted">Chargement…</p>}
+                {tracks.isError && (
+                  <p role="alert" className="text-muted">
+                    Le programme n’a pas pu être chargé. Recharge la page pour réessayer.
+                  </p>
+                )}
+                {track && <Pill>{track.name}</Pill>}
               </div>
-              {fieldError('track') && (
-                <p role="alert" className="text-xs font-bold text-redo">
-                  {fieldError('track')}
-                </p>
-              )}
-            </fieldset>
-          ) : (
-            <div className="flex flex-col gap-2">
-              <span className="font-bold">Ton programme</span>
-              {tracks.isPending && <p className="text-muted">Chargement…</p>}
-              {tracks.isError && (
-                <p role="alert" className="text-muted">
-                  Le programme n’a pas pu être chargé. Recharge la page pour réessayer.
-                </p>
-              )}
-              {track && <Pill>{track.name}</Pill>}
-            </div>
-          )}
-          <TextField
-            label="L’adresse e-mail d’un parent"
-            required
-            type="email"
-            value={form.parentEmail}
-            onChange={set('parentEmail')}
-            hint="On lui écrit pour le prévenir. Il pourra suivre tes séances et tes étoiles."
-            error={fieldError('parentEmail')}
-          />
-          <CheckboxField
-            required
-            checked={read}
-            onChange={(event) => setRead(event.target.checked)}
-            error={fieldError('dataNoticeRead')}
-          >
-            J’ai lu{' '}
-            <button
-              type="button"
-              className="text-ink underline underline-offset-[3px]"
-              onClick={() => setNoticeOpen(true)}
+            )}
+            <TextField
+              label="L’adresse e-mail d’un parent"
+              required
+              type="email"
+              value={form.parentEmail}
+              onChange={set('parentEmail')}
+              hint="On lui écrit pour le prévenir. Il pourra suivre tes séances et tes étoiles."
+              error={fieldError('parentEmail')}
+            />
+            <CheckboxField
+              required
+              checked={read}
+              onChange={(event) => setRead(event.target.checked)}
+              error={fieldError('dataNoticeRead')}
             >
-              ce qu’on fait de mes données
-            </button>
-            .
-          </CheckboxField>
-          {otherError && (
-            <p role="alert" className="text-xs font-bold text-redo">
-              L’inscription n’a pas marché. Réessaie dans un instant.
-            </p>
-          )}
-          <Button type="submit" disabled={!ready || signUp.isPending} className="self-start">
-            Recevoir mon lien
-          </Button>
-        </form>
-      </Card>
+              J’ai lu{' '}
+              <button
+                type="button"
+                className="text-ink underline underline-offset-[3px]"
+                onClick={() => setNoticeOpen(true)}
+              >
+                ce qu’on fait de mes données
+              </button>
+              .
+            </CheckboxField>
+            {otherError && (
+              <p role="alert" className="text-xs font-bold text-redo">
+                L’inscription n’a pas marché. Réessaie dans un instant.
+              </p>
+            )}
+            <Button type="submit" disabled={!ready || signUp.isPending} className="self-start">
+              Recevoir mon lien
+            </Button>
+          </form>
+        </Card>
+      </MascotBehindCard>
 
       <p className="mt-4.5 text-muted">
         Déjà un compte ? <TextLink to="/connexion">Se connecter</TextLink>

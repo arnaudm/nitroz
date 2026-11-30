@@ -1,11 +1,11 @@
 import { PageTitle } from '@/components/layout/page-title';
 import { AnimatedText, riseClass } from '@/components/ui/animated-text';
 import { ButtonLink } from '@/components/ui/button-link';
-import { LogoMark } from '@/components/ui/icons';
 import { Reveal } from '@/components/ui/reveal';
 import { DisplayTitle, Faq, Lead, SectionTitle, TextLink } from '@/components/ui/typography';
 import { useOpenTracks } from '@/features/tracks/api';
 import type { Track } from '@/features/tracks/types';
+import { Mascot } from '@/components/ui/mascot';
 
 import { ExercisePreview } from '../components/exercise-preview';
 import { HookTiles } from '../components/hook-tiles';
@@ -88,7 +88,11 @@ export function HomePage() {
             <p className={`mt-4 text-xs text-muted ${riseClass} [--delay:600ms]`}>{texts.free}</p>
           )}
         </div>
-        <ExercisePreview />
+        {/* le renard, en grand derrière l'exemple d'exercice qu'il présente */}
+        <div className="relative isolate pt-44 sm:pt-56">
+          <Mascot pose="presente" size="hero" className="absolute top-0 right-0 -z-10 sm:right-6" />
+          <ExercisePreview />
+        </div>
       </section>
 
       <div className="mt-16 flex flex-col gap-18 sm:mt-22 sm:gap-24">
@@ -109,8 +113,14 @@ export function HomePage() {
         </Reveal>
 
         <Reveal className={section}>
-          <SectionTitle>Tes parents t’encouragent</SectionTitle>
-          <div className="grid gap-4 md:grid-cols-2">
+          <SectionTitle className="max-sm:pr-28">Tes parents t’encouragent</SectionTitle>
+          {/* le renard, émerveillé, dépasse de derrière les cartes */}
+          <div className="relative isolate grid gap-4 md:grid-cols-2">
+            <Mascot
+              pose="emerveille"
+              size="large"
+              className="absolute right-2 bottom-[calc(100%-3.5rem)] -z-10 max-sm:h-40 sm:right-8 sm:bottom-[calc(100%-4.5rem)] sm:h-56"
+            />
             <RewardPreview />
             <FollowPreview />
           </div>
@@ -119,18 +129,27 @@ export function HomePage() {
         <SubjectsSection />
 
         <section className="grid gap-x-16 gap-y-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <SectionTitle>Questions</SectionTitle>
+          {/* le renard qui se pose des questions, sous le titre au-delà du téléphone */}
+          <div className="flex items-end justify-between gap-4 lg:flex-col lg:items-start lg:justify-start lg:gap-8">
+            <SectionTitle>Questions</SectionTitle>
+            <Mascot pose="reflechit" size="large" className="max-sm:h-48 lg:h-64" />
+          </div>
           {texts && <Faq items={texts.faq} />}
         </section>
 
-        <Reveal className="relative flex flex-col items-start gap-6 overflow-hidden rounded-(--r-l) border border-line-2 bg-[radial-gradient(120%_140%_at_0%_0%,rgba(139,125,255,.32),transparent_60%),var(--card)] px-6 py-10 sm:px-12 sm:py-14">
-          <LogoMark className="pointer-events-none absolute -right-10 -bottom-12 size-72 fill-accent opacity-10 max-sm:hidden" />
-          <DisplayTitle as="h2">
+        <Reveal className="relative flex flex-col items-start gap-6 overflow-clip rounded-(--r-l) border border-line-2 bg-[radial-gradient(120%_140%_at_0%_0%,rgba(139,125,255,.32),transparent_60%),var(--card)] px-6 py-10 sm:px-12 sm:py-14">
+          <DisplayTitle as="h2" className="relative sm:max-w-[60%] lg:max-w-none">
             <AnimatedText text="Ta première séance t’attend." by="letter" step={25} />
           </DisplayTitle>
-          <ButtonLink to="/inscription" size="big" className="shine [--shine-delay:900ms]">
+          <ButtonLink to="/inscription" size="big" className="relative shine [--shine-delay:900ms]">
             Créer mon compte
           </ButtonLink>
+          {/* le renard part devant en courant, coupé par le bas de la carte */}
+          <Mascot
+            pose="elan"
+            size="large"
+            className="-mt-2 -mb-20 self-end max-sm:h-44 sm:absolute sm:right-14 sm:-bottom-20 sm:m-0 sm:h-80"
+          />
         </Reveal>
       </div>
     </>

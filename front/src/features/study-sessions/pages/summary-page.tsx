@@ -8,6 +8,8 @@ import { Stepper } from '@/components/ui/stepper';
 import { WeekBar } from '@/components/ui/week-bar';
 import { KINDS, STEPS } from '@/features/today/types';
 import { ApiError } from '@/lib/api-client';
+import { MascotBehindCard } from '@/components/ui/mascot';
+import type { MascotPose } from '@/components/ui/mascot';
 
 import { useLastFinished } from '../api';
 import { sessionPath } from '../paths';
@@ -37,6 +39,14 @@ const detailOf = (summary: Summary) => {
     return 'Feuille faite.';
   }
   return `${summary.score} %${summary.attempts > 1 ? ` en ${summary.attempts} essais` : ' du premier coup'}.`;
+};
+
+// Récompense des parents, 3e étoile, 1re ou 2e étoile, sans étoile : dans cet ordre
+const poseOf = (summary: Summary): MascotPose => {
+  if (summary.rewards.length > 0 || summary.star === 3) {
+    return 'emerveille';
+  }
+  return summary.star ? 'etoile' : 'a-revoir';
 };
 
 // Le bilan de la dernière séance terminée sur le chapitre : ce qu'elle a rapporté, et la suite
@@ -74,68 +84,71 @@ export function SummaryPage() {
     <>
       <PageTitle>{`Bilan · ${code}`}</PageTitle>
       <Stepper steps={steps.map((s) => STEPS[s])} current={steps.length - 1} />
-      <section
-        data-m={session.chapter.subject}
-        className="mx-auto flex max-w-160 flex-col items-center gap-4 rounded-(--r-l) border border-line bg-card px-5 py-7 text-center sm:px-10 sm:py-9"
-      >
-        <Stars
-          count={session.stars}
-          goal={summary.star ? 0 : star}
-          size={48}
-          pop={summary.star ?? 0}
-        />
-        <h1 className="font-head text-l leading-[1.15] font-extrabold text-balance sm:text-xl">
-          {headlineOf(summary)}
-        </h1>
-        <p className="text-muted">
-          <span className="text-m-night tabular-nums">{session.chapter.code}</span> ·{' '}
-          {session.chapter.title} : {detailOf(summary)}{' '}
-          {summary.star
-            ? BRAVO[summary.star]
-            : 'La feuille reviendra bientôt, après un rappel du cours. L’étoile t’attend.'}
-        </p>
-
-        {summary.rewards.map((label) => (
-          <p
-            key={label}
-            className="flex w-full items-center gap-2.5 rounded-m bg-fill-1 px-4.5 py-3.5 text-left shadow-[inset_0_0_0_1.5px_var(--gold)]"
-          >
-            <GiftIcon className="size-6 flex-none text-gold" />
-            <span>
-              <b className="text-gold">Récompense de tes parents : {label}.</b> Ils sont prévenus.
-            </span>
+      <MascotBehindCard pose={poseOf(summary)} heading={null} center className="mx-auto max-w-160">
+        <section
+          data-m={session.chapter.subject}
+          className="flex flex-col items-center gap-4 rounded-(--r-l) border border-line bg-card px-5 py-7 text-center sm:px-10 sm:py-9"
+        >
+          <Stars
+            count={session.stars}
+            goal={summary.star ? 0 : star}
+            size={48}
+            pop={summary.star ?? 0}
+          />
+          <h1 className="font-head text-l leading-[1.15] font-extrabold text-balance sm:text-xl">
+            {headlineOf(summary)}
+          </h1>
+          <p className="text-muted">
+            <span className="text-m-night tabular-nums">{session.chapter.code}</span> ·{' '}
+            {session.chapter.title} : {detailOf(summary)}{' '}
+            {summary.star
+              ? BRAVO[summary.star]
+              : 'La feuille reviendra bientôt, après un rappel du cours. L’étoile t’attend.'}
           </p>
-        ))}
 
-        <div className="w-full text-left">
-          <WeekBar done={summary.week.done} planned={summary.week.planned} />
-        </div>
+          {summary.rewards.map((label) => (
+            <p
+              key={label}
+              className="flex w-full items-center gap-2.5 rounded-m bg-fill-1 px-4.5 py-3.5 text-left shadow-[inset_0_0_0_1.5px_var(--gold)]"
+            >
+              <GiftIcon className="size-6 flex-none text-gold" />
+              <span>
+                <b className="text-gold">Récompense de tes parents : {label}.</b> Ils sont prévenus.
+              </span>
+            </p>
+          ))}
 
-        <div className="flex w-full flex-col gap-1.5 rounded-m bg-fill-1 px-4.5 py-3.5 text-left">
-          <p>
-            Ta série : <b>{plural(summary.streakDays, 'jour')}</b> de révision d’affilée.
-          </p>
-          <p>
-            {summary.next ? (
-              <>
-                Prochaine étape pour ce chapitre :{' '}
-                <b>{KINDS[summary.next.kind].label.toLowerCase()}</b>, {when(summary.next.inDays)}.
-              </>
-            ) : (
-              <>
-                <b>Les trois étoiles sont gagnées.</b> Le chapitre est maîtrisé.
-              </>
-            )}
-          </p>
-        </div>
+          <div className="w-full text-left">
+            <WeekBar done={summary.week.done} planned={summary.week.planned} />
+          </div>
 
-        <ButtonLink to="/aujourdhui" size="big">
-          {another ? 'Voir ma deuxième séance' : 'Retour à l’accueil'}
-        </ButtonLink>
-        {!another && (
-          <p className="text-muted">Tes deux séances sont faites : tu peux t’arrêter là.</p>
-        )}
-      </section>
+          <div className="flex w-full flex-col gap-1.5 rounded-m bg-fill-1 px-4.5 py-3.5 text-left">
+            <p>
+              Ta série : <b>{plural(summary.streakDays, 'jour')}</b> de révision d’affilée.
+            </p>
+            <p>
+              {summary.next ? (
+                <>
+                  Prochaine étape pour ce chapitre :{' '}
+                  <b>{KINDS[summary.next.kind].label.toLowerCase()}</b>, {when(summary.next.inDays)}
+                  .
+                </>
+              ) : (
+                <>
+                  <b>Les trois étoiles sont gagnées.</b> Le chapitre est maîtrisé.
+                </>
+              )}
+            </p>
+          </div>
+
+          <ButtonLink to="/aujourdhui" size="big">
+            {another ? 'Voir ma deuxième séance' : 'Retour à l’accueil'}
+          </ButtonLink>
+          {!another && (
+            <p className="text-muted">Tes deux séances sont faites : tu peux t’arrêter là.</p>
+          )}
+        </section>
+      </MascotBehindCard>
     </>
   );
 }

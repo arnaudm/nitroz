@@ -8,6 +8,7 @@ import { ChoiceChip, ChoiceTile } from '@/components/ui/choice';
 import { TextField } from '@/components/ui/field';
 import { PageHeading } from '@/components/ui/typography';
 import { ApiError } from '@/lib/api-client';
+import { MascotBehindCard } from '@/components/ui/mascot';
 
 import { useSaveSettings, useSettings } from '../api';
 import { AVATARS, WEEKDAYS } from '../types';
@@ -134,42 +135,49 @@ export function SettingsPage() {
       <Link to="/aujourdhui" className="text-xs font-bold text-muted hover:text-ink">
         ← Aujourd’hui
       </Link>
-      <PageHeading className="mt-1.5 mb-6.5">Tes réglages</PageHeading>
-      <div className="grid items-start gap-3.5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        {settings.isPending && <p className="text-muted">Chargement de tes réglages…</p>}
-        {settings.isError && (
-          <p role="alert" className="text-muted">
-            Tes réglages n’ont pas pu être chargés. Recharge la page pour réessayer.
-          </p>
-        )}
-        {settings.data && <SettingsForm initial={settings.data} />}
-        <div className="grid gap-3.5">
-          <Link
-            to="/reglages/famille"
-            className="flex items-center gap-4 rounded-(--r-l) border border-line bg-card px-5.5 py-5 hover:bg-fill-1"
-          >
-            <span aria-hidden="true" className="text-[30px]">
-              👪
-            </span>
-            <span className="flex flex-col">
-              <b className="font-head font-bold">Ma famille</b>
-              <span className="text-muted">Inviter un adulte et choisir ce qu’il voit.</span>
-            </span>
-          </Link>
-          <Link
-            to="/compte"
-            className="flex items-center gap-4 rounded-(--r-l) border border-line bg-card px-5.5 py-5 hover:bg-fill-1"
-          >
-            <span aria-hidden="true" className="text-[30px]">
-              🔑
-            </span>
-            <span className="flex flex-col">
-              <b className="font-head font-bold">Mon compte</b>
-              <span className="text-muted">Adresse e-mail, déconnexion, suppression.</span>
-            </span>
-          </Link>
+      <MascotBehindCard
+        pose="presente"
+        size="compact"
+        ready={Boolean(settings.data)}
+        className="mt-1.5"
+        heading={<PageHeading>Tes réglages</PageHeading>}
+      >
+        <div className="grid items-start gap-3.5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          {settings.isPending && <p className="text-muted">Chargement de tes réglages…</p>}
+          {settings.isError && (
+            <p role="alert" className="text-muted">
+              Tes réglages n’ont pas pu être chargés. Recharge la page pour réessayer.
+            </p>
+          )}
+          {settings.data && <SettingsForm initial={settings.data} />}
+          <div className="grid gap-3.5">
+            <Link
+              to="/reglages/famille"
+              className="flex items-center gap-4 rounded-(--r-l) border border-line bg-card px-5.5 py-5 hover:bg-fill-1"
+            >
+              <span aria-hidden="true" className="text-[30px]">
+                👪
+              </span>
+              <span className="flex flex-col">
+                <b className="font-head font-bold">Ma famille</b>
+                <span className="text-muted">Inviter un adulte et choisir ce qu’il voit.</span>
+              </span>
+            </Link>
+            <Link
+              to="/compte"
+              className="flex items-center gap-4 rounded-(--r-l) border border-line bg-card px-5.5 py-5 hover:bg-fill-1"
+            >
+              <span aria-hidden="true" className="text-[30px]">
+                🔑
+              </span>
+              <span className="flex flex-col">
+                <b className="font-head font-bold">Mon compte</b>
+                <span className="text-muted">Adresse e-mail, déconnexion, suppression.</span>
+              </span>
+            </Link>
+          </div>
         </div>
-      </div>
+      </MascotBehindCard>
     </>
   );
 }

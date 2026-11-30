@@ -16,6 +16,7 @@ import { Stepper } from '@/components/ui/stepper';
 import { TextLink } from '@/components/ui/typography';
 import { STEPS } from '@/features/today/types';
 import { ApiError } from '@/lib/api-client';
+import { Mascot } from '@/components/ui/mascot';
 
 import { LAUNCHED_HERE, SAVE_ANSWER, useCurrentSession, useMarkLessonRead } from '../api';
 import {
@@ -315,11 +316,17 @@ export function SessionPage() {
           Cette séance a été arrêtée : tu en as lancé une autre.
         </output>
       )}
-      <Stepper
-        steps={steps.map((s) => STEPS[s])}
-        current={steps.indexOf(session.step)}
-        links={links}
-      />
+      {/* pendant la séance, le renard se fait petit : la tête seule, à côté des étapes */}
+      <div className="flex items-start gap-3">
+        <Mascot pose="tete" size="head" />
+        <div className="min-w-0 flex-1">
+          <Stepper
+            steps={steps.map((s) => STEPS[s])}
+            current={steps.indexOf(session.step)}
+            links={links}
+          />
+        </div>
+      </div>
       {view === 'cours' || view === 'rappel' ? (
         <LessonStep session={session} view={view} />
       ) : session.step === 'worksheet' && session.worksheet ? (

@@ -6,18 +6,27 @@ import { ButtonLink } from '@/components/ui/button-link';
 import { Card } from '@/components/ui/card';
 import { PageHeading } from '@/components/ui/typography';
 import { ApiError } from '@/lib/api-client';
+import { MascotBehindCard } from '@/components/ui/mascot';
+import type { MascotPose } from '@/components/ui/mascot';
 
 import { useConfirmEmail } from '../api';
 import { homeOf } from '../types';
 
-function Message({ title, children }: { title: string; children: React.ReactNode }) {
+function Message({
+  pose,
+  title,
+  children,
+}: {
+  pose: MascotPose;
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className="mx-auto max-w-140">
       <PageTitle>{title}</PageTitle>
-      <Card className="flex flex-col items-center gap-4.5 text-center">
-        <PageHeading>{title}</PageHeading>
-        {children}
-      </Card>
+      <MascotBehindCard pose={pose} heading={<PageHeading>{title}</PageHeading>}>
+        <Card className="flex flex-col items-start gap-4.5">{children}</Card>
+      </MascotBehindCard>
     </div>
   );
 }
@@ -46,6 +55,7 @@ export function EmailConfirmPage() {
   if (confirm.isSuccess) {
     return (
       <Message
+        pose="bravo"
         title={
           confirm.data.role === 'follower'
             ? 'C’est fait, votre adresse a changé'
@@ -63,7 +73,7 @@ export function EmailConfirmPage() {
   if (confirm.isError) {
     const type = confirm.error instanceof ApiError ? confirm.error.problem.type : '';
     return (
-      <Message title="Ce lien ne marche plus">
+      <Message pose="reflechit" title="Ce lien ne marche plus">
         <p className="text-muted">
           {FAILURES[type ?? ''] ??
             'Ce lien n’est pas reconnu. Le changement se redemande depuis « Mon compte ».'}

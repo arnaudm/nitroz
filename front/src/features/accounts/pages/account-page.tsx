@@ -8,6 +8,7 @@ import { Card } from '@/components/ui/card';
 import { TextField } from '@/components/ui/field';
 import { PageHeading } from '@/components/ui/typography';
 import { ApiError } from '@/lib/api-client';
+import { MascotBehindCard } from '@/components/ui/mascot';
 
 import { useChangeEmail, useDeleteAccount, useLogout, useMe } from '../api';
 import type { Me } from '../types';
@@ -154,23 +155,30 @@ export function AccountPage() {
   return (
     <>
       <PageTitle>{title}</PageTitle>
-      <PageHeading className="mb-6.5">{title}</PageHeading>
-      <div className="grid items-start gap-3.5 lg:grid-cols-2">
-        <div className="grid gap-3.5">
-          <EmailCard me={me} />
-          <LogoutCard vous={me.role === 'follower'} />
+      {/* le renard parle à l'élève, pas aux adultes */}
+      <MascotBehindCard
+        pose="serein"
+        size="compact"
+        ready={me.role === 'student'}
+        heading={<PageHeading>{title}</PageHeading>}
+      >
+        <div className="grid items-start gap-3.5 lg:grid-cols-2">
+          <div className="grid gap-3.5">
+            <EmailCard me={me} />
+            <LogoutCard vous={me.role === 'follower'} />
+          </div>
+          <DeleteCard me={me} />
+          {me.admin && (
+            <Card>
+              <h2 className={cardTitle}>Administration</h2>
+              <p className="mb-3.5 text-muted">Les inscriptions, l’activité et les comptes.</p>
+              <ButtonLink to="/admin" variant="ghost">
+                Administration
+              </ButtonLink>
+            </Card>
+          )}
         </div>
-        <DeleteCard me={me} />
-        {me.admin && (
-          <Card>
-            <h2 className={cardTitle}>Administration</h2>
-            <p className="mb-3.5 text-muted">Les inscriptions, l’activité et les comptes.</p>
-            <ButtonLink to="/admin" variant="ghost">
-              Administration
-            </ButtonLink>
-          </Card>
-        )}
-      </div>
+      </MascotBehindCard>
     </>
   );
 }

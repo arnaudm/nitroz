@@ -16,6 +16,9 @@ describe('TodayPage', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Salut Léo, voici tes séances' }),
     ).toBeInTheDocument();
+    // un seul renard, qui présente la journée
+    const mascots = document.querySelectorAll('[data-mascot]');
+    expect([...mascots].map((m) => m.getAttribute('data-mascot'))).toEqual(['presente']);
     expect(screen.getByText('Mardi 24 novembre')).toBeInTheDocument();
     expect(screen.getByText('0 séance sur 10')).toBeInTheDocument();
 
