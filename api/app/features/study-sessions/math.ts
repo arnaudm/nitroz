@@ -44,12 +44,42 @@ const normalize = (input: string) =>
     .replace(/[²³]/g, (c) => SUPERSCRIPTS[c])
     .replace(/\\mathrm\{([^}]*)\}/g, '$1');
 
+// Les lettres grecques des formules (ρ = m / V, λ, Δ…) : des variables, comme x ; π
+// reste une constante
+const GREEK: Record<string, string> = {
+  alpha: 'α',
+  beta: 'β',
+  gamma: 'γ',
+  delta: 'δ',
+  epsilon: 'ε',
+  varepsilon: 'ε',
+  theta: 'θ',
+  lambda: 'λ',
+  mu: 'μ',
+  nu: 'ν',
+  rho: 'ρ',
+  sigma: 'σ',
+  tau: 'τ',
+  phi: 'φ',
+  varphi: 'φ',
+  omega: 'ω',
+  Delta: 'Δ',
+  Theta: 'Θ',
+  Phi: 'Φ',
+  Omega: 'Ω',
+};
+
+// le nom le plus long d'abord : « varepsilon » avant « epsilon »
+const GREEK_NAMES = Object.keys(GREEK).toSorted((a, b) => b.length - a.length);
+
 const tokenize = (input: string): Token[] | null => {
   const s = normalize(input);
   const tokens: Token[] = [];
   let i = 0;
   while (i < s.length) {
     const c = s[i];
+    // une lettre grecque en LaTeX ; les espaces sont déjà retirés : « \DeltaT »
+    const greek = GREEK_NAMES.find((name) => s.startsWith(`\\${name}`, i));
     const number = /^\d+(?:\.\d+)?/.exec(s.slice(i));
     if (number) {
       tokens.push({ t: 'num', value: Number(number[0]) });
@@ -61,6 +91,12 @@ const tokenize = (input: string): Token[] | null => {
       // π est une constante : il se lit comme une lettre, mais vaut 3,14…
       tokens.push({ t: 'var', name: 'π' });
       i += c === 'π' ? 1 : 3;
+    } else if (greek) {
+      tokens.push({ t: 'var', name: GREEK[greek] });
+      i += greek.length + 1;
+    } else if (/[α-ωΑ-Ω]/.test(c)) {
+      tokens.push({ t: 'var', name: c });
+      i++;
     } else if (s.startsWith('\\frac', i)) {
       tokens.push({ t: 'frac' });
       i += 5;

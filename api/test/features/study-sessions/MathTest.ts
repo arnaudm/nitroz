@@ -55,6 +55,15 @@ describe('les expressions', function () {
       assert.strictEqual(form('−(x−7)', '-x+7'), false);
     });
 
+    it('lit les lettres grecques comme des variables, en LaTeX ou tapées', function () {
+      assert.strictEqual(matchesExpression('m=ρ×V', 'm = \\rho \\times V', 'form'), true);
+      assert.strictEqual(matchesExpression('m=V\\rho', 'm = \\rho \\times V', 'form'), true);
+      assert.strictEqual(matchesExpression('m=ρ+V', 'm = \\rho \\times V', 'form'), false);
+      assert.strictEqual(matchesExpression('\\frac{m}{V}', '\\rho', 'value'), false);
+      assert.strictEqual(matchesExpression('ΔT', '\\Delta T', 'form'), true);
+      assert.strictEqual(matchesExpression('m=Vρ', 'm = \\rho V', 'form'), true);
+    });
+
     it('lit π, en LaTeX ou tapé', function () {
       assert.strictEqual(form('π r² h', '\\pi \\times r^2 \\times h'), true);
       assert.strictEqual(
