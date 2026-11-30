@@ -26,6 +26,8 @@ export interface Question {
   math?: boolean;
   // `=` : même écriture, à l'ordre près ; `~` : toute écriture égale
   match?: 'form' | 'value';
+  // le mot écrit juste après le champ (« % », « cm³ », « et ») : une unité peut se recopier
+  after?: string;
 }
 
 export interface WorksheetForm {
@@ -88,6 +90,27 @@ const text = (el: Element | null | undefined) => {
     x.textContent = exponent ? superscript(exponent) : '';
   });
   return (copy.textContent ?? '').replace(/\s+/g, ' ').trim();
+};
+
+// Le premier mot écrit après un champ, jusqu'à une espace, une ponctuation ou le champ
+// suivant : l'unité de « [...=92] % », ou « et » dans « [...=12] et [...=5] »
+const FIELD = '.trou, [data-q], .coche, .lignes, .cadre';
+const wordAfter = (el: Element) => {
+  let following = '';
+  for (let n = el.nextSibling; n && following.length < 40; n = n.nextSibling) {
+    if (n.nodeType === 3) {
+      following += n.nodeValue ?? '';
+    } else if (n.nodeType === 1) {
+      const element = n as Element;
+      if (element.matches(FIELD) || element.querySelector(FIELD)) {
+        break;
+      }
+      following += text(element) || ' ';
+    }
+  }
+  const word = /^[\s\u00a0\u202f]*([^\s\u00a0\u202f,;:.!?()[\]|]+)(\)?)/.exec(following);
+  // « b) » : la question suivante, pas une unité
+  return word && !word[2] ? word[1] : undefined;
 };
 
 // Une cellule se nomme par sa ligne et sa colonne : « maison · Classe »
@@ -203,6 +226,7 @@ export const toForm = (html: string, chapter: string, worksheet: number): Worksh
         .map((v) => v.trim())
         .filter(Boolean);
       const math = !!expected?.some((v) => /^\$.+\$$/s.test(v));
+      const after = wordAfter(el);
       const q = add({
         kind: 'text',
         required: true,
@@ -211,6 +235,7 @@ export const toForm = (html: string, chapter: string, worksheet: number): Worksh
         ...(math
           ? { math, match: el.getAttribute('data-match') === 'value' ? 'value' : 'form' }
           : {}),
+        ...(after ? { after } : {}),
       });
       el.replaceWith(slot('span', q));
       continue;

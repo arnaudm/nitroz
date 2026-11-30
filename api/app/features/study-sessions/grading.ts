@@ -2,6 +2,7 @@ import type { AnswerValue } from '../../models/Answer';
 import type { Question } from '../tracks/worksheet';
 import { asMath, isNumeric, matchesExpression, parseExpression, sameForm, sameValue } from './math';
 import type { Expr } from './math';
+import { unitOf, withoutUnit } from './units';
 
 // La correction par règle, réponse par réponse : juste, à revoir, ou hors note
 // (null) quand la feuille ne donne pas de réponse attendue. Une zone de calcul
@@ -44,16 +45,20 @@ const asText = (value: string) =>
     .replace(/[.!]+$/, '')
     .trim();
 
-// Une réponse correspond-elle à une forme attendue ?
-export const matches = (value: string, expected: string) => {
+// Une réponse correspond-elle à une forme attendue ? Une valeur numérique peut être
+// suivie de l'unité écrite après le champ dans la feuille (US-47), jamais d'une autre
+export const matches = (value: string, expected: string, unit: string | null = null) => {
   const number = asNumber(expected);
-  if (number !== null) {
-    const given = asNumber(value);
-    return given !== null && Math.abs(given - number) < 1e-9;
-  }
-  const fraction = asFraction(expected);
-  if (fraction !== null) {
-    return asFraction(value) === fraction;
+  const fraction = number === null ? asFraction(expected) : null;
+  if (number !== null || fraction !== null) {
+    const bare = unit ? withoutUnit(value, unit) : null;
+    return [value, ...(bare === null ? [] : [bare])].some((v) => {
+      if (number !== null) {
+        const given = asNumber(v);
+        return given !== null && Math.abs(given - number) < 1e-9;
+      }
+      return asFraction(v) === fraction;
+    });
   }
   return sameLetters(asText(value), asText(expected));
 };
@@ -100,7 +105,7 @@ export const gradeAnswer = (
       const latex = asMath(expected);
       const ok =
         latex === null
-          ? matches(value, expected)
+          ? matches(value, expected, unitOf(question.after))
           : matchesExpression(value, latex, question.match ?? 'form');
       if (ok) {
         return true;

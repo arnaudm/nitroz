@@ -35,6 +35,41 @@ describe('study-sessions/grading', function () {
       assert.ok(matches('CA VA', 'Ça va'));
     });
 
+    it('accepte l’unité recopiée après une valeur, et aucune autre', () => {
+      for (const v of ['92', '92 %', '92%', '92\u00a0%']) {
+        assert.ok(matches(v, '92', '%'), v);
+      }
+      assert.ok(!matches('92 €', '92', '%'));
+      assert.ok(!matches('92 %%', '92', '%'));
+      for (const v of ['1,2', '1,2 g', '1,2g', '1.2 G']) {
+        assert.ok(matches(v, '1,2', 'g'), v);
+      }
+      assert.ok(!matches('1,2 kg', '1,2', 'g'));
+      assert.ok(!matches('1200 mg', '1,2', 'g'));
+      assert.ok(matches('68 bpm', '68', 'bpm'));
+      assert.ok(matches('250 cm3', '250', 'cm³'));
+      assert.ok(matches('250 cm^3', '250', 'cm³'));
+      assert.ok(matches('4,50 €', '4,5', '€'));
+      assert.ok(matches('4,5 euros', '4.5', '€'));
+      assert.ok(matches('12 ohms', '12', 'Ω'));
+      assert.ok(matches('12 Mo', '12', 'Mo'));
+      assert.ok(matches('12 mo', '12', 'Mo'));
+      assert.ok(!matches('12 Go', '12', 'Mo'));
+      assert.ok(!matches('12 Mo', '12', 'o'));
+      assert.ok(matches('12 octets', '12', 'o'));
+      assert.ok(matches('8 bits', '8', 'bit'));
+      assert.ok(matches('4,2 ans', '4,2', 'ans'));
+      assert.ok(matches('1 an', '1', 'ans'));
+      assert.ok(matches('3 jours', '3', 'jours'));
+      assert.ok(matches('100 Mbit/s', '100', 'Mbit/s'));
+      assert.ok(matches('3/4 L', '3/4', 'L'));
+      assert.ok(!matches('0,75 L', '3/4', 'L'));
+      // sans unité après le champ, rien ne change
+      assert.ok(!matches('92 %', '92'));
+      // une réponse en mots ne prend pas d'unité
+      assert.ok(!matches('rouge %', 'rouge', '%'));
+    });
+
     it('ne tient pas compte des espaces en trop, même à la suite', () => {
       assert.ok(matches('ancêtre  commun', 'ancêtre commun'));
       assert.ok(matches(' ancêtre \t commun ', 'ancêtre commun'));

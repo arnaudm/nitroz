@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { asMath, parseExpression, sameForm } from '../../../app/features/study-sessions/math';
+import { UNITS } from '../../../app/features/study-sessions/units';
 import {
   getAnswerKeyHtml,
   getLessonHtml,
@@ -24,6 +25,15 @@ const tracks = fs
 
 // Les marques qu'un champ n'a pas reconnues restent dans le HTML
 const LEFTOVER = /\[\.\.\.|\[lignes|\[cadre|[☐□☑]/;
+
+const NUMERIC = /^[+−-]?\d[\d\s\u00a0]*([.,]\d+)?$|^[+−-]?\d+\/\d+$/;
+// des mots courants après une valeur, qui ne sont pas des unités
+const NOT_UNITS = new Set(['et', 'ou', 'c', 'de', 'du', 'en', 'le', 'la', 'un', 'une']);
+// une formule chimique (CO², H²O, CO+O²→) n'est pas une unité
+const isFormula = (word: string) => /[A-Z]{2}|[²³][A-Za-z]|[+→]/.test(word);
+const looksLikeUnit = (word: string) =>
+  !isFormula(word) &&
+  (/[/²³°%€µΩ]/.test(word) || (/^[A-Za-z]{1,3}$/.test(word) && !NOT_UNITS.has(word.toLowerCase())));
 
 const worksheetProblems = (track: Track, code: string, worksheet: 1 | 2): string[] => {
   const form = getWorksheetForm(track.code, code, worksheet);
@@ -58,6 +68,15 @@ const worksheetProblems = (track: Track, code: string, worksheet: 1 | 2): string
     if (!q.expected?.length) {
       problems.push(`${where(q.ref)} : champ sans réponse attendue (« ${q.label} »)`);
       continue;
+    }
+    // une unité après une valeur, qui manque à la liste : la réponse avec elle serait à revoir
+    if (
+      q.after &&
+      q.expected.every((e) => NUMERIC.test(e)) &&
+      !UNITS.includes(q.after) &&
+      looksLikeUnit(q.after)
+    ) {
+      problems.push(`${where(q.ref)} : unité « ${q.after} » absente de units.ts`);
     }
     for (const expected of q.expected) {
       const latex = asMath(expected);

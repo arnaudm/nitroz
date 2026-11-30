@@ -115,4 +115,21 @@ describe('tracks/worksheet, la largeur d’un champ', function () {
     assert.strictEqual(fieldWidth(q()), undefined);
     assert.strictEqual(fieldWidth(q(['4'], 'cell')), undefined);
   });
+
+  it('lit le mot écrit juste après un champ : une unité, ou rien qui en soit une', () => {
+    const form = toForm(
+      `<h2>Exercice 1 : Mesurer</h2>
+       <p>a) <span class="trou" data-expected="92"></span> % des élèves.</p>
+       <p>b) <span class="trou" data-expected="250"></span>&nbsp;cm³, puis <span class="trou" data-expected="12"></span> et <span class="trou" data-expected="5"></span>.</p>
+       <p>c) <span class="trou" data-expected="3"></span> <span class="katex"><span class="katex-mathml">Ω</span><span class="katex-html">Ω</span></span></p>
+       <p>d) <span class="trou" data-expected="7"></span> b) la suite</p>`,
+      'P01',
+      1,
+    );
+
+    assert.deepStrictEqual(
+      form.questions.map((question) => question.after),
+      ['%', 'cm³', 'et', undefined, 'Ω', undefined],
+    );
+  });
 });
