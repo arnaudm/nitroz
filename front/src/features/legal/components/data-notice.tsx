@@ -17,6 +17,7 @@ export function DataNotice({ titleId }: { titleId?: string }) {
         <li>Ton prénom et ton adresse e-mail.</li>
         <li>Tes séances : dates, réponses aux feuilles, notes, étoiles.</li>
         <li>Les adresses des personnes que tu invites.</li>
+        <li>Les erreurs que tu signales dans une fiche, avec ton message.</li>
       </ul>
       <h2 className={h2}>Qui les voit</h2>
       <ul className={list}>
@@ -29,7 +30,18 @@ export function DataNotice({ titleId }: { titleId?: string }) {
           Un adulte en encouragement : ta semaine, ta série, tes chapitres et leurs étoiles, pas tes
           réponses.
         </li>
+        <li>
+          L’éditeur de Nitroz peut consulter les informations de ton compte (adresse, prénom,
+          classe, dates d’activité) pour t’aider en cas de problème, par exemple corriger une
+          adresse mal tapée. Il ne lit pas tes réponses.
+        </li>
       </ul>
+      <h2 className={h2}>Nos prestataires</h2>
+      <p>
+        Tes données ne sont jamais vendues ni cédées. Seuls nos prestataires techniques
+        (hébergement, envoi des e-mails, correction par IA) les traitent, pour nous et uniquement
+        pour faire marcher le site.
+      </p>
       <h2 className={h2}>La correction par IA</h2>
       <p>
         Les réponses rédigées sont envoyées à un service d’intelligence artificielle pour être
@@ -42,7 +54,10 @@ export function DataNotice({ titleId }: { titleId?: string }) {
         et suivre tes révisions, ou demander la suppression de ton compte.
       </p>
       <h2 className={h2}>Où elles sont</h2>
-      <p>Chez Hetzner, en Allemagne : tes données restent dans l’Union européenne.</p>
+      <p>
+        Elles sont hébergées chez Hetzner, en Allemagne. Les e-mails partent par Mandrill, aux
+        États-Unis.
+      </p>
       <h2 className={h2}>Combien de temps</h2>
       <p>
         Tant que ton compte existe. Sans venir sur le site pendant 6 mois, il est supprimé, après un

@@ -25,8 +25,8 @@ export function LegalNoticePage() {
         (0)9831 505-0. Registre du commerce d’Ansbach, HRB 6089.
       </p>
       <p>
-        Le serveur est à Falkenstein et les sauvegardes à Nuremberg, en Allemagne : les données
-        restent dans l’Union européenne.
+        Le serveur est à Falkenstein et les sauvegardes à Nuremberg, en Allemagne. Les e-mails
+        partent par Mandrill, aux États-Unis.
       </p>
       <h2 className={h2}>Contenus</h2>
       <p>

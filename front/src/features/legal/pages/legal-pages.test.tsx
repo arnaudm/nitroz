@@ -15,7 +15,10 @@ describe('pages légales', () => {
     expect(document.title).toBe('Tes données · Nitroz');
     expect(screen.getByText(/un modèle open source, hébergé chez OVH/)).toBeInTheDocument();
     expect(screen.getByText(/Sans venir sur le site pendant 6 mois/)).toBeInTheDocument();
-    expect(screen.getByText(/Chez Hetzner, en Allemagne/)).toBeInTheDocument();
+    expect(screen.getByText(/L’éditeur de Nitroz peut consulter/)).toBeInTheDocument();
+    expect(screen.getByText(/jamais vendues ni cédées/)).toBeInTheDocument();
+    expect(screen.getByText(/hébergées chez Hetzner, en Allemagne/)).toBeInTheDocument();
+    expect(screen.queryByText(/Union européenne/)).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'contact@nitroz.fr' })).toBeInTheDocument();
   });
 
