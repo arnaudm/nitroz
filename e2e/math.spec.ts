@@ -27,9 +27,11 @@ test.describe('expressions mathématiques', () => {
     // MathLive reporte le nom du champ sur sa zone de saisie interne : le premier est le champ
     const field = session.lesson.getByLabel('a) 5(2x+3)=').first();
     await expect(field).toBeVisible();
-    await field.click();
-    // le clavier de maths s'ouvre au toucher
-    await expect(page.getByText('a/b', { exact: true })).toBeVisible();
+    // le clavier de maths s'ouvre au toucher, une fois MathLive chargé
+    await expect(async () => {
+      await field.click();
+      await expect(page.getByText('a/b', { exact: true })).toBeVisible({ timeout: 1000 });
+    }).toPass();
     const saved = page.waitForResponse(
       (r) => r.url().includes('/answers/') && (r.request().postData() ?? '').includes('10x+15'),
     );
