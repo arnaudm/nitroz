@@ -91,10 +91,10 @@ describe('ChapterPage', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('propose de relire le cours d’un chapitre maîtrisé', async () => {
+  it('propose de relire le cours d’un chapitre terminé', async () => {
     renderChapter(aChapter({ mastered: true, next: null, stars: 3 }));
 
-    expect(await screen.findByText('Chapitre maîtrisé.')).toBeInTheDocument();
+    expect(await screen.findByText('Chapitre terminé.')).toBeInTheDocument();
     expect(
       screen.queryByRole('button', { name: 'Travailler ce chapitre' }),
     ).not.toBeInTheDocument();

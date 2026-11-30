@@ -48,3 +48,15 @@ export const shortDate = (day: string) =>
   new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(
     new Date(`${day}T00:00:00Z`),
   );
+
+// L'ordre des matières du site, celui de l'API (tracks.service.ts, SUBJECTS)
+export const SUBJECT_ORDER = [
+  'maths',
+  'francais',
+  'histoire',
+  'geographie',
+  'emc',
+  'physique-chimie',
+  'svt',
+  'technologie',
+];

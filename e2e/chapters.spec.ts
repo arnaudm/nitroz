@@ -26,12 +26,18 @@ test.describe('mes chapitres', () => {
   test('retrouve un chapitre, le relit et le travaille quand on veut', async ({ page }) => {
     const { token } = await createStudent({
       onboarded: true,
-      progress: [{ chapter: 'M01', stars: 1, nextKind: 'worksheet2', dueInDays: 2 }],
+      progress: [
+        { chapter: 'M01', stars: 1, nextKind: 'worksheet2', dueInDays: 2 },
+        { chapter: 'F01', stars: 3, nextKind: null },
+      ],
     });
     await new TodayPage(page).loginWith(token);
     await page.getByRole('link', { name: 'Mes chapitres' }).click();
 
     await expect(page.getByText('Feuille 2, dans 2 jours')).toBeVisible();
+    // les chapitres terminés attendent à part, repliés
+    await page.getByRole('button', { name: 'Terminés (1)' }).click();
+    await expect(page.getByRole('heading', { name: 'Français', level: 3 })).toBeVisible();
     await audit(page);
     await page.getByRole('link', { name: /M01.+Calculs de base/ }).click();
 

@@ -38,7 +38,7 @@ const stateOf = (chapter: Chapter) => {
     return 'Pas encore commencé. Tu peux le commencer quand tu veux.';
   }
   if (chapter.mastered) {
-    return 'Chapitre maîtrisé.';
+    return 'Chapitre terminé.';
   }
   return chapter.next
     ? `Prochaine étape : ${KINDS[chapter.next.kind].label.toLowerCase()}, ${when(chapter.today, chapter.next.dueOn)}.`
