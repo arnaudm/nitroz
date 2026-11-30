@@ -121,7 +121,9 @@ export function StudentOverview({ student, onSeen, seeing }: Props) {
           </h2>
           {student.track && (
             <p className="text-muted">
-              {student.track.name} · {student.track.exam}
+              {student.track.exam
+                ? `${student.track.name} · ${student.track.exam}`
+                : student.track.name}
             </p>
           )}
         </div>

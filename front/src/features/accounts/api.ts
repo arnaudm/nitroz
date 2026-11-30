@@ -66,7 +66,9 @@ export function useSettings() {
 export function useSaveSettings() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (body: Settings) => apiClient.put<Settings>('/api/accounts/settings', body),
+    // la classe ne se change pas : elle ne part pas
+    mutationFn: (body: Omit<Settings, 'programme'>) =>
+      apiClient.put<Settings>('/api/accounts/settings', body),
     onSuccess: (settings) => {
       queryClient.setQueryData(settingsKey, settings);
       void queryClient.invalidateQueries({ queryKey: keys.me });

@@ -1,9 +1,9 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { http } from 'msw';
+import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 
-import { problem } from '@/test/handlers';
+import { aTrack, problem } from '@/test/handlers';
 import { server } from '@/test/msw-server';
 import { renderWithProviders } from '@/test/render';
 
@@ -28,6 +28,64 @@ describe('SignUpPage', () => {
 
     expect(await screen.findByText('3ème, 2026-2027')).toBeInTheDocument();
     expect(document.title).toBe('Créer mon compte · Nitroz');
+  });
+
+  it('fait choisir sa classe quand deux classes sont ouvertes, sans rien cocher d’avance', async () => {
+    let body: unknown;
+    server.use(
+      http.get('/api/tracks', () =>
+        HttpResponse.json({
+          tracks: [
+            aTrack(),
+            aTrack({
+              code: '4eme-2026-2027',
+              name: '4ème, 2026-2027',
+              programme: '4ème',
+              exam: '',
+            }),
+          ],
+        }),
+      ),
+      http.post('/api/accounts/signup', async ({ request }) => {
+        body = await request.json();
+        return new Response(null, { status: 204 });
+      }),
+    );
+    renderWithProviders(<SignUpPage />);
+
+    const fourth = await screen.findByRole('radio', { name: /4ème.+Programme de 4ème/ });
+    const third = screen.getByRole('radio', { name: /3ème.+Brevet 2027/ });
+    expect(screen.getByRole('group', { name: /Ta classe/ })).toBeInTheDocument();
+    expect(fourth).not.toBeChecked();
+    expect(third).not.toBeChecked();
+
+    await fill();
+    await userEvent.click(fourth);
+    await userEvent.click(screen.getByRole('button', { name: 'Recevoir mon lien' }));
+
+    await waitFor(() => expect(body).toMatchObject({ track: '4eme-2026-2027' }));
+  });
+
+  it('dit de choisir sa classe quand le serveur la demande', async () => {
+    server.use(
+      http.get('/api/tracks', () =>
+        HttpResponse.json({
+          tracks: [aTrack(), aTrack({ code: '4eme-2026-2027', programme: '4ème', exam: '' })],
+        }),
+      ),
+      http.post('/api/accounts/signup', () =>
+        problem(400, 'urn:igo:validation-failed', [
+          { path: 'track', code: 'invalid_type', message: 'Choisis ta classe.' },
+        ]),
+      ),
+    );
+    renderWithProviders(<SignUpPage />);
+    await screen.findByRole('radio', { name: /4ème/ });
+
+    await fill();
+    await userEvent.click(screen.getByRole('button', { name: 'Recevoir mon lien' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Choisis ta classe.');
   });
 
   it('signale les champs obligatoires', () => {

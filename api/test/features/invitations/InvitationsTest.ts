@@ -45,7 +45,7 @@ describe('api/invitations', function () {
 
       assert.strictEqual(res.statusCode, 200);
       assert.deepStrictEqual(res.data, {
-        student: { firstName: 'Léo', avatar: 'fox' },
+        student: { firstName: 'Léo', avatar: 'fox', programme: '3ème' },
         access: 'full',
         consent: true,
         byStudent: true,

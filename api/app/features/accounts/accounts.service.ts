@@ -11,6 +11,7 @@ import type { UserRow } from '../../models/User';
 import { parisToday } from '../../shared/dates';
 import { appUrl, sendMail } from '../../shared/mail';
 import { randomCode, randomToken, sameHash, sha256 } from '../../shared/tokens';
+import { getTrack } from '../tracks/tracks.service';
 
 const LOGIN_LINK_TTL = 15 * 60 * 1000;
 export const INVITATION_TTL = 7 * 24 * 60 * 60 * 1000;
@@ -100,22 +101,38 @@ export const signUpStudent = async (input: {
     token_hash: sha256(token),
     expires_at: new Date(Date.now() + INVITATION_TTL),
   });
-  await sendParentNotice(input.parentEmail, input.firstName, token, false);
+  await sendParentNotice(
+    input.parentEmail,
+    input.firstName,
+    programmeOf(input.track),
+    token,
+    false,
+  );
 
   await sendLoginLink(student);
   return { ok: true };
 };
 
 // Le parent prévenu, et ses relances : chaque mail porte un nouveau lien, valable 7 jours
-export const sendParentNotice = (to: string, firstName: string, token: string, reminder: boolean) =>
+export const sendParentNotice = (
+  to: string,
+  firstName: string,
+  programme: string,
+  token: string,
+  reminder: boolean,
+) =>
   sendMail({
     template: 'parent-notice',
     to,
     subject: reminder
-      ? `Rappel : ${firstName} révise sa 3ème sur Nitroz`
-      : `${firstName} a créé son compte pour réviser sa 3ème`,
-    data: { firstName, reminder, link: appUrl(`/invitation/${token}`) },
+      ? `Rappel : ${firstName} révise sa ${programme} sur Nitroz`
+      : `${firstName} a créé son compte pour réviser sa ${programme}`,
+    data: { firstName, programme, reminder, link: appUrl(`/invitation/${token}`) },
   });
+
+// La classe d'un élève, pour les e-mails : « 4ème », « 3ème »
+export const programmeOf = (track: string | null) =>
+  (track && getTrack(track)?.programme) || 'année';
 
 export type LoginResult =
   | { user: UserRow }

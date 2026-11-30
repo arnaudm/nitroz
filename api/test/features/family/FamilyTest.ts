@@ -124,6 +124,7 @@ describe('api/family', function () {
       assert.strictEqual(leo.stars, 1);
       assert.strictEqual(leo.full.sessionsTotal, 2);
       assert.strictEqual(leo.full.trajectory.exam, '2027-06-24');
+      assert.strictEqual(leo.full.trajectory.until, 'exam');
       assert.strictEqual(leo.full.trajectory.started, 2);
       assert.ok(leo.full.trajectory.total > 100);
       assert.deepStrictEqual(leo.full.reward, { label: 'Un film', sessionsLeft: 3 });

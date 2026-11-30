@@ -123,7 +123,7 @@ export function InvitationPage() {
   }
 
   const title = consent
-    ? `${name} a créé son compte pour réviser sa 3ème`
+    ? `${name} a créé son compte pour réviser sa ${student.programme}`
     : invitation.data.byStudent
       ? `${name} vous invite à suivre ses révisions`
       : `Une invitation à suivre les révisions de ${name}`;

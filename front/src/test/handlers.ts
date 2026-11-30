@@ -10,6 +10,7 @@ import type { StudySession } from '@/features/study-sessions/types';
 export const aTrack = (overrides: Partial<Track> = {}): Track => ({
   code: '3eme-2026-2027',
   name: '3ème, 2026-2027',
+  programme: '3ème',
   exam: 'Brevet 2027',
   subjects: [
     {
@@ -103,11 +104,12 @@ export const someSettings = (overrides: Partial<Settings> = {}): Settings => ({
   firstName: 'Léo',
   avatar: 'fox',
   days: ['mon', 'tue', 'wed', 'thu', 'fri'],
+  programme: '3ème',
   ...overrides,
 });
 
 export const anInvitation = (overrides: Partial<Invitation> = {}): Invitation => ({
-  student: { firstName: 'Léo', avatar: 'fox' },
+  student: { firstName: 'Léo', avatar: 'fox', programme: '3ème' },
   access: 'full',
   consent: true,
   byStudent: true,
@@ -160,6 +162,7 @@ export const aFamilyStudent = (overrides: Partial<FamilyStudent> = {}): FamilySt
       projection: 30,
       gap: -12,
       firstStarts: ['2026-11-05', '2026-11-12', '2026-11-20'],
+      until: 'exam',
     },
     sessionsTotal: 12,
     reward: { label: 'Choisir le film du soir', sessionsLeft: 3 },

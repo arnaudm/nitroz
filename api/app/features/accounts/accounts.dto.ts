@@ -4,6 +4,7 @@ import { WEEKDAYS } from '../../models/StudySchedule';
 import type { Weekday } from '../../models/StudySchedule';
 import { AVATARS } from '../../models/User';
 import type { Role, UserRow } from '../../models/User';
+import { getTrack } from '../tracks/tracks.service';
 
 // Les messages s'affichent sous les champs : ils s'adressent à l'élève.
 const email = (error: string) => z.string().trim().toLowerCase().pipe(z.email({ error }));
@@ -24,7 +25,7 @@ export const SignUp = z
     firstName,
     email: email('Cette adresse e-mail n’a pas l’air complète.'),
     parentEmail: email('Cette adresse e-mail n’a pas l’air complète.'),
-    track: z.string().min(1),
+    track: z.string({ error: 'Choisis ta classe.' }).min(1, 'Choisis ta classe.'),
     dataNoticeRead: z.literal(true, { error: 'Coche la case pour continuer.' }),
   })
   .refine((body) => body.email !== body.parentEmail, {
@@ -59,12 +60,15 @@ export interface Settings {
   firstName: string;
   avatar: string | null;
   days: Weekday[];
+  // la classe, choisie à l'inscription : elle ne se change pas ensuite
+  programme: string | null;
 }
 
 export const serializeSettings = (user: UserRow, current: Weekday[] | null): Settings => ({
   firstName: user.first_name ?? '',
   avatar: user.avatar,
   days: current ?? [],
+  programme: user.track ? (getTrack(user.track)?.programme ?? null) : null,
 });
 
 export const ChangeEmail = z.object({

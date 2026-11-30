@@ -139,11 +139,13 @@ export const overview = async (student: UserRow, access: Access, now = new Date(
     }
   }
   const total = trackInfo?.subjects.reduce((sum, sub) => sum + sub.chapters.length, 0) ?? 0;
+  // jusqu'à l'examen ; une classe sans examen va jusqu'à la fin de l'année
+  const end = trackInfo?.examDate ?? trackInfo?.endDate ?? null;
+  const path =
+    end && trajectory(toYmd(student.created_at), end, today, total, [...firstStarts.values()]);
   const full = {
-    trajectory: trackInfo?.examDate
-      ? trajectory(toYmd(student.created_at), trackInfo.examDate, today, total, [
-          ...firstStarts.values(),
-        ])
+    trajectory: path
+      ? { ...path, until: trackInfo?.examDate ? ('exam' as const) : ('end' as const) }
       : null,
     sessionsTotal: finished.length,
     reward: next

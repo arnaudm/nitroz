@@ -35,9 +35,13 @@ export interface Subject {
 export interface Track {
   code: string;
   name: string;
+  // la classe : « 4ème », « 3ème »
+  programme: string;
   exam: string;
   // la première épreuve, « AAAA-MM-JJ » : la fin de la trajectoire ; null si inconnue
   examDate: string | null;
+  // la fin de l'année scolaire : la fin de la trajectoire d'une classe sans examen
+  endDate: string | null;
   open: boolean;
   subjects: Subject[];
 }
@@ -103,6 +107,9 @@ const readChapters = (trackDir: string, subject: string): Chapter[] => {
   );
 };
 
+const isDate = (value: string | undefined): value is string =>
+  /^\d{4}-\d{2}-\d{2}$/.test(value ?? '');
+
 const cache = new Map<string, Track>();
 
 const readTrack = (root: string, code: string): Track | null => {
@@ -114,8 +121,10 @@ const readTrack = (root: string, code: string): Track | null => {
   return {
     code,
     name: meta.nom ?? code,
+    programme: meta.programme ?? meta.nom ?? code,
     exam: meta.examen ?? '',
-    examDate: /^\d{4}-\d{2}-\d{2}$/.test(meta['date-examen'] ?? '') ? meta['date-examen'] : null,
+    examDate: isDate(meta['date-examen']) ? meta['date-examen'] : null,
+    endDate: isDate(meta['date-fin']) ? meta['date-fin'] : null,
     open: meta.ouvert === 'oui',
     subjects: SUBJECTS.map((s) => ({
       ...s,

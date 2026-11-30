@@ -35,6 +35,18 @@ export function ChoiceTile({ type, children, ...props }: ChoiceProps) {
   );
 }
 
+// Une carte à choisir, avec une ligne de précision : une classe…
+export function ChoiceCard({ type, children, ...props }: ChoiceProps) {
+  return (
+    <label
+      className={`relative flex min-h-(--hit) cursor-pointer flex-col justify-center rounded-m bg-fill-1 px-4.5 py-3 ${checked}`}
+    >
+      <input type={type} className={input} {...props} />
+      {children}
+    </label>
+  );
+}
+
 // Où l'on en est d'un parcours en quelques étapes
 export function StepDots({ current, total }: { current: number; total: number }) {
   return (

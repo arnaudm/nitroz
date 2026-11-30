@@ -16,6 +16,9 @@ export interface Subject {
 export interface Track {
   code: string;
   name: string;
+  // la classe : « 4ème », « 3ème »
+  programme: string;
+  // vide pour une classe sans examen
   exam: string;
   subjects: Subject[];
 }
@@ -27,6 +30,7 @@ export interface TrackList {
 export const serialize = (track: TrackContent): Track => ({
   code: track.code,
   name: track.name,
+  programme: track.programme,
   exam: track.exam,
   subjects: track.subjects.map((subject) => ({
     code: subject.code,

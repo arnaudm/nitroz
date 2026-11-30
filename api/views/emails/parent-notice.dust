@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <body style="font-family: Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.5; color: #22263f;">
-  <p style="font-size: 22px; font-weight: bold;">{firstName} a créé son compte pour réviser sa 3ème</p>
+  <p style="font-size: 22px; font-weight: bold;">{firstName} a créé son compte pour réviser sa {programme}</p>
   {?reminder}<p>Nous vous avons écrit il y a quelques jours, sans réponse pour l’instant.</p>{/reminder}
   <p>{firstName} a donné votre adresse en créant son compte sur Nitroz, un site de révision : deux courtes séances par jour, une notion à la fois. Son compte est déjà ouvert.</p>
   <p>Avec votre accord, vous suivrez ses séances, ses étoiles et ses réponses, et vous pourrez prévoir une récompense. Si vous n’êtes pas d’accord, vous pourrez supprimer son compte depuis la même page.</p>

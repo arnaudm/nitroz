@@ -13,6 +13,9 @@ export interface Subject {
 export interface Track {
   code: string;
   name: string;
+  // la classe : « 4ème », « 3ème »
+  programme: string;
+  // vide pour une classe sans examen
   exam: string;
   subjects: Subject[];
 }

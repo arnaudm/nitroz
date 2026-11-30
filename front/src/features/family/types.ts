@@ -17,6 +17,8 @@ export interface Trajectory {
   // positif : en avance sur la cible
   gap: number;
   firstStarts: string[];
+  // la borne : l'examen, ou la fin de l'année pour une classe sans examen
+  until: 'exam' | 'end';
 }
 
 export interface FullView {

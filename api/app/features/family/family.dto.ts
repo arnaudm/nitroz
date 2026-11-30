@@ -87,10 +87,12 @@ export interface Trajectory {
   projection: number;
   gap: number;
   firstStarts: string[];
+  // la borne : l'examen, ou la fin de l'année pour une classe sans examen
+  until: 'exam' | 'end';
 }
 
 export interface FullView {
-  // jusqu'à l'examen du parcours ; null sans date d'examen
+  // jusqu'à l'examen du parcours, ou la fin de l'année ; null sans l'une ni l'autre
   trajectory: Trajectory | null;
   sessionsTotal: number;
   reward: { label: string; sessionsLeft: number } | null;

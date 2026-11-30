@@ -1,12 +1,18 @@
 import { askJson } from '../../shared/ai';
 import { getExerciseForAi } from '../tracks/chapters.service';
+import { getTrack } from '../tracks/tracks.service';
 import type { Question } from '../tracks/worksheet';
+
+// La classe de l'élève, que l'IA doit connaître : « 4ème », « 3ème »
+const programmeOf = (track: string) => getTrack(track)?.programme ?? 'collège';
 
 // La correction d'une réponse rédigée (zone de calcul ou de rédaction) par l'IA,
 // à partir de l'énoncé et du corrigé de l'exercice. Elle ne reçoit que la
 // question et la réponse : jamais le nom ni l'adresse de l'élève.
 
-const SYSTEM = `Tu corriges la réponse d'un élève de 3ème à une question d'une feuille d'exercices.
+const SYSTEM = (
+  programme: string,
+) => `Tu corriges la réponse d'un élève de ${programme} à une question d'une feuille d'exercices.
 Tu reçois l'énoncé de l'exercice, son corrigé (la réponse modèle et ce qu'elle doit contenir), la question et la réponse de l'élève.
 Ne juge que cette question : les autres questions de l'exercice sont corrigées à part, ne reproche jamais ce qui leur appartient.
 
@@ -39,7 +45,7 @@ export const gradeWithAi = async (
     throw new Error('corrigé introuvable pour cet exercice');
   }
   const result = await askJson([
-    { role: 'system', content: SYSTEM },
+    { role: 'system', content: SYSTEM(programmeOf(track)) },
     {
       role: 'user',
       content: [
@@ -59,16 +65,18 @@ export const gradeWithAi = async (
   };
 };
 
-const EXPRESSION_SYSTEM = `Tu compares la réponse d'un élève de 3ème à l'expression mathématique attendue, écrite en LaTeX.
+const EXPRESSION_SYSTEM = (
+  programme: string,
+) => `Tu compares la réponse d'un élève de ${programme} à l'expression mathématique attendue, écrite en LaTeX.
 La réponse de l'élève est écrite au clavier ou en LaTeX, parfois de façon maladroite.
 Règle « même écriture » : la réponse doit avoir la même forme que l'attendue (développée, factorisée, réduite), à l'ordre près des termes et des facteurs ; les espaces, le signe × sous-entendu et la virgule décimale ne comptent pas.
 Règle « même valeur » : toute écriture égale à l'attendue est juste.
 Réponds uniquement en JSON : {"juste": true ou false}.`;
 
 // Une expression que la règle ne sait pas lire : l'IA dit si elle correspond à l'attendue
-export const gradeExpressionWithAi = async (question: Question, answer: string) => {
+export const gradeExpressionWithAi = async (track: string, question: Question, answer: string) => {
   const result = await askJson([
-    { role: 'system', content: EXPRESSION_SYSTEM },
+    { role: 'system', content: EXPRESSION_SYSTEM(programmeOf(track)) },
     {
       role: 'user',
       content: [

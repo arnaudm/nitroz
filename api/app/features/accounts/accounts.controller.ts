@@ -54,7 +54,7 @@ export const signUp: ApiHandler<{ body: typeof dto.SignUp }> = async (req, res) 
   if (!getTrack(req.body.track)?.open) {
     return void sendProblem(res, 400, {
       type: TRACK_CLOSED,
-      errors: [{ path: 'track', code: 'track_closed', message: 'Ce programme n’est pas ouvert.' }],
+      errors: [{ path: 'track', code: 'track_closed', message: 'Cette classe n’est pas ouverte.' }],
     });
   }
   const result = await service.signUpStudent(req.body);

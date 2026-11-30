@@ -34,8 +34,9 @@ export const titleOf = (gap: number) => {
     : `${plural(-gap, 'chapitre')} de retard sur la cible`;
 };
 
-// La trajectoire jusqu'à l'examen, pour le parent : jamais dans l'espace de l'élève
+// La trajectoire jusqu'à l'examen ou la fin de l'année, pour le parent : jamais dans l'espace de l'élève
 export function TrajectoryChart({ data }: { data: Trajectory }) {
+  const until = data.until === 'exam' ? 'l’examen' : 'la fin de l’année';
   const length = (toTime(data.exam) - toTime(data.start)) / DAY;
   const now = (toTime(data.today) - toTime(data.start)) / DAY;
   const startedAt = (d: number) => {
@@ -79,12 +80,12 @@ export function TrajectoryChart({ data }: { data: Trajectory }) {
     <section className="rounded-(--r-l) border border-line bg-card px-5.5 py-5">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <div>
-          <h3 className="font-head text-(length:--t-m) font-bold">Trajectoire jusqu’à l’examen</h3>
+          <h3 className="font-head text-(length:--t-m) font-bold">Trajectoire jusqu’à {until}</h3>
           <b>{titleOf(data.gap)}</b>
         </div>
         <p className="text-muted">
           {plural(data.started, 'chapitre')} commencé{data.started > 1 ? 's' : ''} sur {data.total}.
-          À ce rythme, {data.projection} à l’examen.
+          À ce rythme, {data.projection} à {until}.
         </p>
       </div>
       <ul className="mb-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted">
@@ -125,8 +126,8 @@ export function TrajectoryChart({ data }: { data: Trajectory }) {
         </li>
       </ul>
       <p className="sr-only">
-        Chapitres commencés : {data.started} aujourd’hui, cible {data.target}, {data.projection} à
-        l’examen à ce rythme.
+        Chapitres commencés : {data.started} aujourd’hui, cible {data.target}, {data.projection} à{' '}
+        {until} à ce rythme.
       </p>
       <div className="relative">
         <svg

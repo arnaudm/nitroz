@@ -8,7 +8,8 @@ export const TokenParams = z.object({
 
 // Ce que voit la personne invitée, avant de se connecter : jamais l'adresse de l'élève
 export interface Invitation {
-  student: { firstName: string; avatar: string | null };
+  // programme : la classe de l'élève, « 4ème », « 3ème »
+  student: { firstName: string; avatar: string | null; programme: string };
   access: Access;
   // le parent prévenu à l'inscription : accepter vaut accord, refuser supprime le compte
   consent: boolean;
@@ -17,7 +18,11 @@ export interface Invitation {
 }
 
 export const serialize = (invitation: Invitation): Invitation => ({
-  student: { firstName: invitation.student.firstName, avatar: invitation.student.avatar },
+  student: {
+    firstName: invitation.student.firstName,
+    avatar: invitation.student.avatar,
+    programme: invitation.student.programme,
+  },
   access: invitation.access,
   consent: invitation.consent,
   byStudent: invitation.byStudent,

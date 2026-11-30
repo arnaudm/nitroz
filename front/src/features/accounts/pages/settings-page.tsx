@@ -36,7 +36,7 @@ function SettingsForm({ initial }: { initial: Settings }) {
         className="flex flex-col gap-5.5"
         onSubmit={(event) => {
           event.preventDefault();
-          save.mutate(values);
+          save.mutate({ firstName: values.firstName, avatar: values.avatar, days: values.days });
         }}
       >
         <TextField
@@ -48,6 +48,19 @@ function SettingsForm({ initial }: { initial: Settings }) {
           onChange={(event) => set({ firstName: event.target.value })}
           error={error?.fieldError('firstName')}
         />
+        {initial.programme && (
+          <div>
+            <p className={legend}>Ta classe</p>
+            <p>{initial.programme}</p>
+            <p className="mt-1 text-xs text-muted">
+              Une erreur ? Écris-nous à{' '}
+              <a href="mailto:contact@nitroz.fr" className="underline underline-offset-[3px]">
+                contact@nitroz.fr
+              </a>
+              .
+            </p>
+          </div>
+        )}
         <fieldset>
           <legend className={legend}>Avatar</legend>
           <div className="grid grid-cols-6 gap-2 max-sm:grid-cols-4">

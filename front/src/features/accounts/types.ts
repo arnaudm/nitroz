@@ -15,7 +15,8 @@ export interface SignUp {
   firstName: string;
   email: string;
   parentEmail: string;
-  track: string;
+  // absente tant que la classe n'est pas choisie : le serveur la demande
+  track?: string;
   dataNoticeRead: boolean;
 }
 
@@ -67,6 +68,8 @@ export interface Settings {
   firstName: string;
   avatar: string | null;
   days: Weekday[];
+  // la classe, choisie à l'inscription : elle ne se change pas ensuite
+  programme: string | null;
 }
 
 // L'espace où arrive un compte qui vient de se connecter

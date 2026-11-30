@@ -392,7 +392,7 @@ export const submitWorksheet = async (
       if (correct === UNREADABLE) {
         // une expression que la règle ne sait pas lire : l'IA tranche, sinon hors note
         try {
-          const ok = await gradeExpressionWithAi(question, String(row.value));
+          const ok = await gradeExpressionWithAi(session.track, question, String(row.value));
           await row.update({ correct: ok, graded_by: 'ai', feedback: null });
           return ok;
         } catch {

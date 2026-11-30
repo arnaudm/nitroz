@@ -2,7 +2,7 @@
 <html lang="fr">
 <body style="font-family: Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.5; color: #22263f;">
   <p style="font-size: 22px; font-weight: bold;">{?byStudent}{firstName} vous invite à suivre ses révisions{:else}Une invitation à suivre les révisions de {firstName}{/byStudent}</p>
-  <p>{firstName} révise sa 3ème sur Nitroz : deux courtes séances par jour, une notion à la fois.</p>
+  <p>{firstName} révise sa {programme} sur Nitroz : deux courtes séances par jour, une notion à la fois.</p>
   <p>{?encouragement}Vous verrez sa semaine, sa série et ses étoiles, et vous pourrez lire ses cours, ses feuilles et les corrigés.{:else}Vous verrez tout : ses séances, ses étoiles, ses réponses et les corrections. Vous pourrez aussi prévoir une récompense.{/encouragement}</p>
   <p><a href="{link}" style="font-weight: bold; color: #5b4ee8;">Accepter l’invitation</a></p>
   <p style="color: #5b6678; font-size: 15px;">Ce lien est valable 7 jours. Pas de mot de passe : il vous connecte.</p>

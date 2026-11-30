@@ -41,7 +41,12 @@ const lastLoginMail = () => {
 };
 
 const createStudent = () =>
-  User.create({ role: 'student', email: 'leo@example.com', first_name: 'Léo' });
+  User.create({
+    role: 'student',
+    email: 'leo@example.com',
+    first_name: 'Léo',
+    track: '3eme-2026-2027',
+  });
 
 const errorPaths = (res: { data: { errors?: { path: string }[] } }) =>
   (res.data.errors || []).map((e) => e.path);
@@ -121,6 +126,23 @@ describe('api/accounts', function () {
 
       assert.strictEqual(res.statusCode, 400);
       assert.deepStrictEqual(errorPaths(res), ['parentEmail']);
+    });
+
+    it('demande de choisir sa classe', async () => {
+      const res = await signUp({ track: undefined });
+
+      assert.strictEqual(res.statusCode, 400);
+      assert.deepStrictEqual(
+        res.data.errors.map((e: { path: string; message: string }) => [e.path, e.message]),
+        [['track', 'Choisis ta classe.']],
+      );
+    });
+
+    it('dit sa classe au parent prévenu', async () => {
+      await signUp();
+
+      assert.strictEqual(outbox[0].subject, 'Léo a créé son compte pour réviser sa 3ème');
+      assert.strictEqual(outbox[0].data.programme, '3ème');
     });
 
     it('refuse un programme qui n’est pas ouvert', async () => {
@@ -438,6 +460,7 @@ describe('api/accounts', function () {
         firstName: 'Léo',
         avatar: 'fox',
         days: ['mon', 'wed'],
+        programme: '3ème',
       });
     });
 
@@ -478,6 +501,7 @@ describe('api/accounts', function () {
         firstName: 'Léon',
         avatar: 'cat',
         days: ['mon', 'fri'],
+        programme: '3ème',
       });
       // la série passée garde les anciens jours
       const schedules = await StudySchedule.where({ student_id: student.id }).order('since').list();

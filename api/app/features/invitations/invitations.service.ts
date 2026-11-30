@@ -6,7 +6,12 @@ import type { FollowerRow } from '../../models/Follower';
 import User from '../../models/User';
 import type { UserRow } from '../../models/User';
 import { randomToken, sha256 } from '../../shared/tokens';
-import { INVITATION_TTL, findUserByEmail, sendParentNotice } from '../accounts/accounts.service';
+import {
+  INVITATION_TTL,
+  findUserByEmail,
+  programmeOf,
+  sendParentNotice,
+} from '../accounts/accounts.service';
 import type { Invitation } from './invitations.dto';
 
 export type Lookup =
@@ -29,7 +34,11 @@ export const lookup = async (token: string): Promise<Lookup> => {
 };
 
 export const describe = (follower: FollowerRow, student: UserRow): Invitation => ({
-  student: { firstName: student.first_name ?? '', avatar: student.avatar },
+  student: {
+    firstName: student.first_name ?? '',
+    avatar: student.avatar,
+    programme: programmeOf(student.track),
+  },
   access: follower.access,
   consent: follower.consent,
   byStudent: follower.invited_by === null || follower.invited_by === student.id,
@@ -88,7 +97,13 @@ export const sendConsentReminders = async (now = new Date()) => {
         token_hash: sha256(token),
         expires_at: new Date(now.getTime() + INVITATION_TTL),
       });
-      await sendParentNotice(follower.email, student.first_name ?? '', token, true);
+      await sendParentNotice(
+        follower.email,
+        student.first_name ?? '',
+        programmeOf(student.track),
+        token,
+        true,
+      );
       sent++;
     }
   }

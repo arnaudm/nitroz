@@ -103,7 +103,7 @@ describe('api/followers', function () {
       const token = lastInvitationToken();
       const shown = await agent.get(`/api/invitations/${token}`);
       assert.deepStrictEqual(shown.data, {
-        student: { firstName: 'Léo', avatar: null },
+        student: { firstName: 'Léo', avatar: null, programme: '3ème' },
         access: 'encouragement',
         consent: false,
         byStudent: true,

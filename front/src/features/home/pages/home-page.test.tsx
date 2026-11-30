@@ -1,5 +1,9 @@
 import { screen } from '@testing-library/react';
+import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
+
+import { aTrack } from '@/test/handlers';
+import { server } from '@/test/msw-server';
 
 import { renderWithProviders } from '@/test/render';
 
@@ -10,11 +14,15 @@ describe('HomePage', () => {
     renderWithProviders(<HomePage />);
 
     expect(
-      screen.getByRole('heading', {
+      await screen.findByRole('heading', {
         level: 1,
         name: 'Tout le programme de 3ème, par petites séances.',
       }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByText('Gratuit cette année : la saison pilote est ouverte aux élèves de 3ème.'),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/4ème/)).not.toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: 'Créer mon compte' })[0]).toHaveAttribute(
       'href',
       '/inscription',
@@ -28,6 +36,41 @@ describe('HomePage', () => {
     expect(
       screen.getByText(/^Deux courtes séances par jour de révision : le site te dit quoi réviser/),
     ).toBeInTheDocument();
+  });
+
+  it('nomme les deux classes quand la 4ème est ouverte', async () => {
+    server.use(
+      http.get('/api/tracks', () =>
+        HttpResponse.json({
+          tracks: [
+            aTrack(),
+            aTrack({
+              code: '4eme-2026-2027',
+              name: '4ème, 2026-2027',
+              programme: '4ème',
+              exam: '',
+            }),
+          ],
+        }),
+      ),
+    );
+
+    renderWithProviders(<HomePage />);
+
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: 'Révise ta 4ème ou ta 3ème, par petites séances.',
+      }),
+    ).toBeInTheDocument();
+    expect(document.title).toBe('Révise ta 4ème ou ta 3ème, par petites séances · Nitroz');
+    expect(
+      screen.getByText(
+        'Gratuit cette année : la saison pilote est ouverte aux élèves de 4ème et de 3ème.',
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Pourquoi commencer dès la 4ème ?')).toBeInTheDocument();
+    expect(screen.getByText('Et les autres classes ?')).toBeInTheDocument();
   });
 
   it('montre un exercice corrigé, présenté comme un exemple', () => {

@@ -4,6 +4,7 @@ import { PageTitle } from '@/components/layout/page-title';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Dialog } from '@/components/ui/dialog';
+import { ChoiceCard } from '@/components/ui/choice';
 import { CheckboxField, TextField } from '@/components/ui/field';
 import { Pill } from '@/components/ui/pill';
 import { Lead, PageHeading, TextLink } from '@/components/ui/typography';
@@ -23,10 +24,14 @@ export function SignUpPage() {
   const [form, setForm] = useState({ firstName: '', email: '', parentEmail: '' });
   const [read, setRead] = useState(false);
   const [noticeOpen, setNoticeOpen] = useState(false);
+  const [chosen, setChosen] = useState<string | null>(null);
 
-  const track = tracks.data?.tracks[0];
+  // une seule classe ouverte : pas de choix ; sinon rien n'est coché d'avance
+  const open = tracks.data?.tracks ?? [];
+  const choosing = open.length > 1;
+  const track = choosing ? open.find((t) => t.code === chosen) : open[0];
   const ready =
-    !!track &&
+    open.length > 0 &&
     form.firstName.trim() !== '' &&
     looksLikeEmail(form.email) &&
     looksLikeEmail(form.parentEmail) &&
@@ -36,17 +41,17 @@ export function SignUpPage() {
   const fieldError = (path: string) => error?.fieldError(path);
   const otherError =
     signUp.error &&
-    !['firstName', 'email', 'parentEmail', 'dataNoticeRead'].some((path) => fieldError(path));
+    !['firstName', 'email', 'parentEmail', 'track', 'dataNoticeRead'].some((path) =>
+      fieldError(path),
+    );
 
   const set = (field: keyof typeof form) => (event: React.ChangeEvent<HTMLInputElement>) =>
     setForm({ ...form, [field]: event.target.value });
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
-    if (!track) {
-      return;
-    }
-    signUp.mutate({ ...form, track: track.code, dataNoticeRead: read });
+    // sans classe choisie, le serveur répond « Choisis ta classe. »
+    signUp.mutate({ ...form, track: track?.code, dataNoticeRead: read });
   };
 
   if (signUp.isSuccess) {
@@ -83,16 +88,52 @@ export function SignUpPage() {
             hint="Celle que tu consultes souvent : tu y recevras tes liens de connexion."
             error={fieldError('email')}
           />
-          <div className="flex flex-col gap-2">
-            <span className="font-bold">Ton programme</span>
-            {tracks.isPending && <p className="text-muted">Chargement…</p>}
-            {tracks.isError && (
-              <p role="alert" className="text-muted">
-                Le programme n’a pas pu être chargé. Recharge la page pour réessayer.
-              </p>
-            )}
-            {track && <Pill>{track.name}</Pill>}
-          </div>
+          {choosing ? (
+            <fieldset className="flex flex-col gap-2">
+              <legend className="mb-2 font-bold">
+                Ta classe
+                <span aria-hidden="true" className="ml-1 text-required">
+                  *
+                </span>
+              </legend>
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                {open
+                  .toSorted((a, b) => b.code.localeCompare(a.code))
+                  .map((t) => (
+                    <ChoiceCard
+                      key={t.code}
+                      type="radio"
+                      name="track"
+                      value={t.code}
+                      checked={chosen === t.code}
+                      aria-invalid={fieldError('track') ? true : undefined}
+                      onChange={() => setChosen(t.code)}
+                    >
+                      <b className="font-head font-bold">{t.programme}</b>{' '}
+                      <span className="text-xs text-muted">
+                        {t.exam || `Programme de ${t.programme}`}
+                      </span>
+                    </ChoiceCard>
+                  ))}
+              </div>
+              {fieldError('track') && (
+                <p role="alert" className="text-xs font-bold text-redo">
+                  {fieldError('track')}
+                </p>
+              )}
+            </fieldset>
+          ) : (
+            <div className="flex flex-col gap-2">
+              <span className="font-bold">Ton programme</span>
+              {tracks.isPending && <p className="text-muted">Chargement…</p>}
+              {tracks.isError && (
+                <p role="alert" className="text-muted">
+                  Le programme n’a pas pu être chargé. Recharge la page pour réessayer.
+                </p>
+              )}
+              {track && <Pill>{track.name}</Pill>}
+            </div>
+          )}
           <TextField
             label="L’adresse e-mail d’un parent"
             required

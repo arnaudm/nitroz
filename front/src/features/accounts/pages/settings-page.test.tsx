@@ -25,6 +25,11 @@ describe('SettingsPage', () => {
 
     const firstName = await screen.findByRole('textbox', { name: /Prénom/ });
     expect(document.title).toBe('Tes réglages · Nitroz');
+    expect(screen.getByText('3ème')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'contact@nitroz.fr' })).toHaveAttribute(
+      'href',
+      'mailto:contact@nitroz.fr',
+    );
     expect(firstName).toHaveValue('Léo');
     expect(screen.getByRole('radio', { name: 'Renard' })).toBeChecked();
     expect(screen.getByRole('checkbox', { name: 'samedi' })).not.toBeChecked();
