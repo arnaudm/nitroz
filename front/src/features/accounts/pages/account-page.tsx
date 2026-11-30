@@ -164,7 +164,7 @@ export function AccountPage() {
         {me.admin && (
           <Card>
             <h2 className={cardTitle}>Administration</h2>
-            <p className="mb-3.5 text-muted">Les inscriptions et l’activité.</p>
+            <p className="mb-3.5 text-muted">Les inscriptions, l’activité et les comptes.</p>
             <ButtonLink to="/admin" variant="ghost">
               Administration
             </ButtonLink>

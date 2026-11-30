@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import { PageTitle } from '@/components/layout/page-title';
 import { Card } from '@/components/ui/card';
-import { PageHeading } from '@/components/ui/typography';
+import { PageHeading, TextLink } from '@/components/ui/typography';
 import { NotFoundPage } from '@/features/legal/pages/not-found-page';
 import { ApiError } from '@/lib/api-client';
 
@@ -63,7 +63,10 @@ export function DashboardPage() {
   return (
     <>
       <PageTitle>Administration</PageTitle>
-      <PageHeading className="mb-6.5">Administration</PageHeading>
+      <PageHeading className="mb-2.5">Administration</PageHeading>
+      <p className="mb-6.5 flex flex-wrap gap-x-6 gap-y-2">
+        <TextLink to="/admin/comptes">Retrouver un compte pour le dépanner</TextLink>
+      </p>
       <div className="grid items-start gap-3.5 lg:grid-cols-2">
         <Block title="Inscriptions">
           <dl className={figures}>

@@ -1,8 +1,8 @@
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { apiClient } from '@/lib/api-client';
 
-import type { Dashboard } from './types';
+import type { AccountDetail, AccountRow, Dashboard } from './types';
 
 // Calculé à chaque ouverture : jamais gardé longtemps en cache
 export function useDashboard() {
@@ -10,5 +10,56 @@ export function useDashboard() {
     queryKey: ['admin', 'dashboard'],
     queryFn: () => apiClient.get<Dashboard>('/api/admin/dashboard'),
     staleTime: 0,
+  });
+}
+
+// Par adresse ou par prénom, dès deux lettres
+export function useAccountSearch(q: string) {
+  return useQuery({
+    queryKey: ['admin', 'accounts', q],
+    queryFn: () =>
+      apiClient.get<{ accounts: AccountRow[] }>(`/api/admin/accounts?q=${encodeURIComponent(q)}`),
+    enabled: q.trim().length >= 2,
+  });
+}
+
+export function useAccount(id: number) {
+  return useQuery({
+    queryKey: ['admin', 'account', id],
+    queryFn: () => apiClient.get<AccountDetail>(`/api/admin/accounts/${id}`),
+    staleTime: 0,
+  });
+}
+
+export type AccountAction =
+  | { kind: 'email-change'; email: string }
+  | { kind: 'login-link' }
+  | { kind: 'parent-email'; email: string }
+  | { kind: 'track'; track: string }
+  | { kind: 'delete'; email: string };
+
+// Chaque action passe par l'API, avec les mêmes règles que le site ; la fiche se relit après
+export function useAccountAction(id: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (action: AccountAction) => {
+      const url = `/api/admin/accounts/${id}`;
+      switch (action.kind) {
+        case 'email-change':
+          return apiClient.post<void>(`${url}/email-change`, { email: action.email });
+        case 'login-link':
+          return apiClient.post<void>(`${url}/login-link`, {});
+        case 'parent-email':
+          return apiClient.put<void>(`${url}/parent-email`, { email: action.email });
+        case 'track':
+          return apiClient.put<void>(`${url}/track`, { track: action.track });
+        case 'delete':
+          return apiClient.delete<void>(url, { email: action.email });
+      }
+    },
+    onSuccess: (_, action) =>
+      action.kind === 'delete'
+        ? queryClient.removeQueries({ queryKey: ['admin', 'account', id] })
+        : queryClient.invalidateQueries({ queryKey: ['admin', 'account', id] }),
   });
 }

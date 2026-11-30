@@ -21,6 +21,28 @@ test.describe('administration', () => {
     expect(results.violations).toEqual([]);
   });
 
+  test('l’éditeur retrouve un compte et lui envoie un lien de connexion', async ({ page }) => {
+    const { email } = await createStudent({ onboarded: true });
+    const { token } = await createAdmin();
+    await new TodayPage(page).loginWith(token);
+
+    await page.goto('/admin');
+    await page.getByRole('link', { name: 'Retrouver un compte pour le dépanner' }).click();
+    await page.getByRole('searchbox', { name: 'Adresse e-mail ou prénom' }).fill(email);
+    await page.getByRole('link', { name: new RegExp(email) }).click();
+
+    await expect(page.getByRole('heading', { name: email, level: 1 })).toBeVisible();
+    await page.getByRole('button', { name: 'Envoyer un lien de connexion' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Envoyer un lien de connexion' });
+    await dialog.getByRole('button', { name: 'Envoyer le lien' }).click();
+    await expect(dialog.getByText('C’est fait.')).toBeVisible();
+    await dialog.getByRole('button', { name: 'Fermer' }).click();
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  });
+
   test('pour un élève, l’administration n’existe pas', async ({ page }) => {
     const { token } = await createStudent({ onboarded: true });
     await new TodayPage(page).loginWith(token);

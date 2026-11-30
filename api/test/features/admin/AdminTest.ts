@@ -8,6 +8,7 @@ import Follower from '../../../app/models/Follower';
 import StudySession from '../../../app/models/StudySession';
 import User from '../../../app/models/User';
 import { parisToday } from '../../../app/shared/dates';
+import { outbox } from '../../../app/shared/mail';
 
 dev.test();
 
@@ -66,6 +67,8 @@ const finishedSession = async (
 describe('api/admin', function () {
   let admin: Awaited<ReturnType<typeof User.create>>;
   const before = process.env.ADMIN_EMAILS;
+  // une requête de l'éditeur
+  const as = () => ({ session: { userId: admin.id } });
 
   beforeEach(async () => {
     process.env.ADMIN_EMAILS = 'editeur@example.com, autre@example.com';
@@ -192,6 +195,181 @@ describe('api/admin', function () {
 
       assert.strictEqual(mine.data.admin, true);
       assert.strictEqual(theirs.data.admin, false);
+    });
+  });
+
+  describe('les comptes', function () {
+    it('n’existent pas pour qui n’est pas administrateur (404)', async () => {
+      const leo = await createStudent('leo@example.com');
+
+      const res = await agent.get('/api/admin/accounts?q=leo', { session: { userId: leo.id } });
+
+      assert.strictEqual(res.statusCode, 404);
+    });
+
+    it('se retrouvent par adresse ou par prénom', async () => {
+      await createStudent('leo@example.com');
+      await createStudent('ines@example.com', { first_name: 'Inès' });
+
+      const byEmail = await agent.get('/api/admin/accounts?q=leo@', as());
+      const byName = await agent.get('/api/admin/accounts?q=Inès', as());
+      const tooShort = await agent.get('/api/admin/accounts?q=l', as());
+
+      assert.deepStrictEqual(
+        byEmail.data.accounts.map((a: { email: string }) => a.email),
+        ['leo@example.com'],
+      );
+      assert.strictEqual(byName.data.accounts[0].programme, '3ème');
+      assert.strictEqual(tooShort.statusCode, 400);
+    });
+
+    it('montrent la fiche d’un élève, sans ses réponses', async () => {
+      const leo = await createStudent('leo@example.com');
+      await Follower.create({
+        student_id: leo.id,
+        email: 'parent@example.com',
+        consent: true,
+        status: 'invited',
+        reminders: 2,
+      });
+      await finishedSession(leo.id, [{ passed: true, answers: [['M01-f1-ex1-a', true, '17']] }]);
+
+      const res = await agent.get(`/api/admin/accounts/${leo.id}`, as());
+      const missing = await agent.get('/api/admin/accounts/999999', as());
+
+      assert.strictEqual(res.statusCode, 200);
+      assert.deepStrictEqual(res.data.student.consent, {
+        givenAt: null,
+        reminders: 2,
+        pending: true,
+      });
+      assert.strictEqual(res.data.student.sessions, 1);
+      assert.strictEqual(res.data.student.followers[0].email, 'parent@example.com');
+      assert.doesNotMatch(JSON.stringify(res.data), /"17"/);
+      assert.strictEqual(missing.statusCode, 404);
+    });
+
+    it('changent d’adresse après confirmation, en prévenant l’ancienne', async () => {
+      const leo = await createStudent('leo@exmaple.com');
+      await createStudent('pris@example.com');
+      outbox.length = 0;
+
+      const res = await agent.post(`/api/admin/accounts/${leo.id}/email-change`, {
+        ...as(),
+        body: { email: 'leo@example.com' },
+      });
+      const taken = await agent.post(`/api/admin/accounts/${leo.id}/email-change`, {
+        ...as(),
+        body: { email: 'pris@example.com' },
+      });
+      const own = await agent.post(`/api/admin/accounts/${admin.id}/email-change`, {
+        ...as(),
+        body: { email: 'neuf@example.com' },
+      });
+
+      assert.strictEqual(res.statusCode, 204);
+      assert.deepStrictEqual(
+        outbox.map((m) => [m.template, m.to]),
+        [
+          ['email-change', 'leo@example.com'],
+          ['email-change-notice', 'leo@exmaple.com'],
+        ],
+      );
+      // l'ancienne adresse reste celle du compte tant que la nouvelle n'a pas confirmé
+      assert.strictEqual((await User.find(leo.id))?.email, 'leo@exmaple.com');
+      assert.strictEqual(taken.statusCode, 409);
+      assert.strictEqual(taken.data.detail, 'Cette adresse est déjà celle d’un autre compte.');
+      assert.strictEqual(own.statusCode, 403);
+    });
+
+    it('envoient un lien de connexion', async () => {
+      const leo = await createStudent('leo@example.com');
+      outbox.length = 0;
+
+      const res = await agent.post(`/api/admin/accounts/${leo.id}/login-link`, as());
+
+      assert.strictEqual(res.statusCode, 204);
+      assert.deepStrictEqual(
+        outbox.map((m) => [m.template, m.to]),
+        [['login-link', 'leo@example.com']],
+      );
+    });
+
+    it('corrigent l’adresse du parent prévenu, avec un lien neuf et les relances à zéro', async () => {
+      const leo = await createStudent('leo@example.com');
+      const notice = await Follower.create({
+        student_id: leo.id,
+        email: 'parent@exmaple.com',
+        consent: true,
+        status: 'invited',
+        reminders: 2,
+        token_hash: 'a'.repeat(64),
+      });
+      outbox.length = 0;
+
+      const res = await agent.put(`/api/admin/accounts/${leo.id}/parent-email`, {
+        ...as(),
+        body: { email: 'parent@example.com' },
+      });
+
+      assert.strictEqual(res.statusCode, 204);
+      const fixed = (await Follower.find(notice.id))!;
+      assert.strictEqual(fixed.email, 'parent@example.com');
+      assert.strictEqual(fixed.reminders, 0);
+      assert.notStrictEqual(fixed.token_hash, 'a'.repeat(64));
+      assert.deepStrictEqual(
+        outbox.map((m) => [m.template, m.to]),
+        [['parent-notice', 'parent@example.com']],
+      );
+      await User.where({ id: leo.id }).update({ parent_consent_at: new Date() });
+      const given = await agent.put(`/api/admin/accounts/${leo.id}/parent-email`, {
+        ...as(),
+        body: { email: 'autre@example.com' },
+      });
+      assert.strictEqual(given.statusCode, 409);
+    });
+
+    it('changent de classe : la séance en cours s’arrête, la progression reste', async () => {
+      const leo = await createStudent('leo@example.com');
+      const ongoing = await StudySession.create({
+        student_id: leo.id,
+        track: TRACK,
+        chapter: 'M01',
+        worksheet: 1,
+        kind: 'new',
+        origin: 'suggested',
+        step: 'lesson',
+      });
+
+      const same = await agent.put(`/api/admin/accounts/${leo.id}/track`, {
+        ...as(),
+        body: { track: TRACK },
+      });
+      const closed = await agent.put(`/api/admin/accounts/${leo.id}/track`, {
+        ...as(),
+        body: { track: '4eme-2099-2100' },
+      });
+
+      assert.strictEqual(same.statusCode, 409);
+      assert.strictEqual(closed.statusCode, 400);
+      assert.strictEqual((await StudySession.find(ongoing.id))?.abandoned_at, null);
+    });
+
+    it('suppriment un compte quand l’adresse retapée correspond', async () => {
+      const leo = await createStudent('leo@example.com');
+
+      const wrong = await agent.delete(`/api/admin/accounts/${leo.id}`, {
+        ...as(),
+        body: { email: 'leo@exemple.com' },
+      });
+      const res = await agent.delete(`/api/admin/accounts/${leo.id}`, {
+        ...as(),
+        body: { email: 'Leo@Example.com' },
+      });
+
+      assert.strictEqual(wrong.statusCode, 400);
+      assert.strictEqual(res.statusCode, 204);
+      assert.strictEqual(await User.find(leo.id), null);
     });
   });
 });

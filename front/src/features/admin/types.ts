@@ -26,3 +26,30 @@ export interface Dashboard {
     aiUngraded: number;
   };
 }
+
+// Un compte trouvé : de quoi le reconnaître, rien de plus
+export interface AccountRow {
+  id: number;
+  email: string;
+  firstName: string | null;
+  role: 'student' | 'follower';
+  programme: string | null;
+  createdAt: string;
+  lastSeenAt: string | null;
+}
+
+export interface AccountDetail extends AccountRow {
+  students: { id: number; firstName: string | null; access: 'full' | 'encouragement' }[];
+  student: {
+    consent: { givenAt: string | null; reminders: number; pending: boolean };
+    followers: {
+      email: string;
+      access: 'full' | 'encouragement';
+      status: string;
+      consent: boolean;
+    }[];
+    ongoing: { chapter: string; step: string } | null;
+    sessions: number;
+    stars: number;
+  } | null;
+}

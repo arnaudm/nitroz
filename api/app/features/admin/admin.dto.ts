@@ -1,3 +1,8 @@
+import { z } from 'zod';
+
+import type { Access } from '../../models/Follower';
+import type { Role } from '../../models/User';
+
 // Le tableau de bord de l'éditeur : des nombres seulement, aucun nom ni aucune adresse
 export interface Dashboard {
   signups: {
@@ -31,4 +36,47 @@ export interface Dashboard {
     confusions: { chapter: string; label: string; count: number }[];
     aiUngraded: number;
   };
+}
+
+export const SearchQuery = z.object({ q: z.string().trim().min(2).max(100) });
+export const AccountId = z.object({ id: z.coerce.number().int().positive() });
+
+const email = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .pipe(z.email({ error: 'Cette adresse e-mail n’a pas l’air complète.' }));
+
+export const EmailBody = z.object({ email });
+export const TrackBody = z.object({ track: z.string().min(1) });
+// l'adresse du compte, retapée pour confirmer la suppression
+export const DeleteBody = z.object({ email: z.string().min(1) });
+
+// Un compte trouvé : de quoi le reconnaître, rien de plus
+export interface AccountRow {
+  id: number;
+  email: string;
+  firstName: string | null;
+  role: Role;
+  programme: string | null;
+  createdAt: string;
+  // dernière visite, ou dernière connexion
+  lastSeenAt: string | null;
+}
+
+export interface AccountList {
+  accounts: AccountRow[];
+}
+
+export interface AccountDetail extends AccountRow {
+  // un adulte : les élèves qu'il suit
+  students: { id: number; firstName: string | null; access: Access }[];
+  // un élève : l'accord du parent, qui le suit, sa séance en cours, ses séances et étoiles
+  student: {
+    consent: { givenAt: string | null; reminders: number; pending: boolean };
+    followers: { email: string; access: Access; status: string; consent: boolean }[];
+    ongoing: { chapter: string; step: string } | null;
+    sessions: number;
+    stars: number;
+  } | null;
 }

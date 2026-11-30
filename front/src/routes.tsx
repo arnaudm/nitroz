@@ -107,6 +107,11 @@ const routes = createBrowserRouter([
               { path: 'compte', lazy: () => import('@/features/accounts/pages/account-page') },
               // réservée aux adresses de ADMIN_EMAILS ; « Page introuvable » pour les autres
               { path: 'admin', lazy: () => import('@/features/admin/pages/dashboard-page') },
+              { path: 'admin/comptes', lazy: () => import('@/features/admin/pages/accounts-page') },
+              {
+                path: 'admin/comptes/:id',
+                lazy: () => import('@/features/admin/pages/account-page'),
+              },
             ],
           },
           {
