@@ -23,7 +23,8 @@ L'angle à tourner est $360 \div$ (nombre de côtés).
 - Octogone régulier : répéter **8** fois, tourner de **45** degrés ($360 \div 8$).
 
 ## Exercice 4 : Le programme de Nadia
-1. a vaut $5 + 1 = 6$, b vaut $5 - 1 = 4$, résultat vaut $6 \times 4 = 24$. Le lutin dit **24**.
+1. a vaut $5 + 1 = 6$, b vaut $5 - 1 = 4$, résultat vaut $6 \times 4 = 24$. Le lutin dit **24**.\
+   Attendu : les valeurs des variables, ligne après ligne : a vaut 6, b vaut 4, puis le produit $6 \times 4$. Les noms des variables peuvent manquer, et une ligne suffit : « (5 + 1) × (5 − 1) », « 6 × 4 » ou « a = 6, b = 4 » est juste. Fausse : calculer b à partir de a au lieu de la réponse ($6 - 1 = 5$, puis $6 \times 5$), additionner a et b, ou oublier les parenthèses ($5 + 1 \times 5 - 1 = 9$).
 2. $(x + 1)(x - 1)$, ou $(x + 1) \times (x - 1)$.
 3. **$x^2 - 1$** : c'est l'identité $(a + b)(a - b) = a^2 - b^2$ avec $a = x$ et $b = 1$. *Vérification avec 5 :* $5^2 - 1 = 24$.
 

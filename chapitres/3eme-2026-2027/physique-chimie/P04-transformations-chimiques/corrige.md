@@ -23,9 +23,9 @@ a) **dioxyde de carbone** ($\text{CO}_2$) · b) **dioxygène** ($\text{O}_2$) ·
 2. **Oui** : un nouveau gaz est apparu, qui n'était pas là au départ. Le bicarbonate et le vinaigre sont les réactifs.
 3. Au départ : $5{,}0 + 50{,}0 = 55{,}0$ g. À la fin : $52{,}4$ g. Masse de gaz échappé : $55{,}0 - 52{,}4 =$ **2,6 g**.
 4. Réponse modèle : *La masse ne disparaît pas : le dioxyde de carbone formé s'est échappé du bécher ouvert, et la balance ne le compte plus. Dans un flacon fermé, le gaz resterait dedans et la balance indiquerait toujours 55 g. La masse se conserve.*
-   Attendu : le gaz **s'est échappé** du récipient ouvert ; dans un récipient fermé, la balance indiquerait **55 g** ; la masse totale **se conserve**.
+   Attendu : le gaz **s'est échappé** du récipient ouvert, la balance ne le compte plus ; la masse totale **se conserve**. Les 55 g du flacon fermé ont leur propre champ : ils ne sont pas exigés dans le cadre.
 
-Le cadre doit contenir : le test de l'eau de chaux (question 1), l'apparition d'une nouvelle espèce (question 2), le calcul $55{,}0 - 52{,}4 = 2{,}6$ g (question 3) et l'explication du gaz qui s'échappe (question 4).
+Attendu : question 1, la justification par le test de l'eau de chaux, qui se trouble ; question 2, la justification par l'apparition d'une espèce nouvelle (le gaz) ; question 3, la masse au départ moins la masse à la fin : « $5{,}0 + 50{,}0 - 52{,}4$ » ou « $55 - 52{,}4$ » en une ligne est juste ; question 4, voir son Attendu ci-dessus. Sont faux : oublier la masse du bicarbonate ($50{,}0 - 52{,}4$), additionner au lieu de soustraire, et une explication où de la masse « disparaît ».
 
 ::: piege Erreurs fréquentes à surveiller
 - Classer la dissolution du sucre parmi les transformations chimiques : le sucre ne disparaît pas, il se disperse dans l'eau.
@@ -51,7 +51,7 @@ Attendu : les **atomes se conservent** (même nombre de chaque sorte avant et ap
 2. Réponse modèle : *La combustion consomme le dioxygène de l'air enfermé sous le verre. Quand il n'y en a plus assez, la flamme s'éteint : il manque un réactif.*
 3. La masse se conserve : masse des réactifs $=$ masse des produits. Donc $40 + 138 = 125 + m_{\text{eau}}$, et $m_{\text{eau}} = 178 - 125 =$ **53 mg**.
 
-Le cadre doit contenir : le lien entre chaque test et son produit (question 1), le **dioxygène** qui vient à manquer (question 2), la conservation de la masse et le calcul $40 + 138 - 125 = 53$ mg (question 3).
+Attendu : question 1, chaque test relié à son produit (le sulfate de cuivre anhydre qui bleuit montre l'eau, l'eau de chaux troublée montre le dioxyde de carbone) ; question 2, le dioxygène qui vient à manquer ; question 3, la conservation de la masse, puisque la consigne demande de justifier le calcul, puis la masse des réactifs moins celle du dioxyde de carbone : « $40 + 138 - 125$ » ou « $178 - 125$ » en une ligne est juste. Sont faux : oublier le dioxygène dans les réactifs ($125 - 40$), et une flamme qui s'éteint faute de cire.
 
 ::: piege Erreurs fréquentes à surveiller
 - Oublier un réactif dans le calcul : le dioxygène de l'air compte, même si on ne le voit pas.

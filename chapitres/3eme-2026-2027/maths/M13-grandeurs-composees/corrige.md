@@ -24,10 +24,10 @@ titre: Grandeurs composées : vitesse, débit, conversions
 ## Exercice 4 : Le trajet de Sofia ⭐
 1. **24 min** : de 8 h 10 à 8 h 34.
 2. **0,4 h** : $24 \div 60 = 0{,}4$.
-3. **15 km/h** : $v = \dfrac{d}{t} = \dfrac{6}{0{,}4} = 15$.
-4. **Sofia** roule le plus vite. On convertit la vitesse d'Ilyes : $4 \times 3{,}6 = 14{,}4$ km/h. Comme $15 > 14{,}4$, Sofia est plus rapide. (Autre façon : $15 \div 3{,}6 \approx 4{,}2$ m/s, plus que 4 m/s.)
-
-Ce que la réponse doit contenir : les deux vitesses dans **la même unité**, puis la comparaison.
+3. **15 km/h** : $v = \dfrac{d}{t} = \dfrac{6}{0{,}4} = 15$.\
+   Attendu : des étapes exactes qui divisent la distance (6 km) par la durée **en heures** (0,4 h). Elles peuvent être regroupées : « 6 ÷ 0,4 » seul est juste. Une autre méthode exacte l'est aussi : par proportionnalité (6 km en 24 min, donc 15 km en 60 min), ou $6 \div 24 \times 60$. Fausse : diviser par 24 sans convertir (0,25 km par minute, ce ne sont pas des km/h), prendre 24 min pour 0,24 h ($6 \div 0{,}24 = 25$), ou inverser la formule ($0{,}4 \div 6$).
+4. **Sofia** roule le plus vite. On convertit la vitesse d'Ilyes : $4 \times 3{,}6 = 14{,}4$ km/h. Comme $15 > 14{,}4$, Sofia est plus rapide. (Autre façon : $15 \div 3{,}6 \approx 4{,}2$ m/s, plus que 4 m/s.)\
+   Attendu : les deux vitesses dans **la même unité**, avec le calcul de la conversion, puis la comparaison. Toute conversion exacte convient : « $4 \times 3{,}6 = 14{,}4$, et $14{,}4 < 15$ » est juste, comme $15 \div 3{,}6 \approx 4{,}17 > 4$, ou 4 m/s = 240 m/min = 14,4 km/h. Le nom du plus rapide est coché à part : la zone n'a pas à l'écrire. Fausse : comparer 15 et 4 sans convertir, ou convertir dans le mauvais sens ($4 \div 3{,}6 \approx 1{,}1$ km/h).
 
 ::: piege Erreurs fréquentes à surveiller
 - Ex. 1e : écrire 3 h 40 min. La partie décimale 0,4 h vaut $0{,}4 \times 60 = 24$ min.
@@ -57,10 +57,10 @@ Ce que la réponse doit contenir : les deux vitesses dans **la même unité**, p
 ## Exercice 4 : La piscine — comme au brevet ⭐
 1. **48 m³** : $8 \times 4 \times 1{,}5 = 48$.
 2. **48 000 L** : 1 m³ = 1 000 L.
-3. **20 h** : $48\,000 \div 40 = 1\,200$ min, et $1\,200 \div 60 = 20$ h.
-4. **Oui**. Lundi 9 h + 20 h = mardi 5 h. La piscine est pleine dès mardi 5 h, donc bien avant 8 h.
-
-Ce que la réponse doit contenir : la durée de 20 h, l'heure de fin (mardi 5 h) et la comparaison avec 8 h.
+3. **20 h** : $48\,000 \div 40 = 1\,200$ min, et $1\,200 \div 60 = 20$ h.\
+   Attendu : des étapes exactes qui divisent le volume **en litres** par le débit **en L/min**, puis passent des minutes aux heures (÷ 60). Elles peuvent être regroupées ou faites dans un autre ordre : « 48 000 ÷ 40 = 1 200 min » puis « 1 200 ÷ 60 » est juste, comme $40 \times 60 = 2\,400$ L/h puis $48\,000 \div 2\,400$. Fausse : diviser 48 par 40 (des m³ par des L/min), ou passer en heures en divisant par 100.
+4. **Oui**. Lundi 9 h + 20 h = mardi 5 h. La piscine est pleine dès mardi 5 h, donc bien avant 8 h.\
+   Attendu : la durée de remplissage (20 h, celle de la question 3) comparée au temps disponible, par l'une des deux façons : l'heure de fin (lundi 9 h + 20 h = mardi 5 h, avant 8 h), ou la durée de lundi 9 h à mardi 8 h (23 h, plus que 20 h). « 9 + 20 = 29, 29 − 24 = 5 h » est juste. Le oui est coché à part : la zone n'a pas à l'écrire. Fausse : se tromper au passage de minuit, par exemple compter 1 h de lundi 9 h à mardi 8 h au lieu de 23 h.
 
 ::: piege Erreurs fréquentes à surveiller
 - Ex. 3a : diviser par 1,45 au lieu de 1,75. 1 h 45 min, ce n'est pas 1,45 h.

@@ -27,7 +27,7 @@ titre: Combustions, corrosion et gaz à effet de serre
 3. Réponse modèle : *Le dioxyde de carbone est un gaz à effet de serre. L'essence est un combustible fossile : en la brûlant, on ajoute dans l'air du carbone qui était stocké sous terre. L'effet de serre se renforce et la Terre se réchauffe.*
    Attendu : le $\text{CO}_2$ est un **gaz à effet de serre** ; l'essence est un combustible **fossile** ; plus de $\text{CO}_2$ **renforce l'effet de serre**, d'où le **réchauffement climatique**.
 
-Le cadre doit contenir : la combustion de l'essence avec le dioxygène (question 1), les calculs $12 \times 120 = 1\,440$ g et $1\,440 \times 150 = 216\,000$ g $= 216$ kg (question 2), le lien entre $\text{CO}_2$, effet de serre et réchauffement (question 3).
+Attendu : questions 1 et 3, voir leurs Attendus ci-dessus ; question 2, la distance d'un aller-retour ($2 \times 6 = 12$ km), multipliée par 120 g/km pour un jour, puis par 150 jours, et la conversion des g en kg (1 kg $= 1\,000$ g). Tout ordre valable est juste, et les étapes peuvent être regroupées : « $12 \times 120 \times 150 = 216\,000$ g » est juste. Sont faux : oublier le retour ($6 \times 120 = 720$ g), et une conversion fausse (diviser par 100 au lieu de 1 000).
 
 ::: piege Erreurs fréquentes à surveiller
 - Oublier le retour : un aller-retour de 6 km, c'est 12 km.
@@ -60,7 +60,7 @@ a) **dioxygène** ($\text{O}_2$) · b) **eau** · c) **monoxyde de carbone** (CO
 4. Réponse modèle : *On peut le peindre, le graisser ou le recouvrir de zinc, pour que l'air et l'eau ne touchent pas le fer.*
    Attendu : un moyen (peinture, graisse, zinc, vernis, garder au sec) et l'idée d'empêcher l'**air** et l'**eau** d'atteindre le fer.
 
-Le cadre doit contenir : les deux réactifs, dioxygène et eau (question 1), le calcul $4{,}35 - 4{,}20 = 0{,}15$ g (question 2), la conservation de la masse avec la matière fixée (question 3), un moyen de protection (question 4).
+Attendu : questions 1, 3 et 4, voir leurs Attendus ci-dessus ; question 2, la masse du clou rouillé moins celle du clou neuf, « $4{,}35 - 4{,}20$ », sans formule en lettres. Sont faux : la soustraction dans l'autre sens ($4{,}20 - 4{,}35$, une masse négative), et une explication où la rouille enlève de la matière au clou.
 
 ::: piege Erreurs fréquentes à surveiller
 - Penser que la rouille « mange » le fer : du dioxygène et de l'eau s'y ajoutent, la masse augmente.

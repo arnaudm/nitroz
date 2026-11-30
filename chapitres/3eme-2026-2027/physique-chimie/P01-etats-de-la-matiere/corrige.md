@@ -49,7 +49,7 @@ Les justifications doivent contenir : le **palier** (température constante) pou
    (Autre méthode : $9\,\%$ de $1{,}0$ L $= 0{,}09$ L, puis $1{,}0 + 0{,}09 = 1{,}09$ L.)
 3. La glace occupe **plus de place** (1,09 L) que l'eau liquide (1,0 L). La bouteille fermée ne peut contenir qu'environ 1 L : la glace pousse sur les parois en verre, qui ne peuvent pas s'agrandir, et la bouteille **éclate**.
 
-Le cadre doit contenir : la conservation de la masse (question 1), le calcul $1{,}0 \times 1{,}09$ ou $1{,}0 + 0{,}09$ (question 2), et l'idée que la glace prend plus de place que la bouteille n'en offre (question 3).
+Attendu : question 1, la justification par la conservation de la masse quand l'eau gèle ; question 2, un calcul exact du volume augmenté de 9 % : « $1{,}0 \times 1{,}09$ » ou « $1{,}0 + 0{,}09$ », en une ligne ou en deux, sans formule en lettres ; question 3, l'explication : la glace prend plus de place que la bouteille fermée n'en offre, et le verre ne peut pas s'agrandir. Sont faux : une masse qui augmente avec le volume, et un calcul qui s'arrête à $9\,\%$ de $1{,}0$ L ($0{,}09$ L) sans l'ajouter au volume de départ.
 
 ::: piege Erreurs fréquentes à surveiller
 - Croire que la température continue de baisser pendant la solidification : sur le palier, elle reste constante.

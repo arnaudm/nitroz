@@ -24,7 +24,8 @@ titre: Géométrie dans l'espace : sections et repérage
 ## Exercice 4 : La boule coupée
 1. Un **disque** (son bord est un cercle).
 2. Le triangle $OHM$ est rectangle en $H$ et $[OM]$ est un rayon de la boule : $OM = 10$ cm.
-D'après le théorème de Pythagore : $OM^2 = OH^2 + HM^2$, soit $100 = 36 + r^2$, donc $r^2 = 64$ et $r = 8$ cm.
+D'après le théorème de Pythagore : $OM^2 = OH^2 + HM^2$, soit $100 = 36 + r^2$, donc $r^2 = 64$ et $r = 8$ cm.\
+   Attendu : les éléments indispensables : le triangle $OHM$ rectangle en $H$, avec l'hypoténuse $OM = 10$ cm (un rayon de la boule) ; l'égalité de Pythagore ; le calcul, qui **soustrait** : $100 - 36 = 64$. La phrase n'est pas exigée mot pour mot, et les étapes peuvent être regroupées : « $r^2 = 10^2 - 6^2 = 64$ » est juste. Fausse : soustraire les longueurs ($10 - 6 = 4$), additionner les carrés ($100 + 36$), ou prendre $OH$ pour l'hypoténuse.
 3. Aire d'un disque : $\pi \times r^2 = \pi \times 8^2 = 64\pi \approx 201$ cm².
 
 ::: piege Erreurs fréquentes à surveiller
@@ -48,7 +49,8 @@ D'après le théorème de Pythagore : $OM^2 = OH^2 + HM^2$, soit $100 = 36 + r^2
 ## Exercice 3 : Le pavé coupé
 1. Un **rectangle** : $[AE]$ et $[CG]$ sont parallèles et de même longueur, et $[AE]$ est perpendiculaire au fond du pavé.
 2. Le triangle $ABC$ est rectangle en $B$ (c'est la moitié du fond du pavé). $BC = AD = 6$ cm.
-D'après le théorème de Pythagore : $AC^2 = AB^2 + BC^2 = 64 + 36 = 100$, donc $AC = 10$ cm.
+D'après le théorème de Pythagore : $AC^2 = AB^2 + BC^2 = 64 + 36 = 100$, donc $AC = 10$ cm.\
+   Attendu : les éléments indispensables : un triangle rectangle du fond qui a $[AC]$ pour hypoténuse ($ABC$ rectangle en $B$, ou $ACD$ rectangle en $D$, les deux conviennent), l'égalité de Pythagore, et le calcul $64 + 36 = 100$. La phrase n'est pas exigée mot pour mot : « $AC^2 = 8^2 + 6^2 = 100$ » est juste. Fausse : additionner les longueurs ($8 + 6 = 14$), utiliser la hauteur de 5 cm, ou une erreur dans un carré.
 3. Aire du rectangle $AEGC$ : $AC \times AE = 10 \times 5 = 50$ cm².
 4. $G$ (8 ; 6 ; 5)
 

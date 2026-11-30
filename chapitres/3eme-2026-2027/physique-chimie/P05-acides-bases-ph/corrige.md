@@ -28,7 +28,7 @@ titre: Acides et bases : le pH
 4. Réponse modèle : *Les ions $\text{H}^+$ de l'acide réagissent avec le fer : ils sont consommés. Il y a moins d'ions $\text{H}^+$ dans la solution, donc elle est moins acide et son pH augmente.*
    Attendu : les ions **$\text{H}^+$ sont consommés** par la réaction avec le fer ; **moins d'ions $\text{H}^+$**, donc un pH plus grand.
 
-Le cadre doit contenir : le test de la détonation (question 1), le précipité vert relié au document 2 (question 2), le calcul $2{,}00 - 1{,}30 = 0{,}70$ g (question 3) et les ions $\text{H}^+$ consommés (question 4).
+Attendu : question 1, la justification par la détonation à l'approche d'une flamme, test du dihydrogène ; question 2, le précipité vert relié à l'ion $\text{Fe}^{2+}$ grâce au document 2 ; question 3, la masse de départ moins la masse restante, « $2{,}00 - 1{,}30$ », sans formule en lettres ; question 4, voir son Attendu ci-dessus. Sont faux : additionner les deux masses, et prendre $1{,}30$ g (le fer qui reste) pour le fer qui a réagi.
 
 ::: piege Erreurs fréquentes à surveiller
 - Croire qu'un pH de 2 est moins acide qu'un pH de 4 : c'est l'inverse, le plus petit pH est le plus acide.
@@ -59,7 +59,7 @@ Le cadre doit contenir : le test de la détonation (question 1), le précipité 
 4. Le pH est **compris entre 1 et 7** : la dilution rapproche le pH de 7, donc il augmente au-dessus de 1, mais un acide dilué reste acide, donc il reste inférieur à 7.
 5. Réponse modèle : *Le produit est corrosif : il peut abîmer la peau et les yeux. Les gants protègent les mains, les lunettes protègent les yeux des projections.*
 
-Le cadre doit contenir : la comparaison du pH avec 7 (question 1), le test de l'eau de chaux (question 2), la conversion $1$ L $= 1\,000$ mL et l'addition $1\,000 + 50$ (question 3), le pH entre 1 et 7 avec sa raison (question 4), et le mot **corrosif** avec ce qu'il protège : la peau, les yeux (question 5).
+Attendu : question 1, la comparaison du pH (1) avec 7 ; question 2, l'eau de chaux troublée reliée au dioxyde de carbone ; question 3, la conversion 1 L $= 1\,000$ mL, puis l'addition des 50 mL de produit : « $1\,000 + 50$ » en une ligne est juste ; question 4, la réponse (entre 1 et 7) et sa raison : la dilution rapproche le pH de 7, mais un acide dilué reste acide ; question 5, le mot corrosif (ou ce qu'il veut dire) et ce que protègent les gants et les lunettes : la peau et les yeux. Sont faux : additionner sans convertir ($1 + 50$), oublier l'eau ou le produit, et un pH dilué qui deviendrait 7 ou plus.
 
 ::: piege Erreurs fréquentes à surveiller
 - Oublier de convertir 1 L en 1 000 mL avant d'ajouter les 50 mL.

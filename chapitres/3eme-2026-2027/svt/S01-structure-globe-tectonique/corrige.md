@@ -46,7 +46,7 @@ La correction des phrases fausses doit contenir : a) le manteau est **solide** ;
 1. $2{,}5 \times 100 = 250$ cm $= 250 \div 100$ m, soit **2,5 m** en 100 ans.
 2. $5\,000$ km $= 5\,000 \times 100\,000 = 500\,000\,000$ cm. $500\,000\,000 \div 2{,}5 = 200\,000\,000$ ans, soit **200 millions d'années**. C'est bien l'âge approximatif de l'ouverture de l'Atlantique.
 
-Le cadre doit contenir les deux calculs : $2{,}5 \times 100$ et la conversion en mètres (question 1), la conversion des km en cm et la division par $2{,}5$ (question 2).
+Attendu : pour la question 1, $2{,}5 \times 100$ en cm, puis la conversion en mètres (division par $100$) ; pour la question 2, la largeur et l'élargissement annuel dans la même unité, puis une division ($5\,000$ km $= 500\,000\,000$ cm, divisés par $2{,}5$). D'autres chemins valables sont justes : « $5\,000\,000 \div 0{,}025$ » en mètres, ou « $5\,000\,000 \div 2{,}5 \times 100$ » à partir des $2{,}5$ m par siècle. La zone est fausse si $5\,000$ km et $2{,}5$ cm sont divisés sans conversion ($5\,000 \div 2{,}5$), ou si les $250$ cm sont mal convertis ($250$ m, $25$ m).
 
 ## Exercice 3 : Comme au brevet
 1. La **subduction** est le plongement d'une plaque océanique sous une autre plaque, au niveau d'une zone de convergence.

@@ -6,6 +6,7 @@ import {
   gradeCalc,
   matches,
   scoreOf,
+  statementTarget,
 } from '../../../app/features/study-sessions/grading';
 import type { Question } from '../../../app/features/tracks/worksheet';
 
@@ -197,6 +198,44 @@ describe('study-sessions/grading', function () {
       assert.strictEqual(gradeCalc(A, 'je fais 4 fois -2'), null);
       assert.strictEqual(gradeCalc('a) Développe 5(2x+3)', '10x + 15'), null);
       assert.strictEqual(gradeCalc('Justifie ta réponse', '3 + 4'), null);
+    });
+
+    describe('dont l’expression est dans l’énoncé', function () {
+      // M01, feuille 2, exercice 5 : la zone s'appelle « Question 1 »
+      const statement =
+        'Calcule $A = \\dfrac{2}{3} + \\dfrac{1}{3} \\times \\dfrac{5}{2}$ en détaillant les étapes.\n\n[cadre 2]\n\n$A =$ [...]';
+      const target = statementTarget(statement);
+      const zone = (answer: string) => gradeCalc('Question 1', answer, target);
+
+      it('accepte des étapes faites de tête, regroupées ou pas simplifiées', () => {
+        assert.deepStrictEqual(zone('2/3 + 5/6 = 9/6'), ok);
+        assert.deepStrictEqual(zone('4/6 + 5/6 = 9/6'), ok);
+        assert.deepStrictEqual(zone('2/3 + 5/6'), ok);
+        assert.deepStrictEqual(zone('A = 2/3 + 5/6 = 4/6 + 5/6 = 9/6 = 3/2'), ok);
+      });
+
+      it('refuse une ligne fausse, le résultat seul ou l’énoncé recopié', () => {
+        assert.strictEqual(zone('2/3 + 5/6 = 7/9')?.correct, false);
+        assert.deepStrictEqual(zone('3/2'), {
+          correct: false,
+          feedback: 'Écris les étapes de ton calcul, pas seulement le résultat.',
+        });
+        assert.deepStrictEqual(zone('2/3 + 1/3 * 5/2'), {
+          correct: false,
+          feedback: 'Continue le calcul : recopier l’énoncé ne suffit pas.',
+        });
+      });
+
+      it('laisse l’IA suivre des calculs posés à part', () => {
+        assert.strictEqual(zone('1/3 * 5/2 = 5/6\n2/3 + 5/6 = 9/6'), null);
+        assert.strictEqual(zone('2/3 + 1/3 = 1\n1 * 5/2 = 5/2'), null);
+      });
+
+      it('ne lit que l’énoncé qui nomme une seule expression numérique', () => {
+        assert.strictEqual(statementTarget('Calcule $A = 2 + 3$ et $B = 4 × 5$.'), null);
+        assert.strictEqual(statementTarget('Développe $A = 3(x + 2)$.'), null);
+        assert.strictEqual(statementTarget('Léa dépense $\\frac{1}{4}$ de son argent.'), null);
+      });
     });
   });
 

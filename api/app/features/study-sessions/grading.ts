@@ -117,23 +117,46 @@ export const gradeAnswer = (
   return null;
 };
 
-const isPlainNumber = (e: Expr) => e.type === 'num' || (e.type === 'neg' && e.arg.type === 'num');
+const isInteger = (e: Expr) => e.type === 'num' || (e.type === 'neg' && e.arg.type === 'num');
+// un nombre ou une fraction d'entiers (« 9/6 ») : un résultat, pas un calcul
+const isPlainNumber = (e: Expr) =>
+  isInteger(e) ||
+  (e.type === 'div' && isInteger(e.left) && isInteger(e.right)) ||
+  (e.type === 'frac' && isInteger(e.num) && isInteger(e.den));
+
+const calcTarget = (text: string) => {
+  const target = parseExpression(text);
+  return target && isNumeric(target) && !isPlainNumber(target) ? target : null;
+};
+
+// L'expression d'un énoncé à une seule zone de calcul : « Calcule $A = \dfrac{2}{3} + …$ »,
+// si l'énoncé n'en nomme qu'une
+export const statementTarget = (statement: string) => {
+  // \dfrac{2}{3} s'écrit 2/3 au clavier : la même écriture pour reconnaître l'énoncé recopié
+  const targets = [...statement.matchAll(/\$\s*[A-Z]\s*=([^$]+)\$/g)].flatMap(
+    ([, expr]) => calcTarget(expr.replace(/\\d?frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1)/($2)')) ?? [],
+  );
+  return targets.length === 1 ? targets[0] : null;
+};
 
 // Une zone de calcul numérique se vérifie sans IA. Le libellé porte l'expression
-// (« e) 30−2×(4+6)÷5 : », « A=−3+4×(−2) ») ; chaque membre écrit doit la valoir.
+// (« e) 30−2×(4+6)÷5 : », « A=−3+4×(−2) »), sinon l'énoncé (statementTarget) ;
+// chaque membre écrit doit la valoir.
 // Juste : des étapes, toutes égales ; faux : une égalité fausse, ou ni étape ni
 // calcul (le résultat seul, l'énoncé recopié) ; null : l'IA tranche.
 export const gradeCalc = (
   label: string,
   answer: string,
+  fromStatement: Expr | null = null,
 ): { correct: boolean; feedback: string | null } | null => {
-  const target = parseExpression(
-    label
-      .replace(/^\s*[a-z]\)\s*/i, '')
-      .replace(/^\s*[A-Z]\s*=/, '')
-      .replace(/[\s:=]+$/, ''),
-  );
-  if (!target || !isNumeric(target) || isPlainNumber(target)) {
+  const target =
+    calcTarget(
+      label
+        .replace(/^\s*[a-z]\)\s*/i, '')
+        .replace(/^\s*[A-Z]\s*=/, '')
+        .replace(/[\s:=]+$/, ''),
+    ) ?? fromStatement;
+  if (!target) {
     return null;
   }
   const lines: { text: string; members: Expr[] }[] = [];

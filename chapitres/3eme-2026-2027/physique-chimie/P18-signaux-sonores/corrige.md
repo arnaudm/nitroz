@@ -16,7 +16,7 @@ La formule : $d = v \times t$.
 - a) $d = 340 \times 5 =$ **1 700 m**.
 - b) Le son fait l'aller et le retour : $340 \times 3 = 1\,020$ m en tout. La falaise est à $1\,020 \div 2 =$ **510 m**.
 
-Le cadre doit contenir les deux calculs, et la division par $2$ pour l'écho.
+Attendu : $d = v \times t$ avec $v = 340$ m/s : $340 \times 5$ pour la cloche ; pour la falaise, la distance de l'aller-retour divisée par $2$, car l'écho fait l'aller et le retour. Les étapes peuvent être regroupées, la formule étant dans son champ : « $340 \times 3 \div 2$ » ou « $340 \times 1{,}5$ » est juste. La zone est fausse si la distance de l'écho n'est pas divisée par $2$, ou si la vitesse est divisée par la durée.
 
 ## Exercice 3 : Audible ou non ?
 a) $10$ Hz : **infrason** (moins de $20$ Hz) · b) $440$ Hz : **audible** (c'est le *la* du diapason) · c) $40$ kHz $= 40\,000$ Hz : **ultrason** (plus de $20\,000$ Hz) · d) $15\,000$ Hz : **audible**, un son très aigu · e) $20 \times 1\,000 =$ **20 000 Hz**.
@@ -25,7 +25,7 @@ a) $10$ Hz : **infrason** (moins de $20$ Hz) · b) $440$ Hz : **audible** (c'est
 1. $d = v \times t = 1\,500 \times 0{,}4 =$ **600 m** : c'est l'aller et le retour.
 2. Profondeur : $600 \div 2 =$ **300 m**.
 
-Le cadre doit contenir la formule $d = v \times t$, le calcul avec $1\,500$ m/s (la vitesse dans l'eau, pas dans l'air) et la division par $2$.
+Attendu : $d = v \times t$ avec la vitesse du son **dans l'eau**, $1\,500$ m/s, et $t = 0{,}4$ s, puis la division par $2$ pour la profondeur (aller-retour). Les étapes peuvent être regroupées, sans la formule écrite : « $1\,500 \times 0{,}4 \div 2$ » est juste. La zone est fausse si le calcul prend $340$ m/s (la vitesse dans l'air), ou si la profondeur n'est pas la moitié de la distance parcourue.
 
 3\. Réponse modèle : « Les ultrasons descendent jusqu'au fond puis remontent : les $600$ m sont un aller-retour, donc la profondeur est la moitié. Les pêcheurs n'entendent pas le sonar car sa fréquence, $50$ kHz, est supérieure à $20$ kHz : ce sont des ultrasons, que l'oreille humaine ne perçoit pas. »
 
@@ -56,7 +56,7 @@ a) $60$ dB : **non** · b) $100$ dB : **oui** · c) $90$ dB : **oui** · d) $40$
 1. $t = \dfrac{d}{v} = \dfrac{100}{340} = 0{,}294\ldots \approx$ **0,29 s**.
 2. Le chronomètre a démarré $0{,}29$ s trop tard : la vraie durée est $12{,}50 + 0{,}29 =$ **12,79 s**.
 
-Le cadre doit contenir la formule $t = \dfrac{d}{v}$, le calcul $\dfrac{100}{340}$ arrondi au centième, puis l'addition $12{,}50 + 0{,}29$.
+Attendu : $t = \frac{d}{v}$, soit $100 \div 340$, puis l'**addition** de cette durée aux $12{,}50$ s affichées, car le chronomètre a démarré en retard. Le calcul seul suffit, et l'addition peut se faire avec la valeur arrondie ou non : « $12{,}50 + 0{,}294$ » est juste. La zone est fausse si la durée du son est soustraite, ou si la division est faite à l'envers ($340 \div 100$).
 
 3\. Réponse modèle : « La lumière va beaucoup plus vite que le son : elle parcourt les $100$ m presque instantanément, alors que le son met $0{,}29$ s. En déclenchant le chronomètre à la vue de la fumée, le chronométreur démarre presque au vrai départ, et le temps mesuré est juste. »
 

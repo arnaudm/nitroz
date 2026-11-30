@@ -54,16 +54,18 @@ l'écran, corrigé automatiquement ; le PDF n'est qu'une version imprimable.
    - ce qui ne s'écrit pas exactement (phrase, justification, rédaction) va en
      `[lignes N]`, corrigé par l'IA à partir du corrigé ;
    - chaque `[cadre N]` est suivi d'un champ de résultat ;
+   - un calcul numérique à détailler s'écrit « Calcule $A = …$ », avec une seule expression et une seule zone de calcul par exercice : la règle corrige alors la zone, sans IA ;
    - les QCM (`☐`/`☑`) sont bienvenus, même là où le brevet n'en pose pas.
 4. **Le corrigé** (`corrige.md`) : `# Feuille 1` puis `# Feuille 2`, les mêmes
    numéros d'exercices et de questions, une réponse expliquée par champ, une
-   réponse modèle et une ligne « Attendu : … » pour chaque `[lignes N]`, et un
+   réponse modèle et une ligne « Attendu : … » pour chaque `[lignes N]` et chaque `[cadre N]` (pour un cadre : ce qui rend les étapes justes, en disant que des étapes exactes regroupées ou sautées sont acceptées, et l'erreur qui la rend fausse), et un
    encadré `::: piege Erreurs fréquentes à surveiller` à la fin de chaque feuille.
 5. **Vérifier** (voir ci-dessous), puis **cocher** le chapitre dans la liste de
    la matière.
 
 ## Ce que l'expérience a appris
 
+- **Pas de `<` ni de `>` hors d'une formule** : le rendu les prend pour une balise HTML et abîme les formules suivantes (avertissements KaTeX « caractère 160 »). Une comparaison s'écrit en formule : `$19 < 20$`.
 - **Tout se fait à l'écran.** Ni « entoure », « souligne », « relie », « colorie »,
   « dessine », ni case dessinée à remplir (`\boxed{}`, `▢` dans une formule) :
   chaque trou est un vrai champ, au besoin une expression

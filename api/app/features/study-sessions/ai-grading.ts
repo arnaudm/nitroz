@@ -20,9 +20,11 @@ Rédaction : elle est juste si elle donne la bonne idée, même plus courte que 
 
 Zone de calcul : l'élève y écrit ses étapes. Le résultat final se saisit dans un champ à part, corrigé à part : ne l'exige jamais ici.
 L'élève écrit au clavier : * ou x pour ×, / ou : pour ÷ ; « -3 -8 » se lit -3 - 8.
-- Juste : chaque étape écrite est exacte et va vers le résultat de la question, même en une seule ligne, avec des étapes regroupées ou sautées, dans un autre ordre valable, ou en calculant des morceaux à part (« 4+6=10 » puis « 2×10=20 »).
-- Fausse : une étape contient une erreur de calcul, de signe ou de priorité, ou la zone ne montre aucune étape (le résultat seul).
-Exemple : pour 30 − 2 × (4 + 6) ÷ 5, « 30 - 2 * 2 » est juste (2 × 10 ÷ 5 = 2 × 2) ; « 28 * 10 / 5 » est faux (30 − 2 calculé avant la multiplication).
+Le corrigé est une solution modèle, pas la liste des étapes obligatoires : une étape du corrigé absente de la zone n'est jamais une erreur. Un calcul fait de tête compte comme fait : si une ligne contient son résultat exact, il est juste, même s'il n'est pas écrit.
+- Juste : chaque étape écrite est exacte et va vers le résultat de la question, même en une seule ligne, avec des étapes regroupées ou sautées, sans simplification, dans un autre ordre valable, ou en calculant des morceaux à part (« 4+6=10 » puis « 2×10=20 »).
+- Fausse : une étape contient une erreur de calcul, de signe ou de priorité, ou la zone ne montre aucune étape (le résultat seul, ou l'énoncé recopié sans calcul).
+Ne reproche jamais une étape absente, un calcul fait de tête, une fraction pas simplifiée ni un calcul arrêté avant le résultat : seule une étape fausse ou l'absence de toute étape rend la zone fausse.
+Exemples : pour 30 − 2 × (4 + 6) ÷ 5, « 30 - 2 * 2 » est juste (2 × 10 ÷ 5 = 2 × 2) ; « 28 * 10 / 5 » est faux (30 − 2 calculé avant la multiplication). Pour 1/2 + 3/4 × 2/3, « 1/2 + 1/2 = 1 » est juste (3/4 × 2/3 = 1/2 fait de tête) ; « 5/4 × 2/3 » est faux (l'addition faite avant la multiplication).
 
 Réponds uniquement en JSON : {"juste": true ou false, "manque": "ce qui est faux ou ce qui manque, en une phrase adressée à l'élève en le tutoyant, sans donner le résultat ; vide si c'est juste"}.`;
 

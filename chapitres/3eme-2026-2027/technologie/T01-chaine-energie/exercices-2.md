@@ -44,4 +44,4 @@ Coche la chaîne de chaque constituant d'un portail automatique. *Exemple :* le 
 
 [lignes 2]
 
-4\. D'après ton schéma, quelle forme d'énergie arrive à la roue ? Énergie [...=mécanique]
+4\. D'après ton schéma, quelle forme d'énergie arrive à la roue ? Énergie [...=mécanique|cinétique]

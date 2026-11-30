@@ -27,7 +27,7 @@ titre: L'Univers et le système solaire
 4. Réponse modèle : *Non. Le voyage durerait environ 80 000 ans, alors qu'une vie humaine dure moins de 100 ans. Avec cette technologie, aucun humain ne pourrait arriver vivant à Proxima.*
    Attendu : la **comparaison** de 80 000 ans avec la **durée d'une vie** humaine ; la conclusion : **non**.
 
-Le cadre doit contenir : la définition de l'année-lumière pour justifier 4,2 al (question 1), le calcul $4{,}2 \times 9{,}46 \times 10^{12}$ (question 2), le calcul $\dfrac{4 \times 10^{13}}{5 \times 10^8}$ (question 3), la comparaison avec une vie humaine (question 4).
+Attendu : question 1, la justification par la définition : une année-lumière est la distance parcourue par la lumière en un an ; question 2, la conversion des al en km, $4{,}2 \times 9{,}46 \times 10^{12}$, puis le passage à l'écriture scientifique ; question 3, la distance divisée par la distance parcourue en un an, $4 \times 10^{13} \div (5 \times 10^8)$ : « $4 \div 5 = 0{,}8$ et $10^{13} \div 10^8 = 10^5$ » est juste, comme un calcul en une ligne à la calculatrice ; question 4, voir son Attendu ci-dessus. Sont faux : la division dans le mauvais sens ($\dfrac{5 \times 10^8}{4 \times 10^{13}}$), les exposants additionnés au lieu d'être soustraits ($10^{21}$), et $4{,}2$ multiplié par la vitesse de la lumière sans conversion des années en secondes.
 
 ::: piege Erreurs fréquentes à surveiller
 - Écrire $39{,}732 \times 10^{12}$ : en écriture scientifique, un seul chiffre avant la virgule, d'où $3{,}9732 \times 10^{13}$, puis $3{,}97 \times 10^{13}$ avec deux chiffres après la virgule.
@@ -57,7 +57,7 @@ Le cadre doit contenir : la définition de l'année-lumière pour justifier 4,2 
 3. Réponse modèle : *La lumière d'Andromède met 2,5 millions d'années pour nous parvenir, puisqu'elle est à 2,5 millions d'années-lumière. Ce que l'on voit aujourd'hui, c'est la lumière partie il y a 2,5 millions d'années : on voit la galaxie telle qu'elle était à cette époque, pas telle qu'elle est maintenant.*
    Attendu : la lumière met **2,5 millions d'années** à arriver ; on voit la galaxie **telle qu'elle était** (dans le **passé**).
 
-Le cadre doit contenir : l'écriture $2{,}5 \times 10^6$ (question 1), le calcul $2{,}5 \times 9{,}46 = 23{,}65$ et $10^6 \times 10^{12} = 10^{18}$, puis le passage à $2{,}365 \times 10^{19}$ (question 2), l'idée que la lumière est partie il y a 2,5 millions d'années (question 3).
+Attendu : question 2, la distance en al multipliée par la valeur d'une année-lumière, $2{,}5 \times 10^6 \times 9{,}46 \times 10^{12}$, les nombres entre eux et les puissances de 10 entre elles ($10^6 \times 10^{12} = 10^{18}$), puis l'écriture scientifique : le calcul peut tenir en une ligne. La question 1 a son propre champ : rien n'est exigé pour elle dans le cadre. Question 3, voir son Attendu ci-dessus. Sont faux : les exposants multipliés ($10^{72}$) au lieu d'être additionnés, et une division par $9{,}46 \times 10^{12}$ au lieu d'une multiplication.
 
 ::: piege Erreurs fréquentes à surveiller
 - Additionner les exposants quand on divise : $10^9 \div 10^5 = 10^4$, pas $10^{14}$.

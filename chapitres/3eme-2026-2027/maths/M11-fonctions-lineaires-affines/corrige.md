@@ -35,6 +35,8 @@ titre: Fonctions linéaires et affines
    Ce que la réponse doit contenir : $b = 20$ n'est pas nul (ou : à $x = 0$, la hauteur vaut 20 et non 0).
 4. **8 heures**. La bougie est consumée quand $h(x) = 0$ : $20 - 2{,}5x = 0$, donc $2{,}5x = 20$, donc $x = 20 \div 2{,}5 = 8$.
 
+   Attendu (4) : l'équation $h(x) = 0$, soit $20 - 2{,}5x = 0$, résolue par $x = 20 \div 2{,}5$. Le raisonnement direct, « 20 cm à perdre, 2,5 cm par heure, donc $20 \div 2{,}5$ », est juste aussi. Faux : $20 \times 2{,}5$, ou $20 - 2{,}5$.
+
 ::: piege Erreurs fréquentes à surveiller
 - Ex. 1c : prendre $a = 3$ parce qu'il est écrit en premier. $a$ est toujours le nombre **devant $x$**.
 - Ex. 3 : confondre le point où la droite coupe l'axe vertical ($b$) avec celui où elle coupe l'axe horizontal.
@@ -60,11 +62,15 @@ $a = \dfrac{16 - 7}{5 - 2} = \dfrac{9}{3} = 3$, puis $g(2) = 3 \times 2 + b = 7$
 
 Réponses : $a = 3$ et $b = 1$, donc $g(x) = 3x + 1$. *Vérification :* $g(5) = 3 \times 5 + 1 = 16$.
 
+Attendu : l'écart des images divisé par l'écart des nombres, $a = \frac{16 - 7}{5 - 2} = \frac{9}{3}$, puis $b$ tiré de $g(2) = 7$ ($6 + b = 7$) ou de $g(5) = 16$ ($15 + b = 16$). Les étapes peuvent être regroupées. La vérification n'est pas obligatoire. Faux : la division inversée ($\frac{3}{9}$), ou des soustractions dans des ordres différents ($\frac{16 - 7}{2 - 5} = -3$).
+
 ## Exercice 4 : Louer un vélo
 1. $(d_1)$ : le prix chez A est proportionnel à la durée ($4x$), donc sa droite passe par l'origine.
 2. $16$ € : au-dessus de 5 h, la droite $(d_2)$ est à la hauteur de 16. *Calcul :* $6 + 2 \times 5 = 16$.
 3. $3$ heures : les deux droites se coupent au point $(3 \,;\, 12)$, les deux loueurs demandent alors 12 €.
 4. **Le loueur B**. Chez A : $4 \times 10 = 40$ €. Chez B : $6 + 2 \times 10 = 26$ €. Et $26 < 40$.
+
+   Attendu (4) : le prix chez chaque loueur pour 10 h, $4 \times 10 = 40$ et $6 + 2 \times 10 = 26$, puis leur comparaison. Les calculs peuvent être regroupés. Faux : $(6 + 2) \times 10 = 80$ (priorité), ou un seul des deux prix calculé.
 
 ::: piege Erreurs fréquentes à surveiller
 - Ex. 1d : penser que $6 + x$ n'est pas affine parce que $x$ est écrit en second.

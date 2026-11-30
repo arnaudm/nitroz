@@ -180,7 +180,9 @@ Comptent :
 
 La réponse attendue ne contient ni `]` ni `|` : la racine cubique et la valeur absolue ne sont pas au programme de 3ème.
 
-Les zones de calcul (`[cadre N]`) et de rédaction (`[lignes N]`) n'ont pas de réponse dans la marque : elles seront corrigées par l'IA à partir du corrigé. En attendant, elles ne comptent pas dans la note.
+Les zones de calcul (`[cadre N]`) et de rédaction (`[lignes N]`) n'ont pas de réponse dans la marque : elles sont corrigées par l'IA à partir du corrigé, et en particulier de sa ligne « Attendu : » (voir « Le corrigé »).
+
+Une exception, plus sûre : quand l'énoncé écrit une seule expression à calculer (« Calcule $A = \dfrac{2}{3} + \dfrac{1}{3} \times \dfrac{5}{2}$ ») et que l'exercice n'a qu'une zone de calcul, c'est une règle qui corrige la zone. Chaque étape écrite doit valoir l'expression : des étapes regroupées ou un calcul fait de tête sont justes, l'énoncé recopié ou le résultat seul ne suffisent pas. Pour un calcul numérique, préférer cette forme : nommer l'expression ($A = …$) et n'en mettre qu'une par exercice. Les calculs posés à part (« 4 + 6 = 10 » puis « 2 × 10 = 20 ») restent corrigés par l'IA.
 
 Toutes les feuilles portent leurs réponses : un champ `[...]`, une case ou une cellule à compléter sans réponse attendue n'est pas noté, c'est une erreur de rédaction. Le test des fiches le vérifie (voir « Avant de dire qu'un chapitre est fini »).
 
@@ -191,6 +193,7 @@ Il est lu par l'élève à l'écran, après la réussite ou le 3e essai, et par 
 - **Une partie par feuille** : `# Feuille 1`, puis `# Feuille 2`. Le site et `pnpm pdf` découpent le corrigé à cet endroit : un PDF par feuille (`8-corrige-1.pdf`, `9-corrige-2.pdf`), donné dès que la feuille est faite.
 - **Les mêmes exercices, dans le même ordre**, avec les mêmes numéros : `## Exercice 1 : …`.
 - **Pour chaque question** : la réponse, puis l'étape ou la raison qui y mène, en une ligne. Pour une rédaction : une réponse modèle, puis ce qu'elle doit contenir (les mots clés, les idées attendues). C'est à partir de ces éléments que l'IA corrige.
+- **Pour chaque zone de calcul**, après la solution modèle, une ligne « Attendu : » qui dit ce qui rend les étapes justes, et ce qui est accepté sans être écrit dans le modèle. La solution modèle n'est pas une liste d'étapes obligatoires : des étapes exactes, regroupées ou sautées, sont justes. Exemple : « Attendu : des étapes exactes qui font la multiplication avant l'addition. Elles peuvent être regroupées : « 2/3 + 5/6 = 9/6 » est juste. » L'Attendu nomme aussi l'erreur qui rend la zone fausse (priorité, signe, formule inversée, unité oubliée dans une conversion), et ne réclame jamais le résultat final, noté dans son propre champ.
 - **Pour finir chaque feuille**, un encadré `::: piege Erreurs fréquentes à surveiller`.
 
 ## La syntaxe

@@ -26,7 +26,7 @@ titre: Poids et masse
 3. Réponse modèle : *Sur la Lune, son poids (240 N) est environ 6 fois plus petit que sur Terre (1 470 N), car la Lune l'attire moins fort. Ses muscles ont moins de force à vaincre : il peut faire des bonds, alors que sa masse n'a pas changé.*
    Attendu : la **comparaison des deux poids** (240 N contre 1 470 N, environ 6 fois moins) ; l'attraction plus faible de la Lune ($g$ plus petit) ; la **masse** qui, elle, ne change pas.
 
-Le cadre doit contenir : « la masse ne change pas » (question 1), la formule $P = m \times g$ et les deux calculs (question 2), la comparaison des poids (question 3).
+Attendu : la zone est juste si elle justifie que la masse ne change pas sur la Lune (question 1), calcule les deux poids par $P = m \times g$ avec la même masse de $150$ kg et le $g$ de chaque astre, $9{,}8$ N/kg puis $1{,}6$ N/kg (question 2), et explique les bonds par un poids plus petit sur la Lune (question 3). Les calculs peuvent être écrits sans la formule : « $150 \times 9{,}8$ et $150 \times 1{,}6$ » est juste ; une phrase courte suffit pour les questions 1 et 3. La zone est fausse si la masse change d'un astre à l'autre, si le poids sur la Lune est calculé avec $g = 9{,}8$ N/kg, ou si l'explication dit que c'est la masse qui diminue.
 
 ::: piege Erreurs fréquentes à surveiller
 - Calculer avec des grammes : la pomme de 150 g ne pèse pas $150 \times 9{,}8 = 1\,470$ N !
@@ -57,7 +57,7 @@ Le cadre doit contenir : « la masse ne change pas » (question 1), la formule $
 2. Réponse modèle : *C'est inexact : la masse du robot est toujours de 1 025 kg sur Mars, car c'est la quantité de matière, qui ne dépend pas du lieu. C'est son poids qui a changé : il est passé de 10 045 N sur Terre à 3 792,5 N sur Mars, parce que Mars attire les objets moins fort que la Terre.*
    Attendu : la **masse ne change pas** (1 025 kg) ; c'est le **poids** qui diminue ; la raison : $g$ plus petit sur Mars (Mars attire moins fort).
 
-Le cadre doit contenir : la formule $P = m \times g$ et les deux calculs (question 1), et la distinction entre masse (inchangée) et poids (plus petit) avec sa raison (question 2).
+Attendu : la zone est juste si elle calcule les deux poids par $P = m \times g$ avec la même masse de $1\,025$ kg et le $g$ de chaque planète, $9{,}8$ N/kg puis $3{,}7$ N/kg (question 1), puis explique que la masse ne change pas et que c'est le poids qui diminue (question 2) ; la consigne exige les mots *masse* et *poids* dans cette explication. Les calculs peuvent être écrits sans la formule : « $1\,025 \times 9{,}8$ et $1\,025 \times 3{,}7$ » est juste. La zone est fausse si un poids est calculé avec le $g$ de l'autre planète, ou si l'explication dit que la masse change sur Mars.
 
 ::: piege Erreurs fréquentes à surveiller
 - Confondre $g$ et le poids : $g$ (en N/kg) dépend de l'astre, le poids (en N) dépend de l'astre **et** de la masse.

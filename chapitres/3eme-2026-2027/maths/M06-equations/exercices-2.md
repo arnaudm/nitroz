@@ -63,7 +63,7 @@ Un rectangle mesure $x$ cm de large et $(x + 5)$ cm de long. Son périmètre est
 
 2\. Avec $x$ au départ, écris le résultat de chaque programme. $\;$ A : [...~$4x-3$] $\quad$ B : [...~$2(x+5)$]
 
-3\. Quel nombre, en écriture décimale, donne le même résultat avec les deux programmes ? Justifie.
+3\. Quel nombre, en écriture décimale, donne le même résultat avec les deux programmes ? Écris et résous une équation.
 
 [cadre 2]
 

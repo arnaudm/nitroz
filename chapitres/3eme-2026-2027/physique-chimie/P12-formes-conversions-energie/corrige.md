@@ -16,13 +16,13 @@ La formule : $E_c = \dfrac{1}{2} \times m \times v^2$ ($0{,}5 \times m \times v^
 - a) $E_c = \dfrac{1}{2} \times 0{,}4 \times 10^2 = 0{,}5 \times 0{,}4 \times 100 =$ **20 J**.
 - b) $E_c = \dfrac{1}{2} \times 60 \times 8^2 = 0{,}5 \times 60 \times 64 =$ **1 920 J**.
 
-Le cadre doit contenir la formule, le calcul avec les valeurs et le carré calculé à part ($10^2 = 100$, $8^2 = 64$).
+Attendu : des calculs exacts de $E_c = \frac{1}{2} \times m \times v^2$, avec la vitesse **au carré** ($10^2 = 100$, $8^2 = 64$). La formule est déjà dans son champ ; les étapes peuvent être regroupées, et le $\frac{1}{2}$ écrit $0{,}5$ ou remplacé par une division par $2$ : « $0{,}5 \times 0{,}4 \times 100$ » ou « $60 \times 64 \div 2$ » est juste. La zone est fausse si $v$ est multipliée par $2$ au lieu d'être mise au carré, ou si le $\frac{1}{2}$ est oublié.
 
 ## Exercice 4 : Le panneau solaire
 1. $20\,\%$ de $5\,000$ J : $\dfrac{20}{100} \times 5\,000 = 0{,}2 \times 5\,000 =$ **1 000 J** d'énergie électrique.
 2. Énergie perdue $=$ énergie reçue $-$ énergie utile $= 5\,000 - 1\,000 =$ **4 000 J**.
 
-Le cadre doit contenir le calcul du pourcentage ($0{,}2 \times 5\,000$) et la soustraction $5\,000 - 1\,000$, avec l'unité.
+Attendu : le calcul de $20$ % de $5\,000$ J (multiplier par $0{,}2$, ou par $20$ puis diviser par $100$), puis l'énergie perdue, différence entre l'énergie reçue et l'énergie électrique. Un autre chemin valable est juste : « $5\,000 \times 0{,}8$ » pour l'énergie perdue ($80$ % de l'énergie reçue). La zone est fausse si le pourcentage est mal appliqué ($5\,000 \div 20$, ou $5\,000 - 20$).
 
 3\. Réponse modèle : « L'énergie ne peut pas être détruite : elle se conserve. Les $4\,000$ J ne disparaissent pas, ils sont convertis en énergie thermique : ils chauffent le panneau, puis l'air autour. »
 
@@ -54,13 +54,13 @@ Dans tous ces convertisseurs, une partie de l'énergie est perdue, surtout en é
 - b) $v = 72 \div 3{,}6 =$ **20 m/s** ; $E_c = 0{,}5 \times 120 \times 20^2 = 0{,}5 \times 120 \times 400 =$ **24 000 J**.
 - c) $24\,000 \div 6\,000 =$ **4** : quand la vitesse double, l'énergie cinétique est multipliée par $2^2 = 4$.
 
-Le cadre doit contenir la formule et les deux calculs, avec $10^2 = 100$ et $20^2 = 400$.
+Attendu : des calculs exacts de $E_c = \frac{1}{2} \times m \times v^2$ avec $m = 120$ kg et les vitesses **en m/s** ($10$ puis $20$ m/s), mises **au carré** ($10^2 = 100$, $20^2 = 400$). Les étapes peuvent être regroupées, sans la formule écrite : « $0{,}5 \times 120 \times 400$ » ou « $60 \times 400$ » est juste. La zone est fausse si le calcul utilise les vitesses en km/h ($36$ ou $72$), si $v$ est multipliée par $2$ au lieu d'être mise au carré, ou si le $\frac{1}{2}$ est oublié.
 
 ## Exercice 4 : Freiner
 1. $v = 90 \div 3{,}6 =$ **25 m/s**.
 2. $E_c = \dfrac{1}{2} \times m \times v^2 = 0{,}5 \times 1\,200 \times 25^2 = 0{,}5 \times 1\,200 \times 625 =$ **375 000 J**.
 
-Le cadre doit contenir la conversion $90 \div 3{,}6$, la formule, le calcul avec $25^2 = 625$, et le résultat en J.
+Attendu : la conversion de la vitesse en **divisant** $90$ par $3{,}6$, puis un calcul exact de $E_c = \frac{1}{2} \times m \times v^2$ avec $m = 1\,200$ kg et $v$ en m/s, mise **au carré** ($25^2 = 625$). Les étapes peuvent être regroupées, sans la formule écrite : « $600 \times 625$ » est juste. La zone est fausse si la vitesse est multipliée par $3{,}6$, si $E_c$ est calculée avec $90$ km/h, ou si $v$ est multipliée par $2$ au lieu d'être mise au carré.
 
 3\. Réponse modèle : « L'énergie cinétique dépend du carré de la vitesse : si la vitesse double, l'énergie cinétique est multipliée par 4. Les freins doivent alors convertir beaucoup plus d'énergie en chaleur, donc la voiture met une plus grande distance à s'arrêter. »
 

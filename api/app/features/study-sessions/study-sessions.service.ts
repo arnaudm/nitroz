@@ -18,13 +18,14 @@ import { addDays, parisToday, parisTodayYmd, toYmd } from '../../shared/dates';
 import {
   getAnswerKeyHtml,
   getChapterContent,
+  getExerciseForAi,
   getLessonHtml,
   getWorksheetForm,
 } from '../tracks/chapters.service';
 import type { Question } from '../tracks/worksheet';
 import { streak, weekProgress, WORKSHEET_OF } from '../today/today.rules';
 import { outcomeOf } from './progress.rules';
-import { gradeExpressionWithAi, gradeWithAi } from './ai-grading';
+import { exerciseNumber, gradeExpressionWithAi, gradeWithAi } from './ai-grading';
 import { reachRewards } from '../rewards/rewards.service';
 import {
   AI_GRADED,
@@ -35,6 +36,7 @@ import {
   gradeCalc,
   hintOf,
   scoreOf,
+  statementTarget,
 } from './grading';
 
 // La première étape : le cours pour un nouveau chapitre, l'encadré « À retenir »
@@ -69,6 +71,16 @@ const starsOf = async (session: StudySessionRow) =>
 
 const formOf = (session: StudySessionRow) =>
   getWorksheetForm(session.track, session.chapter, session.worksheet as 1 | 2);
+
+// L'expression d'une zone de calcul seule dans son exercice, lue dans l'énoncé
+const calcTargetOf = (session: StudySessionRow, questions: Question[], question: Question) => {
+  const n = exerciseNumber(question.ref);
+  if (questions.filter((q) => q.kind === 'calc' && exerciseNumber(q.ref) === n).length !== 1) {
+    return null;
+  }
+  const exercise = getExerciseForAi(session.track, session.chapter, session.worksheet, n);
+  return exercise ? statementTarget(exercise.statement) : null;
+};
 
 // L'essai en cours : le dernier ; il est créé quand la feuille s'ouvre
 export const currentAttempt = async (session: StudySessionRow) => {
@@ -359,7 +371,13 @@ export const submitWorksheet = async (
       }
       if (AI_GRADED.has(question.kind)) {
         const byRule =
-          question.kind === 'calc' ? gradeCalc(question.label, String(row.value)) : null;
+          question.kind === 'calc'
+            ? gradeCalc(
+                question.label,
+                String(row.value),
+                calcTargetOf(session, form?.questions ?? [], question),
+              )
+            : null;
         if (byRule !== null) {
           await row.update({
             correct: byRule.correct,

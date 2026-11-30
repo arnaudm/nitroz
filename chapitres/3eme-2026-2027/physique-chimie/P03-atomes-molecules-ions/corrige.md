@@ -44,7 +44,7 @@ La justification doit contenir : la comparaison du nombre de protons et d'élect
 2. $1 \text{ cm} \times 100\,000 = 100\,000$ cm $= 1\,000$ m $=$ **1 km**.
 3. Le noyau, qui contient presque toute la masse, est minuscule par rapport à l'atome. Entre le noyau et les électrons, il n'y a **rien** : la plus grande partie de l'atome, et donc de la matière, est du **vide**.
 
-Le cadre doit contenir : le calcul $\dfrac{10^{-10}}{10^{-15}} = 10^5$ (question 1), la multiplication $1 \times 100\,000$ et la conversion en km (question 2), et l'idée que le noyau est **minuscule** par rapport à l'atome, le reste étant **vide** (question 3).
+Attendu : question 1, la division du diamètre de l'atome par celui du noyau, la consigne demande de la montrer : « $10^{-10} \div 10^{-15} = 10^5$ » en une ligne suffit, sans la règle des exposants ; question 2, 1 cm multiplié par $100\,000$, puis la conversion en km (1 km $= 100\,000$ cm), directe ou en passant par les mètres ; question 3, l'explication : le noyau, qui porte presque toute la masse, est minuscule par rapport à l'atome, et le reste est du vide. Sont faux : la division dans le mauvais sens ($10^{-5}$), la multiplication des puissances ($10^{-25}$), et une conversion fausse ($100\,000$ cm $= 100$ km).
 
 ::: piege Erreurs fréquentes à surveiller
 - Croire qu'un ion positif a gagné des électrons : le signe + veut dire qu'il en a **perdu**.

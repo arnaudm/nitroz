@@ -11,6 +11,8 @@ import User from '../../../app/models/User';
 import { aiClient } from '../../../app/shared/ai';
 import type { Message } from '../../../app/shared/ai';
 
+import { getWorksheetForm } from '../../../app/features/tracks/chapters.service';
+import { parisToday } from '../../../app/shared/dates';
 import { outbox } from '../../../app/shared/mail';
 
 dev.test();
@@ -918,6 +920,34 @@ describe('api/study-sessions, les rédactions corrigées par l’IA', function (
     assert.strictEqual(sent.length, 1);
     const answer = await Answer.where({ question_ref: 'M01-f1-ex1-e' }).first();
     assert.strictEqual(answer?.graded_by, 'rule');
+  });
+
+  it('vérifie sans l’IA une zone de calcul dont l’énoncé porte l’expression', async () => {
+    fakeAi(() => '{"juste": false, "manque": "faux"}');
+    const student = await createStudent();
+    const session = await StudySession.create({
+      student_id: student.id,
+      track: TRACK,
+      chapter: 'M01',
+      worksheet: 2,
+      kind: 'worksheet2',
+      origin: 'chosen',
+      step: 'worksheet',
+      day: parisToday(),
+    });
+    await Attempt.create({ study_session_id: session.id, number: 1 });
+    for (const q of getWorksheetForm(TRACK, 'M01', 2)!.questions.filter((x) => x.required)) {
+      await save(student.id, session.id, q.ref, 'mon calcul');
+    }
+    // « Calcule A = 2/3 + 1/3 × 5/2 » : 1/3 × 5/2 = 5/6 fait de tête, 9/6 pas simplifié
+    await save(student.id, session.id, 'M01-f2-ex5-a', '2/3 + 5/6 = 9/6');
+
+    const res = await submit(student.id, session.id);
+
+    assert.strictEqual(res.data.result.marks['M01-f2-ex5-a'], true);
+    const answer = await Answer.where({ question_ref: 'M01-f2-ex5-a' }).first();
+    assert.strictEqual(answer?.graded_by, 'rule');
+    assert.ok(sent.every((m) => !m[1].content.includes('Exercice 5')));
   });
 
   it('marque à revoir et montre ce qui manque, sans rien de l’élève', async () => {

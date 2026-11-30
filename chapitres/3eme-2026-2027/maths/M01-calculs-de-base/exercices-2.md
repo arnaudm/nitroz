@@ -53,9 +53,9 @@ c) $-\dfrac{2}{3} \times \dfrac{9}{4} =$ [...=-3/2]
 
 ## Exercice 4 : L'argent de poche de Léa
 
-Léa dépense $\dfrac{1}{4}$ de son argent de poche pour un livre et $\dfrac{2}{5}$ pour une place de cinéma.
+Léa dépense $\frac{1}{4}$ de son argent de poche pour un livre et $\frac{2}{5}$ pour une place de cinéma.
 
-*Exemple :* Tom dépense $\dfrac{1}{3}$ de ses 30 € : il lui reste $\dfrac{2}{3}$, soit $\dfrac{2}{3} \times 30 = 20$ €.
+*Exemple :* Tom dépense $\frac{1}{3}$ de ses 30 € : il lui reste $\frac{2}{3}$, soit $\frac{2}{3} \times 30 = 20$ €.
 
 ::::colonnes
 1. Quelle fraction a-t-elle dépensée en tout ?
@@ -64,10 +64,12 @@ Léa dépense $\dfrac{1}{4}$ de son argent de poche pour un livre et $\dfrac{2}{
 
 [colonne]
 
+Tes calculs :
+
 [cadre 2]
 ::::
 
-Réponses : 1. [...=13/20] · 2. [...=7/20] · 3. [...=14] €
+Tes réponses : 1. [...=13/20] $\quad$ 2. [...=7/20] $\quad$ 3. [...=14] €
 
 ## Exercice 5 : Comme au brevet ⭐
 

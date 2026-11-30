@@ -13,13 +13,13 @@ La formule : $U = R \times I$.
 - a) $U = 100 \times 0{,}05 =$ **5 V**.
 - b) $I = 30$ mA $= 0{,}03$ A, puis $U = 220 \times 0{,}03 =$ **6,6 V**.
 
-Le cadre doit contenir la formule, la conversion des $30$ mA en $0{,}03$ A, puis les deux calculs avec leur unité.
+Attendu : des calculs exacts de $U = R \times I$ avec $I$ en ampères : $100 \times 0{,}05$, puis $220 \times 0{,}03$ après la conversion de $30$ mA en $0{,}03$ A. La formule est déjà dans son champ, et la conversion peut être faite de tête : « $220 \times 0{,}03$ » est juste ; « $220 \times 30 = 6\,600$ mV » suivi de la conversion en V l'est aussi. La zone est fausse si les mA ne sont pas convertis (« $220 \times 30 = 6\,600$ » pris pour des volts), ou si une division remplace la multiplication.
 
 ## Exercice 3 : Calculer une intensité ou une résistance
 - a) La formule : $I = \dfrac{U}{R}$ (elle vient de $U = R \times I$). $I = \dfrac{12}{48} =$ **0,25 A**.
 - b) La formule : $R = \dfrac{U}{I}$. $R = \dfrac{9}{0{,}03} =$ **300 Ω**.
 
-Le cadre doit contenir les deux calculs, avec $U$ divisé par l'autre grandeur, et les unités (A, puis Ω).
+Attendu : les deux divisions avec la **tension au numérateur** : $12 \div 48$ pour $I$, $9 \div 0{,}03$ pour $R$. Le calcul seul suffit, les formules étant dans leurs champs : « $\frac{12}{48}$ » est juste. La zone est fausse si une division est faite à l'envers ($48 \div 12$, $0{,}03 \div 9$), ou si une multiplication la remplace.
 
 ## Exercice 4 : Une résistance inconnue
 1\. Réponse modèle : « Oui. Quand l'intensité est multipliée par 2, 3 ou 4, la tension l'est aussi : $U$ et $I$ sont proportionnelles. Le quotient $\dfrac{U}{I}$ vaut toujours $45$ ($0{,}9 \div 0{,}02 = 45$, $3{,}6 \div 0{,}08 = 45$). Le dipôle suit donc la loi d'Ohm : c'est un conducteur ohmique. »
@@ -28,7 +28,7 @@ Attendu : **oui** ; $U$ et $I$ sont **proportionnelles** (même quotient $\dfrac
 
 2. $R = \dfrac{U}{I} = \dfrac{1{,}8}{0{,}04} =$ **45 Ω** (n'importe quelle colonne, sauf la première, donne le même résultat). Puis $U = R \times I = 45 \times 0{,}1 =$ **4,5 V**.
 
-Le cadre doit contenir la formule $R = \dfrac{U}{I}$ avec une colonne du tableau, puis la formule $U = R \times I$ avec $I = 0{,}1$ A, et les unités.
+Attendu : $R$ calculée par $\frac{U}{I}$ avec une colonne du tableau autre que la première ($1{,}8 \div 0{,}04$, ou $3{,}6 \div 0{,}08$…), puis $U = R \times I$ avec $I = 0{,}1$ A. Les étapes peuvent être écrites sans les formules, ou suivre la proportionnalité : « $0{,}9 \times 5$ » (la colonne $0{,}02$ A, multipliée par $5$) est juste pour $U$. La zone est fausse si la division est faite à l'envers ($\frac{I}{U}$), ou si $R$ est calculée avec la colonne $0$.
 
 ::: piege Erreurs fréquentes à surveiller
 - Oublier de convertir les mA en A : $220 \times 30 = 6\,600$ V, un résultat beaucoup trop grand.
@@ -56,7 +56,7 @@ Le cadre doit contenir la formule $R = \dfrac{U}{I}$ avec une colonne du tableau
 ## Exercice 4 : Le dégivrage de la lunette arrière
 1. $I = \dfrac{U}{R} = \dfrac{12}{1{,}2} =$ **10 A**.
 
-Le cadre doit contenir la formule $I = \dfrac{U}{R}$ (venue de la loi d'Ohm), le calcul avec $U = 12$ V et $R = 1{,}2$ Ω, et le résultat en ampères.
+Attendu : la division de la tension par la résistance, $12 \div 1{,}2$, tirée de la loi d'Ohm $U = R \times I$. Le calcul seul suffit, avec ou sans la formule : « $\frac{12}{1{,}2}$ » est juste. La zone est fausse si la division est faite à l'envers ($1{,}2 \div 12$), ou si une multiplication la remplace ($12 \times 1{,}2$).
 
 2\. **Non**. Réponse modèle : « Le fusible fond si l'intensité dépasse $15$ A. Or l'intensité vaut $10$ A, ce qui est inférieur à $15$ A. Donc le fusible ne fond pas : le dégivrage fonctionne. »
 

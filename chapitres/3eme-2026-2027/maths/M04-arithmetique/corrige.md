@@ -31,6 +31,8 @@ L'ordre des facteurs ne compte pas : $3^2 \times 2^2$ est aussi juste.
 
 On a simplifié par les facteurs communs $2 \times 2 \times 7 = 28$. On ne peut plus simplifier : $\dfrac{5}{6}$ est irréductible.
 
+Attendu (question 2) : des étapes exactes qui divisent le numérateur et le dénominateur par le même nombre, en partant des facteurs communs aux deux décompositions ($2 \times 2 \times 7 = 28$). Simplifier en une fois ($140 \div 28$ et $168 \div 28$) ou en plusieurs ($\frac{70}{84}$, $\frac{35}{42}$…) est juste. Faux : diviser le haut et le bas par des nombres différents, ou barrer un facteur qui n'est que d'un côté (le 5 ou le 3).
+
 ::: piege Erreurs fréquentes à surveiller
 - Ex. 2 : oublier 1 ou le nombre lui-même dans la liste des diviseurs.
 - Ex. 3 : s'arrêter trop tôt, par exemple $90 = 2 \times 45$ ou $90 = 9 \times 10$ : 45, 9 et 10 ne sont pas premiers.
@@ -62,6 +64,8 @@ On accepte de simplifier en plusieurs fois, pourvu que la fraction finale soit i
 1. **Non**. $90 \div 10 = 9$, mais $126 \div 10 = 12{,}6$ : 10 n'est pas un diviseur de 126, il resterait des sucettes.
 2. $90 = 2 \times 3^2 \times 5$ et $126 = 2 \times 3^2 \times 7$.
 3. **18 sachets**. Le nombre de sachets doit diviser 90 et 126. Facteurs communs : $2 \times 3 \times 3 = 18$, le plus grand diviseur commun.
+
+   Attendu : l'idée que le nombre de sachets divise à la fois 90 et 126, et la recherche du plus grand diviseur commun : les facteurs communs $2 \times 3^2 = 18$, ou la liste des diviseurs communs, ou toute autre méthode juste. Le mot « PGCD » n'est pas obligatoire. Faux : multiplier tous les facteurs ($2 \times 3^2 \times 5 \times 7 = 630$), ou ne garder qu'un seul 3 ($2 \times 3 = 6$ n'est pas le plus grand).
 4. **5 bonbons** ($90 \div 18 = 5$) et **7 sucettes** ($126 \div 18 = 7$) par sachet.
 
 ::: piege Erreurs fréquentes à surveiller

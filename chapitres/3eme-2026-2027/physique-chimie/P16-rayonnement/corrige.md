@@ -26,7 +26,7 @@ Les gaz à effet de serre absorbent surtout **les infrarouges émis par le sol**
 2. $50$ % de $3\,200$ W : $0{,}5 \times 3\,200 =$ **1 600 W**.
 3. $P = 1\,600$ W $= 1{,}6$ kW et $t = 3$ h : $E = P \times t = 1{,}6 \times 3 =$ **4,8 kWh**.
 
-Le cadre doit contenir les trois calculs : la multiplication par la surface, le pourcentage, puis la conversion en kW et la formule $E = P \times t$, avec les unités.
+Attendu : la puissance reçue par les $4$ m² ($4 \times 800$), la moitié de cette puissance pour l'eau ($50$ %), puis $E = P \times t$ avec $t = 3$ h et $P$ en kW pour obtenir des kWh (ou des Wh divisés par $1\,000$). Les étapes peuvent être regroupées : « $1{,}6 \times 3$ » ou « $1\,600 \times 3 \div 1\,000$ » est juste. La zone est fausse si des W multipliés par des h sont pris pour des kWh (« $1\,600 \times 3 = 4\,800$ kWh »), ou si l'énergie est calculée avec la puissance reçue par les capteurs au lieu de la puissance transférée à l'eau.
 
 4\. Réponse modèle : « Un objet noir absorbe presque tout le rayonnement qu'il reçoit, alors qu'un objet clair en réfléchit une grande partie. Les capteurs noirs absorbent donc plus d'énergie solaire, qu'ils transfèrent à l'eau pour la chauffer. »
 
@@ -60,7 +60,7 @@ Attendu : le noir **absorbe** le rayonnement (un objet clair le **réfléchit**)
 2. Différence : $340 - 339 =$ **1 W** par m² : la Terre reçoit un peu plus qu'elle ne renvoie.
 3. Part réfléchie : $\dfrac{100}{340} \times 100 = 29{,}4\ldots \approx$ **29 %**.
 
-Le cadre doit contenir l'addition $100 + 239$, la soustraction $340 - 339$ et le calcul du pourcentage $\dfrac{100}{340} \times 100$, avec les unités.
+Attendu : la puissance renvoyée, somme de la puissance réfléchie et de la puissance émise ($100 + 239$) ; l'écart avec les $340$ W apportés, par une soustraction ; la part réfléchie, $\frac{100}{340} \times 100$. Les étapes peuvent être regroupées ou écrites autrement : « $340 - 100 - 239$ » pour l'écart, ou « $100 \div 340 \approx 0{,}29$ » pour la part, sont justes. La zone est fausse si les $100$ W réfléchis sont oubliés dans la puissance renvoyée, ou si le pourcentage est calculé à l'envers ($340 \div 100$).
 
 4\. Réponse modèle : « Oui. La Terre reçoit $340$ W par m², mais n'en renvoie que $339$ W vers l'espace : il reste $1$ W par m² qui s'accumule, donc la Terre se réchauffe. Les gaz à effet de serre absorbent une partie des infrarouges émis par le sol et en renvoient vers lui. Les activités humaines ont ajouté de ces gaz : moins d'infrarouges partent vers l'espace. »
 

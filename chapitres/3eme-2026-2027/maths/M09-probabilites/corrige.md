@@ -67,9 +67,11 @@ a)
 
 ## Exercice 4 : Quel sac choisir ? — comme au brevet ⭐
 1. Sac A : $P(\text{rouge}) = \dfrac{3}{5} = 0{,}6$. Sac B : $P(\text{rouge}) = \dfrac{7}{12} \approx 0{,}58$. Comme $0{,}6 > 0{,}58$, Zoé a plus de chances de gagner avec le **sac A**.
+
+   Attendu (1) : les deux probabilités, $\frac{3}{5}$ et $\frac{7}{12}$ (sur le nombre total de jetons de chaque sac), et leur comparaison, en décimal ($0{,}6 > 0{,}58$) ou au même dénominateur ($\frac{36}{60} > \frac{35}{60}$). Faux : comparer les seuls nombres de jetons rouges (7 contre 3), ou diviser par un mauvais total.
 2. **1 jeton** suffit. Avec 1 jeton rouge en plus, le sac B contient 8 rouges sur 13 jetons : $\dfrac{8}{13} \approx 0{,}62$, plus que $0{,}6$.
 
-Ce que la réponse doit contenir : les deux probabilités calculées et comparées ; pour la question 2, le nouveau calcul $\dfrac{8}{13}$ (le nombre total de jetons passe aussi à 13).
+   Attendu (2) : la nouvelle probabilité avec un jeton rouge en plus, $\frac{8}{13} \approx 0{,}62$, comparée à $0{,}6$. Ce seul calcul suffit, la question 1 montrant que sans ajout le sac B est moins bon. Faux : garder 12 jetons au total ($\frac{8}{12}$).
 
 ::: piege Erreurs fréquentes à surveiller
 - Ex. 3 : confondre la fréquence (ce qu'on a observé, 0,65) et la probabilité (ce qui est prévu, 0,5).

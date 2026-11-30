@@ -23,7 +23,7 @@ a) **A** : relever, c'est recopier une valeur, sans calcul · b) **C** : compare
 - $144$ s $= 144 \div 3\,600 =$ **0,04 h**.
 - $v = \dfrac{d}{t} = \dfrac{1{,}2}{0{,}04} =$ **30 km/h**.
 
-Le cadre doit contenir les deux conversions de la durée, la formule $v = \dfrac{d}{t}$ et le calcul avec $d$ en km et $t$ en h. Autre chemin juste : $v = \dfrac{1\,200}{144} \approx 8{,}33$ m/s, puis $8{,}33 \times 3{,}6 \approx 30$ km/h.
+Attendu : la conversion de $2$ min $24$ s en secondes ($2 \times 60 + 24$), puis en heures (division par $3\,600$), et $v = \frac{d}{t}$ avec $d$ en km et $t$ en h ($1{,}2 \div 0{,}04$). D'autres chemins valables sont justes : la vitesse en m/s, $1\,200 \div 144 \approx 8{,}33$, multipliée par $3{,}6$, ou « $1{,}2 \div 144 \times 3\,600$ ». La zone est fausse si $2$ min $24$ s devient $2{,}24$ min ou $224$ s, ou si des km sont divisés par des secondes sans conversion.
 
 Réponse modèle : « Je sais qu'une trottinette électrique ne doit pas dépasser $25$ km/h. Or celle-ci roule à $30$ km/h. Donc elle n'est pas conforme. »
 
@@ -55,7 +55,7 @@ Attendu : la **règle** (entre 24 et 28 °C) ; la **donnée** (22 °C) comparée
 - Masse du sable : $m = \rho \times V = 1\,600 \times 2 =$ **3 200 kg**.
 - Masse du camion vide : $1{,}8$ t $= 1\,800$ kg. Masse totale : $1\,800 + 3\,200 = 5\,000$ kg $=$ **5 t**.
 
-Le cadre doit contenir la formule $m = \rho \times V$, le calcul $1\,600 \times 2$, la conversion des tonnes en kg (ou l'inverse) et l'addition.
+Attendu : la masse du sable par $m = \rho \times V$ ($1\,600 \times 2$, en kg), puis l'addition de la masse du camion vide et de celle du sable, dans la même unité ($1{,}8$ t $= 1\,800$ kg, ou $3\,200$ kg $= 3{,}2$ t). La formule a son propre champ, et les étapes peuvent être regroupées : « $1{,}8 + 3{,}2$ » est juste. La zone est fausse si des tonnes et des kilogrammes sont additionnés sans conversion ($1{,}8 + 3\,200$), si la masse du camion vide est oubliée, ou si le volume est divisé par la masse volumique.
 
 Réponse modèle : « Je sais que le pont est interdit aux véhicules de plus de $3{,}5$ t. Or le camion chargé a une masse de $5$ t, plus que $3{,}5$ t. Donc il ne peut pas passer sur le pont. »
 

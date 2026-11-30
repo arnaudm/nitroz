@@ -28,9 +28,9 @@ titre: Actions mécaniques et forces
 2. $P = m \times g = 2{,}5 \times 9{,}8 =$ **24,5 N**.
 3. 1 cm représente 5 N, donc $24{,}5 \div 5 =$ **4,9 cm**.
 4. Réponse modèle : *La lampe est immobile, donc les deux forces qui s'exercent sur elle se compensent. La force du fil a la même direction que le poids (verticale), le sens opposé (vers le haut) et la même valeur : 24,5 N.*
-   Attendu : **verticale**, **vers le haut**, **24,5 N** ; la justification : la lampe est **immobile**, les forces **se compensent**.
+   Attendu : **verticale**, **vers le haut**, de **même valeur** que le poids ; la justification : la lampe est **immobile**, les forces **se compensent**.
 
-Le cadre doit contenir : les deux actions et leur type (question 1), la formule $P = m \times g$ et le calcul (question 2), la division $24{,}5 \div 5$ (question 3), les trois caractéristiques de la force du fil avec la justification (question 4).
+Attendu : la zone est juste si elle donne les deux actions avec leur type (question 1), un calcul exact du poids par $P = m \times g$ avec la masse en kg (question 2), la longueur de la flèche obtenue en **divisant** le poids par $5$ N (question 3), puis la direction et le sens de la force du fil, justifiés par l'immobilité de la lampe (question 4). Les calculs peuvent être écrits sans la formule et regroupés : « $2{,}5 \times 9{,}8 \div 5$ » pour la flèche est juste ; de courtes phrases suffisent pour les questions 1 et 4. La zone est fausse si le poids est multiplié par $5$ au lieu d'être divisé, si la force du fil est dirigée vers le bas, ou si une des deux actions manque.
 
 ::: piege Erreurs fréquentes à surveiller
 - Oublier l'action de la Terre : elle agit sur tous les objets, même sans les toucher.
@@ -67,9 +67,9 @@ Dans le diagramme objet-interaction du trombone, on tracerait donc 1 trait plein
    Attendu : les **mains** (**contact**) et la **Terre** (**à distance**).
 2. $P = m \times g = 120 \times 9{,}8 =$ **1 176 N**.
 3. Réponse modèle : *La barre est immobile, donc les forces qui s'exercent sur elle se compensent. La force des mains est verticale, vers le haut, et vaut 1 176 N, comme le poids.*
-   Attendu : **verticale**, **vers le haut**, **1 176 N** ; la justification : la barre est **immobile**, les forces **se compensent**.
+   Attendu : **verticale**, **vers le haut**, de **même valeur** que le poids ; la justification : la barre est **immobile**, les forces **se compensent**.
 
-Le cadre doit contenir : les deux actions et leur type (question 1), la formule et le calcul $120 \times 9{,}8$ (question 2), les trois caractéristiques de la force des mains avec la justification (question 3).
+Attendu : la zone est juste si elle donne les deux actions avec leur type (question 1), un calcul exact du poids par $P = m \times g$ avec $m = 120$ kg (question 2), puis la direction et le sens de la force des mains, justifiés par l'immobilité de la barre (question 3). Le calcul peut être écrit sans la formule : « $120 \times 9{,}8$ » est juste ; de courtes phrases suffisent pour les questions 1 et 3. La zone est fausse si le poids est confondu avec la masse (« le poids vaut 120 kg »), si la force des mains est dirigée vers le bas, ou si une des deux actions manque.
 
 ::: piege Erreurs fréquentes à surveiller
 - Écrire « le poids vaut 120 kg » : 120 kg est la masse ; le poids, en newtons, vaut 1 176 N.

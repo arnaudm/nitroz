@@ -29,7 +29,9 @@ $3 \times (-2) - 4 = -10$ ; $\;3 \times 0 - 4 = -4$ ; $\;3 \times 1{,}5 - 4 = 0{
 
 ## Exercice 4 : Les bracelets d'Ali
 1. `=6*A2-15` (ou `=A2*6-15`) : le nombre de bracelets est en A2, chacun rapporte 6 €, et on enlève les 15 € du stand. *Vérification :* $6 \times 5 - 15 = 15$, comme en B3.
-2. **20 bracelets**. Il faut $6x - 15 \geq 100$, soit $6x \geq 115$, soit $x \geq 115 \div 6 \approx 19{,}2$. Avec 19 bracelets : $6 \times 19 - 15 = 99$ €, pas assez. Avec 20 : $6 \times 20 - 15 = 105$ €.
+2. **20 bracelets**. Pour avoir 100 € de bénéfice, il faut gagner $100 + 15 = 115$ €, soit $115 \div 6 \approx 19{,}2$ bracelets : 19 ne suffisent pas, il en faut 20. Vérification : avec 19 bracelets, $6 \times 19 - 15 = 99$ €, pas assez ; avec 20, $6 \times 20 - 15 = 105$ €.
+
+   Attendu (2) : montrer que 20 bracelets suffisent et que 19 ne suffisent pas, par des essais ($6 \times 19 - 15 = 99$ et $6 \times 20 - 15 = 105$), ou par $(100 + 15) \div 6 \approx 19{,}2$ suivi de l'entier au-dessus. Prolonger le tableau est juste aussi. Faux : oublier les 15 € du stand ($100 \div 6 \approx 16{,}7$), ou arrondir 19,2 à 19.
 
 ::: piege Erreurs fréquentes à surveiller
 - Oublier le **=** au début de la formule.
@@ -64,6 +66,8 @@ $3 \times (-2) - 4 = -10$ ; $\;3 \times 0 - 4 = -4$ ; $\;3 \times 1{,}5 - 4 = 0{
 1. `=(B1+3)*2-6`. On accepte aussi `=2*(B1+3)-6`. Les parenthèses sont indispensables : on ajoute 3 **avant** de multiplier. (`=2*B1` donne les mêmes nombres, mais ne suit pas les étapes du programme.)
 2. $14$ : $7 + 3 = 10$, puis $10 \times 2 = 20$, puis $20 - 6 = 14$.
 3. Avec $x$ : $(x + 3) \times 2 - 6 = 2x + 6 - 6 = 2x$. Le résultat est $2x$, le double du nombre choisi, quel que soit $x$.
+
+   Attendu (3) : le programme écrit avec $x$ et des parenthèses, $(x + 3) \times 2 - 6$, puis développé et réduit : $2x + 6 - 6$. Les étapes peuvent être regroupées, et la phrase finale n'a pas à être mot pour mot. Faux : oublier les parenthèses ($x + 3 \times 2 - 6 = x$), ou une preuve par des exemples seulement.
 
 ::: piege Erreurs fréquentes à surveiller
 - Ex. 1c et 4.1 : oublier les parenthèses. Le tableur respecte les priorités : `*` et `/` passent avant `+` et `-`.

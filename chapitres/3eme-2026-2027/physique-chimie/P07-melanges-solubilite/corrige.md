@@ -28,7 +28,7 @@ titre: Mélanges et solubilité
 3. Réponse modèle : *L'air n'est pas surtout fait de dioxygène : dans la chambre, il y a 23,4 m³ de diazote pour seulement 6,3 m³ de dioxygène. Le gaz le plus abondant est le diazote (78 %). Le dioxygène ne représente qu'environ un cinquième de l'air (21 %).*
    Attendu : la **comparaison** des deux volumes (23,4 m³ contre 6,3 m³) ; le **diazote** est le gaz le plus abondant ; le dioxygène ne fait que 21 %.
 
-Le cadre doit contenir : le calcul du volume $4 \times 3 \times 2{,}5 = 30$ m³ (question 1), les deux calculs avec 0,21 et 0,78 (question 2), la comparaison et la conclusion (question 3).
+Attendu : question 1, le produit des trois dimensions, $4 \times 3 \times 2{,}5$, dans n'importe quel ordre ; question 2, le volume d'air multiplié par le pourcentage de chaque gaz : $30 \times 0{,}21$ et $30 \times 0{,}78$, ou $30 \times 21 \div 100$ et $30 \times 78 \div 100$, une ligne par gaz suffit, sans formule en lettres ; question 3, voir son Attendu ci-dessus (la consigne demande de s'appuyer sur les calculs). Sont faux : multiplier par 21 ou 78 au lieu de $0{,}21$ ou $0{,}78$, additionner les dimensions, et échanger les deux gaz.
 
 ::: piege Erreurs fréquentes à surveiller
 - Multiplier par 21 au lieu de 0,21 : 21 %, c'est $\dfrac{21}{100}$.
@@ -61,9 +61,9 @@ Le cadre doit contenir : le calcul du volume $4 \times 3 \times 2{,}5 = 30$ m³ 
 1. À 20 °C, la solubilité est de 2 040 g/L. Dans 0,5 L : $2\,040 \times 0{,}5 =$ **1 020 g** au plus.
 2. 1,2 kg $= 1\,200$ g, et $1\,200 > 1\,020$ : **non**, tout ne se dissout pas. Il reste $1\,200 - 1\,020 =$ **180 g** au fond.
 3. À 60 °C : $2\,870 \times 0{,}5 =$ **1 435 g** au plus. Réponse modèle : *À 60 °C, on peut dissoudre jusqu'à 1 435 g de sucre dans 0,5 L d'eau. Comme 1 200 g est moins que 1 435 g, tout le sucre se dissout.*
-   Attendu : le calcul $2\,870 \times 0{,}5 = 1\,435$ g ; la **comparaison** avec 1 200 g ; la conclusion : **tout le sucre se dissout**.
+   Attendu : le calcul $2\,870 \times 0{,}5$ (ou $2\,870 \div 2$) ; la **comparaison** avec 1 200 g ; la conclusion : **tout le sucre se dissout**.
 
-Le cadre doit contenir : la lecture de la solubilité à 20 °C et à 60 °C dans le tableau, les calculs avec 0,5 L, la conversion 1,2 kg $= 1\,200$ g, les comparaisons et une phrase de conclusion pour les questions 2 et 3.
+Attendu : question 1, la solubilité à 20 °C lue dans le tableau, multipliée par $0{,}5$ : « $2\,040 \times 0{,}5$ » ou « $2\,040 \div 2$ » ; question 2, la conversion 1,2 kg $= 1\,200$ g, la comparaison avec la masse maximale et la réponse (non), puis $1\,200 - 1\,020$ ; question 3, voir son Attendu ci-dessus. Les étapes peuvent être regroupées : « $1\,200 - 2\,040 \times 0{,}5$ » est juste. Sont faux : comparer 1,2 à $1\,020$ sans convertir les kg en g, multiplier par 2 au lieu de diviser, et lire la solubilité dans la mauvaise colonne.
 
 ::: piege Erreurs fréquentes à surveiller
 - Oublier de convertir 1,2 kg en 1 200 g avant de comparer.

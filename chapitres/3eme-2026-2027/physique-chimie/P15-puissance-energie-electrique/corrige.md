@@ -13,7 +13,7 @@ La formule : $P = U \times I$.
 - a) $P = 4{,}5 \times 0{,}3 =$ **1,35 W**.
 - b) $P = 230 \times 10 =$ **2 300 W**, soit $2{,}3$ kW.
 
-Le cadre doit contenir la formule, puis chaque calcul avec ses valeurs.
+Attendu : des calculs exacts de $P = U \times I$ : $4{,}5 \times 0{,}3$, puis $230 \times 10$. La formule est déjà dans son champ : « $4{,}5 \times 0{,}3$ » seul est juste. La zone est fausse si une division remplace la multiplication.
 
 ## Exercice 3 : Calculer une énergie
 La formule : $E = P \times t$.
@@ -22,7 +22,7 @@ La formule : $E = P \times t$.
 - b) $E = 10 \times 60 =$ **600 J** (W × s donne des joules).
 - c) $E = 10 \times 5 = 50$ Wh, soit $50 \div 1\,000 =$ **0,05 kWh**. Autre chemin : $P = 0{,}01$ kW, donc $E = 0{,}01 \times 5 = 0{,}05$ kWh.
 
-Le cadre doit contenir les trois calculs, avec les unités qui vont ensemble (kW et h, ou W et s).
+Attendu : des calculs exacts de $E = P \times t$ avec des unités qui vont ensemble : kW et h donnent des kWh ($2 \times 0{,}1$), W et s donnent des J ($10 \times 60$) ; pour c), W et h donnent des Wh, à diviser par $1\,000$ (ou $10$ W convertis d'abord en $0{,}01$ kW). Les étapes peuvent être regroupées, sans la formule écrite : « $10 \times 5 \div 1\,000$ » est juste. La zone est fausse si, en c), les $50$ Wh sont pris pour des kWh, ou si une division remplace la multiplication.
 
 ## Exercice 4 : Halogène ou LED ?
 1. Durée en un an : $t = 4 \times 365 = 1\,460$ h.
@@ -30,7 +30,7 @@ Le cadre doit contenir les trois calculs, avec les unités qui vont ensemble (kW
    - LED : $P = 5$ W $= 0{,}005$ kW ; $E = 0{,}005 \times 1\,460 =$ **7,3 kWh**.
 2. Énergie économisée : $58{,}4 - 7{,}3 = 51{,}1$ kWh ; économie : $51{,}1 \times 0{,}20 =$ **10,22 €** par an.
 
-Le cadre doit contenir : le calcul de la durée ($4 \times 365$), la conversion des W en kW, les deux calculs $E = P \times t$, la différence et la multiplication par le prix.
+Attendu : la durée en un an, $4 \times 365$ heures ; l'énergie de chaque lampe par $E = P \times t$ avec $P$ en kW ($0{,}04$ et $0{,}005$ kW), ou en W puis une division par $1\,000$ ; et l'économie, la différence des énergies multipliée par $0{,}20$ €. D'autres chemins valables sont justes : la différence des puissances d'abord, « $0{,}035 \times 1\,460 \times 0{,}20$ », ou le coût de chaque lampe puis leur différence, « $11{,}68 - 1{,}46$ ». La zone est fausse si des W multipliés par des h sont pris pour des kWh (« $40 \times 1\,460 = 58\,400$ kWh »), ou si le prix est multiplié par une puissance au lieu d'une énergie.
 
 3\. Réponse modèle : « Oui. La lampe LED fait économiser $10{,}22$ € par an, alors qu'elle coûte seulement $6$ € de plus. Elle est donc remboursée en moins d'un an, et consomme moins d'énergie. »
 
@@ -53,7 +53,7 @@ La formule : $I = \dfrac{P}{U}$ (elle vient de $P = U \times I$).
 - a) $I = \dfrac{2\,300}{230} =$ **10 A**.
 - b) $E = P \times t$ donc $t = \dfrac{E}{P} = \dfrac{6}{1{,}5} =$ **4 h** (kWh divisés par kW donnent des heures).
 
-Le cadre doit contenir les deux formules utilisées et les deux calculs.
+Attendu : $I = \frac{P}{U}$ avec $U = 230$ V, la tension du secteur ($2\,300 \div 230$), puis $t = \frac{E}{P}$ avec des kWh et des kW ($6 \div 1{,}5$, ou $6\,000 \div 1\,500$ en Wh et en W). Le calcul seul suffit : « $6 \div 1{,}5$ » est juste, sans la formule écrite. La zone est fausse si une division est faite à l'envers ($230 \div 2\,300$, $1{,}5 \div 6$), ou si l'énergie et la puissance sont multipliées ($6 \times 1{,}5$).
 
 ## Exercice 3 : L'étiquette énergie
 - a) Réfrigérateur 1 (classe B) : $110 \times 0{,}20 =$ **22 €** par an.
@@ -66,7 +66,7 @@ L'étiquette donne une **énergie** par an, en kWh : on la multiplie directement
 1. Les puissances s'additionnent : $P = 2\,000 + 2\,200 + 800 =$ **5 000 W**.
 2. $P = U \times I$ donc $I = \dfrac{P}{U} = \dfrac{5\,000}{230} = 21{,}73\ldots \approx$ **21,7 A**.
 
-Le cadre doit contenir l'addition des puissances, la formule $I = \dfrac{P}{U}$, le calcul avec $U = 230$ V et le résultat arrondi au dixième.
+Attendu : la somme des puissances des trois appareils, puis $I = \frac{P}{U}$ avec cette puissance totale et $U = 230$ V. Les étapes peuvent être regroupées : « $(2\,000 + 2\,200 + 800) \div 230$ » est juste ; calculer l'intensité de chaque appareil, puis les additionner, l'est aussi. La zone est fausse si la division est faite à l'envers ($230 \div 5\,000$), ou si un appareil est oublié.
 
 3\. Réponse modèle : « Non. L'intensité dans la multiprise serait de $21{,}7$ A, plus que les $16$ A maximum. Les fils chaufferaient trop, avec un risque d'incendie. Il faut brancher un des appareils sur une autre prise murale. »
 

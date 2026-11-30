@@ -54,6 +54,8 @@ a) $\sqrt{10} \approx 3{,}2$ ($3{,}162…$) · b) $\sqrt{50} \approx 7{,}1$ ($7{
 
 Si tu as trouvé $4 \times 6{,}3 = 25{,}2$ m, tu as arrondi trop tôt : on garde la valeur exacte et on arrondit **à la fin**.
 
+Attendu (question 3) : le périmètre d'un carré, $4 \times$ côté, calculé avec la valeur exacte : $4 \times \sqrt{40} \approx 25{,}298$. Écrire directement « $4\sqrt{40} \approx 25{,}3$ » est juste, comme $8\sqrt{10}$. Faux : multiplier l'arrondi ($4 \times 6{,}3 = 25{,}2$), ou confondre avec l'aire ($4 \times 40$, ou $40 \div 4$).
+
 ::: piege Erreurs fréquentes à surveiller
 - $x^2 = 49$ : oublier la solution négative $x = -7$.
 - $x^2 = -4$ : chercher une solution, alors qu'un carré n'est jamais négatif.

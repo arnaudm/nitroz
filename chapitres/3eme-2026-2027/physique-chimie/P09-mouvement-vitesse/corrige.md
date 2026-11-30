@@ -26,7 +26,7 @@ titre: Mouvement et vitesse
 3. Réponse modèle : *Non. Pendant son temps de réaction, le conducteur qui regarde son téléphone parcourt 50 m sans freiner. Or l'obstacle est à 40 m, et 50 m > 40 m : il arrive sur l'obstacle avant même d'avoir commencé à freiner.*
    Attendu : la **comparaison** de 50 m avec 40 m ; la conclusion qu'il **atteint l'obstacle avant de freiner**.
 
-Le cadre doit contenir : la conversion $90 \div 3{,}6 = 25$ m/s (question 1), la formule $d = v \times t$ et les deux calculs (question 2), la comparaison avec 40 m (question 3).
+Attendu : question 1, la conversion des km/h en m/s, « $90 \div 3{,}6$ » ou « $90\,000$ m $\div 3\,600$ s » ; question 2, la vitesse en m/s multipliée par chaque temps de réaction, $25 \times 1$ et $25 \times 2$. La formule $d = v \times t$ n'est pas exigée : « $25 \times 2 = 50$ » est juste ; question 3, voir son Attendu ci-dessus. Sont faux : multiplier par $3{,}6$ au lieu de diviser, et multiplier des km/h par des secondes ($90 \times 2$).
 
 ::: piege Erreurs fréquentes à surveiller
 - Calculer avec 1,30 h au lieu de 1,5 h pour 1 h 30 min.
@@ -54,7 +54,7 @@ Le cadre doit contenir : la conversion $90 \div 3{,}6 = 25$ m/s (question 1), la
 2. $v = \dfrac{d}{t} = \dfrac{48}{8} =$ **6 m/s**. En km/h : $6 \times 3{,}6 =$ **21,6 km/h**.
 3. Réponse modèle : *Après 8 s, la skieuse parcourt 8 m, puis 4 m toutes les 2 s : les distances diminuent. Son mouvement est ralenti : elle freine.*
 
-Le cadre doit contenir : les **distances égales** (12 m toutes les 2 s) pour justifier « uniforme » (question 1), le calcul $48 \div 8 = 6$ m/s puis $6 \times 3{,}6 = 21{,}6$ km/h (question 2), les distances qui **diminuent** (8 m, puis 4 m) et le mot **ralenti** (question 3).
+Attendu : question 1, le type de mouvement (rectiligne uniforme) et sa justification : des distances égales (12 m) pendant des durées égales (2 s), sur une trajectoire droite ; question 2, une distance divisée par sa durée entre 0 et 8 s : « $48 \div 8$ », « $12 \div 2$ » ou « $24 \div 4$ » sont justes, sans formule en lettres, puis la conversion en km/h, $\times 3{,}6$ ; question 3, les distances qui diminuent (8 m, puis 4 m toutes les 2 s) et le mot ralenti (ou « elle freine »). Sont faux : $60 \div 12$ (la descente entière, qui n'est pas uniforme), la formule inversée ($8 \div 48$), et une division par $3{,}6$ pour passer en km/h.
 
 ::: piege Erreurs fréquentes à surveiller
 - Diviser 27 par 18 et écrire « 1 h 5 min » : 1,5 h, c'est 1 h 30 min.

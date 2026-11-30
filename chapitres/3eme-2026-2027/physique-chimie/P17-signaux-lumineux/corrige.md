@@ -25,7 +25,7 @@ La formule : $d = c \times t$ (ou $d = v \times t$, avec $v = c$).
 1. $1$ km $= 10^3$ m, donc $2{,}04 \times 10^8$ km $= 2{,}04 \times 10^8 \times 10^3$ m $=$ **2,04 × 10¹¹ m**.
 2. $t = \dfrac{d}{c} = \dfrac{2{,}04 \times 10^{11}}{3 \times 10^8} = 0{,}68 \times 10^3 =$ **680 s**. Et $680 = 11 \times 60 + 20$ : **11 min 20 s**.
 
-Le cadre doit contenir la formule $t = \dfrac{d}{c}$, le calcul avec la distance en mètres, puis la conversion des secondes en minutes ($680 \div 60$, il reste $20$ s).
+Attendu : $t = \frac{d}{c}$ avec des unités qui vont ensemble (la distance en m et $c = 3 \times 10^8$ m/s, ou la distance en km et $c = 3 \times 10^5$ km/s), puis la conversion des secondes en minutes et secondes : la division par $60$, et le reste en secondes. Les étapes peuvent être regroupées : « $2{,}04 \times 10^{11} \div (3 \times 10^8)$ » à la calculatrice, puis « $11 \times 60 = 660$, reste $20$ » est juste. La zone est fausse si la distance reste en km avec $c$ en m/s, si la distance est multipliée par $c$, ou si les secondes sont converties comme un nombre décimal (« $6{,}8$ min »).
 
 3\. Réponse modèle : « Non. Un signal met environ $11$ minutes pour aller de Mars à la Terre, et autant dans l'autre sens. L'atterrissage ne dure que $7$ minutes : quand les ingénieurs recevaient le premier signal de l'atterrissage, le robot était déjà posé. Il devait atterrir tout seul. »
 
@@ -58,7 +58,7 @@ Attendu : **non** ; le signal met **11 min 20 s**, plus que les **7 min** de l'a
 1. $d = c \times t = 3 \times 10^8 \times 2{,}56 =$ **7,68 × 10⁸ m** : c'est l'aller et le retour.
 2. Distance Terre-Lune : $7{,}68 \times 10^8 \div 2 =$ **3,84 × 10⁸ m**, soit $384\,000$ km.
 
-Le cadre doit contenir la formule $d = c \times t$, le calcul avec $2{,}56$ s, puis la division par $2$, avec l'unité.
+Attendu : $d = c \times t$ avec $t = 2{,}56$ s, puis la division par $2$, car la lumière fait l'aller et le retour. Les étapes peuvent être regroupées, sans la formule écrite : « $3 \times 10^8 \times 2{,}56 \div 2$ » ou « $3 \times 10^8 \times 1{,}28$ » est juste. La zone est fausse si la distance de l'aller-retour n'est pas divisée par $2$, ou si $c$ est divisée par la durée.
 
 3\. Réponse modèle : « La lumière fait l'aller jusqu'à la Lune et le retour : la distance calculée est le double de la distance Terre-Lune, donc on divise par 2. On utilise un laser parce que son faisceau, très fin, va en ligne droite jusqu'aux réflecteurs : il peut viser précisément ces petits réflecteurs, très loin. »
 

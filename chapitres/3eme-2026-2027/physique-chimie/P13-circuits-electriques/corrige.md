@@ -25,7 +25,7 @@ L'ampèremètre ④ est branché **en série** : il est dans la boucle, le coura
 1. **12 V** : les lampes sont en dérivation sur la batterie, donc chacune a la même tension que la batterie (loi d'unicité des tensions).
 2. Les intensités des branches s'additionnent dans la branche principale : $I = 0{,}4 + 0{,}4 + 0{,}2 =$ **1 A**.
 
-Le cadre doit contenir la loi (en dérivation, les intensités s'additionnent), l'addition des trois intensités et le résultat avec son unité.
+Attendu : l'addition des intensités des trois lampes, $0{,}4 + 0{,}4 + 0{,}2$, car en dérivation l'intensité de la branche principale est la somme des intensités des branches. Le calcul seul suffit, sans la loi écrite, et il peut être regroupé : « $2 \times 0{,}4 + 0{,}2$ » est juste. La zone est fausse si elle applique la loi des circuits en série (une même intensité partout, $0{,}4$ A), ou si l'addition oublie une lampe (un seul feu de position).
 
 3\. Réponse modèle : « Oui. Les lampes sont branchées en dérivation : chacune est sur sa propre boucle avec la batterie. Si un feu grille, sa branche est coupée, mais les autres boucles restent fermées, donc les deux autres lampes restent allumées. »
 
@@ -59,7 +59,7 @@ Attendu : **oui** ; les lampes sont **en dérivation** ; chaque lampe a **sa pro
 ## Exercice 4 : La guirlande
 1. En série, les tensions s'additionnent : les $8$ lampes se partagent les $24$ V. Comme elles sont identiques, $U = 24 \div 8 =$ **3 V**.
 
-Le cadre doit contenir la loi d'additivité des tensions, le partage en $8$ tensions égales et le calcul $24 \div 8$, avec l'unité.
+Attendu : la division $24 \div 8$, car en série les tensions des lampes s'additionnent pour donner les $24$ V de l'adaptateur, et les $8$ lampes identiques ont la même tension. Le calcul seul suffit, sans la loi écrite ; « $8 \times U = 24$ » est juste aussi. La zone est fausse si elle applique la loi des circuits en dérivation (chaque lampe à $24$ V), ou si c'est l'intensité qui est divisée par $8$ ($0{,}15 \div 8$).
 
 2. **0,15 A** : en série, l'intensité est la même partout, de la première à la dernière lampe.
 

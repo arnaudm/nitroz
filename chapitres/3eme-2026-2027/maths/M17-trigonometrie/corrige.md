@@ -21,7 +21,8 @@ Le triangle $EFG$ est rectangle en $F$, donc l'hypoténuse est $EG$.
 
 ## Exercice 3 : La rampe de skate
 1. Le triangle formé par la rampe, le sol et la hauteur est rectangle. La rampe (3 m) est l'hypoténuse, la hauteur (1,2 m) est le côté opposé à l'angle cherché : j'utilise le **sinus**.
-Je note $x$ l'angle cherché : $\sin x = \dfrac{1{,}2}{3} = 0{,}4$, donc $x = \sin^{-1}(0{,}4) \approx 24°$ ($23{,}6$…).
+Je note $x$ l'angle cherché : $\sin x = \dfrac{1{,}2}{3} = 0{,}4$, donc $x = \sin^{-1}(0{,}4) \approx 24°$ ($23{,}6$…).\
+   Attendu : les éléments indispensables : le **sinus**, puisque 3 m est l'hypoténuse et 1,2 m le côté opposé ; l'égalité $\sin x = \frac{1{,}2}{3}$ ; la touche $\sin^{-1}$ (ou arcsin, Asn). Le triangle rectangle et ses côtés peuvent être désignés comme l'élève veut, sans lettres, et la phrase n'est pas exigée mot pour mot : « sin x = 1,2/3 = 0,4 donc x = arcsin(0,4) » est juste. Fausse : prendre cos ou tan ($\tan^{-1}(0{,}4) \approx 21{,}8°$), écrire $\frac{3}{1{,}2}$, ou un résultat en radians ($0{,}41$).
 2. **Oui**, la rampe convient : l'angle mesure environ $24°$, et $24° < 25°$. La réponse doit dire « oui » et comparer l'angle trouvé à 25°.
 
 ::: piege Erreurs fréquentes à surveiller
@@ -49,7 +50,8 @@ Je note $x$ l'angle cherché : $\sin x = \dfrac{1{,}2}{3} = 0{,}4$, donc $x = \s
 
 ## Exercice 4 : La hauteur de l'immeuble
 1. Le triangle $IHS$ est rectangle en $H$. $IH = 20$ m est adjacent à l'angle de 35°, $HS$ est opposé : j'utilise la **tangente**.
-$\tan 35° = \dfrac{HS}{20}$, donc $HS = 20 \times \tan 35° \approx 14{,}0$ m.
+$\tan 35° = \dfrac{HS}{20}$, donc $HS = 20 \times \tan 35° \approx 14{,}0$ m.\
+   Attendu : les éléments indispensables : le triangle $IHS$ rectangle en $H$, la **tangente**, puisque $IH$ est adjacent à l'angle de 35° et $HS$ opposé, l'égalité $\tan 35° = \frac{HS}{20}$, et le calcul $20 \times \tan 35°$. La phrase n'est pas exigée mot pour mot, et les étapes peuvent être regroupées : « $HS = 20 \times \tan 35°$ » est juste. Fausse : prendre cos ou sin, diviser au lieu de multiplier ($20 \div \tan 35° \approx 28{,}6$), la calculatrice en radians, ou ajouter déjà les 1,5 m : $HS$ s'arrête au niveau des yeux.
 2. On ajoute la hauteur des yeux : $14{,}0 + 1{,}5 = 15{,}5$ m, arrondi au dixième. L'immeuble mesure environ **15,5 m**.
 
 ::: piege Erreurs fréquentes à surveiller

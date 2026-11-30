@@ -33,6 +33,8 @@ a) Un cookie coûte $2{,}40 \div 3 = 0{,}80$ €.
 2. **36 €** : $45 \times 0{,}8 = 36$.
 3. Dans l'autre boutique : $40 \times 0{,}85 = 34$ €. Comme $34 < 36$, le sweat est **moins cher dans l'autre boutique**.
 
+   Attendu (3) : le prix soldé dans l'autre boutique, $40 \times 0{,}85$ (ou 15 % de 40 € $= 6$ €, puis $40 - 6$), et la comparaison avec les 36 € de la question 2. Les étapes peuvent être regroupées. Faux : retirer 15 € au lieu de 15 % ($40 - 15 = 25$), ou multiplier par $0{,}15$ ou $1{,}15$.
+
 ::: piege Erreurs fréquentes à surveiller
 - Ex. 1d : croire que c'est proportionnel parce que « plus de km, c'est plus cher ». Il faut le même coefficient partout.
 - Ex. 2b : faire $12 + 20 = 32$ (« 20 min de plus, donc 20 km de plus »). Il faut le produit en croix.
@@ -64,6 +66,8 @@ Hausse : $1 + \dfrac{t}{100}$. Baisse : $1 - \dfrac{t}{100}$. Une hausse de 100 
 2. **495 €** : $550 \times 0{,}9 = 495$.
 3. **Non**, Yanis n'a pas raison : le vélo coûte 495 €, pas 500 €. La baisse de 10 % porte sur 550 € : elle retire 55 €, plus que les 50 € ajoutés en janvier.
 4. **Baisse de 1 %** : $495 \div 500 = 0{,}99 = 1 - 0{,}01$. On peut aussi multiplier les coefficients : $1{,}1 \times 0{,}9 = 0{,}99$.
+
+   Attendu (4) : une comparaison au prix de départ, 500 € : $495 \div 500 = 0{,}99$, ou $1{,}1 \times 0{,}9 = 0{,}99$, ou une baisse de 5 € sur 500 € ($5 \div 500 \times 100$). Toutes ces méthodes sont justes, et les étapes peuvent être regroupées. Faux : $+10 - 10 = 0$ %, ou comparer à 550 € au lieu de 500 €.
 5. **165 €** : $1 + 3 + 5 = 9$ parts, une part $= 495 \div 9 = 55$ €. La grand-mère paie 3 parts : $3 \times 55 = 165$ €. (Yanis paie 55 €, ses parents 275 € ; vérification : $55 + 165 + 275 = 495$.)
 
 ::: piege Erreurs fréquentes à surveiller

@@ -22,7 +22,8 @@ titre: Aires et volumes, agrandissement et réduction
 
 ## Exercice 4 : La piscine
 1. Le rayon est la moitié du diamètre : $r = 1{,}5$ m. La hauteur d'eau est $h = 60$ cm $= 0{,}6$ m (même unité que le rayon).
-$V = \pi \times 1{,}5^2 \times 0{,}6 = 1{,}35\pi \approx 4{,}24$ m³.
+$V = \pi \times 1{,}5^2 \times 0{,}6 = 1{,}35\pi \approx 4{,}24$ m³.\
+   Attendu : la formule du cylindre $\pi \times r^2 \times h$ avec le **rayon** 1,5 m et la hauteur **convertie** en 0,6 m. Les étapes peuvent être regroupées : « π × 1,5² × 0,6 » seul est juste, comme « 1,35π ». Calculer en cm ($\pi \times 150^2 \times 60 \approx 4\,241\,150$ cm³) puis convertir en m³ est juste aussi. Fausse : prendre le diamètre pour le rayon ($\pi \times 3^2 \times 0{,}6 \approx 17$), garder 60 sans convertir ($\approx 424$), oublier le carré, ou diviser par 3 comme pour un cône.
 2. **4 241 L** : $1$ m³ $= 1\,000$ L, et $1{,}35\pi \times 1\,000 \approx 4\,241{,}2$, arrondi au litre. On part de la valeur exacte, pas de 4,24 m³ (qui donnerait 4 240 L, un arrondi fait trop tôt).
 
 ::: piege Erreurs fréquentes à surveiller
@@ -50,10 +51,13 @@ $V = \pi \times 1{,}5^2 \times 0{,}6 = 1{,}35\pi \approx 4{,}24$ m³.
 - b) Les volumes sont multipliés par $k^3 = \dfrac{1}{27}$ : $540 \times \dfrac{1}{27} = 20$ cm³.
 
 ## Exercice 4 : Le cornet de glace
-1. $V_{\text{cône}} = \dfrac{\pi \times 3^2 \times 10}{3} = 30\pi \approx 94{,}2$ cm³
-2. Une demi-boule, c'est la moitié d'une boule : $V = \dfrac{1}{2} \times \dfrac{4}{3} \times \pi \times 3^3 = 18\pi \approx 56{,}5$ cm³
+1. $V_{\text{cône}} = \dfrac{\pi \times 3^2 \times 10}{3} = 30\pi \approx 94{,}2$ cm³\
+   Attendu : la formule du cône, $\pi \times r^2 \times h$ **divisé par 3**, avec $r = 3$ et $h = 10$. Une ligne suffit : « π × 9 × 10 / 3 » ou « 30π » est juste, comme $\frac{1}{3} \times \pi \times 3^2 \times 10$. Fausse : oublier de diviser par 3 ($\approx 282{,}7$), ou écrire $3 \times 2$ au lieu de $3^2$.
+2. Une demi-boule, c'est la moitié d'une boule : $V = \dfrac{1}{2} \times \dfrac{4}{3} \times \pi \times 3^3 = 18\pi \approx 56{,}5$ cm³\
+   Attendu : le volume de la boule $\frac{4}{3} \times \pi \times r^3$ avec $r = 3$, **divisé par 2**. Les étapes peuvent être regroupées ou faites dans un autre ordre : « 36π ÷ 2 » ou « 113,1 ÷ 2 » est juste, comme « 18π ». Fausse : oublier de diviser par 2 ($\approx 113{,}1$), ou mettre le rayon au carré au lieu du cube ($\approx 18{,}8$).
 3. Un cornet contient $30\pi + 18\pi = 48\pi \approx 150{,}8$ cm³ de glace (ou $94{,}2 + 56{,}5 = 150{,}7$ cm³).
-Le bac contient 2 L $= 2\,000$ cm³. $2\,000 \div 150{,}8 \approx 13{,}3$ : on peut remplir **13 cornets** complets (le 14e ne serait pas plein).
+Le bac contient 2 L $= 2\,000$ cm³. $2\,000 \div 150{,}8 \approx 13{,}3$ : on peut remplir **13 cornets** complets (le 14e ne serait pas plein).\
+   Attendu : trois éléments exacts, dans n'importe quel ordre : le volume d'un cornet (cône + demi-boule, environ 150,7 ou 150,8 cm³), la conversion 2 L = 2 000 cm³, et la division de 2 000 par ce volume (environ 13,3). Une ligne suffit : « 2000 / (94,2 + 56,5) ≈ 13,3 » est juste. Fausse : diviser 2 par 150,8 sans convertir les litres, diviser par le volume du cône seul ($2\,000 \div 94{,}2 \approx 21$), ou écrire que le quotient vaut 14.
 
 ::: piege Erreurs fréquentes à surveiller
 - Ex. 2 c et ex. 4 : utiliser le diamètre à la place du rayon.
