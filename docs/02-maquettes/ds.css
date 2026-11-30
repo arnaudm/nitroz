@@ -1,4 +1,4 @@
-/* Design system Nitroz, style « Passe de saison » en version sobre : le violet pour agir et avancer, l'or pour ce qu'on gagne ; les fiches restent sur papier clair. Documenté dans ds.html. */
+/* Design system Nitroz, style « Passe de saison » en version sobre : le violet pour agir et avancer, l'or pour ce qu'on gagne ; les fiches restent sur papier clair. Documenté par la page /ds du front. */
 @import url('../../front/src/tokens.css');
 @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap');
 
@@ -128,11 +128,12 @@ main { padding-block: 36px 80px; }
 
 /* Séance */
 .stepper { display: flex; gap: 8px; margin: 0 0 22px; flex-wrap: wrap; }
-.stepper span { display: flex; align-items: center; gap: 8px; padding: 7px 16px 7px 8px; border-radius: var(--r-pill); background: var(--fill-2); color: var(--muted); font-weight: 700; font-size: var(--t-xs); }
-.stepper span i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--fill-2); font-style: normal; }
+.stepper > * { display: flex; align-items: center; min-height: var(--hit); gap: 8px; padding: 7px 16px 7px 8px; border-radius: var(--r-pill); background: var(--fill-2); color: var(--muted); font-weight: 700; font-size: var(--t-xs); }
+.stepper > * i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--fill-2); font-style: normal; }
 .stepper .on { background: var(--ink); color: var(--night); }
 .stepper .on i { background: var(--night); color: var(--ink); }
 .stepper .past { color: var(--ok); }
+.stepper a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .reader { display: grid; grid-template-columns: minmax(0, 52rem) 300px; gap: 26px; align-items: start; }
 .side { position: sticky; top: 94px; display: flex; flex-direction: column; gap: 14px; }
 .side .panel { display: flex; flex-direction: column; gap: 14px; }
@@ -161,6 +162,28 @@ main { padding-block: 36px 80px; }
 .fin p { color: var(--muted); }
 .fin .next { background: var(--fill-1); border-radius: var(--r-m); padding: 14px 18px; margin: 24px 0 28px; }
 .done h2 { font-family: var(--face-head); font-size: var(--t-l); font-weight: 700; margin: 14px 0 8px; }
+
+/* Le renard (US-44) : trois tailles en hauteur, une seule fois en mouvement, jamais en boucle */
+.renard { display: block; flex: none; width: auto; height: 120px; }
+.renard.t { height: 48px; }
+.renard.g { height: 180px; }
+@media (max-width: 639px) {
+  .renard.m { height: 96px; }
+  .renard.g { height: 120px; }
+}
+.renard.entre { animation: renard-entre .4s cubic-bezier(.2, .9, .3, 1) both; }
+.renard.apres-etoile { animation-delay: 1.1s; }
+@keyframes renard-entre { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .renard.entre { animation: none; } }
+/* Toujours à côté du texte qu'il accompagne ; la bulle pointe vers lui, sur le fond des encarts */
+.avec-renard { display: flex; align-items: center; gap: 16px; }
+.avec-renard-txt { min-width: 0; }
+.bulle { position: relative; margin: 0; padding: 10px 14px; border-radius: var(--r-m); background: var(--fill-2); color: var(--ink); font-size: var(--t-s); }
+.bulle::before { content: ""; position: absolute; left: -8px; top: 50%; translate: 0 -50%; border: 8px solid transparent; border-left: 0; border-right-color: var(--fill-2); }
+.correction { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--muted); font-weight: 700; }
+.correction:empty { display: none; }
+.correction .renard { height: 120px; }
+@media (max-width: 639px) { .correction .renard { height: 48px; } }
 
 /* Fiche sur papier clair : mêmes encadrés et couleurs que les PDF */
 .paper { --ink: var(--paper-ink); --muted: var(--paper-muted); --rule: var(--paper-rule); background: var(--paper); color: var(--ink); border-radius: var(--r-l); overflow: hidden; padding-bottom: 30px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }

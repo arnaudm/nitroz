@@ -135,6 +135,24 @@
 .feuille .coche[data-etat="ok"][aria-pressed="true"] { background: var(--paper-ok) !important; }
 .feuille .coche[data-etat="redo"][aria-pressed="true"] { background: var(--paper-redo) !important; }
 .feuille [data-etat="ok"] { pointer-events: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* US-44 : la place du renard sur chaque écran */
+.acc-renard { float: right; margin: 0 0 12px 20px; }
+.titre-renard .h1 { margin-bottom: 0; }
+.titre-renard { margin-bottom: 26px; }
+.titre-renard .bulle { margin-top: 12px; }
+.carte-titre { display: flex; align-items: center; gap: 12px; }
+.card.en-correction .carte-titre .renard { visibility: hidden; }
+.fin .ligne-etoiles { justify-content: center; margin-bottom: 18px; }
+.fin .ligne-etoiles .stars { margin-bottom: 10px; }
+.fin .ligne-etoiles .bulle { text-align: left; }
+.solo .center .renard { align-self: center; }
+@media (max-width: 860px) {
+  body:has(.valider-barre .correction:not(:empty)) main { padding-bottom: 160px; }
+  .valider-barre .correction:not(:empty) { margin-bottom: 10px; }
+}
+.pas-seance { max-width: 560px; margin: 24px auto; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.pas-seance .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 /* US-41 : une question à revoir qui se corrige sur place se voit autrement que par la couleur : un pointillé et un crayon */
 .feuille .modif[data-etat="redo"] { outline: 2px dashed var(--paper-redo); outline-offset: 2px; cursor: text; }
 .feuille .coche.modif[data-etat="redo"] { cursor: pointer; }
@@ -419,6 +437,28 @@ const AVATARS = [['renard', '🦊'], ['chat', '🐱'], ['panda', '🐼'], ['loup
 const SEMAINE = [1, 2, 3, 4, 5, 6, 0];
 const JOUR_NOM = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
 const ORD = ['', '1re', '2e', '3e'];
+// US-44 : le renard, une image décorative par pose (largeur et hauteur du SVG, pour réserver sa place)
+const RENARD = { 'a-revoir': [212, 399], bravo: [236, 392], elan: [247, 338], emerveille: [224, 357], etoile: [221, 401], presente: [214, 402], reflechit: [199, 405], serein: [181, 309], tete: [260, 249] };
+const renardSrc = pose => `../01-cadrage/mascotte/svg/v2/renard-${pose}.svg`;
+// taille : t (la tête, 48 px), m (moyenne), g (grande) ; entre : le mouvement d'arrivée, une seule fois
+function renard(pose, taille, { entre = true, cls = '' } = {}) {
+  const [w, h] = RENARD[pose];
+  return `<img class="renard ${taille}${entre ? ' entre' : ''}${cls ? ` ${cls}` : ''}" src="${renardSrc(pose)}" alt="" width="${w}" height="${h}" data-pose="${pose}">`;
+}
+// La bulle pointe vers le renard, posé à sa gauche
+const avecRenard = (img, contenu, cls = '') => `<div class="avec-renard${cls ? ` ${cls}` : ''}">${img}<div class="avec-renard-txt">${contenu}</div></div>`;
+const bulle = texte => `<p class="bulle">${texte}</p>`;
+// La correction prend plus d'une seconde : le renard qui réfléchit, la tête seule sur téléphone
+const renardCorrection = () => `<picture><source media="(max-width: 639px)" srcset="${renardSrc('tete')}" width="${RENARD.tete[0]}" height="${RENARD.tete[1]}"><img class="renard m entre" src="${renardSrc('reflechit')}" alt="" width="${RENARD.reflechit[0]}" height="${RENARD.reflechit[1]}"></picture>`;
+// Simulée en 2 s : rien la première seconde, puis « Correction de ta feuille… »
+function corrigerApres(bouton, statut, fin) {
+  bouton.disabled = true;
+  setTimeout(() => {
+    statut.innerHTML = `${renardCorrection()}<span>Correction de ta feuille…</span>`;
+    statut.closest('.card')?.classList.add('en-correction');
+  }, 1000);
+  setTimeout(fin, 2000);
+}
 const BRAVO = ['', 'Première étoile : tu as découvert le chapitre.', 'Deuxième étoile : tu t’es entraîné.', 'Troisième étoile : chapitre maîtrisé !'];
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -512,6 +552,29 @@ const TYPES = {
   rev: { label: 'Révision', k: 'rev', feuille: 1, star: 3, steps: ['rappel', 'feuille', 'resultat', 'corrige', 'bilan'] },
 };
 const STEP_LABEL = { cours: 'Fiche de cours', rappel: 'À retenir', feuille: 'Feuille', resultat: 'Résultat', corrige: 'Corrigé', bilan: 'Bilan' };
+// US-39 : une adresse par étape, sous le chapitre ; la feuille porte son numéro
+const vueDe = (s, step = s.step) => (step === 'feuille' ? `feuille-${TYPES[s.type].feuille}` : step);
+const cheminSeance = (s, step) => `#/chapitre/${s.code}/seance/${vueDe(s, step)}`;
+const VUE_LABEL = { cours: 'Fiche de cours', rappel: 'À retenir', 'feuille-1': 'Feuille 1', 'feuille-2': 'Feuille 2', resultat: 'Résultat', corrige: 'Corrigé', bilan: 'Bilan' };
+const RETOUR = { cours: 'Retour à la fiche', rappel: 'Retour au rappel', feuille: 'Retour à ma feuille', resultat: 'Retour à mon résultat', corrige: 'Retour au corrigé', bilan: 'Retour au bilan' };
+// Ce qui se rouvre pendant la séance, en plus de l'étape en cours ; jamais une feuille validée ni le corrigé avant l'heure
+function visible(s, vue) {
+  if (vue === vueDe(s)) {
+    return true;
+  }
+  const der = s.essais.at(-1);
+  const aRevoir = !!der && Object.values(der.res).some(x => x === false);
+  if (vue === 'cours') {
+    return s.type === 'nouveau' || aRevoir;
+  }
+  if (vue === 'rappel') {
+    return s.type === 'f1' || s.type === 'rev';
+  }
+  if (vue === 'resultat') {
+    return s.step === 'corrige' && !!der;
+  }
+  return false;
+}
 const reussi = v => !!(v && v.ok);
 
 function etape(code) {
@@ -683,7 +746,7 @@ function carteSerie(titre = 'Ta série', moi = true) {
     ${s.n ? `<div class="num"><b>${s.n}</b><span>${s.n > 1 ? 'jours de révision' : 'jour de révision'}<br>d’affilée</span></div>` : `<p class="muted">${moi ? 'Ta série commence avec ta première séance terminée.' : 'La série commence avec la première séance terminée.'}</p>`}
     <div class="week7">${semaine7()}</div>
     <p class="muted">${moi ? restePhrase(s.restants) : `${plural(s.restants, 'jour')} à manquer sans casser la série cette semaine.`}</p>
-    ${hier && moi ? '<p class="sauve">Pas de séance hier : ta série continue.</p>' : ''}</div>`;
+    ${hier && !moi ? '<p class="sauve">Pas de séance hier : sa série continue.</p>' : ''}</div>`;
 }
 
 // ---------- La semaine : deux séances par jour de révision ----------
@@ -1059,12 +1122,12 @@ function nouvelleSeance(code, type) {
   }
   P.cur = { code, type, step: TYPES[type].steps[0], essai: 1, rep: {}, essais: [] };
   save();
-  go('#/seance/' + P.cur.step);
+  go(cheminSeance(P.cur));
 }
 // Une seule séance à la fois : en lancer une autre demande d'abandonner la première
 function lancer(code, type) {
   if (P.cur && P.cur.code === code) {
-    go('#/seance/' + P.cur.step);
+    go(cheminSeance(P.cur));
     return;
   }
   if (P.cur) {
@@ -1083,7 +1146,11 @@ const roleDe = email => (/papa|maman|parent/i.test(email) ? 'parent' : /mamie|pa
 // ---------- En-tête, pied de page, barre de démonstration ----------
 function enTete(zone, tab) {
   const el = $('#top');
-  const role = zone === 'compte' ? P.role : zone;
+  let role = zone === 'compte' ? P.role : zone;
+  // « Pas de séance sur ce chapitre » ou un bilan relu : le menu de l'élève, pas « Quitter »
+  if (role === 'seance' && !(P.cur && location.hash.startsWith(`#/chapitre/${P.cur.code}/seance/`))) {
+    role = 'eleve';
+  }
   const lien = (h, t, k, extra = '') => `<a href="${h}" ${tab === k ? 'aria-current="page"' : ''}>${t}${extra}</a>`;
   if (role === 'seance') {
     const fin = P.cur?.step === 'bilan';
@@ -1116,7 +1183,7 @@ let RESET_ARME = false;
 function barreDemo(chemin) {
   const bar = $('#demobar');
   const vu = (h, t, test) => `<a href="${h}" ${test ? 'aria-current="page"' : ''}>${t}</a>`;
-  const surFeuille = chemin === '/seance/feuille';
+  const surFeuille = /^\/chapitre\/[A-Z]\d{2}\/seance\/feuille-\d$/.test(chemin);
   bar.innerHTML = `<summary>${starSvg('')}Maquette : ${dateLongue(P.day).toLowerCase()}</summary><div class="rows">
     <div class="row"><b>Voir comme</b>${[['', 'Visiteur'], ['eleve', 'Élève'], ['parent', 'Parent'], ['invite', 'Invité']].map(([k, t]) => `<button data-voir="${k}" aria-pressed="${(P.session || '') === k}">${t}</button>`).join('')}${vu('#/plan', 'Toutes les pages', chemin === '/plan')}</div>
     <div class="row"><b>Le temps</b><button id="d-next">Passer au lendemain</button><button id="d-sim">Simuler deux semaines</button><button id="d-reset">${RESET_ARME ? 'Confirmer la remise à zéro' : 'Tout remettre à zéro'}</button></div>
@@ -1225,7 +1292,8 @@ const PLAN = [
   ]],
   ['Élève', [
     ['/bienvenue', 'Bienvenue (première connexion)'], ['/aujourdhui', 'Aujourd’hui'], ['/aujourdhui/matieres', 'Choisir une matière'],
-    ['/seance', 'Séance : cours ou rappel, feuille, résultat, corrigé, bilan (lancer d’abord une séance)'],
+    ['/seance', 'Séance en cours : fiche ou rappel, feuille, résultat, corrigé, bilan (lancer d’abord une séance)'],
+    ['/chapitre/M01/seance/feuille-1', 'Pas de séance sur ce chapitre (sans séance en cours sur M01)'],
     ['/chapitres', 'Mes chapitres'], ['/chapitre/M01', 'Un chapitre'], ['/chapitre/M01/cours', 'Relire le cours'],
     ['/reglages', 'Réglages'], ['/reglages/famille', 'Ma famille (inviter un parent ou un proche)'],
   ]],
@@ -1237,6 +1305,7 @@ const PLAN = [
 ];
 function vuePlan(el) {
   el.innerHTML = `<h1 class="h1">Toutes les pages</h1>
+    <p class="lead" style="margin-bottom:26px">La maquette prépare les écrans d’une US avant leur développement. Pour ce qui est livré, c’est le site qui fait référence : elle n’est pas mise à jour après coup et peut en différer.</p>
     <p class="lead" style="margin-bottom:26px">La maquette suit le plan du site. Les pages de l’élève, du parent et de l’invité demandent d’être connecté : passe par la connexion, ou choisis un rôle dans la barre « Maquette » en bas à gauche. Pour voir des pages remplies, choisis-y « Simuler deux semaines ».</p>
     <div class="plangrid">${PLAN.map(([g, items]) => `<div class="card"><h2>${g}</h2><ul class="rows">${items.map(([h, t]) =>
       `<li><span class="grow"><a href="#${h}">${t}</a><small><code>${h}</code></small></span></li>`).join('')}</ul></div>`).join('')}</div>`;
@@ -1246,6 +1315,7 @@ function vuePlan(el) {
 function vuePresentation(el) {
   const N = THEMES.length;
   el.innerHTML = `<section class="acc-hero">
+      ${renard('presente', 'g', { cls: 'acc-renard' })}
       <h1>Tout le programme de 3ème, par petites séances.</h1>
       <p class="lead">Deux courtes séances par jour de révision : le site te dit quoi réviser, et chaque chapitre a trois étoiles à gagner.</p>
       <div class="actions"><a class="btn big" href="#/inscription">Créer mon compte</a><a class="lnk" href="#/connexion">J’ai déjà un compte</a></div>
@@ -1438,13 +1508,14 @@ function vueMentions(el) {
   el.innerHTML = `<div class="texte"><h1 class="h1">Mentions légales</h1>
     <h2>Éditeur</h2><p>Site édité par <mark>nom de l’éditeur</mark>, <mark>adresse</mark>. Contact : contact@nitroz.fr.</p>
     <h2>Directeur de la publication</h2><p><mark>nom</mark>.</p>
-    <h2>Hébergement</h2><p>Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Allemagne. Les données sont hébergées dans l’Union européenne.</p>
+    <h2>Hébergement</h2><p>Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Allemagne. Les données sont hébergées dans l’Union européenne. Les e-mails partent par Mandrill, aux États-Unis.</p>
     <h2>Contenus</h2><p>Les fiches de cours et d’exercices sont rédigées avec l’aide d’une intelligence artificielle. Elles suivent les programmes du cycle 4 de l’Éducation nationale. Une erreur peut s’y glisser : signalez-la avec le lien « Signaler une erreur » sous chaque fiche, ou écrivez-nous à <a class="lnk" href="mailto:contact@nitroz.fr">contact@nitroz.fr</a>.</p></div>`;
 }
 const TEXTE_DONNEES = `<h1 class="h1">Tes données</h1>
     <p>En bref : on garde le minimum pour que tu puisses réviser et que tes parents puissent suivre, si tu les invites. Pas de publicité, rien n’est vendu.</p>
-    <h2>Ce qu’on garde</h2><ul><li>Ton prénom et ton adresse e-mail.</li><li>Tes séances : dates, réponses aux feuilles, notes, étoiles.</li><li>Les adresses des personnes que tu invites.</li></ul>
-    <h2>Qui les voit</h2><ul><li>Toi.</li><li>Un parent que tu as invité : tes séances, tes réponses, les corrections.</li><li>Un proche que tu as invité : tes étoiles et ta série, pas tes réponses.</li></ul>
+    <h2>Ce qu’on garde</h2><ul><li>Ton prénom et ton adresse e-mail.</li><li>Tes séances : dates, réponses aux feuilles, notes, étoiles.</li><li>Les adresses des personnes que tu invites.</li><li>Les erreurs que tu signales dans une fiche, avec ton message.</li></ul>
+    <h2>Qui les voit</h2><ul><li>Toi.</li><li>Un parent que tu as invité : tes séances, tes réponses, les corrections.</li><li>Un proche que tu as invité : tes étoiles et ta série, pas tes réponses.</li><li>L’éditeur de Nitroz peut consulter les informations de ton compte (adresse, prénom, classe, dates d’activité) pour t’aider en cas de problème, par exemple corriger une adresse mal tapée. Il ne lit pas tes réponses.</li></ul>
+    <h2>Nos prestataires</h2><p>Tes données ne sont jamais vendues ni cédées. Seuls nos prestataires techniques (hébergement, envoi des e-mails, correction par IA) les traitent, pour nous et uniquement pour faire marcher le site.</p>
     <h2>La correction par IA</h2><p>Les réponses rédigées sont envoyées à un service d’intelligence artificielle pour être corrigées : un modèle Mistral, hébergé chez OVH. On n’envoie que la réponse et la question, jamais ton nom ni ton adresse.</p>
     <h2>Ton parent est prévenu</h2><p>À ton inscription, le parent que tu indiques reçoit un e-mail. Il peut confirmer son accord et suivre tes révisions, ou demander la suppression de ton compte.</p>
     <h2>Combien de temps</h2><p>Tant que ton compte existe. Sans venir sur le site pendant 6 mois, il est supprimé, après un e-mail pour te prévenir.</p>
@@ -1465,7 +1536,7 @@ function fenetreDonnees() {
 }
 function vue404(el) {
   const retour = P.role === 'parent' ? '#/famille' : P.role === 'invite' ? '#/suivi/leo' : '#/';
-  el.innerHTML = `<div class="solo"><div class="card center"><span class="big-icon">☄️</span><h1 class="h1">Cette page n’existe pas</h1>
+  el.innerHTML = `<div class="solo"><div class="card center">${renard('reflechit', 'g')}<h1 class="h1">Cette page n’existe pas</h1>
     <p class="muted">Elle est peut-être partie avec une étoile filante.</p><a class="btn" href="${retour}">Retour à l’accueil</a></div></div>`;
 }
 
@@ -1476,7 +1547,7 @@ function vueBienvenue(el) {
   const pas = `<div class="dots" aria-label="Étape ${BV + 1} sur 2">${[0, 1].map(i => `<i class="${i <= BV ? 'on' : ''}"></i>`).join('')}</div>`;
   let corps;
   if (BV === 0) {
-    corps = `<h1 class="h1">Salut ${esc(p.prenom)} ! Choisis ton avatar</h1>
+    corps = `${avecRenard(renard('presente', 'm'), `<h1 class="h1">Salut ${esc(p.prenom)} ! Choisis ton avatar</h1>`)}
       <div class="avatars">${AVATARS.map(([k, e]) => `<button data-a="${k}" aria-pressed="${p.avatar === k}" aria-label="${k}">${e}</button>`).join('')}</div>
       <button class="btn big" id="next">Suivant</button>`;
   } else if (BV === 1) {
@@ -1577,7 +1648,9 @@ function vueAujourdhui(el) {
     }
   }
   const titre = aFaireIdx < 0 ? `Bien joué, ${prenom} : tes deux séances sont faites` : faites ? `Bien joué, ${prenom}. Encore une séance` : `Salut ${prenom}, voici tes séances`;
-  el.innerHTML = `<p class="date">${dateLongue(P.day)}</p><h1 class="h1">${titre}</h1>
+  const pose = !liste.length || aFaireIdx < 0 ? 'serein' : faites ? 'elan' : 'presente';
+  const sauve = serieEtat().jours[P.day - 1] === 'manque' ? bulle('Pas de séance hier : ta série continue.') : '';
+  el.innerHTML = `${avecRenard(renard(pose, 'm'), `<p class="date">${dateLongue(P.day)}</p><h1 class="h1">${titre}</h1>${sauve}`, 'titre-renard')}
     ${barreSemaine()}${jour}
     <div class="apres">${carteSerie()}<div class="stack">${carteRecompense()}</div></div>`;
   const g = $('#go', el);
@@ -1707,7 +1780,7 @@ function brancherEncadres(root, t) {
       zone = zone || document.createElement('div');
       zone.className = 'eli-box';
       zone.setAttribute('aria-live', 'polite');
-      zone.innerHTML = `<div class="qui">${BULLE}${NIVEAU[niveau]}</div>${textes[niveau - 1].startsWith('<p') ? textes[niveau - 1] : `<p>${textes[niveau - 1]}</p>`}
+      zone.innerHTML = `<div class="qui">${renard('tete', 't', { entre: niveau === 1 })}${NIVEAU[niveau]}</div>${textes[niveau - 1].startsWith('<p') ? textes[niveau - 1] : `<p>${textes[niveau - 1]}</p>`}
         <div class="eli-acts"><button data-act="ok">J’ai compris</button>${textes[niveau] ? '<button data-act="plus">Encore plus simple</button>' : ''}<button data-act="non">Toujours pas compris</button></div>`;
       box.after(zone);
       b.setAttribute('aria-expanded', 'true');
@@ -1750,44 +1823,94 @@ function signalerPasCompris(t, ref, titre, niveau) {
   }
   save();
 }
-function vueSeance(el, stepUrl) {
-  const s = P.cur;
-  if (!s) {
-    location.replace('#/aujourdhui');
+// « Pas de séance sur ce chapitre » : l'URL montre la séance, elle ne la lance pas
+function pasDeSeance(el, t) {
+  const autre = P.cur;
+  const type = typePour(t.code);
+  const actions = autre
+    ? `<a class="btn" href="${cheminSeance(autre)}">Reprendre ma séance</a>${type ? `<button class="btn ghost" data-travail="${t.code}" data-type="${type}">Travailler ${t.code} à la place</button>` : ''}`
+    : `${type ? `<button class="btn" data-travail="${t.code}" data-type="${type}">Travailler ce chapitre</button>` : `<a class="btn" href="#/chapitre/${t.code}">Voir le chapitre</a>`}<a class="lnk" href="#/aujourdhui">Retour à aujourd’hui</a>`;
+  el.innerHTML = `<div class="card panel pas-seance" data-m="${t.matiere}"><p class="small muted">${titreCode(t)}</p>
+    <h1 class="h2">Pas de séance sur ce chapitre</h1>
+    <p>${autre ? `Ta séance en cours porte sur ${titreCode(byCode[autre.code])}.` : 'Tu n’as pas de séance en cours.'}</p>
+    <div class="acts">${actions}</div></div>`;
+  brancherTravail(el);
+}
+function vueSeance(el, code, vue) {
+  const t = byCode[code];
+  if (!t || !t.dispo) {
+    vue404(el);
     return;
   }
-  if (stepUrl !== s.step) {
-    history.replaceState(null, '', '#/seance/' + s.step);
+  let s = P.cur;
+  if (!s || s.code !== code) {
+    // le bilan de la dernière séance terminée sur ce chapitre reste accessible
+    const l = vue === 'bilan' && P.log.findLast(x => x.code === code);
+    if (!l) {
+      document.title = `Pas de séance · ${code} · Nitroz`;
+      pasDeSeance(el, t);
+      return;
+    }
+    s = { code, type: l.type, step: 'bilan', log: l.id, essai: l.essais.length, essais: l.essais, rep: {} };
   }
-  const t = byCode[s.code];
+  // une étape qui ne se rouvre pas : l'étape en cours, en remplaçant l'entrée d'historique
+  if (!visible(s, vue)) {
+    history.replaceState(null, '', cheminSeance(s));
+    vue = vueDe(s);
+  }
+  document.title = `${VUE_LABEL[vue]} · ${code} · Nitroz`;
   const T = TYPES[s.type];
   const idx = T.steps.indexOf(s.step);
-  const stepper = `<div class="stepper">${T.steps.map((x, i) => `<span class="${i === idx ? 'on' : i < idx ? 'past' : ''}"><i>${i < idx ? '✓' : i + 1}</i>${STEP_LABEL[x]}</span>`).join('')}</div>`;
+  // un fil de progression : une étape passée qui se rouvre, ou l'étape en cours vue d'ailleurs, est un lien ; rien sur un bilan relu
+  const stepper = `<div class="stepper">${T.steps.map((x, i) => {
+    const attrs = `class="${i === idx ? 'on' : i < idx ? 'past' : ''}"${i === idx ? ' aria-current="step"' : ''}`;
+    const corps = `<i aria-hidden="true">${i < idx ? '✓' : i + 1}</i>${STEP_LABEL[x]}${i < idx ? '<span class="sr-only"> (fait)</span>' : ''}`;
+    const v = vueDe(s, x);
+    return s === P.cur && i <= idx && v !== vue && visible(s, v) ? `<a ${attrs} href="${cheminSeance(s, x)}">${corps}</a>` : `<span ${attrs}>${corps}</span>`;
+  }).join('')}</div>`;
   const papier = (type, body, cls = '') => `<article class="paper"><div class="shead"><span class="tag">${MNOM(t.matiere)}</span><h1>${titreCode(t)}</h1><div class="meta">${type}</div></div><div class="fiche ${cls}">${body}</div></article>`;
   const coursPli = `<details class="corr" id="pli"><summary>Revoir la fiche de cours</summary><div class="paper"><div class="fiche">${t.cours.html}</div></div></details>`;
+  // la fiche ouverte depuis la feuille ou le résultat : une seule action, revenir
+  const courant = vue === vueDe(s);
+  const retour = `<a class="btn" href="${cheminSeance(s)}">${RETOUR[s.step]}</a>`;
+  const relire = visible(s, 'cours') && vue !== 'cours' ? `<a class="btn ghost" href="${cheminSeance(s, 'cours')}">Relire la fiche</a>` : '';
+  const versLaFiche = () => $$('[data-cours]', el).forEach(a => (a.href = cheminSeance(s, 'cours')));
+  // l'étape quittée reste dans l'historique si elle se rouvre encore, sinon elle est remplacée
   const aller = step => {
+    const quittee = vue;
     s.step = step;
     save();
-    go('#/seance/' + step);
+    const h = cheminSeance(s);
+    if (visible(s, quittee)) {
+      go(h);
+    } else {
+      location.replace(h);
+    }
   };
   const F = feuille(s.code, T.feuille);
   const der = s.essais.at(-1);
 
-  if (s.step === 'cours' || s.step === 'rappel') {
+  if (vue === 'cours' || vue === 'rappel') {
     let corps = t.cours.html;
     let titre = 'Fiche de cours';
-    if (s.step === 'rappel') {
+    if (vue === 'rappel') {
       const d = document.createElement('div');
       d.innerHTML = t.cours.html;
       const boxes = $$('.box.retenir', d);
       corps = (boxes.length ? boxes : $$('.box', d).slice(0, 2)).map(b => b.outerHTML).join('');
       titre = 'Rappel : à retenir';
     }
-    el.innerHTML = stepper + `<div class="reader" data-m="${t.matiere}"><div class="stack">${papier(titre, corps)}${s.step === 'rappel' ? coursPli : ''}</div>
-      <aside class="side"><div class="card panel"><h3>${s.step === 'cours' ? 'Lis la fiche de cours' : 'Avant la feuille'}</h3>
-        <p>${s.step === 'cours' ? 'Les encadrés « À retenir » sont l’essentiel. Un encadré pas clair ? Appuie sur la bulle : on te le réexplique avec des mots simples.' : 'Relis ces encadrés, puis fais la feuille sans regarder le cours.'}</p>
-        <button class="btn" id="next">${s.step === 'cours' ? 'J’ai lu, à la feuille' : 'C’est bon, à la feuille'}</button></div></aside></div>`;
-    $('#next', el).onclick = () => aller('feuille');
+    const panneau = courant
+      ? `<h3>${vue === 'cours' ? 'Lis la fiche de cours' : 'Avant la feuille'}</h3>
+        <p>${vue === 'cours' ? 'Les encadrés « À retenir » sont l’essentiel. Un encadré pas clair ? Appuie sur la bulle : on te le réexplique avec des mots simples.' : 'Relis ces encadrés, puis fais la feuille sans regarder le cours.'}</p>
+        <button class="btn" id="next">${vue === 'cours' ? 'J’ai lu, à la feuille' : 'C’est bon, à la feuille'}</button>`
+      : `<h3>${vue === 'cours' ? 'La fiche de cours' : 'À retenir'}</h3>
+        <p>Prends le temps qu’il faut. Tes réponses sont gardées.</p>${retour}`;
+    el.innerHTML = stepper + `<div class="reader" data-m="${t.matiere}"><div class="stack">${papier(titre, corps)}${vue === 'rappel' ? coursPli : ''}</div>
+      <aside class="side"><div class="card panel">${panneau}</div></aside></div>`;
+    if (courant) {
+      $('#next', el).onclick = () => aller('feuille');
+    }
     brancherEncadres($('.paper .fiche', el), t);
     return;
   }
@@ -1800,8 +1923,10 @@ function vueSeance(el, stepUrl) {
         <h3>${s.essai === 1 ? 'Remplis toute la feuille' : `Reprends ${aRemplir.length > 1 ? `les ${aRemplir.length} questions` : 'la question'} à revoir`}</h3>
         <div class="remplies"><span id="cpt"></span><span class="bar"><i id="bar"></i></span></div>
         <button class="btn" id="valider" disabled>Valider ma feuille</button>
+        <p class="correction" role="status" id="correction"></p>
         ${SAISIE_MATHS.has(s.code) ? '<p class="astuce-clavier"><span>Touche une case : un <b>clavier de maths</b> s’ouvre, avec x², √ et les fractions. Pour un calcul, une étape par ligne.</span></p>' : ''}
         <p>${s.essai === 1 ? 'Tu peux changer tes réponses tant que tu n’as pas validé.' : 'Tes réponses justes sont gardées, en vert. Refais seulement celles en orange.'}</p>
+        ${s.essai > 1 ? relire : ''}
         <div class="goalrow" style="margin:0">${stars(etoiles(s.code), { goal: T.star, size: 24 })}<p class="small">80 % de réponses justes allument la ${ORD[T.star]} étoile.</p></div></div></aside></div>`;
     const maj = () => {
       const n = aRemplir.filter(q => rempli(q, s.rep[q.id])).length;
@@ -1819,11 +1944,21 @@ function vueSeance(el, stepUrl) {
       });
     }
     maj();
-    $('#valider', el).onclick = () => {
+    $('#valider', el).onclick = () => corrigerApres($('#valider', el), $('#correction', el), () => {
       const res = corriger(s.code, T.feuille, F.qs, s.rep, s.essai, der && der.res);
       s.essais.push({ rep: JSON.parse(JSON.stringify(s.rep)), res, pct: noteDe(res) });
       aller('resultat');
-    };
+    });
+    return;
+  }
+
+  if (vue === 'resultat' && !courant) {
+    el.innerHTML = stepper + `<div class="reader" data-m="${t.matiere}">${papier(`Feuille d’exercices ${T.feuille}, essai ${s.essai} sur 3 : corrigée`, F.html, 'feuille')}
+      <aside class="side"><div class="card panel"><h3>Ton résultat, essai ${s.essai}</h3>
+        <div class="note"><b>${der.pct} %</b><div class="jauge${der.pct >= SEUIL ? ' ok' : ''}"><i style="width:${der.pct}%"></i><span></span></div><small><span>Essai ${s.essai} sur 3</span><span>80 % pour réussir</span></small></div>
+        ${retour}${relire}</div></aside></div>`;
+    hydrater($('.fiche', el), F, der.rep, { res: der.res, indices: true });
+    versLaFiche();
     return;
   }
 
@@ -1837,28 +1972,35 @@ function vueSeance(el, stepUrl) {
       s.brouillon = JSON.parse(JSON.stringify(der.rep));
     }
     const modifie = () => corrigeable && redo.some(q => JSON.stringify(s.brouillon[q.id] ?? null) !== JSON.stringify(der.rep[q.id] ?? null));
+    // la pose arrive une fois par affichage du résultat, pas à chaque saisie
+    let poseVue = null;
+    const tete = (pose, titre) => {
+      const entre = poseVue !== pose;
+      poseVue = pose;
+      return `<div class="carte-titre">${renard(pose, 'm', { entre })}<h3>${titre}</h3></div>`;
+    };
     const carte = () => {
       const change = modifie();
       // ce qu'a changé la dernière validation, jusqu'à la correction suivante
       const gain = s.gain == null || change ? ''
         : `<p class="gain-essai">${s.gain ? `${plural(s.gain, 'question')} de plus ${s.gain > 1 ? 'sont justes' : 'est juste'}.` : 'Pas de question de plus juste cette fois.'}</p>`;
-      const valider = change ? '<div class="valider-barre"><button class="btn" id="valider">Valider mes corrections</button></div>' : '';
+      const valider = change ? '<div class="valider-barre"><p class="correction" role="status" id="correction"></p><button class="btn" id="valider">Valider mes corrections</button></div>' : '';
       const note = `<div class="note"><b>${der.pct} %</b><div class="jauge${ok ? ' ok' : ''}"><i style="width:${der.pct}%"></i><span></span></div><small><span>Essai ${s.essai} sur 3</span><span>80 % pour réussir</span></small></div>`;
       if (ok) {
-        return `<h3>Feuille réussie !</h3>${note}${gain}<div class="goalrow" style="margin:0">${stars(etoiles(s.code), { goal: T.star, size: 26 })}<p>La <b>${ORD[T.star]} étoile</b> s’allume au bilan.</p></div>
+        return `${tete('bravo', 'Feuille réussie !')}${note}${gain}<div class="goalrow" style="margin:0">${stars(etoiles(s.code), { goal: T.star, size: 26 })}<p>La <b>${ORD[T.star]} étoile</b> s’allume au bilan.</p></div>
           ${corrigeable ? '<p>Tu peux encore corriger les questions en orange.</p>' : ''}${valider}
-          <button class="btn${change ? ' ghost' : ''}" id="suite">Voir le corrigé</button>`;
+          <button class="btn${change ? ' ghost' : ''}" id="suite">Voir le corrigé</button>${relire}`;
       }
       if (fin) {
-        return `${note}${gain}<p>C’était le 3e essai. Le corrigé va t’aider à comprendre. Le chapitre reviendra bientôt : l’étoile t’attend.</p>
-          <button class="btn" id="suite">Voir le corrigé</button>`;
+        return `${tete('reflechit', 'Le corrigé va t’aider à comprendre')}${note}${gain}<p>C’était le 3e essai. Le chapitre reviendra bientôt : l’étoile t’attend.</p>
+          <button class="btn" id="suite">Voir le corrigé</button>${relire}`;
       }
-      return `${note}${gain}<p><b>Corrige les questions en orange, puis valide.</b></p>
-        <p>${plural(redo.length, 'question')} à revoir. Les autres sont gardées.</p>${valider}`;
+      return `${tete('a-revoir', 'Encore un petit effort')}${note}${gain}<p><b>Corrige les questions en orange, puis valide.</b></p>
+        <p>${plural(redo.length, 'question')} à revoir. Les autres sont gardées.</p>${valider}${relire}`;
     };
-    el.innerHTML = stepper + `<div class="reader" data-m="${t.matiere}"><div class="stack">${papier(`Feuille d’exercices ${T.feuille}, essai ${s.essai} sur 3 : corrigée`, F.html, 'feuille')}${coursPli}</div>
+    el.innerHTML = stepper + `<div class="reader" data-m="${t.matiere}">${papier(`Feuille d’exercices ${T.feuille}, essai ${s.essai} sur 3 : corrigée`, F.html, 'feuille')}
       <aside class="side"><div class="card panel" id="carte" aria-live="polite">${carte()}</div></aside></div>`;
-    const valider = () => {
+    const valider = () => corrigerApres($('#valider', el), $('#correction', el), () => {
       // l'essai suivant, noté comme la feuille : les justes restent justes
       s.essai++;
       const res = corriger(s.code, T.feuille, F.qs, s.brouillon, s.essai, der.res);
@@ -1867,7 +2009,7 @@ function vueSeance(el, stepUrl) {
       s.essais.push({ rep: JSON.parse(JSON.stringify(s.brouillon)), res, pct: noteDe(res) });
       s.brouillon = null;
       aller('resultat');
-    };
+    });
     const brancher = () => {
       const suite = $('#suite', el);
       if (suite) {
@@ -1894,11 +2036,7 @@ function vueSeance(el, stepUrl) {
         brancher();
       },
     });
-    $$('[data-cours]', el).forEach(a => (a.onclick = e => {
-      e.preventDefault();
-      $('#pli', el).open = true;
-      $('#pli', el).scrollIntoView({ behavior: 'smooth' });
-    }));
+    versLaFiche();
     return;
   }
 
@@ -1926,16 +2064,22 @@ function vueSeance(el, stepUrl) {
   const atteintes = (P.recompenses || []).filter(r => r.log === l.id);
   const recHtml = atteintes.map(r => `<div class="reveal">${ico('cadeau')}<span><small>Récompense de tes parents</small><b>${esc(r.libelle)}</b><small>Ils sont prévenus.</small></span></div>`).join('');
   const encore = faitesLe(P.day) < PAR_JOUR;
-  el.innerHTML = stepper + `<div class="card fin" data-m="${t.matiere}">${stars(n, { pop: l.ok ? n : 0, goal: l.ok ? 0 : T.star, size: 48 })}
+  // l'ordre : récompense des parents, 3e étoile, 1re ou 2e, sans étoile
+  const pose = atteintes.length || (l.ok && n === 3) ? 'emerveille' : l.ok ? 'etoile' : 'a-revoir';
+  const phrase = l.ok ? BRAVO[n] : 'Ta séance compte. L’étoile t’attend.';
+  el.innerHTML = stepper + `<div class="card fin" data-m="${t.matiere}">
+    ${avecRenard(renard(pose, 'g', { cls: 'apres-etoile' }), `${stars(n, { pop: l.ok ? n : 0, goal: l.ok ? 0 : T.star, size: 48 })}${bulle(phrase)}`, 'ligne-etoiles')}
     <h1>${l.ok ? `Feuille réussie : ${ORD[n]} étoile` : 'Séance terminée'}</h1>
-    <p>${titreCode(t)} : ${l.pct} %${l.essais.length > 1 ? ` en ${l.essais.length} essais` : ' du premier coup'}. ${l.ok ? BRAVO[n] : 'La feuille reviendra bientôt, après un rappel du cours. L’étoile t’attend.'}</p>
+    <p>${titreCode(t)} : ${l.pct} %${l.essais.length > 1 ? ` en ${l.essais.length} essais` : ' du premier coup'}.${l.ok ? '' : ' La feuille reviendra bientôt, après un rappel du cours.'}</p>
     ${recHtml}${barreSemaine()}
     <div class="next"><p>Ta série : <b>${plural(se.n, 'jour')}</b> de révision d’affilée.</p>
       <p style="margin-top:6px">${e ? `Prochaine étape pour ce chapitre : <b>${TYPES[e.type].label.toLowerCase()}</b>, ${quand(e.due)}.` : '<b>Les trois étoiles sont gagnées.</b> Le chapitre est maîtrisé.'}</p></div>
     <a class="btn big" href="#/aujourdhui" id="end">${encore ? 'Voir ma deuxième séance' : 'Retour à l’accueil'}</a></div>`;
   $('#end', el).onclick = () => {
-    P.cur = null;
-    save();
+    if (P.cur === s) {
+      P.cur = null;
+      save();
+    }
   };
 }
 
@@ -1957,14 +2101,14 @@ function vueChapitres(el) {
   el.innerHTML = `<p class="date">${dateLongue(P.day)}</p><h1 class="h1">Mes chapitres</h1>
     ${codes.length ? `<div class="aslist" style="margin-top:0"><ul>${codes.map(ligne).join('')}</ul></div>
       <p style="margin-top:20px"><a class="lnk" href="#/aujourdhui/matieres">Commencer un autre chapitre</a></p>`
-      : '<p class="empty">Tes chapitres apparaissent ici dès ta première séance. <a class="lnk" href="#/aujourdhui">Voir tes séances du jour</a></p>'}`;
+      : avecRenard(renard('elan', 'm'), '<p class="empty">Tes chapitres apparaissent ici dès ta première séance. <a class="lnk" href="#/aujourdhui">Voir tes séances du jour</a></p>')}`;
 }
 
 // ---------- Chapitre ----------
 function boutonTravail(code, big) {
   const type = typePour(code);
   if (P.cur && P.cur.code === code) {
-    return `<a class="btn${big ? ' big' : ''}" href="#/seance/${P.cur.step}">Reprendre ma séance</a>`;
+    return `<a class="btn${big ? ' big' : ''}" href="${cheminSeance(P.cur)}">Reprendre ma séance</a>`;
   }
   if (!type) {
     return '';
@@ -2380,7 +2524,7 @@ const ROUTES = [
   [/^\/bienvenue$/, 'bienvenue', vueBienvenue],
   [/^\/aujourdhui$/, 'eleve', vueAujourdhui, 'aujourdhui'],
   [/^\/aujourdhui\/matieres$/, 'eleve', vueMatieres, 'aujourdhui'],
-  [/^\/seance(?:\/(\w+))?$/, 'seance', vueSeance],
+  [/^\/chapitre\/([A-Z]\d{2})\/seance\/([\w-]+)$/, 'seance', vueSeance],
   [/^\/chapitres$/, 'eleve', vueChapitres, 'chapitres'],
   [/^\/chapitre\/([A-Z]\d{2})$/, 'eleve', vueTheme, 'chapitres'],
   [/^\/chapitre\/([A-Z]\d{2})\/cours$/, 'eleve', vueThemeCours, 'chapitres'],
@@ -2407,6 +2551,11 @@ function route() {
     location.replace('#/chapitres');
     return;
   }
+  // Les adresses d'avant US-39 : la séance en cours, à son étape
+  if (/^#\/seance(\/[\w-]+)*$/.test(location.hash)) {
+    location.replace(P.cur ? cheminSeance(P.cur) : '#/aujourdhui');
+    return;
+  }
   if (location.hash === '#/famille/coffres') {
     location.replace('#/famille/recompenses');
     return;
@@ -2418,6 +2567,7 @@ function route() {
     return;
   }
   el.className = 'wrap';
+  document.title = 'Nitroz, maquette complète';
   let zone = 'public';
   let tab = '';
   let trouve = false;
@@ -2440,7 +2590,7 @@ function route() {
         P.session = P.role;
       }
       save();
-      vue(el, m[1]);
+      vue(el, ...m.slice(1));
       trouve = true;
       break;
     }
