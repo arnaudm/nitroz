@@ -2,7 +2,7 @@
 
 Version du 24/11/2026. Le site s'appelle **Nitroz** (nitroz.fr). Il ne porte pas que sur le brevet. Un **parcours**, c'est un programme et une année : le premier est la **3ème, 2026-2027** (brevet 2027), pendant la saison pilote, gratuite. D'autres programmes suivront.
 
-**La maquette d'abord.** Chaque page de ce plan existe dans [docs/02-maquettes/index.html](../02-maquettes/index.html), à l'adresse `index.html#/<chemin>` (par exemple `index.html#/aujourdhui`). Elle suit le design system ([ds.html](../02-maquettes/ds.html)) : le style « Passe de saison » choisi par l'élève le 17/11, en version sobre depuis le 24/11. Le développement ne commence qu'une fois la maquette complète et validée.
+**La maquette d'abord.** Chaque page de ce plan existe dans [docs/02-maquettes/index.html](../02-maquettes/index.html), à l'adresse `index.html#/<chemin>` (par exemple `index.html#/aujourdhui`). Elle suit le design system (la page `/ds` du front, en développement) : le style « Passe de saison » choisi par l'élève le 17/11, en version sobre depuis le 24/11. Le développement ne commence qu'une fois la maquette complète et validée. Depuis le 30/11/2026, la maquette sert à préparer les US : un écran nouveau ou modifié s'y dessine avant d'être développé. Une fois l'écran livré, c'est le site qui fait référence : la maquette n'est pas mise à jour après coup et peut en différer.
 
 ## Vocabulaire
 
@@ -20,7 +20,7 @@ Version du 24/11/2026. Le site s'appelle **Nitroz** (nitroz.fr). Il ne porte pas
 - **Élève : deux onglets seulement**, « Aujourd'hui » et « Mes chapitres ». Le reste s'ouvre depuis ces deux pages.
 - **Montrer la prochaine marche, pas tout l'escalier.** L'élève voit sa semaine, ses deux séances du jour, sa série. Il ne voit jamais le programme de l'année ni ce qui lui reste à faire : c'est décourageant. **La vue d'ensemble est pour les parents.**
 - **Sobre, sans habillage de jeu.** On compte en séances et en étoiles, ce que tout le monde comprend. Pas de palier, de badge, de cadre, de coffre ni de niveau. Une barre classique pour la semaine, une série, et la récompense des parents s'il y en a une.
-- **Une seule action principale par écran** (le bouton violet), voir [ds.html](../02-maquettes/ds.html). L'or est réservé à ce qui est gagné : les étoiles, la récompense des parents quand elle est atteinte.
+- **Une seule action principale par écran** (le bouton violet), voir le design system (`/ds`). L'or est réservé à ce qui est gagné : les étoiles, la récompense des parents quand elle est atteinte.
 - **La séance est un tunnel** : pas d'onglets pendant la séance, seulement les étapes et un bouton « Quitter, je reprendrai plus tard ».
 - **Tout se fait à l'écran.** Les PDF restent téléchargeables et imprimables depuis la page d'un chapitre, mais le site ne s'en sert pas : pas de « fais corriger par tes parents », pas de « combien d'erreurs as-tu faites ? ».
 - **L'application propose, l'élève peut choisir.** Elle propose les séances du jour, mais l'élève peut prendre une autre matière, puis un autre chapitre de cette matière.
@@ -71,6 +71,12 @@ Adulte qui suit un élève      un seul espace famille ; il montre, pour chaque 
 
 Tous les comptes
 └── /compte                   E-mail, déconnexion, suppression du compte
+
+Administration                réservée aux adresses de ADMIN_EMAILS ; « Page introuvable » pour tout autre visiteur
+├── /admin                    Tableau de bord : inscriptions, activité, réussite, contenu à vérifier (US-45)
+├── /admin/signalements      Les erreurs signalées dans les fiches, à traiter ou traitées (US-38, US-45)
+├── /admin/comptes            Retrouver un compte par adresse ou prénom (US-46)
+└── /admin/comptes/:id        La fiche d'un compte et le dépannage : adresse, lien de connexion, parent, classe, suppression
 ```
 
 ## Les pages
@@ -171,6 +177,15 @@ Aujourd'hui ── Lancer la séance          (séance du jour, autre matière o
 - Le graphe dit les choses sans juger : « En avance de 3 chapitres », « 5 chapitres de retard sur la cible ».
 - Le code calcule aujourd'hui une cible en ligne droite sur le calendrier, et compte un chapitre commencé au lancement de sa première séance : les deux points sont à trancher, voir les décisions D1 et D2 des [règles métier](../03-specs/regles-metier.md).
 
+## La mascotte
+
+C'est un renard violet en sweat gris marqué d'un éclair, la queue en flamme, validé par l'élève le 30/11/2026. Où elle apparaît, avec quelle pose, à quelle taille et avec quelle bulle : [US-44](../03-specs/us/US-44.md).
+
+- **Aux moments clés seulement** : la présentation, la bienvenue, « Aujourd'hui », les explications du cours, le résultat, le bilan, Mes chapitres vide, la page introuvable. Une seule par écran.
+- **Jamais pendant qu'on lit ou qu'on répond**, ni dans l'espace famille, les e-mails ou les PDF : elle parle à l'élève.
+- **Elle encourage toujours** : aucune pose triste. Une feuille à revoir, c'est le poing levé.
+- **Elle n'ajoute rien à lire** : sa bulle reprend une phrase du site. Elle est décorative pour les lecteurs d'écran, et immobile si l'appareil demande moins d'animations.
+
 ## Comptes
 
 - **C'est l'élève qui s'inscrit**, avec son adresse e-mail et **celle d'un parent**, toujours demandée (on ne demande pas l'âge). Le compte de l'élève s'ouvre tout de suite. Le parent reçoit un e-mail : il confirme son accord et peut suivre, ou demande la suppression du compte. L'élève n'est jamais bloqué en attendant. Avant 15 ans, la loi demande l'accord d'un parent : ce fonctionnement (accès immédiat, parent prévenu) est à faire valider juridiquement. L'élève peut ensuite inviter d'autres adultes depuis ses réglages.
@@ -195,7 +210,7 @@ Le projet suit le squelette igo `fullstack` à la racine du dépôt ([api/](../.
 | `seances` | aujourd'hui, choisir une matière, séance | `GET /api/aujourdhui`, `POST /api/seances` (chapitre facultatif), `PATCH /api/seances/:id` |
 | `essais` | feuille, résultat, corrigé | `POST /api/essais` (valider une feuille), `GET /api/essais/:id`, `GET /api/essais/:id/corrige` |
 | `progression` | semaine, mes chapitres, chapitre, série | `GET /api/semaine`, `GET /api/chapitres`, `GET /api/chapitres/:code/progression`, `GET /api/serie` |
-| `signalements` | lien « Signaler une erreur » au pied des fiches (US-38) | `POST /api/signalements` (chapitre, fiche, question facultative, message) : un e-mail à contact@nitroz.fr, rien en base |
+| `signalements` | lien « Signaler une erreur » au pied des fiches (US-38) | `POST /api/signalements` (chapitre, fiche, question facultative, message) : un e-mail à contact@nitroz.fr, gardé dans `error_reports` pour l'administration (30/11/2026) |
 | `famille` | espace famille, récompenses, chapitres côté adulte | `GET /api/famille`, `GET /api/eleves/:id/trajectoire`, `GET /api/eleves/:id/recompenses`, `POST /api/eleves/:id/recompenses`, `PATCH /api/recompenses/:id`, `DELETE /api/recompenses/:id`, `GET /api/eleves/:id/chapitres/:code`, `PATCH /api/suivis/:id` (changer un niveau) |
 
 Les chemins seront traduits en anglais au début du développement, avec le reste du code (voir le [modèle de données](../03-specs/modele-de-donnees.md)).
@@ -213,7 +228,7 @@ Les fiches restent écrites en Markdown dans `chapitres/<parcours>/`. Il n'y a p
 - **Rythme réglé par le parent** (jours de révision, jours qu'on peut manquer) : retiré de la première version.
 - **Contestations** : « Je ne suis pas d'accord » sur une correction, tranché par le parent. Retiré de la première version.
 - **Sujet de fin de matière** : un sujet type brevet quand une matière est maîtrisée.
-- **Mascotte, badges et succès, squad** : validés le 27/11 pour une prochaine version, décrits dans [Plus tard](../03-specs/plus-tard.md). La squad montre l'effort des amis sans notes, sans texte libre ni classement.
+- **Badges et succès, squad** : validés le 27/11 pour une prochaine version, décrits dans [Plus tard](../03-specs/plus-tard.md). La squad montre l'effort des amis sans notes, sans texte libre ni classement. La mascotte, validée le même jour, entre dans le site avec US-44 (voir « La mascotte » plus haut) ; ses accessoires et son nom restent pour plus tard.
 - **Échauffement** (2 ou 3 questions faciles en début de séance) et **homophones express** : aimés, à placer dans la séance ou dans une page « Entraînement ».
 
 ## Écarté

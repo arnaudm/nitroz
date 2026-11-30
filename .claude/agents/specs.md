@@ -71,6 +71,11 @@ n'as pas écrit.
    Références : `#/page` ; tables (`colonnes`) ; `MÉTHODE /api/…`
    ```
 
+   La maquette prépare les écrans nouveaux ou modifiés : une US ne la cite que
+   si elle doit y être dessinée avant le développement (à demander à uxui).
+   Pour un écran livré, le site fait référence : cite sa route et son
+   composant, pas la maquette, qui n'est pas mise à jour après coup.
+
    Les libellés de l'interface s'écrivent mot pour mot : dev les reprend tels
    quels. Les cas limites (un autre rôle, une URL tapée à la main, un autre
    onglet, la limite de 3 essais) vont dans les critères.

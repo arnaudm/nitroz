@@ -13,15 +13,16 @@ la langue du code, les conventions et la liste « À ne pas défaire »
 s'appliquent telles qu'écrites. Les specs sont dans `docs/03-specs/`
 (`backlog.md` pour la liste et les statuts, `us/US-xx.md` pour chaque US,
 `regles.md`, `modele-de-donnees.md`) et `docs/01-cadrage/plan-du-site.md`,
-les maquettes dans `docs/02-maquettes/` (le design system dans `ds.html`).
+les maquettes dans `docs/02-maquettes/` (le design system : la page `/ds` du front, en développement).
 
 ## Marche à suivre, pour chaque US
 
 1. **Lire l'US en entier**, critères et références compris, telle qu'elle est
    dans `docs/03-specs/us/US-xx.md` au moment où tu commences, avec les
    règles de `docs/03-specs/regles.md` : les specs bougent en cours de
-   route. Regarde l'écran correspondant dans la maquette, et ce qui existe déjà
-   dans le code (une US reprend souvent un écran livré).
+   route. Regarde l'écran dans la maquette quand l'US la cite (elle prépare
+   les écrans nouveaux ou modifiés), et ce qui existe déjà dans le code : pour un
+   écran livré, c'est le site qui fait référence.
 
 2. **L'API d'abord**, dans `api/app/features/<domaine>/` : routes, contrôleur
    mince, DTO (schéma zod sur chaque handler qui lit `body`, `query` ou

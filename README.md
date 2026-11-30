@@ -53,8 +53,8 @@ docs/01-cadrage/   cadrage : projet, plan du site
   styles.html          galerie des styles proposés, avec votes
   features.html        écrans de fonctionnalités proposés, avec votes
 docs/02-maquettes/ maquettes du site, à ouvrir dans un navigateur
-  index.html           maquette du site : toutes les pages du plan, de l’accueil déconnecté à l’espace parent
-  ds.html, ds.css      design system Nitroz (couleurs, typo, composants, saisie, ton)
+  index.html           maquette du site : prépare les écrans d’une US ; pour ce qui est livré, le site fait référence
+  ds.css               styles de la maquette ; le design system est la page /ds du front, en développement
 chapitres/         un dossier par parcours (programme et année), puis un dossier par chapitre
   3eme-2026-2027/
     parcours.md        le parcours : nom, examen (lu par le site)

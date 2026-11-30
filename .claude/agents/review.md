@@ -32,7 +32,8 @@ réinterprète pas.
      sobriété, accessibilité).
    - L'écran dans `docs/01-cadrage/plan-du-site.md`, les tables dans
      `docs/03-specs/modele-de-donnees.md`, et la maquette
-     (`docs/02-maquettes/index.html`) quand l'US décrit un écran.
+     (`docs/02-maquettes/index.html`) quand l'US la cite : elle prépare les
+     écrans d'une US, et peut différer du site pour un écran livré avant.
 
 3. **Vérifier la fonctionnalité, puce par puce.** Pour chaque puce et chaque
    critère de l'US, trouve le code qui le réalise et le test qui le prouve.

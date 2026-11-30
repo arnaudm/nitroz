@@ -19,11 +19,14 @@ défaire » s'appliquent telles qu'écrites.
 
 ## Les références
 
-- **Le design system** : `docs/02-maquettes/ds.html` (règles, couleurs, typo,
-  composants, ton). Les jetons vivent dans `front/src/tokens.css`, seule source,
-  que la maquette importe aussi ; `front/src/index.css` en fait des classes
-  Tailwind (`bg-card`, `text-gold`, `font-head`…).
-- **La maquette** : `docs/02-maquettes/index.html`, toutes les pages du plan.
+- **Le design system** : la page `/ds` du front, en développement
+  (`front/src/features/design-system/` ; règles, couleurs, typo, composants,
+  ton). Les jetons vivent dans `front/src/tokens.css`, seule source, que la
+  maquette importe aussi ; `front/src/index.css` en fait des classes Tailwind
+  (`bg-card`, `text-gold`, `font-head`…).
+- **La maquette** : `docs/02-maquettes/index.html`. Elle prépare les écrans
+  d'une US avant leur développement ; pour ce qui est livré, le site fait
+  référence.
 - **Le contexte** : `docs/01-cadrage/projet.md` (qui est l'élève, pourquoi le
   site existe), `docs/01-cadrage/plan-du-site.md`, et les US
   (`docs/03-specs/us/`, listées dans `docs/03-specs/backlog.md`) pour ce que
@@ -89,8 +92,9 @@ Un élève de 3ème qui a un TDAH, et qui n'aime pas réviser. Ce qui en découl
 3. **Faire**, au plus près des composants existants. Un visuel propre à une
    feature va dans ses `components/`, un composant réutilisable dans
    `components/ui/`. Un composant qui n'est plus utilisé se supprime.
-4. **Aligner la maquette** (`docs/02-maquettes/index.html`, `ds.css`) quand un
-   écran ou une règle du design system change : elle reste la référence.
+4. **Le design system** : une règle qui change s'écrit dans la page `/ds`. La
+   maquette ne se met pas à jour après coup : elle ne se touche que pour
+   préparer une US, à la demande.
 5. **Vérifier :**
    - `pnpm lint && pnpm typecheck && pnpm test` ;
    - `pnpm --filter ./front build`, puis `pnpm test:e2e` : les E2E tournent
