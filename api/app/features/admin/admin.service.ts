@@ -8,6 +8,7 @@ import { AI_GRADED } from '../study-sessions/grading';
 import { getChapterContent, getWorksheetForm } from '../tracks/chapters.service';
 import { getTrack, listOpenTracks } from '../tracks/tracks.service';
 import type { Dashboard } from './admin.dto';
+import { countOpenReports } from './reports.service';
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -183,6 +184,7 @@ export const dashboard = async (now = new Date()): Promise<Dashboard> => {
         count: Number(c.count),
       })),
       aiUngraded,
+      openReports: await countOpenReports(),
     },
   };
 };

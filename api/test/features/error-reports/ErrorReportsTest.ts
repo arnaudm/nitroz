@@ -1,9 +1,9 @@
-import { cache, dev } from '@igojs/server';
+import { dev } from '@igojs/server';
 import assert from 'assert';
 
+import ErrorReport from '../../../app/models/ErrorReport';
 import Follower from '../../../app/models/Follower';
 import User from '../../../app/models/User';
-import { parisTodayYmd } from '../../../app/shared/dates';
 import { outbox } from '../../../app/shared/mail';
 
 dev.test();
@@ -18,7 +18,6 @@ const createStudent = async () => {
     track: '3eme-2026-2027',
     onboarded_at: new Date(),
   });
-  await cache.del('error-reports', `${student.id}:${parisTodayYmd()}`);
   return student;
 };
 
@@ -70,6 +69,12 @@ describe('POST /api/error-reports', function () {
 
     // 204 : rien ne revient au navigateur
     assert.strictEqual(res.statusCode, 204);
+    // gardé pour l'administration, avec la réponse donnée et l'attendue du moment
+    const stored = (await ErrorReport.where({ user_id: student.id }).first())!;
+    assert.strictEqual(stored.question_ref, 'M01-f1-ex1-a');
+    assert.strictEqual(stored.given_answer, '12');
+    assert.strictEqual(stored.expected_answer, '17');
+    assert.strictEqual(stored.handled_at, null);
     const question = outbox[0].data.question as Record<string, string>;
     assert.strictEqual(question.given, '12');
     assert.strictEqual(question.expected, '17');

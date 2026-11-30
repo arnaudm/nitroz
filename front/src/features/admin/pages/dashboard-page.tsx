@@ -65,6 +65,9 @@ export function DashboardPage() {
       <PageTitle>Administration</PageTitle>
       <PageHeading className="mb-2.5">Administration</PageHeading>
       <p className="mb-6.5 flex flex-wrap gap-x-6 gap-y-2">
+        <TextLink to="/admin/signalements">
+          Signalements à traiter : {data.content.openReports}
+        </TextLink>
         <TextLink to="/admin/comptes">Retrouver un compte pour le dépanner</TextLink>
       </p>
       <div className="grid items-start gap-3.5 lg:grid-cols-2">

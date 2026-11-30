@@ -8,6 +8,7 @@ import * as accounts from './accounts.service';
 import type { ActionResult } from './accounts.service';
 import * as dto from './admin.dto';
 import * as service from './admin.service';
+import * as reports from './reports.service';
 
 export const dashboard: ApiHandler = async (_req, res: Response<dto.Dashboard>) => {
   res.json(await service.dashboard());
@@ -90,3 +91,23 @@ export const remove: ApiHandler<{
 }> = act('delete', (user, body: { email: string }) => accounts.remove(user, body.email));
 remove.params = dto.AccountId;
 remove.body = dto.DeleteBody;
+
+export const listReports: ApiHandler<{ query: typeof dto.ReportsQuery }> = async (
+  req,
+  res: Response<dto.ReportList>,
+) => {
+  res.json({ reports: await reports.listReports(req.query.handled === 'oui') });
+};
+listReports.query = dto.ReportsQuery;
+
+export const markReport: ApiHandler<{
+  params: typeof dto.ReportId;
+  body: typeof dto.ReportBody;
+}> = async (req, res) => {
+  if (!(await reports.markReport(req.params.id, req.body.handled))) {
+    return void sendProblem(res, 404, { type: '/problems/report-not-found' });
+  }
+  res.status(204).end();
+};
+markReport.params = dto.ReportId;
+markReport.body = dto.ReportBody;

@@ -35,6 +35,8 @@ export interface Dashboard {
     questions: { place: string; label: string; answers: number; rate: number }[];
     confusions: { chapter: string; label: string; count: number }[];
     aiUngraded: number;
+    // les erreurs signalées dans les fiches, pas encore traitées
+    openReports: number;
   };
 }
 
@@ -79,4 +81,25 @@ export interface AccountDetail extends AccountRow {
     sessions: number;
     stars: number;
   } | null;
+}
+
+export const ReportsQuery = z.object({ handled: z.enum(['oui', 'non']).default('non') });
+export const ReportId = z.object({ id: z.coerce.number().int().positive() });
+export const ReportBody = z.object({ handled: z.boolean() });
+
+// Une erreur signalée dans une fiche : où, quoi, et le compte qui l'a signalée
+export interface ReportRow {
+  id: number;
+  createdAt: string;
+  chapter: string;
+  sheet: string;
+  question: { label: string; given: string; expected: string } | null;
+  message: string;
+  accountId: number;
+  role: Role;
+  handled: boolean;
+}
+
+export interface ReportList {
+  reports: ReportRow[];
 }

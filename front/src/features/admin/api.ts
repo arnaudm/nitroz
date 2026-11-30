@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { apiClient } from '@/lib/api-client';
 
-import type { AccountDetail, AccountRow, Dashboard } from './types';
+import type { AccountDetail, AccountRow, Dashboard, ReportRow } from './types';
 
 // Calculé à chaque ouverture : jamais gardé longtemps en cache
 export function useDashboard() {
@@ -61,5 +61,26 @@ export function useAccountAction(id: number) {
       action.kind === 'delete'
         ? queryClient.removeQueries({ queryKey: ['admin', 'account', id] })
         : queryClient.invalidateQueries({ queryKey: ['admin', 'account', id] }),
+  });
+}
+
+export function useReports(handled: boolean) {
+  return useQuery({
+    queryKey: ['admin', 'reports', handled],
+    queryFn: () =>
+      apiClient.get<{ reports: ReportRow[] }>(
+        `/api/admin/reports?handled=${handled ? 'oui' : 'non'}`,
+      ),
+    staleTime: 0,
+  });
+}
+
+// Traité, ou rouvert : les deux listes et le tableau de bord se relisent
+export function useMarkReport() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, handled }: { id: number; handled: boolean }) =>
+      apiClient.put<void>(`/api/admin/reports/${id}`, { handled }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['admin'] }),
   });
 }

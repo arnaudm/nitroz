@@ -19,6 +19,14 @@ test.describe('administration', () => {
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
       .analyze();
     expect(results.violations).toEqual([]);
+
+    // les erreurs signalées dans les fiches, à traiter
+    await page.getByRole('link', { name: /^Signalements à traiter/ }).click();
+    await expect(page.getByRole('heading', { name: 'Signalements', level: 1 })).toBeVisible();
+    const reports = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    expect(reports.violations).toEqual([]);
   });
 
   test('l’éditeur retrouve un compte et lui envoie un lien de connexion', async ({ page }) => {

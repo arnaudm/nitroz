@@ -109,6 +109,10 @@ const routes = createBrowserRouter([
               { path: 'admin', lazy: () => import('@/features/admin/pages/dashboard-page') },
               { path: 'admin/comptes', lazy: () => import('@/features/admin/pages/accounts-page') },
               {
+                path: 'admin/signalements',
+                lazy: () => import('@/features/admin/pages/reports-page'),
+              },
+              {
                 path: 'admin/comptes/:id',
                 lazy: () => import('@/features/admin/pages/account-page'),
               },

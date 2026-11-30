@@ -1,21 +1,19 @@
-import { cache } from '@igojs/server';
-
 import Answer from '../../models/Answer';
 import type { AnswerValue } from '../../models/Answer';
+import ErrorReport from '../../models/ErrorReport';
 import Follower from '../../models/Follower';
 import type { UserRow } from '../../models/User';
 import User from '../../models/User';
-import { parisTodayYmd } from '../../shared/dates';
+import { parisToday } from '../../shared/dates';
 import { sendMail } from '../../shared/mail';
 import { getChapterContent, getWorksheetForm } from '../tracks/chapters.service';
 import type { ReportErrorInput, Sheet } from './error-reports.dto';
 
-// Un signalement part par e-mail à l'équipe ; rien n'est gardé en base
+// Un signalement part par e-mail à l'équipe, et se garde pour l'administration
 export const MAX_REPORTS_PER_DAY = 10;
-const DAY_SECONDS = 24 * 60 * 60;
 const CONTACT = () => process.env.CONTACT_EMAIL || 'contact@nitroz.fr';
 
-const SHEET_LABELS: Record<Sheet, string> = {
+export const SHEET_LABELS: Record<Sheet, string> = {
   cours: 'Fiche de cours',
   'feuille-1': 'Feuille 1',
   'feuille-2': 'Feuille 2',
@@ -82,13 +80,26 @@ export const report = async (user: UserRow, input: ReportErrorInput): Promise<Re
     };
   }
 
-  // au plus 10 par jour : compté dans le cache, pas en base
-  const key = `${user.id}:${parisTodayYmd()}`;
-  const sent = Number((await cache.get('error-reports', key)) ?? 0);
+  // au plus 10 par jour, depuis minuit à Paris
+  const sent = await ErrorReport.where('user_id = ? AND created_at >= ?', [
+    user.id,
+    parisToday(),
+  ]).count();
   if (sent >= MAX_REPORTS_PER_DAY) {
     return { error: 'quota' };
   }
-  await cache.put('error-reports', key, sent + 1, DAY_SECONDS);
+  // gardé pour l'administration (US-45), et envoyé à l'équipe
+  await ErrorReport.create({
+    user_id: user.id,
+    track,
+    chapter: input.chapter,
+    sheet: input.sheet,
+    question_ref: input.question ?? null,
+    question_label: question?.label ?? null,
+    given_answer: question?.given ?? null,
+    expected_answer: question?.expected ?? null,
+    message: input.message,
+  });
 
   const sheet = SHEET_LABELS[input.sheet];
   await sendMail({

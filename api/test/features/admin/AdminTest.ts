@@ -372,4 +372,51 @@ describe('api/admin', function () {
       assert.strictEqual(await User.find(leo.id), null);
     });
   });
+
+  describe('les signalements', function () {
+    it('se listent, les plus récents d’abord, et se marquent traités', async () => {
+      const leo = await createStudent('leo@example.com');
+      await agent.post('/api/error-reports', {
+        session: { userId: leo.id },
+        body: { chapter: 'M01', sheet: 'cours', message: 'Une coquille' },
+      });
+
+      const open = await agent.get('/api/admin/reports', as());
+      const dashboard = await agent.get('/api/admin/dashboard', as());
+
+      assert.strictEqual(open.statusCode, 200);
+      const [report] = open.data.reports;
+      assert.strictEqual(report.sheet, 'Fiche de cours');
+      assert.strictEqual(report.message, 'Une coquille');
+      assert.strictEqual(report.accountId, leo.id);
+      assert.strictEqual(report.role, 'student');
+      assert.strictEqual(dashboard.data.content.openReports, 1);
+
+      const marked = await agent.put(`/api/admin/reports/${report.id}`, {
+        ...as(),
+        body: { handled: true },
+      });
+      const after = await agent.get('/api/admin/reports', as());
+      const handled = await agent.get('/api/admin/reports?handled=oui', as());
+
+      assert.strictEqual(marked.statusCode, 204);
+      assert.deepStrictEqual(after.data.reports, []);
+      assert.strictEqual(handled.data.reports[0].handled, true);
+    });
+
+    it('n’existent pas pour qui n’est pas administrateur, ni pour un signalement inconnu', async () => {
+      const leo = await createStudent('leo@example.com');
+
+      const res = await agent.get('/api/admin/reports', { session: { userId: leo.id } });
+      const missing = await agent.put('/api/admin/reports/999999', {
+        ...as(),
+        body: { handled: true },
+      });
+      const invalid = await agent.put('/api/admin/reports/1', { ...as(), body: {} });
+
+      assert.strictEqual(res.statusCode, 404);
+      assert.strictEqual(missing.statusCode, 404);
+      assert.strictEqual(invalid.statusCode, 400);
+    });
+  });
 });

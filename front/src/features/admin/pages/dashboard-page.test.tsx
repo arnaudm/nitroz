@@ -45,6 +45,7 @@ const DASHBOARD: Dashboard = {
     ],
     confusions: [{ chapter: 'M05 · Calcul littéral', label: 'La double distributivité', count: 4 }],
     aiUngraded: 2,
+    openReports: 4,
   },
 };
 
@@ -56,6 +57,10 @@ describe('DashboardPage', () => {
 
     expect(await screen.findByRole('heading', { name: 'Administration' })).toBeInTheDocument();
     expect(document.title).toBe('Administration · Nitroz');
+    expect(screen.getByRole('link', { name: 'Signalements à traiter : 4' })).toHaveAttribute(
+      'href',
+      '/admin/signalements',
+    );
     expect(screen.getByText('4ème : 0 · 3ème : 42')).toBeInTheDocument();
     expect(screen.getByText('74 %')).toBeInTheDocument();
     expect(screen.getByText('31 sur 42')).toBeInTheDocument();

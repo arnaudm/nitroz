@@ -24,6 +24,7 @@ export interface Dashboard {
     questions: { place: string; label: string; answers: number; rate: number }[];
     confusions: { chapter: string; label: string; count: number }[];
     aiUngraded: number;
+    openReports: number;
   };
 }
 
@@ -52,4 +53,17 @@ export interface AccountDetail extends AccountRow {
     sessions: number;
     stars: number;
   } | null;
+}
+
+// Une erreur signalée dans une fiche : où, quoi, et le compte qui l'a signalée
+export interface ReportRow {
+  id: number;
+  createdAt: string;
+  chapter: string;
+  sheet: string;
+  question: { label: string; given: string; expected: string } | null;
+  message: string;
+  accountId: number;
+  role: 'student' | 'follower';
+  handled: boolean;
 }
