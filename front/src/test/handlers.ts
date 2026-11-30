@@ -37,6 +37,7 @@ export const aStudent = (overrides: Partial<Me> = {}): Me => ({
   firstName: 'Léo',
   avatar: null,
   onboarded: false,
+  admin: false,
   ...overrides,
 });
 

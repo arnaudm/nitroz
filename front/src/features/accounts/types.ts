@@ -9,6 +9,8 @@ export interface Me {
   firstName: string | null;
   avatar: string | null;
   onboarded: boolean;
+  // l'éditeur du site : « Administration » dans son compte
+  admin: boolean;
 }
 
 export interface SignUp {

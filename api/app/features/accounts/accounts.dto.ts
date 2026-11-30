@@ -5,6 +5,7 @@ import type { Weekday } from '../../models/StudySchedule';
 import { AVATARS } from '../../models/User';
 import type { Role, UserRow } from '../../models/User';
 import { getTrack } from '../tracks/tracks.service';
+import { isAdmin } from '../../shared/admin';
 
 // Les messages s'affichent sous les champs : ils s'adressent à l'élève.
 const email = (error: string) => z.string().trim().toLowerCase().pipe(z.email({ error }));
@@ -87,6 +88,8 @@ export interface Me {
   firstName: string | null;
   avatar: string | null;
   onboarded: boolean;
+  // l'éditeur du site (ADMIN_EMAILS) : « Administration » dans son compte
+  admin: boolean;
 }
 
 export const serializeMe = (user: UserRow): Me => ({
@@ -96,4 +99,5 @@ export const serializeMe = (user: UserRow): Me => ({
   firstName: user.first_name,
   avatar: user.avatar,
   onboarded: user.role !== 'student' || user.onboarded_at !== null,
+  admin: isAdmin(user),
 });

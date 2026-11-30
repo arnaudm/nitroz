@@ -427,6 +427,7 @@ describe('api/accounts', function () {
         firstName: 'Léo',
         avatar: null,
         onboarded: false,
+        admin: false,
       });
     });
 

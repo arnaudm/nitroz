@@ -119,3 +119,33 @@ export async function createFollower(studentId: number, access: 'full' | 'encour
   }
   return { email, token };
 }
+
+// L'éditeur du site : l'adresse que playwright.config.ts donne à ADMIN_EMAILS. Il suit
+// un élève, sans quoi la purge des comptes (US-37) le supprimerait.
+export const ADMIN_EMAIL = 'editeur@nitroz.test';
+
+export async function createAdmin() {
+  const { id: studentId } = await createStudent({ onboarded: true });
+  const token = randomBytes(32).toString('base64url');
+  const db = await connect();
+  try {
+    const [user] = await db.execute<mysql.ResultSetHeader>(
+      `INSERT INTO users (role, email) VALUES ('follower', ?)
+       ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)`,
+      [ADMIN_EMAIL],
+    );
+    await db.execute(
+      `INSERT INTO followers (student_id, user_id, email, access, status, accepted_at)
+       VALUES (?, ?, ?, 'full', 'accepted', NOW())`,
+      [studentId, user.insertId, ADMIN_EMAIL],
+    );
+    await db.execute(
+      `INSERT INTO login_links (user_id, token_hash, code_hash, expires_at)
+       VALUES (?, ?, ?, ?)`,
+      [user.insertId, sha256(token), sha256('000000'), new Date(Date.now() + 15 * 60 * 1000)],
+    );
+  } finally {
+    await db.end();
+  }
+  return { token };
+}

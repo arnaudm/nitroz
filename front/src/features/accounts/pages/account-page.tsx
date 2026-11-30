@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 
 import { PageTitle } from '@/components/layout/page-title';
 import { Button } from '@/components/ui/button';
+import { ButtonLink } from '@/components/ui/button-link';
 import { Card } from '@/components/ui/card';
 import { TextField } from '@/components/ui/field';
 import { PageHeading } from '@/components/ui/typography';
@@ -160,6 +161,15 @@ export function AccountPage() {
           <LogoutCard vous={me.role === 'follower'} />
         </div>
         <DeleteCard me={me} />
+        {me.admin && (
+          <Card>
+            <h2 className={cardTitle}>Administration</h2>
+            <p className="mb-3.5 text-muted">Les inscriptions et l’activité.</p>
+            <ButtonLink to="/admin" variant="ghost">
+              Administration
+            </ButtonLink>
+          </Card>
+        )}
       </div>
     </>
   );

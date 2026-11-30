@@ -2,6 +2,7 @@ import { config } from '@igojs/server';
 import type { Express } from 'express';
 
 import accounts from './features/accounts/accounts.routes';
+import admin from './features/admin/admin.routes';
 import chapters from './features/chapters/chapters.routes';
 import confusions from './features/confusions/confusions.routes';
 import errorReports from './features/error-reports/error-reports.routes';
@@ -17,6 +18,7 @@ import { trackVisit } from './shared/last-seen';
 export const init = (app: Express) => {
   app.use(config.api.prefix, trackVisit);
   app.api('/accounts', accounts);
+  app.api('/admin', admin);
   app.api('/chapters', chapters);
   app.api('/confusions', confusions);
   app.api('/error-reports', errorReports);

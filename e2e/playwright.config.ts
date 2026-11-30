@@ -48,7 +48,13 @@ export default defineConfig({
           reuseExistingServer: !process.env.CI,
           timeout: 10_000,
           // sans IA : les rédactions restent hors note, la note ne dépend d'aucun service externe
-          env: { HTTP_PORT: String(API_PORT), AI_API_URL: '', AI_API_KEY: '' },
+          env: {
+            HTTP_PORT: String(API_PORT),
+            AI_API_URL: '',
+            AI_API_KEY: '',
+            // l'éditeur des E2E (fixtures/accounts.ts, ADMIN_EMAIL)
+            ADMIN_EMAILS: 'editeur@nitroz.test',
+          },
         },
         {
           // --host écoute aussi sur 127.0.0.1 : vite écoute par défaut sur
