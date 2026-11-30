@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 165">
+<path d="M58,70 L30,44 L14,40 M30,44 L24,26" style="stroke:#7a1f2b;stroke-width:2.2;fill:none"/>
+<path d="M52,86 L24,96 L8,90 M24,96 L16,114" style="stroke:#7a1f2b;stroke-width:2.2;fill:none"/>
+<path d="M70,104 L64,130 L52,142 M64,130 L74,146" style="stroke:#7a1f2b;stroke-width:2.2;fill:none"/>
+<path d="M74,56 L80,30 L92,20 M80,30 L70,16" style="stroke:#7a1f2b;stroke-width:2.2;fill:none"/>
+<path d="M92,96 L104,120 L118,126" style="stroke:#7a1f2b;stroke-width:2.2;fill:none"/>
+<path d="M50,80 C46,60 62,48 80,52 C98,56 104,70 100,84 C96,100 78,106 64,100 C54,96 52,90 50,80 Z" style="fill:#fde4dc;stroke:#7a1f2b;stroke-width:1.4"/>
+<circle cx="76" cy="78" r="9" style="fill:#b23a48"/>
+<path d="M100,78 L282,78" style="stroke:#7a1f2b;stroke-width:4;fill:none"/>
+<path d="M282,78 L304,58" style="stroke:#7a1f2b;stroke-width:2.2;fill:none"/>
+<circle cx="307" cy="58" r="4.5" style="fill:#b23a48"/>
+<path d="M282,78 L308,78" style="stroke:#7a1f2b;stroke-width:2.2;fill:none"/>
+<circle cx="311" cy="78" r="4.5" style="fill:#b23a48"/>
+<path d="M282,78 L304,98" style="stroke:#7a1f2b;stroke-width:2.2;fill:none"/>
+<circle cx="307" cy="98" r="4.5" style="fill:#b23a48"/>
+<path d="M322,78 L346,78 M318,58 L334,66 L346,74 M318,98 L334,90 L346,82" style="stroke:#1f4e79;stroke-width:2.2;fill:none"/>
+<path d="M346,62 C362,58 378,66 378,78 C378,92 362,98 346,94 Z" style="fill:#dbe8f6;stroke:#1f4e79;stroke-width:1.4"/>
+<circle cx="315" cy="78" r="17" style="fill:none;stroke:#e0a000;stroke-width:1.4;stroke-dasharray:4 3"/>
+<line x1="130" y1="62" x2="242.0" y2="62.0" style="stroke:#e0a000;stroke-width:2.2"/>
+<polygon points="250,62 242.0,66.4 242.0,57.6" style="fill:#e0a000;stroke:#e0a000;stroke-width:1"/>
+<text class="mesure" x="190" y="54" text-anchor="middle" style="font-size:11px">sens du message nerveux</text>
+<line class="fin" x1="76" y1="78" x2="120" y2="140"/>
+<text x="124" y="154" text-anchor="start">noyau</text>
+<line class="fin" x1="92" y1="66" x2="150" y2="22"/>
+<text x="154" y="18" text-anchor="start">corps cellulaire</text>
+<line class="fin" x1="200" y1="80" x2="200" y2="118"/>
+<text x="200" y="132" text-anchor="middle">axone</text>
+<line class="fin" x1="315" y1="95" x2="315" y2="135"/>
+<text x="315" y="149" text-anchor="middle">synapse</text>
+<text class="mesure" x="6" y="132" style="font-size:11px">dendrites</text>
+<text class="mesure" x="378" y="116" text-anchor="end" style="font-size:11px">neurone</text>
+<text class="mesure" x="378" y="129" text-anchor="end" style="font-size:11px">suivant</text>
+</svg>

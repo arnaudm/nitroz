@@ -1,0 +1,10 @@
+{"debut": 1945, "fin": 1993, "pas": 5,
+ "periodes": [[1947.2, 1991.98, "guerre froide"]],
+ "evenements": [
+  [1947.43, "haut", 0, "1947", "plan Marshall"],
+  [1948.48, "bas", 0, "1948-1949", "blocus de Berlin"],
+  [1961.62, "haut", 0, "13 août 1961", "construction du mur de Berlin"],
+  [1962.8, "bas", 0, "octobre 1962", "crise de Cuba"],
+  [1989.86, "haut", 0, "9 novembre 1989", "chute du mur de Berlin"],
+  [1991.98, "bas", 0, "décembre 1991", "fin de l'URSS"]
+ ]}

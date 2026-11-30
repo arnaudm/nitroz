@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 156">
+<rect x="4" y="10" width="286" height="134" rx="8" style="fill:none;stroke:#94a3b8;stroke-width:1.2;stroke-dasharray:6 4"/>
+<text x="14" y="138" text-anchor="start" class="mesure" style="font-size:11px">réseau local 192.168.1.x</text>
+<line x1="40" y1="52" x2="120" y2="100" style="stroke:var(--ink);stroke-width:1.4"/>
+<line x1="140" y1="52" x2="140" y2="100" style="stroke:var(--ink);stroke-width:1.4"/>
+<line x1="240" y1="52" x2="160" y2="100" style="stroke:var(--ink);stroke-width:1.4"/>
+<rect x="24" y="28" width="32" height="22" rx="2" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4"/><rect x="28" y="32" width="24" height="14" style="fill:#fff;stroke:none"/><line x1="40" y1="50" x2="40" y2="55" style="stroke:var(--ink);stroke-width:2"/><line x1="31" y1="56" x2="49" y2="56" style="stroke:var(--ink);stroke-width:2"/>
+<text x="62" y="40" text-anchor="start" class="mesure" style="font-size:11px">.10</text>
+<rect x="129" y="26" width="22" height="8" style="fill:#fff;stroke:var(--ink);stroke-width:1.2"/><rect x="123" y="34" width="34" height="18" rx="2" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4"/><rect x="130" y="48" width="20" height="8" style="fill:#fff;stroke:var(--ink);stroke-width:1.2"/>
+<text x="162" y="40" text-anchor="start" class="mesure" style="font-size:11px">.20</text>
+<rect x="224" y="28" width="32" height="22" rx="2" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4"/><rect x="228" y="32" width="24" height="14" style="fill:#fff;stroke:none"/><line x1="240" y1="50" x2="240" y2="55" style="stroke:var(--ink);stroke-width:2"/><line x1="231" y1="56" x2="249" y2="56" style="stroke:var(--ink);stroke-width:2"/>
+<text x="262" y="40" text-anchor="start" class="mesure" style="font-size:11px">.11</text>
+<rect x="105.0" y="89" width="70" height="22" rx="3" style="fill:#cbd5e1;stroke:var(--ink);stroke-width:1.4"/><rect x="110.0" y="97" width="6" height="6" style="fill:#fff;stroke:var(--ink);stroke-width:0.8"/><rect x="120.8" y="97" width="6" height="6" style="fill:#fff;stroke:var(--ink);stroke-width:0.8"/><rect x="131.6" y="97" width="6" height="6" style="fill:#fff;stroke:var(--ink);stroke-width:0.8"/><rect x="142.4" y="97" width="6" height="6" style="fill:#fff;stroke:var(--ink);stroke-width:0.8"/><rect x="153.2" y="97" width="6" height="6" style="fill:#fff;stroke:var(--ink);stroke-width:0.8"/><rect x="164.0" y="97" width="6" height="6" style="fill:#fff;stroke:var(--ink);stroke-width:0.8"/>
+<text x="140" y="128" text-anchor="middle" style="font-size:12px">commutateur</text>
+<line x1="175" y1="100" x2="273" y2="100" style="stroke:var(--ink);stroke-width:1.4"/>
+<circle cx="290" cy="100" r="17" style="fill:#cbd5e1;stroke:var(--ink);stroke-width:1.4"/><line x1="293" y1="100" x2="302" y2="100" style="stroke:var(--ink);stroke-width:1.6"/><polygon points="306,100 302,97 302,103" style="fill:var(--ink);stroke:none"/><line x1="287" y1="100" x2="278" y2="100" style="stroke:var(--ink);stroke-width:1.6"/><polygon points="274,100 278,97 278,103" style="fill:var(--ink);stroke:none"/><line x1="290" y1="103" x2="290" y2="112" style="stroke:var(--ink);stroke-width:1.6"/><polygon points="290,116 287,112 293,112" style="fill:var(--ink);stroke:none"/><line x1="290" y1="97" x2="290" y2="88" style="stroke:var(--ink);stroke-width:1.6"/><polygon points="290,84 287,88 293,88" style="fill:var(--ink);stroke:none"/>
+<text x="310" y="80" text-anchor="start" class="mesure" style="font-size:11px">.1</text>
+<text x="318" y="140" text-anchor="middle" style="font-size:12px">routeur (box)</text>
+<line x1="307" y1="100" x2="372" y2="92" style="stroke:var(--ink);stroke-width:1.4"/>
+<path d="M389.0,110.0 C369.0,110.0 371.0,86 387.0,84 C385.0,60.0 418,54.0 430,66.0 C440,56.0 479.0,62.0 475.0,84 C491.0,88 487.0,112.0 471.0,110.0 Z" style="fill:#f1f5f9;stroke:var(--ink);stroke-width:1.4"/><text x="430" y="93" text-anchor="middle">Internet</text>
+<text x="430" y="126" text-anchor="middle" class="mesure" style="font-size:11px">routeurs, câbles, fibres</text>
+<line x1="488" y1="84" x2="548" y2="62" style="stroke:var(--ink);stroke-width:1.4"/>
+<line x1="488" y1="98" x2="548" y2="112" style="stroke:var(--ink);stroke-width:1.4"/>
+<rect x="554" y="44" width="32" height="11" rx="1.5" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4"/><circle cx="580" cy="49.5" r="1.6" style="fill:var(--ink)"/><rect x="554" y="56" width="32" height="11" rx="1.5" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4"/><circle cx="580" cy="61.5" r="1.6" style="fill:var(--ink)"/><rect x="554" y="68" width="32" height="11" rx="1.5" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4"/><circle cx="580" cy="73.5" r="1.6" style="fill:var(--ink)"/>
+<text x="570" y="28" text-anchor="middle" style="font-size:12px">serveur web</text>
+<rect x="554" y="98" width="32" height="11" rx="1.5" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4"/><circle cx="580" cy="103.5" r="1.6" style="fill:var(--ink)"/><rect x="554" y="110" width="32" height="11" rx="1.5" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4"/><circle cx="580" cy="115.5" r="1.6" style="fill:var(--ink)"/><rect x="554" y="122" width="32" height="11" rx="1.5" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4"/><circle cx="580" cy="127.5" r="1.6" style="fill:var(--ink)"/>
+<text x="570" y="150" text-anchor="middle" style="font-size:12px">serveur DNS</text>
+</svg>

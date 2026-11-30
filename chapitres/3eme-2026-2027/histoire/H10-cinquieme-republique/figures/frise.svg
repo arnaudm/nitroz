@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 129">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="acc" x1="433" y1="78" x2="461" y2="78" style="stroke-width:7"/>
+<line class="acc" x1="524" y1="78" x2="551" y2="78" style="stroke-width:7"/>
+<line class="acc" x1="578" y1="78" x2="642" y2="78" style="stroke-width:7"/>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">1955</text>
+<line class="fin" x1="95" y1="74" x2="95" y2="82"/>
+<text x="95" y="95" text-anchor="middle" style="font-size:11px">1960</text>
+<line class="fin" x1="159" y1="74" x2="159" y2="82"/>
+<text x="159" y="95" text-anchor="middle" style="font-size:11px">1965</text>
+<line class="fin" x1="224" y1="74" x2="224" y2="82"/>
+<text x="224" y="95" text-anchor="middle" style="font-size:11px">1970</text>
+<line class="fin" x1="288" y1="74" x2="288" y2="82"/>
+<text x="288" y="95" text-anchor="middle" style="font-size:11px">1975</text>
+<line class="fin" x1="353" y1="74" x2="353" y2="82"/>
+<text x="353" y="95" text-anchor="middle" style="font-size:11px">1980</text>
+<line class="fin" x1="418" y1="74" x2="418" y2="82"/>
+<text x="418" y="95" text-anchor="middle" style="font-size:11px">1985</text>
+<line class="fin" x1="482" y1="74" x2="482" y2="82"/>
+<text x="482" y="95" text-anchor="middle" style="font-size:11px">1990</text>
+<line class="fin" x1="547" y1="74" x2="547" y2="82"/>
+<text x="547" y="95" text-anchor="middle" style="font-size:11px">1995</text>
+<line class="fin" x1="611" y1="74" x2="611" y2="82"/>
+<text x="611" y="95" text-anchor="middle" style="font-size:11px">2000</text>
+<line class="pointille" x1="79" y1="75" x2="79" y2="60"/>
+<circle cx="79" cy="78" r="3"/>
+<text x="79" y="44" text-anchor="middle" style="font-size:11px">1958</text>
+<text class="mesure" x="79" y="56" text-anchor="middle" style="font-size:11px">naissance de la Ve République</text>
+<line class="pointille" x1="131" y1="100" x2="131" y2="101"/>
+<circle cx="131" cy="78" r="3"/>
+<text x="131" y="112" text-anchor="middle" style="font-size:11px">1962</text>
+<text class="mesure" x="131" y="124" text-anchor="middle" style="font-size:11px">président élu au suffrage universel direct</text>
+<line class="pointille" x1="203" y1="75" x2="203" y2="60"/>
+<circle cx="203" cy="78" r="3"/>
+<text x="203" y="44" text-anchor="middle" style="font-size:11px">mai 1968</text>
+<text class="mesure" x="203" y="56" text-anchor="middle" style="font-size:11px">crise de Mai 68</text>
+<line class="pointille" x1="370" y1="100" x2="370" y2="101"/>
+<circle cx="370" cy="78" r="3"/>
+<text x="370" y="112" text-anchor="middle" style="font-size:11px">10 mai 1981</text>
+<text class="mesure" x="370" y="124" text-anchor="middle" style="font-size:11px">alternance : Mitterrand élu</text>
+<line class="pointille" x1="433" y1="75" x2="433" y2="60"/>
+<circle cx="433" cy="78" r="3"/>
+<text x="433" y="44" text-anchor="middle" style="font-size:11px">1986-1988</text>
+<text class="mesure" x="433" y="56" text-anchor="middle" style="font-size:11px">1re cohabitation</text>
+<line class="pointille" x1="524" y1="75" x2="524" y2="60"/>
+<circle cx="524" cy="78" r="3"/>
+<text x="524" y="44" text-anchor="middle" style="font-size:11px">1993-1995</text>
+<text class="mesure" x="524" y="56" text-anchor="middle" style="font-size:11px">2e cohabitation</text>
+<line class="pointille" x1="578" y1="100" x2="578" y2="101"/>
+<circle cx="578" cy="78" r="3"/>
+<text x="578" y="112" text-anchor="middle" style="font-size:11px">1997-2002</text>
+<text class="mesure" x="578" y="124" text-anchor="middle" style="font-size:11px">3e cohabitation</text>
+</svg>

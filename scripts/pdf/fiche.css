@@ -45,9 +45,9 @@ header {
   border-radius: 0 3mm 3mm 0;
 }
 header { position: relative; }
-/* Marque Nitroz, en haut à droite, comme l'en-tête du site */
+/* Marque Nitroz, en bas à droite de l'en-tête : un titre long garde toute la largeur */
 header .marque {
-  position: absolute; top: 2.5mm; right: 4mm;
+  position: absolute; bottom: 2.5mm; right: 4mm;
   display: flex; align-items: center; gap: 1.6mm;
   font: italic 800 11pt "Rubik", sans-serif; color: var(--ink);
 }
@@ -134,6 +134,8 @@ main h1:first-child { margin-top: 0; }
 @media screen { body { width: 186mm; margin: 0; } }
 body.corrige { font-size: 10.5pt; }
 td:empty { height: 9mm; }
+/* Dans une cellule, le champ suit la largeur de sa colonne : 28 mm × 5 colonnes débordait de la page */
+td .trou { min-width: 20mm; }
 body.exercices table { width: 100%; }
 body.exercices .colonnes li { margin: 1.6mm 0; }
 blockquote {

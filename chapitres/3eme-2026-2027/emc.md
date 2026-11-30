@@ -21,19 +21,19 @@ Priorité : ★★★ cœur du programme de 3e, ★★ fréquent, ★ en appui.
 ## Thème 2 : L'opinion
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| E04 | L'opinion publique : médias, réseaux sociaux, sondages | ★★★ | ☐ |
-| E05 | S'informer à l'ère numérique : désinformation, complotisme, IA ; les lanceurs d'alerte | ★★★ | ☐ |
+| E04 | L'opinion publique : médias, réseaux sociaux, sondages | ★★★ | ☑ |
+| E05 | S'informer à l'ère numérique : désinformation, complotisme, IA ; les lanceurs d'alerte | ★★★ | ☑ |
 
 ## Thème 3 : L'engagement collectif
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| E06 | Voter : élections et référendum | ★★★ | ☐ |
-| E07 | S'engager : partis, syndicats, associations, démocratie scolaire, liberté de manifester | ★★★ | ☐ |
+| E06 | Voter : élections et référendum | ★★★ | ☑ |
+| E07 | S'engager : partis, syndicats, associations, démocratie scolaire, liberté de manifester | ★★★ | ☑ |
 
 ## Méthode
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| E08 | Méthode : répondre à une situation pratique d'EMC au brevet | ★★★ | ☐ |
+| E08 | Méthode : répondre à une situation pratique d'EMC au brevet | ★★★ | ☑ |
 
 ## Sources
 - Arrêté du 29 mai 2024 (JO du 12 juin 2024) : https://ent2d.ac-bordeaux.fr/disciplines/lettres-histoire/wp-content/uploads/sites/5/2024/06/Nvx_Prog_EMC.pdf

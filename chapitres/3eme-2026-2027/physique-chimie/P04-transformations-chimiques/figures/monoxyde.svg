@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 108">
+<circle cx="22.0" cy="22.0" r="10" style="fill:#2d2d2d;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="40.0" cy="22.0" r="10" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="22.0" cy="50.0" r="10" style="fill:#2d2d2d;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="40.0" cy="50.0" r="10" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<text x="64" y="41" text-anchor="middle" style="font-size:16px">+</text>
+<circle cx="86.0" cy="36.0" r="10" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="104.0" cy="36.0" r="10" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<line x1="126" y1="36" x2="152" y2="36"/>
+<polygon points="158,36 150,32 150,40" style="fill:#1d2433;stroke:none"/>
+<circle cx="174.0" cy="22.0" r="10" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="210.0" cy="22.0" r="10" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="192.0" cy="22.0" r="10" style="fill:#2d2d2d;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="174.0" cy="50.0" r="10" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="210.0" cy="50.0" r="10" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="192.0" cy="50.0" r="10" style="fill:#2d2d2d;stroke:#1d2433;stroke-width:1.2"/>
+<text class="mesure" x="63" y="80" text-anchor="middle">avant (réactifs)</text>
+<text class="mesure" x="192" y="80" text-anchor="middle">après (produits)</text>
+<circle cx="60" cy="100" r="6" style="fill:#2d2d2d;stroke:#1d2433;stroke-width:1"/>
+<text class="mesure" x="70" y="104">carbone</text>
+<circle cx="155" cy="100" r="6" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1"/>
+<text class="mesure" x="165" y="104">oxygène</text>
+</svg>

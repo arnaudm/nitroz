@@ -9,6 +9,14 @@ C'est le principe qui **sépare l'État et les religions** :
 - tous les citoyens sont **égaux**, quelle que soit leur religion.
 :::
 
+::: explication
+Pense à un arbitre de foot : il ne soutient aucune équipe et applique les mêmes règles à tous. L'État laïque fait pareil avec les religions : il n'en préfère aucune. Chacun choisit librement de croire ou de ne pas croire, et tous ont les mêmes droits.
+
+[plus simple]
+
+L'État ne prend parti pour aucune religion ; chacun est libre de croire ou non.
+:::
+
 ## 1. Les textes fondateurs
 
 | Date | Texte | Ce qu'il dit |
@@ -25,10 +33,26 @@ C'est le principe qui **sépare l'État et les religions** :
 Les **agents publics** (enseignants, policiers, employés de mairie…) ne montrent **pas** leur religion pendant leur travail : ils servent **tous** les citoyens de la même façon.
 :::
 
+::: explication
+À la mairie ou en classe, la personne en face de toi représente l'État. Elle doit traiter tout le monde de la même façon, comme un arbitre qui ne porte pas le maillot d'une des deux équipes. Elle a le droit d'avoir une religion, mais elle ne la montre pas pendant son travail.
+
+[plus simple]
+
+Celui qui travaille pour l'État ne montre pas sa religion au travail.
+:::
+
 [colonne]
 
 ::: definition Les citoyens : libres
 Dans la rue et les lieux publics, chacun peut **exprimer sa religion**, tant qu'il respecte l'**ordre public** et la loi. Exception : les **élèves** de l'école publique (loi de 2004).
+:::
+
+::: explication
+Dans la rue, au parc ou au supermarché, tu es libre de porter un signe religieux, ou aucun. La limite, c'est la loi et l'ordre public. À l'école publique, c'est différent : les élèves ne portent pas de signe religieux qui se remarque tout de suite (« ostensible ») ; un petit signe discret reste permis.
+
+[plus simple]
+
+Dans la rue, chacun peut montrer sa religion ; à l'école publique, les élèves non.
 :::
 ::::
 
@@ -40,6 +64,14 @@ La laïcité rend la **politique indépendante des religions** : les lois sont v
 - La laïcité **n'interdit pas** les religions et n'est pas contre elles : elle **garantit** la liberté de chacun.
 - Ne pas confondre **espace public** (la rue : liberté d'exprimer sa religion) et **service public** (la mairie, l'école : neutralité des agents).
 - Aucune croyance ne permet de **refuser la loi** ou un **enseignement** (cours de SVT, de sport…).
+:::
+
+::: explication
+La laïcité ne dit pas « pas de religion » : elle dit « chacun la sienne, ou aucune, et l'État ne s'en mêle pas ». La rue, c'est l'espace public : chacun y est libre. La mairie ou le collège, c'est le service public : ceux qui y travaillent sont neutres. Et la religion n'est jamais une raison pour ne pas aller au cours de SVT ou de sport.
+
+[plus simple]
+
+La laïcité protège toutes les croyances ; elle n'est contre aucune.
 :::
 
 ::: retenir

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 155">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">1985</text>
+<line class="fin" x1="99" y1="74" x2="99" y2="82"/>
+<text x="99" y="95" text-anchor="middle" style="font-size:11px">1990</text>
+<line class="fin" x1="168" y1="74" x2="168" y2="82"/>
+<text x="168" y="95" text-anchor="middle" style="font-size:11px">1995</text>
+<line class="fin" x1="237" y1="74" x2="237" y2="82"/>
+<text x="237" y="95" text-anchor="middle" style="font-size:11px">2000</text>
+<line class="fin" x1="306" y1="74" x2="306" y2="82"/>
+<text x="306" y="95" text-anchor="middle" style="font-size:11px">2005</text>
+<line class="fin" x1="374" y1="74" x2="374" y2="82"/>
+<text x="374" y="95" text-anchor="middle" style="font-size:11px">2010</text>
+<line class="fin" x1="443" y1="74" x2="443" y2="82"/>
+<text x="443" y="95" text-anchor="middle" style="font-size:11px">2015</text>
+<line class="fin" x1="512" y1="74" x2="512" y2="82"/>
+<text x="512" y="95" text-anchor="middle" style="font-size:11px">2020</text>
+<line class="fin" x1="581" y1="74" x2="581" y2="82"/>
+<text x="581" y="95" text-anchor="middle" style="font-size:11px">2025</text>
+<line class="fin" x1="650" y1="74" x2="650" y2="82"/>
+<text x="650" y="95" text-anchor="middle" style="font-size:11px">2030</text>
+<line class="pointille" x1="97" y1="75" x2="97" y2="60"/>
+<circle cx="97" cy="78" r="3"/>
+<text x="97" y="44" text-anchor="middle" style="font-size:11px">1989</text>
+<text class="mesure" x="97" y="56" text-anchor="middle" style="font-size:11px">chute du mur</text>
+<line class="pointille" x1="114" y1="100" x2="114" y2="101"/>
+<circle cx="114" cy="78" r="3"/>
+<text x="114" y="112" text-anchor="middle" style="font-size:11px">1991</text>
+<text class="mesure" x="114" y="124" text-anchor="middle" style="font-size:11px">guerre du Golfe</text>
+<line class="pointille" x1="158" y1="75" x2="158" y2="34"/>
+<circle cx="158" cy="78" r="3"/>
+<text x="158" y="18" text-anchor="middle" style="font-size:11px">avril-juillet 1994</text>
+<text class="mesure" x="158" y="30" text-anchor="middle" style="font-size:11px">génocide des Tutsi au Rwanda</text>
+<line class="pointille" x1="175" y1="100" x2="175" y2="127"/>
+<circle cx="175" cy="78" r="3"/>
+<text x="175" y="138" text-anchor="middle" style="font-size:11px">juillet 1995</text>
+<text class="mesure" x="175" y="150" text-anchor="middle" style="font-size:11px">massacre de Srebrenica</text>
+<line class="pointille" x1="260" y1="75" x2="260" y2="60"/>
+<circle cx="260" cy="78" r="3"/>
+<text x="260" y="44" text-anchor="middle" style="font-size:11px">11 septembre 2001</text>
+<text class="mesure" x="260" y="56" text-anchor="middle" style="font-size:11px">attentats aux États-Unis</text>
+<line class="pointille" x1="281" y1="100" x2="281" y2="101"/>
+<circle cx="281" cy="78" r="3"/>
+<text x="281" y="112" text-anchor="middle" style="font-size:11px">2003</text>
+<text class="mesure" x="281" y="124" text-anchor="middle" style="font-size:11px">guerre d'Irak</text>
+<line class="pointille" x1="535" y1="75" x2="535" y2="60"/>
+<circle cx="535" cy="78" r="3"/>
+<text x="535" y="44" text-anchor="middle" style="font-size:11px">août 2021</text>
+<text class="mesure" x="535" y="56" text-anchor="middle" style="font-size:11px">les talibans reprennent l'Afghanistan</text>
+<line class="pointille" x1="542" y1="100" x2="542" y2="101"/>
+<circle cx="542" cy="78" r="3"/>
+<text x="542" y="112" text-anchor="middle" style="font-size:11px">24 février 2022</text>
+<text class="mesure" x="542" y="124" text-anchor="middle" style="font-size:11px">la Russie envahit l'Ukraine</text>
+</svg>

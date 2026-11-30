@@ -18,6 +18,8 @@ Un élève laisse refroidir une substance liquide et relève sa température tou
 | Cyclohexane | 6,5 °C |
 | Acide stéarique | 69 °C |
 | Naphtalène | 80 °C |
+
+*Exemple :* une substance qui se solidifie à 80 °C est du naphtalène.
 ::::
 
 1. Quel est l'état de la substance au début de l'expérience ? [...=liquide] Et à la fin ? [...=solide]

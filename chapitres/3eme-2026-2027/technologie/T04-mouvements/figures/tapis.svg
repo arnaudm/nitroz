@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150">
+<line x1="98.0" y1="79.9" x2="294.1" y2="107.6" style="stroke:#7c5c3b;stroke-width:3.2"/><line x1="98.0" y1="52.1" x2="294.1" y2="24.4" style="stroke:#7c5c3b;stroke-width:3.2"/>
+<circle cx="100" cy="66" r="14" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4"/><circle cx="100" cy="66" r="10" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><circle cx="100" cy="66" r="3.0" style="fill:#fff;stroke:var(--ink);stroke-width:1.2"/>
+<circle cx="300" cy="66" r="42" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4"/><circle cx="300" cy="66" r="38" style="fill:none;stroke:var(--ink);stroke-width:0.8"/><circle cx="300" cy="66" r="8.4" style="fill:#fff;stroke:var(--ink);stroke-width:1.2"/>
+<rect x="20" y="46" width="50" height="40" rx="4" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4"/>
+<text x="45" y="70" text-anchor="middle" class="mesure" style="font-size:11px">moteur</text>
+<line x1="70" y1="66" x2="96" y2="66" style="stroke:var(--ink);stroke-width:3"/>
+<path d="M77.4,57.8 A24,24 0 0 1 108.2,43.4" style="stroke:#2459c9;stroke-width:2.2;fill:none"/><polygon points="114.8,45.8 109.7,39.2 106.7,47.7" style="fill:#2459c9;stroke:none"/>
+<text x="100" y="122" text-anchor="middle" class="mesure">poulie du moteur</text>
+<text x="100" y="138" text-anchor="middle" class="mesure">Ø 4 cm</text>
+<text x="300" y="128" text-anchor="middle" class="mesure">poulie du tambour</text>
+<text x="300" y="144" text-anchor="middle" class="mesure" style="font-size:11px">(entraîne le tapis)</text>
+</svg>

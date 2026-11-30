@@ -12,7 +12,7 @@ Calculatrice autorisée. Données : masses volumiques en g/cm³.
 ## Exercice 1 : Identifier un métal
 
 ::::colonnes
-Un objet métallique de 79 g est plongé dans une éprouvette graduée contenant de l'eau.
+Un objet en métal de 79 g est plongé dans l'eau d'une éprouvette graduée. *Exemple :* 54 g, de 40 à 60 mL : $V = 20$ cm³, $\rho = 2{,}7$ g/cm³, aluminium.
 
 1. Lis le volume d'eau avant et après.
 2. Déduis-en le volume de l'objet en cm³.
@@ -30,7 +30,7 @@ Un objet métallique de 79 g est plongé dans une éprouvette graduée contenant
 
 ## Exercice 2 : Le cocktail à étages
 
-L'huile, l'eau et le sirop ne se mélangent pas. Range-les du haut vers le bas du verre, puis justifie.
+L'huile, l'eau et le sirop ne se mélangent pas. Range-les du haut vers le bas du verre, puis justifie. *Exemple :* le pétrole (0,80) reste au-dessus de l'eau (1,00), car il est moins dense.
 
 En haut : [...=huile] · au milieu : [...=eau] · en bas : [...=sirop|sirop de grenadine]
 
@@ -38,9 +38,7 @@ En haut : [...=huile] · au milieu : [...=eau] · en bas : [...=sirop|sirop de g
 
 ## Exercice 3 : La couronne du roi — comme au brevet ⭐
 
-> **Document.** Selon la légende, le roi demanda à Archimède si sa couronne était en or pur.
-
-La couronne a une masse de 1 000 g et un volume de 60 cm³.
+> **Document.** Le roi demande à Archimède si sa couronne (1 000 g, 60 cm³) est en or pur.
 
 1. Calcule la masse volumique de la couronne, arrondie au dixième.
 2. La couronne est-elle en or pur ? Justifie.

@@ -5,6 +5,8 @@ duree: 20 min
 
 ## Exercice 1 : Lire des chiffres
 
+Réponds par une phrase. *Exemple :* « 3 actifs sur 4 vont au travail en voiture » → la voiture domine.
+
 > - En France, **93 %** des habitants vivent dans l'**aire d'attraction d'une ville**.
 > - L'aire d'attraction de **Paris** compte environ **13 millions** d'habitants, soit près d'**un habitant sur cinq**.
 >

@@ -20,6 +20,13 @@ Avec **ET**, il faut que la porte soit fermée **et** que l'on appuie : c'est un
 
 La réponse doit contenir : avec ET, il faut les **deux conditions** (porte fermée) ; c'est une question de **sécurité** (avec OU, il démarrerait porte ouverte).
 
+::: piege Erreurs fréquentes à surveiller
+- Confondre **condition** et **boucle** : *si … alors* teste une fois, *répéter* recommence.
+- Lire *mettre x à x × 2* comme « x vaut 2 » : on prend l'ancienne valeur de x (5) et on la double.
+- Écrire *allumé* pour 19 °C : 19 < 19 est **faux**, le programme va dans le « sinon ».
+- Croire qu'avec **ET** une seule condition suffit : il faut **les deux**.
+:::
+
 # Feuille 2
 
 ## Exercice 1 : L'algorithme
@@ -40,6 +47,8 @@ La réponse doit contenir : une boucle **répéter indéfiniment** ; **dedans**,
 2. Entrée : **température** (mesurée par le capteur). Sorties, dans l'ordre du programme : **vitesse** (du ventilateur) puis **voyant rouge**.
 
 ::: piege Erreurs fréquentes à surveiller
+- Mettre le test **avant** la boucle : le détecteur n'est alors regardé qu'une fois, au démarrage.
+- Oublier *attendre 30 secondes* ou *éteindre l'éclairage* : la lumière s'éteindrait aussitôt, ou resterait allumée.
 - Écrire *température > 30* une deuxième fois, ou se tromper de sens (*température < 25*) : on est déjà dans le « sinon » du premier test, donc on sait que la température vaut 30 ou moins.
 - Changer le nom de la variable (*temp* au lieu de *température*) : au brevet, la correction vérifie que l'on utilise les **noms exacts** du document.
 :::

@@ -5,7 +5,7 @@ duree: 20 min
 
 ## Exercice 1 : QCM
 
-Coche la bonne réponse.
+Coche la bonne réponse. *Exemple :* Le Premier ministre est nommé par → **le Président de la République**.
 
 1. Le Président de la République est élu pour : ☐ 4 ans  ☑ 5 ans  ☐ 7 ans
 2. Le Parlement est formé de : ☑ l'Assemblée nationale et le Sénat  ☐ l'Assemblée nationale et le Gouvernement  ☐ le Sénat et le Conseil constitutionnel
@@ -18,7 +18,7 @@ Coche la bonne réponse.
 >
 > — Constitution du 4 octobre 1958, article 61-1 (ajouté en 2008)
 
-> **Document 2 :** Karim est jugé devant un tribunal. Son avocate estime que la loi utilisée contre lui ne respecte pas un droit garanti par la Constitution. Elle pose une **question prioritaire de constitutionnalité (QPC)**.
+> **Document 2 :** Une commerçante conteste une amende devant le tribunal. Son avocate estime que la loi appliquée ne respecte pas un droit garanti par la Constitution. Elle pose une **question prioritaire de constitutionnalité (QPC)**.
 >
 > *(Situation écrite pour l'exercice.)*
 

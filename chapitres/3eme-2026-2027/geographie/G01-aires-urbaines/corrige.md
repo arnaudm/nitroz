@@ -18,6 +18,9 @@ titre: Les aires urbaines
 ::: piege Erreurs fréquentes à surveiller
 - Confondre **banlieue** (collée à la ville) et **périurbain** (plus loin, au milieu des champs).
 - Croire que « vivre à la campagne » veut dire « vivre loin de la ville » : la plupart des habitants des villages travaillent en ville.
+- Schéma : inverser **couronne périurbaine** (3, encore dans l'aire urbaine) et **espace rural** (4, en dehors).
+- Exercice 3, question 1 : ne répondre qu'à une moitié. Il faut le lieu où Léa **habite** et celui où elle **travaille**.
+- Exercice 3, question 3 : ne citer qu'un problème, ou deux fois le même (« bouchons » et « embouteillages »).
 :::
 
 # Feuille 2
@@ -32,4 +35,11 @@ Aujourd'hui, 93 % des Français vivent dans une aire urbaine, c'est-à-dire sous
 
 ::: astuce Pour le parent
 Au brevet, le développement construit est noté sur : **une introduction**, **des paragraphes organisés**, **le vocabulaire géographique** (ici : ville-centre, périurbain, mobilités pendulaires, métropolisation) et **au moins un exemple précis** (Paris, Lyon…). Vérifier ces 4 points plutôt que la longueur.
+:::
+
+::: piege Erreurs fréquentes à surveiller
+- Question 1 : recopier le chiffre (« 93 % vivent dans une aire ») sans dire ce qu'il montre : presque tous les Français vivent **sous l'influence d'une ville**.
+- Question 2 : répondre « métropole » au lieu du phénomène, la **métropolisation**.
+- Développement construit : oublier l'**introduction** ou l'**exemple précis** (Paris, Lyon…), ou faire une liste de mots sans phrases reliées.
+- Confondre **banlieue** et **périurbain** dans la partie 1.
 :::

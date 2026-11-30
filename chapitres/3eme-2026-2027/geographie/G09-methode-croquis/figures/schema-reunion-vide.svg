@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 220">
+<rect x="0" y="0" width="340" height="220" style="fill:#eef5fb;stroke:none;stroke-width:0"/>
+<ellipse cx="140" cy="112" rx="118" ry="88" style="fill:#f0a050;fill-opacity:0.85;stroke:#5b6475;stroke-width:1.3"/>
+<ellipse cx="136" cy="110" rx="80" ry="56" style="fill:#cfe3b4;stroke:none"/>
+<circle cx="130.0" cy="34.0" r="9" style="fill:#c8322f;stroke:#fff;stroke-width:1"/>
+<circle cx="80.0" cy="176.0" r="5.5" style="fill:#c8322f;stroke:#fff;stroke-width:1"/>
+<rect x="42" y="50" width="13" height="13" style="fill:#3b82c4;stroke:#fff;stroke-width:1"/>
+<polygon points="202,152 214,130 226,152" style="fill:#8a4b0f;stroke:#fff;stroke-width:1"/>
+<line x1="206.0" y1="44.0" x2="243.3" y2="14.8" style="stroke:#7c3aed;stroke-width:3.5;stroke-linecap:butt"/><polygon points="252.0,8.0 247.4,20.0 239.3,9.6" style="fill:#7c3aed;stroke:none"/>
+<text x="262.0" y="18.0" style="font-size:9.5px;font-weight:400;fill:#5b6475;font-style:italic">vers l'Hexagone</text>
+<text x="262.0" y="30.0" style="font-size:9.5px;font-weight:400;fill:#5b6475;font-style:italic">(9 000 km)</text>
+<text x="16.0" y="210.0" style="font-size:10px;font-weight:400;fill:#3b82c4;font-style:italic">océan Indien</text>
+<text x="144.0" y="30.0" text-anchor="middle" style="font-size:18px;font-weight:700">1</text>
+<text x="170.0" y="192.0" text-anchor="middle" style="font-size:18px;font-weight:700">2</text>
+<text x="126.0" y="118.0" text-anchor="middle" style="font-size:18px;font-weight:700">3</text>
+<text x="28.0" y="60.0" text-anchor="middle" style="font-size:18px;font-weight:700">4</text>
+<text x="232.0" y="148.0" text-anchor="middle" style="font-size:18px;font-weight:700">5</text>
+<text x="212.0" y="22.0" text-anchor="middle" style="font-size:18px;font-weight:700">6</text>
+</svg>

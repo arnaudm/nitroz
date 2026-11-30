@@ -1,0 +1,11 @@
+{"debut": 1945, "fin": 2030, "pas": 10,
+ "periodes": [[1958.0, 1993.83, "CEE"], [1993.83, 2030, "Union européenne"]],
+ "evenements": [
+  [1950.35, "haut", 0, "9 mai 1950", "déclaration Schuman"],
+  [1957.23, "bas", 0, "25 mars 1957", "traité de Rome"],
+  [1979.44, "haut", 0, "1979", "Parlement européen élu"],
+  [1992.1, "bas", 0, "7 février 1992", "traité de Maastricht"],
+  [2002.0, "haut", 0, "2002", "l'euro en pièces et billets"],
+  [2004.33, "bas", 1, "2004", "10 nouveaux pays"],
+  [2020.08, "bas", 0, "31 janvier 2020", "le Royaume-Uni quitte l'UE"]
+ ]}

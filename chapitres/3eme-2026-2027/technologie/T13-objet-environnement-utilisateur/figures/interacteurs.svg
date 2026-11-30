@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 160">
+<line x1="126" y1="22" x2="148.0" y2="66.0"/>
+<line x1="126" y1="80" x2="148.0" y2="80.0"/>
+<line x1="126" y1="138" x2="148.0" y2="94.0"/>
+<line x1="294" y1="22" x2="272.0" y2="66.0"/>
+<line x1="294" y1="80" x2="272.0" y2="80.0"/>
+<line x1="294" y1="138" x2="272.0" y2="94.0"/>
+<ellipse cx="210.0" cy="80.0" rx="66" ry="30" style="fill:#fff;stroke:var(--accent);stroke-width:2.4"/>
+<text x="210.0" y="77.0" text-anchor="middle">trottinette</text>
+<text x="210.0" y="94.0" text-anchor="middle">électrique</text>
+<rect x="2" y="2" width="124" height="40" rx="6" style="fill:#fff"/>
+<text x="64.0" y="19" text-anchor="middle">utilisateur</text>
+<text class="acc-t" x="64.0" y="35" text-anchor="middle">usager</text>
+<rect x="2" y="60" width="124" height="40" rx="6" style="fill:#fff"/>
+<text x="64.0" y="77" text-anchor="middle">piétons</text>
+<text class="acc-t" x="64.0" y="93" text-anchor="middle">usager</text>
+<rect x="2" y="118" width="124" height="40" rx="6" style="fill:#fff"/>
+<text x="64.0" y="135" text-anchor="middle">réglages (appli)</text>
+<text class="acc-t" x="64.0" y="151" text-anchor="middle">donnée</text>
+<rect x="294" y="2" width="124" height="40" rx="6" style="fill:#fff"/>
+<text x="356.0" y="19" text-anchor="middle">pluie</text>
+<text class="acc-t" x="356.0" y="35" text-anchor="middle">environnement</text>
+<rect x="294" y="60" width="124" height="40" rx="6" style="fill:#fff"/>
+<text x="356.0" y="77" text-anchor="middle">sol, trottoir</text>
+<text class="acc-t" x="356.0" y="93" text-anchor="middle">environnement</text>
+<rect x="294" y="118" width="124" height="40" rx="6" style="fill:#fff"/>
+<text x="356.0" y="135" text-anchor="middle">chargeur</text>
+<text class="acc-t" x="356.0" y="151" text-anchor="middle">autre objet</text>
+</svg>

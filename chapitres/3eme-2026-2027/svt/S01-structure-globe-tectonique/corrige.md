@@ -27,6 +27,10 @@ La correction des phrases fausses doit contenir : a) le manteau est **solide** ;
 ::: piege Erreurs fréquentes à surveiller
 - Croire que les plaques « flottent sur la lave » : c'est l'idée fausse la plus répandue.
 - Confondre croûte et lithosphère.
+- Inverser noyau externe et noyau interne : le noyau interne est au centre (solide), le noyau externe l'entoure (liquide).
+- Croire que le manteau est liquide : il est solide, mais se déforme très lentement.
+- Cocher « faux » sans écrire la phrase corrigée : la correction dit ce qui est juste.
+- Répondre « continents » au lieu de « plaques » : une plaque porte souvent un continent et un morceau d'océan.
 :::
 
 # Feuille 2
@@ -51,6 +55,14 @@ Le cadre doit contenir les deux calculs : $2{,}5 \times 100$ et la conversion en
    La réponse doit contenir : le sens de variation (*plus loin, plus profond*) et au moins deux **valeurs** du tableau.
 3. Les séismes se produisent dans la plaque rigide. Leur profondeur augmente régulièrement en s'éloignant de la fosse : ils dessinent donc un **plan incliné** qui s'enfonce sous le Japon. Cela montre que la plaque océanique **plonge** sous l'autre plaque : c'est une subduction.
    La réponse doit contenir : les séismes suivent la plaque, leur profondeur augmente avec la distance, **donc** la plaque s'enfonce de plus en plus profond sous l'autre.
+
+::: piege Erreurs fréquentes à surveiller
+- Confondre subduction et collision : en subduction, une plaque océanique plonge sous l'autre ; en collision, deux continents se heurtent et forment des montagnes.
+- Oublier de convertir : 250 cm font 2,5 m, pas 250 m.
+- Diviser 5 000 km par 2,5 cm sans convertir les km en cm : les deux longueurs doivent être dans la même unité.
+- Écrire « la profondeur augmente » sans valeur du tableau.
+- Décrire les données sans conclure : il faut écrire « donc la plaque s'enfonce sous l'autre ».
+:::
 
 ::: astuce Pour le parent
 La question 2 attend des **valeurs chiffrées** relevées dans le tableau (« de 10 km à 250 km »), pas seulement « ça augmente ». La question 3 doit relier les données au problème posé (« donc la plaque plonge »).

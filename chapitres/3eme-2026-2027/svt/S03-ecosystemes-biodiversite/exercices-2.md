@@ -5,11 +5,11 @@ duree: 20 min
 
 ## Exercice 1 : Les trois niveaux de biodiversité
 
-Pour chaque phrase, coche le niveau de biodiversité dont il s'agit.
+Pour chaque phrase, coche le niveau de biodiversité dont il s'agit. *Exemple :* « Ce lac abrite douze sortes de poissons » : espèces.
 
 | | Écosystèmes | Espèces | Individus (génétique) |
 |---|---|---|---|
-| a) Dans la commune, il y a une forêt, des prairies et une mare. | ☑ | ☐ | ☐ |
+| a) La commune a une forêt, des prairies et une mare. | ☑ | ☐ | ☐ |
 | b) Trente espèces d'oiseaux vivent dans ce jardin. | ☐ | ☑ | ☐ |
 | c) Les escargots de cette espèce ont des coquilles de couleurs différentes. | ☐ | ☐ | ☑ |
 

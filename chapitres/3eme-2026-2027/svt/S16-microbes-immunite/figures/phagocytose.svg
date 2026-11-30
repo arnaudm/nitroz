@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 134">
+<circle cx="50" cy="66" r="30" style="fill:#dbe8f5;stroke:#4a6b8a;stroke-width:1.4"/>
+<path d="M38,80 C42,72 58,72 62,80 C58,88 42,88 38,80 Z" style="fill:#8fa9cf;stroke:#4a6b8a;stroke-width:1"/>
+<rect x="62" y="28" width="24" height="11" rx="5.5" transform="rotate(-35 74 33)" style="fill:#8bc34a;stroke:#4e7a1e;stroke-width:1.2"/>
+<path d="M117,66 A30,30 0 1 0 177,66 C177,52 172,44 170,32 Q168,20 160,24 Q156,36 147,38 Q138,36 134,24 Q126,20 124,32 C122,44 117,52 117,66 Z" style="fill:#dbe8f5;stroke:#4a6b8a;stroke-width:1.4"/>
+<path d="M135,80 C139,72 155,72 159,80 C155,88 139,88 135,80 Z" style="fill:#8fa9cf;stroke:#4a6b8a;stroke-width:1"/>
+<rect x="135" y="22" width="24" height="11" rx="5.5" style="fill:#8bc34a;stroke:#4e7a1e;stroke-width:1.2"/>
+<circle cx="240" cy="66" r="30" style="fill:#dbe8f5;stroke:#4a6b8a;stroke-width:1.4"/>
+<path d="M228,80 C232,72 248,72 252,80 C248,88 232,88 228,80 Z" style="fill:#8fa9cf;stroke:#4a6b8a;stroke-width:1"/>
+<circle cx="240" cy="56" r="13" style="fill:#fff6cf;stroke:#b08a2e;stroke-width:1"/>
+<rect x="231" y="51" width="9" height="7" rx="3" style="fill:#8bc34a;stroke:#4e7a1e;stroke-width:1.2"/>
+<rect x="242" y="55" width="8" height="6" rx="3" style="fill:#8bc34a;stroke:#4e7a1e;stroke-width:1.2"/>
+<rect x="235" y="60" width="6" height="5" rx="2.5" style="fill:#8bc34a;stroke:#4e7a1e;stroke-width:1.2"/>
+<circle cx="335" cy="66" r="30" style="fill:#dbe8f5;stroke:#4a6b8a;stroke-width:1.4"/>
+<path d="M323,80 C327,72 343,72 347,80 C343,88 327,88 323,80 Z" style="fill:#8fa9cf;stroke:#4a6b8a;stroke-width:1"/>
+<circle cx="352" cy="26" r="2.6" style="fill:#4e7a1e"/>
+<circle cx="360" cy="34" r="2.6" style="fill:#4e7a1e"/>
+<circle cx="346" cy="20" r="2.6" style="fill:#4e7a1e"/>
+<circle cx="364" cy="24" r="2.6" style="fill:#4e7a1e"/>
+<line x1="348" y1="40" x2="356" y2="31" style="stroke:#4e7a1e;stroke-width:1.4"/>
+<polygon points="358.0,29.0 356.7,34.5 352.6,30.8" style="fill:#4e7a1e;stroke:#4e7a1e;stroke-width:1"/>
+<line x1="86" y1="66" x2="104" y2="66" style="stroke:#333;stroke-width:1.6"/>
+<polygon points="108.0,66.0 101.0,69.8 101.0,62.1" style="fill:#333;stroke:#333;stroke-width:1"/>
+<line x1="183" y1="66" x2="201" y2="66" style="stroke:#333;stroke-width:1.6"/>
+<polygon points="205.0,66.0 198.0,69.8 198.0,62.1" style="fill:#333;stroke:#333;stroke-width:1"/>
+<line x1="277" y1="66" x2="295" y2="66" style="stroke:#333;stroke-width:1.6"/>
+<polygon points="299.0,66.0 292.0,69.8 292.0,62.1" style="fill:#333;stroke:#333;stroke-width:1"/>
+<text x="50" y="116" text-anchor="middle">1. adhésion</text>
+<text x="147" y="116" text-anchor="middle">2. ingestion</text>
+<text x="240" y="116" text-anchor="middle">3. digestion</text>
+<text x="335" y="116" text-anchor="middle">4. rejet</text>
+<text x="335" y="130" text-anchor="middle">des déchets</text>
+<text x="96" y="16" class="mesure" style="font-size:11px">bactérie</text>
+<text x="50" y="60" class="mesure" text-anchor="middle" style="font-size:10px">phagocyte</text>
+</svg>

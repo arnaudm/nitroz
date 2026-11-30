@@ -5,7 +5,7 @@ duree: 15 min
 
 ## Exercice 1 : Dans l'atome
 
-Complète le tableau. Tous les atomes sont électriquement neutres.
+Complète le tableau. Tous les atomes sont électriquement neutres. *Exemple :* lithium, symbole Li, $Z = 3$ : 3 protons et 3 électrons.
 
 | Atome | Symbole | Numéro atomique $Z$ | Nombre de protons | Nombre d'électrons |
 |---|---|---|---|---|
@@ -16,14 +16,14 @@ Complète le tableau. Tous les atomes sont électriquement neutres.
 
 ## Exercice 2 : Lire une formule chimique
 
-Écris le nombre d'atomes de chaque sorte, puis le nombre total d'atomes. Un tiret veut dire « aucun ».
+Écris le nombre d'atomes de chaque sorte, puis le nombre total d'atomes. Un tiret veut dire « aucun ». *Exemple :* $\text{NH}_3$ : 3 H, 1 N, soit 4 atomes.
 
-| Molécule | Formule | Hydrogène H | Carbone C | Azote N | Oxygène O | Total |
-|---|---|---|---|---|---|---|
-| Eau | $\text{H}_2\text{O}$ | [...=2] | – | – | [...=1] | [...=3] |
-| Dioxyde de carbone | $\text{CO}_2$ | – | [...=1] | – | [...=2] | [...=3] |
-| Méthane | $\text{CH}_4$ | [...=4] | [...=1] | – | – | [...=5] |
-| Protoxyde d'azote | $\text{N}_2\text{O}$ | – | – | [...=2] | [...=1] | [...=3] |
+| Formule | H | C | N | O | Total |
+|---|---|---|---|---|---|
+| $\text{H}_2\text{O}$ | [...=2] | – | – | [...=1] | [...=3] |
+| $\text{CO}_2$ | – | [...=1] | – | [...=2] | [...=3] |
+| $\text{CH}_4$ | [...=4] | [...=1] | – | – | [...=5] |
+| $\text{N}_2\text{O}$ | – | – | [...=2] | [...=1] | [...=3] |
 
 ## Exercice 3 : Les modèles moléculaires ⭐
 

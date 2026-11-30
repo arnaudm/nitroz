@@ -5,7 +5,7 @@ duree: 15 min
 
 ## Exercice 1 : Qui fait quoi ?
 
-Écris la lettre du rôle de chaque institution.
+Écris la lettre du rôle de chaque institution. *Exemple :* Banque centrale européenne → gère l'euro (pas dans la liste).
 
 ::::colonnes
 | Institution | Lettre |
@@ -24,6 +24,8 @@ duree: 15 min
 ::::
 
 ## Exercice 2 : Vrai ou faux ?
+
+Coche la bonne case. *Exemple :* « Tous les pays de l'UE ont l'euro. » → **faux** (la Suède garde sa couronne).
 
 | | Vrai | Faux |
 |---|---|---|

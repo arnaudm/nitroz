@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 225">
+<rect x="120" y="40" width="140" height="140" style="fill:#fff4cc;stroke:none"/>
+<line x1="50" y1="162.5" x2="330" y2="162.5" style="stroke:#c9ced6;stroke-width:0.8"/>
+<line x1="50" y1="145" x2="330" y2="145" style="stroke:#c9ced6;stroke-width:0.8"/>
+<line x1="50" y1="127.5" x2="330" y2="127.5" style="stroke:#c9ced6;stroke-width:0.8"/>
+<line x1="50" y1="110" x2="330" y2="110" style="stroke:#c9ced6;stroke-width:0.8"/>
+<line x1="50" y1="92.5" x2="330" y2="92.5" style="stroke:#c9ced6;stroke-width:0.8"/>
+<line x1="50" y1="75" x2="330" y2="75" style="stroke:#c9ced6;stroke-width:0.8"/>
+<line x1="50" y1="57.5" x2="330" y2="57.5" style="stroke:#c9ced6;stroke-width:0.8"/>
+<line x1="50" y1="40" x2="330" y2="40" style="stroke:#c9ced6;stroke-width:0.8"/>
+<text class="mesure" x="44" y="184" text-anchor="end">7</text>
+<text class="mesure" x="44" y="149" text-anchor="end">8</text>
+<text class="mesure" x="44" y="114" text-anchor="end">9</text>
+<text class="mesure" x="44" y="79" text-anchor="end">10</text>
+<text class="mesure" x="44" y="44" text-anchor="end">11</text>
+<text class="mesure" x="50" y="196" text-anchor="middle">0</text>
+<line x1="120" y1="180" x2="120" y2="40" style="stroke:#c9ced6;stroke-width:0.8"/>
+<text class="mesure" x="120" y="196" text-anchor="middle">5</text>
+<line x1="190" y1="180" x2="190" y2="40" style="stroke:#c9ced6;stroke-width:0.8"/>
+<text class="mesure" x="190" y="196" text-anchor="middle">10</text>
+<line x1="260" y1="180" x2="260" y2="40" style="stroke:#c9ced6;stroke-width:0.8"/>
+<text class="mesure" x="260" y="196" text-anchor="middle">15</text>
+<line x1="330" y1="180" x2="330" y2="40" style="stroke:#c9ced6;stroke-width:0.8"/>
+<text class="mesure" x="330" y="196" text-anchor="middle">20</text>
+<line x1="50" y1="180" x2="336" y2="180"/>
+<line x1="50" y1="180" x2="50" y2="34"/>
+<polyline class="acc" points="50,138.0 120,145.0 260,75.0 330,82.0"/>
+<polyline points="50,138.0 330,138.0" style="stroke:#1d2433;stroke-width:2.2;stroke-dasharray:6 4;fill:none"/>
+<text class="mesure" x="190" y="214" text-anchor="middle">Temps (min)</text>
+<text class="mesure" x="12" y="110" text-anchor="middle" transform="rotate(-90 12 110)">Dioxygène dans l’eau (mg/L)</text>
+<line class="acc" x1="56" y1="14" x2="78" y2="14"/>
+<text class="mesure" x="83" y="18" style="font-size:11px">avec élodée</text>
+<line x1="160" y1="14" x2="182" y2="14" style="stroke:#1d2433;stroke-width:2.2;stroke-dasharray:6 4"/>
+<text class="mesure" x="187" y="18" style="font-size:11px">témoin, sans élodée</text>
+<rect x="124" y="44" width="12" height="10" style="fill:#f9c74f;stroke:none"/>
+<text class="mesure" x="140" y="53" style="font-size:11px">lampe allumée</text>
+</svg>

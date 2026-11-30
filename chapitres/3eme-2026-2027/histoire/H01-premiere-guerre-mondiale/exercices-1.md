@@ -5,7 +5,7 @@ duree: 15 min
 
 ## Exercice 1 : Les repères
 
-Écris la lettre de l'événement qui correspond à chaque date.
+Écris la lettre de l'événement qui correspond à chaque date. *Exemple :* août 1914 → début de la guerre (pas dans la liste).
 
 ::::colonnes
 | Date | Lettre |
@@ -25,7 +25,7 @@ duree: 15 min
 
 ## Exercice 2 : Le vocabulaire
 
-Trouve le mot qui correspond à chaque définition.
+Trouve le mot qui correspond à chaque définition. *Exemple :* Contrôle des journaux et des lettres pour cacher les mauvaises nouvelles : **censure**.
 
 1. Nom donné aux soldats français de la Grande Guerre : [...=poilus|les poilus|poilu]
 2. Long fossé creusé dans la terre où vivent et combattent les soldats : [...=tranchée|une tranchée|tranchées]

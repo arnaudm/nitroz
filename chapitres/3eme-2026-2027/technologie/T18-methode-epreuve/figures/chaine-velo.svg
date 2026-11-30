@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 90">
+<polygon class="acc" points="10,22 120,22 120,72 10,72"/>
+<text class="acc-t" style="font-size:12px" x="65.0" y="44.0" text-anchor="middle">Bloc 1</text>
+<text x="65.0" y="59.0" text-anchor="middle">ALIMENTER</text>
+<polygon class="acc" points="190,22 300,22 300,72 190,72"/>
+<text class="acc-t" style="font-size:12px" x="245.0" y="44.0" text-anchor="middle">Bloc 2</text>
+<text x="245.0" y="59.0" text-anchor="middle">DISTRIBUER</text>
+<polygon class="acc" points="370,22 480,22 480,72 370,72"/>
+<text class="acc-t" style="font-size:12px" x="425.0" y="44.0" text-anchor="middle">Bloc 3</text>
+<text x="425.0" y="59.0" text-anchor="middle">CONVERTIR</text>
+<polygon class="acc" points="550,22 660,22 660,72 550,72"/>
+<text class="acc-t" style="font-size:12px" x="605.0" y="44.0" text-anchor="middle">Bloc 4</text>
+<text x="605.0" y="59.0" text-anchor="middle">TRANSMETTRE</text>
+<line x1="120" y1="47" x2="181" y2="47"/><polygon points="180,42 190,47 180,52" style="fill:var(--ink)"/>
+<text class="acc-t" x="155" y="38" text-anchor="middle" style="font-size:13px">a</text>
+<line x1="300" y1="47" x2="361" y2="47"/><polygon points="360,42 370,47 360,52" style="fill:var(--ink)"/>
+<text class="acc-t" x="335" y="38" text-anchor="middle" style="font-size:13px">b</text>
+<line x1="480" y1="47" x2="541" y2="47"/><polygon points="540,42 550,47 540,52" style="fill:var(--ink)"/>
+<text class="acc-t" x="515" y="38" text-anchor="middle" style="font-size:13px">c</text>
+<line x1="660" y1="47" x2="723" y2="47"/><polygon points="722,42 732,47 722,52" style="fill:var(--ink)"/>
+<text class="acc-t" x="696" y="38" text-anchor="middle" style="font-size:13px">d</text>
+<text class="mesure" x="700" y="66" text-anchor="middle">roue</text>
+</svg>

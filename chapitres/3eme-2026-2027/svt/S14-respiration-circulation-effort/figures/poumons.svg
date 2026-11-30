@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-26 0 376 230">
+<path d="M76,70 C52,62 22,110 18,168 C16,196 42,204 74,192 C82,188 82,176 82,160 L82,82 Z" style="fill:#f7c6c0;stroke:#333;stroke-width:1"/>
+<path d="M104,70 C128,62 156,110 160,168 C162,196 136,204 108,192 C100,186 112,176 104,166 C100,160 98,150 98,140 L98,82 Z" style="fill:#f7c6c0;stroke:#333;stroke-width:1"/>
+<path d="M90,8 L90,66 M90,66 C80,76 64,86 52,104 M52,104 L42,140 M52,104 L62,132 M90,66 C100,76 116,86 128,104 M128,104 L138,140 M128,104 L118,132" style="stroke:#7d5a50;stroke-width:9;fill:none"/>
+<path d="M90,8 L90,66 M90,66 C80,76 64,86 52,104 M52,104 L42,140 M52,104 L62,132 M90,66 C100,76 116,86 128,104 M128,104 L138,140 M128,104 L118,132" style="stroke:#f3e2d6;stroke-width:6;fill:none"/>
+<circle cx="42" cy="146" r="9" style="fill:none;stroke:#333;stroke-width:1.2"/>
+<line class="pointille" x1="50" y1="140" x2="214" y2="52"/>
+<line class="pointille" x1="50" y1="152" x2="214" y2="190"/>
+<circle cx="275" cy="121" r="72" style="fill:#fbfbfb;stroke:#333;stroke-width:1.2"/>
+<path d="M226,78 L248,96" style="stroke:#7d5a50;stroke-width:15;fill:none"/>
+<path d="M226,78 L248,96" style="stroke:#f3e2d6;stroke-width:12;fill:none"/>
+<circle cx="268" cy="118" r="32" style="fill:#fde4dc;stroke:#7d5a50;stroke-width:1.6"/>
+<path d="M234,176 C254,170 272,166 292,164 C316,160 322,132 316,110 C312,96 310,84 322,76" style="stroke:#7a1f2b;stroke-width:12;fill:none"/>
+<path d="M234,176 C254,170 272,166 292,164 C316,160 322,132 316,110 C312,96 310,84 322,76" style="stroke:#c62828;stroke-width:9;fill:none"/>
+<line x1="280" y1="132" x2="298" y2="150" style="stroke:#1d4ed8;stroke-width:2"/>
+<polygon points="301.0,153.0 293.3,150.8 298.8,145.3" style="fill:#1d4ed8;stroke:#1d4ed8;stroke-width:1"/>
+<line x1="312" y1="112" x2="292" y2="114" style="stroke:#374151;stroke-width:2"/>
+<polygon points="288.0,114.4 294.6,109.9 295.3,117.5" style="fill:#374151;stroke:#374151;stroke-width:1"/>
+<polygon points="325.0,71.0 324.7,80.1 317.1,75.6" style="fill:#c62828;stroke:#c62828;stroke-width:1"/>
+<text x="246" y="122" class="mesure" style="font-size:11px">air</text>
+<text x="262" y="142" style="font-size:11px;fill:#1d4ed8">O₂</text>
+<text x="266" y="108" style="font-size:11px;fill:#374151">CO₂</text>
+<line class="fin" x1="96" y1="30" x2="120" y2="30"/>
+<text x="124" y="34">trachée</text>
+<line class="fin" x1="66" y1="82" x2="40" y2="70"/>
+<text x="36" y="74" text-anchor="end">bronche</text>
+<line class="fin" x1="30" y1="160" x2="20" y2="212"/>
+<text x="20" y="224" text-anchor="start">poumon</text>
+<line class="fin" x1="252" y1="92" x2="240" y2="34"/>
+<text x="240" y="30" text-anchor="middle">alvéole</text>
+<line class="fin" x1="246" y1="172" x2="240" y2="210"/>
+<text x="240" y="223" text-anchor="middle">capillaire sanguin</text>
+</svg>

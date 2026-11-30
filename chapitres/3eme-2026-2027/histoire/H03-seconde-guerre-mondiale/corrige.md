@@ -21,6 +21,9 @@ Plus de la moitié des 60 millions de morts sont des **civils**. Deux exemples p
 ::: piege Erreurs fréquentes à surveiller
 - Confondre **camp de concentration** (travail forcé, mort lente) et **centre de mise à mort** (assassinat dès l'arrivée, comme à Treblinka ou Auschwitz-Birkenau).
 - Placer la fin de la guerre au 8 mai 1945 partout : c'est la fin **en Europe**. Le Japon capitule le **2 septembre 1945**.
+- Ordre : placer le débarquement en Normandie (1944) avant Stalingrad (1943), ou Pearl Harbor (1941) avant l'invasion de la Pologne (1939).
+- Vocabulaire : écrire seulement « génocide » pour la question 2. Le génocide des Juifs d'Europe a un nom, la **Shoah** (le mot du programme).
+- Exercice 3 : dire que les civils meurent « beaucoup » sans exemple précis. Il faut deux exemples nommés (génocide des Juifs, bombardement d'une ville…).
 :::
 
 # Feuille 2
@@ -43,4 +46,11 @@ Attendu : une introduction (1939-1945, définition de la guerre d'anéantissemen
 
 ::: astuce Pour le parent
 Sujet sensible : prendre le temps d'en parler. Pour le brevet, l'essentiel est d'employer le **vocabulaire exact** (génocide, Shoah, centre de mise à mort, crime contre l'humanité) et de donner des **chiffres et des lieux** précis.
+:::
+
+::: piege Erreurs fréquentes à surveiller
+- Question 1 : donner la nature sans dire ce que montre la photo (le **nuage** de la bombe atomique au-dessus d'**Hiroshima**).
+- Question 2 : répondre « l'Amérique » ou oublier la seconde ville : ce sont les **États-Unis**, puis **Nagasaki**.
+- Question 3 : parler de la puissance de la bombe sans dire que les **civils** sont visés : c'est ce qui fait une guerre d'anéantissement.
+- Développement construit : oublier un des trois thèmes, ou écrire sans date ni chiffre (juin 1941, 6 millions de Juifs, août 1945).
 :::

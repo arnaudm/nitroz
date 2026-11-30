@@ -12,7 +12,9 @@ duree: 20 min
 
 [colonne]
 
-1\. Quelle est la nature de ce document ? Quand et où a-t-il été pris ?
+*Exemple (autre document) :* « C'est une affiche électorale du parti nazi, en Allemagne, en 1932. »
+
+1\. Nature du document ? Quand et où a-t-il été pris ?
 
 [lignes 2]
 

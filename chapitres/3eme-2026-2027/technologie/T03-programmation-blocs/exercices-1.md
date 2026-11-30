@@ -6,13 +6,15 @@ duree: 15 min
 ## Exercice 1 : Le vocabulaire
 
 Écris la lettre de l'exemple qui correspond à chaque mot.
-**a)** *si lumière < 30 alors* **b)** *répéter 5 fois* **c)** *quand le drapeau est cliqué* **d)** *score*
+**a)** *si lumière < 30 alors* **b)** *répéter 5 fois* **c)** *quand le drapeau est cliqué* **d)** *score* **e)** *allumer la LED*
 
-| Événement | Variable | Condition | Boucle |
-|---|---|---|---|
-| [...=c] | [...=d] | [...=a] | [...=b] |
+| *Exemple :* Action | Événement | Variable | Condition | Boucle |
+|---|---|---|---|---|
+| **e** | [...=c] | [...=d] | [...=a] | [...=b] |
 
 ## Exercice 2 : Que vaut la variable à la fin ?
+
+Écris la valeur de la variable à la fin. *Exemple :* mettre n à 2, puis répéter 3 fois « ajouter 1 à n » → n = **5**.
 
 ::::colonnes
 ```
@@ -46,7 +48,7 @@ répéter indéfiniment
         éteindre le chauffage
 ```
 
-Que fait le chauffage pour chaque température ? Écris *allumé* ou *éteint*.
+Que fait le chauffage pour chaque température ? Écris *allumé* ou *éteint*. *Exemple :* 12 °C → **allumé** (12 < 19).
 
 | 17 °C | 22 °C | 19 °C |
 |---|---|---|

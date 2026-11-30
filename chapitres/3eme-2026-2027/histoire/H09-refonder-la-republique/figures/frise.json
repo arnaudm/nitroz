@@ -1,0 +1,9 @@
+{"debut": 1944, "fin": 1947.5,
+ "periodes": [[1944.42, 1946.82, ""]],
+ "evenements": [
+  [1944.2, "haut", 0, "15 mars 1944", "programme du CNR"],
+  [1944.3, "bas", 0, "21 avril 1944", "droit de vote des femmes"],
+  [1945.33, "bas", 0, "29 avril 1945", "premier vote des femmes"],
+  [1945.76, "haut", 0, "4 octobre 1945", "Sécurité sociale"],
+  [1946.82, "haut", 0, "27 octobre 1946", "Constitution de la IVe République"]
+ ]}

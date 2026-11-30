@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 100">
+<circle cx="30" cy="26" r="20" style="fill:#f4c7c3;stroke:#1d2433;stroke-width:1.4"/>
+<circle cx="30" cy="26" r="2.5" style="fill:#1d2433"/>
+<text x="12" y="22" style="font-size:12px">G</text>
+<line x1="30" y1="26" x2="30" y2="86" style="stroke:#d63a2f;stroke-width:2.6"/>
+<polygon points="30,98 23,84 37,84" style="fill:#d63a2f;stroke:none"/>
+<text x="42" y="80" style="font-size:15px">P</text>
+<line class="fin" x1="42" y1="62" x2="53" y2="62"/>
+<polygon points="57,62 51,59 51,65" style="fill:#1d2433;stroke:none"/>
+</svg>

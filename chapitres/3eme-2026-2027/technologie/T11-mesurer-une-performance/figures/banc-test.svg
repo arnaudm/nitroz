@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 170">
+<line x1="10" y1="110" x2="410" y2="110"/>
+<line class="pointille" x1="90" y1="40" x2="90" y2="125"/>
+<line class="pointille" x1="350" y1="40" x2="350" y2="125"/>
+<text class="mesure" x="90" y="34" text-anchor="middle">départ</text>
+<text class="mesure" x="350" y="34" text-anchor="middle">arrivée</text>
+<rect x="40" y="76" width="50" height="24" rx="4" style="stroke:var(--accent);stroke-width:2.4;fill:none"/>
+<circle cx="52" cy="104" r="6"/><circle cx="78" cy="104" r="6"/>
+<rect x="84" y="82" width="6" height="12" style="fill:var(--ink);stroke:none"/>
+<text class="acc-t" x="65" y="70" text-anchor="middle">robot</text>
+<line x1="100" y1="88" x2="140" y2="88"/><polygon points="140.0,93.0 140.0,83.0 150,88" style="fill:var(--ink);stroke:none"/>
+<line x1="220" y1="140" x2="340" y2="140"/><polygon points="340.0,145.0 340.0,135.0 350,140" style="fill:var(--ink);stroke:none"/>
+<line x1="220" y1="140" x2="100" y2="140"/><polygon points="100.0,135.0 100.0,145.0 90,140" style="fill:var(--ink);stroke:none"/>
+<text class="acc-t" x="220" y="160" text-anchor="middle">distance d = 2 m (mètre ruban)</text>
+<circle cx="230" cy="70" r="20" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<rect x="225" y="42" width="10" height="6" style="fill:var(--ink);stroke:none"/>
+<line x1="230" y1="70" x2="230" y2="56"/><line x1="230" y1="70" x2="240" y2="76"/>
+<text class="mesure" x="258" y="66">chronomètre :</text>
+<text class="mesure" x="258" y="82">durée t</text>
+</svg>

@@ -5,7 +5,7 @@ duree: 15 min
 
 ## Exercice 1 : Le vocabulaire
 
-Complète avec : *ville-centre, banlieue, périurbain, mobilités pendulaires, métropole, étalement urbain*.
+Complète avec : *ville-centre, banlieue, périurbain, mobilités pendulaires, métropole, étalement urbain*. *Exemple :* La ville-centre et sa banlieue, ensemble : **pôle** (pas dans la liste).
 
 1. Une très grande ville qui concentre les emplois et les pouvoirs : [...=métropole|une métropole]
 2. Les trajets quotidiens entre domicile et travail : [...=mobilités pendulaires|les mobilités pendulaires]
@@ -21,7 +21,7 @@ Complète avec : *ville-centre, banlieue, périurbain, mobilités pendulaires, m
 
 [colonne]
 
-Complète avec : *banlieue, couronne périurbaine, espace rural, mobilités pendulaires, ville-centre*.
+Complète avec : *banlieue, couronne périurbaine, espace rural, mobilités pendulaires, ville-centre*. *Exemple :* sur un autre schéma, la route qui fait le tour de la ville se légende **rocade**.
 
 1. [...=ville-centre|la ville-centre|ville centre]
 2. [...=banlieue|la banlieue]

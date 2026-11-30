@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 262">
+<text class="acc-t" x="370" y="22" text-anchor="middle">CHAÎNE D'INFORMATION</text>
+<polygon class="acc" points="130,35 250,35 250,87 130,87"/>
+<text style="font-size:15px" x="190.0" y="50.5" text-anchor="middle">1</text>
+<text class="mesure" style="font-size:13px" x="190.0" y="65.5" text-anchor="middle">capteur de</text>
+<text class="mesure" style="font-size:13px" x="190.0" y="80.5" text-anchor="middle">présence</text>
+<polygon class="acc" points="310,35 430,35 430,87 310,87"/>
+<text style="font-size:15px" x="370.0" y="50.5" text-anchor="middle">2</text>
+<text class="mesure" style="font-size:13px" x="370.0" y="65.5" text-anchor="middle">carte</text>
+<text class="mesure" style="font-size:13px" x="370.0" y="80.5" text-anchor="middle">programmable</text>
+<polygon class="acc" points="490,35 610,35 610,87 490,87"/>
+<text style="font-size:15px" x="550.0" y="50.5" text-anchor="middle">3</text>
+<text class="mesure" style="font-size:13px" x="550.0" y="65.5" text-anchor="middle">feu</text>
+<text class="mesure" style="font-size:13px" x="550.0" y="80.5" text-anchor="middle">bicolore</text>
+<line x1="20" y1="61" x2="121" y2="61"/><polygon points="120,56 130,61 120,66" style="fill:var(--ink)"/>
+<line x1="250" y1="61" x2="301" y2="61"/><polygon points="300,56 310,61 300,66" style="fill:var(--ink)"/>
+<line x1="430" y1="61" x2="481" y2="61"/><polygon points="480,56 490,61 480,66" style="fill:var(--ink)"/>
+<line x1="610" y1="61" x2="711" y2="61"/><polygon points="710,56 720,61 710,66" style="fill:var(--ink)"/>
+<text class="mesure" x="72" y="52" text-anchor="middle">voiture</text>
+<text class="mesure" x="668" y="52" text-anchor="middle">conducteur</text>
+<polyline points="550,87 550,128 245,128 245,170"/>
+<polygon points="240,168 250,168 245,178" style="fill:var(--ink)"/>
+<text class="mesure" x="400" y="121" text-anchor="middle">ordres</text>
+<polygon class="acc" points="10,178 120,178 120,230 10,230"/>
+<text style="font-size:15px" x="65.0" y="193.5" text-anchor="middle">4</text>
+<text class="mesure" style="font-size:13px" x="65.0" y="208.5" text-anchor="middle">secteur</text>
+<text class="mesure" style="font-size:13px" x="65.0" y="223.5" text-anchor="middle">230 V</text>
+<polygon class="acc" points="190,178 300,178 300,230 190,230"/>
+<text style="font-size:15px" x="245.0" y="201.0" text-anchor="middle">5</text>
+<text class="mesure" style="font-size:13px" x="245.0" y="216.0" text-anchor="middle">variateur</text>
+<polygon class="acc" points="370,178 480,178 480,230 370,230"/>
+<text style="font-size:15px" x="425.0" y="193.5" text-anchor="middle">6</text>
+<text class="mesure" style="font-size:13px" x="425.0" y="208.5" text-anchor="middle">moteur</text>
+<text class="mesure" style="font-size:13px" x="425.0" y="223.5" text-anchor="middle">électrique</text>
+<polygon class="acc" points="550,178 660,178 660,230 550,230"/>
+<text style="font-size:15px" x="605.0" y="193.5" text-anchor="middle">7</text>
+<text class="mesure" style="font-size:13px" x="605.0" y="208.5" text-anchor="middle">réducteur</text>
+<text class="mesure" style="font-size:13px" x="605.0" y="223.5" text-anchor="middle">à engrenages</text>
+<line x1="120" y1="204" x2="181" y2="204"/><polygon points="180,199 190,204 180,209" style="fill:var(--ink)"/>
+<line x1="300" y1="204" x2="361" y2="204"/><polygon points="360,199 370,204 360,209" style="fill:var(--ink)"/>
+<text class="acc-t" x="335" y="197" text-anchor="middle" style="font-size:15px">b</text>
+<line x1="480" y1="204" x2="541" y2="204"/><polygon points="540,199 550,204 540,209" style="fill:var(--ink)"/>
+<text class="acc-t" x="515" y="197" text-anchor="middle" style="font-size:15px">c</text>
+<line x1="660" y1="204" x2="723" y2="204"/><polygon points="722,199 732,204 722,209" style="fill:var(--ink)"/>
+<text class="acc-t" x="340" y="254" text-anchor="middle">CHAÎNE D'ÉNERGIE</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 196">
+<circle cx="110" cy="100" r="92" style="fill:#e9eef2;stroke:#333;stroke-width:1.4"/>
+<circle cx="110" cy="100" r="86" style="fill:#e6d9a8;stroke:#9c8a4a;stroke-width:1"/>
+<circle cx="62" cy="58" r="34" style="fill:#fbf8ee;stroke:#c8bb8a;stroke-width:0.8"/>
+<circle cx="62" cy="142" r="15" style="fill:#fbf8ee;stroke:#c8bb8a;stroke-width:0.8"/>
+<circle cx="158" cy="142" r="24" style="fill:#fbf8ee;stroke:#c8bb8a;stroke-width:0.8"/>
+<circle cx="62" cy="58" r="9" style="fill:#ffffff;stroke:#333;stroke-width:1"/>
+<text x="62" y="62.5" text-anchor="middle" style="font-size:11px">A</text>
+<circle cx="158" cy="58" r="9" style="fill:#ffffff;stroke:#333;stroke-width:1"/>
+<text x="158" y="62.5" text-anchor="middle" style="font-size:11px">B</text>
+<circle cx="62" cy="142" r="9" style="fill:#ffffff;stroke:#333;stroke-width:1"/>
+<text x="62" y="146.5" text-anchor="middle" style="font-size:11px">C</text>
+<circle cx="158" cy="142" r="9" style="fill:#ffffff;stroke:#333;stroke-width:1"/>
+<text x="158" y="146.5" text-anchor="middle" style="font-size:11px">D</text>
+<line class="fin" x1="62" y1="24" x2="62" y2="6"/>
+<text class="mesure" x="66" y="10" style="font-size:10px">zone claire</text>
+<line class="fin" x1="185" y1="92" x2="212" y2="78"/>
+<text class="mesure" x="214" y="74" style="font-size:10px">bactéries</text>
+</svg>

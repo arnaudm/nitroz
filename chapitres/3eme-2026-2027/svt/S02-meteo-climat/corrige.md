@@ -24,6 +24,13 @@ Les arbres **absorbent le CO₂** de l'air pour faire leur photosynthèse. Si on
 
 La réponse doit contenir : les arbres **absorbent le CO₂** ; sans eux, ce CO₂ **reste dans l'air** (et le bois brûlé en rejette).
 
+::: piege Erreurs fréquentes à surveiller
+- Classer « climat » une phrase sur un seul jour chaud : une date précise (hier, demain, cet après-midi) indique la **météo**.
+- Écrire que les gaz à effet de serre bloquent la lumière du Soleil : ils la laissent passer, et retiennent la chaleur renvoyée par le sol.
+- Confondre l'effet de serre avec le trou dans la couche d'ozone : ce sont deux phénomènes différents.
+- Pour la déforestation, parler seulement de l'oxygène produit par les arbres : la réponse attendue porte sur le **CO₂ absorbé**.
+:::
+
 # Feuille 2
 
 ## Exercice 1 : Lire un graphique
@@ -38,6 +45,14 @@ La réponse doit contenir : les arbres **absorbent le CO₂** ; sans eux, ce CO�
    La réponse doit contenir : les deux **augmentent ensemble**, plus vite depuis 1950, avec au moins une **valeur** de chaque document.
 3. Les activités humaines (combustion du pétrole, du charbon et du gaz, déforestation, élevage) rejettent des gaz à effet de serre. **Donc** l'effet de serre est **renforcé**, **ce qui** retient plus de chaleur : la température moyenne augmente. Actions possibles : utiliser les transports en commun ou le vélo, isoler les logements, développer les énergies renouvelables, limiter le gaspillage.
    La réponse doit contenir : les activités humaines **rejettent des gaz à effet de serre**, qui **renforcent l'effet de serre**, donc la température **augmente** ; puis **deux actions** qui réduisent ces rejets.
+
+::: piege Erreurs fréquentes à surveiller
+- Relever une valeur sans son unité (ppm), ou la lire sur la mauvaise ligne de la grille.
+- Calculer l'augmentation à l'envers : on part de la valeur la plus récente, $413 - 285$.
+- Comparer les deux documents sans aucune valeur chiffrée.
+- Dire seulement que le CO₂ et la température augmentent ensemble, sans expliquer le mécanisme : gaz rejetés, effet de serre renforcé, donc température plus haute.
+- Proposer une action qui ne réduit pas les gaz à effet de serre (ne plus jeter de papiers par terre, par exemple).
+:::
 
 ::: astuce Pour le parent
 Une corrélation (« les deux augmentent ensemble ») ne suffit pas : en question 3, il faut **expliquer le mécanisme** avec des connecteurs logiques (*donc, ce qui, car*). Les correcteurs regardent aussi les **valeurs chiffrées** relevées dans les documents.

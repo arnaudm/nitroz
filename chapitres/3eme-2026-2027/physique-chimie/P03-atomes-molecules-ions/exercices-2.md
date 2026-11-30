@@ -7,7 +7,7 @@ Données : numéros atomiques : O ($Z = 8$), Na ($Z = 11$), Mg ($Z = 12$), Cl ($
 
 ## Exercice 1 : Les ions
 
-Pour chaque ion, coche si l'atome a perdu ou gagné des électrons, puis complète.
+Pour chaque ion, coche si l'atome a perdu ou gagné des électrons, puis complète. *Exemple :* $\text{K}^+$ ($Z = 19$) : 1 électron perdu, 19 protons, 18 électrons.
 
 | Ion | Perdus | Gagnés | Combien d'électrons ? | Nombre de protons | Nombre d'électrons |
 |---|---|---|---|---|---|
@@ -18,12 +18,12 @@ Pour chaque ion, coche si l'atome a perdu ou gagné des électrons, puis complè
 
 ## Exercice 2 : Atome ou ion ?
 
-Coche atome ou ion, écris le symbole (Ca2+ pour $\text{Ca}^{2+}$), puis justifie.
+Coche atome ou ion, écris le symbole (Ca2+ pour $\text{Ca}^{2+}$), puis justifie. *Exemple :* 8 protons et 10 électrons : 2 électrons en plus, donc un ion, O2-.
 
 1. Une particule possède 17 protons et 17 électrons. ☑ atome ☐ ion · Symbole : [...=Cl]
 2. Une particule possède 12 protons et 10 électrons. ☐ atome ☑ ion · Symbole : [...=Mg2+|Mg²⁺]
 
-[lignes 3]
+[lignes 2]
 
 ## Exercice 3 : De la place dans l'atome — comme au brevet ⭐
 

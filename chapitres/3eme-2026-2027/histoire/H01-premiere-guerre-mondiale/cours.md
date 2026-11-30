@@ -15,10 +15,26 @@ La **Triple Entente** (France, Royaume-Uni, Russie, puis États-Unis) affronte l
 Dès la fin de 1914, le front se fige. Les soldats (en France, les **poilus**) vivent dans des **tranchées** : boue, rats, froid, peur, bombardements.
 :::
 
+::: explication
+Au début de la guerre, les armées avancent. Mais à la fin de 1914, aucune n'arrive plus à percer. Pour se protéger des balles et des obus, les soldats creusent de longs fossés, les tranchées, de la mer du Nord à la Suisse. Ils y vivent des mois, face à l'ennemi, souvent à quelques centaines de mètres. Le front ne bouge presque plus jusqu'en 1918.
+
+[plus simple]
+
+Le front ne bouge plus : les soldats s'enterrent dans des tranchées et y vivent.
+:::
+
 [colonne]
 
 ::: definition Violence de masse
 Armes nouvelles (artillerie lourde, mitrailleuses, **gaz** dès 1915, chars) : des millions de morts. À **Verdun** (1916), plus de 300 000 soldats sont tués en dix mois.
+:::
+
+::: explication
+Les armes nouvelles tuent beaucoup plus de soldats, et beaucoup plus vite, que dans les guerres d'avant : des canons qui tirent de très loin, des mitrailleuses, des gaz toxiques. À Verdun, en 1916, Français et Allemands se battent pendant dix mois pour quelques kilomètres de terrain. Beaucoup de survivants reviennent mutilés.
+
+[plus simple]
+
+Des armes nouvelles et très puissantes : les soldats meurent par millions.
 :::
 ::::
 
@@ -26,10 +42,26 @@ Armes nouvelles (artillerie lourde, mitrailleuses, **gaz** dès 1915, chars) : d
 Extermination volontaire et organisée d'un peuple. En **1915**, l'Empire ottoman massacre plus d'un million d'**Arméniens**.
 :::
 
+::: explication
+Un génocide, ce ne sont pas seulement des morts pendant une guerre : c'est la volonté de faire disparaître tout un peuple, uniquement parce qu'il est ce peuple. En 1915, le gouvernement ottoman organise la déportation et le massacre des Arméniens : hommes, femmes et enfants. Beaucoup sont tués, d'autres meurent de faim et d'épuisement pendant des marches forcées vers le désert de Syrie.
+
+[plus simple]
+
+Génocide : vouloir tuer tout un peuple, de façon organisée. En 1915, les Arméniens en sont victimes.
+:::
+
 ## 3. Les civils : une guerre totale
 
 ::: definition Guerre totale
 Guerre qui **mobilise toutes les ressources** d'un pays : les soldats, mais aussi l'**économie**, les **civils** et les **esprits**.
+:::
+
+::: explication
+Dans une guerre totale, les soldats ne sont pas les seuls à faire la guerre : tout le pays y participe. Les usines fabriquent des obus au lieu des objets habituels, les femmes font tourner les usines et les fermes, les journaux n'écrivent que ce que l'État autorise, et les colonies envoient des soldats et des travailleurs.
+
+[plus simple]
+
+Tout le pays travaille pour la guerre : soldats, usines, femmes, journaux, colonies.
 :::
 
 - **L'économie** : les usines fabriquent des armes et des obus. Les **femmes** remplacent les hommes partis au front (les « munitionnettes »).

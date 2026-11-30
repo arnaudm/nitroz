@@ -18,6 +18,9 @@ a) $\text{CO}_2$ (CO2), dioxyde de carbone · b) $\text{N}_2$ (N2), diazote · c
 ::: piege Erreurs fréquentes à surveiller
 - Lire « CO₂ » comme « 1 C et 1 O₂ » : le chiffre ne s'applique qu'à l'atome **juste avant** lui.
 - Oublier que le chiffre 1 ne s'écrit pas (le C de CO₂ compte pour 1).
+- Oublier un atome dans le total : on additionne tous les atomes de la molécule.
+- Écrire Ca pour le carbone : son symbole est C (Ca est le calcium).
+- Confondre les couleurs des modèles : blanc pour l'hydrogène, noir pour le carbone, rouge pour l'oxygène, bleu pour l'azote.
 :::
 
 # Feuille 2
@@ -42,6 +45,14 @@ La justification doit contenir : la comparaison du nombre de protons et d'élect
 3. Le noyau, qui contient presque toute la masse, est minuscule par rapport à l'atome. Entre le noyau et les électrons, il n'y a **rien** : la plus grande partie de l'atome, et donc de la matière, est du **vide**.
 
 Le cadre doit contenir : le calcul $\dfrac{10^{-10}}{10^{-15}} = 10^5$ (question 1), la multiplication $1 \times 100\,000$ et la conversion en km (question 2), et l'idée que le noyau est **minuscule** par rapport à l'atome, le reste étant **vide** (question 3).
+
+::: piege Erreurs fréquentes à surveiller
+- Croire qu'un ion positif a gagné des électrons : le signe + veut dire qu'il en a **perdu**.
+- Changer le nombre de protons : il reste égal à $Z$, seul le nombre d'électrons change.
+- Écrire le symbole Mg+2 ou Mg2 au lieu de Mg2+ ($\text{Mg}^{2+}$) : le nombre d'abord, puis le signe.
+- Diviser les puissances de 10 dans le mauvais sens et trouver $10^{-5}$ : $10^{-10} \div 10^{-15} = 10^{-10+15} = 10^5$.
+- Passer directement de 100 000 cm à 100 km : 100 000 cm = 1 000 m = 1 km.
+:::
 
 ::: astuce Pour le parent
 L'exercice 3 réutilise les puissances de 10 (fiche de maths M02). Au brevet de sciences, les calculs doivent être **posés** : écrire l'opération avant le résultat.

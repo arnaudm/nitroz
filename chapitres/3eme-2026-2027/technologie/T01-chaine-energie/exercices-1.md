@@ -5,7 +5,7 @@ duree: 15 min
 
 ## Exercice 1 : Quelle fonction ?
 
-Écris la fonction de chaque constituant : **alimenter**, **distribuer**, **convertir** ou **transmettre**.
+Écris la fonction de chaque constituant : **alimenter**, **distribuer**, **convertir** ou **transmettre**. *Exemple :* la prise secteur d'un portail → **alimenter**.
 
 ::::colonnes
 - pile : [...=alimenter]
@@ -23,7 +23,7 @@ duree: 15 min
 
 ## Exercice 2 : Quelle conversion ?
 
-Complète le tableau avec un seul mot : *électrique*, *mécanique*, *thermique* ou *lumineuse*.
+Complète le tableau avec un seul mot : *électrique*, *mécanique*, *thermique* ou *lumineuse*. *Exemple :* une pile reçoit (stocke) de l'énergie **chimique** et produit de l'énergie **électrique**.
 
 | Constituant | Énergie reçue | Énergie produite (utile) |
 |---|---|---|

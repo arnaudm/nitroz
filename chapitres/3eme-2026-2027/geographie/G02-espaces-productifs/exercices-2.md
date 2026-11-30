@@ -9,7 +9,7 @@ duree: 20 min
 >
 > *Texte écrit pour l'exercice, inspiré du bassin minier du Nord (Lens).*
 
-1\. De quoi la ville vivait-elle autrefois ? Recopie les deux activités, dans l'ordre du texte : [...=mines de charbon|ses mines de charbon|les mines de charbon|des mines de charbon] et [...=hauts fourneaux|ses hauts fourneaux|les hauts fourneaux|des hauts fourneaux]
+1\. De quoi vivait la ville autrefois ? Recopie, dans l'ordre : [...=mines de charbon|ses mines de charbon|les mines de charbon|des mines de charbon] et [...=hauts fourneaux|ses hauts fourneaux|les hauts fourneaux|des hauts fourneaux]
 
 2\. Quel phénomène s'est produit dans les années 1980 ? Donne le mot du cours et ses conséquences.
 
@@ -27,6 +27,6 @@ duree: 20 min
 
 **Sujet :** *Montrez que les espaces productifs français évoluent avec la mondialisation.*
 
-Écris 8 à 10 lignes. Pense à : **un espace qui gagne** (avec un exemple) · **un espace en difficulté** (avec un exemple) · le vocabulaire *mondialisation, concurrence, ZIP, technopôle, reconversion*.
+Écris 8 à 10 lignes. Pense à : **un espace qui gagne** (avec un exemple) · **un espace en difficulté** (avec un exemple) · le vocabulaire *mondialisation, concurrence, ZIP, technopôle, reconversion*. *Exemple d'idée avec son exemple (autre sujet) :* « Les métropoles attirent : l'aire de Paris compte 13 millions d'habitants. »
 
 [lignes 8]

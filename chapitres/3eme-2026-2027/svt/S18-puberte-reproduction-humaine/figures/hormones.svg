@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 396 186">
+<line x1="52.0" y1="128" x2="52.0" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="62.5" y1="128" x2="62.5" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="73.0" y1="128" x2="73.0" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="83.5" y1="128" x2="83.5" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="94.0" y1="128" x2="94.0" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="104.5" y1="128" x2="104.5" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="115.0" y1="128" x2="115.0" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="125.5" y1="128" x2="125.5" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="136.0" y1="128" x2="136.0" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="146.5" y1="128" x2="146.5" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="157.0" y1="128" x2="157.0" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="167.5" y1="128" x2="167.5" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="178.0" y1="128" x2="178.0" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="188.5" y1="128" x2="188.5" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="199.0" y1="128" x2="199.0" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="209.5" y1="128" x2="209.5" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="220.0" y1="128" x2="220.0" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="230.5" y1="128" x2="230.5" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="241.0" y1="128" x2="241.0" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="251.5" y1="128" x2="251.5" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="262.0" y1="128" x2="262.0" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="272.5" y1="128" x2="272.5" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="283.0" y1="128" x2="283.0" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="293.5" y1="128" x2="293.5" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="304.0" y1="128" x2="304.0" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="314.5" y1="128" x2="314.5" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="325.0" y1="128" x2="325.0" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="335.5" y1="128" x2="335.5" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="346.0" y1="128" x2="346.0" y2="24" style="stroke:#e5e7eb;stroke-width:0.8"/>
+<line x1="52.0" y1="128" x2="352.0" y2="128" class="fin"/>
+<line x1="52.0" y1="128" x2="52.0" y2="20" class="fin"/>
+<line x1="52.0" y1="128" x2="52.0" y2="132" class="fin"/>
+<text x="52.0" y="144" text-anchor="middle" class="mesure">1</text>
+<line x1="115.0" y1="128" x2="115.0" y2="132" class="fin"/>
+<text x="115.0" y="144" text-anchor="middle" class="mesure">7</text>
+<line x1="188.5" y1="128" x2="188.5" y2="132" class="fin"/>
+<text x="188.5" y="144" text-anchor="middle" class="mesure">14</text>
+<line x1="262.0" y1="128" x2="262.0" y2="132" class="fin"/>
+<text x="262.0" y="144" text-anchor="middle" class="mesure">21</text>
+<line x1="335.5" y1="128" x2="335.5" y2="132" class="fin"/>
+<text x="335.5" y="144" text-anchor="middle" class="mesure">28</text>
+<text x="356.0" y="132" class="mesure">jours</text>
+<text x="14" y="76" text-anchor="middle" class="mesure" transform="rotate(-90 14 76)">quantité dans le sang</text>
+<path d="M52.0,116.0 C57.2,115.7 73.0,116.0 83.5,114.0 C94.0,112.0 104.5,110.0 115.0,104.0 C125.5,98.0 137.8,85.8 146.5,78.0 C155.2,70.2 162.2,61.3 167.5,57.0 C172.8,52.7 174.5,49.5 178.0,52.0 C181.5,54.5 185.0,65.3 188.5,72.0 C192.0,78.7 193.8,88.0 199.0,92.0 C204.2,96.0 213.0,97.0 220.0,96.0 C227.0,95.0 234.0,88.5 241.0,86.0 C248.0,83.5 255.0,81.0 262.0,81.0 C269.0,81.0 276.0,83.0 283.0,86.0 C290.0,89.0 297.0,94.5 304.0,99.0 C311.0,103.5 318.0,110.2 325.0,113.0 C332.0,115.8 342.5,115.5 346.0,116.0" style="stroke:#2459c9;stroke-width:2.2;fill:none"/>
+<path d="M52.0,124.0 C60.8,124.0 85.2,124.2 104.5,124.0 C123.8,123.8 153.5,123.7 167.5,123.0 C181.5,122.3 181.5,123.2 188.5,120.0 C195.5,116.8 202.5,111.0 209.5,104.0 C216.5,97.0 223.5,85.3 230.5,78.0 C237.5,70.7 246.2,63.7 251.5,60.0 C256.8,56.3 258.5,56.0 262.0,56.0 C265.5,56.0 267.2,56.5 272.5,60.0 C277.8,63.5 286.5,70.0 293.5,77.0 C300.5,84.0 307.5,94.7 314.5,102.0 C321.5,109.3 330.2,117.3 335.5,121.0 C340.8,124.7 344.2,123.5 346.0,124.0" style="stroke:#c2410c;stroke-width:2.2;fill:none;stroke-dasharray:6 3"/>
+<line x1="73.0" y1="28" x2="94.0" y2="28" style="stroke:#2459c9;stroke-width:2.2"/>
+<text x="99.0" y="32" class="mesure">œstrogènes</text>
+<line x1="73.0" y1="42" x2="94.0" y2="42" style="stroke:#c2410c;stroke-width:2.2;stroke-dasharray:6 3"/>
+<text x="99.0" y="46" class="mesure">progestérone</text>
+<rect x="52.0" y="154" width="52.5" height="7" rx="2" style="fill:#c0392b;stroke:none"/>
+<rect x="346.0" y="154" width="6.300000000000011" height="7" rx="2" style="fill:#c0392b;stroke:none"/>
+<text x="110.5" y="162" class="mesure" style="fill:#c0392b">règles</text>
+<polygon points="183.5,166 193.5,166 188.5,156" style="fill:var(--ink);stroke:none"/>
+<text x="197.5" y="166" class="mesure">ovulation</text>
+</svg>

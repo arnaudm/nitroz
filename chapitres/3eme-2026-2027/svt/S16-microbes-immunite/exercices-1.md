@@ -1,0 +1,57 @@
+---
+titre: Microbes, infection et système immunitaire
+duree: 15 min
+---
+
+## Exercice 1 : Le mot exact
+
+Écris le mot du cours, au singulier, avec ses accents. *Exemple :* un microbe qui rend malade est dit **pathogène**.
+
+::::colonnes
+a) Le microbe entre dans le corps : [...=contamination]
+
+b) Le microbe s'y multiplie : [...=infection]
+
+c) Le globule blanc qui digère les microbes : [...=phagocyte]
+
+[colonne]
+
+d) Une molécule du microbe, reconnue comme étrangère : [...=antigène]
+
+e) La molécule fabriquée par les lymphocytes B : [...=anticorps]
+::::
+
+## Exercice 2 : Les étapes de la phagocytose
+
+::::colonnes
+[figure phagocytose-numeros 85mm]
+
+[colonne]
+
+Écris le nom de chaque étape : *ingestion, digestion, rejet des déchets*. *Exemple :* l'étape 1 est l'**adhésion**.
+
+2\. [...=ingestion] 3\. [...=digestion]
+
+4\. [...=rejet des déchets|rejet]
+::::
+
+## Exercice 3 : Une plaie qui s'infecte ⭐
+
+**Document :** une collégienne s'écorche le genou à vélo. Le lendemain, la plaie est rouge, chaude, gonflée et douloureuse. Bactéries et phagocytes dans la plaie *(données écrites pour l'exercice)* :
+
+| Temps après la chute | 0 h | 6 h | 12 h | 24 h | 48 h |
+|---|---|---|---|---|---|
+| Bactéries (nombre relatif) | 100 | 1 600 | 3 000 | 800 | 50 |
+| Phagocytes (nombre relatif) | 10 | 200 | 900 | 1 200 | 400 |
+
+1\. Par où les bactéries sont-elles entrées ? Nomme cette étape.
+
+[lignes 1]
+
+2\. Relève le nombre de bactéries à 12 h : [...=3000] et à 48 h : [...=50]. Décris comment évoluent les phagocytes.
+
+[lignes 2]
+
+3\. Explique comment les phagocytes font diminuer le nombre de bactéries, et nomme la réaction qui rend la plaie rouge et chaude.
+
+[lignes 3]

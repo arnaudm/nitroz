@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 140">
+<circle cx="45" cy="75" r="36" style="fill:#f8f7f2;stroke:#1d2433;stroke-width:1.4"/>
+<rect x="25.0" y="60.0" width="6" height="30" rx="3.0" style="fill:#2459c9;stroke:#1d2433;stroke-width:.8"/>
+<rect x="35.0" y="60.0" width="6" height="30" rx="3.0" style="fill:#9db8ee;stroke:#1d2433;stroke-width:.8"/>
+<rect x="49.0" y="67.0" width="6" height="16" rx="3.0" style="fill:#c8322f;stroke:#1d2433;stroke-width:.8"/>
+<rect x="59.0" y="67.0" width="6" height="16" rx="3.0" style="fill:#f0a39f;stroke:#1d2433;stroke-width:.8"/>
+<text class="mesure" x="45" y="128" text-anchor="middle">cellule de départ</text>
+<text class="acc-t" x="92" y="40">méiose</text>
+<line class="acc" x1="84" y1="75" x2="160" y2="18" style="stroke-width:1.8"/><polyline class="acc" style="stroke-width:1.8" points="156.8,24.2 160,18 153.1,19.3"/>
+<circle cx="184" cy="18" r="16" style="fill:#f8f7f2;stroke:#1d2433;stroke-width:1.4"/>
+<rect x="175.0" y="7.0" width="6" height="22" rx="3.0" style="fill:#2459c9;stroke:#1d2433;stroke-width:.8"/>
+<rect x="187.0" y="12.0" width="6" height="12" rx="3.0" style="fill:#c8322f;stroke:#1d2433;stroke-width:.8"/>
+<text class="mesure" x="210" y="22" text-anchor="start">gamète 1</text>
+<line class="acc" x1="84" y1="75" x2="160" y2="56" style="stroke-width:1.8"/><polyline class="acc" style="stroke-width:1.8" points="154.6,60.5 160,56 153.1,54.6"/>
+<circle cx="184" cy="56" r="16" style="fill:#f8f7f2;stroke:#1d2433;stroke-width:1.4"/>
+<rect x="175.0" y="45.0" width="6" height="22" rx="3.0" style="fill:#2459c9;stroke:#1d2433;stroke-width:.8"/>
+<rect x="187.0" y="50.0" width="6" height="12" rx="3.0" style="fill:#f0a39f;stroke:#1d2433;stroke-width:.8"/>
+<text class="mesure" x="210" y="60" text-anchor="start">gamète 2</text>
+<line class="acc" x1="84" y1="75" x2="160" y2="94" style="stroke-width:1.8"/><polyline class="acc" style="stroke-width:1.8" points="153.1,95.4 160,94 154.6,89.5"/>
+<circle cx="184" cy="94" r="16" style="fill:#f8f7f2;stroke:#1d2433;stroke-width:1.4"/>
+<rect x="175.0" y="83.0" width="6" height="22" rx="3.0" style="fill:#9db8ee;stroke:#1d2433;stroke-width:.8"/>
+<rect x="187.0" y="88.0" width="6" height="12" rx="3.0" style="fill:#c8322f;stroke:#1d2433;stroke-width:.8"/>
+<text class="mesure" x="210" y="98" text-anchor="start">gamète 3</text>
+<line class="acc" x1="84" y1="75" x2="160" y2="132" style="stroke-width:1.8"/><polyline class="acc" style="stroke-width:1.8" points="153.1,130.7 160,132 156.8,125.8"/>
+<circle cx="184" cy="132" r="16" style="fill:#f8f7f2;stroke:#1d2433;stroke-width:1.4"/>
+<rect x="175.0" y="121.0" width="6" height="22" rx="3.0" style="fill:#9db8ee;stroke:#1d2433;stroke-width:.8"/>
+<rect x="187.0" y="126.0" width="6" height="12" rx="3.0" style="fill:#f0a39f;stroke:#1d2433;stroke-width:.8"/>
+<text class="mesure" x="210" y="136" text-anchor="start">gamète 4</text>
+</svg>

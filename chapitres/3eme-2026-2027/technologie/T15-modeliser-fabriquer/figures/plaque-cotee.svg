@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200">
+<rect x="30" y="25" width="200" height="125" style="stroke:var(--accent);stroke-width:2.4"/>
+<circle cx="80" cy="87.5" r="12.5" style="fill:#fff;stroke:var(--ink);stroke-width:1.6"/>
+<line class="fin" x1="89" y1="78" x2="115" y2="55"/>
+<text class="mesure" x="118" y="53">Ø 10</text>
+<line class="fin" x1="30" y1="170" x2="230" y2="170"/>
+<polygon points="30,170 37,167 37,173" style="fill:var(--ink);stroke:none"/>
+<polygon points="230,170 223,167 223,173" style="fill:var(--ink);stroke:none"/>
+<text class="mesure" x="130.0" y="166" text-anchor="middle">80</text>
+<line class="fin" x1="245" y1="25" x2="245" y2="150"/>
+<polygon points="245,25 242,32 248,32" style="fill:var(--ink);stroke:none"/>
+<polygon points="245,150 242,143 248,143" style="fill:var(--ink);stroke:none"/>
+<text class="mesure" x="250" y="91.5" text-anchor="start">50</text>
+<text x="130" y="15" text-anchor="middle">vue de dessus</text>
+<rect x="300" y="25" width="10" height="125" style="stroke:var(--accent);stroke-width:2.4"/>
+<line class="fin" x1="300" y1="160" x2="300" y2="176"/>
+<line class="fin" x1="310" y1="160" x2="310" y2="176"/>
+<line class="fin" x1="282" y1="170" x2="300" y2="170"/>
+<polygon points="300,170 293,167 293,173" style="fill:var(--ink);stroke:none"/>
+<line class="fin" x1="310" y1="170" x2="328" y2="170"/>
+<polygon points="310,170 317,167 317,173" style="fill:var(--ink);stroke:none"/>
+<text class="mesure" x="336" y="174">4</text>
+<text x="305" y="15" text-anchor="middle">vue de côté</text>
+<text class="mesure" x="190" y="196" text-anchor="middle">cotes en mm</text>
+</svg>

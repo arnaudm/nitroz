@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 130">
+<text class="mesure" x="50" y="22" text-anchor="middle">réservoir</text>
+<ellipse cx="50" cy="65" rx="44" ry="24" style="fill:#fdf1d8;stroke:#1d2433;stroke-width:1.6"/>
+<text x="50" y="70" text-anchor="middle">Pile</text>
+<line x1="94" y1="65" x2="146" y2="65"/>
+<polygon points="154,65 144,60 144,70" style="fill:#1d2433;stroke:none"/>
+<text class="mesure" x="122" y="57" text-anchor="middle">électrique</text>
+<text class="mesure" x="195" y="22" text-anchor="middle">convertisseur</text>
+<rect x="155" y="43" width="80" height="44" style="fill:#e3ecfb"/>
+<text x="195" y="70" text-anchor="middle">Lampe</text>
+<line x1="235" y1="54" x2="270" y2="34"/>
+<polygon points="277,30 266,31 271,40" style="fill:#1d2433;stroke:none"/>
+<text class="mesure" x="282" y="30">lumineuse (utile)</text>
+<line x1="235" y1="76" x2="270" y2="96"/>
+<polygon points="277,100 271,90 266,99" style="fill:#1d2433;stroke:none"/>
+<text class="mesure" x="282" y="106">thermique (perdue)</text>
+</svg>

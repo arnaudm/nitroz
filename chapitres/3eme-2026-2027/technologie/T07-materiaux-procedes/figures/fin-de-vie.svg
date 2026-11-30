@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 104">
+<polygon class="acc" points="4.0,4.0 160.0,4.0 160.0,66.0 4.0,66.0"/><text x="82" y="24" text-anchor="middle">1. Réutiliser</text><text class="mesure" x="82" y="42" text-anchor="middle">réparer, donner,</text><text class="mesure" x="82" y="57" text-anchor="middle">revendre</text>
+<polygon class="acc" points="180.0,4.0 336.0,4.0 336.0,66.0 180.0,66.0"/><text x="258" y="24" text-anchor="middle">2. Recycler</text><text class="mesure" x="258" y="42" text-anchor="middle">la matière refait</text><text class="mesure" x="258" y="57" text-anchor="middle">un nouvel objet</text>
+<polygon class="acc" points="356.0,4.0 512.0,4.0 512.0,66.0 356.0,66.0"/><text x="434" y="24" text-anchor="middle">3. Valoriser</text><text class="mesure" x="434" y="42" text-anchor="middle">brûler en récupérant</text><text class="mesure" x="434" y="57" text-anchor="middle">la chaleur</text>
+<polygon class="acc" points="532.0,4.0 686.0,4.0 686.0,66.0 532.0,66.0"/><text x="609" y="24" text-anchor="middle">4. Éliminer</text><text class="mesure" x="609" y="42" text-anchor="middle">enfouir dans</text><text class="mesure" x="609" y="57" text-anchor="middle">une décharge</text>
+<line x1="160" y1="35" x2="170" y2="35"/><polygon points="170.0,30.0 170.0,40.0 178,35" style="fill:var(--ink);stroke:none"/>
+<line x1="336" y1="35" x2="346" y2="35"/><polygon points="346.0,30.0 346.0,40.0 354,35" style="fill:var(--ink);stroke:none"/>
+<line x1="512" y1="35" x2="522" y2="35"/><polygon points="522.0,30.0 522.0,40.0 530,35" style="fill:var(--ink);stroke:none"/>
+<line class="fin" x1="4" y1="80" x2="676" y2="80"/><polygon points="676.0,76.0 676.0,84.0 686,80" style="fill:var(--ink);stroke:none"/>
+<text class="acc-t" x="4" y="98">à préférer</text>
+<text class="acc-t" x="686" y="98" text-anchor="end">en dernier recours</text>
+</svg>

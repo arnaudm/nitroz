@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 50">
+<line x1="14" y1="20" x2="35" y2="20"/>
+<line x1="36" y1="6" x2="36" y2="34"/>
+<line x1="44" y1="13" x2="44" y2="27" style="stroke-width:4;stroke-linecap:butt"/>
+<text x="36" y="2" text-anchor="middle" style="font-size:13px">+</text>
+<line x1="45" y1="20" x2="66" y2="20"/>
+<text x="40" y="48" text-anchor="middle" class="mesure" style="font-size:12px">pile</text>
+<line x1="94" y1="20" x2="109" y2="20"/>
+<circle cx="120" cy="20" r="11" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.6"/>
+<line x1="112.223" y1="12.223" x2="127.777" y2="27.777"/>
+<line x1="112.223" y1="27.777" x2="127.777" y2="12.223"/>
+<line x1="131" y1="20" x2="146" y2="20"/>
+<text x="120" y="48" text-anchor="middle" class="mesure" style="font-size:12px">lampe</text>
+<line x1="174" y1="20" x2="187" y2="20"/>
+<circle cx="187" cy="20" r="2"/>
+<circle cx="213" cy="20" r="2"/>
+<line x1="187" y1="20" x2="210" y2="10"/>
+<line x1="213" y1="20" x2="226" y2="20"/>
+<text x="200" y="48" text-anchor="middle" class="mesure" style="font-size:12px">interrupteur</text>
+<line x1="254" y1="20" x2="269" y2="20"/>
+<circle cx="280" cy="20" r="11" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.6"/>
+<text x="280" y="24.5" text-anchor="middle">M</text>
+<line x1="291" y1="20" x2="306" y2="20"/>
+<text x="280" y="48" text-anchor="middle" class="mesure" style="font-size:12px">moteur</text>
+<line x1="334" y1="20" x2="344" y2="20"/>
+<rect x="344" y="14" width="32" height="12" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.6"/>
+<line x1="376" y1="20" x2="386" y2="20"/>
+<text x="360" y="48" text-anchor="middle" class="mesure" style="font-size:12px">résistance</text>
+<line x1="414" y1="20" x2="429" y2="20"/>
+<circle cx="440" cy="20" r="11" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.6"/>
+<text x="440" y="24.5" text-anchor="middle">A</text>
+<line x1="451" y1="20" x2="466" y2="20"/>
+<text x="440" y="48" text-anchor="middle" class="mesure" style="font-size:12px">ampèremètre</text>
+<line x1="494" y1="20" x2="509" y2="20"/>
+<circle cx="520" cy="20" r="11" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.6"/>
+<text x="520" y="24.5" text-anchor="middle">V</text>
+<line x1="531" y1="20" x2="546" y2="20"/>
+<text x="520" y="48" text-anchor="middle" class="mesure" style="font-size:12px">voltmètre</text>
+</svg>

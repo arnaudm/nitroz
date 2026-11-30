@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 235">
+<polygon class="acc" points="125.0,10.0 255.0,10.0 255.0,50.0 125.0,50.0"/><text x="190" y="28" text-anchor="middle">1. Extraction</text><text class="mesure" x="190" y="43" text-anchor="middle">des matières premières</text>
+<polygon class="acc" points="255.0,85.0 385.0,85.0 385.0,125.0 255.0,125.0"/><text x="320" y="103" text-anchor="middle">2. Fabrication</text><text class="mesure" x="320" y="118" text-anchor="middle">pièces, assemblage</text>
+<polygon class="acc" points="205.0,185.0 335.0,185.0 335.0,225.0 205.0,225.0"/><text x="270" y="203" text-anchor="middle">3. Transport</text><text class="mesure" x="270" y="218" text-anchor="middle">usine → magasin</text>
+<polygon class="acc" points="45.0,185.0 175.0,185.0 175.0,225.0 45.0,225.0"/><text x="110" y="203" text-anchor="middle">4. Utilisation</text><text class="mesure" x="110" y="218" text-anchor="middle">énergie, entretien</text>
+<polygon class="acc" points="-5.0,85.0 125.0,85.0 125.0,125.0 -5.0,125.0"/><text x="60" y="103" text-anchor="middle">5. Fin de vie</text><text class="mesure" x="60" y="118" text-anchor="middle">réemploi, déchet</text>
+<line x1="258" y1="42" x2="293" y2="76"/><polygon points="289.4,79.6 296.3,72.4 300,83" style="fill:var(--ink);stroke:none"/>
+<line x1="316" y1="127" x2="294" y2="174"/><polygon points="289.7,171.8 298.7,176.0 290,183" style="fill:var(--ink);stroke:none"/>
+<line x1="203" y1="205" x2="187" y2="205"/><polygon points="187.0,200.0 187.0,210.0 177,205" style="fill:var(--ink);stroke:none"/>
+<line x1="90" y1="183" x2="70" y2="136"/><polygon points="74.5,134.2 65.3,138.2 66,127" style="fill:var(--ink);stroke:none"/>
+<line class="acc" x1="80" y1="83" x2="115" y2="49"/><polygon points="118.3,52.6 111.4,45.4 122,42" style="fill:var(--accent);stroke:none"/>
+<text class="acc-t" x="70" y="56" text-anchor="middle">recyclage</text>
+<text class="mesure" x="190" y="112" text-anchor="middle">à chaque étape :</text>
+<text class="mesure" x="190" y="128" text-anchor="middle">impacts sur l'air, l'eau,</text>
+<text class="mesure" x="190" y="144" text-anchor="middle">le sol et la santé</text>
+</svg>

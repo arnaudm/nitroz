@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 92">
+<polygon class="acc" points="5.0,4.0 105.0,4.0 105.0,46.0 5.0,46.0"/><text x="55" y="23" text-anchor="middle">Cahier</text><text class="mesure" x="55" y="38" text-anchor="middle">des charges</text>
+<polygon class="acc" points="130.0,4.0 240.0,4.0 240.0,46.0 130.0,46.0"/><text x="185" y="23" text-anchor="middle">Choisir les</text><text class="mesure" x="185" y="38" text-anchor="middle">constituants</text>
+<polygon class="acc" points="265.0,4.0 375.0,4.0 375.0,46.0 265.0,46.0"/><text x="320" y="23" text-anchor="middle">Tester</text><text class="mesure" x="320" y="38" text-anchor="middle">ou simuler</text>
+<polygon class="acc" points="400.0,4.0 520.0,4.0 520.0,46.0 400.0,46.0"/><text x="460" y="23" text-anchor="middle">Comparer aux</text><text class="mesure" x="460" y="38" text-anchor="middle">exigences</text>
+<line x1="105" y1="25" x2="118" y2="25"/><polygon points="118.0,30.0 118.0,20.0 128,25" style="fill:var(--ink);stroke:none"/>
+<line x1="240" y1="25" x2="253" y2="25"/><polygon points="253.0,30.0 253.0,20.0 263,25" style="fill:var(--ink);stroke:none"/>
+<line x1="375" y1="25" x2="388" y2="25"/><polygon points="388.0,30.0 388.0,20.0 398,25" style="fill:var(--ink);stroke:none"/>
+<line x1="520" y1="25" x2="568" y2="25"/><polygon points="568.0,30.0 568.0,20.0 578,25" style="fill:var(--ink);stroke:none"/>
+<rect x="580" y="8" width="100" height="34" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.4"/>
+<text x="630" y="30" text-anchor="middle">validé</text>
+<text class="acc-t" x="549" y="15" text-anchor="middle">conforme</text>
+<polyline points="460,46 460,62 185,62 185,52"/>
+<polygon points="180,54 190,54 185,47" style="fill:var(--ink);stroke:none"/>
+<text class="acc-t" x="322" y="80" text-anchor="middle">non conforme : modifier, puis recommencer</text>
+</svg>

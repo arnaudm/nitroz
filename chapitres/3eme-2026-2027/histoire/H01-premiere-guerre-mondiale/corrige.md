@@ -19,6 +19,13 @@ a) C : 1915, génocide des Arméniens · b) D : 1916, bataille de Verdun · c) A
 
 Dans la zone de rédaction : *La guerre commence en 1914. Le génocide des Arméniens est commis par l'Empire ottoman.* Attendu : les deux phrases fausses (a et d) corrigées, avec **1914** et l'**Empire ottoman**.
 
+::: piege Erreurs fréquentes à surveiller
+- Confondre **1918** et **1919** : le 11 novembre 1918, l'**armistice** arrête les combats ; en 1919, le **traité de Versailles** fixe la paix.
+- Confondre **armistice** (on arrête de se battre) et **traité de paix** (on signe les conditions de la paix).
+- Croire que le génocide des Arméniens est commis par l'Allemagne : c'est l'**Empire ottoman**, son allié.
+- Cocher « faux » sans corriger la phrase : la zone de rédaction attend les phrases justes, avec **1914** et l'**Empire ottoman**.
+:::
+
 # Feuille 2
 
 ## Exercice 1 : Analyser une photographie
@@ -39,4 +46,11 @@ Attendu : une introduction (dates 1914-1918, définition de la guerre totale) ; 
 
 ::: astuce Pour le parent
 Au brevet, le développement construit est noté sur l'**organisation** (introduction, paragraphes, conclusion), les **connaissances** précises (dates, exemples, vocabulaire) et l'**expression**. Vérifier qu'il y a au moins **une date** et **un exemple précis** par paragraphe, et des mots de liaison (*d'abord, ensuite, enfin, ainsi*).
+:::
+
+::: piege Erreurs fréquentes à surveiller
+- Question 1 : donner la nature sans le lieu ni la date, ou l'inverse. Il faut les trois : **photographie**, **bataille de la Somme**, **juillet 1916**.
+- Question 2 : décrire la photo sans dire en quoi les conditions de vie sont difficiles (la boue, la fatigue, le danger).
+- Question 3 : répondre « guerre totale ». La photo montre des soldats enterrés qui n'avancent plus : c'est une **guerre de position**.
+- Développement construit : ne parler que des soldats. Une **guerre totale** mobilise aussi l'**économie**, les **femmes**, les **esprits** et les **colonies**.
 :::

@@ -14,6 +14,14 @@ L'**Axe** (Allemagne, Italie, Japon) affronte les **Alliés** (Royaume-Uni, Fran
 Guerre où l'on cherche à **détruire totalement** l'ennemi, **y compris les civils**.
 :::
 
+::: explication
+Dans cette guerre, il ne s'agit plus seulement de battre l'armée ennemie : on veut détruire le pays ennemi, et parfois une partie de sa population. Les civils deviennent des cibles : des villes entières sont bombardées, des villages sont massacrés, des prisonniers sont laissés mourir de faim.
+
+[plus simple]
+
+On ne cherche pas seulement à gagner : on veut détruire l'ennemi, civils compris.
+:::
+
 - **À l'Est**, les nazis mènent une guerre **raciste** contre l'URSS : les Slaves sont jugés « inférieurs ». Des millions de civils et de prisonniers soviétiques sont tués.
 - **Les bombardements** frappent les villes : Londres, Dresde, puis **Hiroshima** et **Nagasaki** (bombes atomiques, **6 et 9 août 1945**).
 
@@ -23,10 +31,26 @@ Guerre où l'on cherche à **détruire totalement** l'ennemi, **y compris les ci
 Mot hébreu signifiant « catastrophe » : le **génocide des Juifs** d'Europe par les nazis. Environ **6 millions** de Juifs sont assassinés, ainsi que plusieurs centaines de milliers de **Tsiganes**.
 :::
 
+::: explication
+Les nazis ont voulu tuer tous les Juifs d'Europe, uniquement parce qu'ils étaient juifs : hommes, femmes, enfants, bébés. Environ 6 millions ont été assassinés. Les Tsiganes ont aussi été persécutés et tués par centaines de milliers. Ce génocide des Juifs s'appelle la Shoah.
+
+[plus simple]
+
+La Shoah : le génocide des Juifs d'Europe par les nazis, environ 6 millions de morts.
+:::
+
 ::: methode Les étapes
 1. **Persécutions** : lois antisémites, étoile jaune, enfermement dans des **ghettos**.
 2. **Fusillades de masse** à l'Est dès 1941 (la « Shoah par balles »).
 3. **Centres de mise à mort** (Auschwitz-Birkenau, Treblinka…) : après la conférence de Wannsee (**janvier 1942**), les nazis organisent la « solution finale ».
+:::
+
+::: explication
+Le génocide ne commence pas d'un coup : il devient de plus en plus meurtrier. D'abord, les Juifs sont exclus de la société, obligés de porter une étoile jaune et enfermés dans des quartiers fermés, les ghettos. Puis, quand l'Allemagne envahit l'URSS en 1941, des unités allemandes les fusillent en masse. Enfin, les nazis les déportent en train de toute l'Europe vers des centres de mise à mort, où la plupart sont tués dès leur arrivée dans des chambres à gaz.
+
+[plus simple]
+
+Trois étapes : exclure et enfermer, fusiller, puis tuer dans des centres de mise à mort.
 :::
 
 ## 4. Le bilan

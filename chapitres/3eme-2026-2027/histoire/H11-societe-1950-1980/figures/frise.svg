@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 129">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="acc" x1="30" y1="78" x2="363" y2="78" style="stroke-width:7"/>
+<text class="acc-t" x="197" y="71" text-anchor="middle">Trente Glorieuses</text>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">1955</text>
+<line class="fin" x1="119" y1="74" x2="119" y2="82"/>
+<text x="119" y="95" text-anchor="middle" style="font-size:11px">1960</text>
+<line class="fin" x1="207" y1="74" x2="207" y2="82"/>
+<text x="207" y="95" text-anchor="middle" style="font-size:11px">1965</text>
+<line class="fin" x1="296" y1="74" x2="296" y2="82"/>
+<text x="296" y="95" text-anchor="middle" style="font-size:11px">1970</text>
+<line class="fin" x1="384" y1="74" x2="384" y2="82"/>
+<text x="384" y="95" text-anchor="middle" style="font-size:11px">1975</text>
+<line class="fin" x1="473" y1="74" x2="473" y2="82"/>
+<text x="473" y="95" text-anchor="middle" style="font-size:11px">1980</text>
+<line class="fin" x1="561" y1="74" x2="561" y2="82"/>
+<text x="561" y="95" text-anchor="middle" style="font-size:11px">1985</text>
+<line class="fin" x1="650" y1="74" x2="650" y2="82"/>
+<text x="650" y="95" text-anchor="middle" style="font-size:11px">1990</text>
+<line class="pointille" x1="260" y1="100" x2="260" y2="101"/>
+<circle cx="260" cy="78" r="3"/>
+<text x="260" y="112" text-anchor="middle" style="font-size:11px">1967</text>
+<text class="mesure" x="260" y="124" text-anchor="middle" style="font-size:11px">loi Neuwirth : contraception</text>
+<line class="pointille" x1="267" y1="75" x2="267" y2="60"/>
+<circle cx="267" cy="78" r="3"/>
+<text x="267" y="44" text-anchor="middle" style="font-size:11px">mai 1968</text>
+<text class="mesure" x="267" y="56" text-anchor="middle" style="font-size:11px">révolte et grèves</text>
+<line class="pointille" x1="375" y1="75" x2="375" y2="60"/>
+<circle cx="375" cy="78" r="3"/>
+<text x="375" y="44" text-anchor="middle" style="font-size:11px">1974</text>
+<text class="mesure" x="375" y="56" text-anchor="middle" style="font-size:11px">majorité à 18 ans</text>
+<line class="pointille" x1="385" y1="100" x2="385" y2="101"/>
+<circle cx="385" cy="78" r="3"/>
+<text x="385" y="112" text-anchor="middle" style="font-size:11px">17 janvier 1975</text>
+<text class="mesure" x="385" y="124" text-anchor="middle" style="font-size:11px">loi Veil : l'IVG</text>
+<line class="pointille" x1="535" y1="75" x2="535" y2="60"/>
+<circle cx="535" cy="78" r="3"/>
+<text x="535" y="44" text-anchor="middle" style="font-size:11px">1983</text>
+<text class="mesure" x="535" y="56" text-anchor="middle" style="font-size:11px">loi Roudy : égalité professionnelle</text>
+</svg>

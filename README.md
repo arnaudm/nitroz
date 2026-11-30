@@ -66,7 +66,7 @@ chapitres/         un dossier par parcours (programme et année), puis un dossie
 scripts/lib/       lecture et rendu HTML des fiches, communs aux PDF et à la maquette
 scripts/pdf/       génération des PDF (build.mjs) et mise en page (fiche.css)
 scripts/maquette/  génération des données de la maquette (docs/02-maquettes/fiches-data.js)
-scripts/figures/   générateurs de figures (frise.py : frise depuis figures/frise.json)
+scripts/figures/   générateurs de figures (frise.py : frise depuis figures/frise.json ; cartes de géographie)
 ```
 
 Trois paquets pnpm dans un dépôt : un commit porte un front et un back
@@ -233,6 +233,28 @@ Frise chronologique (histoire) : décrire les événements dans `figures/frise.j
 
 ```sh
 python3 scripts/figures/frise.py chapitres/3eme-2026-2027/histoire/H01-…/figures/frise.json chapitres/3eme-2026-2027/histoire/H01-…/figures/frise.svg
+```
+
+Cartes de géographie, tracées depuis des coordonnées réelles ; chaque script écrit la carte complète et sa version muette dans le dossier donné :
+
+```sh
+G=chapitres/3eme-2026-2027/geographie
+python3 scripts/figures/carte_france.py $G/G08-reperes-spatiaux/figures         # France : villes, fleuves, massifs
+python3 scripts/figures/planisphere_outre_mer.py $G/G05-territoires-ultramarins/figures
+python3 scripts/figures/planisphere_outre_mer.py $G/G08-reperes-spatiaux/figures g08   # numérotation propre à G08
+python3 scripts/figures/carte_ue.py $G/G06-union-europeenne/figures
+python3 scripts/figures/schema_acteurs.py $G/G04-amenagement-inegalites/figures
+```
+
+Figures de SVT sur le corps humain (S13, S14, S16, S17), écrites directement dans le dossier `figures/` de chaque chapitre : `python3 scripts/figures/figures_svt_corps_humain.py`.
+
+Autres figures générées :
+
+```sh
+python3 scripts/figures/carte_g07.py $G/G07-france-europe-monde/figures      # planisphère France et UE
+python3 scripts/figures/croquis_g09.py $G/G09-methode-croquis/figures        # figurés, croquis de la France, La Réunion
+python3 scripts/figures/figures_svt_s04_s05.py <figures de S04> <figures de S05>
+python3 scripts/figures/physique/p13.py      # circuits de P13 (et p14, p16, p17), écrits dans leur chapitre
 ```
 
 ### Mettre à jour la maquette

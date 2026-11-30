@@ -5,7 +5,7 @@ duree: 15 min
 
 ## Exercice 1 : Qui fait quoi ?
 
-Coche le pouvoir concerné.
+Coche le pouvoir concerné. *Exemple :* diriger la politique du pays → **Exécutif** (le Gouvernement).
 
 | Action | Législatif | Exécutif | Judiciaire |
 |---|---|---|---|
@@ -18,7 +18,7 @@ Coche le pouvoir concerné.
 
 ## Exercice 2 : Le parcours d'une loi
 
-Numérote les étapes dans l'ordre, de 1 à 5.
+Numérote les étapes dans l'ordre, de 1 à 5. *Exemple, pour une élection :* les candidats font campagne → **1**, les électeurs votent → **2**, on proclame le résultat → **3**.
 
 | Étape | N° |
 |---|---|

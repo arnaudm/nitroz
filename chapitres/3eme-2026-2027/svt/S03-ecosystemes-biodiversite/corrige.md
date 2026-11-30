@@ -19,6 +19,10 @@ a) protection · b) menace · c) protection · d) **menace** (espèce invasive) 
 ::: piege Erreurs fréquentes à surveiller
 - Chaîne écrite à l'envers, en commençant par l'épervier.
 - Oublier les conséquences en chaîne : la disparition d'une espèce touche aussi celles qui ne la mangent pas directement.
+- Confondre population et espèce : une population, ce sont les individus d'une espèce **dans un même milieu**.
+- Prendre la chenille pour le producteur : le producteur est la plante (le chêne), qui fabrique sa matière grâce à la lumière.
+- Écrire les noms au pluriel (chenilles) alors que la consigne demande le singulier.
+- Classer « protection » une espèce exotique relâchée dans la nature : elle peut devenir invasive et menacer les espèces locales.
 :::
 
 # Feuille 2
@@ -33,6 +37,14 @@ a) écosystèmes · b) espèces · c) individus (diversité génétique)
    La réponse doit contenir : les **trois valeurs** (92 %, 76 %, 55 %), la comparaison (*plus la dose est forte, moins d'abeilles reviennent*) et la déduction (le pesticide est **en cause**).
 3. Si moins d'abeilles reviennent, la population de la ruche **diminue**. **Donc** il y a moins de pollinisation, **ce qui** entraîne moins de fruits et de graines : les plantes à fleurs se reproduisent moins bien. Les animaux qui se nourrissent de ces plantes ou de ces fruits sont touchés à leur tour : la **biodiversité diminue**. Solution : interdire ou limiter ce pesticide, planter des haies fleuries.
    La réponse doit contenir : moins d'abeilles, **donc** moins de pollinisation, **donc** moins de fruits et de graines, puis la **biodiversité** qui diminue, et **une solution**.
+
+::: piege Erreurs fréquentes à surveiller
+- Classer en « espèces » la phrase sur les escargots : ils sont tous de la même espèce, ce sont les **individus** qui diffèrent (diversité génétique).
+- Oublier le **même milieu** dans la définition de la population.
+- Dire que le lot témoin « ne sert à rien » : sans lui, on ne peut pas savoir si c'est le pesticide qui agit.
+- Comparer les lots sans citer les trois valeurs (92 %, 76 %, 55 %).
+- S'arrêter à « les abeilles meurent » : il faut aller jusqu'à la pollinisation, aux fruits et à la biodiversité.
+:::
 
 ::: astuce Pour le parent
 C'est exactement la structure des sujets de référence du brevet 2027 : **Q1** définir une notion, **Q2** relever des **valeurs** et comparer, **Q3** expliquer en enchaînant les causes et les conséquences (*donc, ce qui, car*).

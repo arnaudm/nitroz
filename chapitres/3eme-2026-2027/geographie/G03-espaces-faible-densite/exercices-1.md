@@ -10,7 +10,7 @@ duree: 15 min
 
 [colonne]
 
-Nomme les éléments numérotés.
+Nomme les éléments numérotés. *Exemple :* le massif voisin de l'Alsace : **Vosges**.
 
 1. La bande en couleur : [...=diagonale des faibles densités|la diagonale des faibles densités]
 2. [...=Alpes|les Alpes]
@@ -21,7 +21,7 @@ Nomme les éléments numérotés.
 
 ## Exercice 2 : Difficulté ou atout ?
 
-Écris **D** (difficulté) ou **A** (atout).
+Écris **D** (difficulté) ou **A** (atout). *Exemple :* le dernier café du village ferme : **D**.
 
 ::::colonnes
 a) La pharmacie du village a fermé : [...=D]

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 288">
+<rect x="66" y="6" width="168" height="40" rx="8" style="fill:#fde4dc;stroke:#333;stroke-width:1.2"/>
+<text x="150" y="32" text-anchor="middle" style="font-size:17px">poumons</text>
+<rect x="66" y="210" width="168" height="44" rx="8" style="fill:#eef5e3;stroke:#333;stroke-width:1.2"/>
+<text x="150" y="230" text-anchor="middle" style="font-size:17px">organes</text>
+<text x="150" y="247" text-anchor="middle" class="mesure" style="font-size:13px">(muscles, cerveau…)</text>
+<rect x="84" y="100" width="64" height="58" rx="10" style="fill:#f8d7da;stroke:#333;stroke-width:1.2"/>
+<rect x="152" y="100" width="64" height="58" rx="10" style="fill:#f8d7da;stroke:#333;stroke-width:1.2"/>
+<text x="116" y="125" text-anchor="middle" style="font-size:15px">cœur</text>
+<text x="116" y="143" text-anchor="middle" style="font-size:15px">droit</text>
+<text x="184" y="125" text-anchor="middle" style="font-size:15px">cœur</text>
+<text x="184" y="143" text-anchor="middle" style="font-size:15px">gauche</text>
+<polyline points="110,100 110,46" style="stroke:#6d1f2c;stroke-width:4.5;fill:none"/>
+<polygon points="110.0,66.0 115.5,76.0 104.5,76.0" style="fill:#6d1f2c;stroke:#6d1f2c;stroke-width:1"/>
+<polyline points="190,46 190,100" style="stroke:#d32f2f;stroke-width:4.5;fill:none"/>
+<polygon points="190.0,80.0 184.5,70.0 195.5,70.0" style="fill:#d32f2f;stroke:#d32f2f;stroke-width:1"/>
+<polyline points="216,129 266,129 266,232 234,232" style="stroke:#d32f2f;stroke-width:4.5;fill:none"/>
+<polygon points="266.0,186.0 260.5,176.0 271.5,176.0" style="fill:#d32f2f;stroke:#d32f2f;stroke-width:1"/>
+<polyline points="66,232 34,232 34,129 84,129" style="stroke:#6d1f2c;stroke-width:4.5;fill:none"/>
+<polygon points="34.0,176.0 39.5,186.0 28.5,186.0" style="fill:#6d1f2c;stroke:#6d1f2c;stroke-width:1"/>
+<text x="102" y="80" text-anchor="end" class="mesure" style="font-size:14px">artère</text>
+<text x="198" y="80" class="mesure" style="font-size:14px">veine</text>
+<text x="272" y="160" class="mesure" style="font-size:14px">artère</text>
+<text x="28" y="160" text-anchor="end" class="mesure" style="font-size:14px">veine</text>
+<line x1="6" y1="276" x2="30" y2="276" style="stroke:#d32f2f;stroke-width:5"/>
+<text x="35" y="281" class="mesure" style="font-size:14px">riche en O₂</text>
+<line x1="160" y1="276" x2="184" y2="276" style="stroke:#6d1f2c;stroke-width:5"/>
+<text x="189" y="281" class="mesure" style="font-size:14px">pauvre en O₂</text>
+</svg>

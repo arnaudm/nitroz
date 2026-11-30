@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120">
+<text class="mesure" x="50" y="18" text-anchor="middle">réservoir</text>
+<ellipse cx="50" cy="60" rx="44" ry="24" style="fill:#fdf1d8;stroke:#1d2433;stroke-width:1.6"/>
+<text x="50" y="66" text-anchor="middle" style="font-size:16px">①</text>
+<line x1="94" y1="60" x2="146" y2="60"/>
+<polygon points="154,60 144,55 144,65" style="fill:#1d2433;stroke:none"/>
+<text x="122" y="50" text-anchor="middle" style="font-size:16px">②</text>
+<text class="mesure" x="195" y="18" text-anchor="middle">convertisseur</text>
+<rect x="155" y="38" width="80" height="44" style="fill:#e3ecfb"/>
+<text x="195" y="66" text-anchor="middle" style="font-size:16px">③</text>
+<line x1="235" y1="49" x2="270" y2="29"/>
+<polygon points="277,25 266,26 271,35" style="fill:#1d2433;stroke:none"/>
+<text class="mesure" x="284" y="30"><tspan style="font-weight:700;font-size:16px">④</tspan> (utile)</text>
+<line x1="235" y1="71" x2="270" y2="91"/>
+<polygon points="277,95 271,85 266,94" style="fill:#1d2433;stroke:none"/>
+<text class="mesure" x="284" y="100"><tspan style="font-weight:700;font-size:16px">⑤</tspan> (perdue)</text>
+</svg>

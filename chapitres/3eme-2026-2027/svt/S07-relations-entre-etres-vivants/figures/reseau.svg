@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 210">
+<line class="acc" x1="60.0" y1="174.0" x2="60.0" y2="141.0" style="stroke-width:1.8"/>
+<polyline class="acc" style="stroke-width:1.8" points="63.0,147.3 60.0,141.0 57.0,147.3"/>
+<line class="acc" x1="230.3" y1="174.0" x2="189.7" y2="141.0" style="stroke-width:1.8"/>
+<polyline class="acc" style="stroke-width:1.8" points="196.5,142.6 189.7,141.0 192.7,147.3"/>
+<line class="acc" x1="262.3" y1="174.0" x2="287.7" y2="141.0" style="stroke-width:1.8"/>
+<polyline class="acc" style="stroke-width:1.8" points="286.3,147.9 287.7,141.0 281.4,144.1"/>
+<line class="acc" x1="300.0" y1="109.0" x2="300.0" y2="88.0" style="stroke-width:1.8"/>
+<polyline class="acc" style="stroke-width:1.8" points="303.0,94.3 300.0,88.0 297.0,94.3"/>
+<line class="acc" x1="67.6" y1="109.0" x2="102.4" y2="36.0" style="stroke-width:1.8"/>
+<polyline class="acc" style="stroke-width:1.8" points="102.4,43.0 102.4,36.0 96.9,40.4"/>
+<line class="acc" x1="160.9" y1="109.0" x2="119.1" y2="36.0" style="stroke-width:1.8"/>
+<polyline class="acc" style="stroke-width:1.8" points="124.9,40.0 119.1,36.0 119.6,43.0"/>
+<line class="acc" x1="180.7" y1="109.0" x2="229.3" y2="36.0" style="stroke-width:1.8"/>
+<polyline class="acc" style="stroke-width:1.8" points="228.4,42.9 229.3,36.0 223.3,39.6"/>
+<line class="acc" x1="281.5" y1="56.0" x2="258.5" y2="36.0" style="stroke-width:1.8"/>
+<polyline class="acc" style="stroke-width:1.8" points="265.2,37.8 258.5,36.0 261.2,42.4"/>
+<rect x="25.0" y="177.0" width="70" height="26" rx="6" style="fill:#e6f2d9;stroke:#4d7c0f;stroke-width:1.2"/>
+<text x="60" y="194.5" text-anchor="middle">Blé</text>
+<rect x="215.0" y="177.0" width="70" height="26" rx="6" style="fill:#e6f2d9;stroke:#4d7c0f;stroke-width:1.2"/>
+<text x="250" y="194.5" text-anchor="middle">Herbe</text>
+<rect x="25.0" y="112.0" width="70" height="26" rx="6" style="fill:#f3f4f6;stroke:#555;stroke-width:1.2"/>
+<text x="60" y="129.5" text-anchor="middle">Mulot</text>
+<rect x="135.0" y="112.0" width="70" height="26" rx="6" style="fill:#f3f4f6;stroke:#555;stroke-width:1.2"/>
+<text x="170" y="129.5" text-anchor="middle">Lapin</text>
+<rect x="265.0" y="112.0" width="70" height="26" rx="6" style="fill:#f3f4f6;stroke:#555;stroke-width:1.2"/>
+<text x="300" y="129.5" text-anchor="middle">Criquet</text>
+<rect x="265.0" y="59.0" width="70" height="26" rx="6" style="fill:#f3f4f6;stroke:#555;stroke-width:1.2"/>
+<text x="300" y="76.5" text-anchor="middle">Lézard</text>
+<rect x="75.0" y="7.0" width="70" height="26" rx="6" style="fill:#f3f4f6;stroke:#555;stroke-width:1.2"/>
+<text x="110" y="24.5" text-anchor="middle">Renard</text>
+<rect x="205.0" y="7.0" width="70" height="26" rx="6" style="fill:#f3f4f6;stroke:#555;stroke-width:1.2"/>
+<text x="240" y="24.5" text-anchor="middle">Buse</text>
+</svg>

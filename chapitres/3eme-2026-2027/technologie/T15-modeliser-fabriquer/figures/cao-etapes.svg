@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 175">
+<rect x="40" y="30" width="120" height="80" style="stroke:var(--accent);stroke-width:2.4"/>
+<line class="fin" x1="40" y1="128" x2="160" y2="128"/>
+<polygon points="40,128 47,125 47,131" style="fill:var(--ink);stroke:none"/>
+<polygon points="160,128 153,125 153,131" style="fill:var(--ink);stroke:none"/>
+<text class="mesure" x="100.0" y="124" text-anchor="middle">60</text>
+<line class="fin" x1="26" y1="30" x2="26" y2="110"/>
+<polygon points="26,30 23,37 29,37" style="fill:var(--ink);stroke:none"/>
+<polygon points="26,110 23,103 29,103" style="fill:var(--ink);stroke:none"/>
+<text class="mesure" x="21" y="74.0" text-anchor="end">40</text>
+<text x="100" y="165" text-anchor="middle">1. Esquisse 2D cotée (mm)</text>
+<line x1="185" y1="75" x2="211" y2="75"/>
+<polygon points="210,70 220,75 210,80" style="fill:var(--ink)"/>
+<polygon class="acc" points="240,105 350,105 384,67 274,67" style="fill:#fff"/>
+<polygon class="acc" points="240,105 350,105 350,117 240,117" style="fill:#fff"/>
+<polygon class="acc" points="350,105 384,67 384,79 350,117" style="fill:#fff"/>
+<line class="fin" x1="235" y1="105" x2="235" y2="117"/>
+<polygon points="235,105 232,112 238,112" style="fill:var(--ink);stroke:none"/>
+<polygon points="235,117 232,110 238,110" style="fill:var(--ink);stroke:none"/>
+<text class="mesure" x="230" y="115.0" text-anchor="end">5</text>
+<text x="320" y="165" text-anchor="middle">2. Extrusion : 5 mm</text>
+<line x1="405" y1="75" x2="431" y2="75"/>
+<polygon points="430,70 440,75 430,80" style="fill:var(--ink)"/>
+<polygon class="acc" points="460,105 570,105 604,67 494,67" style="fill:#fff"/>
+<polygon class="acc" points="460,105 570,105 570,117 460,117" style="fill:#fff"/>
+<polygon class="acc" points="570,105 604,67 604,79 570,117" style="fill:#fff"/>
+<ellipse cx="532.0" cy="86.0" rx="11" ry="7" style="fill:#fff;stroke:var(--ink);stroke-width:1.6"/>
+<line class="fin" x1="541.0" y1="81.0" x2="562.0" y2="60.0"/>
+<text class="mesure" x="564.0" y="58.0">Ø 8</text>
+<text x="540" y="165" text-anchor="middle">3. Enlèvement : un trou</text>
+</svg>

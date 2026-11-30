@@ -5,10 +5,9 @@ duree: 20 min
 
 ## Exercice 1 : Le lampadaire solaire
 
-> *Document écrit pour l'exercice.*\
-> Le jour, un **panneau solaire** recharge une **batterie**. La nuit, quand le **capteur de luminosité** indique qu'il fait sombre, la **carte électronique** allume la **lampe LED** par l'intermédiaire d'un **transistor** (qui joue le rôle d'interrupteur). Un **détecteur de présence** fait passer l'éclairage de 30 % à 100 % quand quelqu'un approche.
+> Le jour, un **panneau solaire** recharge une **batterie**. La nuit, quand le **capteur de luminosité** indique qu'il fait sombre, la **carte électronique** allume la **lampe LED** par l'intermédiaire d'un **transistor** (qui joue le rôle d'interrupteur). Un **détecteur de présence** fait passer l'éclairage de 30 % à 100 % quand quelqu'un approche. *(Document écrit pour l'exercice.)*
 
-Un mot par case. Fonctions : *alimenter, distribuer, convertir, transmettre, acquérir, traiter, communiquer*.
+Un mot par case. Fonctions : *alimenter, distribuer, convertir, transmettre, acquérir, traiter, communiquer*. *Exemple :* lampe LED → **énergie**, **convertir**.
 
 | Constituant | Chaîne (énergie ou information) | Fonction |
 |---|---|---|

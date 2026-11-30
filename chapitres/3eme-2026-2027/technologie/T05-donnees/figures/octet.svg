@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 104">
+<text x="28" y="22" text-anchor="end" class="mesure">poids</text>
+<text x="28" y="56" text-anchor="end" class="mesure">bits</text>
+<rect x="34" y="34" width="38" height="32" style="fill:#fff;stroke:var(--ink);stroke-width:1.4"/>
+<text x="53.0" y="56" text-anchor="middle">0</text>
+<text x="53.0" y="22" text-anchor="middle" class="mesure">128</text>
+<rect x="72" y="34" width="38" height="32" style="fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.4"/>
+<text x="91.0" y="56" text-anchor="middle">1</text>
+<text x="91.0" y="22" text-anchor="middle" class="mesure">64</text>
+<rect x="110" y="34" width="38" height="32" style="fill:#fff;stroke:var(--ink);stroke-width:1.4"/>
+<text x="129.0" y="56" text-anchor="middle">0</text>
+<text x="129.0" y="22" text-anchor="middle" class="mesure">32</text>
+<rect x="148" y="34" width="38" height="32" style="fill:#fff;stroke:var(--ink);stroke-width:1.4"/>
+<text x="167.0" y="56" text-anchor="middle">0</text>
+<text x="167.0" y="22" text-anchor="middle" class="mesure">16</text>
+<rect x="186" y="34" width="38" height="32" style="fill:#fff;stroke:var(--ink);stroke-width:1.4"/>
+<text x="205.0" y="56" text-anchor="middle">0</text>
+<text x="205.0" y="22" text-anchor="middle" class="mesure">8</text>
+<rect x="224" y="34" width="38" height="32" style="fill:#fff;stroke:var(--ink);stroke-width:1.4"/>
+<text x="243.0" y="56" text-anchor="middle">0</text>
+<text x="243.0" y="22" text-anchor="middle" class="mesure">4</text>
+<rect x="262" y="34" width="38" height="32" style="fill:#fff;stroke:var(--ink);stroke-width:1.4"/>
+<text x="281.0" y="56" text-anchor="middle">0</text>
+<text x="281.0" y="22" text-anchor="middle" class="mesure">2</text>
+<rect x="300" y="34" width="38" height="32" style="fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.4"/>
+<text x="319.0" y="56" text-anchor="middle">1</text>
+<text x="319.0" y="22" text-anchor="middle" class="mesure">1</text>
+<path d="M34,76 L34,82 L338,82 L338,76" class="fin" style="fill:none"/>
+<text x="186" y="98" text-anchor="middle" class="mesure">8 bits = 1 octet</text>
+
+</svg>

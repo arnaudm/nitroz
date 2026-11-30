@@ -5,6 +5,8 @@ duree: 15 min
 
 ## Exercice 1 : Vrai ou faux ?
 
+Coche la bonne case. *Exemple :* « La Constitution dit que la France est une République laïque. » → **vrai**.
+
 | | Vrai | Faux |
 |---|---|---|
 | a) La laïcité interdit de croire en Dieu. | ☐ | ☑ |
@@ -15,14 +17,14 @@ duree: 15 min
 
 ## Exercice 2 : Autorisé ou interdit ?
 
-Pour chaque situation, coche la bonne case.
+Coche la bonne case. *Exemple :* un élève porte une petite médaille discrète au collège → **autorisé**.
 
 | Situation | Autorisé | Interdit |
 |---|---|---|
 | a) Une passante porte un foulard dans la rue. | ☑ | ☐ |
 | b) Un employé de mairie porte une grande croix bien visible au guichet. | ☐ | ☑ |
 | c) Un élève de collège public porte une kippa en classe. | ☐ | ☑ |
-| d) Une commune verse de l'argent à une association religieuse pour organiser son culte. | ☐ | ☑ |
+| d) Une commune finance une association religieuse pour organiser son culte. | ☐ | ☑ |
 | e) Un élève refuse d'aller en cours de SVT pour des raisons religieuses. | ☐ | ☑ |
 
 Justifie **deux** de tes réponses :

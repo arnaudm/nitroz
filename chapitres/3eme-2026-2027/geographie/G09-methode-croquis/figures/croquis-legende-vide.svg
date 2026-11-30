@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 195">
+<text x="4.0" y="14.0" style="font-size:12px;font-weight:700">L'organisation du territoire français</text>
+<text x="4.0" y="36.0" style="font-size:10.5px;font-weight:700;fill:var(--accent)">I. Des espaces inégalement dynamiques</text>
+<rect x="14" y="42" width="20" height="11" style="fill:#f0a050;stroke:none;stroke-width:0"/>
+<text x="42.0" y="51.0" style="font-size:10.5px;font-weight:400">espace dynamique</text>
+<rect x="14" y="58" width="20" height="11" style="fill:#cfe3b4;stroke:none;stroke-width:0"/>
+<text x="42.0" y="67.0" style="font-size:10.5px;font-weight:400">a. ……………………</text>
+<text x="4.0" y="87.0" style="font-size:10.5px;font-weight:700;fill:var(--accent)">II. Des métropoles reliées</text>
+<circle cx="24.0" cy="98.5" r="7" style="fill:#c8322f;stroke:#fff;stroke-width:1"/>
+<text x="42.0" y="102.0" style="font-size:10.5px;font-weight:400">Paris, la capitale</text>
+<circle cx="24.0" cy="114.5" r="4.5" style="fill:#c8322f;stroke:#fff;stroke-width:1"/>
+<text x="42.0" y="118.0" style="font-size:10.5px;font-weight:400">métropole régionale</text>
+<line x1="14.0" y1="130.5" x2="34.0" y2="130.5" style="stroke:#c8322f;stroke-width:3;stroke-linecap:butt"/>
+<text x="42.0" y="134.0" style="font-size:10.5px;font-weight:400">ligne à grande vitesse (LGV)</text>
+<text x="4.0" y="154.0" style="font-size:10.5px;font-weight:700;fill:var(--accent)">III. Un territoire ouvert</text>
+<rect x="19" y="160.5" width="10" height="10" style="fill:#3b82c4;stroke:none;stroke-width:0"/>
+<text x="42.0" y="169.0" style="font-size:10.5px;font-weight:400">grand port maritime</text>
+<line x1="14.0" y1="181.5" x2="27.0" y2="181.5" style="stroke:#7c3aed;stroke-width:3;stroke-linecap:butt"/><polygon points="35.0,181.5 27.0,186.3 27.0,176.7" style="fill:#7c3aed;stroke:none"/>
+<text x="42.0" y="185.0" style="font-size:10.5px;font-weight:400">b. ……………………</text>
+</svg>

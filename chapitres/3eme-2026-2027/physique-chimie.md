@@ -17,35 +17,35 @@ Sources : diaporama de l'IGÉSR « Évolutions de l'épreuve de sciences du DNB 
 | P01 | États de la matière et changements d'état : corps pur, mélange, conservation de la masse | ★★ | ☑ |
 | P02 | Masse volumique : $\rho = m / V$ | ★★★ | ☑ |
 | P03 | Atomes, molécules, ions : constitution de l'atome, formules chimiques, tableau périodique | ★★★ | ☑ |
-| P04 | Transformations chimiques : réactifs, produits, équation de réaction, tests caractéristiques | ★★★ | ☐ |
-| P05 | Acides et bases : pH, ions H⁺ et OH⁻, dilution, sécurité | ★★★ | ☐ |
-| P06 | Combustions, corrosion des métaux et gaz à effet de serre | ★★ | ☐ |
-| P07 | Mélanges et solubilité : miscibilité, composition de l'air | ★ | ☐ |
-| P08 | L'Univers et le système solaire : échelles, distances, année-lumière | ★ | ☐ |
+| P04 | Transformations chimiques : réactifs, produits, équation de réaction, tests caractéristiques | ★★★ | ☑ |
+| P05 | Acides et bases : pH, ions H⁺ et OH⁻, dilution, sécurité | ★★★ | ☑ |
+| P06 | Combustions, corrosion des métaux et gaz à effet de serre | ★★ | ☑ |
+| P07 | Mélanges et solubilité : miscibilité, composition de l'air | ★ | ☑ |
+| P08 | L'Univers et le système solaire : échelles, distances, année-lumière | ★ | ☑ |
 
 ## Mouvement et interactions
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| P09 | Mouvement et vitesse : trajectoire, $v = d / t$, relativité du mouvement | ★★★ | ☐ |
-| P10 | Actions mécaniques et forces : contact ou à distance, diagramme objet-interaction | ★★ | ☐ |
-| P11 | Poids et masse : $P = m \times g$, gravitation | ★★★ | ☐ |
+| P09 | Mouvement et vitesse : trajectoire, $v = d / t$, relativité du mouvement | ★★★ | ☑ |
+| P10 | Actions mécaniques et forces : contact ou à distance, diagramme objet-interaction | ★★ | ☑ |
+| P11 | Poids et masse : $P = m \times g$, gravitation | ★★★ | ☑ |
 
 ## L'énergie et ses conversions
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| P12 | Formes, sources et conversions d'énergie : chaîne énergétique, conservation, $E_c = \frac{1}{2} m v^2$ | ★★★ | ☐ |
-| P13 | Circuits électriques : série et dérivation, lois des intensités et des tensions | ★★ | ☐ |
-| P14 | Loi d'Ohm : $U = R \times I$ | ★★ | ☐ |
-| P15 | Puissance et énergie électriques : $P = U \times I$, $E = P \times t$, consommation | ★★★ | ☐ |
-| P16 | Transferts d'énergie par rayonnement, effet de serre | ★ | ☐ |
+| P12 | Formes, sources et conversions d'énergie : chaîne énergétique, conservation, $E_c = \frac{1}{2} m v^2$ | ★★★ | ☑ |
+| P13 | Circuits électriques : série et dérivation, lois des intensités et des tensions | ★★ | ☑ |
+| P14 | Loi d'Ohm : $U = R \times I$ | ★★ | ☑ |
+| P15 | Puissance et énergie électriques : $P = U \times I$, $E = P \times t$, consommation | ★★★ | ☑ |
+| P16 | Transferts d'énergie par rayonnement, effet de serre | ★ | ☑ |
 
 ## Des signaux pour observer et communiquer
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| P17 | Signaux lumineux : propagation rectiligne, vitesse de la lumière | ★★ | ☐ |
-| P18 | Signaux sonores : propagation, vitesse du son, fréquence, domaine audible | ★★★ | ☐ |
+| P17 | Signaux lumineux : propagation rectiligne, vitesse de la lumière | ★★ | ☑ |
+| P18 | Signaux sonores : propagation, vitesse du son, fréquence, domaine audible | ★★★ | ☑ |
 
 ## Transversal
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| P19 | Méthode : exploiter un document et rédiger une réponse scientifique (calcul, unités, conclusion) | ★★★ | ☐ |
+| P19 | Méthode : exploiter un document et rédiger une réponse scientifique (calcul, unités, conclusion) | ★★★ | ☑ |

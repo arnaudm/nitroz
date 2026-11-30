@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 62">
+<rect x="0" y="8" width="312" height="26" style="fill:#e3ecfb;stroke:#1d2433;stroke-width:1.2"/>
+<rect x="312" y="8" width="84" height="26" style="fill:#fde3d6;stroke:#1d2433;stroke-width:1.2"/>
+<rect x="396" y="8" width="4" height="26" style="fill:#9aa3b5;stroke:#1d2433;stroke-width:0.8"/>
+<text x="156" y="26" text-anchor="middle">diazote N₂ : 78 %</text>
+<text x="354" y="26" text-anchor="middle">O₂ : 21 %</text>
+<line class="fin" x1="398" y1="36" x2="398" y2="46"/>
+<text class="mesure" x="400" y="58" text-anchor="end">autres gaz : 1 % (argon, CO₂…)</text>
+</svg>

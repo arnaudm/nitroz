@@ -16,6 +16,9 @@ a) B : technopôle, pôle d'entreprises de pointe, universités, laboratoires ·
 ::: piege Erreurs fréquentes à surveiller
 - Croire que la France est surtout un pays industriel ou agricole : **3 emplois sur 4** sont dans les **services**.
 - Confondre **technopôle** (innovation, recherche) et **zone industrielle** classique.
+- Exercice 1 : écrire **I** pour La Défense parce qu'il y a de grandes entreprises. On y travaille dans des bureaux : ce sont des **services**.
+- Exercice 3 : inverser le **terminal à conteneurs** (1, à quai, sur la terre) et le **porte-conteneurs** (6, le navire, sur la mer).
+- Exercice 3 : confondre la **raffinerie** (2, les cuves rondes) et les **entrepôts** (4, les bâtiments carrés).
 :::
 
 # Feuille 2
@@ -34,4 +37,12 @@ Attendu : la **mondialisation** et la **concurrence** ; un espace qui gagne avec
 
 ::: astuce Pour le parent
 Vérifier : **un exemple précis par idée** (Toulouse, Le Havre, Lens…) et l'idée d'**opposition** entre espaces qui gagnent et espaces en difficulté. C'est ce que les correcteurs attendent.
+:::
+
+::: piege Erreurs fréquentes à surveiller
+- Question 1 : recopier une seule activité, ou les deux dans le désordre. Il faut **mines de charbon**, puis **hauts fourneaux**.
+- Question 2 : parler seulement du chômage sans le mot du cours, la **désindustrialisation**.
+- Question 3 : relever les activités sans dire à quel type d'espace productif elles appartiennent.
+- Question 4 : oublier le mot **reconversion**, ou ne pas expliquer l'atout (l'autoroute vers la Belgique et l'Allemagne).
+- Développement construit : parler des espaces qui gagnent sans exemple précis, ou oublier les espaces en difficulté.
 :::

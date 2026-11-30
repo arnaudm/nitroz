@@ -64,7 +64,7 @@ ${footer(meta)}
 ${header(meta, matiere)}
 <main>${html}</main>
 ${meta.type === 'exercices' ? BILAN : ''}
-<script>document.fonts.ready.then(() => { document.body.dataset.h = Math.round(document.body.scrollHeight * 25.4 / 96); });</script>
+<script>document.fonts.ready.then(() => { document.body.dataset.h = Math.round(document.body.scrollHeight * 25.4 / 96); document.body.dataset.w = Math.round(document.body.scrollWidth * 25.4 / 96); document.body.dataset.cw = Math.round(document.body.clientWidth * 25.4 / 96); });</script>
 </body></html>`;
 }
 
@@ -115,8 +115,13 @@ function render(meta, matiere, theme, { html, doc }) {
     '--headless', '--disable-gpu', `--user-data-dir=${PROFIL}`, '--virtual-time-budget=3000', '--dump-dom', pathToFileURL(htmlFile).href,
   ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
   const h = Number(dom.match(/data-h="(\d+)"/)?.[1] ?? 0);
-  const warn = pages > 1 && meta.type !== 'corrige';
-  console.log(`${warn ? '⚠️ ' : '✓ '} ${path.relative(ROOT, pdfFile)} (${pages} p., contenu ${h} mm / ${PAGE_MM} mm par page)`);
+  const w = Number(dom.match(/data-w="(\d+)"/)?.[1] ?? 0);
+  const cw = Number(dom.match(/data-cw="(\d+)"/)?.[1] ?? 0);
+  // Un contenu plus large que la page (tableau, formule) fait réduire toute la page par Chrome
+  const tropLarge = w > cw + 1;
+  const warn = (pages > 1 && meta.type !== 'corrige') || tropLarge;
+  const largeur = tropLarge ? `, trop large : ${w} mm / ${cw} mm, la page est réduite` : '';
+  console.log(`${warn ? '⚠️ ' : '✓ '} ${path.relative(ROOT, pdfFile)} (${pages} p., contenu ${h} mm / ${PAGE_MM} mm par page${largeur})`);
 }
 
 // <h1>Feuille 1</h1> … <h1>Feuille 2</h1> … : une partie par feuille, sans son titre

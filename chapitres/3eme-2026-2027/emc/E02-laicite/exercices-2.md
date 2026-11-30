@@ -5,7 +5,7 @@ duree: 20 min
 
 ## Exercice 1 : Le bon mot
 
-Complète avec : *neutre, conscience, 1905, égaux, ordre public*.
+Complète avec : *neutre, conscience, 1905, égaux, ordre public*. *Exemple :* La laïcité est inscrite dans la **Constitution** de 1958.
 
 1. La loi de [...=1905] sépare les Églises et l'État.
 2. L'État est [...=neutre] : il ne favorise aucune religion.

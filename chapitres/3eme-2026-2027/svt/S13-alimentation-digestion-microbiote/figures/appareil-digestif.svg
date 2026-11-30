@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 330">
+<line x1="160" y1="28" x2="168" y2="100" style="stroke:#b86b67;stroke-width:11"/>
+<line x1="160" y1="28" x2="168" y2="100" style="stroke:#f0b2ac;stroke-width:8"/>
+<path d="M150,172 C175,160 225,158 246,164 C246,176 214,180 192,182 C170,184 152,182 150,172 Z" style="fill:#f3d27c;stroke:#333;stroke-width:1"/>
+<path d="M62,98 C85,80 160,78 182,92 C176,108 150,122 118,132 C92,140 68,134 62,118 Z" style="fill:#c98a6e;stroke:#333;stroke-width:1"/>
+<path d="M166,96 C185,82 230,88 236,116 C242,144 218,166 190,166 C174,166 164,158 166,146 C180,140 186,124 172,112 Z" style="fill:#f0a8a0;stroke:#333;stroke-width:1"/>
+<path d="M167,152 C156,162 154,176 158,188 C161,198 170,205 182,207 L208,207 Q222,214 208,221 L128,221 Q114,229 128,237 L208,237 Q222,245 208,253 L128,253 Q114,261 128,269 L208,269 Q222,277 200,282 L112,284" style="stroke:#b86b67;stroke-width:10;fill:none"/>
+<path d="M167,152 C156,162 154,176 158,188 C161,198 170,205 182,207 L208,207 Q222,214 208,221 L128,221 Q114,229 128,237 L208,237 Q222,245 208,253 L128,253 Q114,261 128,269 L208,269 Q222,277 200,282 L112,284" style="stroke:#f6c4c0;stroke-width:7;fill:none"/>
+<path d="M108,292 L108,200 Q108,190 118,190 L234,190 Q246,190 246,202 L246,282 Q246,298 224,300 L178,302 Q166,303 166,312 L166,318" style="stroke:#8a5a44;stroke-width:16;fill:none"/>
+<path d="M108,292 L108,200 Q108,190 118,190 L234,190 Q246,190 246,202 L246,282 Q246,298 224,300 L178,302 Q166,303 166,312 L166,318" style="stroke:#d9a77f;stroke-width:13;fill:none"/>
+<path d="M142,22 C150,14 170,14 178,22 C170,30 150,30 142,22 Z" style="fill:#e57f7f;stroke:#333;stroke-width:1"/>
+<line class="fin" x1="180" y1="22" x2="258" y2="22"/>
+<text x="262" y="26">bouche</text>
+<line class="fin" x1="168" y1="64" x2="258" y2="64"/>
+<text x="262" y="68">œsophage</text>
+<line class="fin" x1="70" y1="110" x2="46" y2="110"/>
+<text x="42" y="114" text-anchor="end">foie</text>
+<line class="fin" x1="236" y1="118" x2="258" y2="118"/>
+<text x="262" y="122">estomac</text>
+<line class="fin" x1="246" y1="170" x2="258" y2="170"/>
+<text x="262" y="174">pancréas</text>
+<line class="fin" x1="128" y1="245" x2="96" y2="245"/>
+<text x="92" y="249" text-anchor="end">intestin grêle</text>
+<line class="fin" x1="254" y1="240" x2="258" y2="240"/>
+<text x="262" y="244">gros intestin</text>
+<line class="fin" x1="172" y1="318" x2="258" y2="318"/>
+<text x="262" y="322">anus</text>
+</svg>

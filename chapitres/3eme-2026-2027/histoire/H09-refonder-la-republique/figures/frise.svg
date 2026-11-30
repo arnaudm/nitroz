@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 129">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="acc" x1="104" y1="78" x2="530" y2="78" style="stroke-width:7"/>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">1944</text>
+<line class="fin" x1="207" y1="74" x2="207" y2="82"/>
+<text x="207" y="95" text-anchor="middle" style="font-size:11px">1945</text>
+<line class="fin" x1="384" y1="74" x2="384" y2="82"/>
+<text x="384" y="95" text-anchor="middle" style="font-size:11px">1946</text>
+<line class="fin" x1="561" y1="74" x2="561" y2="82"/>
+<text x="561" y="95" text-anchor="middle" style="font-size:11px">1947</text>
+<line class="pointille" x1="65" y1="75" x2="65" y2="60"/>
+<circle cx="65" cy="78" r="3"/>
+<text x="65" y="44" text-anchor="middle" style="font-size:11px">15 mars 1944</text>
+<text class="mesure" x="65" y="56" text-anchor="middle" style="font-size:11px">programme du CNR</text>
+<line class="pointille" x1="83" y1="100" x2="83" y2="101"/>
+<circle cx="83" cy="78" r="3"/>
+<text x="83" y="112" text-anchor="middle" style="font-size:11px">21 avril 1944</text>
+<text class="mesure" x="83" y="124" text-anchor="middle" style="font-size:11px">droit de vote des femmes</text>
+<line class="pointille" x1="266" y1="100" x2="266" y2="101"/>
+<circle cx="266" cy="78" r="3"/>
+<text x="266" y="112" text-anchor="middle" style="font-size:11px">29 avril 1945</text>
+<text class="mesure" x="266" y="124" text-anchor="middle" style="font-size:11px">premier vote des femmes</text>
+<line class="pointille" x1="342" y1="75" x2="342" y2="60"/>
+<circle cx="342" cy="78" r="3"/>
+<text x="342" y="44" text-anchor="middle" style="font-size:11px">4 octobre 1945</text>
+<text class="mesure" x="342" y="56" text-anchor="middle" style="font-size:11px">Sécurité sociale</text>
+<line class="pointille" x1="530" y1="75" x2="530" y2="60"/>
+<circle cx="530" cy="78" r="3"/>
+<text x="530" y="44" text-anchor="middle" style="font-size:11px">27 octobre 1946</text>
+<text class="mesure" x="530" y="56" text-anchor="middle" style="font-size:11px">Constitution de la IVe République</text>
+</svg>

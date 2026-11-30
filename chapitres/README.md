@@ -53,7 +53,7 @@ On écrit pour un élève de 3ème qui a du mal à se concentrer, parfois avec u
 - **Pas de pression.** Pas de « vite », pas de « attention ! », pas de compte à rebours. La durée d'une feuille est indicative (« environ 15 min »).
 - **Du concret.** Un exemple tiré de la vie de tous les jours (argent, pizza, ascenseur, température) vaut mieux qu'une définition abstraite.
 - **Le vocabulaire du brevet** est donné et expliqué, pas évité : l'élève doit le reconnaître le jour de l'examen.
-- **Des personnages variés** dans les énoncés : prénoms divers, filles et garçons.
+- **Des personnages variés** dans les énoncés : prénoms divers, filles et garçons. Un rôle négatif (jugé, puni, qui se trompe, qui triche) ne reçoit jamais un prénom qui renvoie à une origine : on le décrit par son rôle (« une commerçante », « un élève ») pour ne nourrir aucun stéréotype.
 - On écrit « 3ème » pour la classe.
 
 ## La fiche de cours
@@ -147,9 +147,9 @@ Dans une cellule de tableau, le `|` qui sépare les formes acceptées s'écrit `
 
 La comparaison est faite par une règle :
 
-- **Un nombre** se compare en valeur : `4,5`, `4.5` et `4,50` sont justes pour `[...=4,5]`. Les espaces des milliers et le signe `−` sont acceptés.
+- **Un nombre** se compare en valeur : `4,5`, `4.5` et `4,50` sont justes pour `[...=4,5]`. Les espaces des milliers et le signe `−` sont acceptés. L'unité écrite juste après le champ est acceptée dans la réponse (`92 %`, `92%` ou `92` pour `[...=92] %`), avec ou sans espace, `cm3` pour `cm³`, `euros` pour `€` ; une autre unité est à revoir (US-47). Inutile donc d'ajouter `92|92 %`. Les unités reconnues sont dans `api/app/features/study-sessions/units.ts` : ContentTest signale une unité absente, à faire ajouter par le développement.
 - **Une fraction** (`[...=2/3]`) se compare telle quelle : `4/6` n'est pas juste pour `2/3`. La consigne dit donc si la fraction doit être irréductible ; si elle ne le dit pas, ajouter les autres écritures avec `|`.
-- **Un mot ou une courte réponse** : sans tenir compte des majuscules, des espaces en trop (ni de ceux autour de `; , : % < > =` : `1;2;3` vaut `1 ; 2 ; 3`), du type d'apostrophe ni du point final. Une liste se compare dans l'ordre : la consigne dit lequel (« dans l'ordre croissant »). Les accents comptent : une autre orthographe acceptée s'ajoute avec `|`.
+- **Un mot ou une courte réponse** : sans tenir compte des majuscules, des espaces en trop (ni de ceux autour de `; , : % < > =` : `1;2;3` vaut `1 ; 2 ; 3`), du type d'apostrophe ni du point final. Une liste se compare dans l'ordre : la consigne dit lequel (« dans l'ordre croissant »). Les accents comptent, sauf sur une majuscule : « Etat » et « ETAT » valent « État », mais « etat » est à revoir. Une autre orthographe acceptée s'ajoute avec `|`.
 - **Une expression** (`[...=$x^2+7x+12$]`) se compare dans la même écriture, à l'ordre près : voir ci-dessous.
 
 ### Les expressions

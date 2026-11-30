@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 25 250 170">
+<line x1="0" y1="25" x2="0" y2="175" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="25" y1="25" x2="25" y2="175" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="50" y1="25" x2="50" y2="175" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="75" y1="25" x2="75" y2="175" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="100" y1="25" x2="100" y2="175" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="125" y1="25" x2="125" y2="175" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="150" y1="25" x2="150" y2="175" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="175" y1="25" x2="175" y2="175" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="200" y1="25" x2="200" y2="175" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="225" y1="25" x2="225" y2="175" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="250" y1="25" x2="250" y2="175" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="0" y1="25" x2="250" y2="25" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="0" y1="50" x2="250" y2="50" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="0" y1="75" x2="250" y2="75" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="0" y1="100" x2="250" y2="100" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="0" y1="125" x2="250" y2="125" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="0" y1="150" x2="250" y2="150" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="0" y1="175" x2="250" y2="175" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="0" y1="125" x2="250" y2="125" style="stroke:#1d2433;stroke-width:1.4"/>
+<rect x="100" y="50" width="75" height="75" style="fill:#fdf1d8;stroke:#1d2433;stroke-width:1.4"/>
+<line x1="137.5" y1="87.5" x2="137.5" y2="148" style="stroke:#2459c9;stroke-width:2.6"/>
+<polygon points="137.5,162.5 130.5,148 144.5,148" style="fill:#2459c9;stroke:none"/>
+<line x1="100" y1="87.5" x2="64" y2="87.5" style="stroke:#d63a2f;stroke-width:2.6"/>
+<polygon points="50,87.5 64.5,80.5 64.5,94.5" style="fill:#d63a2f;stroke:none"/>
+<circle cx="137.5" cy="87.5" r="3"/>
+<text x="143" y="84">G</text>
+<circle cx="100" cy="87.5" r="3"/>
+<text x="104" y="104">A</text>
+<text x="146" y="152" style="fill:#2459c9">P</text>
+<text x="66" y="80" style="fill:#d63a2f">F</text>
+<text class="mesure" x="125" y="192" text-anchor="middle">1 carreau = 20 N</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 129">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="acc" x1="58" y1="78" x2="637" y2="78" style="stroke-width:7"/>
+<text class="acc-t" x="348" y="71" text-anchor="middle">guerre froide</text>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">1945</text>
+<line class="fin" x1="95" y1="74" x2="95" y2="82"/>
+<text x="95" y="95" text-anchor="middle" style="font-size:11px">1950</text>
+<line class="fin" x1="159" y1="74" x2="159" y2="82"/>
+<text x="159" y="95" text-anchor="middle" style="font-size:11px">1955</text>
+<line class="fin" x1="224" y1="74" x2="224" y2="82"/>
+<text x="224" y="95" text-anchor="middle" style="font-size:11px">1960</text>
+<line class="fin" x1="288" y1="74" x2="288" y2="82"/>
+<text x="288" y="95" text-anchor="middle" style="font-size:11px">1965</text>
+<line class="fin" x1="353" y1="74" x2="353" y2="82"/>
+<text x="353" y="95" text-anchor="middle" style="font-size:11px">1970</text>
+<line class="fin" x1="418" y1="74" x2="418" y2="82"/>
+<text x="418" y="95" text-anchor="middle" style="font-size:11px">1975</text>
+<line class="fin" x1="482" y1="74" x2="482" y2="82"/>
+<text x="482" y="95" text-anchor="middle" style="font-size:11px">1980</text>
+<line class="fin" x1="547" y1="74" x2="547" y2="82"/>
+<text x="547" y="95" text-anchor="middle" style="font-size:11px">1985</text>
+<line class="fin" x1="611" y1="74" x2="611" y2="82"/>
+<text x="611" y="95" text-anchor="middle" style="font-size:11px">1990</text>
+<line class="pointille" x1="61" y1="75" x2="61" y2="60"/>
+<circle cx="61" cy="78" r="3"/>
+<text x="61" y="44" text-anchor="middle" style="font-size:11px">1947</text>
+<text class="mesure" x="61" y="56" text-anchor="middle" style="font-size:11px">plan Marshall</text>
+<line class="pointille" x1="75" y1="100" x2="75" y2="101"/>
+<circle cx="75" cy="78" r="3"/>
+<text x="75" y="112" text-anchor="middle" style="font-size:11px">1948-1949</text>
+<text class="mesure" x="75" y="124" text-anchor="middle" style="font-size:11px">blocus de Berlin</text>
+<line class="pointille" x1="245" y1="75" x2="245" y2="60"/>
+<circle cx="245" cy="78" r="3"/>
+<text x="245" y="44" text-anchor="middle" style="font-size:11px">13 août 1961</text>
+<text class="mesure" x="245" y="56" text-anchor="middle" style="font-size:11px">construction du mur de Berlin</text>
+<line class="pointille" x1="260" y1="100" x2="260" y2="101"/>
+<circle cx="260" cy="78" r="3"/>
+<text x="260" y="112" text-anchor="middle" style="font-size:11px">octobre 1962</text>
+<text class="mesure" x="260" y="124" text-anchor="middle" style="font-size:11px">crise de Cuba</text>
+<line class="pointille" x1="609" y1="75" x2="609" y2="60"/>
+<circle cx="609" cy="78" r="3"/>
+<text x="609" y="44" text-anchor="middle" style="font-size:11px">9 novembre 1989</text>
+<text class="mesure" x="609" y="56" text-anchor="middle" style="font-size:11px">chute du mur de Berlin</text>
+<line class="pointille" x1="637" y1="100" x2="637" y2="101"/>
+<circle cx="637" cy="78" r="3"/>
+<text x="637" y="112" text-anchor="middle" style="font-size:11px">décembre 1991</text>
+<text class="mesure" x="637" y="124" text-anchor="middle" style="font-size:11px">fin de l'URSS</text>
+</svg>

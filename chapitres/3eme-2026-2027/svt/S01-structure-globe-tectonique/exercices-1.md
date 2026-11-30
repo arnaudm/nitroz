@@ -5,12 +5,12 @@ duree: 15 min
 
 ## Exercice 1 : Légender la coupe du globe
 
-Écris le nom de chaque couche : croûte, manteau, noyau externe, noyau interne.
-
 ::::colonnes
 [figure globe-vierge 80mm]
 
 [colonne]
+
+Écris le nom de chaque couche : *croûte, manteau, noyau externe, noyau interne*. *Exemple :* la couche de gaz autour de la Terre : atmosphère.
 
 1. [...=croûte|croute]
 2. [...=manteau]
@@ -20,11 +20,13 @@ duree: 15 min
 
 ## Exercice 2 : Compléter le texte
 
-Mots à placer : *plaques, rigide, asthénosphère, centimètres, chaleur, lithosphère*.
+Mots à placer : *plaques, rigide, asthénosphère, centimètres, chaleur, lithosphère*. *Exemple :* les mesures **GPS** montrent que les plaques bougent.
 
 La [...=lithosphère] est une couche [...=rigide] découpée en [...=plaques]. Ces plaques se déplacent de quelques [...=centimètres] par an sur l'[...=asthénosphère]. Leur mouvement est dû à la [...=chaleur] interne de la Terre.
 
 ## Exercice 3 : Vrai ou faux ?
+
+Coche, puis corrige les phrases fausses. *Exemple :* « Le noyau est en surface. » Faux : il est au centre.
 
 | | Vrai | Faux |
 |---|---|---|
@@ -33,8 +35,6 @@ La [...=lithosphère] est une couche [...=rigide] découpée en [...=plaques]. C
 | c) Les volcans sont répartis au hasard sur la Terre. | ☐ | ☑ |
 | d) Au niveau d'une dorsale, les plaques s'écartent. | ☑ | ☐ |
 | e) Une collision entre deux continents forme une chaîne de montagnes. | ☑ | ☐ |
-
-Corrige les phrases fausses :
 
 [lignes 2]
 

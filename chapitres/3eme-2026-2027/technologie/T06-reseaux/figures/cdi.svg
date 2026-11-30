@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 186">
+<line x1="40" y1="70" x2="156.66666666666666" y2="128" style="stroke:var(--ink);stroke-width:1.4"/>
+<line x1="130" y1="70" x2="171.66666666666666" y2="128" style="stroke:var(--ink);stroke-width:1.4"/>
+<line x1="230" y1="70" x2="188.33333333333334" y2="128" style="stroke:var(--ink);stroke-width:1.4"/>
+<line x1="320" y1="70" x2="203.33333333333334" y2="128" style="stroke:var(--ink);stroke-width:1.4"/>
+<rect x="24" y="40" width="32" height="22" rx="2" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4"/><rect x="28" y="44" width="24" height="14" style="fill:#fff;stroke:none"/><line x1="40" y1="62" x2="40" y2="67" style="stroke:var(--ink);stroke-width:2"/><line x1="31" y1="68" x2="49" y2="68" style="stroke:var(--ink);stroke-width:2"/>
+<text x="40" y="12" text-anchor="middle">A</text>
+<text x="40" y="28" text-anchor="middle" class="mesure" style="font-size:11px">192.168.1.21</text>
+<rect x="114" y="40" width="32" height="22" rx="2" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4"/><rect x="118" y="44" width="24" height="14" style="fill:#fff;stroke:none"/><line x1="130" y1="62" x2="130" y2="67" style="stroke:var(--ink);stroke-width:2"/><line x1="121" y1="68" x2="139" y2="68" style="stroke:var(--ink);stroke-width:2"/>
+<text x="130" y="12" text-anchor="middle">B</text>
+<text x="130" y="28" text-anchor="middle" class="mesure" style="font-size:11px">192.168.1.22</text>
+<rect x="219" y="39" width="22" height="30" rx="3" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4"/><rect x="222" y="43" width="16" height="21" style="fill:#fff;stroke:none"/>
+<text x="230" y="12" text-anchor="middle">C</text>
+<text x="230" y="28" text-anchor="middle" class="mesure" style="font-size:11px">192.168.2.23</text>
+<rect x="309" y="38" width="22" height="8" style="fill:#fff;stroke:var(--ink);stroke-width:1.2"/><rect x="303" y="46" width="34" height="18" rx="2" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4"/><rect x="310" y="60" width="20" height="8" style="fill:#fff;stroke:var(--ink);stroke-width:1.2"/>
+<text x="320" y="12" text-anchor="middle">D</text>
+<text x="320" y="28" text-anchor="middle" class="mesure" style="font-size:11px">192.168.1.30</text>
+<rect x="140.0" y="117" width="80" height="22" rx="3" style="fill:#cbd5e1;stroke:var(--ink);stroke-width:1.4"/><rect x="145.0" y="125" width="6" height="6" style="fill:#fff;stroke:var(--ink);stroke-width:0.8"/><rect x="157.8" y="125" width="6" height="6" style="fill:#fff;stroke:var(--ink);stroke-width:0.8"/><rect x="170.6" y="125" width="6" height="6" style="fill:#fff;stroke:var(--ink);stroke-width:0.8"/><rect x="183.4" y="125" width="6" height="6" style="fill:#fff;stroke:var(--ink);stroke-width:0.8"/><rect x="196.2" y="125" width="6" height="6" style="fill:#fff;stroke:var(--ink);stroke-width:0.8"/><rect x="209.0" y="125" width="6" height="6" style="fill:#fff;stroke:var(--ink);stroke-width:0.8"/>
+<text x="180" y="160" text-anchor="middle" style="font-size:12px">commutateur</text>
+<line x1="220" y1="128" x2="323" y2="138" style="stroke:var(--ink);stroke-width:1.4"/>
+<circle cx="340" cy="140" r="17" style="fill:#cbd5e1;stroke:var(--ink);stroke-width:1.4"/><line x1="343" y1="140" x2="352" y2="140" style="stroke:var(--ink);stroke-width:1.6"/><polygon points="356,140 352,137 352,143" style="fill:var(--ink);stroke:none"/><line x1="337" y1="140" x2="328" y2="140" style="stroke:var(--ink);stroke-width:1.6"/><polygon points="324,140 328,137 328,143" style="fill:var(--ink);stroke:none"/><line x1="340" y1="143" x2="340" y2="152" style="stroke:var(--ink);stroke-width:1.6"/><polygon points="340,156 337,152 343,152" style="fill:var(--ink);stroke:none"/><line x1="340" y1="137" x2="340" y2="128" style="stroke:var(--ink);stroke-width:1.6"/><polygon points="340,124 337,128 343,128" style="fill:var(--ink);stroke:none"/>
+<text x="340" y="176" text-anchor="middle" class="mesure" style="font-size:11px">routeur 192.168.1.1</text>
+</svg>

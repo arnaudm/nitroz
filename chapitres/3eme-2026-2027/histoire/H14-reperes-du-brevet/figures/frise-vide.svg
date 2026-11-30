@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 129">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">1910</text>
+<line class="fin" x1="103" y1="74" x2="103" y2="82"/>
+<text x="103" y="95" text-anchor="middle" style="font-size:11px">1920</text>
+<line class="fin" x1="176" y1="74" x2="176" y2="82"/>
+<text x="176" y="95" text-anchor="middle" style="font-size:11px">1930</text>
+<line class="fin" x1="249" y1="74" x2="249" y2="82"/>
+<text x="249" y="95" text-anchor="middle" style="font-size:11px">1940</text>
+<line class="fin" x1="322" y1="74" x2="322" y2="82"/>
+<text x="322" y="95" text-anchor="middle" style="font-size:11px">1950</text>
+<line class="fin" x1="395" y1="74" x2="395" y2="82"/>
+<text x="395" y="95" text-anchor="middle" style="font-size:11px">1960</text>
+<line class="fin" x1="468" y1="74" x2="468" y2="82"/>
+<text x="468" y="95" text-anchor="middle" style="font-size:11px">1970</text>
+<line class="fin" x1="541" y1="74" x2="541" y2="82"/>
+<text x="541" y="95" text-anchor="middle" style="font-size:11px">1980</text>
+<line class="fin" x1="614" y1="74" x2="614" y2="82"/>
+<text x="614" y="95" text-anchor="middle" style="font-size:11px">1990</text>
+<line class="pointille" x1="87" y1="75" x2="87" y2="60"/>
+<circle cx="87" cy="78" r="3"/>
+<text x="87" y="44" text-anchor="middle" style="font-size:11px">A</text>
+<text class="mesure" x="87" y="56" text-anchor="middle" style="font-size:11px"></text>
+<line class="pointille" x1="223" y1="100" x2="223" y2="101"/>
+<circle cx="223" cy="78" r="3"/>
+<text x="223" y="112" text-anchor="middle" style="font-size:11px">B</text>
+<text class="mesure" x="223" y="124" text-anchor="middle" style="font-size:11px"></text>
+<line class="pointille" x1="291" y1="75" x2="291" y2="60"/>
+<circle cx="291" cy="78" r="3"/>
+<text x="291" y="44" text-anchor="middle" style="font-size:11px">X</text>
+<text class="mesure" x="291" y="56" text-anchor="middle" style="font-size:11px"></text>
+<line class="pointille" x1="375" y1="75" x2="375" y2="60"/>
+<circle cx="375" cy="78" r="3"/>
+<text x="375" y="44" text-anchor="middle" style="font-size:11px">C</text>
+<text class="mesure" x="375" y="56" text-anchor="middle" style="font-size:11px"></text>
+<line class="pointille" x1="504" y1="100" x2="504" y2="101"/>
+<circle cx="504" cy="78" r="3"/>
+<text x="504" y="112" text-anchor="middle" style="font-size:11px">D</text>
+<text class="mesure" x="504" y="124" text-anchor="middle" style="font-size:11px"></text>
+<line class="pointille" x1="613" y1="75" x2="613" y2="60"/>
+<circle cx="613" cy="78" r="3"/>
+<text x="613" y="44" text-anchor="middle" style="font-size:11px">E</text>
+<text class="mesure" x="613" y="56" text-anchor="middle" style="font-size:11px"></text>
+</svg>

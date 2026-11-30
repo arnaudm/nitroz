@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 0 318 154">
+<rect x="8" y="4" width="150" height="26" rx="5" style="fill:var(--accent);fill-opacity:0.85;stroke:none"/>
+<text x="83.0" y="22" text-anchor="middle" style="fill:#fff;font-size:14px">Union européenne</text>
+<text x="166" y="22" style="font-size:14px;font-weight:400">FEDER (aides)</text>
+<rect x="16" y="34" width="134" height="26" rx="5" style="fill:var(--accent);fill-opacity:0.71;stroke:none"/>
+<text x="83.0" y="52" text-anchor="middle" style="fill:#fff;font-size:14px">État</text>
+<text x="166" y="52" style="font-size:14px;font-weight:400">LGV, France Services</text>
+<rect x="24" y="64" width="118" height="26" rx="5" style="fill:var(--accent);fill-opacity:0.57;stroke:none"/>
+<text x="83.0" y="82" text-anchor="middle" style="fill:#fff;font-size:14px">Région</text>
+<text x="166" y="82" style="font-size:14px;font-weight:400">lycées, TER</text>
+<rect x="32" y="94" width="102" height="26" rx="5" style="fill:var(--accent);fill-opacity:0.43;stroke:none"/>
+<text x="83.0" y="112" text-anchor="middle" style="fill:#1f2937;font-size:14px">Département</text>
+<text x="166" y="112" style="font-size:14px;font-weight:400">collèges, routes</text>
+<rect x="40" y="124" width="86" height="26" rx="5" style="fill:var(--accent);fill-opacity:0.29;stroke:none"/>
+<text x="83.0" y="142" text-anchor="middle" style="fill:#1f2937;font-size:14px">Commune</text>
+<text x="166" y="142" style="font-size:14px;font-weight:400">écoles, bus</text>
+<line x1="2" y1="6" x2="2" y2="148" style="stroke:#5b6475;stroke-width:1.2"/>
+<polygon points="-1,142 2,149 5,142" style="fill:#5b6475;stroke:none"/>
+</svg>

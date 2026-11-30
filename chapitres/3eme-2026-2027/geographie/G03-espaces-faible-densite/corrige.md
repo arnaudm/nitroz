@@ -18,6 +18,9 @@ Phrase corrigée, au choix : *Certains espaces de faible densité gagnent des ha
 ::: piege Erreurs fréquentes à surveiller
 - Penser que « faible densité » = « personne n'y vit » ou « tout y est en déclin ».
 - Placer la diagonale du nord au sud : elle est bien **en diagonale**, du nord-est au sud-ouest.
+- Schéma : confondre les **Alpes** (2, à l'est) et les **Pyrénées** (3, au sud, à la frontière espagnole), ou oublier que le **Massif central** (4) est au centre, dans la diagonale.
+- Exercice 2 : écrire **D** pour le couple de Parisiens. Des habitants qui arrivent, c'est un **atout** : le village gagne des habitants.
+- Exercice 3 : corriger la phrase en disant seulement « c'est faux », sans écrire la phrase juste.
 :::
 
 # Feuille 2
@@ -36,4 +39,12 @@ Attendu : la définition (**moins de 30 hab./km²**) ; les **difficultés** (vie
 
 ::: astuce Pour le parent
 Le mot-clé du sujet est « **mais aussi** » : il faut **deux parties** qui s'opposent (difficultés / atouts). Vérifier qu'il y a un exemple précis dans chaque partie.
+:::
+
+::: piege Erreurs fréquentes à surveiller
+- Question 1 : dire « il y a peu d'habitants » sans s'appuyer sur le document (**180 habitants**, le département le moins peuplé).
+- Question 2 : relever trois fois la même idée. Il faut trois atouts différents (nouvelles familles, fibre, tourisme, fromagerie…).
+- Question 3 : relever les 45 minutes de route sans donner le nom, le **désert médical**.
+- Question 4 : oublier le mot **néoruraux**, ou ce qui leur permet de vivre ici (la **fibre** et le télétravail).
+- Développement construit : ne parler que des difficultés. Le sujet dit « **mais aussi** des atouts » : il faut les deux parties.
 :::

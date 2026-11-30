@@ -10,6 +10,7 @@ duree: 15 min
 ::::colonnes
 | Capteur | Lettre |
 |---|---|
+| *Exemple :* capteur de pluie | **F** |
 | a) Capteur de température | [...=C] |
 | b) Capteur de luminosité | [...=D] |
 | c) Détecteur de présence infrarouge | [...=B] |
@@ -22,12 +23,13 @@ duree: 15 min
 **B.** Une personne qui passe\
 **C.** La chaleur de l'air\
 **D.** La quantité de lumière\
-**E.** La distance d'un obstacle
+**E.** La distance d'un obstacle\
+**F.** Des gouttes d'eau qui tombent *(exemple)*
 ::::
 
 ## Exercice 2 : Acquérir, traiter ou communiquer ?
 
-Écris la fonction de chaque constituant : *acquérir*, *traiter* ou *communiquer*.
+Écris la fonction de chaque constituant : *acquérir*, *traiter* ou *communiquer*. *Exemple :* clavier → **acquérir**.
 
 ::::colonnes
 - écran LCD : [...=communiquer]

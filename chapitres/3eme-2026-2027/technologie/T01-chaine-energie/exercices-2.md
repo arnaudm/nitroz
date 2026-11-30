@@ -5,7 +5,7 @@ duree: 20 min
 
 ## Exercice 1 : Énergie ou information ?
 
-Coche la chaîne de chaque constituant d'un portail automatique.
+Coche la chaîne de chaque constituant d'un portail automatique. *Exemple :* le clavier à code → **information**.
 
 ::::colonnes
 | Constituant | Énergie | Information |
@@ -23,7 +23,7 @@ Coche la chaîne de chaque constituant d'un portail automatique.
 | moteur électrique | ☑ | ☐ |
 | capteur de fin de course | ☐ | ☑ |
 | réducteur à engrenages | ☑ | ☐ |
-| cellule de détection d'obstacle | ☐ | ☑ |
+| détecteur d'obstacle | ☐ | ☑ |
 | pignon et crémaillère | ☑ | ☐ |
 ::::
 
@@ -43,3 +43,5 @@ Coche la chaîne de chaque constituant d'un portail automatique.
 3\. Le capteur de pluie fait partie de l'objet. Explique pourquoi il n'appartient **pas** à la chaîne d'énergie.
 
 [lignes 2]
+
+4\. D'après ton schéma, quelle forme d'énergie arrive à la roue ? Énergie [...=mécanique]

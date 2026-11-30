@@ -5,7 +5,7 @@ duree: 15 min
 
 ## Exercice 1 : Quel type d'espace productif ?
 
-Écris **A** (agricole), **I** (industriel), **S** (services) ou **T** (touristique).
+Écris **A** (agricole), **I** (industriel), **S** (services) ou **T** (touristique). *Exemple :* le parc Disneyland Paris : **T**.
 
 ::::colonnes
 a) Les vignobles de Champagne : [...=A]
@@ -25,7 +25,7 @@ f) Les champs de blé de la Beauce : [...=A]
 
 ## Exercice 2 : Le vocabulaire
 
-Écris la lettre de la définition qui correspond à chaque mot.
+Écris la lettre de la définition qui correspond à chaque mot. *Exemple :* mondialisation → mise en relation des économies du monde entier (pas dans la liste).
 
 ::::colonnes
 | Mot | Lettre |

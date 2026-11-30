@@ -16,6 +16,9 @@ Elle peut voter aux **municipales de Lisbonne** et aux **européennes** au Portu
 ::: piege Erreurs fréquentes à surveiller
 - Confondre les trois « Conseils » (voir la fiche de cours).
 - Croire que le Conseil de l'Europe et la Cour européenne des droits de l'homme font partie de l'UE.
+- Inverser la Commission et le Parlement : la Commission **propose** les lois, le Parlement, élu, les **vote**.
+- Exercice 3 : cocher les législatives portugaises. Un citoyen européen vote aux **municipales** et aux **européennes** de son pays de résidence, pas aux élections nationales.
+- Exercice 3 : cocher sans expliquer. L'explication doit nommer la **citoyenneté européenne** et dire pourquoi les législatives sont exclues.
 :::
 
 # Feuille 2
@@ -33,4 +36,11 @@ Attendu : une réponse aux élèves (l'Europe sert à quelque chose) ; la partic
 
 ::: astuce Pour le parent
 La réponse développée doit **utiliser les documents** (un million de signatures, la Commission) **et** des **connaissances** du cours (Parlement élu, droits du citoyen européen). Deux ou trois arguments bien expliqués valent mieux qu'une longue liste.
+:::
+
+::: piege Erreurs fréquentes à surveiller
+- Exercice 1 : écrire seulement « Conseil ». Il faut le nom complet, car les trois commencent pareil : le Conseil **européen** (chefs d'État), le Conseil **de l'Europe** (46 États), le Conseil **de l'Union européenne** (ministres).
+- Question 1 : ne donner qu'une condition. Il en faut deux : **un million de signatures** et **au moins sept pays**.
+- Question 2 : répondre « le Parlement européen ». C'est la **Commission** qui doit répondre, car c'est elle qui propose les lois.
+- Réponse développée : dire que « l'Europe sert à quelque chose » sans exemple précis (vote, initiative citoyenne, droit de travailler dans un autre pays).
 :::

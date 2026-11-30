@@ -12,6 +12,8 @@ duree: 20 min
 
 <p class="legende" style="text-align:left">Document 1 : quantité de CO₂ dans l'air depuis 1850, en ppm (parties par million).<br>Valeurs arrondies, d'après les mesures dans les glaces de l'Antarctique et à l'observatoire de Mauna Loa (Hawaï).</p>
 
+*Exemple :* en 2000, environ 370 ppm.
+
 1\. Relève la quantité de CO₂ en 1850 et en 2020.
 
 [lignes 1]

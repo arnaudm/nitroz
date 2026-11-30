@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 0 350 150">
+<polygon points="125,22 60,124 190,124" style="fill:#fdf1d8;stroke:#d63a2f;stroke-width:2.4"/>
+<path d="M125,66 C112,82 108,94 116,106 C120,112 130,112 134,106 C142,94 136,82 125,66 Z" style="fill:#f2a33a;stroke:#d63a2f;stroke-width:1.4"/>
+<path d="M125,88 C119,96 119,102 122,106 C124,108 127,108 129,106 C131,102 130,96 125,88 Z" style="fill:#fde3a0;stroke:none"/>
+<text x="88" y="62" text-anchor="end" style="font-size:19px">combustible</text>
+<text class="mesure" x="82" y="82" text-anchor="end" style="font-size:16px">(bois, gaz, cire…)</text>
+<text x="162" y="62" style="font-size:19px">comburant</text>
+<text class="mesure" x="168" y="82" style="font-size:16px">(dioxygène)</text>
+<text x="125" y="146" text-anchor="middle" style="font-size:19px">chaleur</text>
+</svg>

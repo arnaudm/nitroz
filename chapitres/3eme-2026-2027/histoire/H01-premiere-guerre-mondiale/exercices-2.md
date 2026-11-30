@@ -12,7 +12,9 @@ duree: 20 min
 
 [colonne]
 
-1\. Quelle est la nature de ce document ? Où et quand a-t-il été pris ?
+*Exemple (autre document) :* « C'est une affiche de propagande, en France, en 1917. »
+
+1\. Nature du document ? Où et quand a-t-il été pris ?
 
 [lignes 2]
 

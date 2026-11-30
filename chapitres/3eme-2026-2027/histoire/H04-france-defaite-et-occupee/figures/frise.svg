@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 129">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="acc" x1="94" y1="78" x2="607" y2="78" style="stroke-width:7"/>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">1940</text>
+<line class="fin" x1="154" y1="74" x2="154" y2="82"/>
+<text x="154" y="95" text-anchor="middle" style="font-size:11px">1941</text>
+<line class="fin" x1="278" y1="74" x2="278" y2="82"/>
+<text x="278" y="95" text-anchor="middle" style="font-size:11px">1942</text>
+<line class="fin" x1="402" y1="74" x2="402" y2="82"/>
+<text x="402" y="95" text-anchor="middle" style="font-size:11px">1943</text>
+<line class="fin" x1="526" y1="74" x2="526" y2="82"/>
+<text x="526" y="95" text-anchor="middle" style="font-size:11px">1944</text>
+<line class="fin" x1="650" y1="74" x2="650" y2="82"/>
+<text x="650" y="95" text-anchor="middle" style="font-size:11px">1945</text>
+<line class="pointille" x1="87" y1="75" x2="87" y2="60"/>
+<circle cx="87" cy="78" r="3"/>
+<text x="87" y="44" text-anchor="middle" style="font-size:11px">18 juin 1940</text>
+<text class="mesure" x="87" y="56" text-anchor="middle" style="font-size:11px">appel du général de Gaulle</text>
+<line class="pointille" x1="88" y1="100" x2="88" y2="101"/>
+<circle cx="88" cy="78" r="3"/>
+<text x="88" y="112" text-anchor="middle" style="font-size:11px">22 juin 1940</text>
+<text class="mesure" x="88" y="124" text-anchor="middle" style="font-size:11px">armistice</text>
+<line class="pointille" x1="345" y1="100" x2="345" y2="101"/>
+<circle cx="345" cy="78" r="3"/>
+<text x="345" y="112" text-anchor="middle" style="font-size:11px">16-17 juillet 1942</text>
+<text class="mesure" x="345" y="124" text-anchor="middle" style="font-size:11px">rafle du Vel d'Hiv</text>
+<line class="pointille" x1="385" y1="75" x2="385" y2="60"/>
+<circle cx="385" cy="78" r="3"/>
+<text x="385" y="44" text-anchor="middle" style="font-size:11px">11 novembre 1942</text>
+<text class="mesure" x="385" y="56" text-anchor="middle" style="font-size:11px">zone libre occupée</text>
+<line class="pointille" x1="452" y1="100" x2="452" y2="101"/>
+<circle cx="452" cy="78" r="3"/>
+<text x="452" y="112" text-anchor="middle" style="font-size:11px">27 mai 1943</text>
+<text class="mesure" x="452" y="124" text-anchor="middle" style="font-size:11px">création du CNR</text>
+<line class="pointille" x1="579" y1="75" x2="579" y2="60"/>
+<circle cx="579" cy="78" r="3"/>
+<text x="579" y="44" text-anchor="middle" style="font-size:11px">6 juin 1944</text>
+<text class="mesure" x="579" y="56" text-anchor="middle" style="font-size:11px">débarquement en Normandie</text>
+<line class="pointille" x1="607" y1="100" x2="607" y2="101"/>
+<circle cx="607" cy="78" r="3"/>
+<text x="607" y="112" text-anchor="middle" style="font-size:11px">25 août 1944</text>
+<text class="mesure" x="607" y="124" text-anchor="middle" style="font-size:11px">libération de Paris</text>
+</svg>

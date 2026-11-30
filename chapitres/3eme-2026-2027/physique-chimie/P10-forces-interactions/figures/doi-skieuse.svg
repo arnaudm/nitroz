@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 140">
+<ellipse cx="150" cy="70" rx="44" ry="18" style="fill:#fde3d6;stroke:#d63a2f;stroke-width:2"/>
+<text x="150" y="75" text-anchor="middle">skieuse</text>
+<ellipse cx="50" cy="20" rx="40" ry="16" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.4"/>
+<text x="50" y="25" text-anchor="middle">perche</text>
+<ellipse cx="250" cy="20" rx="40" ry="16" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.4"/>
+<text x="250" y="25" text-anchor="middle">air</text>
+<ellipse cx="50" cy="120" rx="40" ry="16" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.4"/>
+<text x="50" y="125" text-anchor="middle">neige</text>
+<ellipse cx="250" cy="120" rx="40" ry="16" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.4"/>
+<text x="250" y="125" text-anchor="middle">Terre</text>
+<line x1="80" y1="31" x2="116" y2="58"/>
+<line x1="220" y1="31" x2="184" y2="58"/>
+<line x1="80" y1="109" x2="116" y2="82"/>
+<line x1="220" y1="109" x2="184" y2="82" style="stroke-dasharray:4 3"/>
+</svg>

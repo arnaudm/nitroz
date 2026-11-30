@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 106">
+<line class="pointille" x1="85" y1="18" x2="315" y2="18"/>
+<circle cx="90.0" cy="18.0" r="4" style="fill:#ffffff;stroke:#2459c9;stroke-width:1.6"/>
+<circle cx="127.0" cy="18.0" r="4" style="fill:#2459c9"/>
+<circle cx="164.0" cy="18.0" r="4" style="fill:#2459c9"/>
+<circle cx="201.0" cy="18.0" r="4" style="fill:#2459c9"/>
+<circle cx="238.0" cy="18.0" r="4" style="fill:#2459c9"/>
+<circle cx="275.0" cy="18.0" r="4" style="fill:#2459c9"/>
+<circle cx="312.0" cy="18.0" r="4" style="fill:#2459c9"/>
+<text x="0" y="22">uniforme</text>
+<line class="pointille" x1="85" y1="48" x2="315" y2="48"/>
+<circle cx="90.0" cy="48.0" r="4" style="fill:#ffffff;stroke:#2459c9;stroke-width:1.6"/>
+<circle cx="102.0" cy="48.0" r="4" style="fill:#2459c9"/>
+<circle cx="124.0" cy="48.0" r="4" style="fill:#2459c9"/>
+<circle cx="156.0" cy="48.0" r="4" style="fill:#2459c9"/>
+<circle cx="198.0" cy="48.0" r="4" style="fill:#2459c9"/>
+<circle cx="250.0" cy="48.0" r="4" style="fill:#2459c9"/>
+<circle cx="312.0" cy="48.0" r="4" style="fill:#2459c9"/>
+<text x="0" y="52">accéléré</text>
+<line class="pointille" x1="85" y1="78" x2="315" y2="78"/>
+<circle cx="90.0" cy="78.0" r="4" style="fill:#ffffff;stroke:#2459c9;stroke-width:1.6"/>
+<circle cx="152.0" cy="78.0" r="4" style="fill:#2459c9"/>
+<circle cx="204.0" cy="78.0" r="4" style="fill:#2459c9"/>
+<circle cx="246.0" cy="78.0" r="4" style="fill:#2459c9"/>
+<circle cx="278.0" cy="78.0" r="4" style="fill:#2459c9"/>
+<circle cx="300.0" cy="78.0" r="4" style="fill:#2459c9"/>
+<circle cx="312.0" cy="78.0" r="4" style="fill:#2459c9"/>
+<text x="0" y="82">ralenti</text>
+<text class="mesure" x="318" y="100" text-anchor="end">○ : première position</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 155">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="acc" x1="125" y1="78" x2="386" y2="78" style="stroke-width:7"/>
+<text class="acc-t" x="255" y="71" text-anchor="middle">CEE</text>
+<line class="acc" x1="386" y1="78" x2="650" y2="78" style="stroke-width:7"/>
+<text class="acc-t" x="518" y="71" text-anchor="middle">Union européenne</text>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">1945</text>
+<line class="fin" x1="103" y1="74" x2="103" y2="82"/>
+<text x="103" y="95" text-anchor="middle" style="font-size:11px">1955</text>
+<line class="fin" x1="176" y1="74" x2="176" y2="82"/>
+<text x="176" y="95" text-anchor="middle" style="font-size:11px">1965</text>
+<line class="fin" x1="249" y1="74" x2="249" y2="82"/>
+<text x="249" y="95" text-anchor="middle" style="font-size:11px">1975</text>
+<line class="fin" x1="322" y1="74" x2="322" y2="82"/>
+<text x="322" y="95" text-anchor="middle" style="font-size:11px">1985</text>
+<line class="fin" x1="395" y1="74" x2="395" y2="82"/>
+<text x="395" y="95" text-anchor="middle" style="font-size:11px">1995</text>
+<line class="fin" x1="468" y1="74" x2="468" y2="82"/>
+<text x="468" y="95" text-anchor="middle" style="font-size:11px">2005</text>
+<line class="fin" x1="541" y1="74" x2="541" y2="82"/>
+<text x="541" y="95" text-anchor="middle" style="font-size:11px">2015</text>
+<line class="fin" x1="614" y1="74" x2="614" y2="82"/>
+<text x="614" y="95" text-anchor="middle" style="font-size:11px">2025</text>
+<line class="pointille" x1="69" y1="75" x2="69" y2="60"/>
+<circle cx="69" cy="78" r="3"/>
+<text x="69" y="44" text-anchor="middle" style="font-size:11px">9 mai 1950</text>
+<text class="mesure" x="69" y="56" text-anchor="middle" style="font-size:11px">déclaration Schuman</text>
+<line class="pointille" x1="119" y1="100" x2="119" y2="101"/>
+<circle cx="119" cy="78" r="3"/>
+<text x="119" y="112" text-anchor="middle" style="font-size:11px">25 mars 1957</text>
+<text class="mesure" x="119" y="124" text-anchor="middle" style="font-size:11px">traité de Rome</text>
+<line class="pointille" x1="281" y1="75" x2="281" y2="60"/>
+<circle cx="281" cy="78" r="3"/>
+<text x="281" y="44" text-anchor="middle" style="font-size:11px">1979</text>
+<text class="mesure" x="281" y="56" text-anchor="middle" style="font-size:11px">Parlement européen élu</text>
+<line class="pointille" x1="374" y1="100" x2="374" y2="101"/>
+<circle cx="374" cy="78" r="3"/>
+<text x="374" y="112" text-anchor="middle" style="font-size:11px">7 février 1992</text>
+<text class="mesure" x="374" y="124" text-anchor="middle" style="font-size:11px">traité de Maastricht</text>
+<line class="pointille" x1="446" y1="75" x2="446" y2="60"/>
+<circle cx="446" cy="78" r="3"/>
+<text x="446" y="44" text-anchor="middle" style="font-size:11px">2002</text>
+<text class="mesure" x="446" y="56" text-anchor="middle" style="font-size:11px">l'euro en pièces et billets</text>
+<line class="pointille" x1="463" y1="100" x2="463" y2="127"/>
+<circle cx="463" cy="78" r="3"/>
+<text x="463" y="138" text-anchor="middle" style="font-size:11px">2004</text>
+<text class="mesure" x="463" y="150" text-anchor="middle" style="font-size:11px">10 nouveaux pays</text>
+<line class="pointille" x1="578" y1="100" x2="578" y2="101"/>
+<circle cx="578" cy="78" r="3"/>
+<text x="578" y="112" text-anchor="middle" style="font-size:11px">31 janvier 2020</text>
+<text class="mesure" x="578" y="124" text-anchor="middle" style="font-size:11px">le Royaume-Uni quitte l'UE</text>
+</svg>

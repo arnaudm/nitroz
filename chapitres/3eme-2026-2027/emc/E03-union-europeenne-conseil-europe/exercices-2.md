@@ -5,7 +5,7 @@ duree: 20 min
 
 ## Exercice 1 : Le bon conseil
 
-Complète avec : *Conseil européen*, *Conseil de l'Union européenne*, *Conseil de l'Europe*.
+Complète avec : *Conseil européen*, *Conseil de l'Union européenne*, *Conseil de l'Europe*. *Exemple :* Le **Parlement européen** est élu par les citoyens.
 
 1. Le [...=Conseil européen] réunit les **chefs d'État et de gouvernement** des 27 pays de l'UE.
 2. Le [...=Conseil de l'Europe] réunit **46 États** et défend les droits de l'homme.

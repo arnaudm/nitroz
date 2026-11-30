@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 92">
+<rect x="2" y="4" width="118" height="48" rx="6" style="stroke:var(--accent);stroke-width:2.4;fill:#fff"/>
+<text class="acc-t" x="12" y="18">1</text>
+<text x="61.0" y="33.0" text-anchor="middle">Besoin</text>
+<line x1="120" y1="28.0" x2="145" y2="28.0"/>
+<polygon points="144,23.0 154,28.0 144,33.0" style="fill:var(--ink)"/>
+<rect x="154" y="4" width="118" height="48" rx="6" style="stroke:var(--accent);stroke-width:2.4;fill:#fff"/>
+<text class="acc-t" x="164" y="18">2</text>
+<text x="213.0" y="26.0" text-anchor="middle">Cahier</text>
+<text x="213.0" y="42.0" text-anchor="middle">des charges</text>
+<line x1="272" y1="28.0" x2="297" y2="28.0"/>
+<polygon points="296,23.0 306,28.0 296,33.0" style="fill:var(--ink)"/>
+<polygon points="137.0,60 144.0,67 137.0,74 130.0,67" style="fill:var(--accent);stroke:none"/>
+<rect x="306" y="4" width="118" height="48" rx="6" style="stroke:var(--accent);stroke-width:2.4;fill:#fff"/>
+<text class="acc-t" x="316" y="18">3</text>
+<text x="365.0" y="26.0" text-anchor="middle">Recherche</text>
+<text x="365.0" y="42.0" text-anchor="middle">de solutions</text>
+<line x1="424" y1="28.0" x2="449" y2="28.0"/>
+<polygon points="448,23.0 458,28.0 448,33.0" style="fill:var(--ink)"/>
+<polygon points="289.0,60 296.0,67 289.0,74 282.0,67" style="fill:var(--accent);stroke:none"/>
+<rect x="458" y="4" width="118" height="48" rx="6" style="stroke:var(--accent);stroke-width:2.4;fill:#fff"/>
+<text class="acc-t" x="468" y="18">4</text>
+<text x="517.0" y="33.0" text-anchor="middle">Prototype</text>
+<line x1="576" y1="28.0" x2="601" y2="28.0"/>
+<polygon points="600,23.0 610,28.0 600,33.0" style="fill:var(--ink)"/>
+<polygon points="441.0,60 448.0,67 441.0,74 434.0,67" style="fill:var(--accent);stroke:none"/>
+<rect x="610" y="4" width="118" height="48" rx="6" style="stroke:var(--accent);stroke-width:2.4;fill:#fff"/>
+<text class="acc-t" x="620" y="18">5</text>
+<text x="669.0" y="26.0" text-anchor="middle">Tests et</text>
+<text x="669.0" y="42.0" text-anchor="middle">validation</text>
+<polygon points="593.0,60 600.0,67 593.0,74 586.0,67" style="fill:var(--accent);stroke:none"/>
+<text class="mesure" x="365.0" y="89" text-anchor="middle">◆ revue de projet : on vérifie l'étape avant de passer à la suivante</text>
+</svg>

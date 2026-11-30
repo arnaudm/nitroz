@@ -12,15 +12,15 @@ duree: 20 min
 
 [colonne]
 
-1\. Quelle est la nature de ce document ? Que montre-t-il ?
+1\. Nature du document ? Que montre-t-il ? *Exemple pour une affiche :* « Une affiche de propagande ; un soldat appelle à s'engager. »
 
 [lignes 2]
 
-2\. Quel pays a lancé cette bombe ? Sur quelle autre ville une seconde bombe est-elle lancée trois jours plus tard ?
+2\. Quel pays a lancé cette bombe ? Sur quelle ville tombe la seconde, trois jours plus tard ?
 
 [lignes 2]
 
-3\. En quoi cette arme montre-t-elle que la guerre est une **guerre d'anéantissement** ?
+3\. En quoi cette arme montre-t-elle une **guerre d'anéantissement** ?
 
 [lignes 2]
 ::::

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 154">
+<rect x="70" y="8" width="16" height="34" rx="8" style="fill:#e9e0f2;stroke:#5b3a78;stroke-width:1.2"/>
+<rect x="70" y="45" width="16" height="70" rx="8" style="fill:#e9e0f2;stroke:#5b3a78;stroke-width:1.2"/>
+<rect x="70" y="82" width="16" height="8" style="fill:var(--accent);stroke:none"/>
+<text x="64" y="91" text-anchor="end">allèle A</text>
+<rect x="110" y="8" width="16" height="34" rx="8" style="fill:#e9e0f2;stroke:#5b3a78;stroke-width:1.2"/>
+<rect x="110" y="45" width="16" height="70" rx="8" style="fill:#e9e0f2;stroke:#5b3a78;stroke-width:1.2"/>
+<rect x="110" y="82" width="16" height="8" style="fill:var(--accent);stroke:none"/>
+<text x="132" y="91" text-anchor="start">allèle O</text>
+<text class="mesure" x="98" y="132" text-anchor="middle">paire de chromosomes n° 9</text>
+<text class="acc-t" x="98" y="148" text-anchor="middle">en vert : le gène du groupe sanguin</text>
+</svg>

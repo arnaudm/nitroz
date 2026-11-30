@@ -16,6 +16,9 @@ Trois mesures parmi : **hausse des salaires**, **deux semaines de congés payés
 ::: piege Erreurs fréquentes à surveiller
 - Confondre les deux dictateurs : Staline = URSS (communisme), Hitler = Allemagne (nazisme).
 - Croire que le Front populaire est un régime : c'est une **alliance de partis de gauche** qui gouverne une **démocratie** (la France).
+- Repères : confondre **1929** (krach de Wall Street) et **1933** (Hitler chancelier), ou donner 1917 pour l'arrivée de Staline : il prend le pouvoir en **1924**, à la mort de Lénine.
+- Exercice 2 : cocher une seule case pour le parti unique, le culte du chef ou la propagande. Ces trois traits se retrouvent dans **les deux** régimes.
+- Exercice 3 : citer des mesures sans lien avec les ouvriers, ou la même mesure deux fois.
 :::
 
 # Feuille 2
@@ -31,4 +34,11 @@ Trois mesures parmi : **hausse des salaires**, **deux semaines de congés payés
 
 ::: astuce Pour le parent
 Au brevet, pour une question sur document : **relever** (citer le texte entre guillemets) puis **expliquer** avec ses connaissances. Vérifier que chaque idée s'appuie sur une citation.
+:::
+
+::: piege Erreurs fréquentes à surveiller
+- Question 1 : oublier le lieu ou la date. Il faut la **photographie**, **New York** (Wall Street) et **octobre 1929**.
+- Question 3 : donner des conséquences aux États-Unis au lieu de l'**Europe** (chômage, montée des partis extrémistes).
+- Témoignage, question 1 : recopier tout le texte. On relève trois moyens précis : l'**embrigadement**, la **propagande**, la **peur**.
+- Témoignage, question 2 : décrire sans employer les mots du cours (**totalitaire**, contrôle des esprits).
 :::

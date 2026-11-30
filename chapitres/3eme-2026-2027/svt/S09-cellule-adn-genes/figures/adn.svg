@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 140">
+<ellipse cx="62" cy="68" rx="54" ry="48" style="fill:#eef5e3;stroke:#4d7c0f;stroke-width:2"/>
+<circle cx="72" cy="62" r="21" style="fill:#d6e6bd;stroke:#4d7c0f;stroke-width:1.4"/>
+<path d="M60,55 q4,-6 8,0" style="stroke:#7a4b9c;stroke-width:2"/>
+<path d="M70,70 q5,4 10,-1" style="stroke:#7a4b9c;stroke-width:2"/>
+<path d="M76,52 q2,6 7,7" style="stroke:#7a4b9c;stroke-width:2"/>
+<path d="M62,66 q-1,6 4,9" style="stroke:#7a4b9c;stroke-width:2"/>
+<path d="M80,63 q4,-3 6,2" style="stroke:#7a4b9c;stroke-width:2"/>
+<line class="pointille" x1="88" y1="48" x2="160" y2="16"/>
+<line class="pointille" x1="88" y1="76" x2="160" y2="120"/>
+<rect x="166" y="16" width="16" height="44" rx="8" style="fill:#c9b3dc;stroke:#7a4b9c;stroke-width:1.4"/>
+<rect x="166" y="64" width="16" height="56" rx="8" style="fill:#c9b3dc;stroke:#7a4b9c;stroke-width:1.4"/>
+<rect x="170" y="56" width="8" height="12" style="fill:#c9b3dc;stroke:none"/>
+<rect x="166" y="86" width="16" height="9" style="fill:var(--accent);stroke:none"/>
+<line class="pointille" x1="184" y1="86" x2="236" y2="42"/>
+<line class="pointille" x1="184" y1="95" x2="236" y2="96"/>
+<rect x="292" y="50" width="50" height="38" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<line x1="243" y1="74.5" x2="243" y2="63.5" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<line x1="249" y1="82.6" x2="249" y2="55.4" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<line x1="255" y1="83.3" x2="255" y2="54.7" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<line x1="261" y1="76.2" x2="261" y2="61.8" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<line x1="267" y1="65.3" x2="267" y2="72.7" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<line x1="273" y1="56.3" x2="273" y2="81.7" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<line x1="279" y1="54.3" x2="279" y2="83.7" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<line x1="285" y1="60.2" x2="285" y2="77.8" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<line x1="297" y1="80.6" x2="297" y2="57.4" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<line x1="303" y1="84.0" x2="303" y2="54.0" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<line x1="309" y1="79.3" x2="309" y2="58.7" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<line x1="321" y1="58.7" x2="321" y2="79.3" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<line x1="327" y1="54.0" x2="327" y2="84.0" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<line x1="333" y1="57.4" x2="333" y2="80.6" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<line x1="345" y1="77.8" x2="345" y2="60.2" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<line x1="351" y1="83.7" x2="351" y2="54.3" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<line x1="357" y1="81.7" x2="357" y2="56.3" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<line x1="363" y1="72.7" x2="363" y2="65.3" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<line x1="369" y1="61.8" x2="369" y2="76.2" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<line x1="375" y1="54.7" x2="375" y2="83.3" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<line x1="381" y1="55.4" x2="381" y2="82.6" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<line x1="387" y1="63.5" x2="387" y2="74.5" style="stroke:#9aa1ad;stroke-width:1.2"/>
+<polyline points="240,69.0 242,72.7 244,76.2 246,79.3 248,81.7 250,83.3 252,84.0 254,83.7 256,82.6 258,80.6 260,77.8 262,74.5 264,70.9 266,67.1 268,63.5 270,60.2 272,57.4 274,55.4 276,54.3 278,54.0 280,54.7 282,56.3 284,58.7 286,61.8 288,65.3 290,69.0 292,72.7 294,76.2 296,79.3 298,81.7 300,83.3 302,84.0 304,83.7 306,82.6 308,80.6 310,77.8 312,74.5 314,70.9 316,67.1 318,63.5 320,60.2 322,57.4 324,55.4 326,54.3 328,54.0 330,54.7 332,56.3 334,58.7 336,61.8 338,65.3 340,69.0 342,72.7 344,76.2 346,79.3 348,81.7 350,83.3 352,84.0 354,83.7 356,82.6 358,80.6 360,77.8 362,74.5 364,70.9 366,67.1 368,63.5 370,60.2 372,57.4 374,55.4 376,54.3 378,54.0 380,54.7 382,56.3 384,58.7 386,61.8 388,65.3 390,69.0 392,72.7" style="stroke:#7a4b9c;stroke-width:2.2"/>
+<polyline points="240,69.0 242,65.3 244,61.8 246,58.7 248,56.3 250,54.7 252,54.0 254,54.3 256,55.4 258,57.4 260,60.2 262,63.5 264,67.1 266,70.9 268,74.5 270,77.8 272,80.6 274,82.6 276,83.7 278,84.0 280,83.3 282,81.7 284,79.3 286,76.2 288,72.7 290,69.0 292,65.3 294,61.8 296,58.7 298,56.3 300,54.7 302,54.0 304,54.3 306,55.4 308,57.4 310,60.2 312,63.5 314,67.1 316,70.9 318,74.5 320,77.8 322,80.6 324,82.6 326,83.7 328,84.0 330,83.3 332,81.7 334,79.3 336,76.2 338,72.7 340,69.0 342,65.3 344,61.8 346,58.7 348,56.3 350,54.7 352,54.0 354,54.3 356,55.4 358,57.4 360,60.2 362,63.5 364,67.1 366,70.9 368,74.5 370,77.8 372,80.6 374,82.6 376,83.7 378,84.0 380,83.3 382,81.7 384,79.3 386,76.2 388,72.7 390,69.0 392,65.3" style="stroke:#4d7c0f;stroke-width:2.2"/>
+<polyline class="fin" points="292,46 292,42 342,42 342,46"/>
+<line class="fin" x1="22" y1="100" x2="16" y2="122"/>
+<text x="4" y="134" text-anchor="start">membrane</text>
+<line class="fin" x1="50" y1="92" x2="92" y2="122"/>
+<text x="82" y="134" text-anchor="start">cytoplasme</text>
+<line class="fin" x1="82" y1="44" x2="100" y2="22"/>
+<text x="102" y="20" text-anchor="start">noyau</text>
+<line class="fin" x1="182" y1="30" x2="196" y2="24"/>
+<text x="199" y="28" text-anchor="start">chromosome</text>
+<line class="fin" x1="317" y1="42" x2="317" y2="36"/>
+<text x="317" y="32" text-anchor="middle">gène</text>
+<line class="fin" x1="384" y1="82" x2="384" y2="108"/>
+<text x="384" y="120" text-anchor="middle">ADN</text>
+</svg>

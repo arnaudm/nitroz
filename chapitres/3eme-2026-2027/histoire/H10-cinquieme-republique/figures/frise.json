@@ -1,0 +1,11 @@
+{"debut": 1955, "fin": 2003, "pas": 5,
+ "periodes": [[1986.2, 1988.37, ""], [1993.24, 1995.37, ""], [1997.45, 2002.37, ""]],
+ "evenements": [
+  [1958.76, "haut", 0, "1958", "naissance de la Ve République"],
+  [1962.82, "bas", 0, "1962", "président élu au suffrage universel direct"],
+  [1968.4, "haut", 0, "mai 1968", "crise de Mai 68"],
+  [1981.36, "bas", 0, "10 mai 1981", "alternance : Mitterrand élu"],
+  [1986.2, "haut", 0, "1986-1988", "1re cohabitation"],
+  [1993.24, "haut", 0, "1993-1995", "2e cohabitation"],
+  [1997.45, "bas", 0, "1997-2002", "3e cohabitation"]
+ ]}

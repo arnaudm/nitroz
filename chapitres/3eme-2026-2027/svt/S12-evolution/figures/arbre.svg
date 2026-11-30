@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 178">
+<line x1="175" y1="160" x2="310" y2="30"/>
+<line x1="175" y1="160" x2="40" y2="30"/>
+<line x1="220" y1="115" x2="130" y2="30"/>
+<line x1="265" y1="70" x2="220" y2="30"/>
+<text x="40" y="20" text-anchor="middle">Orang-outan</text>
+<text x="130" y="20" text-anchor="middle">Gorille</text>
+<text x="220" y="20" text-anchor="middle">Chimpanzé</text>
+<text x="310" y="20" text-anchor="middle">Humain</text>
+<circle cx="175" cy="160" r="4.5" style="fill:var(--accent)"/>
+<circle cx="220" cy="115" r="4.5" style="fill:var(--accent)"/>
+<circle cx="265" cy="70" r="4.5" style="fill:var(--accent)"/>
+<line class="fin" x1="263" y1="75" x2="255" y2="108"/>
+<text class="acc-t" x="232" y="122">ancêtre commun</text>
+<text class="mesure" x="232" y="136">humain-chimpanzé</text>
+<text class="mesure" x="232" y="150">il y a ≈ 7 millions d’années</text>
+</svg>

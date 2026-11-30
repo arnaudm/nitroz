@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 160">
+<line x1="40" y1="10" x2="190" y2="10" style="stroke:#1d2433;stroke-width:2"/>
+<rect x="85" y="10" width="20" height="22" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<rect x="105" y="10" width="20" height="22" style="fill:#2459c9;stroke:#1d2433;stroke-width:1.2"/>
+<path d="M98,58 L98,84 A6,6 0 0 0 110,84 L110,52 A8,8 0 0 0 94,52 L94,80" style="fill:none;stroke:#5b6270;stroke-width:2"/>
+<line x1="104" y1="90" x2="104" y2="140" style="stroke:#8a6d3b;stroke-width:1.4"/>
+<line x1="30" y1="140" x2="200" y2="140" style="stroke:#1d2433;stroke-width:2.4"/>
+<text class="mesure" x="134" y="26">aimant (fixé)</text>
+<text class="mesure" x="122" y="66">trombone</text>
+<text class="mesure" x="112" y="118">fil</text>
+<text class="mesure" x="150" y="156">table</text>
+</svg>

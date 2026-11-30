@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 250 84">
+<line class="fin" x1="10" y1="80" x2="240" y2="80"/>
+<rect x="30" y="30" width="70" height="50" style="fill:#fdf1d8;stroke:#1d2433;stroke-width:1.4"/>
+<line x1="100" y1="55" x2="178" y2="55" style="stroke:#d63a2f;stroke-width:2.6"/>
+<polygon points="190,55 176,48 176,62" style="fill:#d63a2f;stroke:none"/>
+<circle cx="100" cy="55" r="3"/>
+<text x="88" y="50">A</text>
+<text x="140" y="45" style="fill:#d63a2f">F</text>
+<line class="fin" x1="134" y1="33" x2="148" y2="33" style="stroke:#d63a2f"/>
+<polygon points="152,33 146,30 146,36" style="fill:#d63a2f;stroke:none"/>
+<line class="fin" x1="100" y1="94" x2="130" y2="94"/>
+<line class="fin" x1="100" y1="90" x2="100" y2="98"/>
+<line class="fin" x1="130" y1="90" x2="130" y2="98"/>
+<text class="mesure" x="136" y="98">= 10 N (échelle)</text>
+</svg>

@@ -5,9 +5,21 @@ duree: 20 min
 
 ## Exercice 1 : Écrire un algorithme
 
-L'éclairage d'un couloir s'allume pendant 30 secondes quand le détecteur de présence repère quelqu'un, puis s'éteint. Écris l'algorithme en français, une instruction par ligne (utilise *répéter indéfiniment*, *si … alors*, *attendre*).
+L'éclairage d'un couloir s'allume 30 secondes quand le détecteur de présence repère quelqu'un, puis s'éteint. Écris l'algorithme, une instruction par ligne, avec *répéter indéfiniment*, *si … alors*, *attendre*.
+
+::::colonnes
+*Exemple :* une sonnette.
+
+```
+répéter indéfiniment
+    si le bouton est appuyé alors
+        jouer la mélodie
+```
+
+[colonne]
 
 [lignes 4]
+::::
 
 ## Exercice 2 : Le ventilateur automatique — comme au brevet ⭐
 

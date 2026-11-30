@@ -1,0 +1,9 @@
+{"debut": 1945, "fin": 1965, "pas": 5,
+ "periodes": [[1946.9, 1954.55, "guerre d'Indochine"], [1954.83, 1962.51, "guerre d'Algérie"]],
+ "evenements": [
+  [1947.62, "haut", 0, "15 août 1947", "indépendance de l'Inde"],
+  [1954.83, "haut", 0, "1er novembre 1954", "début de la guerre d'Algérie"],
+  [1955.3, "bas", 0, "avril 1955", "conférence de Bandung"],
+  [1960.5, "haut", 0, "1960", "17 pays d'Afrique indépendants"],
+  [1962.51, "bas", 0, "5 juillet 1962", "indépendance de l'Algérie"]
+ ]}

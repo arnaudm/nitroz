@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 258">
+<rect x="66" y="6" width="168" height="40" rx="8" style="fill:#fde4dc;stroke:#333;stroke-width:1.2"/>
+<text x="150" y="32" text-anchor="middle" style="font-size:17px">poumons</text>
+<rect x="66" y="210" width="168" height="44" rx="8" style="fill:#eef5e3;stroke:#333;stroke-width:1.2"/>
+<text x="150" y="230" text-anchor="middle" style="font-size:17px">organes</text>
+<text x="150" y="247" text-anchor="middle" class="mesure" style="font-size:13px">(muscles, cerveau…)</text>
+<rect x="84" y="100" width="64" height="58" rx="10" style="fill:#f8d7da;stroke:#333;stroke-width:1.2"/>
+<rect x="152" y="100" width="64" height="58" rx="10" style="fill:#f8d7da;stroke:#333;stroke-width:1.2"/>
+<text x="116" y="125" text-anchor="middle" style="font-size:15px">cœur</text>
+<text x="116" y="143" text-anchor="middle" style="font-size:15px">droit</text>
+<text x="184" y="125" text-anchor="middle" style="font-size:15px">cœur</text>
+<text x="184" y="143" text-anchor="middle" style="font-size:15px">gauche</text>
+<polyline points="110,100 110,46" style="stroke:#6b7280;stroke-width:4.5;fill:none"/>
+<polygon points="110.0,66.0 115.5,76.0 104.5,76.0" style="fill:#6b7280;stroke:#6b7280;stroke-width:1"/>
+<polyline points="190,46 190,100" style="stroke:#6b7280;stroke-width:4.5;fill:none"/>
+<polygon points="190.0,80.0 184.5,70.0 195.5,70.0" style="fill:#6b7280;stroke:#6b7280;stroke-width:1"/>
+<polyline points="216,129 266,129 266,232 234,232" style="stroke:#6b7280;stroke-width:4.5;fill:none"/>
+<polygon points="266.0,186.0 260.5,176.0 271.5,176.0" style="fill:#6b7280;stroke:#6b7280;stroke-width:1"/>
+<polyline points="66,232 34,232 34,129 84,129" style="stroke:#6b7280;stroke-width:4.5;fill:none"/>
+<polygon points="34.0,176.0 39.5,186.0 28.5,186.0" style="fill:#6b7280;stroke:#6b7280;stroke-width:1"/>
+<text x="100" y="82" text-anchor="end" style="font-size:18px">1</text>
+<text x="200" y="82" style="font-size:18px">2</text>
+<text x="276" y="192" style="font-size:18px">3</text>
+<text x="24" y="192" text-anchor="end" style="font-size:18px">4</text>
+</svg>

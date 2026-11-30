@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 152">
+<text x="142.0" y="21.0" text-anchor="end" style="font-size:11.5px;font-weight:400">Nucléaire</text>
+<rect x="150" y="8" width="149.8" height="17" style="fill:#c2410c;stroke:none"/>
+<text x="304.8" y="21.0" style="font-size:11.5px;font-weight:700">68,1 %</text>
+<text x="142.0" y="45.0" text-anchor="end" style="font-size:11.5px;font-weight:400">Hydraulique</text>
+<rect x="150" y="32" width="25.1" height="17" style="fill:var(--accent);stroke:none"/>
+<text x="180.1" y="45.0" style="font-size:11.5px;font-weight:700">11,4 %</text>
+<text x="142.0" y="69.0" text-anchor="end" style="font-size:11.5px;font-weight:400">Éolien</text>
+<rect x="150" y="56" width="20.0" height="17" style="fill:var(--accent);stroke:none"/>
+<text x="175.0" y="69.0" style="font-size:11.5px;font-weight:700">9,1 %</text>
+<text x="142.0" y="93.0" text-anchor="end" style="font-size:11.5px;font-weight:400">Solaire</text>
+<rect x="150" y="80" width="13.2" height="17" style="fill:var(--accent);stroke:none"/>
+<text x="168.2" y="93.0" style="font-size:11.5px;font-weight:700">6,0 %</text>
+<text x="142.0" y="117.0" text-anchor="end" style="font-size:11.5px;font-weight:400">Gaz, fioul, charbon</text>
+<rect x="150" y="104" width="7.5" height="17" style="fill:#5b6475;stroke:none"/>
+<text x="162.5" y="117.0" style="font-size:11.5px;font-weight:700">3,4 %</text>
+<text x="142.0" y="141.0" text-anchor="end" style="font-size:11.5px;font-weight:400">Bioénergies et déchets</text>
+<rect x="150" y="128" width="4.4" height="17" style="fill:var(--accent);stroke:none"/>
+<text x="159.4" y="141.0" style="font-size:11.5px;font-weight:700">2,0 %</text>
+</svg>

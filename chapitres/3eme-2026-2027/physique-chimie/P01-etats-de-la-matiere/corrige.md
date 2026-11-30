@@ -26,7 +26,10 @@ La justification doit contenir : *la masse se conserve* (pour la question 1) et 
 
 ::: piege Erreurs fréquentes à surveiller
 - Confondre liquéfaction (gaz → liquide) et solidification (liquide → solide).
+- Confondre vaporisation (liquide → gaz) et sublimation (solide → gaz, sans passer par le liquide, comme la neige carbonique).
+- Confondre les dessins B et C : dans les deux, les particules sont serrées. Seul leur rangement les distingue : ordonnées pour le solide, en désordre pour le liquide.
 - Dire que la masse change parce que le volume change : ce sont deux grandeurs différentes.
+- Croire que l'eau liquide prend plus de place que la glace : c'est l'inverse, la glace prend plus de place.
 - Au brevet, une réponse sans justification (« 200 g ») ne rapporte qu'une partie des points.
 :::
 
@@ -47,6 +50,13 @@ Les justifications doivent contenir : le **palier** (température constante) pou
 3. La glace occupe **plus de place** (1,09 L) que l'eau liquide (1,0 L). La bouteille fermée ne peut contenir qu'environ 1 L : la glace pousse sur les parois en verre, qui ne peuvent pas s'agrandir, et la bouteille **éclate**.
 
 Le cadre doit contenir : la conservation de la masse (question 1), le calcul $1{,}0 \times 1{,}09$ ou $1{,}0 + 0{,}09$ (question 2), et l'idée que la glace prend plus de place que la bouteille n'en offre (question 3).
+
+::: piege Erreurs fréquentes à surveiller
+- Croire que la température continue de baisser pendant la solidification : sur le palier, elle reste constante.
+- Lire la température du palier sans la comparer au tableau, ou confondre 69 °C (acide stéarique) avec 6,5 °C (cyclohexane).
+- Calculer 9 % de 1,0 L, soit 0,09 L, et s'arrêter là : le volume de la glace est $1{,}0 + 0{,}09 = 1{,}09$ L.
+- Dire que la masse de la glace augmente parce que son volume augmente : la masse se conserve.
+:::
 
 ::: astuce Pour le parent
 Au brevet de sciences, chaque réponse doit être **rédigée** (il n'y a plus de QCM en 2027) : une phrase qui répond + un argument tiré du document ou du cours. Exemple attendu : « C'est un corps pur **car** la courbe présente un palier. »

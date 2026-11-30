@@ -5,6 +5,8 @@ duree: 15 min
 
 ## Exercice 1 : Météo ou climat ?
 
+Coche la bonne réponse. *Exemple :* « En Guyane, il fait chaud toute l'année » : climat.
+
 | | Météo | Climat |
 |---|---|---|
 | a) Demain matin, il y aura du brouillard à Lyon. | ☑ | ☐ |
@@ -17,7 +19,7 @@ duree: 15 min
 
 [figure effet-de-serre 100mm]
 
-Explique ce qui se passe à chaque étape numérotée : une ligne par étape, de ① à ④.
+Explique ce qui se passe à chaque étape numérotée : une ligne par étape, de ① à ④. *Exemple, pour le cycle de l'eau :* « ② La vapeur d'eau monte, refroidit et forme des nuages. »
 
 [lignes 4]
 
@@ -32,7 +34,7 @@ b) Élever des vaches : [...=méthane]
 
 [colonne]
 
-c) Produire de l'électricité avec du charbon : [...=CO2|CO₂]
+c) Une centrale au charbon : [...=CO2|CO₂]
 
 d) Se chauffer au fioul : [...=CO2|CO₂]
 ::::

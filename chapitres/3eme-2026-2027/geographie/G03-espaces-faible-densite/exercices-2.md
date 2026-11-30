@@ -29,6 +29,6 @@ duree: 20 min
 
 **Sujet :** *Montrez que les espaces de faible densité ont des difficultés mais aussi des atouts.*
 
-Écris 8 à 10 lignes, avec une introduction (définition), un paragraphe sur les **difficultés**, un paragraphe sur les **atouts** (avec un exemple), et une phrase de conclusion.
+Écris 8 à 10 lignes : introduction (définition), **difficultés**, **atouts** (avec un exemple), conclusion. *Exemple d'introduction (autre sujet) :* « Une aire urbaine est une ville et les communes d'où l'on vient y travailler. »
 
 [lignes 8]

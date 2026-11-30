@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 58">
+<ellipse cx="46" cy="22" rx="42" ry="17" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.4"/>
+<ellipse cx="150" cy="22" rx="42" ry="17" style="fill:#fde3d6;stroke:#d63a2f;stroke-width:2"/>
+<ellipse cx="254" cy="22" rx="42" ry="17" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.4"/>
+<text x="46" y="27" text-anchor="middle">table</text>
+<text x="150" y="27" text-anchor="middle">livre</text>
+<text x="254" y="27" text-anchor="middle">Terre</text>
+<line x1="88" y1="22" x2="108" y2="22"/>
+<line x1="192" y1="22" x2="212" y2="22" style="stroke-dasharray:4 3"/>
+<text class="mesure" x="98" y="54" text-anchor="middle">contact</text>
+<text class="mesure" x="202" y="54" text-anchor="middle">à distance</text>
+</svg>

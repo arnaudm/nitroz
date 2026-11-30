@@ -7,6 +7,14 @@ Une **aire urbaine** = une ville (le **pôle**) + les communes autour dont des h
 Depuis 2020, l'INSEE dit **aire d'attraction d'une ville** : même idée, les deux expressions sont acceptées.
 :::
 
+::: explication
+Une ville, c'est comme un aimant : chaque matin, elle attire des gens qui habitent dans les communes autour et viennent y travailler. La ville, c'est le pôle. Les communes d'où une bonne partie des habitants part travailler dans le pôle forment la couronne. Un village à 20 km de Lyon dont beaucoup d'habitants partent travailler à Lyon chaque matin fait partie de l'aire urbaine de Lyon.
+
+[plus simple]
+
+Aire urbaine = la ville + les communes autour d'où l'on vient y travailler.
+:::
+
 ::::colonnes
 [figure schema-aire]
 
@@ -20,6 +28,14 @@ Depuis 2020, l'INSEE dit **aire d'attraction d'une ville** : même idée, les de
 
 ::: definition Les mobilités pendulaires
 Les **navettes** quotidiennes entre le **domicile** (souvent périurbain) et le **travail** (souvent au centre). Elles relient tous les espaces de l'aire urbaine.
+:::
+
+::: explication
+Le balancier d'une vieille horloge (un pendule) va d'un côté, revient, repart, sans arrêt. Les mobilités pendulaires, c'est pareil : le matin, on va de la maison au travail ; le soir, on rentre ; le lendemain, on recommence. Un peu comme toi, avec ton trajet maison-collège chaque jour.
+
+[plus simple]
+
+Pendulaire = l'aller-retour maison-travail, tous les jours.
 :::
 ::::
 
@@ -35,6 +51,14 @@ Les **navettes** quotidiennes entre le **domicile** (souvent périurbain) et le 
 
 ::: definition
 **Métropolisation** : les habitants, les emplois et les pouvoirs (sièges d'entreprises, universités) se concentrent dans les plus grandes villes, les **métropoles**.
+:::
+
+::: explication
+Plus une ville est grande, plus elle attire. Les entreprises s'y installent parce qu'elles y trouvent des gens à embaucher ; les gens y viennent parce qu'il y a du travail, des universités, des hôpitaux. C'est comme un serveur de jeu en ligne : plus il a de joueurs, plus les nouveaux joueurs le choisissent.
+
+[plus simple]
+
+Les plus grandes villes attirent toujours plus d'habitants, d'emplois et de pouvoirs.
 :::
 
 - **Paris** domine : environ **13 millions d'habitants** dans son aire, presque **1 Français sur 5** (INSEE, 2020).

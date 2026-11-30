@@ -23,6 +23,9 @@ Dans la zone de rédaction : deux de ces justifications, chacune avec sa règle 
 ::: piege Erreurs fréquentes à surveiller
 - Penser que la laïcité interdit les signes religieux **partout** : c'est seulement pour les **agents** du service public et les **élèves** de l'école publique.
 - Confondre « laïque » et « athée » (qui ne croit pas en Dieu).
+- Cocher « autorisé » pour l'élève qui refuse le cours de SVT : la liberté de conscience ne permet pas de refuser un enseignement.
+- Exercice 3 : expliquer « ne salarie ni ne subventionne » sans dire qui ne paie pas. C'est l'**État** (l'argent public) qui ne paie ni les religieux ni les cultes.
+- Exercice 3 : donner comme limite « ne pas gêner les autres » sans nommer l'**ordre public**, le mot du texte.
 :::
 
 # Feuille 2
@@ -40,4 +43,12 @@ Attendu : une prise de position (Lucas a tort) ; la définition de la laïcité 
 
 ::: astuce Pour le parent
 Pour une situation pratique d'EMC, la bonne réponse **prend position** (« Lucas a tort »), **justifie avec un texte** (loi de 1905, Constitution) et **explique le principe** avec ses mots.
+:::
+
+::: piege Erreurs fréquentes à surveiller
+- Phrase 5 : écrire « l'ordre public » ou « ordre publique ». Le « l' » est déjà écrit avant le champ, et *public* s'accorde avec *ordre* : **ordre public**.
+- Répondre que Lucas a « un peu raison » : la laïcité n'est **pas** contre les religions, elle garantit la liberté de chacun.
+- Répondre que la voisine n'a pas le droit : le marché est l'**espace public**, pas un **service public**. Elle est libre d'y porter un foulard.
+- Question 3 : ne donner qu'un seul exemple, ou citer « dans la rue ». Il en faut deux : un **agent public** au travail et un **élève** de l'école publique.
+- Réponse développée : donner son avis sans citer de texte (loi de **1905** ou Constitution).
 :::

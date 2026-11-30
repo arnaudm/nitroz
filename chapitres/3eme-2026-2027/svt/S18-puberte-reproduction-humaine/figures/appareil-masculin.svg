@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 206">
+<path d="M140,46 C140,18 220,18 220,46 C220,70 200,80 180,80 C160,80 140,70 140,46 Z" style="fill:#e5e7eb;stroke:#6b7280;stroke-width:1.2"/>
+<ellipse cx="156" cy="82" rx="13" ry="6" transform="rotate(-35 156 82)" style="fill:#f6dcb8;stroke:#333;stroke-width:1.2"/>
+<ellipse cx="204" cy="82" rx="13" ry="6" transform="rotate(35 204 82)" style="fill:#f6dcb8;stroke:#333;stroke-width:1.2"/>
+<path d="M138,150 C122,126 114,88 122,64 C128,48 144,50 148,64 C151,74 158,82 166,90" style="stroke:#7d5a50;stroke-width:5;fill:none"/>
+<path d="M138,150 C122,126 114,88 122,64 C128,48 144,50 148,64 C151,74 158,82 166,90" style="stroke:#f3e2d6;stroke-width:2.6;fill:none"/>
+<path d="M222,150 C238,126 246,88 238,64 C232,48 216,50 212,64 C209,74 202,82 194,90" style="stroke:#7d5a50;stroke-width:5;fill:none"/>
+<path d="M222,150 C238,126 246,88 238,64 C232,48 216,50 212,64 C209,74 202,82 194,90" style="stroke:#f3e2d6;stroke-width:2.6;fill:none"/>
+<ellipse cx="180" cy="94" rx="20" ry="13" style="fill:#f6dcb8;stroke:#333;stroke-width:1.2"/>
+<path d="M166,108 L166,180 C166,196 194,196 194,180 L194,108 Z" style="fill:#f7c6c0;stroke:#333;stroke-width:1.2"/>
+<path d="M180,78 L180,192" style="stroke:#7d5a50;stroke-width:4.5;fill:none"/>
+<path d="M180,78 L180,192" style="stroke:#fff;stroke-width:2.2;fill:none"/>
+<ellipse cx="134" cy="168" rx="15" ry="20" style="fill:#f6dcb8;stroke:#333;stroke-width:1.2"/>
+<path d="M130,150 C118,150 116,162 120,178" style="stroke:#7d5a50;stroke-width:4;fill:none"/>
+<ellipse cx="226" cy="168" rx="15" ry="20" style="fill:#f6dcb8;stroke:#333;stroke-width:1.2"/>
+<path d="M230,150 C242,150 244,162 240,178" style="stroke:#7d5a50;stroke-width:4;fill:none"/>
+<line class="fin" x1="124" y1="100" x2="96" y2="100"/><text x="92" y="104" text-anchor="end">spermiducte</text>
+<line class="fin" x1="124" y1="172" x2="96" y2="178"/><text x="92" y="182" text-anchor="end">testicule</text>
+<line class="fin" x1="210" y1="34" x2="246" y2="24"/><text x="250" y="28" text-anchor="start">vessie</text>
+<line class="fin" x1="212" y1="84" x2="246" y2="58"/><text x="250" y="62" text-anchor="start">vésicule séminale</text>
+<line class="fin" x1="199" y1="96" x2="246" y2="96"/><text x="250" y="100" text-anchor="start">prostate</text>
+<line class="fin" x1="181" y1="128" x2="246" y2="130"/><text x="250" y="134" text-anchor="start">urètre</text>
+<line class="fin" x1="194" y1="160" x2="246" y2="164"/><text x="250" y="168" text-anchor="start">pénis</text>
+</svg>

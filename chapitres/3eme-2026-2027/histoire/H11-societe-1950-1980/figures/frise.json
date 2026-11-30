@@ -1,0 +1,9 @@
+{"debut": 1955, "fin": 1990, "pas": 5,
+ "periodes": [[1955, 1973.8, "Trente Glorieuses"]],
+ "evenements": [
+  [1967.99, "bas", 0, "1967", "loi Neuwirth : contraception"],
+  [1968.4, "haut", 0, "mai 1968", "révolte et grèves"],
+  [1974.5, "haut", 0, "1974", "majorité à 18 ans"],
+  [1975.05, "bas", 0, "17 janvier 1975", "loi Veil : l'IVG"],
+  [1983.53, "haut", 0, "1983", "loi Roudy : égalité professionnelle"]
+ ]}

@@ -1,0 +1,17 @@
+{"debut": 1910, "fin": 1995, "pas": 10,
+ "periodes": [[1914.58, 1918.86, ""], [1939.67, 1945.67, ""], [1947.2, 1991.98, ""]],
+ "evenements": [
+  [1916, "haut", 0, "1914-1918", "Grande Guerre"],
+  [1917.8, "bas", 0, "1917", "révolution russe"],
+  [1933.08, "haut", 1, "1933-1945", "Allemagne d'Hitler"],
+  [1936.4, "bas", 0, "1936", "Front populaire"],
+  [1942, "haut", 0, "1939-1945", "2de Guerre mondiale"],
+  [1945, "bas", 1, "1944-1945", "Libération, vote des femmes, ONU"],
+  [1957.23, "haut", 0, "1957", "traité de Rome"],
+  [1958.75, "bas", 0, "1958", "Ve République"],
+  [1962.5, "haut", 1, "1962", "Algérie indépendante ; président élu au suffrage direct"],
+  [1968, "haut", 0, "1947-1991", "guerre froide"],
+  [1975.05, "bas", 1, "1975", "loi Veil"],
+  [1981.36, "bas", 0, "1981", "alternance"],
+  [1989.86, "haut", 0, "1989", "chute du mur"]
+ ]}

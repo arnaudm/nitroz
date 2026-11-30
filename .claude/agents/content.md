@@ -70,10 +70,14 @@ l'écran, corrigé automatiquement ; le PDF n'est qu'une version imprimable.
   (`$DF =$ [...=$\sqrt{100}$] $=$ [...=10] cm`).
 - **Comment le correcteur compare** (le README fait foi) :
   - un nombre en valeur (`4,5` = `4.5` = `4,50`) ; une fraction telle qu'écrite ;
+    l'unité écrite juste après le champ est acceptée (`92 %` pour `[...=92] %`) :
+    pas de variante `92|92 %`. Une unité absente de `units.ts` est signalée par
+    ContentTest : demande-la au développement dans ton rapport ;
   - un texte sans tenir compte des majuscules, des espaces en trop, du type
     d'apostrophe, du point final, ni des espaces autour de `; , : % < > =`.
-    **Les accents comptent** : un exercice ne peut pas porter sur une majuscule,
-    et une autre orthographe admise s'ajoute avec `|` ;
+    **Les accents comptent**, sauf sur une majuscule (« Etat » vaut « État »,
+    « etat » non) : inutile d'ajouter la forme sans accent. Un exercice ne peut
+    pas porter sur une majuscule, et une autre orthographe admise s'ajoute avec `|` ;
   - une liste dans l'ordre : la consigne le dit (« dans l'ordre croissant ») ;
   - dans une cellule de tableau, `|` s'écrit `\|` ;
   - une expression `=` : même écriture à l'ordre près des termes et des facteurs
@@ -85,7 +89,7 @@ l'écran, corrigé automatiquement ; le PDF n'est qu'une version imprimable.
   exacte (recueil, acte, chapitre, date de l'édition). Sans source sûre, invente
   un court texte marqué « *(Texte écrit pour l'exercice.)* ». Une œuvre protégée
   se cite par son titre et son auteur, sans extrait.
-- **Une page A4 par fiche** de cours et d'exercices. Si ça déborde : moins de
+- **Une page A4 par fiche** de cours et d'exercices, et pas plus large que la page : `pnpm pdf` signale « trop large » quand un tableau ou une formule déborde, car Chrome réduit alors toute la page. Transpose le tableau ou coupe la formule. Si ça déborde : moins de
   texte, l'exemple dans la phrase de consigne, des colonnes, un cadre plus court.
   Jamais la police ni les marges.
 - **Ne jamais renuméroter** un chapitre, un exercice ou une question d'une feuille

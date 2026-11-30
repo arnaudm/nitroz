@@ -1,0 +1,11 @@
+{"debut": 1940, "fin": 1945,
+ "periodes": [[1940.52, 1944.65, ""]],
+ "evenements": [
+  [1940.46, "haut", 0, "18 juin 1940", "appel du général de Gaulle"],
+  [1940.47, "bas", 0, "22 juin 1940", "armistice"],
+  [1942.54, "bas", 0, "16-17 juillet 1942", "rafle du Vel d'Hiv"],
+  [1942.86, "haut", 0, "11 novembre 1942", "zone libre occupée"],
+  [1943.4, "bas", 0, "27 mai 1943", "création du CNR"],
+  [1944.43, "haut", 0, "6 juin 1944", "débarquement en Normandie"],
+  [1944.65, "bas", 0, "25 août 1944", "libération de Paris"]
+ ]}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 170">
+<rect x="5" y="14" width="112" height="40" rx="8" style="fill:#fff4cc;stroke:#5b6472;stroke-width:1.2"/>
+<text x="61.0" y="39.0" text-anchor="middle">1</text>
+<rect x="254" y="14" width="120" height="40" rx="8" style="fill:#dbe8f6;stroke:#5b6472;stroke-width:1.2"/>
+<text x="314.0" y="39.0" text-anchor="middle">3</text>
+<rect x="254" y="108" width="120" height="40" rx="8" style="fill:#dbe8f6;stroke:#5b6472;stroke-width:1.2"/>
+<text x="314.0" y="133.0" text-anchor="middle">moelle épinière</text>
+<rect x="5" y="108" width="112" height="40" rx="8" style="fill:#fde4dc;stroke:#5b6472;stroke-width:1.2"/>
+<text x="61.0" y="133.0" text-anchor="middle">5</text>
+<line x1="121" y1="34" x2="242.0" y2="34.0" style="stroke:#7a1f2b;stroke-width:2.4"/>
+<polygon points="250,34 242.0,38.4 242.0,29.6" style="fill:#7a1f2b;stroke:#7a1f2b;stroke-width:1"/>
+<line x1="314" y1="58" x2="314.0" y2="96.0" style="stroke:#7a1f2b;stroke-width:2.4"/>
+<polygon points="314,104 309.6,96.0 318.4,96.0" style="fill:#7a1f2b;stroke:#7a1f2b;stroke-width:1"/>
+<line x1="250" y1="128" x2="129.0" y2="128.0" style="stroke:#7a1f2b;stroke-width:2.4"/>
+<polygon points="121,128 129.0,123.6 129.0,132.4" style="fill:#7a1f2b;stroke:#7a1f2b;stroke-width:1"/>
+<text x="185" y="26" text-anchor="middle">2</text>
+<text x="185" y="120" text-anchor="middle">4</text>
+<text class="acc-t" x="306" y="80" text-anchor="end">centres</text>
+<text class="acc-t" x="306" y="93" text-anchor="end">nerveux</text>
+<text class="acc-t" x="61" y="70" text-anchor="middle">organe des sens</text>
+<text class="acc-t" x="61" y="164" text-anchor="middle">organe qui agit</text>
+</svg>

@@ -5,7 +5,7 @@ duree: 15 min
 
 ## Exercice 1 : Les repères
 
-Écris l'année de chaque événement.
+Écris l'année de chaque événement. *Exemple :* armistice de la Grande Guerre : **1918**.
 
 ::::colonnes
 1. Révolution russe : [...=1917]
@@ -21,7 +21,7 @@ duree: 15 min
 
 ## Exercice 2 : URSS, Allemagne ou les deux ?
 
-Coche la bonne case.
+Coche la bonne case. *Exemple :* les procès de Moscou (1936-1938) → **URSS de Staline**.
 
 | | URSS de Staline | Allemagne d'Hitler | Les deux |
 |---|---|---|---|

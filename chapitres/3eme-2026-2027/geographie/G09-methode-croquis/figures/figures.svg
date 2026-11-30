@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 100">
+<defs><pattern id="hach" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" style="stroke:#8a4b0f;stroke-width:1.6"/></pattern></defs>
+<rect x="2" y="2" width="104" height="96" style="fill:#fbfaf6;stroke:#d9d6cc;stroke-width:1"/>
+<text x="55.0" y="18.0" text-anchor="middle" style="font-size:12px;font-weight:700">Ponctuel</text>
+<circle cx="30.0" cy="44.0" r="10" style="fill:#c8322f;stroke:#fff;stroke-width:1"/>
+<circle cx="55.0" cy="44.0" r="5" style="fill:#c8322f;stroke:#fff;stroke-width:1"/>
+<rect x="72" y="38" width="12" height="12" style="fill:#3b82c4;stroke:none;stroke-width:0"/>
+<text x="55.0" y="76.0" text-anchor="middle" style="font-size:9.5px;font-weight:400">un lieu précis :</text>
+<text x="55.0" y="89.0" text-anchor="middle" style="font-size:9.5px;font-weight:400;font-style:italic">ville, port</text>
+<rect x="112" y="2" width="104" height="96" style="fill:#fbfaf6;stroke:#d9d6cc;stroke-width:1"/>
+<text x="165.0" y="18.0" text-anchor="middle" style="font-size:12px;font-weight:700">Linéaire</text>
+<line x1="125.0" y1="38.0" x2="205.0" y2="38.0" style="stroke:#c8322f;stroke-width:4;stroke-linecap:butt"/>
+<line x1="125.0" y1="51.0" x2="205.0" y2="51.0" style="stroke:#5b6475;stroke-width:2;stroke-linecap:butt;stroke-dasharray:6 4"/>
+<text x="165.0" y="76.0" text-anchor="middle" style="font-size:9.5px;font-weight:400">un axe, une limite :</text>
+<text x="165.0" y="89.0" text-anchor="middle" style="font-size:9.5px;font-weight:400;font-style:italic">LGV, frontière</text>
+<rect x="222" y="2" width="104" height="96" style="fill:#fbfaf6;stroke:#d9d6cc;stroke-width:1"/>
+<text x="275.0" y="18.0" text-anchor="middle" style="font-size:12px;font-weight:700">Flèche</text>
+<line x1="238.0" y1="52.0" x2="300.2" y2="40.2" style="stroke:#c8322f;stroke-width:4;stroke-linecap:butt"/><polygon points="312.0,38.0 301.5,47.3 298.9,33.2" style="fill:#c8322f;stroke:none"/>
+<text x="275.0" y="76.0" text-anchor="middle" style="font-size:9.5px;font-weight:400">un mouvement :</text>
+<text x="275.0" y="89.0" text-anchor="middle" style="font-size:9.5px;font-weight:400;font-style:italic">touristes, marchandises</text>
+<rect x="332" y="2" width="104" height="96" style="fill:#fbfaf6;stroke:#d9d6cc;stroke-width:1"/>
+<text x="385.0" y="18.0" text-anchor="middle" style="font-size:12px;font-weight:700">Surfacique</text>
+<rect x="344" y="33" width="24" height="22" style="fill:#f0a050;stroke:none;stroke-width:0"/>
+<rect x="373" y="33" width="24" height="22" style="fill:#cfe3b4;stroke:none;stroke-width:0"/>
+<rect x="402" y="33" width="24" height="22" style="fill:url(#hach);stroke:#8a4b0f;stroke-width:0.8"/>
+<text x="385.0" y="76.0" text-anchor="middle" style="font-size:9.5px;font-weight:400">un espace, une zone :</text>
+<text x="385.0" y="89.0" text-anchor="middle" style="font-size:9.5px;font-weight:400;font-style:italic">région, espace agricole</text>
+</svg>

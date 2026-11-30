@@ -15,6 +15,12 @@ a) logique · b) analogique · c) logique · d) analogique · e) logique · f) a
 
 Astuce : si la réponse est « oui ou non », c'est logique. Si c'est « combien ? », c'est analogique.
 
+::: piege Erreurs fréquentes à surveiller
+- Confondre le **détecteur de présence** (une personne passe : **B**) et le **capteur à ultrasons** (la distance d'un obstacle : **E**).
+- Écrire *convertir* pour le buzzer ou le voyant LED : ils donnent une information à l'utilisateur, ils **communiquent**. Le module Wi-Fi aussi : il envoie l'alerte.
+- Cocher *analogique* pour le détecteur de présence parce qu'il utilise de l'infrarouge : sa réponse est seulement « personne / pas personne », elle est **logique**.
+:::
+
 # Feuille 2
 
 ## Exercice 1 : Le lampadaire solaire
@@ -36,6 +42,8 @@ Pour compléter : la lampe LED **éclaire la rue**, elle est dans la chaîne d'�
    La réponse doit contenir : **deux entrées** (distance de la main, niveau de déchets) et **deux sorties** parmi les quatre.
 
 ::: piege Erreurs fréquentes à surveiller
+- Mettre le **transistor** dans la chaîne d'information parce que la carte le commande : il laisse passer l'énergie vers la lampe, il **distribue**.
+- Écrire *convertir* pour la batterie : elle stocke et fournit l'énergie, elle **alimente**.
 - Placer le **servomoteur** ou les **piles** dans la chaîne d'information : ils sont dans la chaîne d'énergie.
 - Répondre « logique » à la question 2 parce que la poubelle « s'ouvre ou pas » : c'est la **décision** qui est oui ou non, pas la **mesure**.
 :::

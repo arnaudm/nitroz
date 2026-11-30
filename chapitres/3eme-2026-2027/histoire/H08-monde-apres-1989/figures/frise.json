@@ -1,0 +1,12 @@
+{"debut": 1985, "fin": 2030, "pas": 5,
+ "periodes": [],
+ "evenements": [
+  [1989.86, "haut", 0, "1989", "chute du mur"],
+  [1991.1, "bas", 0, "1991", "guerre du Golfe"],
+  [1994.3, "haut", 1, "avril-juillet 1994", "génocide des Tutsi au Rwanda"],
+  [1995.53, "bas", 1, "juillet 1995", "massacre de Srebrenica"],
+  [2001.7, "haut", 0, "11 septembre 2001", "attentats aux États-Unis"],
+  [2003.22, "bas", 0, "2003", "guerre d'Irak"],
+  [2021.62, "haut", 0, "août 2021", "les talibans reprennent l'Afghanistan"],
+  [2022.15, "bas", 0, "24 février 2022", "la Russie envahit l'Ukraine"]
+ ]}

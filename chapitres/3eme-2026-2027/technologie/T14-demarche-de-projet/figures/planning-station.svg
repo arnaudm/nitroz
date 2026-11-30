@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 606 196">
+<text class="mesure" x="272" y="15" text-anchor="end" style="font-size:15px">séance</text>
+<text class="mesure" x="300.0" y="15" text-anchor="middle" style="font-size:15px">1</text>
+<text class="mesure" x="340.0" y="15" text-anchor="middle" style="font-size:15px">2</text>
+<text class="mesure" x="380.0" y="15" text-anchor="middle" style="font-size:15px">3</text>
+<text class="mesure" x="420.0" y="15" text-anchor="middle" style="font-size:15px">4</text>
+<text class="mesure" x="460.0" y="15" text-anchor="middle" style="font-size:15px">5</text>
+<text class="mesure" x="500.0" y="15" text-anchor="middle" style="font-size:15px">6</text>
+<text class="mesure" x="540.0" y="15" text-anchor="middle" style="font-size:15px">7</text>
+<text class="mesure" x="580.0" y="15" text-anchor="middle" style="font-size:15px">8</text>
+<line class="pointille" x1="280" y1="20" x2="280" y2="192"/>
+<line class="pointille" x1="320" y1="20" x2="320" y2="192"/>
+<line class="pointille" x1="360" y1="20" x2="360" y2="192"/>
+<line class="pointille" x1="400" y1="20" x2="400" y2="192"/>
+<line class="pointille" x1="440" y1="20" x2="440" y2="192"/>
+<line class="pointille" x1="480" y1="20" x2="480" y2="192"/>
+<line class="pointille" x1="520" y1="20" x2="520" y2="192"/>
+<line class="pointille" x1="560" y1="20" x2="560" y2="192"/>
+<line class="pointille" x1="600" y1="20" x2="600" y2="192"/>
+<text x="4" y="42.0" style="font-size:16px">A. Cahier des charges</text>
+<rect x="282" y="27" width="36" height="18" rx="3" style="fill:var(--accent);stroke:none;opacity:.75"/>
+<text x="4" y="70.0" style="font-size:16px">B. Choisir les capteurs (après A)</text>
+<rect x="322" y="55" width="76" height="18" rx="3" style="fill:var(--accent);stroke:none;opacity:.75"/>
+<text x="4" y="98.0" style="font-size:16px">C. Boîtier en CAO (après A)</text>
+<rect x="322" y="83" width="116" height="18" rx="3" style="fill:var(--accent);stroke:none;opacity:.75"/>
+<text x="4" y="126.0" style="font-size:16px">D. Programmer (après B)</text>
+<rect x="402" y="111" width="116" height="18" rx="3" style="fill:var(--accent);stroke:none;opacity:.75"/>
+<text x="4" y="154.0" style="font-size:16px">E. Imprimer le boîtier (après C)</text>
+<rect x="442" y="139" width="76" height="18" rx="3" style="fill:var(--accent);stroke:none;opacity:.75"/>
+<text x="4" y="182.0" style="font-size:16px">F. Assembler, tester (après D et E)</text>
+<rect x="522" y="167" width="76" height="18" rx="3" style="fill:var(--accent);stroke:none;opacity:.75"/>
+</svg>

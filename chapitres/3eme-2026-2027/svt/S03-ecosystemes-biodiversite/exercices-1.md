@@ -5,7 +5,7 @@ duree: 15 min
 
 ## Exercice 1 : Le bon mot
 
-Écris le mot qui correspond : *écosystème, population, espèce, biodiversité*.
+Écris le mot qui correspond : *écosystème, population, espèce, biodiversité*. *Exemple :* un animal qui chasse et mange d'autres animaux : prédateur.
 
 | Définition | Le mot qui correspond |
 |---|---|
@@ -15,6 +15,8 @@ duree: 15 min
 | Des individus qui peuvent se reproduire entre eux et avoir des descendants fertiles. | [...=espèce] |
 
 ## Exercice 2 : La chaîne alimentaire de la forêt
+
+*Exemple :* le lapin mange l'herbe, le renard mange le lapin : herbe → lapin → renard. Le producteur est l'herbe.
 
 *Dans une forêt, les chenilles mangent les feuilles du chêne. Les mésanges mangent les chenilles. L'épervier mange les mésanges.*
 
@@ -30,6 +32,8 @@ duree: 15 min
 [lignes 2]
 
 ## Exercice 3 : Menace ou protection ?
+
+Coche la bonne réponse. *Exemple :* « Jeter des déchets dans une rivière » : menace.
 
 | Action | Menace | Protection |
 |---|---|---|

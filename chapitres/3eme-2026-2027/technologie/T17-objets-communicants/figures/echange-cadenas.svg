@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 188">
+<rect x="8" y="2" width="124" height="26" rx="5" style="stroke:var(--accent);stroke-width:2.4;fill:#fff"/>
+<text x="70" y="20" text-anchor="middle">téléphone</text>
+<line class="pointille" x1="70" y1="28" x2="70" y2="186"/>
+<rect x="288" y="2" width="124" height="26" rx="5" style="stroke:var(--accent);stroke-width:2.4;fill:#fff"/>
+<text x="350" y="20" text-anchor="middle">cadenas</text>
+<line class="pointille" x1="350" y1="28" x2="350" y2="186"/>
+<line x1="70" y1="52" x2="350" y2="52" style="stroke-width:1.6"/>
+<polygon points="340,47 350,52 340,57" style="fill:var(--ink);stroke:none"/>
+<text class="mesure" x="210.0" y="46" text-anchor="middle">1. « OUVRIR 4821 »</text>
+<line class="pointille" x1="350" y1="86" x2="70" y2="86" style="stroke-width:1.6"/>
+<polygon points="80,81 70,86 80,91" style="fill:var(--ink);stroke:none"/>
+<text class="mesure" x="210.0" y="80" text-anchor="middle">2. « CODE FAUX »</text>
+<line x1="70" y1="120" x2="350" y2="120" style="stroke-width:1.6"/>
+<polygon points="340,115 350,120 340,125" style="fill:var(--ink);stroke:none"/>
+<text class="mesure" x="210.0" y="114" text-anchor="middle">3. « OUVRIR 4812 »</text>
+<line class="pointille" x1="350" y1="154" x2="70" y2="154" style="stroke-width:1.6"/>
+<polygon points="80,149 70,154 80,159" style="fill:var(--ink);stroke:none"/>
+<text class="mesure" x="210.0" y="148" text-anchor="middle">4. « OUVERT »</text>
+</svg>
