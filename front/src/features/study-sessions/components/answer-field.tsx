@@ -25,6 +25,9 @@ export function AnswerField({
   readOnly = false,
   state,
 }: AnswerFieldProps) {
+  // à revoir et modifiable : sur le résultat, tant qu'il reste un essai
+  const modifiable = state === 'redo' && !readOnly;
+  const label = modifiable ? `${question.label}, à revoir, modifiable` : question.label;
   if (question.kind === 'check' && option !== undefined) {
     const checked = Array.isArray(value) && value.includes(option);
     const current = Array.isArray(value) ? value : [];
@@ -35,7 +38,8 @@ export function AnswerField({
         data-etat={state}
         aria-invalid={state === 'redo' || undefined}
         disabled={readOnly}
-        aria-label={optionLabel ? `${question.label} : ${optionLabel}` : question.label}
+        aria-label={optionLabel ? `${label} : ${optionLabel}` : label}
+        data-modifiable={modifiable || undefined}
         checked={checked}
         onChange={() =>
           onChange(
@@ -56,7 +60,8 @@ export function AnswerField({
         aria-invalid={state === 'redo' || undefined}
         readOnly={readOnly}
         style={{ ['--l' as string]: question.lines ?? 3 }}
-        aria-label={question.label}
+        aria-label={label}
+        data-modifiable={modifiable || undefined}
         placeholder={question.kind === 'calc' ? 'Ton calcul et ta réponse' : 'Ta réponse'}
         value={text}
         onChange={(event) => onChange(event.target.value)}
@@ -68,7 +73,7 @@ export function AnswerField({
       <MathInput
         value={text}
         onChange={onChange}
-        label={question.label}
+        label={label}
         readOnly={readOnly}
         state={state}
         width={question.width}
@@ -84,7 +89,8 @@ export function AnswerField({
       data-etat={state}
       aria-invalid={state === 'redo' || undefined}
       readOnly={readOnly}
-      aria-label={question.label}
+      aria-label={label}
+      data-modifiable={modifiable || undefined}
       autoComplete="off"
       spellCheck={question.kind === 'cell' ? false : undefined}
       value={text}

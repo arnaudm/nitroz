@@ -46,6 +46,9 @@ export interface Result {
   // ce que l'IA a relevé, question par question
   feedback: Record<string, string>;
   redoCount: number;
+  // ce qui se corrige sur le résultat, et des corrections commencées pas encore validées
+  editable: string[];
+  pending: boolean;
   // essai 2 ou 3 : combien de questions à revoir sont devenues justes
   improved: number | null;
   canRetry: boolean;
@@ -80,12 +83,8 @@ export interface Worksheet {
   html: string;
   questions: Question[];
   answers: Record<string, AnswerValue | null>;
-  // essai 2 ou 3 : les justes gardées (verrouillées), les questions à revoir
+  // les réponses gardées d'un essai précédent
   locked: string[];
-  redo: string[];
-  // essai 2 ou 3 : l'ancienne réponse et l'indice de chaque question à revoir
-  previous: Record<string, AnswerValue | null>;
-  hints: Record<string, string>;
 }
 
 export const isFilled = (question: Question, value: AnswerValue | null | undefined) =>

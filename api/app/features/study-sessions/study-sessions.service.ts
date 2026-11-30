@@ -3,6 +3,7 @@ import type { Instance } from '@igojs/db';
 import Answer from '../../models/Answer';
 import type { AnswerValue } from '../../models/Answer';
 import Attempt from '../../models/Attempt';
+import type { AttemptRow } from '../../models/Attempt';
 import ChapterProgress from '../../models/ChapterProgress';
 import Reward from '../../models/Reward';
 import StudySession from '../../models/StudySession';
@@ -75,6 +76,42 @@ export const currentAttempt = async (session: StudySessionRow) => {
   return last ?? Attempt.create({ study_session_id: session.id, number: 1 });
 };
 
+// Le dernier essai validé : le résultat, le corrigé et le bilan s'y appuient
+const gradedAttempt = (session: StudySessionRow) =>
+  Attempt.where('study_session_id = ? AND submitted_at IS NOT NULL', [session.id])
+    .order('number desc')
+    .first();
+
+// Les corrections commencées sur le résultat : un essai pas encore validé, qui ne compte pas
+const draftAttempt = (session: StudySessionRow) =>
+  Attempt.where({ study_session_id: session.id, submitted_at: null }).order('number desc').first();
+
+// Une feuille validée se corrige tant qu'elle a des questions à revoir et qu'il reste un essai
+const canCorrect = async (attempt: AttemptRow) =>
+  attempt.number < MAX_ATTEMPTS &&
+  !!(await Answer.where({ attempt_id: attempt.id, correct: false }).first());
+
+// À la première correction, l'essai suivant reprend toutes les réponses : les justes
+// verrouillées, les autres à reprendre
+const ensureDraft = async (session: StudySessionRow, graded: AttemptRow) => {
+  const existing = await draftAttempt(session);
+  if (existing && existing.number > graded.number) {
+    return existing;
+  }
+  const draft = await Attempt.create({ study_session_id: session.id, number: graded.number + 1 });
+  for (const answer of await Answer.where({ attempt_id: graded.id }).list()) {
+    await Answer.create({
+      attempt_id: draft.id,
+      question_ref: answer.question_ref,
+      question_label: answer.question_label,
+      value: answer.value,
+      correct: answer.correct === true ? true : null,
+      graded_by: answer.correct === true ? 'carried_over' : null,
+    });
+  }
+  return draft;
+};
+
 // L'étoile est gagnée au premier essai réussi : un essai suivant ne la retire pas
 const starWon = async (session: StudySessionRow) =>
   !!(await Attempt.where({ study_session_id: session.id, passed: true }).first());
@@ -92,19 +129,10 @@ export const describe = async (session: StudySessionRow) => {
   }
   let worksheet = null;
   let result = null;
-  if (['worksheet', 'result', 'answer_key'].includes(session.step)) {
+  if (session.step === 'worksheet') {
     const form = formOf(session);
     const attempt = await currentAttempt(session);
     const answers = await Answer.where({ attempt_id: attempt.id }).list();
-    // à l'essai suivant : les justes sont gardées et verrouillées, les autres à revoir
-    const previous =
-      attempt.number > 1
-        ? await Attempt.where({ study_session_id: session.id, number: attempt.number - 1 }).first()
-        : null;
-    const redoAnswers = previous
-      ? await Answer.where({ attempt_id: previous.id, correct: false }).list()
-      : [];
-    const redo = redoAnswers.map((a) => a.question_ref);
     worksheet = form && {
       number: session.worksheet,
       attempt: attempt.number,
@@ -112,55 +140,75 @@ export const describe = async (session: StudySessionRow) => {
       questions: form.questions,
       answers: Object.fromEntries(answers.map((a) => [a.question_ref, a.value])),
       locked: answers.filter((a) => a.graded_by === 'carried_over').map((a) => a.question_ref),
-      redo,
-      // l'ancienne réponse, en gris sous le champ, et son indice
-      previous: Object.fromEntries(redoAnswers.map((a) => [a.question_ref, a.value])),
-      hints: Object.fromEntries(
-        redoAnswers.flatMap((a) => {
-          const question = form.questions.find((q) => q.ref === a.question_ref);
-          const hint = question && (feedbackFor(question, a, form.questions) ?? hintOf(question));
-          return hint ? [[a.question_ref, hint]] : [];
+    };
+  }
+  const graded =
+    session.step === 'result' || session.step === 'answer_key'
+      ? await gradedAttempt(session)
+      : null;
+  const form = graded && formOf(session);
+  if (graded && form) {
+    const answers = await Answer.where({ attempt_id: graded.id }).list();
+    // les corrections commencées sur le résultat, pas encore validées
+    const draft = session.step === 'result' ? await draftAttempt(session) : null;
+    const pending = draft && draft.number > graded.number ? draft : null;
+    const shown = pending ? await Answer.where({ attempt_id: pending.id }).list() : answers;
+    const previous =
+      graded.number > 1
+        ? await Attempt.where({ study_session_id: session.id, number: graded.number - 1 }).first()
+        : null;
+    const wasWrong = previous
+      ? (await Answer.where({ attempt_id: previous.id, correct: false }).list()).map(
+          (a) => a.question_ref,
+        )
+      : [];
+    worksheet = {
+      number: session.worksheet,
+      attempt: graded.number,
+      html: form.html,
+      questions: form.questions,
+      answers: Object.fromEntries(shown.map((a) => [a.question_ref, a.value])),
+      locked: [],
+    };
+    const marks = Object.fromEntries(answers.map((a) => [a.question_ref, a.correct]));
+    const toRedo = form.questions.filter((q) => marks[q.ref] === false);
+    const canRetry = session.step === 'result' && toRedo.length > 0 && graded.number < MAX_ATTEMPTS;
+    result = {
+      score: graded.score,
+      passed: await passedOf(session, graded),
+      attempt: graded.number,
+      // les questions à revoir de l'essai d'avant, justes à celui-ci
+      improved: previous ? wasWrong.filter((ref) => marks[ref] === true).length : null,
+      marks,
+      hints: Object.fromEntries(toRedo.map((q) => [q.ref, hintOf(q)])),
+      feedback: Object.fromEntries(
+        toRedo.flatMap((q) => {
+          const answer = answers.find((a) => a.question_ref === q.ref);
+          const shownFeedback = feedbackFor(q, answer, form.questions);
+          return shownFeedback ? [[q.ref, shownFeedback]] : [];
         }),
       ),
+      redoCount: toRedo.length,
+      // réussie ou non, une feuille qui a des questions à revoir se corrige, 3 essais au plus
+      canRetry,
+      // ce qui se corrige sur place : tout sauf les réponses justes
+      editable: canRetry
+        ? form.questions.filter((q) => marks[q.ref] !== true).map((q) => q.ref)
+        : [],
+      // des corrections sont commencées : « Valider mes corrections »
+      pending: !!pending,
+      // rédactions remplies que l'IA n'a pas pu corriger, sur une feuille notée
+      aiUngraded:
+        graded.score === null
+          ? 0
+          : form.questions.filter(
+              (q) =>
+                AI_GRADED.has(q.kind) &&
+                answers.some(
+                  (a) => a.question_ref === q.ref && a.correct === null && filled(q, a.value),
+                ),
+            ).length,
     };
-    if ((session.step === 'result' || session.step === 'answer_key') && form) {
-      const marks = Object.fromEntries(answers.map((a) => [a.question_ref, a.correct]));
-      const toRedo = form.questions.filter((q) => marks[q.ref] === false);
-      const improved =
-        previous &&
-        redo.filter((ref) => answers.some((a) => a.question_ref === ref && a.correct === true))
-          .length;
-      result = {
-        score: attempt.score,
-        passed: await passedOf(session, attempt),
-        attempt: attempt.number,
-        // les questions à revoir de l'essai d'avant, justes à celui-ci
-        improved: previous ? improved : null,
-        marks,
-        hints: Object.fromEntries(toRedo.map((q) => [q.ref, hintOf(q)])),
-        feedback: Object.fromEntries(
-          toRedo.flatMap((q) => {
-            const answer = answers.find((a) => a.question_ref === q.ref);
-            const shown = feedbackFor(q, answer, form.questions);
-            return shown ? [[q.ref, shown]] : [];
-          }),
-        ),
-        redoCount: toRedo.length,
-        // réussie ou non, une feuille qui a des questions à revoir se reprend, 3 essais au plus
-        canRetry: toRedo.length > 0 && attempt.number < MAX_ATTEMPTS,
-        // rédactions remplies que l'IA n'a pas pu corriger, sur une feuille notée
-        aiUngraded:
-          attempt.score === null
-            ? 0
-            : form.questions.filter(
-                (q) =>
-                  AI_GRADED.has(q.kind) &&
-                  answers.some(
-                    (a) => a.question_ref === q.ref && a.correct === null && filled(q, a.value),
-                  ),
-              ).length,
-      };
-    }
   }
   return {
     session,
@@ -230,7 +278,7 @@ export const saveAnswer = async (
   ref: string,
   value: AnswerValue,
 ): Promise<AnswerResult> => {
-  if (session.step !== 'worksheet') {
+  if (session.step !== 'worksheet' && session.step !== 'result') {
     return { error: 'not_worksheet' };
   }
   const question = formOf(session)?.questions.find((q) => q.ref === ref);
@@ -240,7 +288,17 @@ export const saveAnswer = async (
   if (!fits(question, value)) {
     return { error: 'invalid' };
   }
-  const attempt = await currentAttempt(session);
+  let attempt: AttemptRow;
+  if (session.step === 'worksheet') {
+    attempt = await currentAttempt(session);
+  } else {
+    // sur le résultat : une correction, dans l'essai suivant, tant qu'il en reste un
+    const graded = await gradedAttempt(session);
+    if (!graded || !(await canCorrect(graded))) {
+      return { error: 'not_worksheet' };
+    }
+    attempt = await ensureDraft(session, graded);
+  }
   const existing = await Answer.where({ attempt_id: attempt.id, question_ref: ref }).first();
   if (existing?.graded_by === 'carried_over') {
     return { error: 'locked' };
@@ -268,11 +326,14 @@ export type SubmitResult =
 export const submitWorksheet = async (
   session: Instance<StudySessionRow>,
 ): Promise<SubmitResult> => {
-  if (session.step !== 'worksheet') {
+  // la feuille, ou les corrections commencées sur le résultat
+  const draft = session.step === 'result' ? await draftAttempt(session) : null;
+  const graded = draft && (await gradedAttempt(session));
+  if (session.step !== 'worksheet' && !(draft && graded && draft.number > graded.number)) {
     return { error: 'not_worksheet' };
   }
   const form = formOf(session);
-  const attempt = await currentAttempt(session);
+  const attempt = draft ?? (await currentAttempt(session));
   const answers = new Map(
     (await Answer.where({ attempt_id: attempt.id }).list()).map((a) => [a.question_ref, a.value]),
   );
@@ -350,41 +411,18 @@ export const submitWorksheet = async (
 
 export type RetryResult = { session: Instance<StudySessionRow> } | { error: 'not_allowed' };
 
-// Reprendre les questions à revoir : un nouvel essai, où les justes sont gardées et
-// verrouillées, les hors-note recopiées, les autres vides
-export const retry = async (session: Instance<StudySessionRow>): Promise<RetryResult> => {
-  const attempt = await currentAttempt(session);
-  const toRedo = await Answer.where({ attempt_id: attempt.id, correct: false }).first();
-  // une fois le corrigé ouvert, l'étape n'est plus le résultat : plus d'essai
-  if (session.step !== 'result' || !toRedo || attempt.number >= MAX_ATTEMPTS) {
-    return { error: 'not_allowed' };
-  }
-  const next = await Attempt.create({ study_session_id: session.id, number: attempt.number + 1 });
-  for (const answer of await Answer.where({ attempt_id: attempt.id }).list()) {
-    if (answer.correct === false) {
-      continue;
-    }
-    await Answer.create({
-      attempt_id: next.id,
-      question_ref: answer.question_ref,
-      question_label: answer.question_label,
-      value: answer.value,
-      correct: answer.correct,
-      graded_by: answer.correct ? 'carried_over' : null,
-    });
-  }
-  return { session: await session.update({ step: 'worksheet' }) };
-};
-
 // Le corrigé : après la réussite, le 3e essai, ou une feuille qui n'est pas corrigée
 export const openAnswerKey = async (session: Instance<StudySessionRow>): Promise<RetryResult> => {
-  const attempt = await currentAttempt(session);
+  const attempt = await gradedAttempt(session);
   const allowed =
     session.step === 'result' &&
+    !!attempt &&
     ((await passedOf(session, attempt)) !== false || attempt.number >= MAX_ATTEMPTS);
   if (!allowed) {
     return { error: 'not_allowed' };
   }
+  // les corrections pas validées sont abandonnées : le corrigé suit le dernier essai validé
+  await Attempt.where({ study_session_id: session.id, submitted_at: null }).delete();
   return { session: await session.update({ step: 'answer_key' }) };
 };
 
@@ -450,8 +488,10 @@ const answerKeyOpen = async (session: StudySessionRow) => {
   if (session.step !== 'result') {
     return false;
   }
-  const attempt = await currentAttempt(session);
-  return (await passedOf(session, attempt)) !== false || attempt.number >= MAX_ATTEMPTS;
+  const attempt = await gradedAttempt(session);
+  return (
+    !!attempt && ((await passedOf(session, attempt)) !== false || attempt.number >= MAX_ATTEMPTS)
+  );
 };
 
 export type AnswerKeyResult =
@@ -467,7 +507,7 @@ export const answerKey = async (session: StudySessionRow): Promise<AnswerKeyResu
   if (!html) {
     return { error: 'missing' };
   }
-  const attempt = await currentAttempt(session);
+  const attempt = (await gradedAttempt(session))!;
   const toReview = (await Answer.where({ attempt_id: attempt.id, correct: false }).list()).map(
     (a) => ({ ref: a.question_ref, label: a.question_label }),
   );
@@ -482,7 +522,7 @@ export const finish = async (session: Instance<StudySessionRow>): Promise<Finish
   if (session.step !== 'answer_key') {
     return { error: 'not_allowed' };
   }
-  const attempt = await currentAttempt(session);
+  const attempt = (await gradedAttempt(session))!;
   const passed = await passedOf(session, attempt);
   const outcome = outcomeOf(session.kind, passed);
   const today = parisTodayYmd();
@@ -513,7 +553,7 @@ export const finish = async (session: Instance<StudySessionRow>): Promise<Finish
 
 // Le bilan : l'étoile, la semaine, la série, la prochaine étape, la suite de la journée
 export const summaryOf = async (session: StudySessionRow) => {
-  const attempt = await currentAttempt(session);
+  const attempt = (await gradedAttempt(session))!;
   const passed = await passedOf(session, attempt);
   const outcome = outcomeOf(session.kind, passed);
   const today = parisTodayYmd();

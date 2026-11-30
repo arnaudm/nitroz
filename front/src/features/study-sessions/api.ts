@@ -20,6 +20,12 @@ const keys = {
 // Une autre séance a été lancée ailleurs : celle-ci n'enregistre plus rien
 export const SESSION_STOPPED = '/problems/study-session-stopped';
 
+// La séance que renvoie une action : une relecture partie avant elle ne doit pas l'écraser
+const setCurrent = async (queryClient: QueryClient, session: StudySession) => {
+  await queryClient.cancelQueries({ queryKey: keys.current });
+  queryClient.setQueryData(keys.current, session);
+};
+
 // La séance en cours se relit : l'écran de séance mène alors à celle lancée ailleurs
 const onStopped = (queryClient: QueryClient) => (error: Error) => {
   if (error instanceof ApiError && error.problem.type === SESSION_STOPPED) {
@@ -73,7 +79,7 @@ export function useMarkLessonRead() {
   return useMutation({
     mutationFn: (id: number) =>
       apiClient.post<StudySession>(`/api/study-sessions/${id}/lesson-read`, {}),
-    onSuccess: (session) => queryClient.setQueryData(keys.current, session),
+    onSuccess: (session) => setCurrent(queryClient, session),
     onError: onStopped(queryClient),
   });
 }
@@ -109,24 +115,21 @@ export function useSubmitWorksheet() {
   return useMutation({
     mutationFn: (id: number) =>
       apiClient.post<StudySession>(`/api/study-sessions/${id}/submit`, {}),
-    onSuccess: (session) => queryClient.setQueryData(keys.current, session),
+    onSuccess: (session) => setCurrent(queryClient, session),
     onError: onStopped(queryClient),
   });
 }
 
-// Reprendre les questions à revoir, ou ouvrir le corrigé : la séance avance d'une étape
-function useStep(path: 'retry' | 'answer-key') {
+// Ouvrir le corrigé : les corrections pas validées sont abandonnées
+export function useOpenAnswerKey() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: number) =>
-      apiClient.post<StudySession>(`/api/study-sessions/${id}/${path}`, {}),
-    onSuccess: (session) => queryClient.setQueryData(keys.current, session),
+      apiClient.post<StudySession>(`/api/study-sessions/${id}/answer-key`, {}),
+    onSuccess: (session) => setCurrent(queryClient, session),
     onError: onStopped(queryClient),
   });
 }
-
-export const useRetry = () => useStep('retry');
-export const useOpenAnswerKey = () => useStep('answer-key');
 
 // Une séance, même terminée : son bilan se relit après coup
 export function useStudySession(id: number) {

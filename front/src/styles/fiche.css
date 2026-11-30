@@ -422,6 +422,16 @@
   border-color: var(--paper-redo) !important;
   background-color: var(--paper-redo-soft) !important;
 }
+/* À revoir et modifiable : se distingue d'un champ verrouillé autrement que par la couleur */
+.fiche [data-modifiable] {
+  border-style: dashed !important;
+  cursor: text;
+}
+.fiche .coche[data-modifiable] {
+  outline: 2px dashed var(--paper-redo);
+  outline-offset: 2px;
+  cursor: pointer;
+}
 .fiche .coche[data-etat='ok']:checked {
   background-color: var(--paper-ok) !important;
 }
@@ -466,9 +476,6 @@
   background: var(--paper-redo-soft);
   color: var(--ink);
   font-size: var(--t-s);
-}
-.fiche .indice .avant {
-  color: var(--paper-muted);
 }
 .fiche .indice button {
   color: var(--paper-redo);

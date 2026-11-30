@@ -65,10 +65,6 @@ export interface StudySession {
     answers: Record<string, AnswerValue | null>;
     // essai 2 ou 3 : les justes gardées (verrouillées), les questions à revoir
     locked: string[];
-    redo: string[];
-    // essai 2 ou 3 : l'ancienne réponse et l'indice de chaque question à revoir
-    previous: Record<string, AnswerValue | null>;
-    hints: Record<string, string>;
   } | null;
   // la correction de l'essai, au résultat : juste, à revoir, hors note (null)
   result: {
@@ -80,6 +76,9 @@ export interface StudySession {
     // ce que l'IA a relevé, question par question, quand il ne donne pas la réponse
     feedback: Record<string, string>;
     redoCount: number;
+    // ce qui se corrige sur place, et des corrections commencées pas encore validées
+    editable: string[];
+    pending: boolean;
     // essai 2 ou 3 : combien de questions à revoir sont devenues justes
     improved: number | null;
     canRetry: boolean;
@@ -112,14 +111,8 @@ type WorksheetData = Omit<NonNullable<StudySession['worksheet']>, 'questions'> &
 
 // La fiche se relit à tout moment d'une séance qui l'a montrée ; la feuille 2 se fait de
 // mémoire, la fiche ne revient qu'avec des questions à revoir
-const lessonOpen = (
-  session: StudySessionRow,
-  worksheet: WorksheetData | null,
-  result: StudySession['result'],
-) =>
-  session.kind !== 'worksheet2' ||
-  (session.step === 'worksheet' && (worksheet?.attempt ?? 1) > 1) ||
-  (result?.redoCount ?? 0) > 0;
+const lessonOpen = (session: StudySessionRow, result: StudySession['result']) =>
+  session.kind !== 'worksheet2' || (result?.redoCount ?? 0) > 0;
 
 export const serialize = (
   session: StudySessionRow,
@@ -140,7 +133,7 @@ export const serialize = (
     subjectName: content.subjectName,
   },
   stars,
-  lessonHtml: lessonOpen(session, worksheet, result) ? lessonHtml : null,
+  lessonHtml: lessonOpen(session, result) ? lessonHtml : null,
   reminderHtml:
     session.kind === 'retry' || session.kind === 'review'
       ? getReminderHtml(session.track, session.chapter)

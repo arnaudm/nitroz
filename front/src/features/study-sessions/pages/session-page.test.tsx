@@ -64,9 +64,6 @@ const aWorksheet = (attempt = 1) => ({
   ],
   answers: {},
   locked: [],
-  redo: attempt > 1 ? ['M01-f1-ex1-a'] : [],
-  previous: {},
-  hints: {},
 });
 
 describe('SessionPage', () => {
@@ -230,12 +227,32 @@ describe('SessionPage', () => {
     expect(screen.queryByRole('button', { name: 'J’ai lu, à la feuille' })).not.toBeInTheDocument();
   });
 
-  it('propose de relire la fiche à l’essai 2, même en séance de feuille 2', async () => {
+  it('propose de relire la fiche sur un résultat à revoir, même en séance de feuille 2', async () => {
     server.use(
-      current(aSession({ kind: 'worksheet2', step: 'worksheet', worksheet: aWorksheet(2) })),
+      current(
+        aSession({
+          kind: 'worksheet2',
+          step: 'result',
+          worksheet: aWorksheet(),
+          result: {
+            score: 50,
+            passed: false,
+            attempt: 1,
+            improved: null,
+            marks: { 'M01-f1-ex1-a': false },
+            hints: {},
+            feedback: {},
+            redoCount: 1,
+            editable: ['M01-f1-ex1-a'],
+            pending: false,
+            canRetry: true,
+            aiUngraded: 0,
+          },
+        }),
+      ),
     );
 
-    renderAt('feuille-1');
+    renderAt('resultat');
 
     expect(await screen.findByRole('link', { name: 'Relire la fiche' })).toHaveAttribute(
       'href',

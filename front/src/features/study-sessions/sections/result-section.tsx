@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router';
 
 import { Button } from '@/components/ui/button';
@@ -7,12 +8,14 @@ import { Stars } from '@/components/ui/stars';
 import { KINDS } from '@/features/today/types';
 import { ReportError } from '@/features/error-reports/sections/report-error';
 import type { Sheet } from '@/features/error-reports/types';
+import { ApiError } from '@/lib/api-client';
 
-import { useOpenAnswerKey, useRetry } from '../api';
+import { useOpenAnswerKey, useSubmitWorksheet } from '../api';
 import { CorrectedSheet } from '../components/corrected-sheet';
 import { canView, sessionPath } from '../paths';
 import { MAX_ATTEMPTS, PASS_SCORE } from '../types';
 import type { Result, StudySession, Worksheet } from '../types';
+import { useAnswerDraft } from '../use-answer-draft';
 
 const ORDINALS = ['', '1re', '2e', '3e'];
 
@@ -40,17 +43,36 @@ function Gauge({ score }: { score: number }) {
   );
 }
 
-// Ce que la note veut dire, et la suite
+// Ce qui a changé depuis l'essai d'avant
+function Changed({ improved }: { improved: number | null }) {
+  if (improved === null) {
+    return null;
+  }
+  return (
+    <p className="text-muted">
+      {improved > 1
+        ? `${improved} questions de plus sont justes.`
+        : improved === 1
+          ? 'Une question de plus est juste.'
+          : 'Pas de question de plus juste cette fois.'}
+    </p>
+  );
+}
+
+// Ce que la note veut dire, et la suite. Les corrections se font sur la feuille ;
+// la carte dit quoi faire, et « Valider mes corrections » prend la main dès la première.
 function Verdict({
   session,
   result,
-  onRetry,
+  dirty,
+  onValidate,
   onAnswerKey,
   pending,
 }: {
   session: StudySession;
   result: Result;
-  onRetry: () => void;
+  dirty: boolean;
+  onValidate: () => void;
   onAnswerKey: () => void;
   pending: boolean;
 }) {
@@ -69,15 +91,19 @@ function Verdict({
       </>
     );
   }
-  // essai 2 ou 3 : ce qui a changé depuis l'essai d'avant
-  const changed = result.improved !== null && (
-    <p className="text-muted">
-      {result.improved > 1
-        ? `${result.improved} questions de plus sont justes.`
-        : result.improved === 1
-          ? 'Une question de plus est juste.'
-          : 'Pas de question de plus juste cette fois.'}
+  const correcting = result.canRetry && dirty;
+  const attempt = (result.canRetry || result.attempt > 1) && (
+    <p className="text-xs text-muted">
+      Essai {result.attempt} sur {MAX_ATTEMPTS}
     </p>
+  );
+  // sur téléphone, la validation reste à portée en bas de l'écran pendant qu'on corrige
+  const validate = correcting && (
+    <div className="max-[860px]:fixed max-[860px]:inset-x-0 max-[860px]:bottom-0 max-[860px]:z-20 max-[860px]:border-t max-[860px]:border-line max-[860px]:bg-night max-[860px]:px-4 max-[860px]:py-3 flex flex-col">
+      <Button disabled={pending} onClick={onValidate}>
+        Valider mes corrections
+      </Button>
+    </div>
   );
   const score = (
     <>
@@ -86,45 +112,39 @@ function Verdict({
     </>
   );
   if (result.passed) {
-    const n = result.redoCount;
     return (
       <>
         <h2 className="font-bold">Feuille réussie !</h2>
         {score}
-        {changed}
+        <Changed improved={result.improved} />
         <div className="flex items-center gap-3.5 rounded-m bg-fill-1 px-4.5 py-3.5">
           <Stars count={session.stars} goal={star} size={24} />
           <p className="text-xs text-muted">La {ORDINALS[star]} étoile s’allume au bilan.</p>
         </div>
-        <Button disabled={pending} onClick={onAnswerKey}>
+        {validate}
+        {/* l'étoile est gagnée : corriger le reste est un choix, jamais une obligation */}
+        <Button variant={correcting ? 'ghost' : 'primary'} disabled={pending} onClick={onAnswerKey}>
           Voir le corrigé
         </Button>
-        {/* l'étoile est gagnée : corriger le reste est un choix, jamais une obligation */}
-        {result.canRetry && (
-          <Button variant="ghost" disabled={pending} onClick={onRetry}>
-            {n > 1 ? `Corriger les ${n} questions à revoir` : 'Corriger la question à revoir'}
-          </Button>
+        {result.canRetry && !correcting && (
+          <p className="text-muted">Tu peux encore corriger les questions en orange.</p>
         )}
+        {attempt}
       </>
     );
   }
   if (result.canRetry) {
-    const n = result.redoCount;
     return (
       <>
         <h2 className="font-bold">Encore un petit effort</h2>
         {score}
-        {changed}
+        <Changed improved={result.improved} />
         <p className="text-muted">
-          {n > 1 ? `${n} questions sont à revoir` : 'Une question est à revoir'}, en orange. Tes
-          réponses justes sont gardées. {PASS_SCORE} % allument l’étoile.
+          Corrige les questions en orange, puis valide. Tes réponses justes sont gardées.{' '}
+          {PASS_SCORE} % allument l’étoile.
         </p>
-        <Button disabled={pending} onClick={onRetry}>
-          {n > 1 ? `Reprendre les ${n} questions` : 'Reprendre la question'}
-        </Button>
-        <p className="text-xs text-muted">
-          Essai {result.attempt} sur {MAX_ATTEMPTS}.
-        </p>
+        {validate}
+        {attempt}
       </>
     );
   }
@@ -132,11 +152,12 @@ function Verdict({
     <>
       <h2 className="font-bold">Le corrigé va t’aider à comprendre</h2>
       {score}
-      {changed}
+      <Changed improved={result.improved} />
       <p className="text-muted">Le chapitre reviendra bientôt : l’étoile t’attend.</p>
       <Button disabled={pending} onClick={onAnswerKey}>
         Voir le corrigé
       </Button>
+      {attempt}
     </>
   );
 }
@@ -147,8 +168,9 @@ const reportQuestion = (chapter: string, sheet: Sheet) =>
     return <ReportError chapter={chapter} sheet={sheet} question={ref} />;
   };
 
-// Le résultat : la feuille corrigée, juste ou à revoir, jamais la bonne réponse. Relu
-// depuis le corrigé, il est en lecture seule : `back` y ramène.
+// Le résultat : la feuille corrigée, juste ou à revoir, jamais la bonne réponse. Tant
+// qu'il reste un essai, les questions à revoir s'y corrigent sur place. Relu depuis
+// le corrigé, il est en lecture seule : `back` y ramène.
 export function ResultSection({
   session,
   worksheet,
@@ -161,15 +183,28 @@ export function ResultSection({
   back?: { to: string; label: string };
 }) {
   const navigate = useNavigate();
-  const retry = useRetry();
   const answerKey = useOpenAnswerKey();
+  const submit = useSubmitWorksheet();
+  const { answers, change, flush, saveFailed } = useAnswerDraft(session, worksheet.answers);
+  const [touched, setTouched] = useState(false);
+  const editable = new Set(back ? [] : result.editable);
+  const dirty = result.pending || touched;
   const lesson = canView(session, 'cours') ? sessionPath(session.chapter.code, 'cours') : null;
   const sheet: Sheet = worksheet.number === 2 ? 'feuille-2' : 'feuille-1';
+
+  const validate = async () => {
+    await flush();
+    submit.mutate(session.id);
+  };
+  const missing =
+    submit.error instanceof ApiError && submit.error.problem.type === '/problems/missing-answers';
 
   return (
     <div
       data-m={session.chapter.subject}
-      className="grid items-start gap-6.5 min-[861px]:grid-cols-[minmax(0,1fr)_300px]"
+      className={`grid items-start gap-6.5 min-[861px]:grid-cols-[minmax(0,1fr)_300px] ${
+        dirty && result.canRetry && !back ? 'max-[860px]:pb-20' : ''
+      }`}
     >
       <div className="flex min-w-0 flex-col gap-5">
         <CorrectedSheet
@@ -178,6 +213,12 @@ export function ResultSection({
           result={result}
           onShowLesson={lesson ? () => navigate(lesson) : undefined}
           questionAction={reportQuestion(session.chapter.code, sheet)}
+          editable={editable}
+          answers={back ? worksheet.answers : answers}
+          onChange={(ref, value) => {
+            setTouched(true);
+            change(ref, value);
+          }}
         />
         <ReportError chapter={session.chapter.code} sheet={sheet} />
       </div>
@@ -196,8 +237,9 @@ export function ResultSection({
             <Verdict
               session={session}
               result={result}
-              pending={retry.isPending || answerKey.isPending}
-              onRetry={() => retry.mutate(session.id)}
+              dirty={dirty}
+              pending={submit.isPending || answerKey.isPending}
+              onValidate={() => void validate()}
               onAnswerKey={() => answerKey.mutate(session.id)}
             />
           )}
@@ -213,9 +255,17 @@ export function ResultSection({
                 : 'Ta réponse rédigée n’a pas pu être corrigée cette fois : elle ne compte pas dans la note.'}
             </p>
           )}
-          {(retry.isError || answerKey.isError) && (
+          {saveFailed && (
             <p role="alert" className="text-xs font-bold text-redo">
-              Ça n’a pas marché. Réessaie dans un instant.
+              Une correction n’a pas pu être enregistrée. Vérifie ta connexion : elle repartira à la
+              prochaine saisie.
+            </p>
+          )}
+          {(submit.isError || answerKey.isError) && (
+            <p role="alert" className="text-xs font-bold text-redo">
+              {missing
+                ? 'Une réponse est vide : complète les questions en orange, puis valide.'
+                : 'Ça n’a pas marché. Réessaie dans un instant.'}
             </p>
           )}
         </Card>

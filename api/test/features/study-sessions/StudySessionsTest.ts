@@ -348,9 +348,15 @@ describe('api/study-sessions, la feuille', function () {
 
     assert.strictEqual(res.statusCode, 200);
     assert.strictEqual(res.data.step, 'result');
-    assert.ok((await Attempt.first())?.submitted_at);
-    const late = await save(student.id, session.id, 'M01-f1-ex1-a', '1');
-    assert.strictEqual(late.statusCode, 409);
+    const validated = (await Attempt.first())!;
+    assert.ok(validated.submitted_at);
+    // une réponse changée ensuite est une correction : l'essai validé ne bouge pas
+    await save(student.id, session.id, 'M01-f1-ex1-a', '1');
+    const kept = await Answer.where({
+      attempt_id: validated.id,
+      question_ref: 'M01-f1-ex1-a',
+    }).first();
+    assert.strictEqual(kept?.value, 'réponse');
   });
 });
 
@@ -444,9 +450,8 @@ describe('api/study-sessions, la correction', function () {
     assert.strictEqual(key.statusCode, 409);
   });
 
-  it('fait reprendre seulement les questions à revoir, les justes gardées', async () => {
+  it('se corrige sur le résultat : les justes verrouillées, les autres gardent la réponse', async () => {
     const { student, session } = await atWorksheet();
-    await fillWorksheet(student.id, session, { ...M01_F1, 'M01-f1-ex1-a': '32' });
     await fillWorksheet(student.id, session, {
       ...M01_F1,
       'M01-f1-ex1-a': '32',
@@ -454,38 +459,36 @@ describe('api/study-sessions, la correction', function () {
       'M01-f1-ex1-c': '1',
       'M01-f1-ex1-d': '1',
     });
-    await submit(student.id, session.id);
+    const first = await submit(student.id, session.id);
+    assert.deepStrictEqual(first.data.result.editable.includes('M01-f1-ex1-a'), true);
+    assert.strictEqual(first.data.result.editable.includes('M01-f1-ex2-a'), false);
+    assert.strictEqual(first.data.result.pending, false);
 
-    const res = await agent.post(`/api/study-sessions/${session.id}/retry`, {
-      session: { userId: student.id },
-    });
-
-    assert.strictEqual(res.data.step, 'worksheet');
-    const worksheet = res.data.worksheet;
-    assert.strictEqual(worksheet.attempt, 2);
-    assert.deepStrictEqual(worksheet.redo.toSorted(), [
-      'M01-f1-ex1-a',
-      'M01-f1-ex1-b',
-      'M01-f1-ex1-c',
-      'M01-f1-ex1-d',
-    ]);
-    assert.ok(worksheet.locked.includes('M01-f1-ex2-a'));
-    assert.strictEqual(worksheet.answers['M01-f1-ex2-a'], '-4');
-    assert.strictEqual(worksheet.answers['M01-f1-ex1-a'], undefined);
-    // la zone de calcul, hors note, est recopiée sans être verrouillée
-    assert.strictEqual(worksheet.answers['M01-f1-ex1-e'], 'mon calcul');
-    assert.ok(!worksheet.locked.includes('M01-f1-ex1-e'));
-
+    // une juste ne se modifie pas
     const locked = await save(student.id, session.id, 'M01-f1-ex2-a', '0');
     assert.strictEqual(locked.statusCode, 409);
+    const saved = await save(student.id, session.id, 'M01-f1-ex1-a', '17');
+    assert.strictEqual(saved.statusCode, 204);
 
-    for (const ref of worksheet.redo) {
+    // la correction est gardée, l'essai pas encore compté
+    const current = await agent.get('/api/study-sessions/current', {
+      session: { userId: student.id },
+    });
+    assert.strictEqual(current.data.step, 'result');
+    assert.strictEqual(current.data.result.attempt, 1);
+    assert.strictEqual(current.data.result.pending, true);
+    assert.strictEqual(current.data.worksheet.answers['M01-f1-ex1-a'], '17');
+    assert.strictEqual(current.data.worksheet.answers['M01-f1-ex1-b'], '1');
+
+    for (const ref of ['M01-f1-ex1-b', 'M01-f1-ex1-c', 'M01-f1-ex1-d']) {
       await save(student.id, session.id, ref, M01_F1[ref]);
     }
     const second = await submit(student.id, session.id);
+    assert.strictEqual(second.data.step, 'result');
     assert.strictEqual(second.data.result.attempt, 2);
     assert.strictEqual(second.data.result.score, 100);
-    assert.strictEqual(second.data.result.passed, true);
+    assert.strictEqual(second.data.result.improved, 4);
+    assert.strictEqual(second.data.result.pending, false);
     const carried = await Answer.where({
       question_ref: 'M01-f1-ex2-a',
       graded_by: 'carried_over',
@@ -505,12 +508,7 @@ describe('api/study-sessions, la correction', function () {
     await fillWorksheet(student.id, session, wrong);
     await submit(student.id, session.id);
     for (let i = 0; i < 2; i++) {
-      const again = await agent.post(`/api/study-sessions/${session.id}/retry`, {
-        session: { userId: student.id },
-      });
-      for (const ref of again.data.worksheet.redo) {
-        await save(student.id, session.id, ref, '0');
-      }
+      await save(student.id, session.id, 'M01-f1-ex1-a', '1');
       await submit(student.id, session.id);
     }
 
@@ -519,9 +517,8 @@ describe('api/study-sessions, la correction', function () {
     });
     assert.strictEqual(current.data.result.attempt, 3);
     assert.strictEqual(current.data.result.canRetry, false);
-    const fourth = await agent.post(`/api/study-sessions/${session.id}/retry`, {
-      session: { userId: student.id },
-    });
+    assert.deepStrictEqual(current.data.result.editable, []);
+    const fourth = await save(student.id, session.id, 'M01-f1-ex1-a', '17');
     assert.strictEqual(fourth.statusCode, 409);
     const key = await agent.post(`/api/study-sessions/${session.id}/answer-key`, {
       session: { userId: student.id },
@@ -639,10 +636,7 @@ describe('api/study-sessions, le corrigé et le bilan', function () {
     await fillWorksheet(student.id, session, wrong);
     await submit(student.id, session.id);
     for (let i = 0; i < 2; i++) {
-      const again = await post(student.id, session.id, 'retry');
-      for (const ref of again.data.worksheet.redo) {
-        await save(student.id, session.id, ref, '0');
-      }
+      await save(student.id, session.id, 'M01-f1-ex1-a', '1');
       await submit(student.id, session.id);
     }
     await post(student.id, session.id, 'answer-key');
@@ -703,22 +697,16 @@ describe('api/study-sessions, corriger une feuille réussie', function () {
     assert.strictEqual(res.data.result.improved, null);
   });
 
-  it('rouvre la question avec l’ancienne réponse et son indice, puis dit ce qui a changé', async () => {
+  it('se corrige sur place, puis dit ce qui a changé', async () => {
     const { student, session } = await passedWithOneWrong();
 
-    const again = await post(student.id, session.id, 'retry');
-
-    assert.strictEqual(again.statusCode, 200);
-    assert.strictEqual(again.data.worksheet.attempt, 2);
-    assert.deepStrictEqual(again.data.worksheet.redo, ['M01-f1-ex1-a']);
-    assert.deepStrictEqual(again.data.worksheet.previous, { 'M01-f1-ex1-a': '12' });
-    assert.ok(again.data.worksheet.hints['M01-f1-ex1-a']);
     await save(student.id, session.id, 'M01-f1-ex1-a', '17');
     const res = await submit(student.id, session.id);
+
+    assert.strictEqual(res.data.result.attempt, 2);
     assert.strictEqual(res.data.result.score, 100);
     assert.strictEqual(res.data.result.improved, 1);
     assert.strictEqual(res.data.result.canRetry, false);
-
     await post(student.id, session.id, 'answer-key');
     const done = await post(student.id, session.id, 'finish');
     assert.strictEqual(done.data.summary.star, 1);
@@ -727,8 +715,7 @@ describe('api/study-sessions, corriger une feuille réussie', function () {
 
   it('garde l’étoile d’un essai réussi, même si le suivant est moins bon', async () => {
     const { student, session } = await passedWithOneWrong();
-    await post(student.id, session.id, 'retry');
-    await save(student.id, session.id, 'M01-f1-ex1-a', '99');
+    await save(student.id, session.id, 'M01-f1-ex1-b', '99');
     const res = await submit(student.id, session.id);
 
     assert.strictEqual(res.data.result.passed, true);
@@ -739,23 +726,29 @@ describe('api/study-sessions, corriger une feuille réussie', function () {
     assert.strictEqual(done.data.summary.passed, true);
   });
 
-  it('ne propose rien de plus à une feuille juste partout', async () => {
+  it('ne laisse rien modifier sur une feuille juste partout', async () => {
     const { student, session } = await atWorksheet();
     await fillWorksheet(student.id, session, M01_F1);
-    await submit(student.id, session.id);
+    const first = await submit(student.id, session.id);
 
-    const res = await post(student.id, session.id, 'retry');
+    const res = await save(student.id, session.id, 'M01-f1-ex1-a', '18');
 
+    assert.deepStrictEqual(first.data.result.editable, []);
     assert.strictEqual(res.statusCode, 409);
   });
 
-  it('refuse un nouvel essai une fois le corrigé ouvert (409)', async () => {
+  it('abandonne les corrections pas validées en ouvrant le corrigé, puis refuse tout essai', async () => {
     const { student, session } = await passedWithOneWrong();
-    await post(student.id, session.id, 'answer-key');
+    await save(student.id, session.id, 'M01-f1-ex1-a', '17');
 
-    const res = await post(student.id, session.id, 'retry');
+    await post(student.id, session.id, 'answer-key');
+    const res = await save(student.id, session.id, 'M01-f1-ex1-a', '17');
+    const done = await post(student.id, session.id, 'finish');
 
     assert.strictEqual(res.statusCode, 409);
+    // le corrigé et le bilan suivent le dernier essai validé
+    assert.strictEqual(done.data.summary.attempts, 1);
+    assert.strictEqual(await Attempt.where({ study_session_id: session.id }).count(), 1);
   });
 });
 

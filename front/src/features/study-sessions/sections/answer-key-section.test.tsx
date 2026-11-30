@@ -32,9 +32,6 @@ const session: StudySession = {
     ],
     answers: { 'M01-f1-ex1-a': '32' },
     locked: [],
-    redo: [],
-    previous: {},
-    hints: {},
   },
   result: {
     score: 0,
@@ -45,6 +42,8 @@ const session: StudySession = {
     feedback: {},
     redoCount: 1,
     improved: null,
+    editable: [],
+    pending: false,
     canRetry: false,
     aiUngraded: 0,
   },

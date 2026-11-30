@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom';
 
 import { Paper } from '@/components/ui/paper';
 
-import type { Result, StudySession, Worksheet } from '../types';
+import type { AnswerValue, Result, StudySession, Worksheet } from '../types';
 import { useFieldSlots } from '../use-field-slots';
 import { AnswerField } from './answer-field';
 
@@ -16,6 +16,10 @@ type CorrectedSheetProps = {
   onShowLesson?: () => void;
   // sous une question à revoir : « Je pense que ma réponse est juste »
   questionAction?: (ref: string) => ReactNode;
+  // sur le résultat, tant qu'il reste un essai : ce qui se corrige sur place
+  editable?: ReadonlySet<string>;
+  answers?: Record<string, AnswerValue | null>;
+  onChange?: (ref: string, value: AnswerValue) => void;
 };
 
 // La feuille corrigée : les réponses de l'élève, justes ou à revoir, jamais la bonne réponse
@@ -25,6 +29,9 @@ export function CorrectedSheet({
   result,
   onShowLesson,
   questionAction,
+  editable,
+  answers = worksheet.answers,
+  onChange,
 }: CorrectedSheetProps) {
   const contentRef = useRef<HTMLDivElement>(null);
   const slots = useFieldSlots(contentRef, worksheet.html);
@@ -66,12 +73,12 @@ export function CorrectedSheet({
           <>
             <AnswerField
               question={question}
-              value={worksheet.answers[slot.ref]}
+              value={answers[slot.ref]}
               option={slot.option}
               optionLabel={slot.optionLabel}
-              readOnly
+              readOnly={!editable?.has(slot.ref)}
               state={state}
-              onChange={() => {}}
+              onChange={(value) => onChange?.(slot.ref, value)}
             />
             {slot.last && mark === true && (
               <span className="mark ok">

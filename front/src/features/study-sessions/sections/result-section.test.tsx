@@ -1,8 +1,9 @@
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 
+import { problem } from '@/test/handlers';
 import { server } from '@/test/msw-server';
 import { renderWithProviders } from '@/test/render';
 
@@ -22,9 +23,6 @@ const worksheet: Worksheet = {
   ],
   answers: { 'M01-f1-ex1-a': '17', 'M01-f1-ex1-b': '24', 'M01-f1-ex1-c': '30 − 4 = 26' },
   locked: [],
-  redo: [],
-  previous: {},
-  hints: {},
 };
 
 const aResult = (overrides: Partial<Result> = {}): Result => ({
@@ -36,6 +34,8 @@ const aResult = (overrides: Partial<Result> = {}): Result => ({
   feedback: {},
   redoCount: 1,
   improved: null,
+  editable: ['M01-f1-ex1-b', 'M01-f1-ex1-c'],
+  pending: false,
   canRetry: true,
   aiUngraded: 0,
   ...overrides,
@@ -65,28 +65,35 @@ const renderResult = (result = aResult(), back?: { to: string; label: string }) 
   );
 
 describe('ResultSection', () => {
-  it('une feuille réussie avec des questions à revoir propose de les corriger, sans y obliger', async () => {
-    let retried = false;
-    server.use(
-      http.post('/api/study-sessions/7/retry', () => {
-        retried = true;
-        return HttpResponse.json({});
-      }),
-    );
-    renderResult(aResult({ score: 85, passed: true, canRetry: true, redoCount: 2 }));
+  it('une feuille réussie se corrige si on veut : le corrigé reste l’action principale', async () => {
+    renderResult(aResult({ score: 85, passed: true }));
 
-    expect(screen.getByRole('button', { name: 'Voir le corrigé' })).toBeInTheDocument();
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Corriger les 2 questions à revoir' }),
+    expect(screen.getByRole('button', { name: 'Voir le corrigé' })).toHaveClass('bg-action');
+    expect(
+      screen.getByText('Tu peux encore corriger les questions en orange.'),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Valider mes corrections' }),
+    ).not.toBeInTheDocument();
+
+    await userEvent.type(
+      screen.getByRole('textbox', { name: 'b) (5 + 3) × 4 =, à revoir, modifiable' }),
+      '0',
     );
 
-    expect(retried).toBe(true);
+    expect(screen.getByRole('button', { name: 'Valider mes corrections' })).toHaveClass(
+      'bg-action',
+    );
+    expect(screen.getByRole('button', { name: 'Voir le corrigé' })).not.toHaveClass('bg-action');
   });
 
   it('une feuille réussie partout ne propose que le corrigé', () => {
-    renderResult(aResult({ score: 100, passed: true, canRetry: false, redoCount: 0 }));
+    renderResult(
+      aResult({ score: 100, passed: true, canRetry: false, redoCount: 0, editable: [] }),
+    );
 
-    expect(screen.queryByRole('button', { name: /^Corriger/ })).not.toBeInTheDocument();
+    expect(screen.queryByText(/Tu peux encore corriger/)).not.toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'b) (5 + 3) × 4 =' })).toHaveAttribute('readonly');
   });
 
   it('dit ce qui a changé depuis l’essai d’avant', () => {
@@ -99,7 +106,7 @@ describe('ResultSection', () => {
     renderResult();
 
     const right = screen.getByRole('textbox', { name: 'a) 5 + 3 × 4 =' });
-    const wrong = screen.getByRole('textbox', { name: 'b) (5 + 3) × 4 =' });
+    const wrong = screen.getByRole('textbox', { name: /^b\) \(5 \+ 3\) × 4 =/ });
     expect(right).toHaveAttribute('readonly');
     expect(right).toHaveAttribute('data-etat', 'ok');
     expect(wrong).toHaveAttribute('data-etat', 'redo');
@@ -126,21 +133,63 @@ describe('ResultSection', () => {
     expect(screen.getByRole('button', { name: 'Revoir le cours' })).toBeInTheDocument();
   });
 
-  it('montre la note, la jauge et propose de reprendre les questions à revoir', async () => {
-    let retried = false;
+  it('fait corriger sur place, enregistre la correction, puis la valide', async () => {
+    const calls: string[] = [];
     server.use(
-      http.post('/api/study-sessions/7/retry', () => {
-        retried = true;
+      http.put('/api/study-sessions/7/answers/:ref', async ({ params, request }) => {
+        calls.push(`answer ${String(params.ref)} ${JSON.stringify(await request.json())}`);
+        return new HttpResponse(null, { status: 204 });
+      }),
+      http.post('/api/study-sessions/7/submit', () => {
+        calls.push('submit');
         return HttpResponse.json({});
       }),
     );
     renderResult();
 
     expect(screen.getByText('50 %')).toBeInTheDocument();
-    expect(screen.getByText('Essai 1 sur 3.')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Reprendre la question' }));
+    expect(
+      screen.getByText('Corrige les questions en orange, puis valide.', { exact: false }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Essai 1 sur 3')).toBeInTheDocument();
+    // la juste reste verrouillée, la question à revoir garde sa réponse et se modifie
+    expect(screen.getByRole('textbox', { name: 'a) 5 + 3 × 4 =' })).toHaveAttribute('readonly');
+    const wrong = screen.getByRole('textbox', { name: 'b) (5 + 3) × 4 =, à revoir, modifiable' });
+    expect(wrong).toHaveValue('24');
+    expect(wrong).toHaveAttribute('data-modifiable');
+    await userEvent.clear(wrong);
+    await userEvent.type(wrong, '32');
+    await userEvent.click(screen.getByRole('button', { name: 'Valider mes corrections' }));
 
-    expect(retried).toBe(true);
+    await waitFor(() => expect(calls).toEqual(['answer M01-f1-ex1-b {"value":"32"}', 'submit']));
+  });
+
+  it('montre la validation tout de suite quand des corrections sont déjà commencées', () => {
+    renderResult(aResult({ pending: true }));
+
+    expect(screen.getByRole('button', { name: 'Valider mes corrections' })).toBeInTheDocument();
+  });
+
+  it('dit qu’une réponse vide empêche de valider', async () => {
+    server.use(
+      http.post('/api/study-sessions/7/submit', () =>
+        problem(400, '/problems/missing-answers', [
+          { path: 'M01-f1-ex1-b', code: 'missing', message: 'Une réponse manque ici.' },
+        ]),
+      ),
+    );
+    renderResult(aResult({ pending: true }));
+
+    await userEvent.click(screen.getByRole('button', { name: 'Valider mes corrections' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Une réponse est vide');
+  });
+
+  it('dit ce qui a changé et l’essai, après une correction validée', () => {
+    renderResult(aResult({ attempt: 2, improved: 0 }));
+
+    expect(screen.getByText('Pas de question de plus juste cette fois.')).toBeInTheDocument();
+    expect(screen.getByText('Essai 2 sur 3')).toBeInTheDocument();
   });
 
   it('mène à la fiche de cours, depuis l’indice comme depuis le lien', async () => {
@@ -170,7 +219,7 @@ describe('ResultSection', () => {
     renderResult(aResult(), { to: '/chapitre/M01/seance/corrige', label: 'Retour au corrigé' });
 
     expect(screen.getByRole('link', { name: 'Retour au corrigé' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Reprendre/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'b) (5 + 3) × 4 =' })).toHaveAttribute('readonly');
   });
 
   it('annonce l’étoile et le corrigé quand la feuille est réussie', async () => {
@@ -191,13 +240,13 @@ describe('ResultSection', () => {
   });
 
   it('renvoie au corrigé après le 3e essai, l’étoile attend', () => {
-    renderResult(aResult({ attempt: 3, canRetry: false }));
+    renderResult(aResult({ attempt: 3, canRetry: false, editable: [] }));
 
     expect(screen.getByText('Le corrigé va t’aider à comprendre')).toBeInTheDocument();
     expect(
       screen.getByText('Le chapitre reviendra bientôt : l’étoile t’attend.'),
     ).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Reprendre/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'b) (5 + 3) × 4 =' })).toHaveAttribute('readonly');
   });
 
   it('dit quand une rédaction n’a pas pu être corrigée par l’IA', () => {

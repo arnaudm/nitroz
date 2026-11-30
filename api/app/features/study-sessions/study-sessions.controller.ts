@@ -199,9 +199,9 @@ export const submit: ApiHandler<{ params: typeof dto.SessionId }> = async (
 };
 submit.params = dto.SessionId;
 
-// Une étape qui suit le résultat : reprendre les questions à revoir, ou le corrigé
+// Une étape qui suit le résultat : le corrigé, puis la fin de la séance
 const afterResult =
-  (move: typeof service.retry): ApiHandler<{ params: typeof dto.SessionId }> =>
+  (move: typeof service.openAnswerKey): ApiHandler<{ params: typeof dto.SessionId }> =>
   async (req, res: Response<dto.StudySession>) => {
     const student = await studentOf(req, res);
     if (!student) {
@@ -217,9 +217,6 @@ const afterResult =
     }
     await respond(res, result.session);
   };
-
-export const retry = afterResult(service.retry);
-retry.params = dto.SessionId;
 
 // Le corrigé n'est ouvert qu'après la réussite ou le 3e essai : avant, 409
 export const openAnswerKey = afterResult(service.openAnswerKey);

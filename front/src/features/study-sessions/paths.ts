@@ -46,9 +46,7 @@ export const currentPath = (session: StudySession) =>
   sessionPath(session.chapter.code, currentView(session));
 
 // La fiche de cours se relit dans toute séance dès qu'il y a des questions à revoir
-const hasReview = (session: StudySession) =>
-  (session.step === 'worksheet' && (session.worksheet?.attempt ?? 1) > 1) ||
-  (session.result?.redoCount ?? 0) > 0;
+const hasReview = (session: StudySession) => (session.result?.redoCount ?? 0) > 0;
 
 // Ce que l'élève peut ouvrir pendant la séance, en plus de l'étape en cours ; jamais
 // la feuille d'un essai déjà validé, ni le corrigé avant l'heure

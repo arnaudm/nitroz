@@ -269,7 +269,7 @@ export function SessionPage() {
         replace: true,
         state: { stopped: true },
       });
-    } else if (previous.position !== position) {
+    } else if (previous.position !== position && currentPath(session) !== pathname) {
       const leaving = viewRef.current;
       navigate(currentPath(session), { replace: !(leaving && canView(session, leaving)) });
     }
@@ -332,6 +332,8 @@ export function SessionPage() {
         <AnswerKeySection session={session} />
       ) : view === 'resultat' && session.worksheet && session.result ? (
         <ResultSection
+          // un nouvel essai validé repart des réponses notées
+          key={`${session.result.attempt}-${session.step}`}
           session={session}
           worksheet={session.worksheet}
           result={session.result}

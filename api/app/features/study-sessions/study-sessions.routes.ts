@@ -11,7 +11,6 @@ router.get('/last-finished', requireAuth, controller.lastFinished);
 router.post('/:id/lesson-read', requireAuth, controller.markLessonRead);
 router.put('/:id/answers/:ref', requireAuth, controller.saveAnswer);
 router.post('/:id/submit', requireAuth, controller.submit);
-router.post('/:id/retry', requireAuth, controller.retry);
 router.post('/:id/answer-key', requireAuth, controller.openAnswerKey);
 router.get('/:id/answer-key', requireAuth, controller.answerKey);
 router.post('/:id/finish', requireAuth, controller.finish);

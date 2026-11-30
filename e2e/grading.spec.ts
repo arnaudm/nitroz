@@ -54,7 +54,9 @@ const fill = async (session: SessionPage, wrong: number[] = []) => {
 };
 
 test.describe('correction', () => {
-  test('corrige, fait reprendre les questions à revoir, puis mène au corrigé', async ({ page }) => {
+  test('corrige, fait corriger sur place les questions à revoir, puis mène au corrigé', async ({
+    page,
+  }) => {
     const session = await toWorksheet(page);
     await fill(session, [0, 1, 2, 3]);
     await session.submit.click();
@@ -67,26 +69,27 @@ test.describe('correction', () => {
     await expect(page.getByText(/n’ont pas pu être corrigées cette fois/)).toBeVisible();
     await expect(page.getByText('999').first()).toBeHidden();
 
+    // les questions à revoir se corrigent sur le résultat, sans changer de page
     await expect(page).toHaveURL(/\/seance\/resultat$/);
-    await page.getByRole('button', { name: 'Reprendre les 4 questions' }).click();
-
-    await expect(session.currentStep).toContainText('Feuille');
-    await expect(page).toHaveURL(/\/seance\/feuille-1$/);
-    // la feuille validée n'est plus dans l'historique : Retour mène à la fiche
-    await page.goBack();
-    await expect(page).toHaveURL(/\/seance\/cours$/);
-    await page.getByRole('link', { name: 'Retour à ma feuille' }).click();
-    await expect(page.getByText('Reprends les 4 questions à revoir')).toBeVisible();
+    await expect(page.getByText('Essai 1 sur 3')).toBeVisible();
     const boxes = session.lesson.getByRole('textbox');
-    // les justes sont gardées et verrouillées, les autres sont à refaire
     await expect(boxes.nth(5)).toHaveValue('26');
     await expect(boxes.nth(5)).toHaveAttribute('readonly');
-    await expect(boxes.nth(0)).toHaveValue('');
-    for (const i of [0, 1, 2, 3]) {
+    await expect(boxes.nth(0)).toHaveValue('999');
+    await expect(page.getByRole('button', { name: 'Valider mes corrections' })).toBeHidden();
+    await boxes.nth(0).fill(M01_F1[0]!);
+    // une correction en cours survit à un rechargement
+    await expect(page.getByRole('button', { name: 'Valider mes corrections' })).toBeVisible();
+    await page.waitForResponse((r) => r.url().includes('/answers/') && r.ok());
+    await page.reload();
+    await expect(boxes.nth(0)).toHaveValue(M01_F1[0]!);
+    for (const i of [1, 2, 3]) {
       await boxes.nth(i).fill(M01_F1[i]!);
     }
-    await session.submit.click();
+    await page.getByRole('button', { name: 'Valider mes corrections' }).click();
 
+    await expect(page).toHaveURL(/\/seance\/resultat$/);
+    await expect(page.getByText('4 questions de plus sont justes.')).toBeVisible();
     await expect(page.getByText('Feuille réussie !')).toBeVisible();
     await expect(page.getByText('100 %')).toBeVisible();
     await page.getByRole('button', { name: 'Voir le corrigé' }).click();
@@ -119,16 +122,15 @@ test.describe('correction', () => {
     await session.submit.click();
 
     await expect(page.getByText('Feuille réussie !')).toBeVisible();
-    await page.getByRole('button', { name: 'Corriger la question à revoir' }).click();
-
-    await expect(page).toHaveURL(/\/seance\/feuille-1$/);
-    await expect(page.getByText('Ta réponse d’avant : 999')).toBeVisible();
+    await expect(page.getByText('Tu peux encore corriger les questions en orange.')).toBeVisible();
+    const wrong = session.lesson.getByRole('textbox', { name: /à revoir, modifiable$/ });
+    await expect(wrong).toHaveValue('999');
+    await wrong.fill(M01_F1[0]!);
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
       .analyze();
     expect(results.violations).toEqual([]);
-    await session.lesson.getByRole('textbox').nth(0).fill(M01_F1[0]!);
-    await session.submit.click();
+    await page.getByRole('button', { name: 'Valider mes corrections' }).click();
 
     await expect(page.getByText('Une question de plus est juste.')).toBeVisible();
     await expect(page.getByText('100 %')).toBeVisible();
