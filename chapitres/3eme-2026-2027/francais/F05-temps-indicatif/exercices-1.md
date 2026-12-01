@@ -7,7 +7,7 @@ duree: 15 min
 
 Conjugue le verbe à la personne et au temps donnés. Écris seulement le verbe conjugué, sans le pronom.
 
-*Exemple :* chanter · *il* · passé simple → *chanta*
+*Exemple :* chanter · *il* · passé simple → *chanta* ; chanter · *il* · futur antérieur → *aura chanté*
 
 ::::colonnes
 a) être · *il* · imparfait : [...=était|il était]
@@ -29,11 +29,17 @@ g) finir · *nous* · imparfait : [...=finissions|nous finissions]
 h) voir · *tu* · futur : [...=verras|tu verras]
 ::::
 
+::::colonnes
+i) venir · *elle* · futur antérieur : [...=sera venue|elle sera venue]
+
+[colonne]
+
+j) prendre · *ils* · passé antérieur : [...=eurent pris|ils eurent pris]
+::::
+
 ## Exercice 2 : Reconnaître le temps
 
-Écris le temps du verbe en gras : *présent, imparfait, passé simple, futur, passé composé* ou *plus-que-parfait*.
-
-*Exemple :* Ils **chantaient** fort. → imparfait
+Écris le temps du verbe en gras. *Exemple :* Ils **chantaient** fort. → imparfait
 
 ::::colonnes
 a) Il **avait plu** toute la nuit. [...=plus-que-parfait|plus que parfait]
@@ -51,11 +57,17 @@ e) Autrefois, on **lavait** le linge à la main. [...=imparfait]
 f) Je **lis** une bande dessinée. [...=présent]
 ::::
 
+::::colonnes
+g) J'**aurai fini** avant ton retour. [...=futur antérieur]
+
+[colonne]
+
+h) Dès qu'elle **eut dîné**, elle partit. [...=passé antérieur]
+::::
+
 ## Exercice 3 : Le décor et l'action ⭐
 
-> Chaque matin, Inès prenait le bus de 7 h 30. Ce jour-là, le ciel était gris et il faisait froid. Soudain, le bus freina : un renard traversa la route.
->
-> *(Texte écrit pour l'exercice.)*
+> Chaque matin, Inès prenait le bus de 7 h 30. Ce jour-là, le ciel était gris et il faisait froid. Soudain, le bus freina : un renard traversa la route. *(Texte écrit pour l'exercice.)*
 
 1\. Coche la valeur de chaque verbe.
 

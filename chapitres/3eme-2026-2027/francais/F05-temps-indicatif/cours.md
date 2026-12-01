@@ -2,16 +2,18 @@
 titre: Les temps de l'indicatif et leurs valeurs
 ---
 
-## 1. Former les six temps
+## 1. Former les huit temps
 
 | Temps | Formation | Exemple |
 |---|---|---|
 | **Présent** | -e, -es, -e (1er groupe) ; -s, -s, -t (les autres) | il chante, il finit |
 | **Imparfait** | radical de *nous* + -ais, -ais, -ait, -ions, -iez, -aient | nous finiss-ons → il finissait |
-| **Passé simple** | -ai, -as, -a, -âmes, -âtes, -èrent (1er groupe) ; sinon -is, -us | il chanta, il finit, il voulut |
+| **Passé simple** | -ai, -as, -a, -âmes, -âtes, -èrent (1er groupe) ; -is, -us | il chanta, il finit, il voulut |
 | **Futur** | infinitif + -ai, -as, -a, -ons, -ez, -ont | il chantera, il finira |
-| **Passé composé** | *avoir* ou *être* au **présent** + participe passé | il a chanté, elle est partie |
-| **Plus-que-parfait** | *avoir* ou *être* à l'**imparfait** + participe passé | il avait chanté, elle était partie |
+| **Passé composé** | *avoir*/*être* au **présent** + participe passé | il a chanté, elle est partie |
+| **Plus-que-parfait** | *avoir*/*être* à l'**imparfait** + participe passé | il avait chanté, elle était partie |
+| **Futur antérieur** | *avoir*/*être* au **futur** + participe passé | il aura chanté, elle sera partie |
+| **Passé antérieur** | *avoir*/*être* au **passé simple** + participe passé | il eut chanté, elle fut partie |
 
 | Verbe | Imparfait | Passé simple | Futur | Verbe | Imparfait | Passé simple | Futur |
 |---|---|---|---|---|---|---|---|
@@ -36,22 +38,6 @@ titre: Les temps de l'indicatif et leurs valeurs
 Maintenant, toujours, ou une histoire passée racontée au présent.
 :::
 
-[colonne]
-
-::: definition Les temps du récit
-- **Imparfait** : le **décor** (description) et l'**habitude**. *Le ciel était gris. Chaque soir, il lisait.*
-- **Passé simple** : les actions de **premier plan**, brèves, qui font avancer l'histoire. *Soudain, la porte s'ouvrit.*
-- **Plus-que-parfait** : une action **avant** une autre action passée. *Il avait fini quand elle arriva.*
-:::
-
-::: explication
-Un récit, c'est comme une pièce de théâtre. L'imparfait, c'est le décor et ce qui se répète en fond. Le passé simple, ce sont les acteurs qui bougent : chaque verbe fait avancer l'histoire.
-
-[plus simple]
-Imparfait : le décor. Passé simple : l'action.
-:::
-::::
-
 ::: piege -ai ou -ais ?
 Avec *je*, le passé simple finit par **-ai** (*je chantai*), l'imparfait par **-ais** (*je chantais*). Remplace *je* par *nous* : *nous chantâmes* → **-ai** ; *nous chantions* → **-ais**.
 :::
@@ -63,9 +49,37 @@ Avec *je*, le passé simple finit par **-ai** (*je chantai*), l'imparfait par **
 Je mets *nous* à la place de *je* : j'entends la bonne terminaison.
 :::
 
+[colonne]
+
+::: definition Les temps du récit
+- **Imparfait** : **décor** (description) et **habitude**. *Le ciel était gris. Chaque soir, il lisait.*
+- **Passé simple** : les actions de **premier plan**, brèves, qui font avancer l'histoire. *Soudain, la porte s'ouvrit.*
+:::
+
+::: explication
+Un récit, c'est comme une pièce de théâtre. L'imparfait, c'est le décor et ce qui se répète en fond. Le passé simple, ce sont les acteurs qui bougent : chaque verbe fait avancer l'histoire.
+
+[plus simple]
+Imparfait : le décor. Passé simple : l'action.
+:::
+
+::: definition Une action finie avant une autre
+- **Plus-que-parfait** : avant une action passée. *Il avait fini quand elle arriva.*
+- **Passé antérieur** : juste avant un passé simple. *Dès qu'il eut fini, il sortit.*
+- **Futur antérieur** : avant une autre action future. *Quand tu auras fini, tu sortiras.*
+:::
+
+::: explication
+Ces trois temps disent : « ça, c'est déjà fini quand l'autre chose arrive ». Ce soir, quand tu auras mis la table, on mangera : la table d'abord, le repas ensuite. Raconté au passé : quand tu avais mis la table, on mangeait. Dans un conte, au passé simple : dès qu'il eut mis la table, on mangea.
+
+[plus simple]
+Auxiliaire + participe passé : l'action est déjà finie avant l'autre.
+:::
+::::
+
 ::: retenir
-- Temps simples : présent, imparfait, passé simple, futur ; temps composés : auxiliaire + participe passé
+- Temps simples : présent, imparfait, passé simple, futur. Composés : auxiliaire + participe passé
 - Présent : d'énonciation, de vérité générale, de narration
 - Imparfait = décor et habitude ; passé simple = actions de premier plan
-- Plus-que-parfait = une action antérieure à une autre action passée
+- Plus-que-parfait, passé antérieur, futur antérieur = une action finie avant une autre
 :::

@@ -13,6 +13,8 @@ titre: Les temps de l'indicatif et leurs valeurs
 - f) *ils* **prirent** (passé simple en -i)
 - g) *nous* **finissions** (radical *finiss-* + -ions)
 - h) *tu* **verras** (futur irrégulier : *verr-*, avec deux r)
+- i) *elle* **sera venue** (futur antérieur : *être* au futur + participe passé ; *venir* se conjugue avec *être*, donc *venue* s'accorde avec *elle*)
+- j) *ils* **eurent pris** (passé antérieur : *avoir* au passé simple + participe passé ; avec *avoir*, pas d'accord avec le sujet)
 
 ## Exercice 2 : Reconnaître le temps
 - a) **plus-que-parfait** : *avait* (auxiliaire à l'imparfait) + *plu*
@@ -21,6 +23,8 @@ titre: Les temps de l'indicatif et leurs valeurs
 - d) **passé composé** : *a* (auxiliaire au présent) + *fini*
 - e) **imparfait** : terminaison -ait
 - f) **présent** : *je lis*
+- g) **futur antérieur** : *aurai* (auxiliaire au futur) + *fini* ; l'action sera finie avant une autre action future (*ton retour*)
+- h) **passé antérieur** : *eut* (auxiliaire au passé simple) + *dîné* ; elle a dîné juste avant de partir (*partit*, au passé simple)
 
 ## Exercice 3 : Le décor et l'action
 1. a) *prenait* : **habitude** (*chaque matin*) · b) *était* : **description** (le décor) · c) *freina* : **action de premier plan** · d) *traversa* : **action de premier plan**
@@ -35,6 +39,8 @@ Le passé simple est rare à l'oral : votre enfant l'entend peu. Le tableau des 
 - Écrire *il allat* ou *il chantat* : au 1er groupe, le passé simple finit par **-a** à la 3e personne.
 - Oublier un r au futur : *il verra*, *il pourra* (deux r).
 - Confondre passé composé (*a fini* : auxiliaire au présent) et plus-que-parfait (*avait fini* : à l'imparfait).
+- Mettre l'auxiliaire au mauvais temps : *aura fini* (futur) est un futur antérieur, *eut fini* (passé simple) un passé antérieur.
+- Écrire *il eût* (avec accent) pour le passé antérieur : à l'indicatif, c'est *il eut*, sans accent.
 :::
 
 # Feuille 2
@@ -51,11 +57,14 @@ Le passé simple est rare à l'oral : votre enfant l'entend peu. Le tableau des 
 - c) **narration** : le récit est au passé (*je rentrais*), mais *sort* raconte l'action au présent pour la rendre vivante.
 - d) **vérité générale** : une connaissance vraie en tout temps.
 
-## Exercice 3 : Le plus-que-parfait
+## Exercice 3 : Les temps composés
 - a) **était parti** (*partir* se conjugue avec *être* ; *le train*, masculin singulier)
 - b) **avait fini**
 - c) **avaient oublié** (avec *avoir*, pas d'accord avec le sujet)
 - d) **étaient rentrées** (avec *être*, accord avec *les filles* : féminin pluriel)
+- e) **auras lu** : futur antérieur. Tu finis le livre avant de me le prêter, et *prêteras* est au futur. *Avais lu* irait avec un verbe au passé, *eus lu* avec un passé simple.
+- f) **eut fini** : passé antérieur, juste avant *sortit* (passé simple). *Eût fini*, avec un accent, n'est pas l'indicatif ; *aura fini* est un futur, qui ne va pas avec *sortit*.
+- g) **fut arrivée** : passé antérieur, avant *commença* (passé simple). *Arriver* se conjugue avec *être* (pas *eut arrivé*), et *arrivée* s'accorde avec *elle*.
 
 ## Exercice 4 : Réécriture
 1. **Nous prîmes la lampe et nous sortîmes sans bruit.** Au passé simple, *nous* prend **-âmes**, **-îmes** ou **-ûmes**, avec un accent circonflexe.
@@ -64,5 +73,7 @@ Le passé simple est rare à l'oral : votre enfant l'entend peu. Le tableau des 
 ::: piege Erreurs fréquentes à surveiller
 - Écrire *je tombais* pour une action soudaine : remplace par *nous* pour entendre le temps.
 - Oublier l'accent circonflexe de *nous prîmes*, *nous sortîmes*.
-- Oublier l'accord du participe avec *être* : *elles étaient rentrées*.
+- Oublier l'accord du participe avec *être* : *elles étaient rentrées*, *elle fut arrivée*.
+- Confondre *il eut fini* (passé antérieur, sans accent) et *il eût fini* (avec accent, ce n'est pas l'indicatif).
+- Mettre l'auxiliaire au mauvais temps, ou écrire un passé composé (*dès que tu as lu*) là où il faut un futur antérieur (*dès que tu auras lu*).
 :::
