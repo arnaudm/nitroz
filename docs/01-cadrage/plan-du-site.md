@@ -56,7 +56,7 @@ Public                        connecté : /, /inscription, /connexion mènent à
 │   ├── /rappel               Encadrés « À retenir » (refaire, révision)
 │   ├── /feuille-1, /feuille-2  Feuille à l'écran, saisie des réponses, « Valider ma feuille »
 │   ├── /resultat             Note en %, questions à revoir corrigées sur place (3 essais au plus, US-41)
-│   ├── /corrige              Corrigé complet, après réussite ou après le 3e essai
+│   ├── /corrige              La feuille corrigée, après réussite ou après le 3e essai (US-48)
 │   └── /bilan                L'étoile, la semaine, la récompense des parents si elle est atteinte
 ├── /reglages                 Prénom, avatar, jours de séance
 └── /reglages/famille         Inviter un adulte et choisir son niveau d'accès, voir les invitations
@@ -101,7 +101,7 @@ Administration                réservée aux adresses de ADMIN_EMAILS ; « Page 
 | Séance, cours | La fiche de cours sur papier clair. Sur chaque encadré, un bouton « Explique-moi comme si j'avais 5 ans » : l'explication, écrite à l'avance dans la fiche, s'ouvre sous l'encadré (« Dit autrement », puis « Encore plus simple »), avec « J'ai compris » ou « Toujours pas compris », qui prévient le parent | J'ai lu, à la feuille |
 | Séance, feuille | La feuille avec les champs de réponse, le compteur « 7 réponses sur 9 ». En maths, les champs qui attendent une expression s'ouvrent avec un clavier de maths à l'écran (x², √, fractions), et une zone de calcul a une ligne par étape : essai sur M05 | Valider ma feuille (actif quand tout est rempli) |
 | Séance, résultat | La feuille avec « juste » ou « à revoir » sur chaque question et un indice (et « Je pense que ma réponse est juste », qui signale la question), la note en %, la jauge avec le seuil de 80 %, l'essai en cours sur 3. Tant qu'il reste un essai, les questions à revoir se corrigent sur place (US-41) | Valider mes corrections, ou Voir le corrigé |
-| Séance, corrigé | Le corrigé complet de la feuille | Terminer la séance |
+| Séance, corrigé | Avec US-48 : la feuille corrigée, avec la mise en page de la saisie. Chaque champ montre la réponse de l'élève, juste ou à revoir, et la réponse attendue (« Réponse : 8 ») ; le corrigé de chaque exercice suit l'exercice ; « Erreurs fréquentes à surveiller » en fin de feuille | Terminer la séance |
 | Séance, bilan | L'étoile qui s'allume (« Feuille réussie : 2e étoile ») ou celle qui attend (« Séance terminée »), la récompense des parents si cette séance l'atteint, la semaine, la série, la prochaine étape du chapitre | Voir ma deuxième séance, ou Retour à l'accueil |
 | Mes chapitres | Les chapitres en cours, triés par prochaine séance : code, titre, étoiles, prochaine étape (« Feuille 2, dans 2 jours »). Dessous, « Terminés (N) », replié : les chapitres à 3 étoiles, par matière (US-43). Rien sur les chapitres pas encore commencés | Ouvrir un chapitre |
 | Chapitre | Les 3 étoiles et leurs dates, les essais, les PDF à imprimer | Travailler ce chapitre |
@@ -116,7 +116,7 @@ Administration                réservée aux adresses de ADMIN_EMAILS ; « Page 
 | Récompenses | Les récompenses à venir (libellé, dans combien de séances) et celles atteintes, à donner | Prévoir une récompense, Marquer comme donnée |
 | Élève | Le programme complet, matière par matière : chaque chapitre (pas commencé, en cours, 1 à 3 étoiles), chaque essai, les réponses données et la correction (règle ou IA) | aucune |
 | Invités | Les adultes qui suivent l'élève et leur niveau, les invitations en attente (suivi complet seulement) | Inviter, Changer le niveau |
-| Chapitre, côté adulte | Pour un chapitre commencé par l'élève : la fiche de cours à l'écran et en PDF, les feuilles vierges en PDF, le corrigé des feuilles qu'il a faites (« s'affichera quand Léo l'aura faite » sinon). Pour les deux niveaux | Imprimer |
+| Chapitre, côté adulte | Pour un chapitre commencé par l'élève : la fiche de cours à l'écran et en PDF, les feuilles vierges en PDF, le corrigé des feuilles qu'il a faites (« s'affichera quand Léo l'aura faite » sinon) : avec US-48, la feuille corrigée sans les réponses de l'élève, et « Pour le parent » en fin de feuille. Pour les deux niveaux | Imprimer |
 
 ## Le parcours d'une séance
 
