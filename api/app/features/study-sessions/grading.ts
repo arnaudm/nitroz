@@ -353,12 +353,75 @@ export const hintOf = (question: Question) => HINTS[question.kind];
 
 const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+// Sans casse, accents, ni $ de formule : « l’Empire Ottoman » vaut « l'empire ottoman »
+const plain = (s: string) =>
+  withoutAccent(s.normalize('NFC').toLowerCase())
+    .replace(/[’‘`´]/g, "'")
+    .replace(/œ/g, 'oe')
+    .replace(MINUS, '-')
+    .replace(/\$/g, '')
+    .replace(/[\s  ]+/g, ' ')
+    .trim();
+
+const containsTerm = (text: string, term: string) =>
+  new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegExp(term)}(?![\\p{L}\\p{N}])`, 'u').test(text);
+
+// Les mots de liaison mis en gras pour la méthode (« **donc** ») ne sont pas des réponses
+const LINK_WORDS = new Set(['et', 'ou', 'donc', 'car', 'or', 'mais', 'puis']);
+
+// Les termes en gras de la ligne « Attendu » d'une zone, sans ce qui suit « À revoir ».
+// Les blocs du corrigé suivent l'ordre des zones de l'exercice ; si leur nombre diffère,
+// tous les blocs de l'exercice comptent.
+export const expectedTerms = (answerKey: string, question: Question, questions: Question[]) => {
+  const prefix = /^.*-ex\d+-/.exec(question.ref)?.[0];
+  const zones = questions.filter(
+    (q) => prefix && q.ref.startsWith(prefix) && AI_GRADED.has(q.kind),
+  );
+  const blocks = [...answerKey.matchAll(/^[ \t]*Attendu\b[^:\n]*:(.*)$/gm)].map(
+    ([, line]) => line.split(/À revoir\s*:/)[0],
+  );
+  const own =
+    blocks.length === zones.length
+      ? [blocks[zones.findIndex((q) => q.ref === question.ref)] ?? '']
+      : blocks;
+  return own
+    .flatMap((line) => [...line.matchAll(/\*\*(.+?)\*\*/g)].map(([, term]) => plain(term)))
+    .map((term) => term.replace(/^[\s.,;:!?«»"'()]+|[\s.,;:!?«»"'()]+$/g, ''))
+    .filter((term) => term && !LINK_WORDS.has(term));
+};
+
+// Le retour de l'IA reprend-il un terme attendu de la zone ? Un terme que l'élève voit
+// déjà dans l'énoncé, ou qu'il a écrit lui-même, ne lui apprend rien : il ne compte pas.
+const revealsExpectedTerm = (
+  feedback: string,
+  exercise: { statement: string; answerKey: string },
+  question: Question,
+  questions: Question[],
+  value: AnswerValue | null | undefined,
+) => {
+  const text = plain(feedback);
+  const seen = plain(`${exercise.statement}\n${typeof value === 'string' ? value : ''}`);
+  return expectedTerms(exercise.answerKey, question, questions).some(
+    (term) => containsTerm(text, term) && !containsTerm(seen, term),
+  );
+};
+
+// « la phrase d) », « la case B » : désigner un item de l'énoncé dit lequel changer.
+// « la phrase a été » ou « une phrase à corriger » ne désignent rien.
+const NAMES_ITEM =
+  /\b(?:phrases?|affirmations?|propositions?|cases?)\s+[a-z](?:\)|(?=\s*(?:[.,;:!?]|$|et\b|ou\b)))/i;
+
 // Ce qui manque, montré à l'élève. Celui de la règle ne cite que sa propre ligne ;
-// celui de l'IA est caché s'il contient une réponse attendue de l'exercice.
+// celui de l'IA est caché s'il contient une réponse attendue de l'exercice, un terme
+// en gras de l'« Attendu » de la zone (exercise : l'énoncé et le corrigé), ou s'il
+// désigne une phrase ou une case par sa lettre.
 export const feedbackFor = (
   question: Question,
-  answer: { feedback: string | null; graded_by: string | null } | undefined,
+  answer:
+    | { feedback: string | null; graded_by: string | null; value?: AnswerValue | null }
+    | undefined,
   questions: Question[],
+  exercise: { statement: string; answerKey: string } | null = null,
 ) => {
   const feedback = answer?.feedback;
   const prefix = /^.*-ex\d+-/.exec(question.ref)?.[0];
@@ -379,5 +442,10 @@ export const feedbackFor = (
         text,
       ),
     );
-  return leaks ? null : feedback;
+  if (leaks || NAMES_ITEM.test(feedback)) {
+    return null;
+  }
+  return exercise && revealsExpectedTerm(feedback, exercise, question, questions, answer.value)
+    ? null
+    : feedback;
 };

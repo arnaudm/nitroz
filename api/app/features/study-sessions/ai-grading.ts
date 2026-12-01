@@ -26,7 +26,14 @@ Le corrigé est une solution modèle, pas la liste des étapes obligatoires : un
 Ne reproche jamais une étape absente, un calcul fait de tête, une fraction pas simplifiée ni un calcul arrêté avant le résultat : seule une étape fausse ou l'absence de toute étape rend la zone fausse.
 Exemples : pour 30 − 2 × (4 + 6) ÷ 5, « 30 - 2 * 2 » est juste (2 × 10 ÷ 5 = 2 × 2) ; « 28 * 10 / 5 » est faux (30 − 2 calculé avant la multiplication). Pour 1/2 + 3/4 × 2/3, « 1/2 + 1/2 = 1 » est juste (3/4 × 2/3 = 1/2 fait de tête) ; « 5/4 × 2/3 » est faux (l'addition faite avant la multiplication).
 
-Réponds uniquement en JSON : {"juste": true ou false, "manque": "ce qui est faux ou ce qui manque, en une phrase adressée à l'élève en le tutoyant, sans donner le résultat ; vide si c'est juste"}.`;
+La piste : si la réponse est à revoir, une phrase qui aide l'élève à chercher lui-même, sans corriger à sa place.
+- Elle ne cite aucun élément attendu que l'élève n'a pas écrit (mot, nom, date, résultat), même s'il apparaît ailleurs dans l'énoncé ; elle ne dit pas ce qu'il faudrait écrire, ni lequel des choix proposés par l'énoncé est le bon.
+- Elle ne dit jamais quelle affirmation de l'énoncé est vraie ou fausse, ni quelle case cocher ou changer, et ne désigne jamais une phrase ou une case de l'énoncé par sa lettre ou son numéro.
+- Elle dit où chercher : ce qui manque sans le nommer, ou la partie du cours à relire. Exemples : « Une des phrases fausses n'est pas encore corrigée. », « Relis la partie du cours sur le génocide des Arméniens. »
+- L'élève n'a pas encore vu le corrigé : nommer la bonne réponse, ou la phrase, la case ou le choix à changer, lui donnerait la réponse sans qu'il la cherche.
+- Elle tutoie l'élève et reste bienveillante : elle décrit ce qui manque, sans juger ; jamais « c'est faux », « erreur » ni « tu t'es trompé ».
+
+Réponds uniquement en JSON : {"juste": true ou false, "manque": "la piste ; vide si c'est juste"}.`;
 
 export interface AiGrade {
   correct: boolean;

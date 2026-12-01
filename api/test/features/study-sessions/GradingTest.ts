@@ -1,6 +1,7 @@
 import assert from 'assert';
 
 import {
+  expectedTerms,
   feedbackFor,
   gradeAnswer,
   gradeCalc,
@@ -408,6 +409,119 @@ describe('study-sessions/grading', function () {
     it('vient de la règle : montré tel quel, même s’il cite la réponse de l’élève', () => {
       const line = 'La ligne « -3 + 8 = -11 » est fausse : vérifie-la.';
       assert.strictEqual(feedbackFor(calc, { feedback: line, graded_by: 'rule' }, questions), line);
+    });
+  });
+
+  describe('ce que l’IA dit d’une rédaction, montré à l’élève (H01, séance 1003)', function () {
+    const checks = ['a', 'b', 'c', 'd', 'e'].map((l): Question => ({
+      ref: `H01-f1-ex3-${l}`,
+      kind: 'check',
+      required: true,
+      label: `${l})`,
+    }));
+    const zone: Question = {
+      ref: 'H01-f1-ex3-f',
+      kind: 'writing',
+      required: true,
+      label: 'Corrige ici les phrases fausses :',
+    };
+    const questions = [...checks, zone];
+    const exercise = {
+      statement: [
+        '## Exercice 3 : Vrai ou faux ?',
+        '| a) La Première Guerre mondiale commence en 1916. | ☐ | ☑ |',
+        '| c) Dès la fin de 1914, les soldats vivent dans des tranchées. | ☑ | ☐ |',
+        '| d) Le génocide des Arméniens est commis par l’Allemagne. | ☐ | ☑ |',
+        'Corrige ici les phrases fausses :',
+        '[lignes 2]',
+      ].join('\n'),
+      answerKey: [
+        '## Exercice 3 : Vrai ou faux',
+        '- d) **Faux** : il est commis par l’**Empire ottoman** (allié de l’Allemagne).',
+        'Attendu : les deux phrases fausses réécrites justes, avec **1914** et l’**Empire ottoman**. À revoir : une autre date que **1918**.',
+      ].join('\n'),
+    };
+    const shown = (feedback: string, value = 'la guerre a commencé en 1914', ex = exercise) =>
+      feedbackFor(zone, { feedback, graded_by: 'ai', value }, questions, ex);
+
+    it('lit les termes en gras de l’« Attendu », sans ceux de « À revoir »', () => {
+      assert.deepStrictEqual(expectedTerms(exercise.answerKey, zone, questions), [
+        '1914',
+        'empire ottoman',
+      ]);
+    });
+
+    it('cache un retour qui donne un terme attendu que l’élève n’a pas écrit', () => {
+      assert.strictEqual(shown('Pense à l’Empire ottoman pour le génocide.'), null);
+      // sans casse ni accents
+      assert.strictEqual(shown('Pense a l’EMPIRE OTTOMAN.'), null);
+    });
+
+    it('montre un retour qui ne cite que ce que l’élève a écrit ou lu dans l’énoncé', () => {
+      // l'élève a écrit 1914 lui-même
+      assert.strictEqual(
+        shown(
+          'Ta phrase sur 1914 est bien corrigée ; il en manque une.',
+          'la guerre a commencé en 1914',
+          {
+            ...exercise,
+            statement: exercise.statement.replace('Dès la fin de 1914', 'Dès la fin de l’été'),
+          },
+        ),
+        'Ta phrase sur 1914 est bien corrigée ; il en manque une.',
+      );
+      // « Empire ottoman » écrit par l'élève : le retour ne lui apprend rien
+      assert.ok(
+        shown(
+          'Précise ta phrase sur l’Empire ottoman.',
+          'en 1914\nle génocide par l’empire ottoman',
+        ),
+      );
+      // 1914 figure dans l'énoncé (phrase c) : il ne suffit pas à cacher
+      assert.ok(shown('Relis la date de 1914.', 'la guerre a commencé en 1915'));
+      assert.ok(shown('Une des phrases fausses n’est pas encore corrigée.'));
+      assert.ok(shown('Relis la partie du cours sur le génocide des Arméniens.'));
+    });
+
+    it('cache un retour qui désigne une phrase ou une case par sa lettre', () => {
+      assert.strictEqual(shown('Il manque la correction de la phrase d).'), null);
+      assert.strictEqual(shown('Tu as corrigé la phrase a, il en manque une.'), null);
+      assert.ok(shown('La phrase a été bien réécrite, il en manque une.'));
+      assert.ok(shown('Il manque une phrase à corriger.'));
+    });
+
+    it('ne prend que l’« Attendu » de sa zone quand chaque zone a le sien', () => {
+      const first: Question = { ...zone, ref: 'H01-f2-ex1-a', label: '1. Nature du document ?' };
+      const second: Question = { ...zone, ref: 'H01-f2-ex1-b', label: '2. Décris deux éléments.' };
+      const answerKey = [
+        '1. Une photographie.',
+        '   Attendu : la nature (**photographie**), le lieu (la **Somme**).',
+        '2. Des soldats épuisés.',
+        '   Attendu : deux éléments, **donc** une difficulté (**fatigue**, **danger**).',
+      ].join('\n');
+      const ex = { statement: 'Soldats dans une tranchée.', answerKey };
+      assert.deepStrictEqual(expectedTerms(answerKey, second, [first, second]), [
+        'fatigue',
+        'danger',
+      ]);
+      const forSecond = (feedback: string) =>
+        feedbackFor(second, { feedback, graded_by: 'ai', value: 'x' }, [first, second], ex);
+      assert.strictEqual(forSecond('Pense à la fatigue des soldats.'), null);
+      assert.ok(forSecond('Ce document est une photographie : décris ce qu’elle montre.'));
+      // un « Attendu » qui manque : toute la partie de l'exercice compte
+      assert.deepStrictEqual(
+        expectedTerms(answerKey, second, [first, second, { ...zone, ref: 'H01-f2-ex1-c' }]),
+        ['photographie', 'somme', 'fatigue', 'danger'],
+      );
+    });
+
+    it('ne change rien sans l’exercice, ni pour un retour de la règle', () => {
+      const leak = 'Pense à l’Empire ottoman.';
+      assert.strictEqual(feedbackFor(zone, byAi(leak), questions), leak);
+      assert.strictEqual(
+        feedbackFor(zone, { feedback: leak, graded_by: 'rule' }, questions, exercise),
+        leak,
+      );
     });
   });
 

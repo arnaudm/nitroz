@@ -224,7 +224,16 @@ export const describe = async (session: StudySessionRow) => {
       feedback: Object.fromEntries(
         toRedo.flatMap((q) => {
           const answer = answers.find((a) => a.question_ref === q.ref);
-          const shownFeedback = feedbackFor(q, answer, form.questions);
+          const exercise =
+            answer?.graded_by === 'ai'
+              ? getExerciseForAi(
+                  session.track,
+                  session.chapter,
+                  session.worksheet,
+                  exerciseNumber(q.ref),
+                )
+              : null;
+          const shownFeedback = feedbackFor(q, answer, form.questions, exercise);
           return shownFeedback ? [[q.ref, shownFeedback]] : [];
         }),
       ),

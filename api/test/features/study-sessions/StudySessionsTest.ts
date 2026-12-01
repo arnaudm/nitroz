@@ -1063,6 +1063,35 @@ describe('api/study-sessions, les rédactions corrigées par l’IA', function (
     assert.doesNotMatch(prompts, /Léo|leo@example\.com/);
   });
 
+  it('ne montre pas une piste qui donne un terme attendu du corrigé (H01, séance 1003)', async () => {
+    let feedback = 'Pense à l’Empire ottoman pour le génocide.';
+    fakeAi((prompt) =>
+      prompt.includes('Corrige ici les phrases fausses')
+        ? JSON.stringify({ juste: false, manque: feedback })
+        : '{"juste": true, "manque": ""}',
+    );
+    const { student, session } = await atWorksheet('H01');
+    for (const q of session.worksheet.questions) {
+      const value = q.ref === 'H01-f1-ex3-f' ? 'la guerre a commencé en 1914' : 'x';
+      await save(student.id, session.id, q.ref, q.kind === 'check' ? [0] : value);
+    }
+
+    const res = await submit(student.id, session.id);
+
+    assert.strictEqual(res.data.result.marks['H01-f1-ex3-f'], false);
+    assert.strictEqual(res.data.result.feedback['H01-f1-ex3-f'], undefined);
+    assert.match(res.data.result.hints['H01-f1-ex3-f'], /À retenir/);
+    // gardée en base telle que l'IA l'a donnée
+    const row = await Answer.where({ question_ref: 'H01-f1-ex3-f' }).first();
+    assert.strictEqual(row?.feedback, feedback);
+
+    // une piste qui ne donne rien est montrée
+    feedback = 'Une des phrases fausses n’est pas encore corrigée.';
+    await save(student.id, session.id, 'H01-f1-ex3-f', 'la guerre a commencé en 1914.');
+    const second = await submit(student.id, session.id);
+    assert.strictEqual(second.data.result.feedback['H01-f1-ex3-f'], feedback);
+  });
+
   it('ne bloque pas la feuille quand l’IA ne répond pas : nouvelle tentative, puis hors note', async () => {
     let calls = 0;
     aiClient.complete = async () => {
