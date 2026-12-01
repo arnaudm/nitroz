@@ -226,6 +226,7 @@ côtés est normal, c'est l'intérêt du dépôt unique.
 ```sh
 pnpm pdf             # tous les chapitres
 pnpm pdf M02         # un seul chapitre
+PARCOURS=4eme-2026-2027 pnpm pdf M02   # un autre parcours (la 3ème par défaut)
 ```
 
 Nécessite Google Chrome (utilisé en mode headless pour l'impression).

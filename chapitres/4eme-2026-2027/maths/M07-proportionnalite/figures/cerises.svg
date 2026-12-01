@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 214 196">
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="30" y1="166" x2="30" y2="26"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="60" y1="166" x2="60" y2="26"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="90" y1="166" x2="90" y2="26"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="120" y1="166" x2="120" y2="26"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="150" y1="166" x2="150" y2="26"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="180" y1="166" x2="180" y2="26"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="30" y1="166" x2="180" y2="166"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="30" y1="152" x2="180" y2="152"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="30" y1="138" x2="180" y2="138"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="30" y1="124" x2="180" y2="124"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="30" y1="110" x2="180" y2="110"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="30" y1="96" x2="180" y2="96"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="30" y1="82" x2="180" y2="82"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="30" y1="68" x2="180" y2="68"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="30" y1="54" x2="180" y2="54"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="30" y1="40" x2="180" y2="40"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="30" y1="26" x2="180" y2="26"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="30" y1="166" x2="190" y2="166"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="30" y1="166" x2="30" y2="16"/>
+<polygon style="fill:#1d2433;stroke:none" points="195,166 188,162.5 188,169.5"/>
+<polygon style="fill:#1d2433;stroke:none" points="30,11 26.5,18 33.5,18"/>
+<polyline class="acc" points="30,166 180,26"/>
+<polyline class="acc" points="30,124 180,54"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="60" y="179" text-anchor="middle">1</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="90" y="179" text-anchor="middle">2</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="120" y="179" text-anchor="middle">3</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="150" y="179" text-anchor="middle">4</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="180" y="179" text-anchor="middle">5</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="25" y="142" text-anchor="end">4</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="25" y="114" text-anchor="end">8</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="25" y="86" text-anchor="end">12</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="25" y="58" text-anchor="end">16</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="25" y="30" text-anchor="end">20</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="26" y="179" text-anchor="end">0</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="196" y="193" text-anchor="end">masse (kg)</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="30" y="9" text-anchor="middle">prix (€)</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round;fill:#2459c9;font-size:12px" x="154.5" y="29.5">(d₁)</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round;fill:#2459c9;font-size:12px" x="168" y="72.9">(d₂)</text>
+</svg>

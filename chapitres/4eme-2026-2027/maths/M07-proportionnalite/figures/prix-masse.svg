@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 140">
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="30" y1="110" x2="30" y2="26"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="58" y1="110" x2="58" y2="26"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="86" y1="110" x2="86" y2="26"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="114" y1="110" x2="114" y2="26"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="142" y1="110" x2="142" y2="26"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="30" y1="110" x2="142" y2="110"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="30" y1="96" x2="142" y2="96"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="30" y1="82" x2="142" y2="82"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="30" y1="68" x2="142" y2="68"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="30" y1="54" x2="142" y2="54"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="30" y1="40" x2="142" y2="40"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="30" y1="26" x2="142" y2="26"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="30" y1="110" x2="152" y2="110"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="30" y1="110" x2="30" y2="16"/>
+<polygon style="fill:#1d2433;stroke:none" points="157,110 150,106.5 150,113.5"/>
+<polygon style="fill:#1d2433;stroke:none" points="30,11 26.5,18 33.5,18"/>
+<polyline class="acc" points="30,110 142,26"/>
+<circle style="fill:#c8322f" cx="58" cy="89" r="3"/>
+<circle style="fill:#c8322f" cx="86" cy="68" r="3"/>
+<circle style="fill:#c8322f" cx="114" cy="47" r="3"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="58" y="123" text-anchor="middle">1</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="86" y="123" text-anchor="middle">2</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="114" y="123" text-anchor="middle">3</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="142" y="123" text-anchor="middle">4</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="25" y="100" text-anchor="end">2</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="25" y="86" text-anchor="end">4</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="25" y="72" text-anchor="end">6</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="25" y="58" text-anchor="end">8</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="25" y="44" text-anchor="end">10</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="25" y="30" text-anchor="end">12</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="26" y="123" text-anchor="end">0</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="158" y="137" text-anchor="end">masse (kg)</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="30" y="9" text-anchor="middle">prix (€)</text>
+</svg>

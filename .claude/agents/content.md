@@ -135,7 +135,7 @@ l'écran, corrigé automatiquement ; le PDF n'est qu'une version imprimable.
 
 Pour chaque chapitre, depuis la racine :
 
-1. `pnpm pdf <CODE>` : aucun ⚠️, une page par fiche de cours et d'exercices.
+1. `pnpm pdf <CODE>` : aucun ⚠️ (pour un autre parcours que la 3ème : `PARCOURS=4eme-2026-2027 pnpm pdf <CODE>`, sinon c'est le chapitre de 3ème du même code qui est régénéré), une page par fiche de cours et d'exercices.
 2. **Regarder les feuilles** : `sips -s format png -Z 1400 <pdf> --out <dossier
    temporaire>/x.png`, puis lire l'image. Le test ne voit pas une fraction ou un
    champ coupé en fin de ligne.
