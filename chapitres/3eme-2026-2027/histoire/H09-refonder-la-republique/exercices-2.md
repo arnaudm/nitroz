@@ -29,7 +29,7 @@ duree: 20 min
 
 **Sujet** : Montrez qu'entre 1944 et 1947, la République est **refondée** et la démocratie **élargie**.
 
-Rédige 8 à 10 lignes : **la République rétablie** ; **le vote des femmes** ; **la démocratie sociale**.
+Rédige 6 à 8 lignes : **la République rétablie** ; **le vote des femmes** ; **la démocratie sociale**.
 
 **Début :** *En 1944, la France est libérée. Le GPRF, dirigé par…*\
 **Fin :** *En 1946, la Constitution de la IVe République…*

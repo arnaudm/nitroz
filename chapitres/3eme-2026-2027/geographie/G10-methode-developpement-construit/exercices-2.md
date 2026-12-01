@@ -31,6 +31,6 @@ c) La ville de l'exemple : [...=Bordeaux] · d) Le mot qui dit qu'on y arrive pl
 ☐ Les grandes villes ont beaucoup d'entreprises. ☐ Dans la Creuse, des néoruraux s'installent.\
 ☑ À Toulouse, le technopôle de l'aéronautique attire ingénieurs et entreprises.
 
-2\. Rédige un paragraphe de 5 à 6 lignes : une idée, un exemple localisé, au moins un mot proposé, une explication, un connecteur.
+2\. Rédige un paragraphe de 4 ou 5 lignes : une idée, un exemple localisé, au moins un mot proposé, une explication, un connecteur.
 
 [lignes 5]

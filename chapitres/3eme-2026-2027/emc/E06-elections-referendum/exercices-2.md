@@ -39,6 +39,6 @@ Numérote les étapes de 2 à 5. *Exemple :* étape 1 → montrer sa carte élec
 
 3\. Sur 100 inscrits, combien environ ne sont pas allés voter ? Arrondis à l'unité : [...=70]
 
-4\. **Réponse développée** (6 à 8 lignes) : « Ce résultat ne compte pas, presque personne n'a voté », dit un élève. Avec les documents et le cours, explique l'importance du vote et ce que montre une forte abstention.
+4\. **Réponse développée** (4 à 6 lignes) : « Ce résultat ne compte pas, presque personne n'a voté », dit un élève. Avec les documents et le cours, explique l'importance du vote et ce que montre une forte abstention.
 
 [lignes 6]

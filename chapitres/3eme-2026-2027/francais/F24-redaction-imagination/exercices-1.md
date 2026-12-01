@@ -38,6 +38,6 @@ b) Quelle phrase peut ouvrir la suite ?\
 
 ## Exercice 4 : Imagine la suite ⭐
 
-L'homme voit une lumière. Raconte la suite (4 à 6 lignes) à la 3e personne, à l'imparfait et au passé simple, avec un bruit ou une odeur.
+L'homme voit une lumière. Raconte la suite (4 ou 5 lignes) à la 3e personne, à l'imparfait et au passé simple, avec un bruit ou une odeur.
 
 [lignes 5]

@@ -36,6 +36,6 @@ Un fait se vérifie, une opinion est un avis. *Exemple :* « Le stade a 20 000 p
 
 3\. Avec cette méthode, combien d'élèves de 3ème seront interrogés ? [...=15]
 
-4\. **Réponse développée** (6 à 8 lignes) : avec les documents et tes connaissances, explique comment l'opinion s'exprime et se mesure en démocratie, et pourquoi rester prudent avec les sondages.
+4\. **Réponse développée** (4 à 6 lignes) : avec les documents et tes connaissances, explique comment l'opinion s'exprime et se mesure en démocratie, et pourquoi rester prudent avec les sondages.
 
 [lignes 6]

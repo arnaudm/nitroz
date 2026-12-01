@@ -26,7 +26,7 @@ Attendu :
 - l'imparfait pour le décor et le passé simple pour les actions, sans passage au présent ;
 - la cohérence avec le texte : la nuit noire, la plaine, la route, un homme seul qui s'approche d'une lumière ;
 - au moins un bruit ou une odeur ; d'autres détails des sens sont un plus ;
-- 4 à 6 lignes, avec un début, une action et une fin.
+- 4 ou 5 lignes, avec un début, une action et une fin.
 
 ::: piege Erreurs fréquentes à surveiller
 - Mettre l'imparfait partout, ou le passé simple partout : le décor et les actions n'ont pas le même temps.
@@ -63,7 +63,7 @@ Attendu :
 - un dialogue bien présenté : guillemets, tiret quand l'autre parle, verbes de parole ;
 - ce que Lina découvre : qui a pris la clé (Hugo) et ce qu'il y a au grenier ;
 - au moins deux détails des sens (odeur, bruit, toucher…) ;
-- la cohérence avec le texte : la maison de la grand-mère, Hugo, la clé du grenier ; 8 à 10 lignes.
+- la cohérence avec le texte : la maison de la grand-mère, Hugo, la clé du grenier ; 6 à 8 lignes.
 
 ::: piege Erreurs fréquentes à surveiller
 - Oublier une contrainte : relis le sujet à la fin et coche chaque point.

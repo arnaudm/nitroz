@@ -38,6 +38,6 @@ Coche la bonne réponse. *Exemple :* une personne qui aide une association sans 
 
 3\. Qui vote le règlement intérieur ? ☐ le CVC ☑ le conseil d'administration ☐ le conseil de classe
 
-4\. **Réponse développée** (6 à 8 lignes) : réponds au camarade. Avec les documents et le cours, explique comment les élèves participent à la vie du collège et pourquoi cela prépare à s'engager comme citoyen.
+4\. **Réponse développée** (4 à 6 lignes) : réponds au camarade. Avec les documents et le cours, explique comment les élèves participent à la vie du collège et pourquoi cela prépare à s'engager comme citoyen.
 
 [lignes 6]

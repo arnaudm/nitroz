@@ -31,6 +31,6 @@ Complète avec : *neutre, conscience, 1905, égaux, ordre public*. *Exemple :* L
 
 [lignes 1]
 
-4\. **Réponse développée** (6 à 8 lignes) : tu es à la place de Sarah. Explique à Lucas ce qu'est la laïcité et pourquoi elle permet de mieux vivre ensemble.
+4\. **Réponse développée** (4 à 6 lignes) : tu es à la place de Sarah. Explique à Lucas ce qu'est la laïcité et pourquoi elle permet de mieux vivre ensemble.
 
 [lignes 6]

@@ -31,6 +31,6 @@ Complète avec : *Conseil européen*, *Conseil de l'Union européenne*, *Conseil
 
 [lignes 1]
 
-4\. **Réponse développée** (6 à 8 lignes) : réponds aux élèves qui pensent que « l'Europe ne sert à rien ». Montre comment l'UE permet aux citoyens de participer et ce que la citoyenneté européenne leur apporte.
+4\. **Réponse développée** (4 à 6 lignes) : réponds aux élèves qui pensent que « l'Europe ne sert à rien ». Montre comment l'UE permet aux citoyens de participer et ce que la citoyenneté européenne leur apporte.
 
 [lignes 6]

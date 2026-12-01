@@ -30,6 +30,6 @@ Coche la bonne réponse. *Exemple :* Le Premier ministre est nommé par → **le
 
 [lignes 1]
 
-3\. **Réponse développée** (6 à 8 lignes) : en t'appuyant sur les documents et sur tes connaissances, explique pourquoi la QPC et la séparation des pouvoirs protègent les droits des citoyens.
+3\. **Réponse développée** (4 à 6 lignes) : en t'appuyant sur les documents et sur tes connaissances, explique pourquoi la QPC et la séparation des pouvoirs protègent les droits des citoyens.
 
 [lignes 6]

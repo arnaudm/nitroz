@@ -29,7 +29,7 @@ duree: 20 min
 
 **Sujet** : Montrez que, de 1947 à 1991, **deux blocs** s'affrontent **sans guerre directe**.
 
-Rédige 8 à 10 lignes, un paragraphe par thème : **deux blocs opposés** ; **les crises (Berlin, Cuba)** ; **la fin de la guerre froide**. Une date ou un exemple par paragraphe.
+Rédige 6 à 8 lignes, un paragraphe par thème : **deux blocs opposés** ; **les crises (Berlin, Cuba)** ; **la fin de la guerre froide**. Une date ou un exemple par paragraphe.
 
 **Début :** *Après 1945, deux superpuissances dominent le monde…*\
 **Fin :** *Ainsi, pendant plus de quarante ans…*

@@ -29,7 +29,7 @@ duree: 20 min
 
 **Sujet** : Montrez comment les colonies deviennent **indépendantes**, puis trouvent leur **place dans le monde**.
 
-Rédige 8 à 10 lignes : **l'Inde** ; **l'Algérie** ; **les nouveaux États**, avec une date par thème.
+Rédige 6 à 8 lignes : **l'Inde** ; **l'Algérie** ; **les nouveaux États**, avec une date par thème.
 
 **Début :** *Après 1945, les empires coloniaux…*\
 **Fin :** *Ainsi, en une vingtaine d'années…*

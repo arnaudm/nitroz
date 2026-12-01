@@ -27,6 +27,6 @@ duree: 20 min
 
 **Sujet :** *Montrez que les espaces productifs français évoluent avec la mondialisation.*
 
-Écris 8 à 10 lignes. Pense à : **un espace qui gagne** (avec un exemple) · **un espace en difficulté** (avec un exemple) · le vocabulaire *mondialisation, concurrence, ZIP, technopôle, reconversion*. *Exemple d'idée avec son exemple (autre sujet) :* « Les métropoles attirent : l'aire de Paris compte 13 millions d'habitants. »
+Écris 6 à 8 lignes. Pense à : **un espace qui gagne** (avec un exemple) · **un espace en difficulté** (avec un exemple) · le vocabulaire *mondialisation, concurrence, ZIP, technopôle, reconversion*. *Exemple d'idée avec son exemple (autre sujet) :* « Les métropoles attirent : l'aire de Paris compte 13 millions d'habitants. »
 
 [lignes 8]

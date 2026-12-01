@@ -25,7 +25,7 @@ duree: 20 min
 
 **Sujet** : Montrez qu'après 1989, le monde connaît de **nouveaux conflits**.
 
-Rédige 8 à 10 lignes : **la fin de la guerre froide** ; **guerres et génocides** ; **le terrorisme**, avec une date par thème.
+Rédige 6 à 8 lignes : **la fin de la guerre froide** ; **guerres et génocides** ; **le terrorisme**, avec une date par thème.
 
 **Début :** *En 1989, le mur de Berlin tombe…*\
 **Fin :** *Ainsi, le monde d'aujourd'hui…*

@@ -61,7 +61,7 @@ Exemple de réponse :
 
 *Tout d'abord, la lecture nous fait vivre dans la tête de personnages très différents de nous. Par exemple, dans* Les Misérables*, Victor Hugo raconte que Jean Valjean a volé un pain parce que les enfants de sa sœur avaient faim. Le lecteur ne le voit donc plus comme un simple voleur : il comprend sa misère. Ainsi, un roman nous apprend à regarder au-delà des apparences, et à juger les autres moins vite.*
 
-Attendu : un paragraphe de 5 à 6 lignes qui répond au sujet ; un argument général (la lecture fait comprendre les autres) ; un exemple précis (un livre, un personnage, un souvenir de lecture, avec un titre ou un nom) ; une phrase d'explication qui relie l'exemple à l'argument ; au moins deux connecteurs logiques bien employés (*tout d'abord, par exemple, donc, en effet, ainsi, de plus…*) ; des phrases correctes.
+Attendu : un paragraphe de 4 ou 5 lignes qui répond au sujet ; un argument général (la lecture fait comprendre les autres) ; un exemple précis (un livre, un personnage, un souvenir de lecture, avec un titre ou un nom) ; une phrase d'explication qui relie l'exemple à l'argument ; au moins deux connecteurs logiques bien employés (*tout d'abord, par exemple, donc, en effet, ainsi, de plus…*) ; des phrases correctes.
 
 ::: astuce Pour le parent
 Le paragraphe argumenté est la brique de base de la rédaction de réflexion. Si votre enfant sait écrire celui-ci, il lui reste à en écrire trois ou quatre, avec une introduction et une conclusion.

@@ -41,6 +41,6 @@ Voici une introduction, dans le désordre. Coche le rôle de chaque phrase.
 
 ## Exercice 4 : Écrire un paragraphe — comme au brevet ⭐
 
-Sur le sujet de l'exercice 2, écris le premier paragraphe du développement (5 à 6 lignes) : un **argument**, un **exemple précis**, une **explication**, au moins **deux connecteurs**.
+Sur le sujet de l'exercice 2, écris le premier paragraphe du développement (4 ou 5 lignes) : un **argument**, un **exemple précis**, une **explication**, au moins **deux connecteurs**.
 
 [lignes 5]

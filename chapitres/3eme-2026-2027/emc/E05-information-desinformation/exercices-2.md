@@ -37,6 +37,6 @@ Coche la bonne réponse. *Exemple :* Une photo publiée sur un réseau social �
 
 3\. Son employeur peut-il la licencier à cause de son alerte ? ☐ oui ☑ non
 
-4\. **Réponse développée** (6 à 8 lignes) : avec les documents et tes connaissances, explique pourquoi les lanceurs d'alerte sont utiles à la démocratie, quels risques ils prennent et comment la loi les protège.
+4\. **Réponse développée** (4 à 6 lignes) : avec les documents et tes connaissances, explique pourquoi les lanceurs d'alerte sont utiles à la démocratie, quels risques ils prennent et comment la loi les protège.
 
 [lignes 6]

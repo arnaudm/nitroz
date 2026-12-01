@@ -35,6 +35,6 @@ b) Aux temps du texte, c'est-à-dire : ☐ présent et futur ☑ passé simple e
 
 ## Exercice 4 : Rédiger la suite ⭐
 
-Écris la suite du texte (8 à 10 lignes) en respectant le sujet, avec au moins deux détails des sens.
+Écris la suite du texte (6 à 8 lignes) en respectant le sujet, avec au moins deux détails des sens.
 
 [lignes 8]

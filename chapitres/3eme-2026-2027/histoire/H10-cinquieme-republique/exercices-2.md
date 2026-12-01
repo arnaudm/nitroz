@@ -25,7 +25,7 @@ duree: 20 min
 
 **Sujet** : Décrivez l'évolution de la **Ve République** de 1958 à 1986.
 
-Rédige 8 à 10 lignes : **la République gaullienne** ; **l'alternance de 1981** ; **la cohabitation de 1986**.
+Rédige 6 à 8 lignes : **la République gaullienne** ; **l'alternance de 1981** ; **la cohabitation de 1986**.
 
 **Début :** *En 1958, le général de Gaulle fonde…*\
 **Fin :** *Ainsi, les institutions de 1958…*

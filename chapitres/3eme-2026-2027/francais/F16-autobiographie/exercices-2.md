@@ -27,7 +27,7 @@ duree: 20 min
 
 ## Exercice 2 : À toi d'écrire
 
-Raconte un **souvenir d'enfance** en 6 à 8 lignes. *Exemple de début :* *J'avais huit ans quand mon chien est arrivé.*
+Raconte un **souvenir d'enfance** en 6 ou 7 lignes. *Exemple de début :* *J'avais huit ans quand mon chien est arrivé.*
 - écris à la **1re personne** et aux **temps du passé** ;
 - termine par **une phrase au présent** qui commente ce souvenir.
 

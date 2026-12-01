@@ -51,6 +51,6 @@ d) Arrière-plan : [...=B]
 
 [lignes 1]
 
-5\. Selon toi, que veut **dénoncer** la photographe ? Réponds en 3 ou 4 lignes, en t'appuyant sur deux détails de l'image.
+5\. Selon toi, que veut **dénoncer** la photographe ? Réponds en 2 ou 3 lignes, en t'appuyant sur deux détails de l'image.
 
 [lignes 3]

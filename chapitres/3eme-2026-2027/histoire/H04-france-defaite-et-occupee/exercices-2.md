@@ -25,7 +25,7 @@ duree: 20 min
 
 **Sujet** : Décrivez la France de 1940 à 1944, entre **collaboration** et **Résistance**.
 
-Rédige 8 à 10 lignes, un paragraphe par thème : **la défaite et Vichy** ; **la collaboration** ; **la Résistance**. Une date ou un exemple par paragraphe.
+Rédige 6 à 8 lignes, un paragraphe par thème : **la défaite et Vichy** ; **la collaboration** ; **la Résistance**. Une date ou un exemple par paragraphe.
 
 **Début :** *En juin 1940, la France est battue par… Le pays est alors…*\
 **Fin :** *En 1944, la France est libérée…*

@@ -27,7 +27,7 @@ duree: 20 min
 
 **Sujet** : Montrez que, depuis 1950, la construction européenne s'est **approfondie** et **élargie**.
 
-Rédige 8 à 10 lignes : **les débuts** ; **l'approfondissement** ; **l'élargissement**, avec une date par thème.
+Rédige 6 à 8 lignes : **les débuts** ; **l'approfondissement** ; **l'élargissement**, avec une date par thème.
 
 **Début :** *En 1945, l'Europe sort ruinée de la guerre…*\
 **Fin :** *Ainsi, de six pays en 1957…*

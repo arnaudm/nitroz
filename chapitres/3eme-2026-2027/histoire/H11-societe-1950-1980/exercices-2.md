@@ -29,7 +29,7 @@ duree: 20 min
 
 **Sujet** : Montrez que la place des **femmes** change des années 1960 aux années 1980.
 
-Rédige 8 à 10 lignes : **travail et famille** ; **contraception et IVG** ; **égalité**, avec une date par thème.
+Rédige 6 à 8 lignes : **travail et famille** ; **contraception et IVG** ; **égalité**, avec une date par thème.
 
 **Début :** *Dans les années 1950, les femmes votent depuis peu, mais…*\
 **Fin :** *Ainsi, en une vingtaine d'années…*

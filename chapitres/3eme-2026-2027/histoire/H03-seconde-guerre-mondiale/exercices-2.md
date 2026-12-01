@@ -29,7 +29,7 @@ duree: 20 min
 
 **Sujet** : Montrez que la Seconde Guerre mondiale est une **guerre d'anéantissement**.
 
-Rédige 8 à 10 lignes, un paragraphe par thème : **la guerre à l'Est** ; **le génocide des Juifs et des Tsiganes** ; **les bombardements des villes**. Une date ou un exemple par paragraphe.
+Rédige 6 à 8 lignes, un paragraphe par thème : **la guerre à l'Est** ; **le génocide des Juifs et des Tsiganes** ; **les bombardements des villes**. Une date ou un exemple par paragraphe.
 
 **Début :** *De 1939 à 1945, la Seconde Guerre mondiale oppose… C'est une guerre d'anéantissement car…*\
 **Fin :** *Le bilan est terrible : … C'est pourquoi, à Nuremberg, …*
