@@ -23,15 +23,15 @@ d) $\sqrt{7} \approx$ [...=2,6]
 
 ## Exercice 2 : Vrai ou faux ?
 
-Coche la bonne case, puis corrige les phrases fausses. *Exemple :* $\sqrt{9} = 4{,}5$ est faux, car $\sqrt{9} = 3$.
-
-| | Vrai | Faux |
+| Phrase | Vrai | Faux |
 |---|---|---|
 | a) $\sqrt{16} = 8$ | ☐ | ☑ |
 | b) $\sqrt{-25} = -5$ | ☐ | ☑ |
 | c) $\sqrt{9 + 16} = \sqrt{9} + \sqrt{16}$ | ☐ | ☑ |
 | d) $\left(\sqrt{11}\right)^2 = 11$ | ☑ | ☐ |
 | e) $\sqrt{0{,}49} = 0{,}7$ | ☑ | ☐ |
+
+Corrige ici les phrases fausses. *Exemple :* $\sqrt{9} = 4{,}5$ est faux, car $\sqrt{9} = 3$.
 
 [lignes 1]
 

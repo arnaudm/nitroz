@@ -50,13 +50,13 @@ Durée : [...=500] s, soit [...=8] min [...=20] s
 
 ## Exercice 4 : Vrai ou faux ?
 
-Coche la bonne case, puis corrige les phrases fausses. *Exemple :* $3^2 = 6$ est faux, car $3^2 = 3 \times 3 = 9$.
-
-| | Vrai | Faux |
+| Phrase | Vrai | Faux |
 |---|---|---|
 | a) $2^3 = 6$ | ☐ | ☑ |
 | b) $10^{-2} = 0{,}01$ | ☑ | ☐ |
 | c) $12 \times 10^3$ est en notation scientifique | ☐ | ☑ |
 | d) $(-1)^{10} = 1$ | ☑ | ☐ |
+
+Corrige ici les phrases fausses. *Exemple :* $3^2 = 6$ est faux, car $3^2 = 3 \times 3 = 9$.
 
 [lignes 2]

@@ -26,15 +26,15 @@ La [...=lithosphère] est une couche [...=rigide] découpée en [...=plaques]. C
 
 ## Exercice 3 : Vrai ou faux ?
 
-Coche, puis corrige les phrases fausses. *Exemple :* « Le noyau est en surface. » Faux : il est au centre.
-
-| | Vrai | Faux |
+| Phrase | Vrai | Faux |
 |---|---|---|
 | a) Le manteau terrestre est liquide. | ☐ | ☑ |
 | b) Les plaques se déplacent de quelques centimètres par an. | ☑ | ☐ |
 | c) Les volcans sont répartis au hasard sur la Terre. | ☐ | ☑ |
 | d) Au niveau d'une dorsale, les plaques s'écartent. | ☑ | ☐ |
 | e) Une collision entre deux continents forme une chaîne de montagnes. | ☑ | ☐ |
+
+Corrige ici les phrases fausses. *Exemple :* « Le noyau est en surface. » Faux : il est au centre.
 
 [lignes 2]
 
