@@ -1,9 +1,9 @@
 ---
-titre: Automatismes : calcul mental et questions flash
+titre: Automatismes et définitions
 duree: 15 min
 ---
 
-Pas de calculatrice. Écris seulement le résultat, comme au brevet.
+Pas de calculatrice. Aux exercices 1 à 4, écris seulement le résultat, comme au brevet.
 
 ## Exercice 1 : Échauffement : calcul mental
 
@@ -40,7 +40,7 @@ b) 25 % de 60 : [...=15]
 
 c) 50 % de 46 : [...=23]
 
-d) Un livre à 20 € augmente de 10 %. Nouveau prix : [...=22] €
+d) 20 € augmentés de 10 % : [...=22] €
 
 [colonne]
 
@@ -70,7 +70,7 @@ e) On lance un dé à 6 faces. Probabilité d'obtenir un nombre pair : [...=1/2|
 
 2\. $\dfrac{2}{3} + \dfrac{1}{6} =$ ☐ $\dfrac{3}{9}$ ☑ $\dfrac{5}{6}$ ☐ $\dfrac{2}{18}$ ☐ $1$
 
-3\. Un pantalon à 50 € baisse de 20 %. Nouveau prix : [...=40] €
+3\. 50 € baissés de 20 % : [...=40] €
 
 [colonne]
 
@@ -80,3 +80,9 @@ e) On lance un dé à 6 faces. Probabilité d'obtenir un nombre pair : [...=1/2|
 
 6\. Pour un pentagone régulier (5 côtés), le lutin tourne de [...=72] degrés.
 ::::
+
+## Exercice 5 : Énoncer une définition ⭐
+
+Énonce la définition d'un nombre premier. Écris une phrase complète.
+
+[lignes 2]

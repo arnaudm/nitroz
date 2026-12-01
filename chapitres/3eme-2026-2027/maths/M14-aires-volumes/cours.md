@@ -1,5 +1,5 @@
 ---
-titre: Aires et volumes, agrandissement et réduction
+titre: Volumes, agrandissement et réduction
 ---
 
 ## 1. Les formules de volume

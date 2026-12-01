@@ -27,11 +27,13 @@ L'angle à tourner est $360 \div$ (nombre de côtés).
    Attendu : les valeurs des variables, ligne après ligne : a vaut 6, b vaut 4, puis le produit $6 \times 4$. Les noms des variables peuvent manquer, et une ligne suffit : « (5 + 1) × (5 − 1) », « 6 × 4 » ou « a = 6, b = 4 » est juste. Fausse : calculer b à partir de a au lieu de la réponse ($6 - 1 = 5$, puis $6 \times 5$), additionner a et b, ou oublier les parenthèses ($5 + 1 \times 5 - 1 = 9$).
 2. $(x + 1)(x - 1)$, ou $(x + 1) \times (x - 1)$.
 3. **$x^2 - 1$** : c'est l'identité $(a + b)(a - b) = a^2 - b^2$ avec $a = x$ et $b = 1$. *Vérification avec 5 :* $5^2 - 1 = 24$.
+4. **non** : avec 4, résultat vaut $5 \times 3 = 15$. La condition est fausse, car $15 < 20$ : le lutin fait le bloc sous **sinon** et dit « non ». (Avec 5, résultat vaut 24 : il dirait « oui ».)
 
 ::: piege Erreurs fréquentes à surveiller
 - Ex. 1b : répondre 7, comme si `mettre` ajoutait.
 - Ex. 3 : répondre 60 pour le triangle : c'est l'angle du triangle, pas l'angle dont tourne le lutin.
 - Ex. 4 : écrire $x + 1 \times x - 1$ sans parenthèses : avec les priorités, cela vaut $2x - 1$.
+- Ex. 4.4 : faire le bloc sous **alors** alors que la condition est fausse : seul l'un des deux blocs est fait.
 :::
 
 # Feuille 2

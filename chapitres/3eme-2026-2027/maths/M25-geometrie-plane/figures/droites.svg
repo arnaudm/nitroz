@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 132">
+<polygon points="45,22 10,105 135,105"/>
+<line class="acc" x1="45" y1="22" x2="45" y2="105"/>
+<polyline class="fin" points="45,97 53,97 53,105"/>
+<circle cx="45" cy="22" r="2.5"/><circle cx="10" cy="105" r="2.5"/><circle cx="135" cy="105" r="2.5"/><circle cx="45" cy="105" r="2.5"/>
+<text text-anchor="middle" x="45" y="15">A</text><text text-anchor="middle" x="3" y="110">B</text><text text-anchor="middle" x="142" y="110">C</text><text text-anchor="middle" x="45" y="119">H</text>
+<text text-anchor="middle" x="72" y="130">hauteur issue de A</text>
+<polygon points="200,22 168,105 293,105"/>
+<line class="acc" x1="230.5" y1="12" x2="230.5" y2="115"/>
+<polyline class="fin" points="230.5,97 238.5,97 238.5,105"/>
+<line class="fin" x1="197.25" y1="100" x2="201.25" y2="110"/>
+<line class="fin" x1="259.75" y1="100" x2="263.75" y2="110"/>
+<circle cx="200" cy="22" r="2.5"/><circle cx="168" cy="105" r="2.5"/><circle cx="293" cy="105" r="2.5"/><circle cx="230.5" cy="105" r="2.5"/>
+<text text-anchor="middle" x="200" y="15">A</text><text text-anchor="middle" x="161" y="110">B</text><text text-anchor="middle" x="300" y="110">C</text><text text-anchor="start" x="234.5" y="119">M</text>
+<text text-anchor="middle" x="230" y="130">médiatrice de [BC]</text>
+</svg>

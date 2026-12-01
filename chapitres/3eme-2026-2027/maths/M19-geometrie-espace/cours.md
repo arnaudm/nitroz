@@ -2,7 +2,7 @@
 titre: Géométrie dans l'espace : sections et repérage
 ---
 
-## 1. Les sections planes
+## 1. Sections, patrons et vues
 
 ::::colonnes
 | Solide, coupé par un plan parallèle… | Section obtenue |
@@ -27,9 +27,23 @@ r² = R² − d² : c'est Pythagore, avec R comme plus grand côté.
 
 [colonne]
 
-[figure sections 80mm]
+[figure boule 40mm]
 
-[figure boule 46mm]
+::: definition Patrons et vues
+Le **patron** se plie pour fabriquer le solide. Cylindre : 2 disques et un rectangle de longueur $2\pi r$ (le tour de la base). Une **vue** (de face, de dessus) montre le solide d'un seul côté.
+
+[figure patrons-vues]
+:::
+
+::: explication
+Déplie une boîte de camembert : tu obtiens un fond rond, un couvercle rond, et le bord, qui devient une longue bande. Le patron d'un cylindre, c'est pareil : deux disques et un rectangle. La longueur du rectangle fait tout le tour du disque, donc $2\pi r$, et sa largeur est la hauteur de la boîte.
+
+Une vue, c'est une photo prise d'un seul côté. Un cornet de glace vu de côté ressemble à un triangle ; vu d'en haut, c'est un rond.
+
+[plus simple]
+
+Patron : le solide déplié à plat. Vue : le solide regardé d'un seul côté.
+:::
 ::::
 
 ::::colonnes

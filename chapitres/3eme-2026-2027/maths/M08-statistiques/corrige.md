@@ -37,12 +37,14 @@ Ce que la réponse doit contenir : le nom de Jade et la comparaison des **étend
 1. **10 élèves** : la barre « de 10 à 20 min » monte jusqu'à 10. C'est la **hauteur** de la barre qui donne l'effectif.
 2. **25 élèves** : on additionne les hauteurs de toutes les barres, $5 + 10 + 7 + 3 = 25$.
 3. **60 %** : moins de 20 min, ce sont les deux premières classes, soit $5 + 10 = 15$ élèves. $15 \div 25 = 0{,}6$, soit 60 %.
+4. **144°** : le disque entier, 360°, représente les 25 élèves. Les 10 élèves de 10 à 20 min en sont $\frac{10}{25}$ : $\frac{10}{25} \times 360 = 144$°. L'angle est proportionnel à l'effectif.
 
 ::: piege Erreurs fréquentes à surveiller
 - Ex. 1c : prendre $-1$ comme plus petite valeur, ou calculer $6 - 3 = 3$ au lieu de $6 - (-3) = 9$.
 - Ex. 3 : chercher la médiane sans ranger les valeurs (en 3b, on trouverait $(40 + 39) \div 2$).
 - Ex. 4 : conclure avec la moyenne seule. Ici elle est la même : c'est l'étendue qui départage.
 - Ex. 5 : ne compter que la barre de 10 à 20 min pour « moins de 20 min » (on trouve alors 40 %) : la classe de 0 à 10 min compte aussi.
+- Ex. 5.4 : répondre 40 (la fréquence en %) au lieu de l'angle. Un angle se calcule sur 360°, pas sur 100.
 :::
 
 # Feuille 2

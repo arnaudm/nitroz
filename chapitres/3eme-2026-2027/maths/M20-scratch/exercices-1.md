@@ -79,3 +79,5 @@ Le lutin dit [...=24].
 2\. On appelle $x$ le nombre choisi. Écris le résultat en fonction de $x$ : [...~$(x+1)(x-1)$]
 
 3\. Coche l'expression égale à ce résultat : ☐ $x^2 + 1$ ☑ $x^2 - 1$ ☐ $2x$ ☐ $x^2 - 2x - 1$
+
+4\. On ajoute `si résultat > 20 alors dire « oui » sinon dire « non »`. Avec 4, le lutin dit enfin : [...=non]

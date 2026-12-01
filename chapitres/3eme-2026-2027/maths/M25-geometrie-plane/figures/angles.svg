@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 132">
+<line x1="5" y1="35" x2="140" y2="35"/>
+<line x1="5" y1="90" x2="140" y2="90"/>
+<line class="fin" x1="98.5" y1="10.2" x2="41.5" y2="114.8"/>
+<path class="acc" d="M78.8,46.4 A13,13 0 0 1 72,35"/>
+<path class="acc" d="M61.2,78.6 A13,13 0 0 1 68,90"/>
+<text class="mesure" x="8" y="29">(d)</text>
+<text class="mesure" x="8" y="84">(d')</text>
+<text text-anchor="middle" x="72" y="129">alternes-internes</text>
+<line x1="163" y1="35" x2="298" y2="35"/>
+<line x1="163" y1="90" x2="298" y2="90"/>
+<line class="fin" x1="256.5" y1="10.2" x2="199.5" y2="114.8"/>
+<path class="acc" d="M249.2,23.6 A13,13 0 0 1 256,35"/>
+<path class="acc" d="M219.2,78.6 A13,13 0 0 1 226,90"/>
+<text class="mesure" x="166" y="29">(d)</text>
+<text class="mesure" x="166" y="84">(d')</text>
+<text text-anchor="middle" x="230" y="129">correspondants</text>
+</svg>

@@ -6,13 +6,11 @@ titre: Proportionnalité, pourcentages, évolutions
 
 ::::colonnes
 ::: definition
-Deux grandeurs sont **proportionnelles** quand on passe de l'une à l'autre en multipliant toujours par le **même nombre** : le **coefficient de proportionnalité**.
+Deux grandeurs sont **proportionnelles** si on passe de l'une à l'autre en multipliant toujours par le **même nombre**, le **coefficient de proportionnalité** (ici $0{,}9$, le prix d'un croissant).
 
 | Croissants | 2 | 5 | 8 |
 |---|---|---|---|
 | Prix (€) | 1,80 | 4,50 | 7,20 |
-
-Coefficient : $0{,}9$, le prix d'un croissant.
 :::
 
 ::: explication
@@ -25,12 +23,8 @@ Avec une offre « 3 croissants pour le prix de 2 », ce ne serait plus proportio
 Proportionnel : on multiplie toujours par le même nombre. Deux fois plus de croissants, deux fois plus cher.
 :::
 
-[colonne]
-
 ::: methode La quatrième proportionnelle
-3 kg de pommes coûtent 4,50 €. Combien coûtent 5 kg ?
-
-Je multiplie en croix, puis je divise par le 3e nombre : $5 \times 4{,}50 \div 3 = 7{,}5$. 5 kg coûtent **7,50 €**.
+3 kg de pommes coûtent 4,50 €. Pour 5 kg, je multiplie en croix, puis je divise par le 3e nombre : $5 \times 4{,}50 \div 3 = 7{,}5$, soit **7,50 €**.
 :::
 
 ::: explication
@@ -42,6 +36,8 @@ Le produit en croix fait le même calcul en une seule ligne : $5 \times 4{,}50 \
 
 Je multiplie les deux nombres en diagonale, puis je divise par le troisième.
 :::
+
+[colonne]
 
 ::: definition Partager selon un ratio
 Ratio $2 : 3$ : **2 parts** pour l'un, **3 parts** pour l'autre, toutes égales.\
@@ -56,6 +52,21 @@ Pour 60 €, chaque part vaut $60 \div 5 = 12$ €. L'un reçoit $2 \times 12 = 
 [plus simple]
 
 J'additionne les parts, je divise le total par ce nombre, puis je multiplie pour chacun.
+:::
+
+::: methode L'échelle d'une carte
+Échelle $\dfrac{1}{25\,000}$ : 1 cm sur la carte représente $25\,000$ cm en vrai, soit 250 m.\
+*Exemple :* 4 cm sur la carte $\to 4 \times 25\,000 = 100\,000$ cm, soit **1 km**.
+:::
+
+::: explication
+Une carte, c'est le paysage en tout petit. À l'échelle $\dfrac{1}{25\,000}$, tout est $25\,000$ fois plus petit que dans la réalité. 1 cm sur la carte, c'est $25\,000$ cm sur le terrain : 250 m, à peu près deux terrains de foot et demi.
+
+C'est de la proportionnalité : le coefficient est $25\,000$. Pour aller de la réalité à la carte, on fait l'inverse : on divise par $25\,000$, après avoir tout mis en cm.
+
+[plus simple]
+
+Distance réelle = distance sur la carte × $25\,000$, dans la même unité. Puis je convertis en m ou en km.
 :::
 ::::
 
@@ -101,8 +112,8 @@ Pourcentage = partie ÷ total × 100.
 
 ::::colonnes
 ::: definition Le coefficient multiplicateur
-- **Hausse** de $t$ % : $\times \left(1 + \dfrac{t}{100}\right)$
-- **Baisse** de $t$ % : $\times \left(1 - \dfrac{t}{100}\right)$
+- **Hausse** de $t$ % : $\times \left(1 + \frac{t}{100}\right)$
+- **Baisse** de $t$ % : $\times \left(1 - \frac{t}{100}\right)$
 
 $+20$ % → $\times 1{,}2$ $\quad$ $-30$ % → $\times 0{,}7$
 :::
@@ -160,5 +171,5 @@ Un pourcentage se calcule sur le prix du moment. Le produit en croix, seulement 
 - Quatrième proportionnelle : produit en croix, puis division
 - $t$ % de… = $\times \frac{t}{100}$ ; hausse de $t$ % = $\times \left(1 + \frac{t}{100}\right)$ ; baisse = $\times \left(1 - \frac{t}{100}\right)$
 - Deux évolutions de suite : on **multiplie** les coefficients
-- Ratio $2 : 3$ : on partage en $2 + 3 = 5$ parts égales
+- Ratio $2 : 3$ → $5$ parts égales. Échelle $\frac{1}{25\,000}$ : réel = carte $\times\, 25\,000$, même unité
 :::

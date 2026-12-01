@@ -50,3 +50,5 @@ Un vélo coûte 500 €. En janvier, son prix augmente de 10 %. En février, le 
 Le prix a baissé de [...=1] %.
 
 5\. Yanis, sa grand-mère et ses parents paient le vélo à 495 € selon le ratio $1 : 3 : 5$. Combien paie sa grand-mère ? [...=165] €
+
+6\. Yanis prépare une balade à vélo. Sur sa carte à l'échelle $\frac{1}{25\,000}$, le trajet mesure 32 cm. Longueur réelle du trajet : [...=8] km

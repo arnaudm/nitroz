@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 34 600 118">
+<polygon style="fill:var(--accent-soft)" points="20,115 120,115 120,50 20,50"/>
+<text class="mesure" text-anchor="middle" x="70" y="131">L</text>
+<text class="mesure" x="126" y="87">ℓ</text>
+<polygon style="fill:var(--accent-soft)" points="165,115 285,115 200,40"/>
+<line class="pointille" x1="200" y1="40" x2="200" y2="115"/>
+<polyline class="fin" points="200,107 208,107 208,115"/>
+<text class="mesure" x="186" y="86">h</text>
+<text class="mesure" text-anchor="middle" x="225" y="131">b</text>
+<polygon style="fill:var(--accent-soft)" points="320,115 420,115 450,50 350,50"/>
+<line class="pointille" x1="350" y1="50" x2="350" y2="115"/>
+<polyline class="fin" points="350,107 358,107 358,115"/>
+<text class="mesure" x="336" y="90">h</text>
+<text class="mesure" text-anchor="middle" x="370" y="131">b</text>
+<circle style="fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.6" cx="530" cy="80" r="37"/>
+<line class="acc" x1="530" y1="80" x2="567" y2="80"/>
+<circle cx="530" cy="80" r="2.5"/>
+<text class="mesure" text-anchor="middle" x="549" y="74">r</text>
+<text text-anchor="middle" x="70" y="148">rectangle</text>
+<text text-anchor="middle" x="225" y="148">triangle</text>
+<text text-anchor="middle" x="385" y="148">parallélogramme</text>
+<text text-anchor="middle" x="530" y="148">disque</text>
+</svg>

@@ -1,9 +1,9 @@
 ---
-titre: Automatismes : calcul mental et questions flash
+titre: Automatismes et définitions
 duree: 20 min
 ---
 
-Pas de calculatrice. Écris seulement le résultat, comme au brevet.
+Pas de calculatrice. Aux exercices 1 à 3, écris seulement le résultat, comme au brevet.
 
 ## Exercice 1 : Échauffement : relatifs, carrés et racines
 
@@ -66,3 +66,13 @@ e) $f(x) = 2x + 1$. Image de 3 par $f$ : [...=7]
 
 9\. `mettre x à 3`, puis `mettre x à (x * 5)`, puis `ajouter 2 à x`, puis `dire x`. Le lutin dit : [...=17]
 ::::
+
+## Exercice 4 : Énoncer une définition ⭐
+
+1\. Donne, en une phrase, la définition de l'image d'un nombre $a$ par une fonction $f$.
+
+[lignes 2]
+
+2\. Énonce, en une phrase, la définition de la médiatrice d'un segment.
+
+[lignes 2]

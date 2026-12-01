@@ -66,3 +66,7 @@ Vitesse moyenne : [...=15] km/h
 [cadre 2]
 
 Le plus rapide : ☑ Sofia ☐ Ilyes
+
+## Exercice 5 : La masse volumique
+
+Le fer : 7,8 g/cm³. *Exemple :* 10 cm³ de fer pèsent 78 g. Masse de 50 cm³ de fer : [...=390] g

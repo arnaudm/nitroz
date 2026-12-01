@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 5 110 112">
+<path d="M15,58 A45,45 0 1 1 105,58 A45,45 0 1 1 15,58"/>
+<polygon class="acc" points="60,58 31.1,92.5 88.9,92.5"/>
+<path class="fin" d="M67.7,67.2 A12,12 0 0 1 52.3,67.2"/>
+<circle cx="60" cy="58" r="2.5"/><circle cx="31.1" cy="92.5" r="2.5"/><circle cx="88.9" cy="92.5" r="2.5"/>
+<text text-anchor="middle" x="60" y="51">O</text>
+<text text-anchor="end" x="27.1" y="104.5">A</text>
+<text text-anchor="start" x="92.9" y="104.5">B</text>
+<text class="mesure" text-anchor="middle" x="60" y="84">80°</text>
+</svg>

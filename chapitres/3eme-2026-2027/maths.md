@@ -16,8 +16,8 @@ Priorité : ★★★ très fréquent au brevet, ★★ fréquent, ★ plus rare
 ## Données et fonctions
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| M07 | Proportionnalité, pourcentages, évolutions | ★★★ | ☑ |
-| M08 | Statistiques : moyenne, médiane, étendue | ★★★ | ☑ |
+| M07 | Proportionnalité, pourcentages, évolutions, échelles | ★★★ | ☑ |
+| M08 | Statistiques : moyenne, médiane, étendue, diagrammes (histogramme, circulaire) | ★★★ | ☑ |
 | M09 | Probabilités | ★★★ | ☑ |
 | M10 | Notion de fonction : image, antécédent, tableau, graphique | ★★★ | ☑ |
 | M11 | Fonctions linéaires et affines | ★★★ | ☑ |
@@ -26,26 +26,28 @@ Priorité : ★★★ très fréquent au brevet, ★★ fréquent, ★ plus rare
 ## Grandeurs et mesures
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| M13 | Grandeurs composées : vitesse, débit, conversions | ★★ | ☑ |
-| M14 | Aires et volumes (prisme, cylindre, pyramide, cône, boule), agrandissement et réduction | ★★★ | ☑ |
+| M13 | Grandeurs composées : vitesse, débit, masse volumique, conversions | ★★ | ☑ |
+| M24 | Aires et périmètres : triangle, parallélogramme, disque, longueur du cercle, unités d'aire | ★★★ | ☑ |
+| M14 | Volumes et agrandissement-réduction (prisme, cylindre, pyramide, cône, boule) | ★★★ | ☑ |
 
 ## Espace et géométrie
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
+| M25 | Géométrie plane : angles et parallèles, hauteurs et médiatrices, triangles particuliers, parallélogramme | ★★★ | ☑ |
 | M15 | Théorème de Pythagore et réciproque | ★★★ | ☑ |
 | M16 | Théorème de Thalès et réciproque | ★★★ | ☑ |
 | M17 | Trigonométrie : cos, sin, tan | ★★★ | ☑ |
 | M18 | Transformations : symétries, translation, rotation, homothétie | ★★ | ☑ |
-| M19 | Géométrie dans l'espace : sections, repérage (pavé, sphère, latitude/longitude) | ★ | ☑ |
+| M19 | Géométrie dans l'espace : sections, patrons et vues, repérage (pavé, sphère, latitude/longitude) | ★ | ☑ |
 | M23 | Triangles semblables (rapport, agrandissement et réduction) et triangles égaux (cas d'égalité) | ★★ | ☑ |
 
 ## Algorithmique
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| M20 | Scratch : lire, compléter et corriger un programme | ★★★ | ☑ |
+| M20 | Scratch : lire, compléter et corriger un programme (boucles, si … alors … sinon) | ★★★ | ☑ |
 
 ## Transversal
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| M21 | Automatismes : calcul mental et questions flash (1re partie de l'épreuve) | ★★★ | ☑ |
+| M21 | Automatismes et définitions : calcul mental, questions flash (1re partie de l'épreuve), définitions à énoncer (2e partie) | ★★★ | ☑ |
 | M22 | Méthode : rédiger une démonstration et un problème | ★★★ | ☑ |

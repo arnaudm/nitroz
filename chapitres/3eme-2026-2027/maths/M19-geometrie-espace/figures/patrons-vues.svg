@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 114">
+<rect x="10" y="30" width="75.4" height="36" style="fill:var(--accent-soft);fill-opacity:.85"/>
+<path style="fill:var(--accent-soft);fill-opacity:.85;stroke:var(--ink);stroke-width:1.6" d="M18,18 A12,12 0 0 1 42,18 A12,12 0 0 1 18,18"/>
+<path style="fill:var(--accent-soft);fill-opacity:.85;stroke:var(--ink);stroke-width:1.6" d="M18,78 A12,12 0 0 1 42,78 A12,12 0 0 1 18,78"/>
+<line class="fin" x1="30" y1="18" x2="42" y2="18"/>
+<text class="mesure" x="36.0" y="15" text-anchor="middle">r</text>
+<text class="mesure" x="55.7" y="52.0" text-anchor="middle">2πr</text>
+<text class="mesure" x="89.4" y="52.0">h</text>
+<text class="mesure" x="47.7" y="108" text-anchor="middle">cylindre</text>
+<polygon style="fill:var(--accent-soft);fill-opacity:.85;stroke:var(--ink);stroke-width:1.6" points="129.0,35.0 142,13.0 155.0,35.0 177.0,48 155.0,61.0 142,83.0 129.0,61.0 107.0,48"/>
+<polygon class="fin" points="129.0,35.0 155.0,35.0 155.0,61.0 129.0,61.0"/>
+<text class="mesure" x="142" y="108" text-anchor="middle">pyramide</text>
+<path class="pointille" d="M202,74 A20,6 0 0 1 242,74"/>
+<path d="M202,74 A20,6 0 0 0 242,74"/>
+<line x1="202" y1="74" x2="222" y2="14"/><line x1="242" y1="74" x2="222" y2="14"/>
+<text class="mesure" x="222" y="108" text-anchor="middle">cône</text>
+<polygon style="fill:var(--accent-soft);fill-opacity:.85;stroke:var(--ink);stroke-width:1.6" points="254,74 294,74 274,14"/>
+<text class="mesure" x="274" y="108" text-anchor="middle">de face</text>
+<path style="fill:var(--accent-soft);fill-opacity:.85;stroke:var(--ink);stroke-width:1.6" d="M310,44 A20,20 0 0 1 350,44 A20,20 0 0 1 310,44"/>
+<circle cx="330" cy="44" r="2"/>
+<text class="mesure" x="330" y="108" text-anchor="middle">de dessus</text>
+</svg>

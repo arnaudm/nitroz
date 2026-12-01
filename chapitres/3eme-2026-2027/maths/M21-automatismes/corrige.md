@@ -1,5 +1,5 @@
 ---
-titre: Automatismes : calcul mental et questions flash
+titre: Automatismes et définitions
 ---
 
 # Feuille 1
@@ -23,15 +23,21 @@ titre: Automatismes : calcul mental et questions flash
 ## Exercice 4 : Comme au brevet
 1. **12** ($48 \div 4$)
 2. **$\dfrac{5}{6}$** : $\dfrac{2}{3} = \dfrac{4}{6}$, et $\dfrac{4}{6} + \dfrac{1}{6} = \dfrac{5}{6}$.
-3. **40 €** : 20 % de 50, c'est 10 ; $50 - 10 = 40$ (ou $50 \times 0{,}8$).
+3. **40 €** : 20 % de 50 €, c'est 10 € ; $50 - 10 = 40$ (ou $50 \times 0{,}8$).
 4. **$x = 5$** : $3x = 19 - 4 = 15$, donc $x = 15 \div 3 = 5$.
 5. **3 500** : on décale la virgule de 3 rangs vers la droite.
 6. **72** degrés : $360 \div 5 = 72$.
+
+## Exercice 5 : Énoncer une définition
+*Réponse modèle :* Un nombre premier est un nombre entier qui a exactement deux diviseurs : 1 et lui-même.
+
+Attendu : le mot défini (« un nombre premier »), ce que c'est (un **nombre entier**), et la condition complète : **exactement deux diviseurs**, **1 et lui-même**. « Un nombre qui se divise par 1 et par lui-même » est incomplet : tous les nombres se divisent par 1 et par eux-mêmes, et 1 n'est pas premier.
 
 ::: piege Erreurs fréquentes à surveiller
 - Ex. 2e : 1,5 h = 1 h 50 min. Le « ,5 » veut dire une **demi**-heure, donc 30 min.
 - Ex. 3b : prendre le nombre du milieu **sans ranger** la série (on trouverait 4).
 - Ex. 4.2 : additionner les dénominateurs ($\dfrac{3}{9}$).
+- Ex. 5 : oublier « exactement deux » : 1 n'a qu'un seul diviseur, il n'est pas premier.
 :::
 
 # Feuille 2
@@ -58,9 +64,16 @@ titre: Automatismes : calcul mental et questions flash
 8. **140** : 70 % ne viennent pas à vélo, et 70 % de 200 font 140 (ou $200 - 60$).
 9. **17** : x vaut 3, puis $3 \times 5 = 15$, puis $15 + 2 = 17$.
 
+## Exercice 4 : Énoncer une définition
+1. *Réponse modèle :* L'image d'un nombre $a$ par la fonction $f$ est le nombre $f(a)$ que la fonction associe à $a$.\
+   Attendu : le mot défini (« l'image de $a$ »), ce que c'est (un **nombre**), et le lien avec la fonction : c'est **$f(a)$**, le nombre que $f$ associe à $a$ (ce qui « sort » quand on entre $a$). Confondre avec l'antécédent (le nombre qui entre) est à revoir.
+2. *Réponse modèle :* La médiatrice d'un segment est la droite perpendiculaire à ce segment qui passe par son milieu.\
+   Attendu : les trois éléments : une **droite**, **perpendiculaire** au segment, qui passe par son **milieu**. Juste aussi : « la droite formée des points situés à la même distance des deux extrémités du segment ». Une phrase qui oublie « perpendiculaire » ou « milieu » est incomplète.
+
 ::: piege Erreurs fréquentes à surveiller
 - Ex. 1e : confondre $(-3)^2 = 9$ et $-3^2 = -9$.
 - Ex. 3.3 : avec un nombre **pair** de valeurs, la médiane est la moyenne des deux valeurs du milieu.
 - Ex. 3.4 : multiplier les exposants ($10^{-10}$) au lieu de les additionner.
 - Ex. 3.8 : répondre 60, le nombre d'élèves qui viennent à vélo. Bien relire la question : « ne viennent **pas** ».
+- Ex. 4 : une définition à moitié écrite, par exemple « la droite qui passe par le milieu » sans « perpendiculaire ».
 :::

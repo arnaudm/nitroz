@@ -53,9 +53,11 @@ D'après le théorème de Pythagore : $AC^2 = AB^2 + BC^2 = 64 + 36 = 100$, donc
    Attendu : les éléments indispensables : un triangle rectangle du fond qui a $[AC]$ pour hypoténuse ($ABC$ rectangle en $B$, ou $ACD$ rectangle en $D$, les deux conviennent), l'égalité de Pythagore, et le calcul $64 + 36 = 100$. La phrase n'est pas exigée mot pour mot : « $AC^2 = 8^2 + 6^2 = 100$ » est juste. Fausse : additionner les longueurs ($8 + 6 = 14$), utiliser la hauteur de 5 cm, ou une erreur dans un carré.
 3. Aire du rectangle $AEGC$ : $AC \times AE = 10 \times 5 = 50$ cm².
 4. $G$ (8 ; 6 ; 5)
+5. Longueur **8** cm et largeur **6** cm : vu de dessus, on ne voit que le dessus du pavé, la face $EFGH$, de même taille que le fond $ABCD$ ($AB = 8$ cm, $AD = 6$ cm). La hauteur de 5 cm ne se voit pas.
 
 ::: piege Erreurs fréquentes à surveiller
 - Ex. 1 : inverser latitude et longitude, ou oublier N, S, E ou O.
 - Ex. 3 : prendre $AC = AB = 8$ cm : $AC$ est la diagonale du fond, plus longue que ses côtés.
 - Ex. 3 : additionner $8 + 6$ au lieu d'utiliser Pythagore.
+- Ex. 3.5 : donner la hauteur (5 cm) dans la vue de dessus : vu d'en haut, la hauteur ne se voit pas.
 :::

@@ -25,7 +25,7 @@ c) $D$ ( [...=0° ; 30° O|(0° ; 30° O)] )
 
 ## Exercice 2 : Les dimensions d'une section
 
-Complète. *Exemple :* un cube de 4 cm d'arête, coupé parallèlement à une face, donne un carré de 4 cm de côté.
+Complète. *Exemple :* un cube de 4 cm d'arête, coupé parallèlement à une face : un carré de 4 cm de côté.
 
 a) Un cylindre de rayon 3 cm et de hauteur 10 cm est coupé parallèlement à sa base. La section est un [...=disque] de rayon [...=3] cm.
 
@@ -54,3 +54,5 @@ $AC =$ [...=10] cm
 
 4\. Origine $A$ ; abscisse sur $[AB]$ ; ordonnée sur $[AD]$ ; altitude sur $[AE]$. Coordonnées de $G$ : ( [...=8 ; 6 ; 5|(8 ; 6 ; 5)] )
 ::::
+
+5\. Vu de dessus, ce pavé est un rectangle de longueur [...=8] cm et de largeur [...=6] cm.

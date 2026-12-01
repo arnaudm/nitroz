@@ -63,3 +63,5 @@ L'histogramme donne le temps de trajet des élèves de la 3ème C. Lis-le pour c
 
 [figure histogramme-trajets 68mm]
 ::::
+
+4\. Dans un diagramme circulaire de ces élèves, angle de la part « de 10 à 20 min » : [...=144]°

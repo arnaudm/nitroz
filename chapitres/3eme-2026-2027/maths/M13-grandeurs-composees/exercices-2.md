@@ -66,3 +66,5 @@ Durée : [...=20] h
 [cadre 2]
 
 Pleine mardi à 8 h : ☑ oui ☐ non
+
+5\. L'eau a une masse volumique de 1 kg/L. Masse de l'eau de la piscine pleine : [...=48] t

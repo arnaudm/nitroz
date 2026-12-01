@@ -2,7 +2,7 @@
 titre: Statistiques : moyenne, médiane, étendue
 ---
 
-## 1. Effectifs, fréquences, histogramme
+## 1. Effectifs, fréquences, diagrammes
 
 ::::colonnes
 ::: definition
@@ -29,20 +29,21 @@ Effectif : combien de fois. Fréquence : effectif ÷ effectif total, souvent en 
 
 [colonne]
 
-::: definition Histogramme
-Valeurs regroupées en **classes** de même amplitude (ici 10 cm). **Hauteur** d'une barre = **effectif** de la classe. Barres **collées**.
+::: definition Les diagrammes
+- **Histogramme** : valeurs en **classes** de même amplitude (ici 10 cm) ; **hauteur** d'une barre = **effectif** ; barres **collées**.
+- **Diagramme circulaire** : **angle** d'une part **proportionnel** à l'effectif ; 360° = effectif total. Un quart (90°) : $24 \div 4 = 6$ élèves.
 
-[figure histogramme-tailles 62mm]
+[figure diagrammes]
 :::
 
 ::: explication
-Quand les valeurs sont trop nombreuses, comme les tailles des élèves d'un collège, on les range dans des tiroirs de même largeur : de 140 à 150 cm, de 150 à 160 cm… Chaque tiroir est une classe.
+Quand les valeurs sont trop nombreuses, comme les tailles des élèves d'un collège, on les range dans des tiroirs de même largeur : de 140 à 150 cm, de 150 à 160 cm… Chaque tiroir est une classe. La hauteur de la barre dit combien d'élèves sont dans le tiroir. Les barres se touchent parce que les tiroirs se suivent sans trou.
 
-La hauteur de la barre dit combien d'élèves sont dans le tiroir. Les barres se touchent parce que les tiroirs se suivent sans trou : 150 cm termine l'un et commence le suivant.
+Le diagramme circulaire, c'est une pizza partagée entre les réponses. 24 élèves ont choisi leur sport : le foot a la moitié de la pizza, donc la moitié des élèves, 12. Le basket a un quart (un angle droit, 90°), donc un quart des élèves, 6.
 
 [plus simple]
 
-Des classes de même largeur, une barre par classe, hauteur = effectif, barres collées.
+Histogramme : hauteur de la barre = effectif. Diagramme circulaire : la part de pizza = la part des élèves.
 :::
 ::::
 
@@ -89,7 +90,7 @@ Valeur × effectif pour chaque colonne, j'additionne, je divise par l'effectif t
 
 ::::colonnes
 ::: definition
-- **Médiane** : on **range** les valeurs, puis on prend celle du milieu (nombre **pair** de valeurs : la moyenne des deux du milieu). Au moins la moitié des valeurs lui sont **inférieures ou égales**.
+- **Médiane** : on **range** les valeurs, on prend celle du milieu (nombre **pair** : moyenne des deux du milieu). Au moins la moitié des valeurs lui sont **inférieures ou égales**.
 - **Étendue** = plus grande valeur − plus petite. Petite étendue : valeurs **regroupées**.
 :::
 

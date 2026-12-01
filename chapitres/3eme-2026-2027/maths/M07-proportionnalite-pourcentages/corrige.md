@@ -69,10 +69,12 @@ Hausse : $1 + \dfrac{t}{100}$. Baisse : $1 - \dfrac{t}{100}$. Une hausse de 100 
 
    Attendu (4) : une comparaison au prix de départ, 500 € : $495 \div 500 = 0{,}99$, ou $1{,}1 \times 0{,}9 = 0{,}99$, ou une baisse de 5 € sur 500 € ($5 \div 500 \times 100$). Toutes ces méthodes sont justes, et les étapes peuvent être regroupées. Faux : $+10 - 10 = 0$ %, ou comparer à 550 € au lieu de 500 €.
 5. **165 €** : $1 + 3 + 5 = 9$ parts, une part $= 495 \div 9 = 55$ €. La grand-mère paie 3 parts : $3 \times 55 = 165$ €. (Yanis paie 55 €, ses parents 275 € ; vérification : $55 + 165 + 275 = 495$.)
+6. **8 km** : à l'échelle $\frac{1}{25\,000}$, 1 cm sur la carte représente $25\,000$ cm en vrai. $32 \times 25\,000 = 800\,000$ cm, soit $8\,000$ m, donc 8 km.
 
 ::: piege Erreurs fréquentes à surveiller
 - Ex. 1 : écrire 0,25 pour une baisse de 25 %. On garde 75 % du prix, donc $\times 0{,}75$.
 - Ex. 3 : confondre le coefficient $1{,}25$ avec une hausse de 125 %.
 - Ex. 4 : croire que $+10$ % puis $-10$ % s'annulent.
 - Ex. 4.5 : diviser 495 par 3 parce qu'il y a 3 personnes. Le ratio $1 : 3 : 5$ fait $9$ parts.
+- Ex. 4.6 : se tromper dans la conversion : $800\,000$ cm font 8 km, pas 80 ni 800 km.
 :::

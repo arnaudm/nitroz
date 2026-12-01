@@ -11,6 +11,8 @@ titre: Scratch : lire, compléter et corriger un programme
 | `ajouter 2 à x` | x **augmente** de 2 |
 | `dire x` | le lutin affiche la valeur de x |
 | `(x * 3)`, `(x / 2)` | un calcul : `*` veut dire $\times$ et `/` veut dire $\div$ |
+| `si x > 10 alors … sinon …` | condition vraie : les blocs sous **alors** ; fausse : ceux sous **sinon** |
+| `répéter jusqu'à x = 0` | refait les blocs **jusqu'à** ce que la condition soit vraie |
 
 ## 2. Suivre un programme de calcul
 
@@ -53,8 +55,8 @@ répéter 3 fois
 ```
 
 ::: methode Polygone régulier à n côtés
-**Répéter n fois** : avancer, puis tourner de **360 ÷ n** degrés.
-*Carré :* $360 \div 4 = 90$. *Triangle équilatéral :* $360 \div 3 = 120$.
+**Répéter n fois** : avancer, tourner de **360° ÷ n**.\
+*Carré :* $360 \div 4 = 90$ ; *triangle :* $360 \div 3 = 120$.
 :::
 
 ::: explication
@@ -76,7 +78,7 @@ Un tour complet = 360°, partagé entre les n coins.
 ::: methode
 1. Je lis ce que le script **doit** faire.
 2. Je le teste avec un nombre simple.
-3. La **première ligne** qui dérape est celle à corriger.
+3. La **première ligne** qui dérape est à corriger.
 :::
 
 ::: explication
@@ -90,9 +92,9 @@ Teste avec un petit nombre et cherche la première ligne fausse.
 [colonne]
 
 ::: piege
-- Triangle équilatéral : tourner de **120°**, pas de 60°.
-- `mettre x à 3` remplace x, `ajouter 3 à x` l'augmente.
-- Un bloc **sous** la boucle n'est fait qu'une fois.
+- Triangle : tourner de **120°**, pas de 60°.
+- `mettre` remplace x, `ajouter` l'augmente.
+- Un bloc **sous** la boucle : fait une seule fois.
 :::
 
 ::: explication

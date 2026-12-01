@@ -32,10 +32,8 @@ Une seule phrase à retenir : **d'abord les boîtes, ensuite les ×, à la fin l
 
 ::::colonnes
 ::: definition Additionner
-- **Même signe** : on additionne, on garde le signe.\
-  $(-3) + (-5) = -8$
-- **Signes différents** : on soustrait, on garde le signe du plus loin de zéro.\
-  $(-7) + 4 = -3$
+- **Même signe** : on additionne, on garde le signe : $(-3) + (-5) = -8$
+- **Signes différents** : on soustrait, on garde le signe du plus loin de zéro : $(-7) + 4 = -3$
 :::
 
 ::: explication
@@ -51,10 +49,8 @@ Moins, c'est « je dois ». Plus, c'est « j'ai ». Je fais le compte de ce qu'i
 [colonne]
 
 ::: definition Multiplier et diviser
-- **Même signe** → résultat **positif**\
-  $(-4) \times (-5) = 20$
-- **Signes différents** → résultat **négatif**\
-  $(-12) \div 3 = -4$
+- **Même signe** : **positif**, $(-4) \times (-5) = 20$
+- **Signes différents** : **négatif**, $(-8) \div 2 = -4$
 :::
 
 ::: explication
@@ -62,19 +58,19 @@ Imagine que le signe « − » veut dire « fais demi-tour ». Un seul demi-tour
 
 (−4) × (−5) : deux « − », deux demi-tours, donc positif : 20.
 
-(−12) ÷ 3 : un seul « − », donc négatif : −4.
+(−8) ÷ 2 : un seul « − », donc négatif : −4.
 [plus simple]
 Je compte les « − ». Un nombre pair de « − » : positif. Un nombre impair : négatif.
 :::
-::::
 
 ::: astuce Soustraire, c'est ajouter l'opposé
-$3 - (-5) = 3 + 5 = 8$ et $2 - 9 = 2 + (-9) = -7$
+$3 - (-5) = 3 + 5 = 8$
 :::
 
 ::: explication
 Enlever une dette, c'est comme recevoir de l'argent. 3 − (−5) : tu as 3 €, et on efface une dette de 5 €. Tu te retrouves avec 8 €.
 :::
+::::
 
 ## 3. Les fractions
 
@@ -85,6 +81,8 @@ Enlever une dette, c'est comme recevoir de l'argent. 3 − (−5) : tu as 3 €,
 | **Multiplier** | Haut × haut, bas × bas | $\dfrac{2}{3} \times \dfrac{5}{7} = \dfrac{10}{21}$ |
 | **Diviser** | Je multiplie par l'**inverse** | $\dfrac{2}{3} \div \dfrac{4}{5} = \dfrac{2}{3} \times \dfrac{5}{4} = \dfrac{10}{12} = \dfrac{5}{6}$ |
 | **Prendre une fraction de** | « de » veut dire **×** | $\dfrac{3}{4}$ de $20 = \dfrac{3}{4} \times 20 = 15$ |
+| **Comparer, ranger** | Même dénominateur, ou écriture décimale | $\dfrac{3}{4} = \dfrac{15}{20} < \dfrac{16}{20} = \dfrac{4}{5}$ |
+| **Décimal → fraction** | Je lis « 75 centièmes », je simplifie | $0{,}75 = \dfrac{75}{100} = \dfrac{3}{4}$ |
 
 ::: piege
 - $2 + 3 \times 4 = 14$, et **pas** 20 : la multiplication passe avant.
