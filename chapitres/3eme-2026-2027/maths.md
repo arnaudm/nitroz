@@ -6,7 +6,7 @@ Priorité : ★★★ très fréquent au brevet, ★★ fréquent, ★ plus rare
 ## Nombres et calculs
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| M01 | Relatifs, fractions, priorités opératoires (bases) | ★★★ | ☑ |
+| M01 | Relatifs, fractions, priorités opératoires (bases ; comparer des fractions, écriture décimale) | ★★★ | ☑ |
 | M02 | Puissances, notation scientifique | ★★ | ☑ |
 | M03 | Racine carrée | ★★ | ☑ |
 | M04 | Arithmétique : diviseurs, nombres premiers, décomposition en facteurs premiers, fraction irréductible | ★★★ | ☑ |
