@@ -44,7 +44,8 @@ l'écran, corrigé automatiquement ; le PDF n'est qu'une version imprimable.
 3. **Les deux feuilles** (`exercices-1.md`, `exercices-2.md`), du facile au type
    brevet (⭐) :
    - un exemple résolu en tête de chaque exercice, sauf le ⭐, avec d'autres
-     valeurs que les questions et sans donner une de leurs réponses ;
+     valeurs que les questions et sans donner une de leurs réponses, à la forme
+     exacte de la réponse attendue (une lettre si le champ attend une lettre) ;
    - **chaque champ porte sa réponse attendue** (`[...=17]`, `☑`, cellule
      `[...=mot]`, expression `[...=$…$]` ou `[...~$…$]`) ; jamais de `[...]` vide ;
    - **une consigne qui ne laisse qu'une réponse juste** : elle fixe la forme
@@ -53,13 +54,34 @@ l'écran, corrigé automatiquement ; le PDF n'est qu'une version imprimable.
      équivalentes, jamais une erreur ;
    - ce qui ne s'écrit pas exactement (phrase, justification, rédaction) va en
      `[lignes N]`, corrigé par l'IA à partir du corrigé ;
+   - **choisir, puis justifier** : le choix va dans une case ou un champ, seule
+     la justification en `[lignes N]` ; plusieurs informations exactes (nature,
+     lieu, date) prennent chacune leur champ, une par ligne ;
+   - **chaque zone suit une phrase qui la nomme** : son libellé est le bloc juste
+     au-dessus. Jamais directement après un tableau (sous un vrai/faux :
+     « Corrige ici les phrases fausses : »), une citation ou `[colonne]` ;
+   - une longueur demandée tient dans sa zone : « 8 à 10 lignes » va avec `[lignes 10]` ;
    - chaque `[cadre N]` est suivi d'un champ de résultat ;
-   - un calcul numérique à détailler s'écrit « Calcule $A = …$ », avec une seule expression et une seule zone de calcul par exercice : la règle corrige alors la zone, sans IA ;
-   - les QCM (`☐`/`☑`) sont bienvenus, même là où le brevet n'en pose pas.
+   - un calcul numérique à détailler se corrige par règle, sans IA, quand la ligne
+     juste au-dessus du cadre ne contient que l'expression (`$A = -3 + 4 \times (-2)$`,
+     `e) $30 - 2 \times (4 + 6) \div 5$ :`), un cadre par expression, ou quand
+     l'énoncé nomme une seule expression (« Calcule $A = \dfrac{2}{3} + …$ ») et
+     que l'exercice n'a qu'un cadre. Le nom est une majuscule, l'expression n'a que
+     des nombres et au moins deux opérations (le README détaille) ;
+   - les QCM (`☐`/`☑`) sont bienvenus, même là où le brevet n'en pose pas. Les
+     cases d'une ligne de tableau, d'un élément de liste ou d'un paragraphe font un
+     groupe ; un QCM en colonne finit chaque ligne par `\` ; plusieurs `☑` : la
+     consigne le dit ;
+   - pas de première cellule d'en-tête vide dans un tableau (`| Phrase | Vrai | Faux |`).
 4. **Le corrigé** (`corrige.md`) : `# Feuille 1` puis `# Feuille 2`, les mêmes
-   numéros d'exercices et de questions, une réponse expliquée par champ, une
-   réponse modèle et une ligne « Attendu : … » pour chaque `[lignes N]` et chaque `[cadre N]` (pour un cadre : ce qui rend les étapes justes, en disant que des étapes exactes regroupées ou sautées sont acceptées, et l'erreur qui la rend fausse), et un
-   encadré `::: piege Erreurs fréquentes à surveiller` à la fin de chaque feuille.
+   numéros d'exercices et de questions, une réponse expliquée par champ, et pour
+   chaque `[lignes N]` comme chaque `[cadre N]`, sous son numéro : une réponse
+   modèle, puis « Attendu : » (obligatoire), « Accepté : » et « À revoir : »
+   (toujours pour un cadre : étapes regroupées ou sautées acceptées, l'erreur qui
+   rend la zone fausse). Les paragraphes d'un modèle de rédaction sont séparés
+   par une ligne vide. Un encadré « Pour le parent » ne contient rien que l'élève
+   ne doive pas lire (il le voit, et l'IA le reçoit). Un encadré
+   `::: piege Erreurs fréquentes à surveiller` à la fin de chaque feuille.
 5. **Vérifier** (voir ci-dessous), puis **cocher** le chapitre dans la liste de
    la matière.
 
@@ -80,6 +102,11 @@ l'écran, corrigé automatiquement ; le PDF n'est qu'une version imprimable.
     **Les accents comptent**, sauf sur une majuscule (« Etat » vaut « État »,
     « etat » non) : inutile d'ajouter la forme sans accent. Un exercice ne peut
     pas porter sur une majuscule, et une autre orthographe admise s'ajoute avec `|` ;
+  - hors français, un article ajouté devant la réponse est accepté : la réponse
+    attendue s'écrit sans article (`[...=Seine]`, pas `[...=Seine|la Seine]`) ;
+  - une réponse en mots à une faute près reste à revoir, avec l'indice « Presque !
+    Vérifie les accents. » ou « … l'orthographe. » (hors français) : jamais de
+    faute d'orthographe en variante `|` ;
   - une liste dans l'ordre : la consigne le dit (« dans l'ordre croissant ») ;
   - dans une cellule de tableau, `|` s'écrit `\|` ;
   - une expression `=` : même écriture à l'ordre près des termes et des facteurs
