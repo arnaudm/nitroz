@@ -104,23 +104,50 @@ const canCorrect = async (attempt: AttemptRow) =>
   attempt.number < MAX_ATTEMPTS &&
   !!(await Answer.where({ attempt_id: attempt.id, correct: false }).first());
 
+// Crée la ligne, sauf si une requête concurrente vient de la créer (clé unique) : null alors
+const createUnlessTaken = async <T>(create: () => Promise<T>): Promise<T | null> => {
+  try {
+    return await create();
+  } catch (error) {
+    if ((error as { code?: string } | null)?.code === 'ER_DUP_ENTRY') {
+      return null;
+    }
+    throw error;
+  }
+};
+
 // À la première correction, l'essai suivant reprend toutes les réponses : les justes
-// verrouillées, les autres à reprendre
+// verrouillées, les autres à reprendre. Des corrections arrivent ensemble (« Valider mes
+// corrections » envoie ce qui attendait) : l'essai est créé une fois, et chacune complète
+// ce qui manque à la copie sans écraser ce qu'une autre y a déjà écrit.
 const ensureDraft = async (session: StudySessionRow, graded: AttemptRow) => {
   const existing = await draftAttempt(session);
-  if (existing && existing.number > graded.number) {
-    return existing;
+  const draft =
+    existing && existing.number > graded.number
+      ? existing
+      : ((await createUnlessTaken(() =>
+          Attempt.create({ study_session_id: session.id, number: graded.number + 1 }),
+        )) ?? (await draftAttempt(session)));
+  if (!draft) {
+    throw new Error('Essai de correction introuvable');
   }
-  const draft = await Attempt.create({ study_session_id: session.id, number: graded.number + 1 });
+  const copied = new Set(
+    (await Answer.where({ attempt_id: draft.id }).list()).map((a) => a.question_ref),
+  );
   for (const answer of await Answer.where({ attempt_id: graded.id }).list()) {
-    await Answer.create({
-      attempt_id: draft.id,
-      question_ref: answer.question_ref,
-      question_label: answer.question_label,
-      value: answer.value,
-      correct: answer.correct === true ? true : null,
-      graded_by: answer.correct === true ? 'carried_over' : null,
-    });
+    if (copied.has(answer.question_ref)) {
+      continue;
+    }
+    await createUnlessTaken(() =>
+      Answer.create({
+        attempt_id: draft.id,
+        question_ref: answer.question_ref,
+        question_label: answer.question_label,
+        value: answer.value,
+        correct: answer.correct === true ? true : null,
+        graded_by: answer.correct === true ? 'carried_over' : null,
+      }),
+    );
   }
   return draft;
 };
@@ -318,13 +345,23 @@ export const saveAnswer = async (
   }
   if (existing) {
     await existing.update({ value });
-  } else {
-    await Answer.create({
+    return { ok: true };
+  }
+  const created = await createUnlessTaken(() =>
+    Answer.create({
       attempt_id: attempt.id,
       question_ref: ref,
       question_label: question.label,
       value,
-    });
+    }),
+  );
+  if (!created) {
+    // la copie de l'essai précédent l'a écrite entre-temps : la correction la remplace
+    const copied = await Answer.where({ attempt_id: attempt.id, question_ref: ref }).first();
+    if (copied?.graded_by === 'carried_over') {
+      return { error: 'locked' };
+    }
+    await copied?.update({ value });
   }
   return { ok: true };
 };

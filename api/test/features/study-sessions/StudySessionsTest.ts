@@ -554,6 +554,30 @@ describe('api/study-sessions, la correction', function () {
     assert.strictEqual(carried, 1);
   });
 
+  it('garde toutes les corrections envoyées en même temps, avant la validation', async () => {
+    const { student, session } = await atWorksheet();
+    const wrong = ['M01-f1-ex1-a', 'M01-f1-ex1-b', 'M01-f1-ex1-c', 'M01-f1-ex1-d'];
+    await fillWorksheet(student.id, session, {
+      ...M01_F1,
+      ...Object.fromEntries(wrong.map((ref) => [ref, '0'])),
+    });
+    await submit(student.id, session.id);
+
+    // « Valider mes corrections » envoie d'un coup ce qui attendait encore
+    const saved = await Promise.all(
+      wrong.map((ref) => save(student.id, session.id, ref, M01_F1[ref])),
+    );
+
+    assert.deepStrictEqual(
+      saved.map((res) => res.statusCode),
+      [204, 204, 204, 204],
+    );
+    const second = await submit(student.id, session.id);
+    assert.strictEqual(second.statusCode, 200);
+    assert.strictEqual(second.data.result.attempt, 2);
+    assert.strictEqual(second.data.result.score, 100);
+  });
+
   it('s’arrête au 3e essai, et ouvre alors le corrigé', async () => {
     const { student, session } = await atWorksheet();
     const wrong = {
