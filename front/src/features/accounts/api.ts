@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { QueryClient } from '@tanstack/react-query';
 
 import { apiClient } from '@/lib/api-client';
 
@@ -8,11 +9,24 @@ const keys = {
   me: ['me'] as const,
 };
 
+// Une lecture du compte partie avant la connexion ne doit pas écraser le compte rangé
+const setMe = async (queryClient: QueryClient, me: Me) => {
+  await queryClient.cancelQueries({ queryKey: keys.me });
+  queryClient.setQueryData(keys.me, me);
+};
+
 export function useMe() {
   return useQuery({
     queryKey: keys.me,
     queryFn: () => apiClient.get<Me>('/api/accounts/me'),
   });
+}
+
+// Sur une page publique : sans session (401) ou sans réponse du serveur, c'est un visiteur.
+// La session est connue dès le premier échec, sans attendre les nouveaux essais.
+export function useSession() {
+  const { data, isPending, failureCount } = useMe();
+  return { me: data, known: !isPending || failureCount > 0 };
 }
 
 export function useSignUp() {
@@ -32,7 +46,7 @@ export function useLoginWithToken() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (token: string) => apiClient.post<Me>('/api/accounts/login/token', { token }),
-    onSuccess: (me) => queryClient.setQueryData(keys.me, me),
+    onSuccess: (me) => setMe(queryClient, me),
   });
 }
 
@@ -41,7 +55,7 @@ export function useLoginWithCode() {
   return useMutation({
     mutationFn: (body: { email: string; code: string }) =>
       apiClient.post<Me>('/api/accounts/login/code', body),
-    onSuccess: (me) => queryClient.setQueryData(keys.me, me),
+    onSuccess: (me) => setMe(queryClient, me),
   });
 }
 
@@ -49,7 +63,7 @@ export function useCompleteOnboarding() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (body: Onboarding) => apiClient.post<Me>('/api/accounts/onboarding', body),
-    onSuccess: (me) => queryClient.setQueryData(keys.me, me),
+    onSuccess: (me) => setMe(queryClient, me),
   });
 }
 
@@ -87,7 +101,7 @@ export function useConfirmEmail() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (token: string) => apiClient.post<Me>('/api/accounts/email/confirm', { token }),
-    onSuccess: (me) => queryClient.setQueryData(keys.me, me),
+    onSuccess: (me) => setMe(queryClient, me),
   });
 }
 

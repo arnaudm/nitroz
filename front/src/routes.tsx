@@ -1,10 +1,11 @@
 import { withFaroRouterInstrumentation } from '@grafana/faro-react';
 import { createBrowserRouter } from 'react-router';
 
-import { AppLayout } from '@/components/layout/app-layout';
 import { FocusLayout } from '@/components/layout/focus-layout';
 import { RouteError } from '@/components/layout/route-error';
 import { SessionLayout } from '@/components/layout/session-layout';
+import { PublicLayout } from '@/features/accounts/pages/public-layout';
+import { VisitorOnly } from '@/features/accounts/pages/visitor-only';
 
 const routes = createBrowserRouter([
   {
@@ -13,12 +14,21 @@ const routes = createBrowserRouter([
     errorElement: <RouteError />,
     children: [
       {
-        element: <AppLayout />,
+        element: <PublicLayout />,
         children: [
-          // lazy par feature : une route n'est téléchargée qu'à la visite
-          { index: true, lazy: () => import('@/features/home/pages/home-page') },
-          { path: 'inscription', lazy: () => import('@/features/accounts/pages/signup-page') },
-          { path: 'connexion', lazy: () => import('@/features/accounts/pages/login-page') },
+          {
+            // le visiteur seulement : un compte connecté arrive dans son espace
+            element: <VisitorOnly />,
+            children: [
+              // lazy par feature : une route n'est téléchargée qu'à la visite
+              { index: true, lazy: () => import('@/features/home/pages/home-page') },
+              {
+                path: 'inscription',
+                lazy: () => import('@/features/accounts/pages/signup-page'),
+              },
+              { path: 'connexion', lazy: () => import('@/features/accounts/pages/login-page') },
+            ],
+          },
           {
             path: 'connexion/lien/:token',
             lazy: () => import('@/features/accounts/pages/login-link-page'),

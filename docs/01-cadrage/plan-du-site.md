@@ -34,7 +34,7 @@ Version du 24/11/2026. Le site s'appelle **Nitroz** (nitroz.fr). Il ne porte pas
 ## Arborescence
 
 ```
-Public
+Public                        connecté : /, /inscription, /connexion mènent à son espace ; ailleurs, « Mon espace » (US-50)
 ├── /                         Présentation du site
 ├── /inscription              L'élève crée son compte : prénom, e-mail, parcours, e-mail d'un parent
 ├── /connexion                Tout le monde : e-mail, puis lien ou code reçu par e-mail
@@ -85,7 +85,7 @@ Administration                réservée aux adresses de ADMIN_EMAILS ; « Page 
 
 | Page | Ce qu'on y voit | Action principale |
 |---|---|---|
-| Présentation | Pour l'élève de 3ème : « Tout le programme de 3ème, par petites séances », puis « deux courtes séances par jour de révision », sans nombre de chapitres. Pas de barre ni de séance : le visiteur n'a encore rien commencé. Puis « Fait pour ceux qui n'aiment pas réviser », un chapitre et ses trois étoiles (à réussir, avec « ta séance compte quand même »), une récompense des parents, toutes les matières (qui arrivent au fil de l'année, en commençant par les maths), ce que le parent voit, quelques questions. La saison pilote tient dans une ligne sous le bouton et dans les questions. Pas de durée promise, pas de papier, pas de fonction promise avant d'exister, le brevet n'apparaît que comme un fait | Créer mon compte |
+| Présentation | Pour l'élève de 3ème : « Tout le programme de 3ème, par petites séances », puis « deux courtes séances par jour de révision », sans nombre de chapitres. Pas de barre ni de séance : le visiteur n'a encore rien commencé. Puis « Fait pour ceux qui n'aiment pas réviser », un chapitre et ses trois étoiles (à réussir, avec « ta séance compte quand même »), une récompense des parents, toutes les matières (qui arrivent au fil de l'année, en commençant par les maths), ce que le parent voit, quelques questions. Le site est gratuit, sans date de fin annoncée : ni ligne sous le bouton, ni « saison pilote » dans les questions (« C'est gratuit ? » : « Oui. »). Pas de durée promise, pas de papier, pas de fonction promise avant d'exister, le brevet n'apparaît que comme un fait | Créer mon compte |
 | Inscription | Prénom, e-mail, classe (« 4ème » ou « 3ème », dès que la 4ème est ouverte, US-42 ; sinon la 3ème, sans choix), e-mail d'un parent (toujours demandé, pour le prévenir) | Recevoir mon lien |
 | Connexion | E-mail. Après envoi : « regarde ta boîte mail », champ pour le code à 6 chiffres, renvoyer le lien | Recevoir mon lien, puis Me connecter |
 | Arrivée par le lien | « C'est bon, tu es connecté », ou lien expiré, ou lien déjà utilisé (avec « Recevoir un nouveau lien ») | Continuer |
@@ -190,6 +190,7 @@ C'est un renard violet en sweat gris marqué d'un éclair, la queue en flamme, v
 
 - **C'est l'élève qui s'inscrit**, avec son adresse e-mail et **celle d'un parent**, toujours demandée (on ne demande pas l'âge). Le compte de l'élève s'ouvre tout de suite. Le parent reçoit un e-mail : il confirme son accord et peut suivre, ou demande la suppression du compte. L'élève n'est jamais bloqué en attendant. Avant 15 ans, la loi demande l'accord d'un parent : ce fonctionnement (accès immédiat, parent prévenu) est à faire valider juridiquement. L'élève peut ensuite inviter d'autres adultes depuis ses réglages.
 - **Personne n'a de mot de passe.** Sur `/connexion`, on donne son e-mail et on reçoit un lien de connexion (« lien magique »). Le lien ne sert qu'une fois et expire au bout de 15 minutes. Il ouvre une session longue sur l'appareil. Le mail contient aussi un **code à 6 chiffres**, pour le cas où le mail est lu sur le téléphone et la séance faite sur l'ordinateur.
+- **Un compte connecté ne revoit pas les pages du visiteur** (30/11/2026, US-50). L'accueil, `/connexion` et `/inscription` le mènent à son espace : `/aujourdhui` (ou `/bienvenue` tant qu'elle n'est pas faite) pour l'élève, `/famille` pour l'adulte. Sur les autres pages publiques (mentions légales, confidentialité, page introuvable, lien de connexion, invitation), l'en-tête remplace « Se connecter » et « Créer mon compte » par « Mon espace ».
 - Pas de QR code : n'importe qui pourrait le scanner et entrer dans le compte de l'élève.
 - **Un adulte qui suit un élève a un niveau d'accès**, choisi à l'invitation, et non un lien de parenté. Un élève peut en inviter autant qu'il veut.
   - **Suivi complet** : tout, comme un parent : réponses, notes, « pas compris », trajectoire, récompenses. Il peut inviter d'autres adultes et changer leur niveau.

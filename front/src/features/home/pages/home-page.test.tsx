@@ -10,6 +10,18 @@ import { renderWithProviders } from '@/test/render';
 import { HomePage } from './home-page';
 
 describe('HomePage', () => {
+  it('garde un titre quand les classes ne se chargent pas', async () => {
+    server.use(http.get('/api/tracks', () => HttpResponse.json({}, { status: 500 })));
+    renderWithProviders(<HomePage />);
+
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: 'Tout ton programme, par petites séances.',
+      }),
+    ).toBeInTheDocument();
+  });
+
   it('dit ce qu’est le site et propose de créer un compte', async () => {
     renderWithProviders(<HomePage />);
 
@@ -19,9 +31,8 @@ describe('HomePage', () => {
         name: 'Tout le programme de 3ème, par petites séances.',
       }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText('Gratuit cette année : la saison pilote est ouverte aux élèves de 3ème.'),
-    ).toBeInTheDocument();
+    expect(screen.queryByText(/Gratuit cette année|saison pilote/)).not.toBeInTheDocument();
+    expect(screen.getByText('Oui.')).toBeInTheDocument();
     expect(screen.queryByText(/4ème/)).not.toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: 'Créer mon compte' })[0]).toHaveAttribute(
       'href',
@@ -64,11 +75,7 @@ describe('HomePage', () => {
       }),
     ).toBeInTheDocument();
     expect(document.title).toBe('Révise ta 4ème ou ta 3ème, par petites séances · Nitroz');
-    expect(
-      screen.getByText(
-        'Gratuit cette année : la saison pilote est ouverte aux élèves de 4ème et de 3ème.',
-      ),
-    ).toBeInTheDocument();
+    expect(screen.queryByText(/Gratuit cette année|saison pilote/)).not.toBeInTheDocument();
     expect(screen.getByText('Pourquoi commencer dès la 4ème ?')).toBeInTheDocument();
     expect(screen.getByText('Et les autres classes ?')).toBeInTheDocument();
   });

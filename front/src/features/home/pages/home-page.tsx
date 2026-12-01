@@ -24,14 +24,8 @@ const textsOf = (tracks: Track[]) => {
   const open = classesOf(tracks);
   const classes = open.map((t) => t.programme);
   const several = classes.length > 1;
-  const season = open[0]?.name.split(', ')[1] ?? '';
   const faq: [string, string][] = [
-    [
-      'C’est gratuit ?',
-      several
-        ? `Oui, pendant toute la saison pilote ${season}, en ${classes.join(' comme en ')}.`
-        : `Oui, pendant toute la saison pilote, pour l’année de ${open[0]?.name.replace(', ', ' ') ?? ''}.`,
-    ],
+    ['C’est gratuit ?', 'Oui.'],
     ['Ça marche sur téléphone ?', 'Oui : téléphone, tablette ou ordinateur. Rien à installer.'],
     [
       'Il faut réviser combien ?',
@@ -52,7 +46,6 @@ const textsOf = (tracks: Track[]) => {
     headline: several
       ? `Révise ${classes.map((c) => `ta ${c}`).join(' ou ')}, par petites séances`
       : `Tout le programme de ${classes[0]}, par petites séances`,
-    free: `Gratuit cette année : la saison pilote est ouverte aux élèves de ${classes.join(' et de ')}.`,
     faq,
   };
 };
@@ -61,16 +54,19 @@ const textsOf = (tracks: Track[]) => {
 // les aperçus sont des exemples, présentés comme tels.
 // Pas de nombre de chapitres en accroche : on montre la prochaine marche, pas l'escalier.
 export function HomePage() {
-  const { data } = useOpenTracks();
+  const { data, isPending, failureCount } = useOpenTracks();
+  // dès le premier échec, sans attendre les nouveaux essais
+  const waiting = isPending && failureCount === 0;
   const texts = data && data.tracks.length > 0 ? textsOf(data.tracks) : null;
+  const headline = texts?.headline ?? 'Tout ton programme, par petites séances';
   return (
     <>
-      <PageTitle>{texts?.headline ?? 'Nitroz, par petites séances'}</PageTitle>
+      <PageTitle>{headline}</PageTitle>
       <section className="grid items-center gap-10 pt-10 pb-2 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16">
         <div>
           <DisplayTitle>
-            {/* le titre attend les classes ouvertes : il les nomme */}
-            {texts ? <AnimatedText key={texts.headline} text={`${texts.headline}.`} /> : '\u00a0'}
+            {/* le titre attend les classes ouvertes pour les nommer ; sans elles, un titre qui ne les nomme pas */}
+            {waiting ? '\u00a0' : <AnimatedText key={headline} text={`${headline}.`} />}
           </DisplayTitle>
           <Lead className={`mt-5 max-w-[40ch] ${riseClass} [--delay:350ms]`}>
             Deux courtes séances par jour de révision : le site te dit quoi réviser, et chaque
@@ -84,9 +80,6 @@ export function HomePage() {
             </ButtonLink>
             <TextLink to="/connexion">J’ai déjà un compte</TextLink>
           </div>
-          {texts && (
-            <p className={`mt-4 text-xs text-muted ${riseClass} [--delay:600ms]`}>{texts.free}</p>
-          )}
         </div>
         {/* le renard, en grand derrière l'exemple d'exercice qu'il présente */}
         <div className="relative isolate pt-44 sm:pt-56">
