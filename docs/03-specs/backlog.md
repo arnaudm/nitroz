@@ -60,6 +60,7 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 | [US-48](us/US-48.md) | Lire le corrigé sur ma feuille, avec la même mise en page | À faire |
 | [US-49](us/US-49.md) | Imprimer une fiche telle que je la vois sur le site | À faire |
 | [US-52](us/US-52.md) | Écrire une feuille d'exercices dont chaque question dit ce qu'elle attend et comment elle se corrige | À faire |
+| [US-53](us/US-53.md) | Cocher Vrai ou Faux, Oui ou Non, sans pouvoir cocher les deux | À faire |
 
 ## À lire avec les US
 
