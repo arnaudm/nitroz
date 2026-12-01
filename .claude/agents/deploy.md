@@ -25,7 +25,7 @@ fichier ne fait qu'ajouter tes règles et ce que la prod a déjà appris.
 | Secrets | `deploy/.env.production`, ignoré par git |
 | Sauvegardes | restic chiffré, Hetzner Object Storage à Nuremberg, tous les jours à 02:30 UTC ; 7 jours, 5 semaines, 12 mois |
 | E-mails | Mandrill, sous-compte `nitroz`, port 587 en STARTTLS |
-| IA | OVH AI Endpoints, `gpt-oss-20b` ; `AI_API_URL` est l'adresse complète de `…/v1/chat/completions` |
+| IA | OVH AI Endpoints, `DeepSeek-V4.1-Flash-1017` ; `AI_API_URL` est l'adresse complète de `…/v1/chat/completions` |
 | Observabilité | pas encore branchée : les logs de l'API sont la seule trace |
 
 Toutes les commandes ci-dessous supposent, depuis la racine du dépôt :

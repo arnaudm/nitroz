@@ -12,6 +12,13 @@
     "skipLibCheck": true,
     "types": ["node", "mocha"]
   },
-  "include": ["app.ts", "instrumentation.ts", "app/**/*.ts", "seeds/**/*.ts", "test/**/*.ts"],
+  "include": [
+    "app.ts",
+    "instrumentation.ts",
+    "app/**/*.ts",
+    "seeds/**/*.ts",
+    "test/**/*.ts",
+    "eval/**/*.ts"
+  ],
   "exclude": ["node_modules", "dist"]
 }

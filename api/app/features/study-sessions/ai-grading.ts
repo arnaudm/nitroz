@@ -1,4 +1,5 @@
 import { askJson } from '../../shared/ai';
+import type { Message } from '../../shared/ai';
 import { getExerciseForAi } from '../tracks/chapters.service';
 import { getTrack } from '../tracks/tracks.service';
 import type { Question } from '../tracks/worksheet';
@@ -13,10 +14,11 @@ const programmeOf = (track: string) => getTrack(track)?.programme ?? 'collège';
 const SYSTEM = (
   programme: string,
 ) => `Tu corriges la réponse d'un élève de ${programme} à une question d'une feuille d'exercices.
-Tu reçois l'énoncé de l'exercice, son corrigé (la réponse modèle et ce qu'elle doit contenir), la question et la réponse de l'élève.
+Tu reçois l'énoncé de l'exercice, son corrigé, la question et la réponse de l'élève. Dans le corrigé, chaque zone a sa réponse modèle, puis « Attendu : » (ce sans quoi la réponse est à revoir), parfois « Accepté : » (ce qui est juste aussi) et « À revoir : » (ce qui la rend fausse).
 Ne juge que cette question : les autres questions de l'exercice sont corrigées à part, ne reproche jamais ce qui leur appartient.
 
 Rédaction : elle est juste si elle donne la bonne idée, même plus courte que le corrigé, avec d'autres mots, des fautes d'orthographe ou une présentation différente. Elle est fausse si l'idée est fausse, hors sujet ou absente.
+Juge sur le fond ce que la ligne « Attendu » exige : n'exige ni un élément qu'elle ne cite pas, ni une phrase recopiée en entier. Un élément exigé remplacé par un autre (une autre date, un autre pays) reste faux.
 
 Zone de calcul : l'élève y écrit ses étapes. Le résultat final se saisit dans un champ à part, corrigé à part : ne l'exige jamais ici.
 L'élève écrit au clavier : * ou x pour ×, / ou : pour ÷ ; « -3 -8 » se lit -3 - 8.
@@ -40,6 +42,25 @@ export interface AiGrade {
   missing: string;
 }
 
+// Ce qui part à l'IA : les consignes, puis l'exercice, la question et la réponse
+export const gradingMessages = (
+  programme: string,
+  exercise: { statement: string; answerKey: string },
+  question: Question,
+  answer: string,
+): Message[] => [
+  { role: 'system', content: SYSTEM(programme) },
+  {
+    role: 'user',
+    content: [
+      `Énoncé :\n${exercise.statement}`,
+      `Corrigé :\n${exercise.answerKey}`,
+      `Question (${question.kind === 'calc' ? 'zone de calcul' : 'rédaction'}) : ${question.label}`,
+      `Réponse de l'élève :\n${answer}`,
+    ].join('\n\n'),
+  },
+];
+
 export const exerciseNumber = (ref: string) => Number(/-ex(\d+)-/.exec(ref)?.[1] ?? 0);
 
 export const gradeWithAi = async (
@@ -53,18 +74,7 @@ export const gradeWithAi = async (
   if (!exercise) {
     throw new Error('corrigé introuvable pour cet exercice');
   }
-  const result = await askJson([
-    { role: 'system', content: SYSTEM(programmeOf(track)) },
-    {
-      role: 'user',
-      content: [
-        `Énoncé :\n${exercise.statement}`,
-        `Corrigé :\n${exercise.answerKey}`,
-        `Question (${question.kind === 'calc' ? 'zone de calcul' : 'rédaction'}) : ${question.label}`,
-        `Réponse de l'élève :\n${answer}`,
-      ].join('\n\n'),
-    },
-  ]);
+  const result = await askJson(gradingMessages(programmeOf(track), exercise, question, answer));
   if (typeof result.juste !== 'boolean') {
     throw new Error('réponse de l’IA mal formée');
   }

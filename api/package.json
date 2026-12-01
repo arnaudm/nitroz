@@ -16,7 +16,8 @@
     "test": "mocha",
     "typecheck": "tsc --noEmit",
     "format": "oxfmt",
-    "format:check": "oxfmt --check"
+    "format:check": "oxfmt --check",
+    "eval:ai": "tsx eval/ai-grading.ts"
   },
   "dependencies": {
     "@igojs/db": "6.6.1",

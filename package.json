@@ -15,6 +15,7 @@
     "reseed": "pnpm --filter ./api reseed",
     "pdf": "node scripts/pdf/build.mjs",
     "maquette": "node scripts/maquette/build.mjs",
+    "eval:ai": "pnpm --filter ./api eval:ai",
     "prepare": "husky",
     "format": "oxfmt",
     "format:check": "oxfmt --check",

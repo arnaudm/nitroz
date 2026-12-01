@@ -36,6 +36,7 @@ pnpm seed          # données de dev
 pnpm reseed        # recrée la base, migre et resème (demande son nom)
 pnpm pdf           # PDF des fiches — voir « Fiches et PDF »
 pnpm maquette      # données de la maquette
+pnpm eval:ai       # rejoue le jeu d'essai de la correction par l'IA (payant)
 ```
 
 Une commande ciblée passe par un filtre : `pnpm --filter ./api test`.
