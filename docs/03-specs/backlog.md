@@ -57,12 +57,13 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 | [US-45](us/US-45.md) | Suivre les inscriptions et l'activité du site | ✅ Livrée le 30/11/2026 |
 | [US-46](us/US-46.md) | Dépanner un compte | ✅ Livrée le 30/11/2026 |
 | [US-47](us/US-47.md) | Recopier l'unité sans être compté à revoir | ✅ Livrée le 30/11/2026 |
+| [US-52](us/US-52.md) | Écrire une feuille d'exercices dont chaque question dit ce qu'elle attend et comment elle se corrige | À faire |
 
 ## À lire avec les US
 
 - [Règles valables pour toutes les US](regles.md) : ton, sobriété, mobile, accessibilité.
 - [Tâches techniques](taches-techniques.md) : ce qui sert plusieurs US.
-- [Chantiers de contenu](chantiers-de-contenu.md) : ce que les fiches doivent avoir pour que les US marchent.
+- [Chantiers de contenu](chantiers-de-contenu.md) : ce que les fiches doivent avoir pour que les US marchent, dont [la mise au format de US-52](chantiers-de-contenu.md#mettre-les-feuilles-au-format-de-us-52), qui suit sa livraison.
 - [Règles métier](regles-metier.md) : étoiles, essais, séances du jour, semaine, série, récompenses, trajectoire et cible, avec des exemples chiffrés.
 - [Réponses attendues](reponses-attendues.md) : ce que porte une feuille pour être corrigée sans personne (réponses, consigne pour l'IA, indices, identifiants).
 - [Plus tard](plus-tard.md) : mascotte, badges, squad, et ce qui est hors backlog pour l'instant.
