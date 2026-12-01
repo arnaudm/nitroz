@@ -23,7 +23,7 @@ duree: 20 min
 [lignes 3]
 ::::
 
-3\. Quel type de guerre cette photographie illustre-t-elle ? Justifie.
+3\. Cette photo montre-t-elle la guerre de position ou la guerre totale ? Justifie.
 
 [lignes 2]
 
@@ -31,7 +31,7 @@ duree: 20 min
 
 **Sujet** : Montrez que la Première Guerre mondiale est une **guerre totale**.
 
-Rédige 8 à 10 lignes, un paragraphe par thème : **les soldats** ; **l'économie et les femmes** ; **les esprits et les colonies**. Une date ou un exemple par paragraphe.
+Rédige 6 à 8 lignes, un paragraphe par thème : **les soldats** ; **l'économie et les femmes** ; **les esprits et les colonies**. Une date ou un exemple par paragraphe.
 
 **Début :** *De 1914 à 1918, la Première Guerre mondiale oppose… On parle de guerre totale car…*\
 **Fin :** *Ainsi, toute la société est mobilisée… Le bilan est très lourd :…*

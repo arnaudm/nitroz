@@ -5,7 +5,7 @@ duree: 15 min
 
 ## Exercice 1 : Les repères
 
-Écris la lettre de l'événement qui correspond à chaque date. *Exemple :* août 1914 → début de la guerre (pas dans la liste).
+Écris la lettre de l'événement qui correspond à chaque date. *Exemple :* août 1914 → **E**.
 
 ::::colonnes
 | Date | Lettre |
@@ -20,7 +20,8 @@ duree: 15 min
 **A.** Armistice\
 **B.** Traité de Versailles\
 **C.** Génocide des Arméniens\
-**D.** Bataille de Verdun
+**D.** Bataille de Verdun\
+**E.** Début de la guerre
 ::::
 
 ## Exercice 2 : Le vocabulaire
@@ -32,18 +33,18 @@ Trouve le mot qui correspond à chaque définition. *Exemple :* Contrôle des jo
 3. Accord qui met fin aux combats : [...=armistice|un armistice|l'armistice]
 4. Extermination volontaire et organisée d'un peuple : [...=génocide|un génocide]
 5. Guerre qui mobilise toutes les ressources d'un pays (soldats, économie, civils) : [...=guerre totale|une guerre totale]
-6. Informations orientées pour influencer l'opinion : [...=propagande|la propagande]
+6. Informations orientées pour influencer l'opinion : [...=propagande|la propagande|bourrage de crâne|le bourrage de crâne]
 
 ## Exercice 3 : Vrai ou faux ? ⭐
 
-Coche, puis corrige les phrases fausses.
-
-| | Vrai | Faux |
+| Phrase | Vrai | Faux |
 |---|---|---|
 | a) La Première Guerre mondiale commence en 1916. | ☐ | ☑ |
 | b) Pendant la guerre, des femmes travaillent dans les usines d'armement. | ☑ | ☐ |
 | c) Dès la fin de 1914, les soldats vivent dans des tranchées. | ☑ | ☐ |
 | d) Le génocide des Arméniens est commis par l'Allemagne. | ☐ | ☑ |
 | e) Les colonies françaises envoient des soldats en Europe. | ☑ | ☐ |
+
+Corrige ici les phrases fausses :
 
 [lignes 2]
