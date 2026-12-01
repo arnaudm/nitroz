@@ -125,6 +125,10 @@ test.describe('correction', () => {
     await expect(page.getByText('Tu peux encore corriger les questions en orange.')).toBeVisible();
     const wrong = session.lesson.getByRole('textbox', { name: /à revoir, modifiable$/ });
     await expect(wrong).toHaveValue('999');
+    // cliquer dans le champ à revoir le montre prêt à être corrigé, comme sur la feuille
+    await expect(wrong).toHaveCSS('outline-style', 'none');
+    await wrong.click();
+    await expect(wrong).toHaveCSS('outline-style', 'solid');
     await wrong.fill(M01_F1[0]!);
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])

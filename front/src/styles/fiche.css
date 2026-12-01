@@ -432,6 +432,19 @@
   outline-offset: 2px;
   cursor: pointer;
 }
+/* Le champ qu'on corrige réagit comme sur la feuille : sans ça, cliquer n'y change rien */
+.fiche .rep[data-modifiable]:focus,
+.fiche .redac[data-modifiable]:focus,
+.fiche math-field.mf[data-modifiable]:focus-within {
+  border-style: solid !important;
+  border-color: var(--m) !important;
+  background-color: var(--m-soft) !important;
+  outline: 2px solid var(--m);
+  outline-offset: 2px;
+}
+.fiche .coche[data-modifiable]:focus-visible {
+  outline: 3px solid var(--m);
+}
 .fiche .coche[data-etat='ok']:checked {
   background-color: var(--paper-ok) !important;
 }

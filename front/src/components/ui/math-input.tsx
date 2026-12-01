@@ -156,6 +156,7 @@ export function MathInput({
       data-etat={state}
       aria-label={label}
       aria-invalid={state === 'redo' || undefined}
+      data-modifiable={(state === 'redo' && !readOnly) || undefined}
       math-virtual-keyboard-policy="manual"
     />
   );
