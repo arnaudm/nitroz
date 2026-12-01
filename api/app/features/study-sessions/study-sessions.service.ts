@@ -35,6 +35,7 @@ import {
   gradeAnswer,
   gradeCalc,
   hintOf,
+  nearMissHint,
   scoreOf,
   statementTarget,
 } from './grading';
@@ -418,7 +419,11 @@ export const submitWorksheet = async (
           return null;
         }
       }
-      await row.update({ correct, graded_by: correct === null ? null : 'rule' });
+      await row.update({
+        correct,
+        graded_by: correct === null ? null : 'rule',
+        feedback: correct === false ? nearMissHint(question, row.value) : null,
+      });
       return correct;
     }),
   );

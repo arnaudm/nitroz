@@ -243,10 +243,10 @@ describe('api/study-sessions', function () {
   });
 });
 
-// Un élève dont la séance de M01 en est à la feuille 1
-const atWorksheet = async () => {
+// Un élève dont la séance de M01 (ou d'un autre chapitre) en est à la feuille 1
+const atWorksheet = async (chapter = 'M01') => {
   const student = await createStudent();
-  const started = await start(student.id);
+  const started = await start(student.id, chapter);
   const res = await agent.post(`/api/study-sessions/${started.data.id}/lesson-read`, {
     session: { userId: student.id },
   });
@@ -450,6 +450,62 @@ describe('api/study-sessions, la correction', function () {
       session: { userId: student.id },
     });
     assert.strictEqual(key.statusCode, 409);
+  });
+
+  it('accepte un article devant un mot de vocabulaire, et n’envoie pas vers un encadré absent', async () => {
+    const { student, session } = await atWorksheet('H01');
+    assert.doesNotMatch(session.lessonHtml, /class="box methode"/);
+    const answers: Record<string, string> = {
+      'H01-f1-ex2-b': 'les tranchées',
+      'H01-f1-ex2-c': 'traité de versailles',
+    };
+    for (const q of session.worksheet.questions) {
+      await save(student.id, session.id, q.ref, q.kind === 'check' ? [0] : (answers[q.ref] ?? 'x'));
+    }
+
+    const res = await submit(student.id, session.id);
+
+    assert.strictEqual(res.data.result.marks['H01-f1-ex2-b'], true);
+    assert.strictEqual(res.data.result.marks['H01-f1-ex2-c'], false);
+    const hint = res.data.result.hints['H01-f1-ex2-c'];
+    assert.match(hint, /fiche de cours/);
+    assert.doesNotMatch(hint, /Méthode|pas à pas/);
+  });
+
+  it('dit qu’une réponse est presque juste, à l’orthographe près, et l’enregistre', async () => {
+    const { student, session } = await atWorksheet('H01');
+    const answers: Record<string, string> = {
+      'H01-f1-ex2-b': 'tranchees',
+      'H01-f1-ex2-c': 'armistise',
+      'H01-f1-ex2-d': 'traité de Versailles',
+    };
+    for (const q of session.worksheet.questions) {
+      await save(student.id, session.id, q.ref, q.kind === 'check' ? [0] : (answers[q.ref] ?? 'x'));
+    }
+
+    const res = await submit(student.id, session.id);
+
+    const { marks, feedback, hints } = res.data.result;
+    assert.strictEqual(marks['H01-f1-ex2-b'], false);
+    assert.strictEqual(feedback['H01-f1-ex2-b'], 'Presque ! Vérifie les accents.');
+    assert.strictEqual(feedback['H01-f1-ex2-c'], 'Presque ! Vérifie l’orthographe.');
+    assert.strictEqual(feedback['H01-f1-ex2-d'], undefined);
+    assert.match(hints['H01-f1-ex2-d'], /fiche de cours/);
+    const first = await Attempt.where({ study_session_id: session.id, number: 1 }).first();
+    const row = await Answer.where({ attempt_id: first!.id, question_ref: 'H01-f1-ex2-b' }).first();
+    assert.strictEqual(row?.graded_by, 'rule');
+    assert.strictEqual(row?.feedback, 'Presque ! Vérifie les accents.');
+
+    // corrigée sur le résultat, elle passe juste ; l'autre reste presque
+    await save(student.id, session.id, 'H01-f1-ex2-b', 'tranchées');
+    const second = await submit(student.id, session.id);
+
+    assert.strictEqual(second.data.result.marks['H01-f1-ex2-b'], true);
+    assert.strictEqual(second.data.result.feedback['H01-f1-ex2-b'], undefined);
+    assert.strictEqual(
+      second.data.result.feedback['H01-f1-ex2-c'],
+      'Presque ! Vérifie l’orthographe.',
+    );
   });
 
   it('se corrige sur le résultat : les justes verrouillées, les autres gardent la réponse', async () => {

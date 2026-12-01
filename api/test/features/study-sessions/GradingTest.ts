@@ -5,6 +5,7 @@ import {
   gradeAnswer,
   gradeCalc,
   matches,
+  nearMissHint,
   scoreOf,
   statementTarget,
 } from '../../../app/features/study-sessions/grading';
@@ -18,13 +19,25 @@ const text = (expected?: string[]): Question => ({
   expected,
 });
 
+// un champ de vocabulaire, hors français par défaut
+const vocab = (expected: string[], ref = 'H01-f1-ex2-b'): Question => ({ ...text(expected), ref });
+
 const byAi = (feedback: string | null) => ({ feedback, graded_by: 'ai' });
+
+// L'indice d'une réponse presque juste, qui reste à revoir
+const hint = (question: Question, value: string) => {
+  assert.strictEqual(gradeAnswer(question, value), false, value);
+  return nearMissHint(question, value);
+};
 
 describe('study-sessions/grading', function () {
   describe('un nombre se compare en valeur', function () {
     it('accepte une majuscule sans accent, jamais une minuscule', () => {
       assert.ok(matches('Etat', 'État'));
       assert.ok(matches('ETAT', 'État'));
+      assert.ok(matches('coeur', 'cœur'));
+      assert.ok(matches('COEUR', 'Cœur'));
+      assert.ok(matches('cœur', 'coeur'));
       assert.ok(matches('Ecosse', 'Écosse'));
       assert.ok(matches('A Paris', 'À Paris'));
       assert.ok(matches('Elysée', 'Élysée'));
@@ -120,6 +133,134 @@ describe('study-sessions/grading', function () {
 
     it('garde les accents', () => {
       assert.ok(!matches('preposition', 'préposition'));
+    });
+  });
+
+  describe('un article ajouté devant un mot', function () {
+    it('ne rend pas fausse une réponse attendue écrite sans article', () => {
+      const tranchee = vocab(['tranchée', 'une tranchée', 'tranchées']);
+      for (const v of ['les tranchées', 'Les tranchées', 'la tranchée', 'des tranchées']) {
+        assert.strictEqual(gradeAnswer(tranchee, v), true, v);
+      }
+      assert.strictEqual(gradeAnswer(vocab(['armistice']), 'l’armistice'), true);
+      assert.strictEqual(gradeAnswer(vocab(['acier']), "de l'acier"), true);
+      assert.strictEqual(gradeAnswer(vocab(['sève élaborée']), 'de la sève élaborée'), true);
+      assert.strictEqual(gradeAnswer(vocab(['11 novembre 1918']), 'le 11 novembre 1918'), true);
+      // l'article ne rattrape pas un autre mot
+      assert.strictEqual(gradeAnswer(tranchee, 'les tranchés'), false);
+      assert.strictEqual(gradeAnswer(vocab(['armistice']), 'le traité de Versailles'), false);
+    });
+
+    it('est exigé quand la réponse attendue l’écrit', () => {
+      assert.strictEqual(gradeAnswer(vocab(['la fibre']), 'fibre'), false);
+      assert.strictEqual(gradeAnswer(vocab(['la fibre']), 'une fibre'), false);
+    });
+
+    it('ne touche ni un article attendu, ni une lettre, ni un nombre', () => {
+      assert.strictEqual(gradeAnswer(vocab(['le']), 'la'), false);
+      assert.strictEqual(gradeAnswer(vocab(['le']), 'le'), true);
+      assert.strictEqual(gradeAnswer(vocab(['A']), 'la A'), false);
+      assert.strictEqual(gradeAnswer(vocab(['17']), 'le 17'), false);
+      assert.strictEqual(gradeAnswer(vocab(['2/3']), 'les 2/3'), false);
+    });
+
+    it('compte en français, où il peut être l’objet de la question', () => {
+      assert.strictEqual(gradeAnswer(vocab(['le'], 'F02-f2-ex2-a'), 'la'), false);
+      assert.strictEqual(gradeAnswer(vocab(['ont'], 'F09-f1-ex1-f'), "l'ont"), false);
+      assert.strictEqual(gradeAnswer(vocab(['lui'], 'F02-f2-ex2-c'), 'la lui'), false);
+      assert.strictEqual(
+        gradeAnswer(vocab(['sonnet', 'un sonnet'], 'F18-f1-ex2-c'), 'le sonnet'),
+        false,
+      );
+    });
+  });
+
+  describe('une réponse presque juste, à l’orthographe près', function () {
+    const ACCENTS = 'Presque ! Vérifie les accents.';
+    const SPELLING = 'Presque ! Vérifie l’orthographe.';
+
+    it('dit de vérifier les accents quand seuls eux diffèrent', () => {
+      const tranchee = vocab(['tranchée', 'une tranchée', 'tranchées']);
+      for (const v of ['tranchees', 'Tranchees', 'les tranchees']) {
+        assert.strictEqual(hint(tranchee, v), ACCENTS, v);
+      }
+      assert.strictEqual(gradeAnswer(tranchee, 'tranchées'), true);
+      assert.strictEqual(gradeAnswer(tranchee, 'TRANCHEES'), true);
+      assert.strictEqual(hint(vocab(['Clemenceau']), 'Clémenceau'), ACCENTS);
+      assert.strictEqual(hint(vocab(['garçon']), 'garcon'), ACCENTS);
+    });
+
+    it('dit de vérifier l’orthographe pour une lettre, un trait d’union ou « oe »', () => {
+      const propagande = vocab([
+        'propagande',
+        'la propagande',
+        'bourrage de crâne',
+        'le bourrage de crâne',
+      ]);
+      assert.strictEqual(hint(propagande, 'bourrage de crane'), ACCENTS);
+      assert.strictEqual(hint(propagande, 'bourage de crâne'), SPELLING);
+      assert.strictEqual(hint(propagande, 'propagnde'), SPELLING);
+      const armistice = vocab(['armistice']);
+      for (const v of ['armistise', 'armisitce', 'armistices', 'l’armistise']) {
+        assert.strictEqual(hint(armistice, v), SPELLING, v);
+      }
+      assert.strictEqual(hint(vocab(['Versailles']), 'Versailes'), SPELLING);
+      assert.strictEqual(hint(vocab(['Clemenceau']), 'Clémanceau'), SPELLING);
+      assert.strictEqual(hint(vocab(['Sainte-Hélène']), 'Sainte Hélène'), SPELLING);
+      assert.strictEqual(hint(vocab(['Sainte-Hélène']), 'sainte helene'), SPELLING);
+      assert.strictEqual(hint(vocab(['tranchée']), 'tarnchée'), SPELLING);
+      assert.strictEqual(hint(vocab(['cœur']), 'ceour'), SPELLING);
+    });
+
+    it('préfère les accents quand une autre forme diffère d’une lettre', () => {
+      // « tranchee » à une lettre de « tranchée », aux accents près de « tranchées »
+      assert.strictEqual(hint(vocab(['tranchée', 'tranchées']), 'tranchees'), ACCENTS);
+    });
+
+    it('garde l’indice générique pour une autre réponse', () => {
+      const armistice = vocab(['armistice']);
+      assert.strictEqual(hint(armistice, 'armstise'), null);
+      assert.strictEqual(hint(armistice, 'traité de Versailles'), null);
+      assert.strictEqual(hint(armistice, 'armistice armistice'), null);
+    });
+
+    it('ne compte pas une lettre dans un mot de moins de 5 lettres', () => {
+      assert.strictEqual(hint(vocab(['ADN']), 'ARN'), null);
+      assert.strictEqual(hint(vocab(['mur de Berlin']), 'mur du Berlin'), null);
+      assert.strictEqual(hint(vocab(['lampe A']), 'lampe B'), null);
+      assert.strictEqual(hint(vocab(['le chat']), 'les chat'), null);
+    });
+
+    it('ne compte jamais un chiffre', () => {
+      const date = vocab(['11 novembre 1918']);
+      assert.strictEqual(hint(date, '11 novembre 1917'), null);
+      assert.strictEqual(hint(date, '11 novembr 1918'), SPELLING);
+      assert.strictEqual(hint(vocab(['CO₂']), 'CO₃'), null);
+    });
+
+    it('compare telle quelle une forme écrite avec son article', () => {
+      assert.strictEqual(hint(vocab(['la fibre']), 'la fibr'), SPELLING);
+      assert.strictEqual(hint(vocab(['la fibre']), 'fibre'), null);
+    });
+
+    it('ne s’applique pas en français, où l’orthographe est l’objet de la question', () => {
+      assert.strictEqual(hint(vocab(['à'], 'F09-f1-ex1-a'), 'a'), null);
+      assert.strictEqual(hint(vocab(['mangées'], 'F08-f1-ex1-a'), 'mangés'), null);
+      assert.strictEqual(hint(vocab(['tranchée'], 'F23-f1-ex1-a'), 'tranchee'), null);
+    });
+
+    it('ne touche ni un nombre, ni une expression, ni une lettre seule, ni une case', () => {
+      assert.strictEqual(hint(text(['12,5']), '12,6'), null);
+      assert.strictEqual(hint(text(['3/4']), '3/5'), null);
+      assert.strictEqual(nearMissHint(text(['$2x+3$']), '2y+3'), null);
+      assert.strictEqual(hint(vocab(['A']), 'B'), null);
+      assert.strictEqual(hint(vocab(['é']), 'e'), null);
+      const check: Question = { ...vocab([]), kind: 'check', correct: [0] };
+      assert.strictEqual(nearMissHint(check, [1]), null);
+      const calc: Question = { ...vocab(['armistice']), kind: 'calc' };
+      assert.strictEqual(nearMissHint(calc, 'armistise'), null);
+      const writing: Question = { ...vocab(['armistice']), kind: 'writing' };
+      assert.strictEqual(nearMissHint(writing, 'armistise'), null);
     });
   });
 

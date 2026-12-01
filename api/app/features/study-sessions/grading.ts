@@ -37,6 +37,9 @@ const asText = (value: string) =>
     .replace(/[’‘`´]/g, "'")
     .replace(/[«»“”"]/g, '')
     .replace(MINUS, '-')
+    // « coeur » vaut « cœur » : c'est l'usage au clavier
+    .replace(/œ/g, 'oe')
+    .replace(/Œ/g, 'OE')
     // les espaces qui se suivent n'en font qu'une
     .replace(/[\s  ]+/g, ' ')
     // « 1;2;3 » vaut « 1 ; 2 ; 3 », « 25% » vaut « 25 % »
@@ -62,6 +65,37 @@ export const matches = (value: string, expected: string, unit: string | null = n
   }
   return sameLetters(asText(value), asText(expected));
 };
+
+// L'article en tête d'une réponse (« les », « l' », « de la »…), ou l'article seul
+const ARTICLE = /^(?:(?:de )?l'|(?:le|la|les|une?|des|du|de la)(?: |$))\s*/i;
+
+// « les tranchées » vaut « tranchées » : l'article ajouté devant une réponse attendue
+// écrite sans ne la rend pas fausse. Une réponse attendue écrite avec son article
+// l'exige (« la fibre »), un article seul (« le ») ou une lettre (« A ») reste exact.
+const matchesWithoutArticle = (value: string, expected: string) => {
+  const rest = withoutArticle(value, expected);
+  return rest !== null && sameLetters(rest, asText(expected));
+};
+
+// La réponse sans son article, si la forme attendue s'écrit sans ; null sinon
+const withoutArticle = (value: string, expected: string) => {
+  const wanted = asText(expected);
+  if (
+    asNumber(expected) !== null ||
+    asFraction(expected) !== null ||
+    ARTICLE.test(wanted) ||
+    [...wanted].length < 2
+  ) {
+    return null;
+  }
+  const given = asText(value);
+  const rest = given.replace(ARTICLE, '');
+  return rest !== '' && rest !== given ? rest : null;
+};
+
+// En français (F…), l'article est souvent l'objet de la question : homophones
+// (« l'a » / « a »), pronoms (« le », « lui »), groupe nominal à recopier
+const articleCounts = (question: Question) => question.ref.startsWith('F');
 
 const withoutAccent = (letter: string) => letter.normalize('NFD').replace(/\p{M}/gu, '');
 
@@ -105,7 +139,8 @@ export const gradeAnswer = (
       const latex = asMath(expected);
       const ok =
         latex === null
-          ? matches(value, expected, unitOf(question.after))
+          ? matches(value, expected, unitOf(question.after)) ||
+            (!articleCounts(question) && matchesWithoutArticle(value, expected))
           : matchesExpression(value, latex, question.match ?? 'form');
       if (ok) {
         return true;
@@ -115,6 +150,100 @@ export const gradeAnswer = (
     return unreadable ? UNREADABLE : false;
   }
   return null;
+};
+
+// Presque juste (US-51) : le bon mot, à l'orthographe près. La réponse reste à revoir ;
+// l'indice dit où regarder, jamais quelle lettre.
+export const NEAR_MISS_ACCENTS = 'Presque ! Vérifie les accents.';
+export const NEAR_MISS_SPELLING = 'Presque ! Vérifie l’orthographe.';
+
+// Sans casse, ni accents, ni cédilles
+const bareLetters = (s: string) => withoutAccent(s.toLowerCase());
+
+// Sans trait d'union : « Sainte Hélène » est presque juste
+const keyboardSpelling = (s: string) => bareLetters(s).replace(/-/g, ' ');
+
+const isLetter = (c: string | undefined) => c !== undefined && /\p{L}/u.test(c);
+
+// Le nombre de lettres du mot qui contient la position i
+const wordLength = (text: string[], i: number) => {
+  let start = i;
+  let end = i;
+  while (isLetter(text[start - 1])) {
+    start--;
+  }
+  while (isLetter(text[end])) {
+    end++;
+  }
+  return end - start;
+};
+
+const same = (a: string[], b: string[]) => a.join('') === b.join('');
+
+// Une lettre d'écart (en trop, en moins, remplacée, ou deux voisines inversées), jamais un
+// chiffre, dans un mot d'au moins 5 lettres de la forme attendue : sur un mot court, une
+// lettre change le mot (« ADN » et « ARN »)
+const oneLetterOff = (given: string, expected: string) => {
+  const g = [...given];
+  const e = [...expected];
+  let i = 0;
+  while (i < g.length && i < e.length && g[i] === e[i]) {
+    i++;
+  }
+  // les caractères qui diffèrent, et leur place dans la forme attendue
+  let differ: (string | undefined)[];
+  let at = i;
+  if (g.length === e.length && same(g.slice(i + 1), e.slice(i + 1))) {
+    differ = [g[i], e[i]];
+  } else if (
+    g.length === e.length &&
+    g[i] === e[i + 1] &&
+    g[i + 1] === e[i] &&
+    same(g.slice(i + 2), e.slice(i + 2))
+  ) {
+    differ = [g[i], e[i]];
+  } else if (g.length === e.length + 1 && same(g.slice(i + 1), e.slice(i))) {
+    differ = [g[i]];
+    at = isLetter(e[i - 1]) ? i - 1 : i;
+  } else if (g.length + 1 === e.length && same(g.slice(i), e.slice(i + 1))) {
+    differ = [e[i]];
+  } else {
+    return false;
+  }
+  return differ.every(isLetter) && wordLength(e, at) >= 5;
+};
+
+// L'indice d'une réponse en mots à revoir qui est presque juste ; null sinon. Jamais en
+// français, où l'orthographe est souvent l'objet de la question, comme l'article ; jamais
+// pour un nombre, une expression ou une lettre seule.
+export const nearMissHint = (question: Question, value: AnswerValue | null | undefined) => {
+  if (question.kind !== 'text' || typeof value !== 'string' || articleCounts(question)) {
+    return null;
+  }
+  let hint: string | null = null;
+  for (const expected of question.expected ?? []) {
+    const wanted = asText(expected);
+    if (
+      asMath(expected) !== null ||
+      asNumber(expected) !== null ||
+      asFraction(expected) !== null ||
+      [...wanted].length < 2
+    ) {
+      continue;
+    }
+    const rest = withoutArticle(value, expected);
+    for (const given of [asText(value), ...(rest === null ? [] : [rest])]) {
+      if (bareLetters(given) === bareLetters(wanted)) {
+        return NEAR_MISS_ACCENTS;
+      }
+      const g = keyboardSpelling(given);
+      const e = keyboardSpelling(wanted);
+      if (g === e || oneLetterOff(g, e)) {
+        hint = NEAR_MISS_SPELLING;
+      }
+    }
+  }
+  return hint;
 };
 
 const isInteger = (e: Expr) => e.type === 'num' || (e.type === 'neg' && e.arg.type === 'num');
@@ -210,10 +339,11 @@ export const scoreOf = (results: (boolean | null)[]) => {
   return { score, passed: score >= PASS_SCORE };
 };
 
-// L'indice d'une question à revoir, selon son type ; jamais la réponse
+// L'indice d'une question à revoir, selon son type ; jamais la réponse. Il vaut pour
+// toutes les matières : il ne cite que ce que toute fiche de cours a.
 const HINTS: Record<Question['kind'], string> = {
-  text: 'Relis l’encadré « Méthode » de la fiche, puis refais pas à pas.',
-  cell: 'Relis l’encadré « Méthode » de la fiche, puis refais pas à pas.',
+  text: 'Relis la partie de la fiche de cours qui en parle, puis réessaie.',
+  cell: 'Relis la partie de la fiche de cours qui en parle, puis réessaie.',
   check: 'Relis les définitions de la fiche de cours.',
   calc: 'Écris chaque étape sur une ligne : l’erreur se voit mieux.',
   writing: 'Relis l’encadré « À retenir » : ta réponse doit reprendre ses mots clés.',

@@ -30,7 +30,7 @@ const aResult = (overrides: Partial<Result> = {}): Result => ({
   passed: false,
   attempt: 1,
   marks: { 'M01-f1-ex1-a': true, 'M01-f1-ex1-b': false, 'M01-f1-ex1-c': null },
-  hints: { 'M01-f1-ex1-b': 'Relis l’encadré « Méthode » de la fiche, puis refais pas à pas.' },
+  hints: { 'M01-f1-ex1-b': 'Relis la partie de la fiche de cours qui en parle, puis réessaie.' },
   feedback: {},
   redoCount: 1,
   improved: null,
@@ -113,7 +113,7 @@ describe('ResultSection', () => {
     expect(wrong).toHaveAttribute('aria-invalid', 'true');
     expect(wrong).toHaveValue('24');
     expect(screen.getByText('à revoir')).toBeInTheDocument();
-    expect(screen.getByText(/Relis l’encadré « Méthode »/)).toBeInTheDocument();
+    expect(screen.getByText(/Relis la partie de la fiche de cours/)).toBeInTheDocument();
     expect(screen.queryByText('32')).not.toBeInTheDocument();
     // la zone de calcul est hors note : ni juste, ni à revoir
     expect(screen.getByRole('textbox', { name: 'Calcule' })).not.toHaveAttribute('data-etat');
@@ -131,6 +131,23 @@ describe('ResultSection', () => {
     expect(screen.getByText('Tu as fait la soustraction avant la division.')).toBeInTheDocument();
     expect(screen.queryByText(/Écris chaque étape/)).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Revoir le cours' })).toBeInTheDocument();
+  });
+
+  it('dit qu’une réponse est presque juste, et passe l’indice à la question suivante', () => {
+    const generic = 'Relis la partie de la fiche de cours qui en parle, puis réessaie.';
+    renderResult(
+      aResult({
+        marks: { 'M01-f1-ex1-a': false, 'M01-f1-ex1-b': false, 'M01-f1-ex1-c': null },
+        hints: { 'M01-f1-ex1-a': generic, 'M01-f1-ex1-b': generic },
+        feedback: { 'M01-f1-ex1-a': 'Presque ! Vérifie les accents.' },
+        redoCount: 2,
+        editable: ['M01-f1-ex1-a', 'M01-f1-ex1-b', 'M01-f1-ex1-c'],
+      }),
+    );
+
+    expect(screen.getByText('Presque ! Vérifie les accents.')).toBeInTheDocument();
+    expect(screen.getAllByText(generic)).toHaveLength(1);
+    expect(screen.getAllByRole('button', { name: 'Revoir le cours' })).toHaveLength(2);
   });
 
   it('fait corriger sur place, enregistre la correction, puis la valide', async () => {

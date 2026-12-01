@@ -17,7 +17,8 @@ La syntaxe des fiches appartient aux [consignes de rédaction](../../chapitres/R
 Les consignes de rédaction (26 et 27/11/2026) fixent, et le code applique :
 
 - **la marque** de chaque champ et sa réponse : `[...=17]`, `[...=4,5|4.5]`, `☑`, `[...=nom]` dans une cellule, `[...=$x^2+7x+12$]` (même écriture, à l'ordre près), `[...~$x^2+6x+9$]` (toute écriture égale) ;
-- **la comparaison par règle** : un nombre en valeur, une fraction telle quelle, un mot sans casse ni espaces en trop mais avec ses accents, une expression selon sa forme. Un nombre ou une fraction peut être suivi de l'unité écrite juste après le champ, si elle est dans la liste des unités ([US-47](us/US-47.md), à faire) ;
+- **la comparaison par règle** : un nombre en valeur, une fraction telle quelle, un mot sans casse ni espaces en trop mais avec ses accents, une expression selon sa forme. Un nombre ou une fraction peut être suivi de l'unité écrite juste après le champ, si elle est dans la liste des unités ([US-47](us/US-47.md)) ;
+- **une réponse en mots à une faute près** reste à revoir, mais son indice le dit : « Presque ! Vérifie les accents. » ou « Presque ! Vérifie l'orthographe. » ([US-51](us/US-51.md), livrée le 01/12/2026). Seuls les accents diffèrent, ou une lettre dans un mot d'au moins 5 lettres ; jamais en français, ni sur un chiffre, un nombre, une expression, une lettre seule, une case ou une zone corrigée par l'IA. La règle, pas l'IA : la note ne bouge pas ;
 - **les cases** : toutes les `☑` du groupe, et seulement elles ;
 - **la réponse attendue ne quitte jamais le serveur** : le formulaire envoyé au navigateur n'en contient aucune, la largeur d'un champ est arrondie par paliers pour ne pas souffler la longueur ;
 - **une expression que la règle ne sait pas lire** est comparée par l'IA à l'expression attendue, selon la même règle (même écriture ou même valeur) ; si l'IA ne répond pas, elle est hors note.
@@ -78,7 +79,7 @@ Elle répond juste ou à revoir, et ce qui manque en une phrase adressée à l'�
 ### Ce qui existe
 
 - **Un indice par type de question**, le même dans toutes les fiches (`HINTS`) : « Relis l'encadré « Méthode » de la fiche, puis refais pas à pas. » pour un champ ou une cellule, « Relis les définitions de la fiche de cours. » pour des cases, « Écris chaque étape sur une ligne : l'erreur se voit mieux. » pour une zone de calcul, « Relis l'encadré « À retenir » : ta réponse doit reprendre ses mots clés. » pour une rédaction.
-- **Le retour de la correction**, quand il y en a un : celui de la règle (une ligne de calcul fausse) ou celui de l'IA (ce qui manque). Le résultat montre l'indice et le retour ; la feuille de l'essai suivant montre le retour, sinon l'indice.
+- **Le retour de la correction**, quand il y en a un : celui de la règle (une ligne de calcul fausse ; une réponse en mots à une faute d'orthographe près, avec US-51) ou celui de l'IA (ce qui manque). Le résultat montre l'indice et le retour ; la feuille de l'essai suivant montre le retour, sinon l'indice.
 - **Un écart** : 14 fiches de cours sur 66 n'ont pas d'encadré « Méthode » (E02, E03, F01, F05, F13, F17, F19, F20, G01, H01, H02, P03, S01, S03). L'indice d'un champ y renvoie à un encadré qui n'existe pas. Toutes ont un « À retenir ».
 
 ### Ce qui manque

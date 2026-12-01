@@ -70,6 +70,7 @@ Un chapitre a trois étoiles, une par étape. L'étape d'une séance vient de la
 
 - **La note** est le nombre de réponses justes sur le nombre de réponses corrigées, en pourcentage arrondi. Une réponse hors note (une case facultative de tableau laissée vide, une rédaction que l'IA n'a pas pu corriger) ne compte ni au numérateur ni au dénominateur.
 - **Réussie** : 80 % ou plus.
+- **Une réponse en mots à une faute d'orthographe près** (accents, ou une lettre dans un mot d'au moins 5 lettres, hors français) reste à revoir et compte comme telle dans la note ; seul son indice change : « Presque ! Vérifie les accents. » ou « Presque ! Vérifie l'orthographe. » (US-51, à faire ; décidé le 01/12/2026).
 - **Trois essais au plus** par séance. À l'essai suivant, les réponses justes sont recopiées et verrouillées (`carried_over`), les réponses à revoir reviennent vides, les réponses hors note sont recopiées sans être verrouillées et sont corrigées de nouveau.
 - On peut reprendre les questions à revoir même quand la feuille est réussie, tant qu'il reste un essai et que le corrigé n'est pas ouvert (US-40).
 - **Le corrigé** s'ouvre quand la feuille est réussie (à un essai quelconque de la séance), au 3e essai, ou quand rien n'est noté.
