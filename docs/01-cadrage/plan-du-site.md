@@ -1,6 +1,6 @@
 # Plan du site
 
-Version du 24/11/2026. Le site s'appelle **Nitroz** (nitroz.fr). Il ne porte pas que sur le brevet. Un **parcours**, c'est un programme et une année : le premier est la **3ème, 2026-2027** (brevet 2027), pendant la saison pilote, gratuite. D'autres programmes suivront.
+Version du 24/11/2026. Le site s'appelle **Nitroz** (nitroz.fr). Il ne porte pas que sur le brevet. Un **parcours**, c'est un programme et une année : le premier est la **3ème, 2026-2027** (brevet 2027). Le site est gratuit, sans date de fin annoncée (30/11/2026). D'autres programmes suivront.
 
 **La maquette d'abord.** Chaque page de ce plan existe dans [docs/02-maquettes/index.html](../02-maquettes/index.html), à l'adresse `index.html#/<chemin>` (par exemple `index.html#/aujourdhui`). Elle suit le design system (la page `/ds` du front, en développement) : le style « Passe de saison » choisi par l'élève le 17/11, en version sobre depuis le 24/11. Le développement ne commence qu'une fois la maquette complète et validée. Depuis le 30/11/2026, la maquette sert à préparer les US : un écran nouveau ou modifié s'y dessine avant d'être développé. Une fois l'écran livré, c'est le site qui fait référence : la maquette n'est pas mise à jour après coup et peut en différer.
 

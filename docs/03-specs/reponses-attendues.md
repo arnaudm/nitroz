@@ -32,13 +32,13 @@ Restent trois manques, cités par le backlog : la consigne pour l'IA sur les ré
 **Dans le code.** Une zone de calcul passe d'abord par une règle (`gradeCalc`) : si la question porte un calcul numérique (« e) 30−2×(4+6)÷5 : »), chaque membre de chaque ligne doit le valoir ; une ligne fausse est à revoir, avec « La ligne « … » est fausse : vérifie-la. » ; le résultat seul ou l'énoncé recopié est à revoir aussi. Quand la règle ne sait pas trancher (une expression avec une lettre, des calculs posés à part), la zone va à l'IA, comme toute zone de rédaction.
 
 L'IA reçoit :
-- une consigne générale, la même pour toutes les feuilles : juger seulement cette question ; une rédaction est juste si elle donne la bonne idée, même plus courte, avec d'autres mots, des fautes d'orthographe ou une autre présentation ; une zone de calcul est juste si chaque étape écrite est exacte et va vers le résultat, le résultat lui-même étant corrigé dans son champ à part ;
+- une consigne générale, la même pour toutes les feuilles : juger seulement cette question ; une rédaction est juste si elle donne la bonne idée, même plus courte, avec d'autres mots, des fautes d'orthographe ou une autre présentation ; une zone de calcul est juste si chaque étape écrite est exacte et va vers le résultat, le résultat lui-même étant corrigé dans son champ à part. Depuis le 01/12/2026, elle décrit aussi les lignes « Attendu », « Accepté » et « À revoir » du corrigé, et fait juger « sur le fond ce que la ligne « Attendu » exige », sans exiger un élément qu'elle ne cite pas ni une phrase recopiée en entier ;
 - l'énoncé de l'exercice, sans les réponses attendues des champs ;
 - la partie du corrigé qui porte sur l'exercice (`# Feuille N`, puis `## Exercice N`) ;
 - le type de la question (rédaction ou zone de calcul) et son libellé : le texte qui précède la zone ;
 - la réponse de l'élève. Jamais son nom ni son adresse.
 
-Elle répond juste ou à revoir, et ce qui manque en une phrase adressée à l'élève. Ce retour est caché s'il contient une réponse attendue d'un champ de l'exercice. Température 0, 20 secondes au plus, une nouvelle tentative ; sans réponse, la question est hors note et le résultat le dit (US-22).
+Elle répond juste ou à revoir et, pour une réponse à revoir, une **piste** en une phrase adressée à l'élève : elle dit où chercher (ce qui manque sans le nommer, ou la partie du cours à relire), sans citer un élément attendu qu'il n'a pas écrit, sans dire quelle affirmation est vraie ou fausse ni quelle case changer, sans désigner une phrase ou une case par sa lettre, et sans juger (01/12/2026). Le serveur cache ce retour à l'élève (l'indice s'affiche à sa place) s'il contient une réponse attendue d'un champ de l'exercice, s'il cite un terme en gras de la ligne « Attendu » de sa zone que l'élève n'a ni écrit ni lu dans l'énoncé (tous les « Attendu » de l'exercice quand leur nombre ne suit pas celui des zones), ou s'il désigne une phrase ou une case par sa lettre (« la phrase d) », « la case B ») ; il reste enregistré tel quel (`feedbackFor`, depuis le 01/12/2026). **Le parent lit le retour brut**, sans ce filtre, dans le détail des essais (`family.service.ts`) : il voit de toute façon le corrigé, et le retour complet l'aide à comprendre ce qui manque (décidé par l'utilisateur le 01/12/2026). Température 0, 20 secondes au plus, une nouvelle tentative ; sans réponse, la question est hors note et le résultat le dit (US-22). Le modèle est DeepSeek-V4.1-Flash-1017 depuis le 01/12/2026, choisi au jeu d'essai (point 5 ci-dessous ; [US-22](us/US-22.md)).
 
 **Dans les consignes de rédaction.** « Pour une rédaction : une réponse modèle, puis ce qu'elle doit contenir (les mots clés, les idées attendues). C'est à partir de ces éléments que l'IA corrige. » Une zone de calcul est toujours suivie d'un champ de résultat qui porte la réponse attendue.
 
@@ -46,7 +46,7 @@ Elle répond juste ou à revoir, et ce qui manque en une phrase adressée à l'�
 
 ### Ce qui manque
 
-1. **Ce qui rend une rédaction juste quand le corrigé attend plusieurs éléments.** La consigne générale dit « la bonne idée » ; elle ne dit pas s'il faut tous les éléments attendus, la plupart, ou l'essentiel. Deux corrections d'une même réponse peuvent donc différer d'une feuille à l'autre (décision D6).
+1. **Ce qui rend une rédaction juste quand le corrigé attend plusieurs éléments.** La consigne générale dit « la bonne idée » ; elle ne disait pas s'il faut tous les éléments attendus, la plupart, ou l'essentiel. Depuis le 01/12/2026, elle fait juger « sur le fond ce que la ligne « Attendu » exige » : c'est D6, décidée le 01/12/2026 : tous les éléments « Attendu » doivent y être. Reste à écrire la ligne « Attendu » là où elle manque (point 4).
 2. **Un format du corrigé que l'IA lit sans ambiguïté**, le même pour toutes les zones. **Aligné le 01/12/2026** sur le format que content a écrit dans les consignes de rédaction (« Le corrigé »), qui remplace « Attendu / Un plus » proposé ici le 30/11 :
 
    ```markdown
@@ -68,7 +68,7 @@ Elle répond juste ou à revoir, et ce qui manque en une phrase adressée à l'�
 
 ### Ce qui se vérifie
 
-- Une zone de rédaction dont la réponse contient tous les éléments « Attendu », avec d'autres mots, est juste ; il en manque un : à revoir, et le retour dit lequel, sans donner la réponse.
+- Une zone de rédaction dont la réponse contient tous les éléments « Attendu », avec d'autres mots, est juste ; il en manque un : à revoir, et le retour dit où le chercher, sans le nommer.
 - Une réponse qui suit une forme « Accepté » est juste ; une erreur citée dans « À revoir » la rend à revoir.
 - Une zone de calcul juste en une ligne, ou avec des calculs posés à part, est juste ; le résultat seul est à revoir.
 - Le test des fiches échoue sur une zone dont l'exercice n'a pas sa partie dans le corrigé.
@@ -78,9 +78,10 @@ Elle répond juste ou à revoir, et ce qui manque en une phrase adressée à l'�
 
 ### Ce qui existe
 
-- **Un indice par type de question**, le même dans toutes les fiches (`HINTS`) : « Relis l'encadré « Méthode » de la fiche, puis refais pas à pas. » pour un champ ou une cellule, « Relis les définitions de la fiche de cours. » pour des cases, « Écris chaque étape sur une ligne : l'erreur se voit mieux. » pour une zone de calcul, « Relis l'encadré « À retenir » : ta réponse doit reprendre ses mots clés. » pour une rédaction.
+- **Un indice par type de question**, le même dans toutes les fiches (`HINTS`) : « Relis la partie de la fiche de cours qui en parle, puis réessaie. » pour un champ ou une cellule, « Relis les définitions de la fiche de cours. » pour des cases, « Écris chaque étape sur une ligne : l'erreur se voit mieux. » pour une zone de calcul, « Relis l'encadré « À retenir » : ta réponse doit reprendre ses mots clés. » pour une rédaction.
 - **Le retour de la correction**, quand il y en a un : celui de la règle (une ligne de calcul fausse ; une réponse en mots à une faute d'orthographe près, avec US-51) ou celui de l'IA (ce qui manque). Le résultat montre l'indice et le retour ; la feuille de l'essai suivant montre le retour, sinon l'indice.
-- **Un écart** : 14 fiches de cours sur 66 n'ont pas d'encadré « Méthode » (E02, E03, F01, F05, F13, F17, F19, F20, G01, H01, H02, P03, S01, S03). L'indice d'un champ y renvoie à un encadré qui n'existe pas. Toutes ont un « À retenir ».
+- **Plus d'encadré absent** depuis le 01/12/2026 (livré avec [US-51](us/US-51.md)) : l'indice d'un champ disait « Relis l'encadré « Méthode » de la fiche, puis refais pas à pas. », alors que 14 fiches de cours sur 66 n'en ont pas (E02, E03, F01, F05, F13, F17, F19, F20, G01, H01, H02, P03, S01, S03). Il renvoie maintenant à la fiche de cours ; le seul encadré encore nommé, « À retenir », est dans toutes.
+- **Reste une limite** : en feuille 2, qui se fait sans le cours, les indices y renvoient quand même ([US-52](us/US-52.md) la lève).
 
 ### Ce qui manque
 
@@ -103,7 +104,7 @@ Un indice écrit pour la question, qui dit par où reprendre. Proposé :
 - **Ce qu'il dit** : une ou deux phrases, tutoiement, une action (« Commence par… », « Cherche dans le texte le mot qui… »). Il peut nommer un encadré du cours par son titre (« Relis l'encadré « Dans quel ordre calculer ? » »). Jamais la réponse ni une partie de la réponse. En feuille 2, qui se fait sans le cours, il n'y renvoie pas.
 - **Deux niveaux, facultatifs** (ajouté le 01/12/2026 avec [US-52](us/US-52.md)) : après `[plus simple]`, comme une explication ; le premier niveau s'affiche après le 1er essai, le second après le 2e.
 - **Ce qui s'affiche**, sur le résultat et sur la feuille de l'essai suivant, sous chaque question à revoir : le retour de la correction s'il y en a un, puis l'indice de l'exercice ; sans indice d'exercice, l'indice du type de question.
-- **L'indice du type de question** ne nomme plus que ce qui existe : « Relis l'encadré « Méthode » de la fiche » seulement si la fiche en a un, sinon « Relis la fiche de cours, puis refais pas à pas. » En feuille 2, il ne parle pas du cours (libellés dans [US-52](us/US-52.md)).
+- **L'indice du type de question** reste celui d'aujourd'hui en feuille 1, qui ne nomme que ce que toute fiche de cours a (livré le 01/12/2026, voir plus haut : un seul libellé pour toutes les fiches, plutôt qu'un indice qui change selon que la fiche a un encadré « Méthode »). En feuille 2, il ne parle pas du cours (libellés dans [US-52](us/US-52.md)).
 - **Il ne quitte le serveur qu'avec le résultat**, comme aujourd'hui l'indice générique : jamais avec la feuille du premier essai.
 
 Les feuilles à reprendre en premier : celles des 14 chapitres sans « Méthode », puis les exercices les plus souvent à revoir, que les réponses en base permettront de repérer.
@@ -152,7 +153,7 @@ Décidé par specs le 30/11/2026, sans changement pour l'élève ni pour le pare
 
 ## Les décisions à prendre
 
-**D6 · Ce qui rend une rédaction juste.** Recommandation : **juste si la réponse contient tous les éléments « Attendu »**, avec ses mots ; une forme « Accepté » est juste, une erreur « À revoir » ne l'est pas. C'est prévisible pour l'élève, et le retour peut dire précisément ce qui manque. L'autre option, « la bonne idée générale », est plus indulgente mais varie d'une correction à l'autre.
+**D6 · Ce qui rend une rédaction juste.** ✅ **Décidée le 01/12/2026** par l'utilisateur, telle que la consigne de l'IA l'applique : **juste si la réponse contient tous les éléments « Attendu »**, avec ses mots ; une forme « Accepté » est juste, une erreur « À revoir » ne l'est pas. C'est prévisible pour l'élève, et le retour peut dire précisément où chercher ce qui manque. L'autre option, « la bonne idée générale », plus indulgente mais variable d'une correction à l'autre, est écartée.
 
 **D7 · L'orthographe et la longueur dans une zone de rédaction.** Recommandation : **ne pas les compter**, sauf si « Attendu » les cite. L'orthographe se travaille et se corrige par règle dans les champs courts (F08 accords, F09 homophones, F22 réécriture, F23 dictée) ; la compter dans chaque rédaction ferait échouer un élève avec un TDAH sur ce qu'on ne lui demande pas. Une longueur exigée (« 4 à 6 lignes », pour s'entraîner à la rédaction du brevet) s'écrit dans « Attendu ».
 
@@ -161,4 +162,4 @@ Décidé par specs le 30/11/2026, sans changement pour l'élève ni pour le pare
 ## Ce qui reste à faire
 
 - **content** : les consignes de rédaction, avec le format « Attendu / Accepté / À revoir » (écrit le 01/12/2026) et le bloc `::: indice` (après D8, syntaxe dans [US-52](us/US-52.md)) ; retirer la phrase sur les zones « hors note en attendant l'IA » ; reprendre les corrigés des 235 zones corrigées par l'IA, puis écrire les indices, en commençant par les 14 chapitres sans « Méthode ». Les zones sans « Attendu » et les autres reprises de forme sont dans le [chantier de contenu](chantiers-de-contenu.md#mettre-les-feuilles-au-format-de-us-52).
-- **dev** : la vérification du libellé (décidée, livrée avec [US-52](us/US-52.md), après les libellés précis) ; l'indice générique qui ne nomme que ce qui existe ; le test des fiches (zone sans partie dans le corrigé) ; le jeu d'essai de l'IA et son script ; après les décisions, la consigne de l'IA (D6, D7) et l'indice d'exercice (D8).
+- **dev** : la vérification du libellé (décidée, livrée avec [US-52](us/US-52.md), après les libellés précis) ; le test des fiches (zone sans partie dans le corrigé) ; après les décisions, la consigne de l'IA (D7 ; D6 y est déjà) et l'indice d'exercice (D8). Faits le 01/12/2026 : l'indice générique qui ne nomme que ce qui existe (avec US-51), le jeu d'essai de l'IA et `pnpm eval:ai`.
