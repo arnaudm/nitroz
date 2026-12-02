@@ -393,20 +393,21 @@ export const submitWorksheet = async (
   }
   const form = formOf(session);
   const attempt = draft ?? (await currentAttempt(session));
-  const answers = new Map(
-    (await Answer.where({ attempt_id: attempt.id }).list()).map((a) => [a.question_ref, a.value]),
+  const rows = new Map(
+    (await Answer.where({ attempt_id: attempt.id }).list()).map((a) => [a.question_ref, a]),
   );
+  // une juste gardée ne manque jamais, même si la fiche a changé le type de sa question
   const missing = (form?.questions ?? [])
-    .filter((q) => q.required && !filled(q, answers.get(q.ref)))
+    .filter((q) => {
+      const row = rows.get(q.ref);
+      return q.required && row?.graded_by !== 'carried_over' && !filled(q, row?.value);
+    })
     .map((q) => q.ref);
   if (missing.length > 0) {
     return { missing };
   }
   // Correction par règle : juste, à revoir, ou hors note ; les justes gardées restent justes.
   // Les rédactions et les calculs passent par l'IA.
-  const rows = new Map(
-    (await Answer.where({ attempt_id: attempt.id }).list()).map((a) => [a.question_ref, a]),
-  );
   const results = await Promise.all(
     (form?.questions ?? []).map(async (question): Promise<boolean | null> => {
       const row = rows.get(question.ref);

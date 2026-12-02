@@ -401,6 +401,9 @@ const fillWorksheet = async (
 const submit = (userId: number, id: number) =>
   agent.post(`/api/study-sessions/${id}/submit`, { session: { userId } });
 
+// La feuille 1 de H01, gardée en mémoire : un test peut en changer une question
+const h01Form = () => getWorksheetForm(TRACK, 'H01', 1)!;
+
 describe('api/study-sessions, la correction', function () {
   it('corrige une feuille juste : 100 %, réussie, le corrigé s’ouvre', async () => {
     const { student, session } = await atWorksheet();
@@ -576,6 +579,75 @@ describe('api/study-sessions, la correction', function () {
     assert.strictEqual(second.statusCode, 200);
     assert.strictEqual(second.data.result.attempt, 2);
     assert.strictEqual(second.data.result.score, 100);
+  });
+
+  describe('une question qui change de type pendant la séance', function () {
+    const REF = 'H01-f1-ex3-a';
+    let restore: (() => void) | null = null;
+
+    // La fiche est modifiée : les cases deviennent un champ texte, au même rang
+    const becomeText = () => {
+      const questions = h01Form().questions;
+      const i = questions.findIndex((q) => q.ref === REF);
+      const before = questions[i];
+      questions[i] = {
+        ...before,
+        kind: 'text',
+        expected: ['5/6'],
+        options: undefined,
+        correct: undefined,
+      };
+      restore = () => {
+        questions[i] = before;
+      };
+    };
+
+    afterEach(() => {
+      restore?.();
+      restore = null;
+    });
+
+    // Cases justes, le reste à revoir : la feuille se corrige
+    const gradedWithCheckRight = async () => {
+      const { student, session } = await atWorksheet('H01');
+      for (const q of h01Form().questions) {
+        await save(student.id, session.id, q.ref, q.kind === 'check' ? q.correct : 'x');
+      }
+      const first = await submit(student.id, session.id);
+      assert.strictEqual(first.data.result.marks[REF], true);
+      assert.strictEqual(first.data.result.canRetry, true);
+      return { student, session };
+    };
+
+    it('valide les corrections quand la fiche change après leur début', async () => {
+      const { student, session } = await gradedWithCheckRight();
+      await save(student.id, session.id, 'H01-f1-ex1-a', 'y');
+      becomeText();
+
+      const current = await agent.get('/api/study-sessions/current', {
+        session: { userId: student.id },
+      });
+      assert.strictEqual(current.statusCode, 200);
+      assert.strictEqual(current.data.result.editable.includes(REF), false);
+
+      const second = await submit(student.id, session.id);
+
+      assert.strictEqual(second.statusCode, 200);
+      assert.strictEqual(second.data.result.attempt, 2);
+      assert.strictEqual(second.data.result.marks[REF], true);
+    });
+
+    it('valide les corrections quand la fiche change avant leur début', async () => {
+      const { student, session } = await gradedWithCheckRight();
+      becomeText();
+      await save(student.id, session.id, 'H01-f1-ex1-a', 'y');
+
+      const second = await submit(student.id, session.id);
+
+      assert.strictEqual(second.statusCode, 200);
+      assert.strictEqual(second.data.result.attempt, 2);
+      assert.strictEqual(second.data.result.marks[REF], true);
+    });
   });
 
   it('s’arrête au 3e essai, et ouvre alors le corrigé', async () => {
