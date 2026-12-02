@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 
 import { Button } from '@/components/ui/button';
@@ -26,6 +26,8 @@ export function WorksheetSection({
   worksheet: Worksheet;
 }) {
   const contentRef = useRef<HTMLDivElement>(null);
+  // les boutons ronds d'un choix unique se groupent par feuille
+  const sheet = useId();
   const { answers, change, flush, saveFailed } = useAnswerDraft(session, worksheet.answers);
   const submit = useSubmitWorksheet();
   const slots = useFieldSlots(contentRef, worksheet.html);
@@ -60,6 +62,7 @@ export function WorksheetSection({
           kind={`Feuille d’exercices ${worksheet.number}`}
           html={worksheet.html}
           contentRef={contentRef}
+          calculator={worksheet.calculator}
         >
           {slots.map((slot) => {
             const question = byRef.get(slot.ref);
@@ -68,6 +71,7 @@ export function WorksheetSection({
               createPortal(
                 <AnswerField
                   question={question}
+                  group={`${sheet}${slot.ref}`}
                   value={answers[slot.ref]}
                   option={slot.option}
                   optionLabel={slot.optionLabel}

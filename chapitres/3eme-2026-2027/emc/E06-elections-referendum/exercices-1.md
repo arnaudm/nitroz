@@ -8,30 +8,30 @@ duree: 15 min
 Écris la durée du mandat, en années (le nombre seulement). *Exemple :* sénateur → **6**
 
 ::::colonnes
-a) Président de la République : [...=5]
+a) Président de la République : [nombre ex1-a court]
 
-b) Député : [...=5]
+b) Député : [nombre ex1-b court]
 
-c) Conseiller municipal : [...=6]
+c) Conseiller municipal : [nombre ex1-c court]
 
 [colonne]
 
-d) Député européen : [...=5]
+d) Député européen : [nombre ex1-d court]
 
-e) Conseiller régional : [...=6]
+e) Conseiller régional : [nombre ex1-e court]
 ::::
 
 ## Exercice 2 : Vrai ou faux ?
 
 Coche la bonne case. *Exemple :* « Le vote est secret. » → **vrai**
 
-| | Vrai | Faux |
+| Phrase | Vrai | Faux |
 |---|---|---|
-| a) En France, on peut voter dès 16 ans. | ☐ | ☑ |
-| b) Aller voter est obligatoire. | ☐ | ☑ |
-| c) Les sénateurs sont élus par tous les citoyens. | ☐ | ☑ |
-| d) Une Italienne qui vit à Lyon peut voter aux élections municipales de Lyon. | ☑ | ☐ |
-| e) Le vote blanc compte dans les suffrages exprimés. | ☐ | ☑ |
+| a) En France, on peut voter dès 16 ans. | [choix ex2-a] ○ | ○ |
+| b) Aller voter est obligatoire. | [choix ex2-b] ○ | ○ |
+| c) Les sénateurs sont élus par tous les citoyens. | [choix ex2-c] ○ | ○ |
+| d) Une Italienne qui vit à Lyon peut voter aux élections municipales de Lyon. | [choix ex2-d] ○ | ○ |
+| e) Le vote blanc compte dans les suffrages exprimés. | [choix ex2-e] ○ | ○ |
 
 ## Exercice 3 : Qui peut voter ? ⭐
 
@@ -41,12 +41,12 @@ Coche la bonne case. *Exemple :* « Le vote est secret. » → **vrai**
 
 | Personne | Peut voter à cette élection | Ne peut pas voter |
 |---|---|---|
-| a) Hugo | ☑ | ☐ |
-| b) Nora | ☐ | ☑ |
-| c) Mme Rossi | ☐ | ☑ |
+| a) Hugo | [choix ex3-a] ○ | ○ |
+| b) Nora | [choix ex3-b] ○ | ○ |
+| c) Mme Rossi | [choix ex3-c] ○ | ○ |
 
-d) Le grand-père peut voter grâce à une [...=procuration].
+d) Le grand-père peut voter grâce à une [texte ex3-d moyen].
 
 e) Un camarade de Nora dit : « De toute façon, voter ne sert à rien. » Réponds-lui en 2 ou 3 phrases.
 
-[lignes 3]
+[rédaction ex3-e 3 lignes]

@@ -14,6 +14,8 @@ type PaperProps = {
   html: string;
   // le contenu de la fiche, pour y placer des champs (portails)
   contentRef?: Ref<HTMLDivElement>;
+  // une feuille d'exercices : la calculatrice autorisée ou non ; rien si la feuille ne le dit pas
+  calculator?: boolean | null;
   children?: ReactNode;
 };
 
@@ -25,6 +27,7 @@ export function Paper({
   kind,
   html,
   contentRef,
+  calculator = null,
   children,
 }: PaperProps) {
   return (
@@ -32,7 +35,12 @@ export function Paper({
       <div className="shead">
         <span className="tag">{subjectName}</span>
         <h1>{title}</h1>
-        <div className="meta">{kind}</div>
+        <div className="meta">
+          {kind}
+          {calculator !== null && (
+            <span> · {calculator ? 'Calculatrice autorisée' : 'Sans calculatrice'}</span>
+          )}
+        </div>
       </div>
       {/* Contenu de confiance : les fiches viennent du dépôt, pas des utilisateurs */}
       <div ref={contentRef} className="fiche" dangerouslySetInnerHTML={{ __html: html }} />

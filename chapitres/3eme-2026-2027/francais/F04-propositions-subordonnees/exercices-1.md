@@ -11,11 +11,11 @@ Recopie la subordonnée entière, sans virgule ni point, puis son mot subordonna
 
 | Phrase | Subordonnée | Mot subordonnant |
 |---|---|---|
-| a) Je sais que tu as raison. | [...=que tu as raison] | [...=que] |
-| b) Le chien qui aboie appartient à Léo. | [...=qui aboie] | [...=qui] |
-| c) Nous partirons quand Samia arrivera. | [...=quand Samia arrivera] | [...=quand] |
-| d) Il se demande pourquoi le train est en retard. | [...=pourquoi le train est en retard] | [...=pourquoi] |
-| e) Bien qu'il pleuve, Malik sort son vélo. | [...=Bien qu'il pleuve] | [...=bien que\|bien qu'] |
+| a) Je sais que tu as raison. | [texte ex1-a] | [texte ex1-b] |
+| b) Le chien qui aboie appartient à Léo. | [texte ex1-c] | [texte ex1-d] |
+| c) Nous partirons quand Samia arrivera. | [texte ex1-e] | [texte ex1-f] |
+| d) Il se demande pourquoi le train est en retard. | [texte ex1-g] | [texte ex1-h] |
+| e) Bien qu'il pleuve, Malik sort son vélo. | [texte ex1-i] | [texte ex1-j] |
 
 ## Exercice 2 : Quelle nature ?
 
@@ -23,31 +23,31 @@ La subordonnée est en gras. Coche sa nature (*Interrogative* = interrogative in
 
 *Exemple :* « Je ne sais pas **où il habite**. » → interrogative indirecte.
 
-| | Relative | Complétive | Interrogative | Circonstancielle |
+| Phrase | Relative | Complétive | Interrogative | Circonstancielle |
 |---|---|---|---|---|
-| a) La ville **où je suis né** est loin. | ☑ | ☐ | ☐ | ☐ |
-| b) Ils disent **que le film est long**. | ☐ | ☑ | ☐ | ☐ |
-| c) Je me demande **s'il est ouvert**. | ☐ | ☐ | ☑ | ☐ |
-| d) **S'il est ouvert**, j'achète du pain. | ☐ | ☐ | ☐ | ☑ |
-| e) Voici le livre **dont tu parlais**. | ☑ | ☐ | ☐ | ☐ |
-| f) Je reste **parce que j'ai froid**. | ☐ | ☐ | ☐ | ☑ |
+| a) La ville **où je suis né** est loin. | [choix ex2-a] ○ | ○ | ○ | ○ |
+| b) Ils disent **que le film est long**. | [choix ex2-b] ○ | ○ | ○ | ○ |
+| c) Je me demande **s'il est ouvert**. | [choix ex2-c] ○ | ○ | ○ | ○ |
+| d) **S'il est ouvert**, j'achète du pain. | [choix ex2-d] ○ | ○ | ○ | ○ |
+| e) Voici le livre **dont tu parlais**. | [choix ex2-e] ○ | ○ | ○ | ○ |
+| f) Je reste **parce que j'ai froid**. | [choix ex2-f] ○ | ○ | ○ | ○ |
 
 ## Exercice 3 : Le sens de la circonstancielle ⭐
 
 Écris la fonction de la subordonnée en gras, sous la forme « CC de … » : *temps, cause, conséquence, but, condition, concession*.
 
 ::::colonnes
-a) **Dès que la cloche sonne**, les élèves sortent. [...=CC de temps|complément circonstanciel de temps]
+a) **Dès que la cloche sonne**, les élèves sortent. [texte ex3-a long]
 
-b) Elle parle bas **pour que le bébé dorme**. [...=CC de but|complément circonstanciel de but]
+b) Elle parle bas **pour que le bébé dorme**. [texte ex3-b long]
 
-c) **Comme il faisait nuit**, Tom alluma la lampe. [...=CC de cause|complément circonstanciel de cause]
+c) **Comme il faisait nuit**, Tom alluma la lampe. [texte ex3-c long]
 
 [colonne]
 
-d) **Même si la route est longue**, nous arriverons ce soir. [...=CC de concession|complément circonstanciel de concession|CC d'opposition|complément circonstanciel d'opposition]
+d) **Même si la route est longue**, nous arriverons ce soir. [texte ex3-d long]
 
-e) Il a neigé, **si bien que l'école est fermée**. [...=CC de conséquence|complément circonstanciel de conséquence]
+e) Il a neigé, **si bien que l'école est fermée**. [texte ex3-e long]
 
-f) Tu sortiras **à condition que tu aies fini**. [...=CC de condition|complément circonstanciel de condition]
+f) Tu sortiras **à condition que tu aies fini**. [texte ex3-f long]
 ::::

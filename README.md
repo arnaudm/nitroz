@@ -227,6 +227,7 @@ côtés est normal, c'est l'intérêt du dépôt unique.
 pnpm pdf             # tous les chapitres
 pnpm pdf M02         # un seul chapitre
 PARCOURS=4eme-2026-2027 pnpm pdf M02   # un autre parcours (la 3ème par défaut)
+FICHES_DIR=/tmp/essai pnpm pdf        # des feuilles de test : <dossier>/<matière>/<chapitre>/, PDF écrits à côté
 ```
 
 Nécessite Google Chrome (utilisé en mode headless pour l'impression).

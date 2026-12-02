@@ -1,6 +1,6 @@
-// Les unités qu'un élève peut recopier après un champ numérique (US-47) : la feuille les
-// affiche, la réponse reste juste avec ou sans elles. Une fiche qui introduit une unité
-// nouvelle la fait ajouter ici : le test des fiches (ContentTest) le signale.
+// Les unités connues du site (US-47) : le test des fiches signale un champ suivi de l'une
+// d'elles sans {unité} dans son entrée (vérification 16). L'élève peut recopier l'unité
+// que l'entrée déclare, avec ou sans espace.
 export const UNITS = [
   // pourcentage, monnaie et angles
   '%',
@@ -98,10 +98,6 @@ const SAME: string[][] = [
 ];
 
 const SPACES = /[\s  ]+/g;
-
-// Le mot qui suit un champ, s'il est une unité de la liste
-export const unitOf = (after: string | undefined) =>
-  after && UNITS.includes(after) ? after : null;
 
 // Les écritures admises d'une unité : cm³, cm3, cm^3 ; euros pour € ; ohm pour Ω
 const spellingsOf = (unit: string) => {

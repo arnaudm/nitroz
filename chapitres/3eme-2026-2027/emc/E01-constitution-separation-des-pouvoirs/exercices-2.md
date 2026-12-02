@@ -7,10 +7,10 @@ duree: 20 min
 
 Coche la bonne réponse. *Exemple :* Le Premier ministre est nommé par → **le Président de la République**.
 
-1. Le Président de la République est élu pour : ☐ 4 ans  ☑ 5 ans  ☐ 7 ans
-2. Le Parlement est formé de : ☑ l'Assemblée nationale et le Sénat  ☐ l'Assemblée nationale et le Gouvernement  ☐ le Sénat et le Conseil constitutionnel
-3. Qui peut renverser le Gouvernement ? ☐ le Sénat  ☑ l'Assemblée nationale  ☐ le Conseil constitutionnel
-4. Notre Constitution date de : ☐ 1789  ☐ 1905  ☑ 1958
+1. Le Président de la République est élu pour : [choix ex1-a] ○ 4 ans  ○ 5 ans  ○ 7 ans
+2. Le Parlement est formé de : [choix ex1-b] ○ l'Assemblée nationale et le Sénat  ○ l'Assemblée nationale et le Gouvernement  ○ le Sénat et le Conseil constitutionnel
+3. Qui peut renverser le Gouvernement ? [choix ex1-c] ○ le Sénat  ○ l'Assemblée nationale  ○ le Conseil constitutionnel
+4. Notre Constitution date de : [choix ex1-d] ○ 1789  ○ 1905  ○ 1958
 
 ## Exercice 2 : Situation pratique — comme au brevet ⭐
 
@@ -24,12 +24,12 @@ Coche la bonne réponse. *Exemple :* Le Premier ministre est nommé par → **le
 
 1\. Quelle institution va finalement examiner la question de l'avocate ? Relève le passage du document 1 qui le montre.
 
-[lignes 1]
+[rédaction ex2-a 1 ligne]
 
 2\. Si cette institution juge que la loi ne respecte pas la Constitution, que va-t-il se passer pour cette loi ?
 
-[lignes 1]
+[rédaction ex2-b 1 ligne]
 
 3\. **Réponse développée** (4 à 6 lignes) : en t'appuyant sur les documents et sur tes connaissances, explique pourquoi la QPC et la séparation des pouvoirs protègent les droits des citoyens.
 
-[lignes 6]
+[rédaction ex2-c 6 lignes]

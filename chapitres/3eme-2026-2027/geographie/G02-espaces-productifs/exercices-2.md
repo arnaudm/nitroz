@@ -9,19 +9,19 @@ duree: 20 min
 >
 > *Texte écrit pour l'exercice, inspiré du bassin minier du Nord (Lens).*
 
-1\. De quoi vivait la ville autrefois ? Recopie, dans l'ordre : [...=mines de charbon|ses mines de charbon|les mines de charbon|des mines de charbon] et [...=hauts fourneaux|ses hauts fourneaux|les hauts fourneaux|des hauts fourneaux]
+1\. De quoi vivait la ville autrefois ? Recopie, dans l'ordre : [texte ex1-a long] et [texte ex1-b long]
 
 2\. Quel phénomène s'est produit dans les années 1980 ? Donne le mot du cours et ses conséquences.
 
-[lignes 1]
+[rédaction ex1-c 1 ligne]
 
 3\. Relève trois nouvelles activités. À quels types d'espaces productifs appartiennent-elles ?
 
-[lignes 2]
+[rédaction ex1-d 2 lignes]
 
 4\. Comment s'appelle cette transformation ? Pourquoi la position de la ville est-elle un atout ?
 
-[lignes 2]
+[rédaction ex1-e 2 lignes]
 
 ## Exercice 2 : Développement construit
 
@@ -29,4 +29,4 @@ duree: 20 min
 
 Écris 6 à 8 lignes. Pense à : **un espace qui gagne** (avec un exemple) · **un espace en difficulté** (avec un exemple) · le vocabulaire *mondialisation, concurrence, ZIP, technopôle, reconversion*. *Exemple d'idée avec son exemple (autre sujet) :* « Les métropoles attirent : l'aire de Paris compte 13 millions d'habitants. »
 
-[lignes 8]
+[rédaction ex2-a 8 lignes]

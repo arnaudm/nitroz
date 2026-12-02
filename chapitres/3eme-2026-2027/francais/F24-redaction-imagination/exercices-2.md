@@ -7,17 +7,17 @@ duree: 20 min
 
 Complète avec **d'abord**, **ensuite**, **soudain**, **enfin** (chacun une fois). *Exemple :* Il se leva. *Puis* il sortit.
 
-[...=D'abord], Inès alluma sa lampe et poussa la porte du grenier. [...=Ensuite], elle avança entre les vieux meubles. [...=Soudain], un bruit sec la fit sursauter : ce n'était qu'un chat ! [...=Enfin] rassurée, elle redescendit en riant.
+[texte ex1-a moyen], Inès alluma sa lampe et poussa la porte du grenier. [texte ex1-b moyen], elle avança entre les vieux meubles. [texte ex1-c moyen], un bruit sec la fit sursauter : ce n'était qu'un chat ! [texte ex1-d moyen] rassurée, elle redescendit en riant.
 
 ## Exercice 2 : Le dialogue
 
 Coche le bon mot. *Exemple :* « Quelle belle journée ! » … Sami, ravi. → *s'exclama*
 
-a) « Chut, le bébé dort », … Nadia. ☐ hurla ☑ chuchota ☐ s'écria
+a) « Chut, le bébé dort », … Nadia. [choix ex2-a] ○ hurla ○ chuchota ○ s'écria
 
-b) « Au secours ! » … Malo en tombant à l'eau. ☑ cria ☐ murmura ☐ chuchota
+b) « Au secours ! » … Malo en tombant à l'eau. [choix ex2-b] ○ cria ○ murmura ○ chuchota
 
-c) Un autre personnage parle : à la ligne, on met ☐ un point-virgule ☑ un tiret ☐ une parenthèse
+c) Un autre personnage parle : à la ligne, on met [choix ex2-c] ○ un point-virgule ○ un tiret ○ une parenthèse
 
 ## Exercice 3 : Relever les contraintes
 
@@ -28,13 +28,13 @@ c) Un autre personnage parle : à la ligne, on met ☐ un point-virgule ☑ un t
 *Exemple :* « Raconte ta journée au présent » → contraintes : la 1re personne, le présent.
 
 a) Coche **toutes** les contraintes du sujet.\
-☑ écrire à la 1re personne ☐ raconter du point de vue d'Hugo\
-☑ insérer un dialogue ☑ dire ce qui se cache au grenier
+[choix-multiple ex3-a] ☐ écrire à la 1re personne ☐ raconter du point de vue d'Hugo\
+☐ insérer un dialogue ☐ dire ce qui se cache au grenier
 
-b) Aux temps du texte, c'est-à-dire : ☐ présent et futur ☑ passé simple et imparfait ☐ passé composé seul
+b) Aux temps du texte, c'est-à-dire : [choix ex3-b] ○ présent et futur ○ passé simple et imparfait ○ passé composé seul
 
 ## Exercice 4 : Rédiger la suite ⭐
 
 Écris la suite du texte (6 à 8 lignes) en respectant le sujet, avec au moins deux détails des sens.
 
-[lignes 8]
+[rédaction ex4-a 8 lignes]

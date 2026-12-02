@@ -8,50 +8,50 @@ duree: 20 min
 Coche la forme correcte. *Exemple :* Je veux qu'il **vienne** (après *vouloir que* : subjonctif).
 
 ::::colonnes
-a) Bien qu'il ☐ est ☑ soit fatigué, il continue.
+a) Bien qu'il … fatigué, il continue. [choix ex1-a] ○ est ○ soit
 
-b) Je pense qu'il ☑ viendra ☐ vienne demain.
+b) Je pense qu'il … demain. [choix ex1-b] ○ viendra ○ vienne
 
-c) Il faut que nous ☐ partons ☑ partions tôt.
+c) Il faut que nous … tôt. [choix ex1-c] ○ partons ○ partions
 
 [colonne]
 
-d) J'espère que tu ☑ vas ☐ ailles mieux.
+d) J'espère que tu … mieux. [choix ex1-d] ○ vas ○ ailles
 
-e) Je l'aide pour qu'il ☐ réussit ☑ réussisse.
+e) Je l'aide pour qu'il … . [choix ex1-e] ○ réussit ○ réussisse
 
-f) Je sais que tu ☑ as ☐ aies raison.
+f) Je sais que tu … raison. [choix ex1-f] ○ as ○ aies
 ::::
 
 ## Exercice 2 : Les valeurs du conditionnel
 
 Coche la valeur du conditionnel en gras. *Exemple :* « J'**aimerais** un café. » → politesse.
 
-| | Hypothèse | Politesse | Futur dans le passé |
+| Phrase | Hypothèse | Politesse | Futur dans le passé |
 |---|---|---|---|
-| a) Si tu venais, nous **irions** au cinéma. | ☑ | ☐ | ☐ |
-| b) **Voudriez**-vous fermer la fenêtre ? | ☐ | ☑ | ☐ |
-| c) Elle m'a dit qu'elle **arriverait** vers midi. | ☐ | ☐ | ☑ |
-| d) Avec plus de temps, je **finirais** ce dessin. | ☑ | ☐ | ☐ |
+| a) Si tu venais, nous **irions** au cinéma. | [choix ex2-a] ○ | ○ | ○ |
+| b) **Voudriez**-vous fermer la fenêtre ? | [choix ex2-b] ○ | ○ | ○ |
+| c) Elle m'a dit qu'elle **arriverait** vers midi. | [choix ex2-c] ○ | ○ | ○ |
+| d) Avec plus de temps, je **finirais** ce dessin. | [choix ex2-d] ○ | ○ | ○ |
 
 ## Exercice 3 : L'impératif
 
 Conjugue le verbe à l'impératif présent. *Exemple :* (chanter, *tu*) → *Chante* plus fort !
 
 ::::colonnes
-a) (finir, *tu*) [...=Finis] ton assiette.
+a) (finir, *tu*) [texte ex3-a moyen] ton assiette.
 
-b) (aller, *tu*) [...=Va] au tableau.
+b) (aller, *tu*) [texte ex3-b moyen] au tableau.
 
-c) (être, *vous*) [...=Soyez] prudents.
+c) (être, *vous*) [texte ex3-c moyen] prudents.
 
 [colonne]
 
-d) (manger, *tu*) [...=Mange] ta soupe.
+d) (manger, *tu*) [texte ex3-d moyen] ta soupe.
 
-e) (avoir, *tu*) [...=Aie] confiance.
+e) (avoir, *tu*) [texte ex3-e moyen] confiance.
 
-f) (prendre, *nous*) [...=Prenons] le bus.
+f) (prendre, *nous*) [texte ex3-f moyen] le bus.
 ::::
 
 ## Exercice 4 : Comme au brevet ⭐
@@ -64,10 +64,10 @@ f) (prendre, *nous*) [...=Prenons] le bus.
 
 | a) *Viens* | b) *voies* | c) *aurait préféré* | d) *rejoignit* |
 |---|---|---|---|
-| [...=impératif] | [...=subjonctif] | [...=conditionnel] | [...=indicatif] |
+| [texte ex4-a] | [texte ex4-b] | [texte ex4-c] | [texte ex4-d] |
 
-2\. Récris « Il faut que tu voies ça » avec *nous* à la place de *tu*. [...=Il faut que nous voyions ça]
+2\. Récris « Il faut que tu voies ça » avec *nous* à la place de *tu*. [texte ex4-e long]
 
 3\. Que montre le conditionnel *aurait préféré* sur ce que ressent Malo ?
 
-[lignes 2]
+[rédaction ex4-f 2 lignes]

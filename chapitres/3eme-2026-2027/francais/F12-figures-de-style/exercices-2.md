@@ -8,36 +8,36 @@ duree: 20 min
 Écris le nom de la figure. *Exemple :* rapprocher deux éléments avec *comme* → comparaison
 
 ::::colonnes
-a) Exagérer : [...=hyperbole]
+a) Exagérer : [texte ex1-a moyen]
 
-b) Répéter un mot en début de vers : [...=anaphore]
+b) Répéter un mot en début de vers : [texte ex1-b moyen]
 
-c) Coller deux mots contraires : [...=oxymore]
+c) Coller deux mots contraires : [texte ex1-c moyen]
 
 [colonne]
 
-d) Adoucir une réalité dure : [...=euphémisme]
+d) Adoucir une réalité dure : [texte ex1-d moyen]
 
-e) Dire moins pour dire plus : [...=litote]
+e) Dire moins pour dire plus : [texte ex1-e moyen]
 
-f) Rendre une chose humaine : [...=personnification]
+f) Rendre une chose humaine : [texte ex1-f moyen]
 ::::
 
 ## Exercice 2 : Reconnaître la figure
 
 Coche la figure de style utilisée. *Exemple :* « Cette valise pèse une tonne. » → hyperbole
 
-a) « La ville dormait sous la neige. » ☐ comparaison ☑ personnification ☐ litote
+a) « La ville dormait sous la neige. » [choix ex2-a] ○ comparaison ○ personnification ○ litote
 
-b) « Ce n'était pas une mauvaise idée. » ☐ hyperbole ☑ litote ☐ anaphore
+b) « Ce n'était pas une mauvaise idée. » [choix ex2-b] ○ hyperbole ○ litote ○ anaphore
 
-c) « Elle éprouvait une joie triste. » ☑ oxymore ☐ gradation ☐ personnification
+c) « Elle éprouvait une joie triste. » [choix ex2-c] ○ oxymore ○ gradation ○ personnification
 
-d) « Je suis content, heureux, fou de joie ! » ☐ litote ☐ euphémisme ☑ gradation
+d) « Je suis content, heureux, fou de joie ! » [choix ex2-d] ○ litote ○ euphémisme ○ gradation
 
-e) « Les riches dînaient ; les pauvres avaient faim. » ☐ anaphore ☑ antithèse ☐ euphémisme
+e) « Les riches dînaient ; les pauvres avaient faim. » [choix ex2-e] ○ anaphore ○ antithèse ○ euphémisme
 
-f) « Toujours la même rue, toujours les mêmes visages. » ☐ oxymore ☐ litote ☑ anaphore
+f) « Toujours la même rue, toujours les mêmes visages. » [choix ex2-f] ○ oxymore ○ litote ○ anaphore
 
 ## Exercice 3 : Comme au brevet ⭐
 
@@ -52,10 +52,10 @@ f) « Toujours la même rue, toujours les mêmes visages. » ☐ oxymore ☐ lit
 >
 > — Arthur Rimbaud, « Le Dormeur du val » (1870). Le poème parle d'un jeune soldat.
 
-1\. « où chante une rivière » : écris le nom de la figure. [...=personnification]
+1\. « où chante une rivière » : écris le nom de la figure. [texte ex3-a moyen]
 
-2\. « Il dort » (le soldat est mort) : ☐ hyperbole ☑ euphémisme ☐ antithèse
+2\. « Il dort » (le soldat est mort) : [choix ex3-b] ○ hyperbole ○ euphémisme ○ antithèse
 
 3\. Quel effet produit le dernier vers ? Appuie-toi sur le contraste entre la nature et le soldat.
 
-[lignes 3]
+[rédaction ex3-c 3 lignes]

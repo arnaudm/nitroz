@@ -1,9 +1,10 @@
 ---
 titre: La masse volumique
 duree: 20 min
+calculatrice: oui
 ---
 
-Calculatrice autorisée. Données : masses volumiques en g/cm³.
+Données : masses volumiques en g/cm³.
 
 | Huile | Eau | Sirop de grenadine | Aluminium | Fer | Cuivre | Argent | Or |
 |---|---|---|---|---|---|---|---|
@@ -17,24 +18,28 @@ Un objet en métal de 79 g est plongé dans l'eau d'une éprouvette graduée. *E
 1. Lis le volume d'eau avant et après.
 2. Déduis-en le volume de l'objet en cm³.
 3. Calcule sa masse volumique.
-4. De quel métal s'agit-il ? Écris son nom.
+4. De quel métal s'agit-il ? [texte ex1-f moyen]
 
 [colonne]
 
 [figure eprouvettes 50mm]
 ::::
 
-[cadre 2]
+Tes calculs pour les questions 2 et 3 :
 
-1\. Avant : [...=50] mL, après : [...=60] mL · 2. $V =$ [...=10] cm³ · 3. $\rho =$ [...=7,9] g/cm³ · 4. [...=fer]
+[calcul ex1-a 2 lignes]
+
+1\. Avant : [nombre ex1-b court] mL, après : [nombre ex1-c court] mL · 2. $V =$ [nombre ex1-d court] cm³ · 3. $\rho =$ [nombre ex1-e court] g/cm³
 
 ## Exercice 2 : Le cocktail à étages
 
-L'huile, l'eau et le sirop ne se mélangent pas. Range-les du haut vers le bas du verre, puis justifie. *Exemple :* le pétrole (0,80) reste au-dessus de l'eau (1,00), car il est moins dense.
+Range l'huile, l'eau et le sirop du haut vers le bas du verre. *Exemple :* le pétrole (0,80) flotte sur l'eau.
 
-En haut : [...=huile] · au milieu : [...=eau] · en bas : [...=sirop|sirop de grenadine]
+En haut : [texte ex2-a moyen] · au milieu : [texte ex2-b moyen] · en bas : [texte ex2-c moyen]
 
-[lignes 1]
+Justifie ce classement en une phrase :
+
+[rédaction ex2-d 1 ligne]
 
 ## Exercice 3 : La couronne du roi — comme au brevet ⭐
 
@@ -44,6 +49,6 @@ En haut : [...=huile] · au milieu : [...=eau] · en bas : [...=sirop|sirop de g
 2. La couronne est-elle en or pur ? Justifie.
 3. Quel volume aurait une couronne de 1 000 g en or pur ? Arrondis au dixième.
 
-[cadre 3]
+[calcul ex3-a 3 lignes]
 
-1\. $\rho \approx$ [...=16,7] g/cm³ · 2. En or pur : ☐ oui ☑ non · 3. $V \approx$ [...=51,8] cm³
+Résultats : $\rho \approx$ [nombre ex3-b moyen] g/cm³ · $V \approx$ [nombre ex3-d moyen] cm³ · en or pur : [choix ex3-c] ○ oui ○ non

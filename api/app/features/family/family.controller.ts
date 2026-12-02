@@ -104,7 +104,9 @@ export const chapter: ApiHandler<{ params: typeof dto.ChapterParams }> = async (
       .map((n) => ({
         number: n,
         done: done.has(n),
-        answerKeyHtml: done.has(n) ? getAnswerKeyHtml(started.track, code, n) : null,
+        answerKeyHtml: done.has(n)
+          ? getAnswerKeyHtml(started.track, code, n, { forStudent: false })
+          : null,
         answerKeyPdf:
           done.has(n) && answerKeyPdfPath(started.track, code, n)
             ? `/api/family/students/${student.id}/chapters/${code}/answer-keys/${n}`

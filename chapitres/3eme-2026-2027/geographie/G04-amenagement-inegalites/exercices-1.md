@@ -12,27 +12,27 @@ duree: 15 min
 
 Écris le nom de chaque acteur numéroté, avec ses accents. *Exemple :* l'étage du bas, déjà rempli, est la **commune**.
 
-1. [...=Union européenne|l'Union européenne|UE|l'UE]
-2. [...=État|l'État]
-3. [...=Région|la Région]
-4. [...=Département|le Département]
+1. [texte ex1-a long]
+2. [texte ex1-b long]
+3. [texte ex1-c long]
+4. [texte ex1-d long]
 ::::
 
 ## Exercice 2 : Un problème, une solution
 
-Écris la lettre de l'aménagement qui répond au problème. *Exemple :* « des bouchons chaque matin à l'entrée de la ville » : un **tramway** (pas dans la liste).
+Écris la lettre de l'aménagement qui répond au problème. *Exemple :* « des bouchons chaque matin à l'entrée de la ville » → [exemple=F]
 
-**A.** Rénovation urbaine · **B.** Maison France Services · **C.** Maison de santé · **D.** Ligne à grande vitesse (LGV) · **E.** Fibre (internet très haut débit)
+**A.** Rénovation urbaine · **B.** Maison France Services · **C.** Maison de santé · **D.** Ligne à grande vitesse (LGV) · **E.** Fibre (internet très haut débit) · **F.** Tramway *(exemple)*
 
-a) Le dernier médecin du village part à la retraite : [...=C]
+a) Le dernier médecin du village part à la retraite : [texte ex2-a court]
 
-b) Les immeubles d'un quartier sont vieux et mal isolés : [...=A]
+b) Les immeubles d'un quartier sont vieux et mal isolés : [texte ex2-b court]
 
-c) Une vallée de montagne n'a pas d'internet rapide : [...=E]
+c) Une vallée de montagne n'a pas d'internet rapide : [texte ex2-c court]
 
-d) Il faut 1 h de route pour se faire aider dans ses démarches : [...=B]
+d) Il faut 1 h de route pour se faire aider dans ses démarches : [texte ex2-d court]
 
-e) Une grande ville est à 5 h de train de Paris : [...=D]
+e) Une grande ville est à 5 h de train de Paris : [texte ex2-e court]
 
 ## Exercice 3 : Analyser un aménagement ⭐
 
@@ -42,12 +42,12 @@ e) Une grande ville est à 5 h de train de Paris : [...=D]
 
 1\. Quel problème cet aménagement cherche-t-il à résoudre ?
 
-[lignes 1]
+[rédaction ex3-a 1 ligne]
 
-2\. Recopie les deux acteurs cités, dans l'ordre du texte : [...=la commune|commune] et [...=l'État|État]
+2\. Recopie les deux acteurs cités, dans l'ordre du texte : [texte ex3-b moyen] et [texte ex3-c moyen]
 
-3\. Coche le type d'espace concerné : ☐ une métropole ☑ un espace rural ☐ un quartier prioritaire
+3\. Coche le type d'espace concerné : [choix ex3-d] ○ une métropole ○ un espace rural ○ un quartier prioritaire
 
 4\. Explique en quoi cet aménagement réduit une inégalité entre territoires.
 
-[lignes 2]
+[rédaction ex3-e 2 lignes]

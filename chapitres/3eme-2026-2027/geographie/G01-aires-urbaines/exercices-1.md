@@ -7,12 +7,12 @@ duree: 15 min
 
 Complète avec : *ville-centre, banlieue, périurbain, mobilités pendulaires, métropole, étalement urbain*. *Exemple :* La ville-centre et sa banlieue, ensemble : **pôle** (pas dans la liste).
 
-1. Une très grande ville qui concentre les emplois et les pouvoirs : [...=métropole|une métropole]
-2. Les trajets quotidiens entre domicile et travail : [...=mobilités pendulaires|les mobilités pendulaires]
-3. Les communes collées à la ville-centre : [...=banlieue|la banlieue]
-4. L'espace de lotissements au milieu des champs : [...=périurbain|le périurbain]
-5. Le cœur de la ville, avec les commerces et les monuments : [...=ville-centre|la ville-centre|ville centre]
-6. La ville qui s'agrandit en grignotant les champs : [...=étalement urbain|l'étalement urbain]
+1. Une très grande ville qui concentre les emplois et les pouvoirs : [texte ex1-a long]
+2. Les trajets quotidiens entre domicile et travail : [texte ex1-b long]
+3. Les communes collées à la ville-centre : [texte ex1-c long]
+4. L'espace de lotissements au milieu des champs : [texte ex1-d long]
+5. Le cœur de la ville, avec les commerces et les monuments : [texte ex1-e long]
+6. La ville qui s'agrandit en grignotant les champs : [texte ex1-f long]
 
 ## Exercice 2 : Compléter la légende du schéma
 
@@ -23,11 +23,11 @@ Complète avec : *ville-centre, banlieue, périurbain, mobilités pendulaires, m
 
 Complète avec : *banlieue, couronne périurbaine, espace rural, mobilités pendulaires, ville-centre*. *Exemple :* sur un autre schéma, la route qui fait le tour de la ville se légende **rocade**.
 
-1. [...=ville-centre|la ville-centre|ville centre]
-2. [...=banlieue|la banlieue]
-3. [...=couronne périurbaine|la couronne périurbaine]
-4. [...=espace rural|l'espace rural]
-5. Les flèches : [...=mobilités pendulaires|les mobilités pendulaires]
+1. [texte ex2-a long]
+2. [texte ex2-b long]
+3. [texte ex2-c long]
+4. [texte ex2-d long]
+5. Les flèches : [texte ex2-e long]
 ::::
 
 ## Exercice 3 : La journée de Léa ⭐
@@ -36,14 +36,12 @@ Complète avec : *banlieue, couronne périurbaine, espace rural, mobilités pend
 >
 > *(Texte écrit pour l'exercice.)*
 
-1\. Dans quel espace de l'aire urbaine Léa habite-t-elle ? Et où travaille-t-elle ?
+1\. Dans quel espace de l'aire urbaine Léa habite-t-elle ? [texte ex3-d long]
 
-[lignes 1]
+Dans quel espace travaille-t-elle ? [texte ex3-e long]
 
-2\. Comment appelle-t-on ses trajets quotidiens ?
-
-[lignes 1]
+2\. Comment appelle-t-on ses trajets quotidiens ? [texte ex3-f long]
 
 3\. Cite deux problèmes posés par ce mode de vie.
 
-[lignes 1]
+[rédaction ex3-c 1 ligne]

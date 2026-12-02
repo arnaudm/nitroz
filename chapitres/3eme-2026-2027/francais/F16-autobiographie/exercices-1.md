@@ -7,23 +7,23 @@ duree: 15 min
 
 *Exemple :* « Rousseau a écrit *Les Confessions*. » → Vrai.
 
-| | Vrai | Faux |
+| Affirmation | Vrai | Faux |
 |---|---|---|
-| a) Dans une autobiographie, l'auteur raconte sa propre vie. | ☑ | ☐ |
-| b) Tout texte écrit avec « je » est une autobiographie. | ☐ | ☑ |
-| c) Le journal intime est écrit au jour le jour. | ☑ | ☐ |
-| d) Dans un roman autobiographique, l'auteur peut changer les noms. | ☑ | ☐ |
-| e) Dans une autobiographie, le narrateur et l'auteur sont deux personnes différentes. | ☐ | ☑ |
+| a) Dans une autobiographie, l'auteur raconte sa propre vie. | [choix ex1-a] ○ | ○ |
+| b) Tout texte écrit avec « je » est une autobiographie. | [choix ex1-b] ○ | ○ |
+| c) Le journal intime est écrit au jour le jour. | [choix ex1-c] ○ | ○ |
+| d) Dans un roman autobiographique, l'auteur peut changer les noms. | [choix ex1-d] ○ | ○ |
+| e) Dans une autobiographie, le narrateur et l'auteur sont deux personnes différentes. | [choix ex1-e] ○ | ○ |
 
 ## Exercice 2 : Quel genre ?
 
 Écris le genre de chaque extrait, tel qu'il est écrit dans la liste : **autobiographie**, **journal intime**, **mémoires** ou **roman autobiographique**.
 *(Extraits écrits pour l'exercice.)* *Exemple :* « Je raconte ici ce que j'ai vu de la guerre, pour que mon pays s'en souvienne. » → mémoires
 
-1. *« Lundi 12 mars. Encore raté le bus ce matin. Personne ne m'a parlé de la journée. »* → [...=journal intime]
-2. *« Je suis né en 1962, dans un appartement qui sentait la cire. Je cherche aujourd'hui à comprendre l'enfant que j'étais. »* → [...=autobiographie]
-3. *« J'ai vu tomber le mur de Berlin. Voici ce que fut cette nuit pour tout un peuple. »* → [...=mémoires]
-4. *« Dans ce roman, Julien, quinze ans, vit dans la même ville que l'auteur au même âge et connaît les mêmes chagrins. »* → [...=roman autobiographique]
+1. *« Lundi 12 mars. Encore raté le bus ce matin. Personne ne m'a parlé de la journée. »* → [texte ex2-a long]
+2. *« Je suis né en 1962, dans un appartement qui sentait la cire. Je cherche aujourd'hui à comprendre l'enfant que j'étais. »* → [texte ex2-b long]
+3. *« J'ai vu tomber le mur de Berlin. Voici ce que fut cette nuit pour tout un peuple. »* → [texte ex2-c long]
+4. *« Dans ce roman, Julien, quinze ans, vit dans la même ville que l'auteur au même âge et connaît les mêmes chagrins. »* → [texte ex2-d long]
 
 ## Exercice 3 : Rousseau, *Les Confessions* ⭐
 
@@ -33,8 +33,8 @@ duree: 15 min
 
 1\. Quel est le projet de Rousseau ? Réponds avec tes mots.
 
-[lignes 2]
+[rédaction ex3-a 2 lignes]
 
 2\. Quelle **promesse** fait-il au lecteur ? Relève les mots qui le montrent.
 
-[lignes 2]
+[rédaction ex3-b 2 lignes]

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { useRef } from 'react';
+import { useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 
 import { Paper } from '@/components/ui/paper';
@@ -34,20 +34,12 @@ export function CorrectedSheet({
   onChange,
 }: CorrectedSheetProps) {
   const contentRef = useRef<HTMLDivElement>(null);
+  // les boutons ronds d'un choix unique se groupent par feuille
+  const sheet = useId();
   const slots = useFieldSlots(contentRef, worksheet.html);
   const byRef = new Map(worksheet.questions.map((q) => [q.ref, q]));
-  // le message de l'IA sous sa question ; sinon un indice par exercice, sous sa
-  // première question à revoir sans message
-  const hinted = new Set<string>();
-  const seen = new Set<string>();
-  for (const q of worksheet.questions) {
-    const exercise = /-ex(\d+)-/.exec(q.ref)?.[1] ?? '';
-    if (result.marks[q.ref] === false && !result.feedback[q.ref] && !seen.has(exercise)) {
-      seen.add(exercise);
-      hinted.add(q.ref);
-    }
-  }
-
+  // sous une question à revoir : le retour de la correction, sinon l'indice que le serveur
+  // y a placé
   return (
     <Paper
       subject={session.chapter.subject}
@@ -61,6 +53,7 @@ export function CorrectedSheet({
       kind={`Feuille d’exercices ${worksheet.number}, corrigée`}
       html={worksheet.html}
       contentRef={contentRef}
+      calculator={worksheet.calculator}
     >
       {slots.map((slot) => {
         const question = byRef.get(slot.ref);
@@ -73,6 +66,7 @@ export function CorrectedSheet({
           <>
             <AnswerField
               question={question}
+              group={`${sheet}${slot.ref}`}
               value={answers[slot.ref]}
               option={slot.option}
               optionLabel={slot.optionLabel}
@@ -89,7 +83,7 @@ export function CorrectedSheet({
               <>
                 <span className="mark redo">à revoir</span>
                 {questionAction?.(slot.ref)}
-                {onShowLesson && (result.feedback[slot.ref] || hinted.has(slot.ref)) && (
+                {onShowLesson && (result.feedback[slot.ref] || result.hints[slot.ref]) && (
                   <span className="indice">
                     {result.feedback[slot.ref] ?? result.hints[slot.ref]}
                     {session.lessonHtml && (

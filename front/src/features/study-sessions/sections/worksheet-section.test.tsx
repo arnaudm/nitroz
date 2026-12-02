@@ -30,10 +30,11 @@ const aWorksheet = (overrides: Partial<Worksheet> = {}): Worksheet => ({
       label: '1. Élu pour',
       options: 2,
     },
-    { ref: 'M01-f1-ex2-b', kind: 'cell', required: false, math: false, label: 'vite · Classe' },
+    { ref: 'M01-f1-ex2-b', kind: 'text', required: false, math: false, label: 'vite · Classe' },
   ],
   answers: {},
   locked: [],
+  calculator: null,
   ...overrides,
 });
 
@@ -58,6 +59,37 @@ const aSession = (worksheet: Worksheet): StudySession => ({
 const renderSection = (worksheet = aWorksheet()) =>
   renderWithProviders(<WorksheetSection session={aSession(worksheet)} worksheet={worksheet} />);
 
+// Un tableau vrai/faux à deux lignes, en choix unique
+const trueFalse = (answers: Worksheet['answers'] = {}) =>
+  aWorksheet({
+    html: `<h2>Exercice 3 : Vrai ou faux ?</h2>
+      <table><thead><tr><th>Phrase</th><th>Vrai</th><th>Faux</th></tr></thead><tbody>
+      <tr><td>a) La guerre commence en 1916.</td><td><span data-q="H01-f1-ex3-a" data-option="0"></span></td><td><span data-q="H01-f1-ex3-a" data-option="1"></span></td></tr>
+      <tr><td>b) Verdun a lieu en 1916.</td><td><span data-q="H01-f1-ex3-b" data-option="0"></span></td><td><span data-q="H01-f1-ex3-b" data-option="1"></span></td></tr>
+      </tbody></table>`,
+    questions: [
+      {
+        ref: 'H01-f1-ex3-a',
+        kind: 'check',
+        required: true,
+        math: false,
+        label: 'a) La guerre commence en 1916.',
+        options: 2,
+        single: true,
+      },
+      {
+        ref: 'H01-f1-ex3-b',
+        kind: 'check',
+        required: true,
+        math: false,
+        label: 'b) Verdun a lieu en 1916.',
+        options: 2,
+        single: true,
+      },
+    ],
+    answers,
+  });
+
 describe('WorksheetSection', () => {
   it('place un champ à chaque marque de la feuille', () => {
     renderSection();
@@ -70,6 +102,26 @@ describe('WorksheetSection', () => {
     expect(screen.getByRole('checkbox', { name: '1. Élu pour : 5 ans' })).toBeInTheDocument();
     expect(screen.getByRole('checkbox', { name: '1. Élu pour : 7 ans' })).toBeInTheDocument();
     expect(screen.getByRole('textbox', { name: 'vite · Classe' })).toBeInTheDocument();
+  });
+
+  it('dit en tête de la feuille si la calculatrice est autorisée, et rien si la feuille ne le dit pas', () => {
+    const { unmount } = renderSection(aWorksheet({ calculator: false }));
+    expect(screen.getByText(/Sans calculatrice/)).toBeInTheDocument();
+    unmount();
+
+    renderSection(aWorksheet({ calculator: true }));
+    expect(screen.getByText(/Calculatrice autorisée/)).toBeInTheDocument();
+  });
+
+  it('montre l’exemple rempli, sans en faire un champ', () => {
+    renderSection(
+      aWorksheet({
+        html: `${aWorksheet().html}<p><em>Exemple :</em> août 1914 → <span class="exemple"><span class="sr-only">Exemple : </span><span class="valeur">E</span></span></p>`,
+      }),
+    );
+
+    expect(screen.getByText('E', { selector: '.valeur' })).toBeInTheDocument();
+    expect(screen.getAllByRole('textbox')).toHaveLength(3);
   });
 
   it('compte les réponses obligatoires et ne valide qu’une feuille complète', async () => {
@@ -129,6 +181,56 @@ describe('WorksheetSection', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Valider ma feuille' }));
 
     await waitFor(() => expect(calls).toEqual(['answer M01-f1-ex1-a', 'submit']));
+  });
+
+  describe('un choix unique', () => {
+    it('s’affiche en boutons ronds : cocher Faux décoche Vrai', async () => {
+      const saved: unknown[] = [];
+      server.use(
+        http.put('/api/study-sessions/7/answers/H01-f1-ex3-a', async ({ request }) => {
+          saved.push(((await request.json()) as { value: unknown }).value);
+          return new HttpResponse(null, { status: 204 });
+        }),
+      );
+      renderSection(trueFalse());
+      const vrai = screen.getByRole('radio', { name: 'a) La guerre commence en 1916. : Vrai' });
+      const faux = screen.getByRole('radio', { name: 'a) La guerre commence en 1916. : Faux' });
+
+      await userEvent.click(vrai);
+      await userEvent.click(faux);
+
+      expect(faux).toBeChecked();
+      expect(vrai).not.toBeChecked();
+      expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+      await waitFor(() => expect(saved.at(-1)).toEqual([1]));
+    });
+
+    it('se coche au clavier : les flèches passent d’une option à l’autre', async () => {
+      renderSection(trueFalse({ 'H01-f1-ex3-a': [0] }));
+      const vrai = screen.getByRole('radio', { name: 'a) La guerre commence en 1916. : Vrai' });
+
+      vrai.focus();
+      await userEvent.keyboard('{ArrowRight}');
+
+      expect(
+        screen.getByRole('radio', { name: 'a) La guerre commence en 1916. : Faux' }),
+      ).toBeChecked();
+      expect(vrai).not.toBeChecked();
+    });
+
+    it('montre une réponse enregistrée avec deux options, et un clic ne garde que la sienne', async () => {
+      renderSection(trueFalse({ 'H01-f1-ex3-a': [0, 1] }));
+      const vrai = screen.getByRole('radio', { name: 'a) La guerre commence en 1916. : Vrai' });
+      const faux = screen.getByRole('radio', { name: 'a) La guerre commence en 1916. : Faux' });
+
+      expect(vrai).toBeChecked();
+      expect(faux).toBeChecked();
+
+      await userEvent.click(faux);
+
+      expect(faux).toBeChecked();
+      expect(vrai).not.toBeChecked();
+    });
   });
 
   it('prévient quand une réponse n’a pas pu être enregistrée', async () => {

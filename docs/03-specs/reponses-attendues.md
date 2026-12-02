@@ -1,6 +1,6 @@
 # Les réponses attendues
 
-Version du 01/12/2026. Comment une feuille d'exercices porte ce qu'il faut pour corriger chaque question sans personne : la réponse attendue, la consigne pour l'IA, l'indice, l'identifiant. Elle sert US-07, US-08, US-09, US-22, US-38, US-40, US-51 et US-52. Le format des feuilles dans son ensemble (types de réponse, options, choix unique, fichier des questions, migration par script) est dans [US-52](us/US-52.md), ajoutée le 01/12/2026 ; la reprise à la main des fiches, dans le [chantier de contenu](chantiers-de-contenu.md#mettre-les-feuilles-au-format-de-us-52) qui la suit.
+Version du 01/12/2026. Comment une feuille d'exercices porte ce qu'il faut pour corriger chaque question sans personne : la réponse attendue, la consigne pour l'IA, l'indice, l'identifiant. Elle sert US-07, US-08, US-09, US-22, US-38, US-40, US-51 et US-52. Le format des feuilles et de leur corrigé est décrit, depuis le 02/12/2026, par [le format des exercices](format-exercices.md) et [le format du corrigé](format-corrige.md) : la feuille déclare le format et l'identifiant de chaque question, sans aucune réponse ; le corrigé dit comment vérifier chacune. Les décisions, la migration et la reprise à la main des fiches (lot 9) sont dans [US-52](us/US-52.md) ; la régénération des PDF, dans le [chantier de contenu](chantiers-de-contenu.md#mettre-les-feuilles-au-format-de-us-52) qui la suit.
 
 La syntaxe des fiches appartient aux [consignes de rédaction](../../chapitres/README.md), tenues par **content** : ce qui touche au format des fiches est proposé ici, et content l'écrit là-bas. Le code de référence : [`worksheet.ts`](../../api/app/features/tracks/worksheet.ts) (la feuille devient un formulaire), [`grading.ts`](../../api/app/features/study-sessions/grading.ts) et [`math.ts`](../../api/app/features/study-sessions/math.ts) (la correction par règle), [`ai-grading.ts`](../../api/app/features/study-sessions/ai-grading.ts) (la correction par l'IA), le test des fiches [`ContentTest.ts`](../../api/test/features/tracks/ContentTest.ts).
 
@@ -14,16 +14,16 @@ La syntaxe des fiches appartient aux [consignes de rédaction](../../chapitres/R
 
 ## Ce qui est fixé
 
-Les consignes de rédaction (26 et 27/11/2026) fixent, et le code applique :
+Depuis [US-52](us/US-52.md) (02/12/2026), [le format des exercices](format-exercices.md) et [le format du corrigé](format-corrige.md) fixent, et le code applique :
 
-- **la marque** de chaque champ et sa réponse : `[...=17]`, `[...=4,5|4.5]`, `☑`, `[...=nom]` dans une cellule, `[...=$x^2+7x+12$]` (même écriture, à l'ordre près), `[...~$x^2+6x+9$]` (toute écriture égale) ;
-- **la comparaison par règle** : un nombre en valeur, une fraction telle quelle, un mot sans casse ni espaces en trop mais avec ses accents, une expression selon sa forme. Un nombre ou une fraction peut être suivi de l'unité écrite juste après le champ, si elle est dans la liste des unités ([US-47](us/US-47.md)) ;
-- **une réponse en mots à une faute près** reste à revoir, mais son indice le dit : « Presque ! Vérifie les accents. » ou « Presque ! Vérifie l'orthographe. » ([US-51](us/US-51.md), livrée le 01/12/2026). Seuls les accents diffèrent, ou une lettre dans un mot d'au moins 5 lettres ; jamais en français, ni sur un chiffre, un nombre, une expression, une lettre seule, une case ou une zone corrigée par l'IA. La règle, pas l'IA : la note ne bouge pas ;
-- **les cases** : toutes les `☑` du groupe, et seulement elles ;
-- **la réponse attendue ne quitte jamais le serveur** : le formulaire envoyé au navigateur n'en contient aucune, la largeur d'un champ est arrondie par paliers pour ne pas souffler la longueur ;
-- **une expression que la règle ne sait pas lire** est comparée par l'IA à l'expression attendue, selon la même règle (même écriture ou même valeur) ; si l'IA ne répond pas, elle est hors note.
+- **la marque** de chaque question, dans la feuille : son format et son identifiant, sans aucune réponse (`[nombre ex1-a court]`, `[expression ex3-a moyen]`, `[choix ex2-a] ○ Vrai ○ Faux`, `[rédaction ex3-d 3 lignes]`). **La réponse** est dans le bloc `::: correction` de l'exercice, au corrigé, sous le même identifiant : `ex1-a = 17`, `ex2-a = Faux`, `ex3-a = $x^2+7x+12$` (même écriture, à l'ordre près), `ex3-b = $x^2+6x+9$ {toute écriture}` (toute écriture égale) ;
+- **la comparaison par règle**, selon le format déclaré et les options écrites dans l'entrée, jamais selon la matière : un nombre en valeur, une fraction telle qu'écrite, un texte sans casse ni espaces en trop mais avec ses accents, une expression selon sa forme, une liste élément par élément, `{dans l'ordre}` ou `{sans ordre}`. L'unité imprimée juste après le champ peut se recopier si l'entrée le dit, `{unité U}` ([US-47](us/US-47.md)) ;
+- **une réponse texte à une faute près** reste à revoir, mais son indice le dit ([US-51](us/US-51.md)) : « Presque ! Vérifie les accents. » quand seuls les accents diffèrent, d'office et dans toutes les matières, sauf avec `{accents}` (l'accent est l'objet de la question : où/ou, mangé/mange) ou pour une forme d'un seul caractère ; « Presque ! Vérifie l'orthographe. » à une lettre près dans un mot d'au moins 5 lettres, seulement avec `{presque}`. Jamais sur un chiffre, un nombre, une expression, un choix ou une zone corrigée par l'IA. La règle, pas l'IA : la note ne bouge pas ;
+- **les choix** : la bonne option d'un `[choix]`, nommée dans l'entrée par son texte ou par l'en-tête de sa colonne ; toutes les bonnes options d'un `[choix-multiple]`, et seulement elles ;
+- **la réponse attendue ne quitte jamais le serveur** : la feuille envoyée au navigateur est faite de la fiche seule, qui n'en contient aucune, et la largeur d'un champ vient de la taille déclarée dans sa marque, `court`, `moyen` ou `long` ([format des exercices](format-exercices.md#la-taille-dun-champ)), jamais du corrigé ;
+- **une expression que la règle ne sait pas lire** est comparée par l'IA à l'expression attendue, selon la même règle (même écriture, ou toute écriture avec `{toute écriture}`) ; si l'IA ne répond pas, elle est hors note.
 
-Restent trois manques, cités par le backlog : la consigne pour l'IA sur les rédactions et les zones de calcul, les indices propres à une question, les identifiants stables.
+Les trois manques cités par le backlog sont levés par US-52 : les critères de chaque zone pour l'IA, dans son entrée du corrigé (section 1) ; l'indice d'un exercice ou d'une question, `::: indice`, que les fiches n'ont pas encore (section 2) ; l'identifiant écrit dans la marque (section 3). Reste la décision D7.
 
 ## 1. La consigne pour l'IA : rédactions et zones de calcul
 
@@ -56,7 +56,7 @@ Elle répond juste ou à revoir et, pour une réponse à revoir, une **piste** e
       À revoir : un autre type de document, un lieu ou une date absents.
    ```
 
-   - **Sous le numéro ou la lettre imprimés de la question** (`1.`, `e)`), pas sous un identifiant : l'auteur voit les numéros, pas les rangs des champs. Un bloc qui ne suit pas sa question la nomme (« Attendu (e) : … ») ; un bloc sans numéro vaut pour les zones de l'exercice qui n'en ont pas. [US-52](us/US-52.md) fait rattacher chaque champ à son numéro par le serveur, et n'envoie à l'IA que le bloc de sa question.
+   - **Sous le numéro ou la lettre imprimés de la question** (`1.`, `e)`), pas sous un identifiant : l'auteur voit les numéros, pas les rangs des champs. Un bloc qui ne suit pas sa question la nomme (« Attendu (e) : … ») ; un bloc sans numéro vaut pour les zones de l'exercice qui n'en ont pas. **Remplacé le 02/12/2026** ([US-52](us/US-52.md)) : les critères vont dans l'entrée de la zone, sous son identifiant, dans le bloc `::: correction` de l'exercice ; la réponse modèle reste dans l'explication, sous le numéro imprimé ([format du corrigé](format-corrige.md#les-critères-pour-lia)).
    - **« Attendu : »**, obligatoire : ce sans quoi la réponse est à revoir, vérifiable dans la réponse (une idée, un mot du cours, un élément du document, une étape). Le résultat d'un calcul n'y est jamais exigé : il est noté dans son champ.
    - **« Accepté : »** : ce qui est juste sans être dans le modèle (une autre formulation, une date moins précise, des étapes regroupées). Toujours pour une zone de calcul.
    - **« À revoir : »** : les erreurs qui rendent la réponse fausse (la notion voisine confondue, la priorité, le signe). Obligatoire pour une zone de calcul.
@@ -120,7 +120,7 @@ Les feuilles à reprendre en premier : celles des 14 chapitres sans « Méthode 
 
 ### Ce qui existe
 
-- **Une question** se nomme `M01-f1-ex3-c` : le chapitre, la feuille, le rang de l'exercice, le **rang du champ** dans l'exercice. La règle de rédaction : après le déploiement, on ajoute un champ à la fin de l'exercice, jamais au milieu.
+- **Une question** se nommait `M01-f1-ex3-c` : le chapitre, la feuille, le rang de l'exercice, le **rang du champ** dans l'exercice. La règle de rédaction : après le déploiement, on ajoutait un champ à la fin de l'exercice, jamais au milieu. Depuis US-52, l'identifiant est écrit dans la marque (« Ce qui est décidé », plus bas).
 - **Une réponse** garde l'identifiant et une copie du libellé de la question (`answers.question_label`) : l'historique du parent reste lisible même si la fiche change.
 - **Un encadré** se nomme `M05-c3` (rang dans la fiche de cours) ; un « pas compris » garde une copie de son titre (`confusions.box_label`).
 - **Le test des fiches** vérifie qu'un identifiant n'est pas en double, pas qu'il est resté le même.
@@ -137,6 +137,8 @@ Les fiches sont écrites avec une IA, sans relecture systématique (US-35), et l
 Un encadré ajouté au milieu d'un cours ne gêne que le regroupement des « pas compris » : le parent lit le titre copié.
 
 ### Ce qui est décidé
+
+**Remplacé le 02/12/2026** par l'utilisateur ([US-52](us/US-52.md)) : chaque question porte un identifiant explicite, écrit dans sa marque et repris par le corrigé (`[nombre ex3-c]`, `ex3-c = 17`). Il ne dépend plus du rang : insérer ou réordonner une question ne décale rien. Les identifiants actuels sont gardés tels quels. La vérification du libellé reste, comme filet ; une lecture n'efface plus la réponse masquée (lot 5). Ce qui suit est la décision du 30/11/2026.
 
 Décidé par specs le 30/11/2026, sans changement pour l'élève ni pour le parent hors du cas rare d'une fiche corrigée pendant qu'il la fait :
 
@@ -161,5 +163,5 @@ Décidé par specs le 30/11/2026, sans changement pour l'élève ni pour le pare
 
 ## Ce qui reste à faire
 
-- **content** : les consignes de rédaction, avec le format « Attendu / Accepté / À revoir » (écrit le 01/12/2026) et le bloc `::: indice` (après D8, syntaxe dans [US-52](us/US-52.md)) ; retirer la phrase sur les zones « hors note en attendant l'IA » ; reprendre les corrigés des 235 zones corrigées par l'IA, puis écrire les indices, en commençant par les 14 chapitres sans « Méthode ». Les zones sans « Attendu » et les autres reprises de forme sont dans le [chantier de contenu](chantiers-de-contenu.md#mettre-les-feuilles-au-format-de-us-52).
-- **dev** : la vérification du libellé (décidée, livrée avec [US-52](us/US-52.md), après les libellés précis) ; le test des fiches (zone sans partie dans le corrigé) ; après les décisions, la consigne de l'IA (D7 ; D6 y est déjà) et l'indice d'exercice (D8). Faits le 01/12/2026 : l'indice générique qui ne nomme que ce qui existe (avec US-51), le jeu d'essai de l'IA et `pnpm eval:ai`.
+- **content** : les consignes de rédaction sont au format de US-52 (le bloc `::: correction`, les critères « Attendu / Accepté / À revoir » de chaque zone, `::: indice`), sans la phrase sur les zones « hors note en attendant l'IA » ; chaque zone a son « Attendu » depuis le lot 9 de [US-52](us/US-52.md). Restent les indices, en commençant par les 14 chapitres sans « Méthode » (point 14 du [chantier de contenu](chantiers-de-contenu.md#mettre-les-feuilles-au-format-de-us-52)).
+- **dev** : [US-52](us/US-52.md), livrée le 02/12/2026, a apporté [le format des exercices](format-exercices.md) et [le format du corrigé](format-corrige.md), la vérification du libellé, le test des fiches (dont la zone sans partie dans le corrigé ou sans « Attendu »), les critères de chaque zone pour l'IA et l'indice d'exercice ou de question (D8). Reste, après la décision D7, la consigne de l'IA (D6 y est déjà). Faits le 01/12/2026 : l'indice générique qui ne nomme que ce qui existe (avec US-51), le jeu d'essai de l'IA et `pnpm eval:ai`.

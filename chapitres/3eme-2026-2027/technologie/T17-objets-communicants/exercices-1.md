@@ -9,10 +9,10 @@ Coche la liaison la plus adaptée. *Exemple :* des écouteurs sans fil reliés a
 
 | Situation | NFC | Bluetooth | Wi-Fi | Infrarouge |
 |---|---|---|---|---|
-| a) Payer en posant sa carte sur le terminal | ☑ | ☐ | ☐ | ☐ |
-| b) Une montre sur pile envoie ses pas au téléphone, à 1 m | ☐ | ☑ | ☐ | ☐ |
-| c) Une caméra envoie sa vidéo sur Internet, par la box | ☐ | ☐ | ☑ | ☐ |
-| d) Une télécommande qu'il faut pointer vers l'écran | ☐ | ☐ | ☐ | ☑ |
+| a) Payer en posant sa carte sur le terminal | [choix ex1-a] ○ | ○ | ○ | ○ |
+| b) Une montre sur pile envoie ses pas au téléphone, à 1 m | [choix ex1-b] ○ | ○ | ○ | ○ |
+| c) Une caméra envoie sa vidéo sur Internet, par la box | [choix ex1-c] ○ | ○ | ○ | ○ |
+| d) Une télécommande qu'il faut pointer vers l'écran | [choix ex1-d] ○ | ○ | ○ | ○ |
 
 ## Exercice 2 : Lire un programme récepteur
 
@@ -34,11 +34,11 @@ quand la radio reçoit un nombre (n)
 
 Écris ce qu'affiche la carte B. *Exemple :* si la carte A envoie 5, la carte B reçoit n = 5.
 
-a) Appui sur le bouton B de A : [...=NON]
+a) Appui sur le bouton B de A : [texte ex2-a court]
 
-b) Appui sur le bouton A de A : [...=OUI]
+b) Appui sur le bouton A de A : [texte ex2-b court]
 
-c) B est réglée sur le groupe 5. Appui sur le bouton A de A : ☐ OUI ☐ NON ☑ rien
+c) B est réglée sur le groupe 5. Appui sur le bouton A de A : [choix ex2-c] ○ OUI ○ NON ○ rien
 ::::
 
 ## Exercice 3 : L'arrosage automatique — comme au brevet ⭐
@@ -61,11 +61,13 @@ quand la radio reçoit un nombre (n)
 
 1\. Complète la carte B.
 
-(a) [...=4] (b) [...=30]
+(a) [nombre ex3-a court] (b) [nombre ex3-b court]
 
-(c) : ☑ allumer la pompe ☐ radio : envoyer le nombre (n) ☐ attendre 10 minutes
+(c) : [choix ex3-c] ○ allumer la pompe ○ radio : envoyer le nombre (n) ○ attendre 10 minutes
 ::::
 
-2\. La carte A mesure **25 %**. Que fait la pompe ? ☑ elle s'allume ☐ elle s'éteint **Justifie** en suivant le message, de la carte A à la pompe.
+2\. La carte A mesure **25 %**. Que fait la pompe ? [choix ex3-d] ○ elle s'allume ○ elle s'éteint
 
-[lignes 2]
+**Justifie** en suivant le message, de la carte A à la pompe.
+
+[rédaction ex3-e 2 lignes]

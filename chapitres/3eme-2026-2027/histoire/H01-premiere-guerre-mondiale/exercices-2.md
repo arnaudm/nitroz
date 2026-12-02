@@ -6,26 +6,28 @@ duree: 20 min
 ## Exercice 1 : Analyser une photographie
 
 ::::colonnes
-[image tranchee-somme-1916.jpg]
+[image tranchee-somme-1916.jpg 72mm]
 
 <p class="legende">Soldats britanniques dans une tranchée pendant la bataille de la Somme (France), juillet 1916.</p>
 
 [colonne]
 
-*Exemple (autre document) :* « C'est une affiche de propagande, en France, en 1917. »
+*Exemple (autre document) :* nature : affiche ; date : mars 1917.
 
-1\. Nature du document ? Où et quand a-t-il été pris ?
-
-[lignes 2]
+1\. Nature : [texte ex1-d moyen]\
+Bataille : [texte ex1-e moyen]\
+Date (mois et année) : [texte ex1-f moyen]
 
 2\. Décris deux éléments qui montrent les conditions de vie difficiles des soldats.
 
-[lignes 3]
+[rédaction ex1-b 3 lignes]
 ::::
 
-3\. Cette photo montre-t-elle la guerre de position ou la guerre totale ? Justifie.
+3\. Cette photo montre : [choix ex1-g] ○ la guerre de position ○ la guerre totale
 
-[lignes 2]
+Justifie avec un élément de la photo :
+
+[rédaction ex1-h 2 lignes]
 
 ## Exercice 2 : Développement construit — comme au brevet ⭐
 
@@ -36,4 +38,4 @@ Rédige 6 à 8 lignes, un paragraphe par thème : **les soldats** ; **l'économi
 **Début :** *De 1914 à 1918, la Première Guerre mondiale oppose… On parle de guerre totale car…*\
 **Fin :** *Ainsi, toute la société est mobilisée… Le bilan est très lourd :…*
 
-[lignes 8]
+[rédaction ex2-a 8 lignes]

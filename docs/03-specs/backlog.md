@@ -61,14 +61,14 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 | [US-49](us/US-49.md) | Imprimer une fiche telle que je la vois sur le site | À faire |
 | [US-50](us/US-50.md) | Arriver dans mon espace quand je suis déjà connecté | ✅ Livrée le 30/11/2026 |
 | [US-51](us/US-51.md) | Savoir que ma réponse est presque juste, à l'orthographe près | ✅ Livrée le 01/12/2026 |
-| [US-52](us/US-52.md) | Écrire une feuille d'exercices dont chaque question dit ce qu'elle attend et comment elle se corrige | À faire |
-| [US-53](us/US-53.md) | Cocher Vrai ou Faux, Oui ou Non, sans pouvoir cocher les deux | À faire |
+| [US-52](us/US-52.md) | Écrire une feuille d'exercices qui déclare ce que l'élève saisit, et un corrigé qui déclare comment le vérifier | ✅ Livrée le 02/12/2026 |
 
 ## À lire avec les US
 
 - [Règles valables pour toutes les US](regles.md) : ton, sobriété, mobile, accessibilité.
 - [Tâches techniques](taches-techniques.md) : ce qui sert plusieurs US.
-- [Chantiers de contenu](chantiers-de-contenu.md) : ce que les fiches doivent avoir pour que les US marchent, dont [la mise au format de US-52](chantiers-de-contenu.md#mettre-les-feuilles-au-format-de-us-52), qui suit sa livraison.
+- [Chantiers de contenu](chantiers-de-contenu.md) : ce que les fiches doivent avoir pour que les US marchent, dont [la régénération des PDF après US-52](chantiers-de-contenu.md#mettre-les-feuilles-au-format-de-us-52) ; la mise au format des fiches est le lot 9 de US-52.
 - [Règles métier](regles-metier.md) : étoiles, essais, séances du jour, semaine, série, récompenses, trajectoire et cible, avec des exemples chiffrés.
 - [Réponses attendues](reponses-attendues.md) : ce que porte une feuille pour être corrigée sans personne (réponses, consigne pour l'IA, indices, identifiants).
+- [Format des exercices](format-exercices.md) et [format du corrigé](format-corrige.md) (02/12/2026, avec US-52) : ce que déclare une feuille d'exercices (formats de saisie, identifiants, aide), et comment son corrigé dit de vérifier chaque réponse et ce qu'il affiche.
 - [Plus tard](plus-tard.md) : mascotte, badges, squad, et ce qui est hors backlog pour l'instant.

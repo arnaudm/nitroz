@@ -9,9 +9,9 @@ Coche ce que cherche la question. *Exemple :* « Où Inès retrouve-t-elle son f
 
 | Question | Un lieu | Un moment | Une cause | Un sentiment |
 |---|---|---|---|---|
-| a) Pourquoi le chien aboie-t-il ? | ☐ | ☐ | ☑ | ☐ |
-| b) Quand le héros quitte-t-il la ville ? | ☐ | ☑ | ☐ | ☐ |
-| c) Qu'éprouve Léo en lisant la lettre ? | ☐ | ☐ | ☐ | ☑ |
+| a) Pourquoi le chien aboie-t-il ? | [choix ex1-a] ○ | ○ | ○ | ○ |
+| b) Quand le héros quitte-t-il la ville ? | [choix ex1-b] ○ | ○ | ○ | ○ |
+| c) Qu'éprouve Léo en lisant la lettre ? | [choix ex1-c] ○ | ○ | ○ | ○ |
 
 ## Exercice 2 : Relever les mots exacts
 
@@ -19,19 +19,19 @@ Coche ce que cherche la question. *Exemple :* « Où Inès retrouve-t-elle son f
 
 Recopie les mots du texte, sans guillemets. *Exemple :* le véhicule qui amène Malik → *car*
 
-a) Le groupe de mots qui dit où le car s'arrête : [...=devant le collège]
+a) Le groupe de mots qui dit où le car s'arrête : [texte ex2-a long]
 
-b) La phrase de quatre mots qui montre que Malik est seul : [...=Il ne connaissait personne]
+b) La phrase de quatre mots qui montre que Malik est seul : [texte ex2-b long]
 
-c) L'adjectif qui montre que Malik rougit : [...=brûlantes]
+c) L'adjectif qui montre que Malik rougit : [texte ex2-c moyen]
 
 ## Exercice 3 : Choisir la bonne citation
 
 Coche la citation qui prouve l'idée. *Exemple :* « Malik arrive en car » → « Le car s'arrêta ».
 
-a) Malik est timide. ☐ « Le car s'arrêta » ☐ « riaient très fort » ☑ « fixait ses chaussures »
+a) Malik est timide. [choix ex3-a] ○ « Le car s'arrêta » ○ « riaient très fort » ○ « fixait ses chaussures »
 
-b) La cour est animée. ☐ « descendit le dernier » ☑ « riaient très fort » ☐ « joues brûlantes »
+b) La cour est animée. [choix ex3-b] ○ « descendit le dernier » ○ « riaient très fort » ○ « joues brûlantes »
 
 ## Exercice 4 : Maupassant, « La Parure » ⭐
 
@@ -39,11 +39,11 @@ b) La cour est animée. ☐ « descendit le dernier » ☑ « riaient très fort
 >
 > — Guy de Maupassant, « La Parure » (1884)
 
-1\. Dans quel milieu la jeune femme est-elle née ? Relève le groupe nominal qui le dit. [...=une famille d'employés|famille d'employés|dans une famille d'employés]
+1\. Dans quel milieu la jeune femme est-elle née ? Relève le groupe nominal qui le dit. [texte ex4-a long]
 
 2\. Quelle citation montre qu'elle n'est pas heureuse de sa vie ?\
-☐ « jolies et charmantes » ☑ « Elle souffrait sans cesse » ☐ « dans une famille d'employés »
+[choix ex4-b] ○ « jolies et charmantes » ○ « Elle souffrait sans cesse » ○ « dans une famille d'employés »
 
 3\. Pour le narrateur, est-elle née à sa place ? Affirme, cite, explique.
 
-[lignes 3]
+[rédaction ex4-c 3 lignes]

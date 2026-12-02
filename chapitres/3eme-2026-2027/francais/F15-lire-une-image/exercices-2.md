@@ -8,13 +8,13 @@ duree: 20 min
 Écris seulement la lettre de la définition qui correspond à chaque mot. *Exemple :* Premier plan : E
 
 ::::colonnes
-a) Plongée : [...=C]
+a) Plongée : [texte ex1-a court]
 
-b) Contre-plongée : [...=D]
+b) Contre-plongée : [texte ex1-b court]
 
-c) Gros plan : [...=A]
+c) Gros plan : [texte ex1-c court]
 
-d) Arrière-plan : [...=B]
+d) Arrière-plan : [texte ex1-d court]
 
 [colonne]
 
@@ -36,21 +36,21 @@ d) Arrière-plan : [...=B]
 
 1\. Quel est le cadrage de cette photographie ? Justifie.
 
-[lignes 1]
+[rédaction ex2-a 1 ligne]
 
 2\. Où regarde la mère ? Que semble-t-elle ressentir ?
 
-[lignes 2]
+[rédaction ex2-b 2 lignes]
 ::::
 
 3\. Les deux enfants **tournent le dos** au photographe. Quel effet cela produit-il ?
 
-[lignes 2]
+[rédaction ex2-c 2 lignes]
 
 4\. Le noir et blanc renforce quelle impression ? Réponds en une phrase.
 
-[lignes 1]
+[rédaction ex2-d 1 ligne]
 
 5\. Selon toi, que veut **dénoncer** la photographe ? Réponds en 2 ou 3 lignes, en t'appuyant sur deux détails de l'image.
 
-[lignes 3]
+[rédaction ex2-e 3 lignes]

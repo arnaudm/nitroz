@@ -10,6 +10,8 @@ import {
 } from '../../../app/features/study-sessions/math';
 import { findChaptersDir } from '../../../app/features/tracks/tracks.service';
 import { gradeAnswer, UNREADABLE } from '../../../app/features/study-sessions/grading';
+import { parseAnswerKey } from '../../../app/features/tracks/answer-key';
+import type { Question } from '../../../app/features/tracks/worksheet';
 
 const form = (value: string, expected: string) => matchesExpression(value, expected, 'form');
 const equal = (value: string, expected: string) => matchesExpression(value, expected, 'value');
@@ -93,6 +95,14 @@ describe('les expressions', function () {
       assert.strictEqual(equal('17=4x+7', '4x+7=17'), true);
     });
 
+    it('lit un exposant écrit en caractères comme une puissance', function () {
+      assert.strictEqual(form('x⁴+1', 'x^4+1'), true);
+      assert.strictEqual(form('10⁻³', '10^{-3}'), true);
+      assert.strictEqual(form('2¹⁰', '2^{10}'), true);
+      assert.strictEqual(form('10⁻³', '10^{3}'), false);
+      assert.strictEqual(equal('3²+4²', '25'), true);
+    });
+
     it('lit les racines, en LaTeX ou tapées', function () {
       assert.strictEqual(form('\\sqrt{74}', '\\sqrt{74}'), true);
       assert.strictEqual(form('√74', '\\sqrt{74}'), true);
@@ -143,15 +153,23 @@ describe('les expressions', function () {
   });
 });
 
-const question = (expected: string[], match: 'form' | 'value' = 'form') => ({
-  ref: 'M05-f2-ex1-c',
-  kind: 'text' as const,
-  required: true,
-  label: 'Résultat :',
-  expected,
-  math: true,
-  match,
-});
+// Un champ [expression] et son entrée du corrigé : ses formes, et {toute écriture}
+const question = (expected: string[], anyForm = false): Question => {
+  const entry = parseAnswerKey(
+    `# Feuille 1\n\n## Exercice 1\n\n::: correction\nex1-c = ${expected.join(' | ')}${anyForm ? ' {toute écriture}' : ''}\n:::\n`,
+  ).sheets[0].exercises[0].entries[0];
+  return {
+    ref: 'M05-f2-ex1-c',
+    kind: 'text',
+    required: true,
+    label: 'Résultat :',
+    format: 'expression',
+    exercise: 1,
+    expected,
+    math: true,
+    entry,
+  };
+};
 
 describe('gradeAnswer, les expressions', function () {
   it('corrige par la règle, accepte une autre forme donnée avec |, et passe à l’IA ce qu’elle ne lit pas', function () {

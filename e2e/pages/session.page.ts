@@ -23,13 +23,19 @@ export class SessionPage {
     return this.lesson.getByRole('textbox', { name });
   }
 
-  // Remplit chaque champ de la feuille, et coche la première case de chaque groupe
+  // une option d'un choix unique : « a) La Première Guerre mondiale commence en 1916. : Faux »
+  option(name: string) {
+    return this.lesson.getByRole('radio', { name });
+  }
+
+  // Remplit chaque champ de la feuille, et coche la première option de chaque groupe
   async fillAll() {
     for (const box of await this.lesson.getByRole('textbox').all()) {
       await box.fill('12');
     }
     const checked = new Set<string>();
-    for (const box of await this.lesson.getByRole('checkbox').all()) {
+    const options = this.lesson.getByRole('checkbox').or(this.lesson.getByRole('radio'));
+    for (const box of await options.all()) {
       const group = (await box.getAttribute('aria-label'))?.split(' : ')[0] ?? '';
       if (!checked.has(group)) {
         checked.add(group);

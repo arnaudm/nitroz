@@ -8,32 +8,32 @@ duree: 20 min
 Écris si la solution est *acide*, *neutre* ou *basique*. *Exemple :* un shampooing, pH 6 : acide.
 
 ::::colonnes
-a) Soda, pH 2,5 : [...=acide]
+a) Soda, pH 2,5 : [texte ex1-a moyen]
 
-b) Lessive, pH 11 : [...=basique]
+b) Lessive, pH 11 : [texte ex1-b moyen]
 
 [colonne]
 
-c) Eau minérale, pH 7 : [...=neutre]
+c) Eau minérale, pH 7 : [texte ex1-c moyen]
 
-d) Jus de tomate, pH 4 : [...=acide]
+d) Jus de tomate, pH 4 : [texte ex1-d moyen]
 ::::
 
-e) Parmi ces solutions, celle qui contient le plus d'ions $\text{OH}^-$ : ☐ le soda ☑ la lessive ☐ le jus de tomate
+e) Parmi ces solutions, celle qui contient le plus d'ions $\text{OH}^-$ : [choix ex1-e] ○ le soda ○ la lessive ○ le jus de tomate
 
 ## Exercice 2 : Un acide rencontre une base
 
 On verse peu à peu de la soude (pH 13) dans de l'acide chlorhydrique (pH 1). Le mélange chauffe un peu. Complète, puis coche. *Exemple :* un acide qui réagit avec du zinc forme du dihydrogène.
 
-a) Les ions $\text{H}^+$ de l'acide réagissent avec les ions [...=OH-|OH⁻] de la soude.
+a) Les ions $\text{H}^+$ de l'acide réagissent avec les ions [texte ex2-a court formule] de la soude.
 
-b) Il se forme de l'[...=eau|H2O|H₂O].
+b) Il se forme de l'[texte ex2-b court formule].
 
-c) Le pH du mélange : ☑ augmente ☐ diminue ☐ ne change pas
+c) Le pH du mélange : [choix ex2-c] ○ augmente ○ diminue ○ ne change pas
 
 d) Explique pourquoi le pH du mélange change.
 
-[lignes 2]
+[rédaction ex2-d 2 lignes formule]
 
 ## Exercice 3 : Le détartrant — comme au brevet ⭐
 
@@ -47,6 +47,6 @@ d) Explique pourquoi le pH du mélange change.
 4. Le pH de la solution diluée est-il inférieur à 1, compris entre 1 et 7, ou supérieur à 7 ? Justifie.
 5. Pourquoi faut-il porter des gants et des lunettes ?
 
-[cadre 5]
+[calcul ex3-a 5 lignes formule]
 
-Gaz : [...=dioxyde de carbone|CO2|CO₂] · volume de la solution diluée : [...=1050] mL
+Gaz : [texte ex3-b long formule] · volume de la solution diluée : [nombre ex3-c moyen] mL

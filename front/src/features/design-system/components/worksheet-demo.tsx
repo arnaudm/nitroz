@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { Button } from '@/components/ui/button';
@@ -9,7 +9,14 @@ import { isFilled } from '@/features/study-sessions/types';
 import type { AnswerValue } from '@/features/study-sessions/types';
 import { useFieldSlots } from '@/features/study-sessions/use-field-slots';
 
-import { CORRECTED, QUESTIONS, STUDY_SESSION, WORKSHEET } from '../samples';
+import {
+  CORRECTED,
+  FORMULA_HTML,
+  FORMULA_QUESTIONS,
+  QUESTIONS,
+  STUDY_SESSION,
+  WORKSHEET,
+} from '../samples';
 import { Specimen } from './ds-section';
 
 const title = (
@@ -21,6 +28,8 @@ const title = (
 // La feuille à remplir : les vrais champs, placés dans le HTML de la feuille
 export function WorksheetDemo() {
   const contentRef = useRef<HTMLDivElement>(null);
+  // les boutons ronds d'un choix unique se groupent par feuille
+  const sheet = useId();
   const slots = useFieldSlots(contentRef, WORKSHEET.html);
   const [answers, setAnswers] = useState<Record<string, AnswerValue | null>>({
     'ds-ex1-a': '-24',
@@ -46,6 +55,7 @@ export function WorksheetDemo() {
             createPortal(
               <AnswerField
                 question={question}
+                group={`${sheet}${slot.ref}`}
                 value={answers[slot.ref]}
                 option={slot.option}
                 optionLabel={slot.optionLabel}
@@ -71,14 +81,59 @@ export function WorksheetDemo() {
   );
 }
 
-// La même feuille après validation : juste ou à revoir, jamais la bonne réponse
+// La même feuille après validation : juste ou à revoir, jamais la bonne réponse. Une
+// question à revoir se corrige sur place tant qu'il reste un essai (editable).
 export function CorrectedDemo() {
+  const [answers, setAnswers] = useState(CORRECTED.worksheet.answers);
   return (
     <CorrectedSheet
       session={STUDY_SESSION}
       worksheet={CORRECTED.worksheet}
       result={CORRECTED.result}
       onShowLesson={() => {}}
+      editable={new Set(CORRECTED.result.editable)}
+      answers={answers}
+      onChange={(ref, value) => setAnswers((a) => ({ ...a, [ref]: value }))}
     />
+  );
+}
+
+// « formule » : la barre des exposants et des indices s'ouvre quand le champ a le focus
+export function FormulaDemo() {
+  const contentRef = useRef<HTMLDivElement>(null);
+  const slots = useFieldSlots(contentRef, FORMULA_HTML);
+  const [answers, setAnswers] = useState<Record<string, string>>({ 'ds-f-ex2-a': 'C + O₂ → ' });
+  const byRef = new Map(FORMULA_QUESTIONS.map((q) => [q.ref, q]));
+  return (
+    <Paper
+      subject="physique-chimie"
+      subjectName="Physique-chimie"
+      title={
+        <>
+          <span className="text-m tabular-nums">P04</span> · Transformations chimiques
+        </>
+      }
+      kind="Feuille d’exercices 1"
+      html={FORMULA_HTML}
+      contentRef={contentRef}
+    >
+      {slots.map((slot) => {
+        const question = byRef.get(slot.ref);
+        return (
+          question &&
+          createPortal(
+            <AnswerField
+              question={question}
+              value={answers[slot.ref] ?? ''}
+              onChange={(value) =>
+                setAnswers((a) => ({ ...a, [slot.ref]: typeof value === 'string' ? value : '' }))
+              }
+            />,
+            slot.element,
+            slot.ref,
+          )
+        );
+      })}
+    </Paper>
   );
 }

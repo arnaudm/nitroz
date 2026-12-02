@@ -10,14 +10,14 @@ duree: 20 min
 Nomme chaque DROM, avec ses accents. *Exemple :* le point gris nommé est Saint-Pierre-et-Miquelon.
 
 ::::colonnes
-1. [...=La Réunion|Réunion]
-2. [...=Guyane|la Guyane]
-3. [...=Martinique|la Martinique]
+1. [texte ex1-a moyen]
+2. [texte ex1-b moyen]
+3. [texte ex1-c moyen]
 
 [colonne]
 
-4. [...=Guadeloupe|la Guadeloupe]
-5. [...=Mayotte]
+4. [texte ex1-d moyen]
+5. [texte ex1-e moyen]
 ::::
 
 ## Exercice 2 : Situer une ville en une phrase
@@ -26,11 +26,11 @@ Donne un point cardinal, un fleuve ou une mer, et un repère proche. *Exemple :*
 
 a) Situe **Marseille**.
 
-[lignes 1]
+[rédaction ex2-a 1 ligne]
 
 b) Situe **Strasbourg**.
 
-[lignes 1]
+[rédaction ex2-b 1 ligne]
 
 ## Exercice 3 : Compléter une carte, comme au brevet ⭐
 
@@ -41,16 +41,16 @@ Nomme les villes (1 à 5), les fleuves (A à D) et les montagnes (E et F), avec 
 
 [colonne]
 
-1. [...=Bordeaux]
-2. [...=Strasbourg]
-3. [...=Lille]
-4. [...=Marseille|Aix-Marseille|Marseille-Aix|Marseille-Aix-en-Provence]
-5. [...=Lyon]
+1. [texte ex3-a moyen]
+2. [texte ex3-b moyen]
+3. [texte ex3-c moyen]
+4. [texte ex3-d moyen]
+5. [texte ex3-e moyen]
 
-- A. [...=Loire|la Loire]
-- B. [...=Seine|la Seine]
-- C. [...=Rhône|le Rhône]
-- D. [...=Garonne|la Garonne]
-- E. [...=Massif central|le Massif central]
-- F. [...=Pyrénées|les Pyrénées]
+- A. [texte ex3-f moyen]
+- B. [texte ex3-g moyen]
+- C. [texte ex3-h moyen]
+- D. [texte ex3-i moyen]
+- E. [texte ex3-j moyen]
+- F. [texte ex3-k moyen]
 ::::

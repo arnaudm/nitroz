@@ -18,14 +18,16 @@ répéter indéfiniment
 
 [colonne]
 
-[lignes 4]
+Ton algorithme :
+
+[rédaction ex1-a 4 lignes]
 ::::
 
 ## Exercice 2 : Le ventilateur automatique — comme au brevet ⭐
 
 > **Document 1 — fonctionnement souhaité** *(document écrit pour l'exercice)*
 
-| Valeur de la variable température (°C) | Action | Valeur à affecter à la variable vitesse |
+| Variable température (°C) | Action | Valeur de vitesse |
 |---|---|---|
 | supérieure à 30 | allumer le voyant rouge | 100 |
 | entre 25 et 30 | éteindre le voyant rouge | 50 |
@@ -52,17 +54,17 @@ répéter indéfiniment
 
 [colonne]
 
-a) [...=température > 25]
+a) [texte ex2-a long]
 
-b) [...=50]
+b) [nombre ex2-b court]
 
-c) [...=éteindre le voyant rouge]
+c) [texte ex2-c long]
 
-d) [...=0]
+d) [nombre ex2-d court]
 
-e) [...=éteindre le voyant rouge]
+e) [texte ex2-e long]
 ::::
 
-2\. Cite l'**entrée** et les deux **sorties**, dans l'ordre du programme, sans article.
+2\. Cite l'**entrée** et les deux **sorties**, dans l'ordre du programme.
 
-Entrée : [...=température] Sorties : [...=vitesse] [...=voyant rouge]
+Entrée : [texte ex2-f moyen] Sorties : [texte ex2-g moyen] puis [texte ex2-h moyen]

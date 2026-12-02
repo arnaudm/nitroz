@@ -1,27 +1,29 @@
 import { askJson } from '../../shared/ai';
 import type { Message } from '../../shared/ai';
-import { getExerciseForAi } from '../tracks/chapters.service';
+import { getZoneForAi } from '../tracks/chapters.service';
 import { getTrack } from '../tracks/tracks.service';
 import type { Question } from '../tracks/worksheet';
 
 // La classe de l'élève, que l'IA doit connaître : « 4ème », « 3ème »
 const programmeOf = (track: string) => getTrack(track)?.programme ?? 'collège';
 
-// La correction d'une réponse rédigée (zone de calcul ou de rédaction) par l'IA,
-// à partir de l'énoncé et du corrigé de l'exercice. Elle ne reçoit que la
-// question et la réponse : jamais le nom ni l'adresse de l'élève.
+// La correction d'une réponse rédigée (zone de calcul ou de rédaction) par l'IA, à partir
+// de l'énoncé de son exercice et de ce que le corrigé dit de cette zone (zoneForAi). Elle
+// ne reçoit que la question et la réponse : jamais le nom ni l'adresse de l'élève.
 
 const SYSTEM = (
   programme: string,
 ) => `Tu corriges la réponse d'un élève de ${programme} à une question d'une feuille d'exercices.
-Tu reçois l'énoncé de l'exercice, son corrigé, la question et la réponse de l'élève. Dans le corrigé, chaque zone a sa réponse modèle, puis « Attendu : » (ce sans quoi la réponse est à revoir), parfois « Accepté : » (ce qui est juste aussi) et « À revoir : » (ce qui la rend fausse).
+Tu reçois l'énoncé de l'exercice, ce que le corrigé dit de cette question, la question et la réponse de l'élève.
+Le corrigé donne d'abord les critères de cette question : « Attendu : » (ce sans quoi la réponse est à revoir), parfois « Accepté : » (ce qui est juste aussi) et « À revoir : » (ce qui la rend fausse), et pour une zone de calcul parfois la « Cible » (le calcul à faire). Viennent ensuite l'explication de l'exercice, avec la réponse modèle de chaque question, les erreurs fréquentes de la feuille et, pour une zone de calcul, si la calculatrice est autorisée.
+Les critères décident. L'explication et la réponse modèle aident à les comprendre : ce ne sont pas des exigences de plus. Sans critère, juge d'après la réponse modèle de cette question dans l'explication.
 Ne juge que cette question : les autres questions de l'exercice sont corrigées à part, ne reproche jamais ce qui leur appartient.
 
 Rédaction : elle est juste si elle donne la bonne idée, même plus courte que le corrigé, avec d'autres mots, des fautes d'orthographe ou une présentation différente. Elle est fausse si l'idée est fausse, hors sujet ou absente.
 Juge sur le fond ce que la ligne « Attendu » exige : n'exige ni un élément qu'elle ne cite pas, ni une phrase recopiée en entier. Un élément exigé remplacé par un autre (une autre date, un autre pays) reste faux.
 
 Zone de calcul : l'élève y écrit ses étapes. Le résultat final se saisit dans un champ à part, corrigé à part : ne l'exige jamais ici.
-L'élève écrit au clavier : * ou x pour ×, / ou : pour ÷ ; « -3 -8 » se lit -3 - 8.
+L'élève écrit au clavier : * ou x pour ×, / ou : pour ÷ ; « -3 -8 » se lit -3 - 8. Avec la calculatrice autorisée, un calcul fait sans étape intermédiaire n'est pas un manque.
 Le corrigé est une solution modèle, pas la liste des étapes obligatoires : une étape du corrigé absente de la zone n'est jamais une erreur. Un calcul fait de tête compte comme fait : si une ligne contient son résultat exact, il est juste, même s'il n'est pas écrit.
 - Juste : chaque étape écrite est exacte et va vers le résultat de la question, même en une seule ligne, avec des étapes regroupées ou sautées, sans simplification, dans un autre ordre valable, ou en calculant des morceaux à part (« 4+6=10 » puis « 2×10=20 »).
 - Fausse : une étape contient une erreur de calcul, de signe ou de priorité, ou la zone ne montre aucune étape (le résultat seul, ou l'énoncé recopié sans calcul).
@@ -54,14 +56,12 @@ export const gradingMessages = (
     role: 'user',
     content: [
       `Énoncé :\n${exercise.statement}`,
-      `Corrigé :\n${exercise.answerKey}`,
+      `Corrigé de cette question :\n${exercise.answerKey}`,
       `Question (${question.kind === 'calc' ? 'zone de calcul' : 'rédaction'}) : ${question.label}`,
       `Réponse de l'élève :\n${answer}`,
     ].join('\n\n'),
   },
 ];
-
-export const exerciseNumber = (ref: string) => Number(/-ex(\d+)-/.exec(ref)?.[1] ?? 0);
 
 export const gradeWithAi = async (
   track: string,
@@ -70,7 +70,7 @@ export const gradeWithAi = async (
   question: Question,
   answer: string,
 ): Promise<AiGrade> => {
-  const exercise = getExerciseForAi(track, chapter, worksheet, exerciseNumber(question.ref));
+  const exercise = getZoneForAi(track, chapter, worksheet, question);
   if (!exercise) {
     throw new Error('corrigé introuvable pour cet exercice');
   }
@@ -99,7 +99,7 @@ export const gradeExpressionWithAi = async (track: string, question: Question, a
     {
       role: 'user',
       content: [
-        `Règle : ${question.match === 'value' ? 'même valeur' : 'même écriture'}`,
+        `Règle : ${question.entry?.options.anyForm ? 'même valeur' : 'même écriture'}`,
         `Expressions attendues (une seule suffit) : ${(question.expected ?? []).join(' ou ')}`,
         `Réponse de l'élève : ${answer}`,
       ].join('\n'),

@@ -312,6 +312,54 @@ describe('api/study-sessions, la feuille', function () {
     assert.strictEqual(res.statusCode, 400);
   });
 
+  describe('un choix unique (○ et ●)', function () {
+    const VRAI_FAUX = 'H01-f1-ex3-a';
+
+    it('dit au navigateur qu’un groupe est à choix unique, jamais la bonne option', async () => {
+      const { session } = await atWorksheet('H01');
+
+      const question = session.worksheet.questions.find(
+        (q: { ref: string }) => q.ref === VRAI_FAUX,
+      );
+      assert.deepStrictEqual(
+        [question.kind, question.single, question.options, question.correct],
+        ['check', true, 2, undefined],
+      );
+    });
+
+    it('enregistre Vrai puis Faux, et refuse deux options (400)', async () => {
+      const { student, session } = await atWorksheet('H01');
+
+      assert.strictEqual((await save(student.id, session.id, VRAI_FAUX, [0])).statusCode, 204);
+      assert.strictEqual((await save(student.id, session.id, VRAI_FAUX, [1])).statusCode, 204);
+      const res = await save(student.id, session.id, VRAI_FAUX, [0, 1]);
+
+      assert.strictEqual(res.statusCode, 400);
+      assert.strictEqual(res.data.type, '/problems/single-choice');
+      const answer = await Answer.where({ question_ref: VRAI_FAUX }).first();
+      assert.deepStrictEqual(answer?.value, [1]);
+    });
+
+    it('relit une réponse à deux options enregistrée avant, à revoir, et la remplace d’un clic', async () => {
+      const { student, session } = await atWorksheet('H01');
+      for (const q of h01Form().questions) {
+        await save(student.id, session.id, q.ref, q.kind === 'check' ? q.correct : 'x');
+      }
+      await (await Answer.where({ question_ref: VRAI_FAUX }).first())!.update({ value: [0, 1] });
+
+      const current = await agent.get('/api/study-sessions/current', {
+        session: { userId: student.id },
+      });
+      assert.deepStrictEqual(current.data.worksheet.answers[VRAI_FAUX], [0, 1]);
+      const graded = await submit(student.id, session.id);
+      assert.strictEqual(graded.data.result.marks[VRAI_FAUX], false);
+
+      assert.strictEqual((await save(student.id, session.id, VRAI_FAUX, [1])).statusCode, 204);
+      const second = await submit(student.id, session.id);
+      assert.strictEqual(second.data.result.marks[VRAI_FAUX], true);
+    });
+  });
+
   it('ne laisse pas écrire dans la séance d’un autre élève', async () => {
     const { session } = await atWorksheet();
     const other = await createStudent('ines@example.com');
@@ -401,6 +449,10 @@ const fillWorksheet = async (
 const submit = (userId: number, id: number) =>
   agent.post(`/api/study-sessions/${id}/submit`, { session: { userId } });
 
+// L'indice que le résultat place sous la première question à revoir d'un exercice
+const exerciseHint = (hints: Record<string, string>, prefix: string) =>
+  Object.entries(hints).find(([ref]) => ref.startsWith(prefix))?.[1] ?? '';
+
 // La feuille 1 de H01, gardée en mémoire : un test peut en changer une question
 const h01Form = () => getWorksheetForm(TRACK, 'H01', 1)!;
 
@@ -470,7 +522,7 @@ describe('api/study-sessions, la correction', function () {
 
     assert.strictEqual(res.data.result.marks['H01-f1-ex2-b'], true);
     assert.strictEqual(res.data.result.marks['H01-f1-ex2-c'], false);
-    const hint = res.data.result.hints['H01-f1-ex2-c'];
+    const hint = exerciseHint(res.data.result.hints, 'H01-f1-ex2-');
     assert.match(hint, /fiche de cours/);
     assert.doesNotMatch(hint, /Méthode|pas à pas/);
   });
@@ -493,7 +545,7 @@ describe('api/study-sessions, la correction', function () {
     assert.strictEqual(feedback['H01-f1-ex2-b'], 'Presque ! Vérifie les accents.');
     assert.strictEqual(feedback['H01-f1-ex2-c'], 'Presque ! Vérifie l’orthographe.');
     assert.strictEqual(feedback['H01-f1-ex2-d'], undefined);
-    assert.match(hints['H01-f1-ex2-d'], /fiche de cours/);
+    assert.match(exerciseHint(hints, 'H01-f1-ex2-'), /fiche de cours/);
     const first = await Attempt.where({ study_session_id: session.id, number: 1 }).first();
     const row = await Answer.where({ attempt_id: first!.id, question_ref: 'H01-f1-ex2-b' }).first();
     assert.strictEqual(row?.graded_by, 'rule');
@@ -647,6 +699,199 @@ describe('api/study-sessions, la correction', function () {
       assert.strictEqual(second.statusCode, 200);
       assert.strictEqual(second.data.result.attempt, 2);
       assert.strictEqual(second.data.result.marks[REF], true);
+    });
+  });
+
+  describe('une question dont le libellé change pendant la séance', function () {
+    let restore: (() => void) | null = null;
+
+    // La fiche est modifiée : la question garde son identifiant, son libellé change
+    const relabel = (ref: string, previousLabel?: string, required?: boolean) => {
+      const questions = getWorksheetForm(TRACK, 'M01', 1)!.questions;
+      const i = questions.findIndex((q) => q.ref === ref);
+      const before = questions[i];
+      questions[i] = {
+        ...before,
+        label: 'a) une autre question',
+        previousLabel,
+        required: required ?? before.required,
+      };
+      restore = () => {
+        questions[i] = before;
+      };
+      return before.label;
+    };
+
+    afterEach(() => {
+      restore?.();
+      restore = null;
+    });
+
+    it('vide le champ d’un essai en cours sans effacer la réponse, et garde les autres', async () => {
+      const { student, session } = await atWorksheet();
+      await save(student.id, session.id, 'M01-f1-ex1-a', '17');
+      await save(student.id, session.id, 'M01-f1-ex1-b', '32');
+      relabel('M01-f1-ex1-a');
+      const read = () =>
+        agent.get('/api/study-sessions/current', { session: { userId: student.id } });
+
+      await read();
+      const current = await read();
+
+      assert.deepStrictEqual(current.data.worksheet.answers, { 'M01-f1-ex1-b': '32' });
+      assert.deepStrictEqual(current.data.worksheet.locked, []);
+      const kept = await Answer.where({ question_ref: 'M01-f1-ex1-a' }).list();
+      assert.deepStrictEqual(
+        kept.map((a) => a.value),
+        ['17'],
+      );
+      const saved = await save(student.id, session.id, 'M01-f1-ex1-a', '18');
+      assert.strictEqual(saved.statusCode, 204);
+      const answers = await Answer.where({ question_ref: 'M01-f1-ex1-a' }).list();
+      assert.deepStrictEqual(
+        answers.map((a) => [a.value, a.question_label]),
+        [['18', 'a) une autre question']],
+      );
+    });
+
+    it('supprime les réponses masquées quand l’élève valide, avant de corriger', async () => {
+      const { student, session } = await atWorksheet();
+      await fillWorksheet(student.id, session, M01_F1);
+      relabel('M01-f1-ex1-a', undefined, false);
+
+      const res = await submit(student.id, session.id);
+
+      assert.strictEqual(res.statusCode, 200);
+      assert.strictEqual(await Answer.where({ question_ref: 'M01-f1-ex1-a' }).count(), 0);
+      assert.strictEqual(res.data.result.marks['M01-f1-ex1-b'], true);
+    });
+
+    it('ne supprime rien quand la validation est refusée : la réponse masquée reste en base', async () => {
+      const { student, session } = await atWorksheet();
+      await fillWorksheet(student.id, session, M01_F1);
+      relabel('M01-f1-ex1-a');
+
+      const res = await submit(student.id, session.id);
+
+      // masquée, une question obligatoire compte comme sans réponse
+      assert.strictEqual(res.statusCode, 400);
+      assert.strictEqual(res.data.type, '/problems/missing-answers');
+      const kept = await Answer.where({ question_ref: 'M01-f1-ex1-a' }).list();
+      assert.deepStrictEqual(
+        kept.map((a) => a.value),
+        ['17'],
+      );
+    });
+
+    it('la copie vers l’essai suivant ne touche pas une réponse masquée', async () => {
+      const { student, session } = await atWorksheet();
+      await fillWorksheet(student.id, session, {
+        ...M01_F1,
+        'M01-f1-ex1-b': '1',
+        'M01-f1-ex1-c': '1',
+      });
+      await submit(student.id, session.id);
+      // une correction commencée sur le résultat : l'essai 2 reçoit la copie du premier
+      await save(student.id, session.id, 'M01-f1-ex1-c', '99');
+      const label = relabel('M01-f1-ex1-c');
+      // une autre correction refait la copie : la réponse masquée de l'essai 2 reste telle quelle
+      assert.strictEqual(
+        (await save(student.id, session.id, 'M01-f1-ex1-b', '32')).statusCode,
+        204,
+      );
+
+      const draft = (await Attempt.where({ study_session_id: session.id, number: 2 }).first())!;
+      const rows = await Answer.where({
+        attempt_id: draft.id,
+        question_ref: 'M01-f1-ex1-c',
+      }).list();
+      assert.deepStrictEqual(
+        rows.map((a) => [a.value, a.question_label, a.graded_by]),
+        [['99', label, null]],
+      );
+    });
+
+    it('garde une réponse enregistrée avec le libellé d’avant les libellés précis', async () => {
+      const { student, session } = await atWorksheet();
+      await save(student.id, session.id, 'M01-f1-ex1-a', '17');
+      relabel('M01-f1-ex1-a', 'a) 5+3×4=');
+
+      const current = await agent.get('/api/study-sessions/current', {
+        session: { userId: student.id },
+      });
+
+      assert.strictEqual(current.data.worksheet.answers['M01-f1-ex1-a'], '17');
+    });
+
+    it('ne recopie ni ne verrouille une réponse juste dont le libellé a changé', async () => {
+      const { student, session } = await atWorksheet();
+      await fillWorksheet(student.id, session, { ...M01_F1, 'M01-f1-ex1-b': '1' });
+      const first = await submit(student.id, session.id);
+      assert.strictEqual(first.data.result.marks['M01-f1-ex1-a'], true);
+      relabel('M01-f1-ex1-a');
+
+      const current = await agent.get('/api/study-sessions/current', {
+        session: { userId: student.id },
+      });
+      assert.strictEqual(current.data.result.marks['M01-f1-ex1-a'], null);
+      assert.strictEqual(current.data.result.editable.includes('M01-f1-ex1-a'), true);
+      assert.strictEqual(current.data.worksheet.answers['M01-f1-ex1-a'], undefined);
+
+      await save(student.id, session.id, 'M01-f1-ex1-b', '32');
+      const missing = await submit(student.id, session.id);
+      assert.strictEqual(missing.data.type, '/problems/missing-answers');
+      assert.strictEqual(
+        (await save(student.id, session.id, 'M01-f1-ex1-a', '17')).statusCode,
+        204,
+      );
+      const second = await submit(student.id, session.id);
+      assert.strictEqual(second.data.result.marks['M01-f1-ex1-a'], true);
+      const carried = await Answer.where({
+        question_ref: 'M01-f1-ex1-a',
+        graded_by: 'carried_over',
+      }).count();
+      assert.strictEqual(carried, 0);
+    });
+  });
+
+  describe('la correction d’une ligne de vrai/faux laissée vide', function () {
+    const ROW = 'H01-f1-ex9-z';
+
+    afterEach(() => {
+      const questions = h01Form().questions;
+      questions.splice(
+        questions.findIndex((q) => q.ref === ROW),
+        1,
+      );
+    });
+
+    it('supporte deux validations simultanées', async () => {
+      h01Form().questions.push({
+        ref: ROW,
+        kind: 'writing',
+        required: false,
+        label: 'a) une phrase fausse',
+        rowCorrection: { outOfScore: false },
+      });
+      const { student, session } = await atWorksheet('H01');
+      for (const q of h01Form().questions) {
+        if (q.required) {
+          await save(student.id, session.id, q.ref, q.kind === 'check' ? [0] : 'x');
+        }
+      }
+
+      const [first, second] = await Promise.all([
+        submit(student.id, session.id),
+        submit(student.id, session.id),
+      ]);
+
+      assert.notStrictEqual(first.statusCode, 500);
+      assert.notStrictEqual(second.statusCode, 500);
+      const rows = await Answer.where({ question_ref: ROW }).list();
+      assert.deepStrictEqual(
+        rows.map((a) => [a.value, a.correct]),
+        [['', false]],
+      );
     });
   });
 
@@ -1108,7 +1353,7 @@ describe('api/study-sessions, les rédactions corrigées par l’IA', function (
         return '{"juste": false, "manque": "Tu trouves -2 et non -11."}';
       }
       return prompt.includes('rédaction) : Pourquoi')
-        ? '{"juste": false, "manque": "Il faut dire que la multiplication passe avant."}'
+        ? '{"juste": false, "manque": "Compare l’ordre des calculs dans A et dans B."}'
         : '{"juste": true, "manque": ""}';
     });
     const { student, session } = await atWorksheet();
@@ -1117,12 +1362,13 @@ describe('api/study-sessions, les rédactions corrigées par l’IA', function (
     const res = await submit(student.id, session.id);
 
     assert.strictEqual(res.data.result.marks['M01-f1-ex4-e'], false);
-    assert.match(res.data.result.hints['M01-f1-ex4-e'], /mots clés/);
+    // le retour de l'IA s'affiche à la place de l'indice
+    assert.strictEqual(res.data.result.hints['M01-f1-ex4-e'], undefined);
     const answer = await Answer.where({ question_ref: 'M01-f1-ex4-e' }).first();
-    assert.strictEqual(answer?.feedback, 'Il faut dire que la multiplication passe avant.');
+    assert.strictEqual(answer?.feedback, 'Compare l’ordre des calculs dans A et dans B.');
     assert.strictEqual(
       res.data.result.feedback['M01-f1-ex4-e'],
-      'Il faut dire que la multiplication passe avant.',
+      'Compare l’ordre des calculs dans A et dans B.',
     );
     // un message qui donne une réponse attendue de l'exercice n'est pas montré
     assert.strictEqual(res.data.result.marks['M01-f1-ex4-c'], false);
@@ -1152,7 +1398,12 @@ describe('api/study-sessions, les rédactions corrigées par l’IA', function (
 
     assert.strictEqual(res.data.result.marks['H01-f1-ex3-f'], false);
     assert.strictEqual(res.data.result.feedback['H01-f1-ex3-f'], undefined);
-    assert.match(res.data.result.hints['H01-f1-ex3-f'], /À retenir/);
+    // le retour caché, l'aide de l'exercice s'affiche : son indice générique, sous sa
+    // première question à revoir
+    assert.deepStrictEqual(
+      Object.entries(res.data.result.hints).filter(([ref]) => ref.startsWith('H01-f1-ex3-')),
+      [['H01-f1-ex3-a', 'Relis les définitions de la fiche de cours.']],
+    );
     // gardée en base telle que l'IA l'a donnée
     const row = await Answer.where({ question_ref: 'H01-f1-ex3-f' }).first();
     assert.strictEqual(row?.feedback, feedback);

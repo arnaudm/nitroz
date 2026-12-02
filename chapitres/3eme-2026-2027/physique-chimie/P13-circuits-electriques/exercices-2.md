@@ -8,15 +8,15 @@ duree: 20 min
 Coche vrai ou faux. *Exemple :* « Un circuit en série ne forme qu'une boucle. » : **vrai**.
 
 ::::colonnes
-a) Le courant s'use dans une lampe. ☐ vrai ☑ faux
+a) Le courant s'use dans une lampe. [choix ex1-a] ○ vrai ○ faux
 
-b) Un voltmètre se place en dérivation. ☑ vrai ☐ faux
+b) Un voltmètre se place en dérivation. [choix ex1-b] ○ vrai ○ faux
 
 [colonne]
 
-c) Chez toi, les prises sont en série. ☐ vrai ☑ faux
+c) Chez toi, les prises sont en série. [choix ex1-c] ○ vrai ○ faux
 
-d) L'intensité se mesure en volts. ☐ vrai ☑ faux
+d) L'intensité se mesure en volts. [choix ex1-d] ○ vrai ○ faux
 ::::
 
 ## Exercice 2 : La loi des tensions
@@ -28,12 +28,12 @@ Circuit en série, tensions mesurées au voltmètre. *Exemple :* pile $6$ V, lam
 
 [colonne]
 
-a) Tension du moteur : [...=3,5] V
+a) Tension du moteur : [nombre ex2-a court] V
 
-b) Ampèremètre entre la lampe et le moteur : $0{,}12$ A. Entre le moteur et $R$ : [...=0,12] A
+b) Ampèremètre entre la lampe et le moteur : $0{,}12$ A. Entre le moteur et $R$ : [nombre ex2-b moyen] A
 ::::
 
-c) La loi utilisée : ☐ unicité des tensions ☑ additivité des tensions ☐ additivité des intensités
+c) La loi utilisée : [choix ex2-c] ○ unicité des tensions ○ additivité des tensions ○ additivité des intensités
 
 ## Exercice 3 : Lire un circuit en dérivation
 
@@ -42,16 +42,16 @@ c) La loi utilisée : ☐ unicité des tensions ☑ additivité des tensions ☐
 
 [colonne]
 
-*Exemple :* $1$ A en tout $= 0{,}7$ A $+ 0{,}3$ A.
+Complète. *Exemple :* $1$ A $= 0{,}7$ A $+ 0{,}3$ A.
 
-a) Intensité du moteur : [...=0,4] A
+a) Intensité du moteur : [nombre ex3-a court] A
 
-b) Tension du moteur : [...=4,5] V
+b) Tension du moteur : [nombre ex3-b court] V
 
-c) Nombre de nœuds : [...=2]
+c) Nombre de nœuds : [nombre ex3-c court]
 ::::
 
-d) Loi d'additivité des intensités, avec $I$ (branche principale), $I_1$ (lampe), $I_2$ (moteur) : [...=$I = I_1 + I_2$]
+d) Loi d'additivité des intensités, avec $I$ (branche principale), $I_1$ (lampe), $I_2$ (moteur) : [expression ex3-d moyen]
 
 ## Exercice 4 : La guirlande — comme au brevet ⭐
 
@@ -59,10 +59,10 @@ d) Loi d'additivité des intensités, avec $I$ (branche principale), $I_1$ (lamp
 
 1\. Calcule la tension aux bornes d'une lampe (les $8$ lampes ont la même tension).
 
-[cadre 2]
+[calcul ex4-a 2 lignes]
 
-$U =$ [...=3] V · 2. Intensité du courant dans la dernière lampe : [...=0,15] A
+$U =$ [nombre ex4-b court] V · 2. Intensité du courant dans la dernière lampe : [nombre ex4-c moyen] A
 
 3\. Une lampe grille : tout s'éteint. Explique pourquoi, et comment brancher les lampes pour l'éviter.
 
-[lignes 2]
+[rédaction ex4-d 2 lignes]

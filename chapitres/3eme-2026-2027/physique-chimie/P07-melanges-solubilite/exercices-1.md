@@ -7,41 +7,41 @@ duree: 15 min
 
 Coche. *Exemple :* de l'eau du robinet : homogène.
 
-a) Eau et huile, au repos : ☐ homogène ☑ hétérogène
+a) Eau et huile, au repos : [choix ex1-a] ○ homogène ○ hétérogène
 
-b) Sirop de menthe dans l'eau : ☑ homogène ☐ hétérogène
+b) Sirop de menthe dans l'eau : [choix ex1-b] ○ homogène ○ hétérogène
 
-c) Eau boueuse : ☐ homogène ☑ hétérogène
+c) Eau boueuse : [choix ex1-c] ○ homogène ○ hétérogène
 
-d) Eau très sucrée, sans dépôt : ☑ homogène ☐ hétérogène
+d) Eau très sucrée, sans dépôt : [choix ex1-d] ○ homogène ○ hétérogène
 
 ## Exercice 2 : Les mots de la dissolution
 
 On dissout du sel dans de l'eau. Complète. *Exemple :* 10 g de sucre et 250 g d'eau : 260 g d'eau sucrée.
 
 ::::colonnes
-a) Le sel est le [...=soluté].
+a) Le sel est le [texte ex2-a moyen].
 
-b) L'eau est le [...=solvant].
+b) L'eau est le [texte ex2-b moyen].
 
 [colonne]
 
-c) L'eau salée est une [...=solution].
+c) L'eau salée est une [texte ex2-c moyen].
 
-d) 6 g de sel et 150 g d'eau : [...=156] g
+d) 6 g de sel et 150 g d'eau : [nombre ex2-d court] g
 ::::
 
 ## Exercice 3 : Saturée ou pas ?
 
 À 20 °C, la solubilité du sel dans l'eau est de 360 g/L, celle du sucre de 2 000 g/L. *Exemple :* 200 g de sel dans 1 L d'eau se dissolvent entièrement, car 200 g est moins que 360 g.
 
-a) On verse 400 g de sel dans 1 L d'eau. La solution est : ☐ non saturée ☑ saturée
+a) On verse 400 g de sel dans 1 L d'eau. La solution est : [choix ex3-a] ○ non saturée ○ saturée
 
-b) Masse de sel qui reste au fond : [...=40] g
+b) Masse de sel qui reste au fond : [nombre ex3-b court] g
 
-c) Masse maximale de sucre qu'on peut dissoudre dans 0,5 L d'eau : [...=1000] g
+c) Masse maximale de sucre qu'on peut dissoudre dans 0,5 L d'eau : [nombre ex3-c moyen] g
 
-d) Masse maximale de sel qu'on peut dissoudre dans 2 L d'eau : [...=720] g
+d) Masse maximale de sel qu'on peut dissoudre dans 2 L d'eau : [nombre ex3-d court] g
 
 ## Exercice 4 : L'air d'une chambre ⭐
 
@@ -51,6 +51,6 @@ d) Masse maximale de sel qu'on peut dissoudre dans 2 L d'eau : [...=720] g
 2. Calcule le volume de dioxygène, puis le volume de diazote qu'elle contient, en m³.
 3. Un camarade pense que l'air est surtout fait de dioxygène, puisqu'on le respire. Que lui réponds-tu ? Justifie avec tes calculs.
 
-[cadre 4]
+[calcul ex4-a 4 lignes]
 
-Volume d'air : [...=30] m³ · dioxygène : [...=6,3] m³ · diazote : [...=23,4] m³
+Volume d'air : [nombre ex4-b court] m³ · dioxygène : [nombre ex4-c court] m³ · diazote : [nombre ex4-d court] m³

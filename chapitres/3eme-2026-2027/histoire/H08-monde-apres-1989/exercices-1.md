@@ -8,29 +8,29 @@ duree: 15 min
 Écris l'année de chaque événement. *Exemple :* chute du mur de Berlin → 1989.
 
 ::::colonnes
-1. Guerre du Golfe : [...=1991]
-2. Génocide des Tutsi : [...=1994]
-3. Massacre de Srebrenica : [...=1995]
+1. Guerre du Golfe : [nombre ex1-a moyen]
+2. Génocide des Tutsi : [nombre ex1-b moyen]
+3. Massacre de Srebrenica : [nombre ex1-c moyen]
 
 [colonne]
 
-4. Attentats du 11 septembre : [...=2001]
-5. Guerre d'Irak : [...=2003]
-6. Invasion de l'Ukraine : [...=2022]
+4. Attentats du 11 septembre : [nombre ex1-d moyen]
+5. Guerre d'Irak : [nombre ex1-e moyen]
+6. Invasion de l'Ukraine : [nombre ex1-f moyen]
 ::::
 
 ## Exercice 2 : Quel type de conflit ?
 
 Coche la bonne case. *Exemple :* 1990, l'Irak envahit le Koweït → entre États.
 
-| | Entre États | Dans un État | Terrorisme |
+| Conflit | Entre États | Dans un État | Terrorisme |
 |---|---|---|---|
-| a) 1994 : au Rwanda, des extrémistes hutu tuent les Tutsi. | ☐ | ☑ | ☐ |
-| b) 2001 : des avions détournés par al-Qaïda frappent New York. | ☐ | ☐ | ☑ |
-| c) 2003 : les États-Unis attaquent l'Irak. | ☑ | ☐ | ☐ |
-| d) 1996 : guerre civile en Afghanistan. | ☐ | ☑ | ☐ |
-| e) 2015 : attentats contre des civils à Paris. | ☐ | ☐ | ☑ |
-| f) 2022 : l'armée russe envahit l'Ukraine. | ☑ | ☐ | ☐ |
+| a) 1994 : au Rwanda, des extrémistes hutu tuent les Tutsi. | [choix ex2-a] ○ | ○ | ○ |
+| b) 2001 : des avions détournés par al-Qaïda frappent New York. | [choix ex2-b] ○ | ○ | ○ |
+| c) 2003 : les États-Unis attaquent l'Irak. | [choix ex2-c] ○ | ○ | ○ |
+| d) 1996 : guerre civile en Afghanistan. | [choix ex2-d] ○ | ○ | ○ |
+| e) 2015 : attentats contre des civils à Paris. | [choix ex2-e] ○ | ○ | ○ |
+| f) 2022 : l'armée russe envahit l'Ukraine. | [choix ex2-f] ○ | ○ | ○ |
 
 ## Exercice 3 : Analyser une résolution de l'ONU ⭐
 
@@ -38,12 +38,12 @@ Coche la bonne case. *Exemple :* 1990, l'Irak envahit le Koweït → entre État
 >
 > *Résolution 1368 du Conseil de sécurité des Nations unies, 12 septembre 2001.*
 
-1\. Qui adopte ce texte ? ☑ le Conseil de sécurité de l'ONU ☐ le président américain ☐ l'OTAN
+1\. Qui adopte ce texte ? [choix ex3-a] ○ le Conseil de sécurité de l'ONU ○ le président américain ○ l'OTAN
 
-2\. Combien de jours après les attentats ? Écris un nombre : [...=1]
+2\. Combien de jours après les attentats ? Écris un nombre : [nombre ex3-b court]
 
-3\. Pour l'ONU, le terrorisme est : ☐ un problème américain ☑ une menace pour la paix ☐ une guerre entre États
+3\. Pour l'ONU, le terrorisme est : [choix ex3-c] ○ un problème américain ○ une menace pour la paix ○ une guerre entre États
 
 4\. Le texte vise aussi ceux qui « hébergent » les terroristes. Explique quel pays est visé et ce qui s'y passe en octobre 2001.
 
-[lignes 3]
+[rédaction ex3-d 3 lignes]

@@ -40,7 +40,7 @@ import { StreakCard } from '@/features/today/components/streak-card';
 
 import { DsBlock, DsSection, Specimen } from '../components/ds-section';
 import { SubjectSwatches, SwatchGrid } from '../components/swatch';
-import { CorrectedDemo, WorksheetDemo } from '../components/worksheet-demo';
+import { CorrectedDemo, FormulaDemo, WorksheetDemo } from '../components/worksheet-demo';
 import {
   HISTORY_NEXT,
   HISTORY_TODO,
@@ -793,7 +793,11 @@ export function DesignSystemPage() {
                 manque une réponse. Après validation, chaque question dit seulement « juste » ou « à
                 revoir », jamais la bonne réponse. Les champs se placent dans le HTML de la feuille,
                 à l’endroit de leur marque (<code>AnswerField</code>, <code>MathInput</code> pour
-                les maths).
+                les maths). Un choix multiple se coche en cases carrées ; un choix unique (un
+                vrai/faux, <code>○</code> et <code>●</code> dans la fiche) en boutons ronds : cocher
+                une option décoche l’autre, et les flèches passent de l’une à l’autre. Les ronds ont
+                les états des cases : juste, à revoir, à revoir et modifiable (bordure en
+                pointillés), en lecture seule.
               </p>
             }
           >
@@ -801,6 +805,25 @@ export function DesignSystemPage() {
             <DsBlock title="Après validation">
               <div className="max-w-3xl">
                 <CorrectedDemo />
+              </div>
+            </DsBlock>
+            <DsBlock
+              title="Exposants et indices"
+              lead={
+                <p>
+                  Un champ ou une zone marqué <code>formule</code> dans la fiche ouvre, quand il a
+                  le focus, une barre de quatre boutons : « x² » et « x₂ » sont des interrupteurs,
+                  relâchés par la première lettre ou espace tapée, par Échap ou en quittant le champ
+                  ; « ⁺ » et « ⁻ » écrivent un signe en exposant. Avec une sélection, « x² » ou « x₂
+                  » la convertit. Toucher un bouton laisse le focus dans le champ. Au clavier, la
+                  barre est un seul arrêt de tabulation après le champ : ← et → passent d’un bouton
+                  à l’autre. Sous un champ, elle flotte par-dessus la suite ; sous une zone, elle
+                  prend sa place. Jamais en lecture seule.
+                </p>
+              }
+            >
+              <div className="max-w-3xl">
+                <FormulaDemo />
               </div>
             </DsBlock>
           </DsSection>

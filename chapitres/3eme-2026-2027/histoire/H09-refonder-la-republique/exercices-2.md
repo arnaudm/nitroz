@@ -15,15 +15,15 @@ duree: 20 min
 >
 > *Ordonnance du 21 avril 1944, article 17.*
 
-1\. En quelle année le document 1 est-il adopté ? [...=1946]
+1\. En quelle année le document 1 est-il adopté ? [nombre ex1-a moyen]
 
-2\. Recopie le droit du document 1 qui permet aux salariés d'arrêter le travail : [...=le droit de grève|droit de grève]
+2\. Recopie le droit du document 1 qui permet aux salariés d'arrêter le travail : [texte ex1-b long]
 
-3\. Les deux textes défendent : ☑ l'égalité femmes-hommes ☐ le droit de grève ☐ la Sécurité sociale
+3\. Les deux textes défendent : [choix ex1-c] ○ l'égalité femmes-hommes ○ le droit de grève ○ la Sécurité sociale
 
 4\. Explique en quoi ces deux textes **élargissent la démocratie**.
 
-[lignes 2]
+[rédaction ex1-d 2 lignes]
 
 ## Exercice 2 : Développement construit — comme au brevet ⭐
 
@@ -34,4 +34,4 @@ Rédige 6 à 8 lignes : **la République rétablie** ; **le vote des femmes** ; 
 **Début :** *En 1944, la France est libérée. Le GPRF, dirigé par…*\
 **Fin :** *En 1946, la Constitution de la IVe République…*
 
-[lignes 8]
+[rédaction ex2-a 8 lignes]

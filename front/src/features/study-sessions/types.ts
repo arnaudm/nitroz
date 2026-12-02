@@ -42,6 +42,7 @@ export interface Result {
   passed: boolean | null;
   attempt: number;
   marks: Record<string, boolean | null>;
+  // l'aide à montrer sous une question à revoir sans retour : le serveur choisit lesquelles
   hints: Record<string, string>;
   // ce que l'IA a relevé, question par question
   feedback: Record<string, string>;
@@ -59,7 +60,7 @@ export interface Result {
 export const PASS_SCORE = 80;
 export const MAX_ATTEMPTS = 3;
 
-export type QuestionKind = 'text' | 'calc' | 'writing' | 'cell' | 'check';
+export type QuestionKind = 'text' | 'calc' | 'writing' | 'check';
 
 export interface Question {
   ref: string;
@@ -67,11 +68,16 @@ export interface Question {
   required: boolean;
   label: string;
   options?: number;
+  // des cases : un choix unique (boutons ronds) ou multiple
+  single?: boolean;
   lines?: number;
   // un champ mathématique : clavier de maths, réponse en LaTeX
   math: boolean;
-  // un champ court : sa largeur de départ, en caractères
+  // un champ hors tableau : sa largeur de départ, en caractères, d'après sa taille
+  // (court, moyen, long) ; dans une cellule, il prend la largeur de sa colonne
   width?: number;
+  // « formule » : la barre des exposants et des indices
+  formula?: boolean;
 }
 
 // Le texte saisi, ou les rangs des cases cochées
@@ -85,6 +91,8 @@ export interface Worksheet {
   answers: Record<string, AnswerValue | null>;
   // les réponses gardées d'un essai précédent
   locked: string[];
+  // calculatrice: oui | non en tête de la feuille ; null si elle ne le dit pas
+  calculator: boolean | null;
 }
 
 export const isFilled = (question: Question, value: AnswerValue | null | undefined) =>

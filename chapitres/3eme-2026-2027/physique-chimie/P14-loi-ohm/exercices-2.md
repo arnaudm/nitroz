@@ -1,24 +1,23 @@
 ---
 titre: La loi d'Ohm
 duree: 20 min
+calculatrice: oui
 ---
-
-Calculatrice autorisée.
 
 ## Exercice 1 : Vrai ou faux ?
 
 Coche vrai ou faux. *Exemple :* « Un ohmmètre mesure une tension. » : **faux**.
 
 ::::colonnes
-a) $R$ se mesure en ohms. ☑ vrai ☐ faux
+a) $R$ se mesure en ohms. [choix ex1-a] ○ vrai ○ faux
 
-b) La loi d'Ohm vaut pour une lampe. ☐ vrai ☑ faux
+b) La loi d'Ohm vaut pour une lampe. [choix ex1-b] ○ vrai ○ faux
 
 [colonne]
 
-c) Pour une résistance, $U = R \times I$. ☑ vrai ☐ faux
+c) Pour une résistance, $U = R \times I$. [choix ex1-c] ○ vrai ○ faux
 
-d) Même $R$ : si $I$ double, $U$ double. ☑ vrai ☐ faux
+d) Même $R$ : si $I$ double, $U$ double. [choix ex1-d] ○ vrai ○ faux
 ::::
 
 ## Exercice 2 : Lire une caractéristique
@@ -30,20 +29,20 @@ d) Même $R$ : si $I$ double, $U$ double. ☑ vrai ☐ faux
 
 Caractéristique d'un conducteur ohmique. *Exemple :* pour $I = 0{,}04$ A, on lit $U = 8$ V.
 
-a) Pour $I = 0{,}02$ A : $U =$ [...=4] V
+a) Pour $I = 0{,}02$ A : $U =$ [nombre ex2-a court] V
 
-b) Pour $U = 6$ V : $I =$ [...=0,03] A
+b) Pour $U = 6$ V : $I =$ [nombre ex2-b moyen] A
 
-c) Sa résistance : $R =$ [...=200] $\Omega$
+c) Sa résistance : $R =$ [nombre ex2-c court] $\Omega$
 ::::
 
 ## Exercice 3 : Protéger une DEL
 
 Une résistance en série protège une DEL. *Exemple :* $5$ V et $50$ mA : $R = 5 \div 0{,}05 = 100$ $\Omega$.
 
-a) $3$ V aux bornes de la résistance et $20$ mA : $R =$ [...=150] $\Omega$
+a) $3$ V aux bornes de la résistance et $20$ mA : $R =$ [nombre ex3-a court] $\Omega$
 
-b) $4{,}5$ V aux bornes d'une résistance de $1$ k$\Omega$. En mA : $I =$ [...=4,5] mA
+b) $4{,}5$ V aux bornes d'une résistance de $1$ k$\Omega$. En mA : $I =$ [nombre ex3-b court] mA
 
 ## Exercice 4 : Le dégivrage de la lunette arrière — comme au brevet ⭐
 
@@ -51,12 +50,14 @@ b) $4{,}5$ V aux bornes d'une résistance de $1$ k$\Omega$. En mA : $I =$ [...=4
 
 1\. Calcule l'intensité du courant dans la résistance chauffante.
 
-[cadre 2]
+[calcul ex4-a 2 lignes]
 
-$I =$ [...=10] A
+$I =$ [nombre ex4-b court] A
 
-2\. Le fusible fond-il ? ☐ oui ☑ non. Justifie en comparant deux valeurs.
+2\. Le fusible fond-il ? [choix ex4-c] ○ oui ○ non
 
-[lignes 2]
+Justifie en comparant deux valeurs.
 
-3\. Résistance abîmée, de $0{,}6$ $\Omega$ : $I =$ [...=20] A. Le fusible fond-il ? ☑ oui ☐ non
+[rédaction ex4-d 2 lignes]
+
+3\. Résistance abîmée, de $0{,}6$ $\Omega$ : $I =$ [nombre ex4-e court] A. Le fusible fond-il ? [choix ex4-f] ○ oui ○ non

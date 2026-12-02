@@ -9,9 +9,9 @@ Coche. *Exemple :* « Le fusible a peut-être fondu. » → **hypothèse**.
 
 | Phrase | Hypothèse | Test | Réparation |
 |---|---|---|---|
-| a) Je mesure la tension de la pile avec un multimètre. | ☐ | ☑ | ☐ |
-| b) Le câble est peut-être coupé à l'intérieur. | ☑ | ☐ | ☐ |
-| c) Je remplace l'interrupteur cassé par un neuf. | ☐ | ☐ | ☑ |
+| a) Je mesure la tension de la pile avec un multimètre. | [choix ex1-a] ○ | ○ | ○ |
+| b) Le câble est peut-être coupé à l'intérieur. | [choix ex1-b] ○ | ○ | ○ |
+| c) Je remplace l'interrupteur cassé par un neuf. | [choix ex1-c] ○ | ○ | ○ |
 
 ## Exercice 2 : Suivre l'arbre de dépannage
 
@@ -22,13 +22,13 @@ Une lampe à piles reste éteinte. *Exemple :* piles à 0,3 V au lieu de 1,5 V �
 
 [colonne]
 
-a) Piles bonnes, interrupteur qui ne laisse pas passer le courant. On change : [...=l'interrupteur|interrupteur]
+a) Piles bonnes, interrupteur qui ne laisse pas passer le courant. On change : [texte ex2-a moyen]
 
-b) Piles et interrupteur bons ; LED éteinte sur un circuit qui marche. On change : [...=la LED|LED]
+b) Piles et interrupteur bons ; LED éteinte sur un circuit qui marche. On change : [texte ex2-b moyen]
 
-c) Les trois tests sont bons. On cherche : ☐ une pile ☑ un fil coupé ☐ une LED
+c) Les trois tests sont bons. On cherche : [choix ex2-c] ○ une pile ○ un fil coupé ○ une LED
 
-d) Les piles d'abord, car : ☑ c'est le test le plus simple ☐ c'est la pièce la plus chère
+d) Les piles d'abord, car : [choix ex2-d] ○ c'est le test le plus simple ○ c'est la pièce la plus chère
 ::::
 
 ## Exercice 3 : Quel aspirateur ? — comme au brevet ⭐
@@ -40,12 +40,12 @@ d) Les piles d'abord, car : ☑ c'est le test le plus simple ☐ c'est la pièce
 | Indice de réparabilité (sur 10) | 8,2 | 6,4 | 7,5 | 7,1 |
 | Prix (€) | 310 | 180 | 230 | 205 |
 
-1\. Écris la lettre du modèle éliminé par l'exigence 1 : [...=B|modèle B] et par l'exigence 2 : [...=A|modèle A]
+1\. Écris la lettre du modèle éliminé par l'exigence 1 : [texte ex3-a court] et par l'exigence 2 : [texte ex3-b court]
 
-2\. Écris la lettre du modèle choisi : [...=C|modèle C] **Justifie** ce choix avec les valeurs des documents.
+2\. Écris la lettre du modèle choisi : [texte ex3-c court] **Justifie** ce choix avec les valeurs des documents.
 
-[lignes 3]
+[rédaction ex3-d 3 lignes]
 
-3\. Le moteur de B est collé. Critère qui baisse : ☐ documentation ☑ démontage ☐ prix des pièces
+3\. Le moteur de B est collé. Critère qui baisse : [choix ex3-e] ○ documentation ○ démontage ○ prix des pièces
 
-4\. Hors garantie, pour réparer moins cher : ☐ racheter un aspirateur ☑ aller chez un réparateur labellisé
+4\. Hors garantie, pour réparer moins cher : [choix ex3-f] ○ racheter un aspirateur ○ aller chez un réparateur labellisé

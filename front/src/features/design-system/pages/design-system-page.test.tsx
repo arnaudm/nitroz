@@ -56,10 +56,41 @@ describe('page design system', () => {
 
     const sheet = section('saisie');
     expect(sheet.getAllByRole('button', { name: 'Valider ma feuille' })[0]).toBeDisabled();
-    expect(sheet.getByText('2 réponses sur 5')).toBeInTheDocument();
+    expect(sheet.getByText('2 réponses sur 8')).toBeInTheDocument();
 
     fireEvent.click(sheet.getAllByRole('checkbox', { name: /attribut du sujet/ })[0]!);
 
-    expect(sheet.getByText('3 réponses sur 5')).toBeInTheDocument();
+    expect(sheet.getByText('3 réponses sur 8')).toBeInTheDocument();
+  });
+
+  it('montre le choix unique en boutons ronds, avec les états des cases', () => {
+    renderWithProviders(<DesignSystemPage />, { route: '/ds' });
+
+    const sheet = section('saisie');
+    const rows = (name: RegExp) => sheet.getAllByRole('radio', { name });
+    // la feuille à remplir, puis la feuille corrigée
+    expect(rows(/^a\) La Première Guerre/)).toHaveLength(4);
+    const [, , vrai, faux] = rows(/^c\) L’armistice/);
+    expect(faux).toBeChecked();
+    expect(faux).toBeEnabled();
+
+    fireEvent.click(vrai!);
+
+    expect(vrai).toBeChecked();
+    expect(faux).not.toBeChecked();
+    expect(rows(/^b\) Verdun/)[3]).toBeDisabled();
+  });
+
+  it('montre un champ et une zone « formule », avec leur barre au focus', () => {
+    renderWithProviders(<DesignSystemPage />, { route: '/ds' });
+
+    const sheet = section('saisie');
+    const field = sheet.getByRole('textbox', { name: /^b\) Le gaz que les muscles rejettent/ });
+    expect(sheet.queryByRole('toolbar')).not.toBeInTheDocument();
+
+    fireEvent.focus(field);
+
+    expect(sheet.getByRole('toolbar', { name: 'Exposants et indices' })).toBeInTheDocument();
+    expect(sheet.getByRole('textbox', { name: /combustion du carbone/ })).toHaveValue('C + O₂ → ');
   });
 });

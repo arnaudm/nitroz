@@ -9,22 +9,22 @@ Coche qui agit. *Exemple :* « Organiser un tournoi de basket pour les jeunes du
 
 | Action | Parti | Syndicat | Association |
 |---|---|---|---|
-| a) Présenter des candidats aux élections législatives. | ☑ | ☐ | ☐ |
-| b) Négocier les salaires avec la direction d'une entreprise. | ☐ | ☑ | ☐ |
-| c) Collecter des vêtements pour des familles dans le besoin. | ☐ | ☐ | ☑ |
-| d) Proposer un programme pour gouverner le pays. | ☑ | ☐ | ☐ |
-| e) Défendre une salariée menacée de licenciement. | ☐ | ☑ | ☐ |
-| f) Recueillir et soigner des chats abandonnés. | ☐ | ☐ | ☑ |
+| a) Présenter des candidats aux élections législatives. | [choix ex1-a] ○ | ○ | ○ |
+| b) Négocier les salaires avec la direction d'une entreprise. | [choix ex1-b] ○ | ○ | ○ |
+| c) Collecter des vêtements pour des familles dans le besoin. | [choix ex1-c] ○ | ○ | ○ |
+| d) Proposer un programme pour gouverner le pays. | [choix ex1-d] ○ | ○ | ○ |
+| e) Défendre une salariée menacée de licenciement. | [choix ex1-e] ○ | ○ | ○ |
+| f) Recueillir et soigner des chats abandonnés. | [choix ex1-f] ○ | ○ | ○ |
 
 ## Exercice 2 : La démocratie au collège
 
 Complète avec : *délégués, conseil de classe, conseil d'administration, conseil de la vie collégienne*.
-*Exemple :* Le **chef d'établissement** dirige le collège.
+*Exemple :* Il dirige le collège : le **chef d'établissement**.
 
-1. Chaque classe élit deux [...=délégués].
-2. Au [...=conseil de classe], les professeurs font le bilan du trimestre ; les délégués y participent.
-3. Le [...=conseil d'administration|CA] vote le règlement intérieur et le budget du collège.
-4. Le [...=conseil de la vie collégienne|CVC] fait des propositions sur la vie au collège.
+1. Chaque classe élit deux [texte ex2-a moyen].
+2. Les professeurs y font le bilan du trimestre, avec les délégués : le [texte ex2-b long]
+3. Il vote le règlement intérieur et le budget du collège : le [texte ex2-c long]
+4. Il fait des propositions sur la vie au collège : le [texte ex2-d long]
 
 ## Exercice 3 : Une marche devant le collège ⭐
 
@@ -32,12 +32,12 @@ Complète avec : *délégués, conseil de classe, conseil d'administration, cons
 >
 > *(Situation écrite pour l'exercice.)*
 
-1\. À qui les organisateurs déclarent-ils la marche ? ☐ au chef d'établissement ☑ à la mairie ☐ au juge
+1\. À qui les organisateurs déclarent-ils la marche ? [choix ex3-a] ○ au chef d'établissement ○ à la mairie ○ au juge
 
-2\. La déclaration se fait entre [...=3] et [...=15] jours avant la marche.
+2\. La déclaration se fait entre [nombre ex3-b court] et [nombre ex3-c court] jours avant la marche.
 
-3\. La marche peut être interdite : ☐ si le maire n'aime pas l'idée ☑ s'il y a un risque de troubles à l'ordre public ☐ jamais
+3\. La marche peut être interdite : [choix ex3-d] ○ si le maire n'aime pas l'idée ○ s'il y a un risque de troubles à l'ordre public ○ jamais
 
 4\. Explique en 2 ou 3 phrases pourquoi la liberté de manifester est importante en démocratie.
 
-[lignes 3]
+[rédaction ex3-e 3 lignes]

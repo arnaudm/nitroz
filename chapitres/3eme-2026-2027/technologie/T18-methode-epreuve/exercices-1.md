@@ -9,21 +9,21 @@ duree: 15 min
 
 [figure blocs-numerotes 100mm]
 
-1 : [...=acquérir] · 2 : [...=traiter] · 3 : [...=communiquer]
+1 : [texte ex1-a moyen] · 2 : [texte ex1-b moyen] · 3 : [texte ex1-c moyen]
 
-5 : [...=distribuer] · 6 : [...=convertir] · 7 : [...=transmettre]
+5 : [texte ex1-d moyen] · 6 : [texte ex1-e moyen] · 7 : [texte ex1-f moyen]
 
 ## Exercice 2 : Justifier un choix
 
 Un ventilateur de bureau doit tourner **au moins 3 h** sur sa batterie. Autonomie des modèles : **A : 2 h ; B : 4 h ; C : 2,5 h**. *(Document écrit pour l'exercice.)*
 
-*Exemple :* le modèle A tient 2 h ; 2 h < 3 h, donc il ne respecte pas l'exigence.
+*Exemple :* le modèle A tient 2 h, moins que 3 h, donc il ne respecte pas l'exigence.
 
-a) Le modèle qui respecte l'exigence : ☐ A ☑ B ☐ C
+a) Le modèle qui respecte l'exigence : [choix ex2-a] ○ A ○ B ○ C
 
-b) La justification la mieux rédigée : ☐ Je prends B, c'est le meilleur.\
-☑ D'après le document, le modèle B tient 4 h ; 4 h > 3 h, donc il respecte l'exigence.\
-☐ B tient plus longtemps que les autres.
+b) La justification la mieux rédigée : [choix ex2-b] ○ Je prends B, c'est le meilleur.\
+○ D'après le document, le modèle B tient 4 h, plus que 3 h, donc il respecte l'exigence.\
+○ B tient plus longtemps que les autres.
 
 ## Exercice 3 : Le vélo à assistance électrique ⭐
 
@@ -33,10 +33,10 @@ b) La justification la mieux rédigée : ☐ Je prends B, c'est le meilleur.\
 
 [figure chaine-velo 140mm]
 
-Bloc 1 : [...=batterie|la batterie] · Bloc 2 : [...=contrôleur|le contrôleur] · Bloc 3 : [...=moteur électrique|moteur|le moteur électrique|le moteur] · Bloc 4 : [...=réducteur à engrenages|réducteur|le réducteur à engrenages|le réducteur]
+Bloc 1 : [texte ex3-a moyen] · Bloc 2 : [texte ex3-b moyen] · Bloc 3 : [texte ex3-c moyen] · Bloc 4 : [texte ex3-d moyen]
 
-Flèche a : [...=électrique|énergie électrique] · b : [...=électrique|énergie électrique] · c : [...=mécanique|énergie mécanique] · d : [...=mécanique|énergie mécanique]
+Flèche a : [texte ex3-e moyen] · b : [texte ex3-f moyen] · c : [texte ex3-g moyen] · d : [texte ex3-h moyen]
 
 2\. Explique pourquoi le capteur de pédalage n'appartient pas à cette chaîne.
 
-[lignes 2]
+[rédaction ex3-i 2 lignes]

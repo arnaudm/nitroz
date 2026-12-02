@@ -14,15 +14,14 @@ duree: 20 min
 
 1\. Nature du document ? Que montre-t-il ? *Exemple pour une affiche :* « Une affiche de propagande ; un soldat appelle à s'engager. »
 
-[lignes 2]
+[rédaction ex1-a 2 lignes]
 
-2\. Quel pays a lancé cette bombe ? Sur quelle ville tombe la seconde, trois jours plus tard ?
-
-[lignes 2]
+2\. Le pays qui a lancé cette bombe : [texte ex1-d moyen]\
+La ville où tombe la seconde bombe, trois jours plus tard : [texte ex1-e moyen]
 
 3\. En quoi cette arme montre-t-elle une **guerre d'anéantissement** ?
 
-[lignes 2]
+[rédaction ex1-c 2 lignes]
 ::::
 
 ## Exercice 2 : Développement construit — comme au brevet ⭐
@@ -34,4 +33,4 @@ Rédige 6 à 8 lignes, un paragraphe par thème : **la guerre à l'Est** ; **le 
 **Début :** *De 1939 à 1945, la Seconde Guerre mondiale oppose… C'est une guerre d'anéantissement car…*\
 **Fin :** *Le bilan est terrible : … C'est pourquoi, à Nuremberg, …*
 
-[lignes 8]
+[rédaction ex2-a 8 lignes]

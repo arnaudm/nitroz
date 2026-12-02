@@ -10,23 +10,23 @@ Complète avec : *a* ou *à* ; *et* ou *est* ; *on* ou *ont* ; *son* ou *sont*. 
 *Exemple :* Elle … un chat. → *a* (elle **avait** un chat)
 
 ::::colonnes
-a) Malo [...=a] froid.
+a) Malo [texte ex1-a court] froid.
 
-b) Elle va [...=à] la piscine.
+b) Elle va [texte ex1-b court] la piscine.
 
-c) Le ciel [...=est] gris.
+c) Le ciel [texte ex1-c court] gris.
 
-d) Paul [...=et] Inès rient.
+d) Paul [texte ex1-d court] Inès rient.
 
 [colonne]
 
-e) [...=On] part demain.
+e) [texte ex1-e court] part demain.
 
-f) Ils [...=ont] gagné le match.
+f) Ils [texte ex1-f court] gagné le match.
 
-g) Mes clés [...=sont] ici.
+g) Mes clés [texte ex1-g court] ici.
 
-h) Yanis range [...=son] sac.
+h) Yanis range [texte ex1-h court] sac.
 ::::
 
 ## Exercice 2 : Déterminants, pronoms et petits mots
@@ -36,39 +36,39 @@ Complète avec le bon homophone. Les choix sont entre parenthèses.
 *Exemple :* Je … écris. *(leur / leurs)* → *leur* (je **lui** écris)
 
 ::::colonnes
-a) Léo fête [...=ses] quinze ans. *(ces / ses)*
+a) Léo fête [texte ex2-a moyen] quinze ans. *(ces / ses)*
 
-b) Regarde [...=ces] nuages ! *(ces / ses)*
+b) Regarde [texte ex2-b moyen] nuages ! *(ces / ses)*
 
-c) Il [...=se] lève tôt. *(ce / se)*
+c) Il [texte ex2-c moyen] lève tôt. *(ce / se)*
 
-d) [...=Ce] film est long. *(ce / se)*
+d) [texte ex2-d moyen] film est long. *(ce / se)*
 
-e) Je [...=leur] parle. *(leur / leurs)*
+e) Je [texte ex2-e moyen] parle. *(leur / leurs)*
 
-f) Ils ont vu [...=leurs] amis. *(leur / leurs)*
+f) Ils ont vu [texte ex2-f moyen] amis. *(leur / leurs)*
 
 [colonne]
 
-g) Thé [...=ou] café ? *(ou / où)*
+g) Thé [texte ex2-g moyen] café ? *(ou / où)*
 
-h) [...=Où] habites-tu ? *(ou / où)*
+h) [texte ex2-h moyen] habites-tu ? *(ou / où)*
 
-i) Lou [...=peut] venir. *(peu / peut)*
+i) Lou [texte ex2-i moyen] venir. *(peu / peut)*
 
-j) Il mange [...=peu]. *(peu / peut)*
+j) Il mange [texte ex2-j moyen]. *(peu / peut)*
 
-k) [...=Quelle] heure est-il ? *(quelle / qu'elle)*
+k) [texte ex2-k moyen] heure est-il ? *(quelle / qu'elle)*
 
-l) Je sais [...=qu'elle] ment. *(quelle / qu'elle)*
+l) Je sais [texte ex2-l moyen] ment. *(quelle / qu'elle)*
 ::::
 
 ## Exercice 3 : Comme au brevet ⭐
 
 1\. Complète le texte avec le bon homophone.
 
-Ce matin, Lucas [...=a] raté [...=son] bus. Ses parents [...=sont] déjà partis [...=et] la maison [...=est] vide. Il ne sait pas [...=où] aller. Ses voisins lui [...=ont] proposé de l'emmener [...=à] l'école.
+Ce matin, Lucas [texte ex3-a court] raté [texte ex3-b court] bus. Ses parents [texte ex3-c court] déjà partis [texte ex3-d court] la maison [texte ex3-e court] vide. Il ne sait pas [texte ex3-f court] aller. Ses voisins lui [texte ex3-g court] proposé de l'emmener [texte ex3-h court] l'école.
 
 2\. Explique pourquoi tu as écrit *sont* et non *son* dans la deuxième phrase.
 
-[lignes 2]
+[rédaction ex3-i 2 lignes]

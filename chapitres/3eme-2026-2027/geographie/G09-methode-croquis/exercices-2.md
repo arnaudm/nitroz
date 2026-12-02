@@ -7,13 +7,13 @@ duree: 20 min
 
 Coche la bonne réponse. *Exemple :* pour montrer un fleuve, on trace **une ligne bleue**.
 
-a) Les échanges de marchandises entre la France et la Chine : ☐ un point ☐ un aplat ☑ une flèche
+a) Les échanges de marchandises entre la France et la Chine : [choix ex1-a] ○ un point ○ un aplat ○ une flèche
 
-b) Une région très dynamique : ☑ un aplat orange ☐ un aplat vert clair ☐ un trait bleu
+b) Une région très dynamique : [choix ex1-b] ○ un aplat orange ○ un aplat vert clair ○ un trait bleu
 
-c) Marseille est plus peuplée que Nice : ☑ un point plus gros pour Marseille ☐ deux points identiques
+c) Marseille est plus peuplée que Nice : [choix ex1-c] ○ un point plus gros pour Marseille ○ deux points identiques
 
-d) Le nom d'une ville s'écrit : ☑ à l'horizontale ☐ en biais ☐ le long d'un fleuve
+d) Le nom d'une ville s'écrit : [choix ex1-d] ○ à l'horizontale ○ en biais ○ le long d'un fleuve
 
 ## Exercice 2 : Ranger la légende
 
@@ -24,17 +24,17 @@ Croquis « Les espaces productifs français » : **1.** Des espaces productifs v
 ::::colonnes
 | Élément | Partie |
 |---|---|
-| a) Région industrielle (aplat) | [...=1] |
-| b) Métropole (point rouge) | [...=2] |
-| c) Grand port (carré bleu) | [...=3] |
+| a) Région industrielle (aplat) | [nombre ex2-a] |
+| b) Métropole (point rouge) | [nombre ex2-b] |
+| c) Grand port (carré bleu) | [nombre ex2-c] |
 
 [colonne]
 
 | Élément | Partie |
 |---|---|
-| d) Région agricole (aplat vert) | [...=1] |
-| e) Autoroute (trait rouge) | [...=2] |
-| f) Touristes étrangers (flèche) | [...=3] |
+| d) Région agricole (aplat vert) | [nombre ex2-d] |
+| e) Autoroute (trait rouge) | [nombre ex2-e] |
+| f) Touristes étrangers (flèche) | [nombre ex2-f] |
 ::::
 
 ## Exercice 3 : Compléter un schéma ⭐
@@ -46,34 +46,34 @@ Croquis « Les espaces productifs français » : **1.** Des espaces productifs v
 
 Écris la lettre de la légende de chaque repère.
 
-**A.** Saint-Denis, le chef-lieu\
-**B.** le littoral, où vit la plus grande partie de la population\
-**C.** les Hauts : montagnes, parc national\
-**D.** le grand port maritime\
-**E.** le Piton de la Fournaise, un volcan actif\
-**F.** les liaisons aériennes avec l'Hexagone
+**A.** le Piton de la Fournaise, un volcan actif\
+**B.** les liaisons aériennes avec l'Hexagone\
+**C.** Saint-Denis, le chef-lieu\
+**D.** les Hauts : montagnes, parc national\
+**E.** le grand port maritime\
+**F.** le littoral, où vit la plus grande partie de la population
 ::::
 
 ::::colonnes
 | Repère | Lettre |
 |---|---|
-| 1 | [...=A] |
-| 2 | [...=B] |
-| 3 | [...=C] |
+| 1 | [texte ex3-j] |
+| 2 | [texte ex3-k] |
+| 3 | [texte ex3-l] |
 
 [colonne]
 
 | Repère | Lettre |
 |---|---|
-| 4 | [...=D] |
-| 5 | [...=E] |
-| 6 | [...=F] |
+| 4 | [texte ex3-m] |
+| 5 | [texte ex3-n] |
+| 6 | [texte ex3-o] |
 ::::
 
-7\. Le repère 6 est un figuré : ☐ ponctuel ☐ linéaire ☑ flèche ☐ surfacique
+7\. Le repère 6 est un figuré : [choix ex3-g] ○ ponctuel ○ linéaire ○ flèche ○ surfacique
 
-8\. Le repère 3 est un figuré : ☐ ponctuel ☐ linéaire ☐ flèche ☑ surfacique
+8\. Le repère 3 est un figuré : [choix ex3-h] ○ ponctuel ○ linéaire ○ flèche ○ surfacique
 
 9\. Écris un titre pour ce schéma.
 
-[lignes 1]
+[rédaction ex3-i 1 ligne]

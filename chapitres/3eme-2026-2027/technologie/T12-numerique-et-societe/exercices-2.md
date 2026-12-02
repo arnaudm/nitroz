@@ -9,9 +9,9 @@ duree: 20 min
 
 | Situation | Droit |
 |---|---|
-| a) Tu veux savoir quelles données une appli de jeu a sur toi. | [...=accès\|droit d'accès] |
-| b) Ta date de naissance est mal enregistrée sur ton compte. | [...=rectification\|droit de rectification] |
-| c) Tu veux faire supprimer une vidéo publiée quand tu avais 12 ans. | [...=effacement\|droit à l'effacement\|droit d'effacement] |
+| a) Tu veux savoir quelles données une appli de jeu a sur toi. | [texte ex1-a] |
+| b) Ta date de naissance est mal enregistrée sur ton compte. | [texte ex1-b] |
+| c) Tu veux faire supprimer une vidéo publiée quand tu avais 12 ans. | [texte ex1-c] |
 
 ## Exercice 2 : S'identifier ou s'authentifier ?
 
@@ -19,13 +19,13 @@ Coche. *Exemple :* tu tapes ton pseudo sur la page de connexion → **identifica
 
 | Ce que tu fais | Identification | Authentification |
 |---|---|---|
-| a) Tu tapes ton adresse mail. | ☑ | ☐ |
-| b) Tu tapes ton mot de passe. | ☐ | ☑ |
-| c) Tu poses ton doigt sur le capteur d'empreinte. | ☐ | ☑ |
+| a) Tu tapes ton adresse mail. | [choix ex2-a] ○ | ○ |
+| b) Tu tapes ton mot de passe. | [choix ex2-b] ○ | ○ |
+| c) Tu poses ton doigt sur le capteur d'empreinte. | [choix ex2-c] ○ | ○ |
 
-d) À 14 ans, pour qu'un site utilise tes données : ☐ ton accord suffit ☑ il faut aussi un parent
+d) À 14 ans, pour qu'un site utilise tes données : [choix ex2-d] ○ ton accord suffit ○ il faut aussi un parent
 
-e) Cookies : « Tout accepter » en gros, « Refuser » caché. ☐ C'est permis ☑ Ce n'est pas permis
+e) Cookies : « Tout accepter » en gros, « Refuser » caché. [choix ex2-e] ○ C'est permis ○ Ce n'est pas permis
 
 ## Exercice 3 : Le compte piraté — comme au brevet ⭐
 
@@ -33,14 +33,14 @@ e) Cookies : « Tout accepter » en gros, « Refuser » caché. ☐ C'est permis
 >
 > **Document 2 — le lendemain, le camarade** : « Mon compte a été piraté. J'avais le même mot de passe que pour un jeu en ligne, qui a subi une fuite de données. Je n'avais pas la double authentification. »
 
-1\. Le nom de cette attaque : [...=hameçonnage|phishing|l'hameçonnage|le phishing]
+1\. Le nom de cette attaque : [texte ex3-a moyen]
 
 2\. **Explique** comment le pirate a pu entrer dans le compte du camarade.
 
-[lignes 2]
+[rédaction ex3-b 2 lignes]
 
 3\. **Donne** deux conseils pour protéger ce compte à l'avenir, et **justifie**-les.
 
-[lignes 3]
+[rédaction ex3-c 3 lignes]
 
-4\. Un compte inconnu te harcèle : le numéro national gratuit et anonyme est le [...=3018]
+4\. Un compte inconnu te harcèle : le numéro national gratuit et anonyme est le [nombre ex3-d court]

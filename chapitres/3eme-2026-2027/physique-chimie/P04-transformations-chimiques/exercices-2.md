@@ -8,15 +8,15 @@ duree: 20 min
 Complète par un mot ou par le nom d'une espèce chimique. *Exemple :* dans une équation de réaction, la flèche se lit « donne ».
 
 ::::colonnes
-a) Elles disparaissent : les [...=réactifs].
+a) Elles disparaissent : les [texte ex1-a moyen].
 
-b) Elles apparaissent : les [...=produits].
+b) Elles apparaissent : les [texte ex1-b moyen].
 
 [colonne]
 
-c) Un solide qui apparaît : un [...=précipité].
+c) Un solide qui apparaît : un [texte ex1-c moyen].
 
-d) Il rallume une bûchette : le [...=dioxygène|O2|O₂].
+d) Il rallume une bûchette : le [texte ex1-d moyen formule].
 ::::
 
 ## Exercice 2 : Des atomes qui se réarrangent
@@ -30,15 +30,15 @@ Voici la combustion du monoxyde de carbone, un gaz toxique. Compte les atomes, p
 
 | Atomes | Avant | Après |
 |---|---|---|
-| carbone C | [...=2] | [...=2] |
-| oxygène O | [...=4] | [...=4] |
+| carbone C | [nombre ex2-a] | [nombre ex2-b] |
+| oxygène O | [nombre ex2-c] | [nombre ex2-d] |
 ::::
 
-Équation : [...=2] $\text{CO} + \text{O}_2 \rightarrow$ [...=2] $\text{CO}_2$
+Équation : [nombre ex2-e court] $\text{CO} + \text{O}_2 \rightarrow$ [nombre ex2-f court] $\text{CO}_2$
 
 Explique pourquoi la masse se conserve pendant cette transformation.
 
-[lignes 2]
+[rédaction ex2-g 2 lignes formule]
 
 ## Exercice 3 : La bougie sous un verre — comme au brevet ⭐
 
@@ -48,6 +48,6 @@ Explique pourquoi la masse se conserve pendant cette transformation.
 2. Pourquoi la flamme finit-elle par s'éteindre ?
 3. Calcule la masse d'eau formée, en mg. Justifie ton calcul.
 
-[cadre 3]
+[calcul ex3-a 3 lignes formule]
 
-Test 1 : [...=eau|H2O|H₂O] · Test 2 : [...=dioxyde de carbone|CO2|CO₂] · masse d'eau formée : [...=53] mg
+Test 1 : [texte ex3-b long formule] · Test 2 : [texte ex3-c long formule] · masse d'eau formée : [nombre ex3-d court] mg

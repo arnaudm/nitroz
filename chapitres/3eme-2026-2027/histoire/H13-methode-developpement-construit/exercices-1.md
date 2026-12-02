@@ -9,9 +9,9 @@ duree: 15 min
 
 Complète. *Exemple :* « Décrivez la vie dans les tranchées (1914-1918) » → décrivez ; 1914 ; 1918.
 
-a) Le verbe : [...=racontez|raconter] · b) Le début : [...=1944] · c) La fin : [...=1946]
+a) Le verbe : [texte ex1-a moyen] · b) Le début : [nombre ex1-b moyen] · c) La fin : [nombre ex1-c moyen]
 
-d) Le plan qui convient : ☑ chronologique (par étapes) ☐ thématique (par thèmes)
+d) Le plan qui convient : [choix ex1-d] ○ chronologique (par étapes) ○ thématique (par thèmes)
 
 ## Exercice 2 : Trier le brouillon
 
@@ -21,12 +21,12 @@ Coche la place de chaque idée. *Exemple :* les bombes atomiques sur Hiroshima, 
 
 | Idée du brouillon | Partie 1 | Partie 2 | Hors sujet |
 |---|---|---|---|
-| a) Les bombardements de Dresde, en février 1945 | ☑ | ☐ | ☐ |
-| b) Le centre de mise à mort d'Auschwitz-Birkenau | ☐ | ☑ | ☐ |
-| c) Les congés payés du Front populaire, en 1936 | ☐ | ☐ | ☑ |
-| d) Les fusillades de masse des Juifs à l'Est, dès 1941 | ☐ | ☑ | ☐ |
-| e) Le siège de Leningrad : des centaines de milliers de civils meurent de faim | ☑ | ☐ | ☐ |
-| f) L'armistice du 11 novembre 1918 | ☐ | ☐ | ☑ |
+| a) Les bombardements de Dresde, en février 1945 | [choix ex2-a] ○ | ○ | ○ |
+| b) Le centre de mise à mort d'Auschwitz-Birkenau | [choix ex2-b] ○ | ○ | ○ |
+| c) Les congés payés du Front populaire, en 1936 | [choix ex2-c] ○ | ○ | ○ |
+| d) Les fusillades de masse des Juifs à l'Est, dès 1941 | [choix ex2-d] ○ | ○ | ○ |
+| e) Le siège de Leningrad : des centaines de milliers de civils meurent de faim | [choix ex2-e] ○ | ○ | ○ |
+| f) L'armistice du 11 novembre 1918 | [choix ex2-f] ○ | ○ | ○ |
 
 ## Exercice 3 : L'introduction et la conclusion ⭐
 
@@ -36,10 +36,10 @@ Coche la place de chaque idée. *Exemple :* les bombes atomiques sur Hiroshima, 
 
 | Phrase | Introduction | Développement | Conclusion |
 |---|---|---|---|
-| a) De 1947 à 1991, les États-Unis et l'URSS s'opposent sans jamais se faire directement la guerre. | ☑ | ☐ | ☐ |
-| b) Nous verrons la naissance de ce conflit, puis ses crises, enfin sa fin. | ☑ | ☐ | ☐ |
-| c) En 1961, le mur de Berlin est construit pour empêcher les habitants de l'Est de fuir à l'Ouest. | ☐ | ☑ | ☐ |
-| d) En 1991, l'URSS disparaît : les États-Unis restent la seule superpuissance. | ☐ | ☐ | ☑ |
-| e) Comment cette guerre froide s'est-elle déroulée ? | ☑ | ☐ | ☐ |
+| a) De 1947 à 1991, les États-Unis et l'URSS s'opposent sans jamais se faire directement la guerre. | [choix ex3-a] ○ | ○ | ○ |
+| b) Nous verrons la naissance de ce conflit, puis ses crises, enfin sa fin. | [choix ex3-b] ○ | ○ | ○ |
+| c) En 1961, le mur de Berlin est construit pour empêcher les habitants de l'Est de fuir à l'Ouest. | [choix ex3-c] ○ | ○ | ○ |
+| d) En 1991, l'URSS disparaît : les États-Unis restent la seule superpuissance. | [choix ex3-d] ○ | ○ | ○ |
+| e) Comment cette guerre froide s'est-elle déroulée ? | [choix ex3-e] ○ | ○ | ○ |
 
-2\. Écris les lettres des trois phrases de l'introduction dans l'ordre où tu les rédiges (contexte, question, plan), séparées par des virgules. [...=a, e, b]
+2\. Écris les lettres des trois phrases de l'introduction dans l'ordre où tu les rédiges (contexte, question, plan), séparées par des virgules. [liste ex3-f moyen]

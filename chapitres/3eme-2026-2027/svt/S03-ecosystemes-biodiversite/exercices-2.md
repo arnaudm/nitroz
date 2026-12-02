@@ -7,11 +7,11 @@ duree: 20 min
 
 Pour chaque phrase, coche le niveau de biodiversité dont il s'agit. *Exemple :* « Ce lac abrite douze sortes de poissons » : espèces.
 
-| | Écosystèmes | Espèces | Individus (génétique) |
+| Phrase | Écosystèmes | Espèces | Individus (génétique) |
 |---|---|---|---|
-| a) La commune a une forêt, des prairies et une mare. | ☑ | ☐ | ☐ |
-| b) Trente espèces d'oiseaux vivent dans ce jardin. | ☐ | ☑ | ☐ |
-| c) Les escargots de cette espèce ont des coquilles de couleurs différentes. | ☐ | ☐ | ☑ |
+| a) La commune a une forêt, des prairies et une mare. | [choix ex1-a] ○ | ○ | ○ |
+| b) Trente espèces d'oiseaux vivent dans ce jardin. | [choix ex1-b] ○ | ○ | ○ |
+| c) Les escargots de cette espèce ont des coquilles de couleurs différentes. | [choix ex1-c] ○ | ○ | ○ |
 
 ## Exercice 2 : Les abeilles et les pesticides — comme au brevet ⭐
 
@@ -29,12 +29,12 @@ Trois lots de 100 abeilles ont reçu du sirop : sans pesticide (lot témoin), av
 
 1\. a) Définis le mot « population ». b) À quoi sert le lot témoin ?
 
-[lignes 2]
+[rédaction ex2-a 2 lignes]
 
 2\. Compare les résultats des trois lots. Que peux-tu en déduire ?
 
-[lignes 2]
+[rédaction ex2-b 2 lignes]
 
 3\. Explique les conséquences possibles de ce pesticide sur la reproduction des plantes à fleurs et sur la biodiversité. Propose une solution.
 
-[lignes 3]
+[rédaction ex2-c 3 lignes]

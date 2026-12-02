@@ -21,7 +21,7 @@ describe('la consigne de correction par l’IA', function () {
     assert.match(system.content, /élève de 3ème/);
     assert.strictEqual(user.role, 'user');
     assert.match(user.content, /Énoncé :\n## Exercice 3/);
-    assert.match(user.content, /Corrigé :\nAttendu : \*\*1914\*\*/);
+    assert.match(user.content, /Corrigé de cette question :\nAttendu : \*\*1914\*\*/);
     assert.match(user.content, /Question \(rédaction\) : Corrige ici les phrases fausses/);
     assert.match(user.content, /Réponse de l'élève :\nla guerre a commencé en 1914$/);
   });

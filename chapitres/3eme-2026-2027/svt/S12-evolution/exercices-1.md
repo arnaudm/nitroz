@@ -9,24 +9,24 @@ duree: 15 min
 
 | Définition | Le mot |
 |---|---|
-| a) Une modification rare et au hasard de l'ADN. | [...=mutation] |
-| b) L'espèce dont descendent deux espèces qui partagent des caractères. | [...=ancêtre commun] |
-| c) Le tri par le milieu : les mieux adaptés se reproduisent davantage. | [...=sélection naturelle] |
-| d) Un reste ou une trace d'être vivant conservé dans une roche. | [...=fossile] |
+| a) Une modification rare et au hasard de l'ADN. | [texte ex1-a] |
+| b) L'espèce dont descendent deux espèces qui partagent des caractères. | [texte ex1-b] |
+| c) Le tri par le milieu : les mieux adaptés se reproduisent davantage. | [texte ex1-c] |
+| d) Un reste ou une trace d'être vivant conservé dans une roche. | [texte ex1-d] |
 
 ## Exercice 2 : Vrai ou faux ?
 
 Coche vrai ou faux. *Exemple :* « Une espèce peut disparaître. » → **vrai**.
 
-| | Vrai | Faux |
+| Phrase | Vrai | Faux |
 |---|---|---|
-| a) L'humain descend du chimpanzé. | ☐ | ☑ |
-| b) Les mutations se produisent au hasard. | ☑ | ☐ |
-| c) La girafe a allongé son cou pour atteindre les feuilles hautes. | ☐ | ☑ |
+| a) L'humain descend du chimpanzé. | [choix ex2-a] ○ | ○ |
+| b) Les mutations se produisent au hasard. | [choix ex2-b] ○ | ○ |
+| c) La girafe a allongé son cou pour atteindre les feuilles hautes. | [choix ex2-c] ○ | ○ |
 
 Corrige la phrase c) : explique comment les girafes ont pu avoir un long cou.
 
-[lignes 2]
+[rédaction ex2-d 2 lignes]
 
 ## Exercice 3 : La phalène du bouleau ⭐
 
@@ -38,8 +38,8 @@ La phalène du bouleau, un papillon de nuit, existe en forme claire ou sombre (a
 
 <p class="legende">Document : près des villes industrielles anglaises (valeurs simplifiées, d'après des relevés réels). Vers 1850, la fumée des usines noircit les troncs ; dès 1956, une loi réduit la pollution, les troncs redeviennent clairs.</p>
 
-1\. Relève la part de phalènes sombres. En 1850 : [...=1] % ; en 1900 : [...=98] %.
+1\. Relève la part de phalènes sombres. En 1850 : [nombre ex3-a court] % ; en 1900 : [nombre ex3-b court] %.
 
 2\. Explique ces variations, de 1850 à 1900 puis de 1960 à 2000, à l'aide de la sélection naturelle.
 
-[lignes 4]
+[rédaction ex3-c 4 lignes]

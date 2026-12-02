@@ -15,15 +15,15 @@ duree: 20 min
 >
 > *Simone Veil, ministre de la Santé, discours à l'Assemblée nationale, 26 novembre 1974.*
 
-1\. En quelle année la contraception est-elle autorisée ? [...=1967]
+1\. En quelle année la contraception est-elle autorisée ? [nombre ex1-a moyen]
 
-2\. Où les contraceptifs sont-ils vendus ? Écris les deux mots du texte : [...=en pharmacie]
+2\. Où les contraceptifs sont-ils vendus ? Écris les deux mots du texte : [texte ex1-b moyen]
 
-3\. Pour Simone Veil, l'avortement doit rester : ☑ l'exception ☐ un moyen de contraception ☐ interdit
+3\. Pour Simone Veil, l'avortement doit rester : [choix ex1-c] ○ l'exception ○ un moyen de contraception ○ interdit
 
 4\. Explique comment les lois de 1967 et de 1975 changent la vie des femmes.
 
-[lignes 2]
+[rédaction ex1-d 2 lignes]
 
 ## Exercice 2 : Développement construit — comme au brevet ⭐
 
@@ -34,4 +34,4 @@ Rédige 6 à 8 lignes : **travail et famille** ; **contraception et IVG** ; **é
 **Début :** *Dans les années 1950, les femmes votent depuis peu, mais…*\
 **Fin :** *Ainsi, en une vingtaine d'années…*
 
-[lignes 8]
+[rédaction ex2-a 8 lignes]

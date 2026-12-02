@@ -15,34 +15,34 @@ duree: 20 min
 
 ## Exercice 1 : Le vocabulaire de la guerre
 
-Écris seulement la lettre de la définition. *Exemple :* capote → le long manteau du soldat.
+Écris seulement la lettre de la définition. *Exemple :* capote → [exemple=E]
 
-**A.** un soldat français de 1914-1918 · **B.** un long fossé où vivent les soldats · **C.** une bombe tirée par un canon · **D.** la propagande qui cache la vérité
+**A.** un long fossé où vivent les soldats · **B.** la propagande qui cache la vérité · **C.** un soldat français de 1914-1918 · **D.** une bombe tirée par un canon · **E.** le long manteau du soldat
 
-a) poilu : [...=A] $\qquad$ b) tranchée : [...=B] $\qquad$ c) obus : [...=C]
+a) poilu : [texte ex1-e court] $\qquad$ b) tranchée : [texte ex1-f court] $\qquad$ c) obus : [texte ex1-g court]
 
-d) bourrage de crâne : [...=D]
+d) bourrage de crâne : [texte ex1-h court]
 
 ## Exercice 2 : Comprendre la lettre
 
 *Exemple :* En quelle année Henri écrit-il ? → 1916
 
-1\. Recopie le prénom de celle à qui Henri écrit : [...=Louise]
+1\. Recopie le prénom de celle à qui Henri écrit : [texte ex2-a moyen]
 
-2\. Recopie la comparaison du texte, de « nos capotes » à « plomb » : [...=nos capotes pèsent comme du plomb]
+2\. Recopie la comparaison du texte, de « nos capotes » à « plomb » : [texte ex2-b long]
 
-3\. Recopie le prénom du soldat qui est mort : [...=Marcel]
+3\. Recopie le prénom du soldat qui est mort : [texte ex2-c moyen]
 
 ## Exercice 3 : Comme au brevet ⭐
 
-1\. « les obus ont hurlé » : ☐ une comparaison ☑ une personnification ☐ une anaphore
+1\. « les obus ont hurlé » : [choix ex3-a] ○ une comparaison ○ une personnification ○ une anaphore
 
-2\. « Joyeux ! » : Henri ☐ est d'accord avec les journaux ☑ se moque des journaux
+2\. « Joyeux ! » : Henri [choix ex3-b] ○ est d'accord avec les journaux ○ se moque des journaux
 
 3\. Pourquoi Henri cache-t-il la vérité à sa mère, mais la dit-il à sa sœur ?
 
-[lignes 2]
+[rédaction ex3-c 2 lignes]
 
 4\. Selon toi, pourquoi est-il important de lire aujourd'hui des témoignages de guerre ?
 
-[lignes 2]
+[rédaction ex3-d 2 lignes]

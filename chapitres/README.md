@@ -2,6 +2,11 @@
 
 Les consignes de rédaction des fiches : à suivre pour tout nouveau chapitre et à relire avant de modifier une fiche existante. Elles valent pour le site (où tout se fait à l'écran) et pour les PDF imprimables.
 
+**Ce fichier dit comment bien écrire. La syntaxe exacte et la façon dont chaque réponse est vérifiée sont dans deux specs**, qui font foi :
+
+- [le format des exercices](../docs/03-specs/format-exercices.md) : ce que l'élève voit et saisit, les marques des questions, leur identifiant, la taille d'un champ, `formule`, les choix, les tableaux, le libellé, l'exemple, l'indice ;
+- [le format du corrigé](../docs/03-specs/format-corrige.md) : le bloc `::: correction` de chaque exercice, les formes acceptées et les options, les critères des zones, ce qui s'affiche, le test des fiches.
+
 ## Ce qu'est un chapitre
 
 Un chapitre est l'unité de travail : un code (`M05`), un cours, deux feuilles d'exercices, un corrigé, et trois étoiles à gagner.
@@ -13,7 +18,7 @@ Un chapitre est l'unité de travail : un code (`M05`), un cours, deux feuilles d
 | Feuille 2 | `exercices-2.md` | deux jours après, **sans regarder le cours** (2e étoile) |
 | Corrigé | `corrige.md` | montré à l'élève après la réussite d'une feuille (80 %) ou après son 3e essai, et consultable par le parent |
 
-**Les mots** : la *fiche de cours*, la *feuille* (d'exercices), l'*exercice* (une partie numérotée d'une feuille), la *question* (un champ à remplir), le *corrigé*. On dit « M01, feuille 2, exercice 3 », jamais « exercices 2 ».
+**Les mots** : la *fiche de cours*, la *feuille* (d'exercices), l'*exercice* (une partie numérotée d'une feuille), la *question* (ce que l'élève saisit : un champ, un groupe de choix, une zone), le *corrigé*. On dit « M01, feuille 2, exercice 3 », jamais « exercices 2 ».
 
 **Les références** : une seule écriture, la même dans le pied de page des PDF, sur le site et en base. Minuscules, tirets, sans accent.
 
@@ -25,13 +30,19 @@ Un chapitre est l'unité de travail : un code (`M05`), un cours, deux feuilles d
 | une question | `M01-f1-ex3-c` |
 | le corrigé d'une feuille | `M01-f1-corrige`, `M01-f2-corrige` |
 
-La lettre d'une question est le **rang de son champ** dans l'exercice, pas la lettre imprimée : une question à deux champs en prend deux (`a)` → `-a` et `-b`). Ajouter un champ au milieu d'un exercice décale donc les suivants : après le déploiement, on ajoute à la fin.
+**L'identifiant d'une question** (`ex3-c`) est écrit dans sa marque, dans la fiche, et repris par le corrigé. C'est un nom, pas une position : les réponses des élèves y sont rattachées ([le détail](../docs/03-specs/format-exercices.md#lidentifiant)).
+
+- **Une nouvelle feuille** : l'exercice, puis `a`, `b`, `c`… dans l'ordre des questions (`z`, puis `aa`).
+- **Une question ajoutée ensuite** prend la lettre qui suit la plus haute qui ait jamais servi dans son exercice, même imprimée au milieu : `ex1-e` entre `ex1-a` et `ex1-b`.
+- **Il ne se réutilise jamais.** Une question retirée l'emporte ; une question réécrite pour demander autre chose (une autre réponse, un autre sens, des options d'un choix dans un autre ordre) en prend un nouveau. Une faute de frappe corrigée ou une consigne reformulée sans changer la réponse le gardent.
+- On ne renumérote jamais un chapitre ni un exercice.
 
 ## Où ranger les fichiers
 
 ```
 chapitres/3eme-2026-2027/                le parcours : un programme et une année
   maths.md                               la liste des chapitres prévus en maths
+  a-reprendre.tsv                        les défauts déjà connus des fiches (voir « Le test des fiches »)
   maths/M05-calcul-litteral/             un dossier par chapitre : <CODE>-<nom-court>
     cours.md  exercices-1.md  exercices-2.md  corrige.md
     figures/                             SVG et images du chapitre
@@ -48,7 +59,7 @@ chapitres/3eme-2026-2027/                le parcours : un programme et une anné
 
 On écrit pour un élève de 3ème qui a du mal à se concentrer, parfois avec un TDAH. Chaque mot doit l'aider à commencer et à continuer.
 
-- **On tutoie.** Phrases courtes, verbes simples, une idée par phrase.
+- **On tutoie.** Phrases courtes, verbes simples, une idée par phrase. Ce qui s'adresse au parent le vouvoie.
 - **On décrit, on ne juge pas.** « À revoir », jamais « faux » ou « erreur ». « La feuille reviendra », jamais « tu dois refaire ».
 - **Pas de pression.** Pas de « vite », pas de « attention ! », pas de compte à rebours. La durée d'une feuille est indicative (« environ 15 min »).
 - **Du concret.** Un exemple tiré de la vie de tous les jours (argent, pizza, ascenseur, température) vaut mieux qu'une définition abstraite.
@@ -76,6 +87,7 @@ Elle tient sur **une page A4** : `pnpm pdf` affiche ⚠️ si elle déborde.
 - **Un encadré « Piège »** avec les deux ou trois erreurs que font vraiment les élèves.
 - **Un encadré « À retenir » pour finir, de 3 à 5 points.** Il sert de rappel avant la feuille quand l'élève refait le chapitre : il doit se suffire à lui-même.
 - Peu de texte en dehors des encadrés : une phrase d'introduction au plus par partie.
+- **L'en-tête** : `titre:` seulement. C'est lui qui donne le titre du chapitre, aussi au corrigé.
 
 ### Les explications « Explique-moi comme si j'avais 5 ans »
 
@@ -97,217 +109,264 @@ D'abord les boîtes, ensuite les ×, à la fin les +.
 
 - **« Dit autrement »** : le premier niveau, avec des mots simples et un exemple de tous les jours (argent, recette, trajet).
 - **« Encore plus simple »** : après `[plus simple]`, facultatif. Une ou deux phrases à retenir.
-- Pas d'explication sur l'encadré « À retenir » : il résume déjà la fiche.
+- Pas d'explication sur l'encadré « À retenir » : il résume déjà la fiche. Jamais de `::: explication` dans une feuille d'exercices.
 - Le bloc suit directement son encadré, dans la même colonne s'il y en a.
 
 ## Les feuilles d'exercices
 
-Une feuille est un **formulaire à l'écran** : chaque champ à remplir est une question, corrigée automatiquement. Elle tient aussi sur **une page A4** pour l'impression.
+Une feuille est un **formulaire à l'écran** : chaque question est corrigée automatiquement, par une règle ou par l'IA. Elle tient aussi sur **une page A4** pour l'impression. **Elle ne contient aucune réponse** : ni réponse attendue, ni bonne option, ni règle. Tout cela est dans le corrigé, sous l'identifiant de la question.
 
-- **Durée** : environ 15 min pour la feuille 1, 20 min pour la feuille 2 (dans l'en-tête, `duree`).
-- **2 à 4 exercices**, titrés `## Exercice 1 : …`. Ces titres sont repris sur le site comme étapes de la séance (« Exercice 1 · Échauffement : les priorités ») : court, parlant, souvent un verbe à l'infinitif (« Trouver le sujet », « Calculer l'hypoténuse »).
+### Ce qu'on y écrit
+
+- **L'en-tête** : `titre` (le même que la fiche de cours), `duree` (environ 15 min pour la feuille 1, 20 min pour la feuille 2), et `calculatrice: oui` ou `non` quand la feuille a des calculs. Rien d'autre. Une calculatrice permise pour un seul exercice se dit dans sa consigne.
+- **En tête de feuille, seulement ce qui vaut pour toute la feuille** : des données utiles. Une consigne sur la forme des réponses (« écris les étapes ») va sur l'exercice concerné.
+- **2 à 4 exercices**, titrés `## Exercice 1 : …`, numérotés dans l'ordre. Ces titres sont repris sur le site comme étapes de la séance (« Exercice 1 · Échauffement : les priorités ») : court, parlant, souvent un verbe à l'infinitif (« Trouver le sujet », « Calculer l'hypoténuse »).
 - **Du plus simple au plus difficile.** Le premier exercice est un échauffement : l'élève doit réussir vite. Le dernier, marqué ⭐ dans son titre, est dans le style du brevet.
 - **La feuille 1** applique directement le cours. **La feuille 2** vérifie, deux jours plus tard, ce qui est resté : pas de question qui demande de relire le cours, et des énoncés différents de la feuille 1.
+- **Dans un exercice, dans cet ordre** : la consigne, l'exemple, l'indice s'il y en a un, les questions.
 - **Une consigne courte par exercice, avec un verbe d'action** : calcule, écris, complète, coche, choisis, explique, justifie. Elle dit ce qu'on écrit dans le champ : « Écris seulement le résultat », « Écris les étapes, une par ligne ».
-- **Un exemple résolu en tête de chaque exercice**, juste après la consigne : l'élève voit exactement ce qu'on attend dans le champ. L'exemple n'est pas une des questions. Seul l'exercice ⭐ n'en a pas : il reste au format du brevet.
-- **L'exemple a la forme exacte de la réponse attendue** : ce que l'élève écrirait dans le champ, ni plus ni moins. Une lettre si le champ attend une lettre, une fraction irréductible si le champ attend une fraction irréductible, le groupe entier si le champ attend un groupe recopié. Exemples :
-  - histoire (relier une date à un événement par sa lettre) : `*Exemple :* août 1914 → **E**`, la lettre E étant dans la liste des événements, plutôt que « août 1914 → début de la guerre (pas dans la liste) » ;
-  - maths : `*Exemple :* $\dfrac{10}{14} = \dfrac{5}{7}$` quand les champs attendent `[...=2/3]` ;
-  - français (recopier le sujet) : `*Exemple :* Le chien du voisin **aboie**. → Le chien du voisin`, le groupe entier comme dans les champs.
-- **En tête de feuille, seulement ce qui vaut pour toute la feuille** : calculatrice autorisée ou non, données utiles. Une consigne sur la forme des réponses (« écris les étapes ») va sur l'exercice concerné : un champ simple n'attend que le résultat, seule une zone de calcul reçoit des étapes.
 - **Des consignes faisables à l'écran comme sur papier.** Pas de « entoure », « souligne », « relie », « colorie » ou « dessine » : ces gestes n'existent pas dans un formulaire. On écrit plutôt « écris le mot », « coche la bonne réponse », « recopie le verbe ».
-- **Pas de case dessinée à remplir** (`\boxed{}`, `▢` dans une formule) : on ne peut rien y écrire à l'écran. Chaque trou est un vrai champ, au besoin une expression : `$DF =$ [...=$\sqrt{100}$] $=$ [...=10] cm`.
-- **Les QCM sont bienvenus** (`☐`/`☑`), même là où le brevet n'en pose pas : rapides à faire et corrigés sans ambiguïté.
-- **Un champ par réponse attendue.** Chaque question est repérée par une lettre (`a)`, `b)`…) ou un numéro (`1.`, `2.`), dans l'ordre. Une question qui attend deux réponses a deux champs.
-- **Une zone de calcul est suivie d'un champ de résultat** qui porte la réponse attendue : `$A =$ [...=-11]`, `Donc $BC =$ [...=7,5] cm`. Les étapes de la zone sont corrigées par une règle ou par l'IA (voir « Les zones de calcul et de rédaction ») ; le résultat, lui, est noté tout de suite. Une conclusion oui/non se coche : `☐ oui ☑ non`.
-- **Chaque question est corrigée automatiquement**, par une règle ou par l'IA. Un champ court porte sa réponse exacte (`[...=17]`, `☑`). Une réponse qui ne peut pas s'écrire sous une forme exacte (une phrase, un exemple au choix de l'élève, une justification) va dans une zone de rédaction `[lignes N]`, corrigée par l'IA à partir de la réponse modèle du corrigé. Jamais de `[...]` sans réponse.
-- **Choisir, puis justifier.** Quand une question demande un choix et sa justification, le choix va dans une case ou un champ, corrigé par une règle, et seule la justification va en `[lignes N]`, corrigée par l'IA. De même, plusieurs informations exactes demandées ensemble (nature, lieu, date d'un document) prennent chacune leur champ. Exemples :
-  - physique-chimie : `Le fusible fond-il ? ☐ oui ☑ non. Justifie en comparant deux valeurs.` puis `[lignes 2]` ;
-  - SVT : `Cette personne est : ☑ une fille ☐ un garçon. Justifie ta réponse à l'aide du document.` puis `[lignes 2]` ;
-  - histoire, plutôt que « Cette photo montre-t-elle la guerre de position ou la guerre totale ? Justifie. » en `[lignes 2]` : `Cette photo montre : ☑ la guerre de position ☐ la guerre totale`, puis `Justifie avec un élément de la photo :` et `[lignes 2]` ;
-  - histoire, plutôt que « Nature du document ? Où et quand a-t-il été pris ? » en `[lignes 2]` : trois lignes de liste, `- Nature : [...=photographie|photo]`, `- Lieu : [...=Somme|bataille de la Somme]`, `- Date (mois et année) : [...=juillet 1916]`, la consigne disant la forme attendue. Un champ par ligne : chacun a ainsi son propre libellé.
-- **Une consigne qui ne laisse qu'une réponse juste.** Elle dit la forme attendue : « donne la fraction irréductible », « arrondis au dixième », « arrondis au mètre, par excès », « en cm ». On ne compte juste que la réponse exacte : `|` sert à des écritures équivalentes d'une même réponse (une autre orthographe admise, `0,5|1/2` quand la consigne ne fixe pas l'écriture), jamais à tolérer une erreur comme un arrondi fait trop tôt.
+- **Pas de case dessinée à remplir** (`\boxed{}`, `▢` dans une formule) : on ne peut rien y écrire à l'écran. Chaque trou est une vraie question, au besoin une expression : `$DF =$ [expression ex2-a moyen] $=$ [nombre ex2-b court] cm`.
+- **Les QCM sont bienvenus**, même là où le brevet n'en pose pas : rapides à faire et corrigés sans ambiguïté.
+- **Pas de `<` ni de `>` hors d'une formule** : une comparaison s'écrit `$19 < 20$`.
 
-### Les champs
+### Une question, une réponse juste
 
-| Marque | Ce qu'elle devient | Pour |
-|---|---|---|
-| `[...]` | un champ texte | un nombre, un mot, une courte réponse ; la réponse attendue s'écrit dedans : `[...=17]` |
-| `[...=$…$]` | un champ mathématique, avec un clavier de maths à l'écran | une expression : puissance, racine, calcul littéral (voir « Les expressions ») |
-| `[cadre N]` | une zone de calcul de N lignes : une zone de texte où l'élève tape une étape par ligne, au clavier ordinaire (`*` ou `x` pour ×, `/` ou `:` pour ÷) ; le clavier de maths ne s'ouvre pas dans une zone de calcul, seulement dans un champ `[...=$…$]` | un calcul en plusieurs étapes |
-| `[lignes N]` | une zone de rédaction de N lignes | une phrase ou un paragraphe |
-| `☐` (ou `□`) | une case à cocher | un choix ; la bonne s'écrit `☑` ; les cases d'un même groupe vont ensemble (voir « Les cases à cocher ») |
-| une cellule de tableau vide | un champ | un tableau à compléter |
+- **Une question par réponse attendue.** Chaque question est repérée à l'impression par une lettre (`a)`, `b)`…) ou un numéro (`1\.`, `2\.`), dans l'ordre. Une question qui attend deux réponses a deux champs.
+- **Une consigne qui ne laisse qu'une réponse juste.** Elle dit la forme attendue : « donne la fraction irréductible », « arrondis au dixième », « arrondis au mètre, par excès », « en cm », « dans l'ordre croissant », « recopie le groupe entier ». Le corrigé ne liste ensuite que des écritures d'une même réponse.
+- **Un format par question**, celui de ce que l'élève saisit (le tableau ci-dessous). Une réponse qui s'écrirait tantôt en nombre, tantôt en mots (`3` ou `roue 3`) se règle par la consigne (« Roue (son numéro) : ») ou par deux questions.
+- **Ce qui ne s'écrit pas sous une forme exacte** (une phrase, un exemple au choix de l'élève, une justification) va dans une zone de rédaction, corrigée par l'IA à partir des critères du corrigé.
+- **Choisir, puis justifier.** Le choix va dans un `[choix]`, corrigé par une règle, et seule la justification va dans une `[rédaction]`. Plusieurs informations exactes demandées ensemble (nature, lieu, date d'un document) prennent chacune leur champ, une par ligne, la consigne disant la forme attendue. Exemples :
+  - physique-chimie : `Le fusible fond-il ? [choix ex1-c] ○ oui ○ non`, puis, dans un autre paragraphe, `Justifie en comparant deux valeurs.` et `[rédaction ex1-d 2 lignes]` ;
+  - histoire, plutôt que « Cette photo montre-t-elle la guerre de position ou la guerre totale ? Justifie. » dans une seule zone : `Cette photo montre : [choix ex3-c] ○ la guerre de position ○ la guerre totale`, puis `Justifie avec un élément de la photo :` et `[rédaction ex3-d 2 lignes]` ;
+  - histoire, plutôt que « Nature du document ? Où et quand a-t-il été pris ? » : `- Nature : [texte ex2-a moyen]`, `- Lieu : [texte ex2-b moyen]`, `- Date (mois et année) : [texte ex2-c moyen]`.
 
-### Les cases à cocher
+### Choisir le format d'une question
 
-Les cases forment **un groupe** quand elles sont dans le même bloc : la même **ligne de tableau**, le même **élément de liste** ou le même **paragraphe**. Un groupe est une question ; il a au moins une `☑`. Le libellé du groupe est la première cellule de sa ligne de tableau, sinon le texte de son paragraphe ou de son élément de liste.
+Chaque question est une marque qui déclare son format et son identifiant ; le site ne devine rien. Le format est **ce que l'élève saisit**, pas ce que le corrigé attend ([la liste complète](../docs/03-specs/format-exercices.md#choisir-le-format)).
 
-- **Sur une ligne** : `d) Même $R$ : si $I$ double, $U$ double. ☑ vrai ☐ faux` (physique-chimie), `e) Je l'aide pour qu'il ☐ réussit ☑ réussisse.` (français).
-- **Dans un tableau**, une ligne par question : `| a) Elle regarde **la mer**. | ☑ | ☐ |` (français, COD ou COI), `| a) Lyon | ☐ | ☐ | ☐ | ☑ |` (géographie, quel fleuve).
-- **En colonne**, une option par ligne : chaque ligne, sauf la dernière, finit par `\` (un retour à la ligne dans le même paragraphe). Sans `\`, ce sont des paragraphes séparés ; écrites en liste (`- ☐ …`), ce sont des éléments séparés : dans les deux cas, chaque option devient un groupe à elle seule.
+| Marque | Pour |
+|---|---|
+| `[nombre ex1-a court]` | un nombre : `17`, `4,5`, `−3`. Même si une fraction est aussi acceptée : le corrigé l'ajoute en variante |
+| `[fraction ex1-b court]` | une fraction demandée comme telle (« donne la fraction irréductible ») |
+| `[expression ex1-c moyen]` | une puissance, une racine, une expression avec une lettre, une équation, un nombre écrit avec une puissance de dix : un clavier de maths s'ouvre. Un nombre seul garde `[nombre]`, plus simple à remplir |
+| `[texte ex1-d moyen]` | un mot, un nom, une date, une lettre, une formule chimique (avec `formule`), un groupe de mots à recopier |
+| `[liste ex1-e long]` | plusieurs éléments dans un champ (les diviseurs de 18, deux pays, des nombres à ranger), jamais un `[texte]` : une liste se compare élément par élément |
+| `[choix ex1-f] ○ … ○ …` | une seule bonne réponse parmi des propositions : vrai/faux, oui/non |
+| `[choix-multiple ex1-g] ☐ … ☐ …` | plusieurs bonnes réponses ; la consigne dit qu'il y en a plusieurs (« Coche **les deux**… », « toutes les bonnes réponses ») |
+| `[calcul ex1-h 2 lignes]` | les étapes d'un calcul ; toujours suivie d'un champ pour le résultat |
+| `[rédaction ex1-i 3 lignes]` | une phrase, une justification, un paragraphe ; « 1 ligne » au singulier |
+
+Ce qui ne se saisit pas n'est pas une question : une cellule de tableau qui reste vide, un texte à lire, une figure.
+
+### La taille d'un champ
+
+Un champ (`nombre`, `fraction`, `expression`, `texte`, `liste`) déclare sa taille dans sa marque, juste après l'identifiant : `court`, `moyen` ou `long`. Le site ne la tire jamais du corrigé ([le détail : largeurs à l'écran, sur un téléphone, dans le PDF](../docs/03-specs/format-exercices.md#la-taille-dun-champ)).
+
+- **Obligatoire hors tableau, interdite dans une cellule** : dans un tableau, le champ prend la largeur de sa colonne (`| a) 1915 | [texte ex1-a] |`). Un choix n'a pas de taille, une zone a son nombre de lignes. Le test refuse un champ sans taille hors tableau, ou avec une taille dans une cellule.
+- **La choisir** d'après la place que prend une réponse juste écrite simplement, sans viser sa longueur exacte : `court` pour un nombre, une lettre, une fraction (`17`, `B`, `5/6`) ; `moyen` pour un mot, un nombre plus long, une date, une expression (`acier`, `12 000`, `1914`, `4x−3`) ; `long` pour plusieurs mots ou une liste (`la guerre de position`, `France ; Allemagne`). Le champ grandit ensuite avec ce que l'élève tape.
+- **Dans un texte à trous, les champs d'une même phrase prennent la même taille**, celle qui convient à la plus longue réponse : une largeur qui change d'un trou à l'autre soufflerait la réponse (un champ court pour « a », un plus long pour « avait »).
+
+### Les exposants et les indices : `formule`
+
+Le clavier de l'élève n'écrit ni CO₂, ni Fe³⁺, ni 10⁶. **`formule`, à la fin de la marque, ajoute sous le champ ou la zone une barre qui écrit de vrais exposants et indices** ([le détail](../docs/03-specs/format-exercices.md#les-exposants-et-les-indices--formule)).
+
+```markdown
+b) Le gaz que les muscles rejettent (sa formule chimique) : [texte ex1-b court formule]
+
+3\. Écris l'équation de la combustion du carbone.
+
+[rédaction ex3-c 2 lignes formule]
+```
+
+- **Quand l'écrire** : dès qu'une réponse juste s'écrit avec un exposant ou un indice. Une formule chimique (CO₂, H₂O), un ion (Fe³⁺, Na⁺, OH⁻), une équation de réaction, une puissance dans une phrase ou dans une zone. Une forme du corrigé qui contient un exposant ou un indice l'exige : le test refuse le champ sans `formule`. Pour une zone, le test ne le voit pas : c'est à la relecture de l'ajouter.
+- **Sur quels formats** : `texte`, `liste`, `calcul` et `rédaction`, seulement. Jamais sur `nombre` ni `fraction` (comparés en valeur), ni sur `expression` (qui a son clavier de maths), ni sur un choix.
+- **Un nombre écrit avec une puissance de dix** (« 2,5 × 10⁶ km ») **est une `[expression]`**, dont le clavier de maths a xⁿ, pas un `[texte … formule]`.
+- **Une unité n'en a pas besoin** (m², cm³) : elle est imprimée après le champ, et `{unité}` accepte `m2` pour `m²`.
+- **La place** : après la taille ou le nombre de lignes (`[texte ex1-b court formule]`, `[rédaction ex3-c 2 lignes formule]`) ; dans une cellule, après l'identifiant (`[texte ex1-a formule]`).
+
+### Les choix
+
+- **La marque se place juste avant la première option** ; les options sont les `○` (ou les `☐`) qui la suivent dans le même bloc : la même ligne de tableau, le même élément de liste, le même paragraphe. Deux choix dans un paragraphe ont chacun leur marque.
+- **Le nom d'une option** est ce que le corrigé écrit pour la désigner : dans un tableau, l'en-tête de sa colonne ; ailleurs, le texte qui suit le rond. **Le texte qui suit la dernière option fait donc partie de son nom** : une phrase après un choix (« Justifie… ») va dans un autre paragraphe, ou après un `\`. Deux options d'un groupe n'ont jamais le même nom.
+- **En colonne**, une option par ligne : la marque et chaque ligne, sauf la dernière, finissent par `\` (un retour à la ligne dans le même paragraphe).
 
   ```markdown
-  1. Le meilleur montage pour tester l'eau :\
-  ☐ 10 plants sans engrais, arrosés une fois par semaine\
-  ☑ 10 plants sans engrais, arrosés chaque jour\
-  ☐ 10 plants avec engrais, arrosés chaque jour, à l'ombre
+  1\. Le meilleur montage pour tester l'eau : [choix ex2-a]\
+  ○ 10 plants sans engrais, arrosés une fois par semaine\
+  ○ 10 plants sans engrais, arrosés chaque jour\
+  ○ 10 plants avec engrais, arrosés chaque jour, à l'ombre
   ```
 
-  (SVT ; de même en EMC : « La bonne réaction : » suivi de trois options.)
-- **Deux questions, deux blocs** : deux QCM dans le même paragraphe n'en font qu'un. On les sépare par une ligne vide, ou on les met dans deux éléments de liste ou deux lignes de tableau.
-- **Plusieurs bonnes réponses** : la consigne le dit (« Coche les deux facteurs qui changent », « Coche toutes les contraintes du sujet »). L'élève voit les mêmes cases dans tous les cas : sans la consigne, il ne peut pas savoir qu'il en faut plusieurs.
-- Un champ et des cases peuvent partager un paragraphe : `Résistance abîmée, de $0{,}6$ $\Omega$ : $I =$ [...=20] A. Le fusible fond-il ? ☑ oui ☐ non` fait deux questions, le champ puis le groupe.
+- **Dans un tableau**, une ligne par question, la marque dans la cellule de la première option : `| a) Elle regarde **la mer**. | [choix ex2-a] ○ | ○ |`.
+- **Changer l'ordre des options**, c'est écrire une autre question, avec un nouvel identifiant : une réponse se garde par le rang des options cochées.
 
 ### Les tableaux
 
-- **Pas de première cellule d'en-tête vide** : chaque colonne est nommée. Le libellé d'une cellule à compléter se fait de sa ligne et de son en-tête de colonne (« maison · Classe »), et un lecteur d'écran lit l'en-tête. `| Phrase | Vrai | Faux |` (histoire), `| Situation | Autorisé | Interdit |` (EMC), `| Groupe en gras | COD | COI |` (français), plutôt que `| | Vrai | Faux |`.
+- **Chaque colonne est nommée**, la première comprise : `| Phrase | Vrai | Faux |` (histoire), `| Situation | Autorisé | Interdit |` (EMC), `| Groupe en gras | COD | COI |` (français), jamais `| | Vrai | Faux |`. L'en-tête nomme les options d'un choix, la colonne d'un champ, et un lecteur d'écran le lit.
 - **Une ligne par question** : la première cellule la nomme (`a) 1915`, `b) Bordeaux`).
-- Dans une cellule, le `|` qui sépare des formes acceptées s'écrit `\|` (voir « Les réponses attendues »).
+- **Corriger une phrase fausse sur sa ligne** : une zone d'une ligne dans la dernière colonne, `| a) La guerre commence en 1916. | [choix ex2-a] ○ | ○ | [rédaction ex2-b 1 ligne] |`, sous un en-tête `Correction`. Le corrigé dit, pour chaque ligne, si elle est corrigée ou hors note. C'est la seule zone admise dans une cellule.
 
 ### Les zones de calcul et de rédaction
 
-**Une zone suit toujours une phrase qui la nomme.** Le libellé d'une zone `[cadre N]` ou `[lignes N]` est le bloc écrit juste au-dessus d'elle : c'est ce que lisent le parent dans l'historique, le lecteur d'écran, et l'IA qui la corrige (« Question (rédaction) : … »). Une zone placée juste après un tableau prend tout le texte du tableau comme libellé ; en tête de colonne, après `[colonne]`, elle n'en a pas (« Question 3 »).
+**Une zone est seule sur sa ligne**, avec une ligne vide au-dessus et au-dessous (sauf la correction d'une ligne de tableau).
+
+**Une zone suit toujours une phrase qui la nomme.** Son libellé est le bloc écrit juste au-dessus d'elle : c'est ce que lisent le parent dans l'historique, le lecteur d'écran et l'IA qui la corrige. Jamais directement après un tableau, une figure, une image, une citation, une autre zone ou un début de colonne.
 
 | Matière | À éviter | Mieux |
 |---|---|---|
-| histoire, géographie (vrai ou faux) | un tableau vrai/faux, puis `[lignes 2]` | le tableau, puis `Corrige ici les phrases fausses :` (ou `Corrige une phrase fausse :`), puis `[lignes 2]` |
-| maths | `[colonne]`, puis `[cadre 2]` en haut de la colonne | `[colonne]`, puis `Tes étapes :`, puis `[cadre 2]` |
-| EMC | `> « Article premier. … »`, puis `[lignes 2]` | la citation, puis `1\. Que veut dire « … » ? Explique avec tes mots.`, puis `[lignes 2]` |
+| histoire, géographie (vrai ou faux) | un tableau vrai/faux, puis la zone | le tableau, puis `Corrige ici les phrases fausses :`, puis la zone ; ou la correction sur chaque ligne |
+| maths | `[colonne]`, puis la zone en haut de la colonne | `[colonne]`, puis `Tes étapes :`, puis la zone |
+| EMC | `> « Article premier. … »`, puis la zone | la citation, puis `1\. Que veut dire « … » ? Explique avec tes mots.`, puis la zone |
 
-**Une zone de rédaction est corrigée par l'IA**, à partir de l'énoncé de l'exercice et de sa partie du corrigé (voir « Le corrigé »).
+**La longueur demandée tient dans la zone** : « Rédige 6 à 8 lignes » va avec `[rédaction ex3-c 8 lignes]`. Si la page manque de place, on réduit la demande, pas la zone.
 
-**La longueur demandée et la zone se répondent** : la zone a au moins le plus grand nombre de lignes demandé. « Rédige 8 à 10 lignes » (développement construit en histoire ou en géographie) va avec `[lignes 10]`, « Rédige 6 à 8 lignes » (EMC, français) avec `[lignes 8]`. Si la page manque de place, on réduit la demande, pas la zone.
+**Une zone de calcul est suivie d'un champ de résultat**, noté à part : `$A =$ [nombre ex2-b court]`, `Donc $BC =$ [nombre ex3-c court] cm`. Une conclusion oui/non se coche : `[choix ex3-d] ○ oui ○ non`.
 
-**Une zone de calcul est corrigée par une règle quand elle porte sur une seule expression numérique nommée**, sinon par l'IA. La règle vérifie que chaque membre de chaque ligne vaut l'expression : des étapes exactes, regroupées ou sautées, sont justes ; une égalité fausse est à revoir, avec la ligne à vérifier ; l'énoncé recopié seul, le résultat seul, ou l'énoncé suivi directement du résultat sont à revoir. La règle trouve l'expression de deux façons :
+**Une zone de calcul se corrige par une règle quand son entrée du corrigé a une cible** : l'expression à calculer, recopiée d'une formule de l'énoncé de son exercice (`$A = -3 + 4 \times (-2)$`, `e) $30 - 2 \times (4 + 6) \div 5$ :`), des nombres seulement, au moins une opération. Le nom de l'expression et la place de la formule ne comptent pas ; sur une seule opération (`$0{,}8 \times 250$`), « 0,8 × 250 = 200 » est juste. Une formule avec des lettres (`$U = R \times I$`), une conversion, un problème en plusieurs questions n'ont pas de cible : l'IA suit le fil à partir des critères.
 
-1. **La ligne juste au-dessus de la zone ne contient que l'expression**, éventuellement précédée de la lettre de la question (`e)`) ou d'un nom en majuscule (`A =`), et suivie de `:`. Il peut y avoir plusieurs zones dans l'exercice, chacune sous sa ligne.
+### L'exemple
 
-   ```markdown
-   $A = -3 + 4 \times (-2)$          ← maths : la ligne, puis la zone, puis le résultat
+**Un exemple résolu ouvre chaque exercice**, juste après la consigne : l'élève voit exactement ce qu'on attend. Seul l'exercice ⭐ n'en a pas : il reste au format du brevet. L'exemple n'est pas une question : il n'a pas d'identifiant ni d'entrée dans le corrigé.
 
-   [cadre 1]
+- **D'autres valeurs que les questions**, et jamais une de leurs réponses.
+- **La forme exacte des réponses de l'exercice** : ce que l'élève écrirait dans le champ, ni plus ni moins. Une lettre si le champ attend une lettre, une fraction irréductible si le champ attend une fraction irréductible, le groupe entier si le champ attend un groupe recopié.
+  - histoire (relier une date à un événement par sa lettre) : `*Exemple :* août 1914 → [exemple=E]`, la lettre E étant dans la liste des événements, plutôt que « août 1914 → début de la guerre » ;
+  - maths : `*Exemple :* $\dfrac{10}{14} = \dfrac{5}{7}$` quand les champs attendent une fraction irréductible ;
+  - français (recopier le sujet) : `*Exemple :* Le chien du voisin **aboie**. → Le chien du voisin`, le groupe entier comme dans les champs.
+- **Deux écritures** : en prose (`*Exemple :* …`), ou pré-rempli, `[exemple=E]`, un champ grisé que l'élève ne modifie pas et que le PDF imprime rempli.
 
-   $A =$ [...=-11]
+### L'indice
 
-   e) $30 - 2 \times (4 + 6) \div 5$ :
+Un indice s'affiche sous une question à revoir, sur le résultat et à l'essai suivant ; jamais au premier essai, jamais dans le PDF ([le détail](../docs/03-specs/format-exercices.md#laide)).
 
-   [cadre 2]
+- **L'indice d'un exercice** : `::: indice`, juste après la consigne et l'exemple, en un ou deux niveaux séparés par `[plus simple]` (le premier après le 1er essai, le second après le 2e).
+- **L'indice d'une question** : `::: indice ex1-c`, juste après le bloc de cette question. Il remplace celui de l'exercice pour elle seule : une question qui bute sur autre chose que le reste de l'exercice.
+- **Une ou deux phrases, une action** (« Commence par… », « Cherche dans le texte le mot qui… »). **Jamais la réponse**, ni une partie de la réponse, ni le nom de la bonne option : le test le refuse. En feuille 2, jamais un renvoi au cours.
+- Une aide visible dès le départ (« *Aide :* », « Rappel : ») n'est pas un indice : elle fait partie de la consigne et s'imprime.
 
-   Résultat : [...=26]
-   ```
+```markdown
+c) Range dans l'ordre croissant, séparés par « ; » : $2$ ; $-3$ ; $-1$. [liste ex1-c moyen]
 
-   En physique-chimie : `$M = 0{,}8 \times 250 + 120$` (la masse en grammes d'un flacon de 120 g rempli de 250 mL d'huile), puis `[cadre 2]`, puis `$M =$ [...=320] g`. Pas de mot sur cette ligne (« Calcule… », « en grammes ») ni de fraction `\dfrac` : dans ces deux cas, c'est la façon 2 qui s'applique.
-2. **L'énoncé de l'exercice nomme une seule expression** (`Calcule $A = \dfrac{2}{3} + \dfrac{1}{3} \times \dfrac{5}{2}$ en détaillant les étapes.`) **et l'exercice n'a qu'une zone de calcul.** L'exemple de l'exercice ne nomme pas d'autre expression.
-
-Dans les deux cas :
-- **le nom est une seule lettre majuscule** (`A`, `B`, `M`) : `$m = …$` ou `$E_c = …$` n'est pas reconnu, et la zone part à l'IA ;
-- **l'expression a au moins deux opérations** (`$A = 3 + 4 \times 5$`, `$M = 0{,}8 \times 250 + 120$`), pour qu'une étape existe entre l'énoncé et le résultat. Sur une seule opération (`$A = 0{,}8 \times 250$`), « 0,8 × 250 = 200 » serait à revoir ; une division seule (`$A = 12 \div 1{,}2$`) part à l'IA. Un calcul d'une seule opération se fait donc dans un champ simple (`$0{,}8 \times 250 =$ [...=200]`) ;
-- **l'expression ne contient que des nombres** : pas de lettre (`$U = R \times I$`), pas d'unité dans la formule.
-
-Les calculs posés à part (« 4 + 6 = 10 » puis « 2 × 10 = 20 »), les formules avec des lettres, les conversions et les problèmes en plusieurs questions passent par l'IA, qui suit le fil à partir du corrigé.
-
-### Les réponses attendues
-
-La réponse attendue s'écrit **dans la marque du champ**, au plus près de sa question. Le site s'en sert pour corriger ; elle n'est jamais montrée à l'élève, ni imprimée dans le PDF.
-
-| Marque | Réponse attendue |
-|---|---|
-| `[...=17]` | le champ attend `17` |
-| `[...=4,5\|4.5]` | plusieurs formes acceptées, séparées par `\|` |
-| `[...=$x^2+7x+12$]` | le champ attend l'expression écrite en LaTeX entre `$`, comme les formules de la fiche |
-| `[...~$x^2+6x+9$]` | toute écriture égale convient (`~` au lieu de `=`) |
-| `☑` | la bonne case ; elle s'affiche `☐` comme les autres. Plusieurs `☑` dans un groupe : il faut toutes les cocher, et seulement elles |
-| `[...=nom]` dans une cellule | une cellule à compléter et corriger ; une cellule laissée vide sans marque reste facultative et n'est pas corrigée |
-
-Dans une cellule de tableau, le `|` qui sépare les formes acceptées s'écrit `\|` : `| a) | [...=pronom personnel\|pronom] |`. Un `|` seul couperait la cellule.
-
-La comparaison est faite par une règle :
-
-- **Un nombre** se compare en valeur : `4,5`, `4.5` et `4,50` sont justes pour `[...=4,5]`. Les espaces des milliers et le signe `−` sont acceptés. L'unité écrite juste après le champ est acceptée dans la réponse (`92 %`, `92%` ou `92` pour `[...=92] %`), avec ou sans espace, `cm3` pour `cm³`, `euros` pour `€` ; une autre unité est à revoir (US-47). Inutile donc d'ajouter `92|92 %`. Les unités reconnues sont dans `api/app/features/study-sessions/units.ts` : ContentTest signale une unité absente, à faire ajouter par le développement.
-- **Une fraction** (`[...=2/3]`) se compare telle quelle : `4/6` n'est pas juste pour `2/3`. La consigne dit donc si la fraction doit être irréductible ; si elle ne le dit pas, ajouter les autres écritures avec `|`.
-- **Un mot ou une courte réponse** : sans tenir compte des majuscules, des espaces en trop (ni de ceux autour de `; , : % < > =` : `1;2;3` vaut `1 ; 2 ; 3`), du type d'apostrophe ni du point final. Une liste se compare dans l'ordre : la consigne dit lequel (« dans l'ordre croissant »). Les accents comptent, sauf sur une majuscule : « Etat » et « ETAT » valent « État », mais « etat » est à revoir. « oe » vaut « œ » : « coeur » est juste. Une autre orthographe acceptée s'ajoute avec `|`.
-- **Un article devant un mot** (le, la, les, l', un, une, des, du, de la, de l') : hors français, l'élève peut en ajouter un devant une réponse attendue écrite sans. « les tranchées » est juste pour `[...=tranchée|tranchées]`, « l'armistice » pour `[...=armistice]`, « le 11 novembre 1918 » pour `[...=11 novembre 1918]`. La réponse attendue s'écrit donc **sans article** ; ses autres formes (pluriel, synonyme) s'ajoutent avec `|`. Une réponse attendue écrite avec son article l'exige (`[...=la fibre]` quand la consigne demande deux mots). L'article ne s'enlève jamais à un nombre, à une lettre seule (`[...=A]`) ni à une réponse qui n'est qu'un article (`[...=le]`). **En français, la règle ne s'applique pas** : l'article y est souvent l'objet de la question (homophones « a » / « l'a », pronoms, groupe nominal à recopier) ; chaque forme acceptée s'écrit avec `|`.
-- **Une réponse presque juste** (US-51) reste à revoir, mais son indice le dit, à la place de l'indice habituel : « Presque ! Vérifie les accents. » quand seuls les accents ou les cédilles diffèrent (« tranchees » pour `[...=tranchée|tranchées]` en histoire, « Pyrenees » pour `[...=Pyrénées]` en géographie) ; « Presque ! Vérifie l'orthographe. » pour une lettre en trop, en moins, remplacée ou deux lettres inversées dans un mot d'au moins 5 lettres (« armistise », « photosyntèse » pour `[...=photosynthèse]` en SVT), ou un trait d'union remplacé par une espace (« Sainte Hélène »). Jamais en français, où l'orthographe est souvent l'objet de la question ; jamais sur un nombre, une fraction, une expression ou une lettre seule. Conséquence pour la rédaction : **une faute d'orthographe ne s'ajoute jamais en variante avec `|`** ; elle serait comptée juste, alors que l'indice suffit à la faire corriger.
-- **Une expression** (`[...=$x^2+7x+12$]`) se compare dans la même écriture, à l'ordre près : voir ci-dessous.
-
-### Les expressions
-
-En maths, dès qu'une réponse n'est pas un simple nombre (une puissance, une racine, une expression avec $x$), la réponse attendue s'écrit en LaTeX entre `$` : `[...=$x^2+7x+12$]`. Le champ devient un champ mathématique : quand l'élève le touche, un clavier de maths s'ouvre (x, y, x², xⁿ, √, fraction, chiffres, opérations), et ce qu'il tape s'affiche comme dans le cahier. Un nombre seul garde un champ simple : `[...=17]`.
-
-**La réponse doit avoir la même écriture que la réponse attendue, à l'ordre près.** C'est la forme qui est évaluée : développer, factoriser, réduire.
-
-| Réponse attendue | Juste | À revoir |
-|---|---|---|
-| `[...=$x^2+7x+12$]` (développer) | `x²+7x+12`, `12+7x+x²` | `(x+3)(x+4)` : pas développée ; `x²+3x+4x+12` : pas réduite |
-| `[...=$x(x+3)$]` (factoriser) | `x(x+3)`, `(x+3)x`, `(3+x)×x` | `x²+3x` : pas factorisée |
-| `[...=$(x+5)(x-5)$]` | `(x−5)(x+5)` | `x²−25` |
-| `[...=$-4x+12$]` | `12−4x` | `−4(x−3)` |
-| `[...=$7x$]` (réduire) | `7x`, `7×x` | `3x+4x` |
-
-Ne comptent pas :
-- l'ordre des termes d'une somme et des facteurs d'un produit ;
-- les espaces, le × écrit ou sous-entendu (`3x`, `3×x`), le signe `−` ou `-`, la virgule ou le point décimal ;
-- les parenthèses qui ne changent rien (`(3x)+2`).
-
-Comptent :
-- la forme : une somme n'est pas un produit, une expression non réduite n'est pas réduite ;
-- les fractions, qui se comparent telles quelles, comme dans un champ simple ;
-- les puissances : `x×x` n'est pas `x²`. Une autre forme acceptée s'ajoute avec `|` : `[...=$x^2$|$x\times x$]`.
-
-**Quand n'importe quelle écriture égale convient**, la marque prend `~` au lieu de `=` : `[...~$x^2+6x+9$]`. La réponse est alors comparée au sens mathématique : `(x+3)²` et `x²+6x+9` sont justes. Exemple : « Écris le résultat du programme en fonction de $x$. »
-
-La réponse attendue ne contient ni `]` ni `|` : la racine cubique et la valeur absolue ne sont pas au programme de 3ème.
-
-Les zones de calcul (`[cadre N]`) et de rédaction (`[lignes N]`) n'ont pas de réponse dans la marque : une zone de calcul sur une expression numérique nommée est corrigée par une règle, les autres zones par l'IA à partir du corrigé (voir « Les zones de calcul et de rédaction » et « Le corrigé »).
-
-Toutes les feuilles portent leurs réponses : un champ `[...]`, une case ou une cellule à compléter sans réponse attendue n'est pas noté, c'est une erreur de rédaction. Le test des fiches le vérifie (voir « Avant de dire qu'un chapitre est fini »).
+::: indice ex1-c
+Place les nombres sur une droite graduée : le plus petit est le plus à gauche.
+:::
+```
 
 ## Le corrigé
 
-Il est lu par l'élève à l'écran, après la réussite ou le 3e essai, et par le parent. On écrit donc pour l'élève : on tutoie, on explique.
+Il est lu par l'élève à l'écran, après la réussite ou le 3e essai, et par le parent. Il a deux parties qui ne se mélangent pas : **ce qui sert à corriger**, un bloc `::: correction` par exercice que le site lit sans jamais l'afficher, et **ce qui s'affiche**, l'explication. On écrit l'explication pour l'élève : on tutoie, on explique.
 
-- **Une partie par feuille** : `# Feuille 1`, puis `# Feuille 2`. Le site et `pnpm pdf` découpent le corrigé à cet endroit : un PDF par feuille (`8-corrige-1.pdf`, `9-corrige-2.pdf`), donné dès que la feuille est faite.
-- **Les mêmes exercices, dans le même ordre**, avec les mêmes numéros : `## Exercice 1 : …`.
-- **Chaque question sous son numéro ou sa lettre**, ceux qu'imprime la feuille (`a)`, `1.`) : la réponse, puis l'étape ou la raison qui y mène, en une ligne.
-- **Chaque zone, `[lignes N]` comme `[cadre N]`**, a sous son numéro une réponse modèle (une solution modèle pour un calcul), puis ces lignes, chacune ouverte par son mot :
-  - **« Attendu : »**, obligatoire : ce sans quoi la réponse est à revoir, que l'on peut vérifier dans la réponse (une idée, un mot du cours, un élément du document, une étape de méthode). Pour une zone de calcul : ce qui rend les étapes justes. Le résultat final n'y est jamais exigé : il est noté dans son propre champ ;
-  - **« Accepté : »**, quand il y a lieu : ce qui est juste sans être dans le modèle (une autre formulation, une date moins précise, une autre méthode). Pour une zone de calcul, toujours : des étapes exactes, regroupées ou sautées, sont justes ; la solution modèle n'est pas une liste d'étapes obligatoires ;
-  - **« À revoir : »** : les erreurs qui rendent la réponse fausse. Obligatoire pour une zone de calcul (priorité, signe, formule inversée, unité oubliée dans une conversion), conseillé pour une rédaction (la notion voisine confondue, l'élément absent du document).
+```markdown
+# Feuille 1
 
-  C'est à partir de ces lignes que l'IA corrige. Elle reçoit la partie du corrigé de l'exercice ; l'encadré de fin de feuille ne part qu'avec le dernier exercice. Une erreur qu'elle doit reconnaître s'écrit dans « À revoir », pas seulement dans « Erreurs fréquentes à surveiller ».
+## Exercice 1
 
-  ```markdown
-  1. C'est une **photographie** prise en **juillet 1916**, dans une tranchée, pendant la **bataille de la Somme**.
-     Attendu : la nature (photographie), le lieu (la Somme, en France) et la date.
-     Accepté : « 1916 » sans le mois ; « photo ».
-     À revoir : un autre type de document, un lieu ou une date absents.
-  ```
+::: correction
+ex1-a = 17
+ex1-b = 5/6
+:::
 
-  ```markdown
-  - e) $30 - 2 \times 10 \div 5 = 30 - 4 = 26$
-    Attendu : des étapes exactes qui calculent la parenthèse d'abord, puis la multiplication et la division, et la soustraction en dernier.
-    Accepté : des étapes regroupées (« $30 - 4$ ») ; la division avant la multiplication ($10 \div 5 = 2$, puis $2 \times 2$).
-    À revoir : commencer par $30 - 2 = 28$.
-  ```
+a) $5 + 12 = 17$ : la multiplication d'abord.
+b) $\dfrac{4}{6} + \dfrac{1}{6} = \dfrac{5}{6}$ : on écrit d'abord $\dfrac{2}{3}$ en sixièmes.
 
-  La première vient d'histoire (une rédaction), la seconde de maths (une zone de calcul) ; en SVT, en physique-chimie, en EMC ou en français, le bloc est le même. Une zone qui sert plusieurs questions (« Tes calculs » pour les questions 1 à 3) a un seul bloc. Si le bloc ne suit pas directement sa question, il la nomme : « Attendu (e) : … ».
-- **Un modèle de rédaction en plusieurs paragraphes** (développement construit, rédaction de français, réponse argumentée en EMC) sépare ses paragraphes par une ligne vide. Sans elle, le Markdown les fusionne en un seul bloc, et l'élève ne voit plus le plan qu'on lui demande.
-- **Un encadré pour le parent** (`::: astuce Pour le parent`) s'adresse au parent en le vouvoyant. Il ne contient rien que l'élève ne doive pas lire : il s'affiche dans le corrigé de l'élève, et il part à l'IA avec l'exercice.
-- **Pour finir chaque feuille**, un encadré `::: piege Erreurs fréquentes à surveiller`.
+…
 
-## La syntaxe
+::: erreurs-frequentes
+- Calculer de gauche à droite sans les priorités : $5 + 3 \times 4$ n'est pas $32$.
+:::
 
-En-tête de chaque fiche (rien d'autre) :
+# Feuille 2
+…
+```
+
+- **Pas d'en-tête** `---` : le titre du chapitre vient de la fiche de cours.
+- **Une partie par feuille**, `# Feuille 1` puis `# Feuille 2` : le site et `pnpm pdf` découpent le corrigé à cet endroit (`8-corrige-1.pdf`, `9-corrige-2.pdf`).
+- **Une partie par exercice**, `## Exercice N`, au numéro de la feuille, **sans titre** : `## Exercice 2 : Le vocabulaire` est refusé.
+- **Un bloc `::: correction`** juste sous `## Exercice N`, une entrée par question de l'exercice, et seulement elles.
+- **L'explication** suit le bloc.
+- **`::: pour-le-parent`**, facultatif, où l'on veut dans la feuille : il vouvoie l'adulte. Il ne contient rien que l'élève ne doive pas lire : le site ne le lui montre pas, mais le PDF du corrigé l'imprime.
+- **`::: erreurs-frequentes`**, un par feuille, à la fin : les deux ou trois erreurs que font vraiment les élèves. L'IA le reçoit pour corriger chaque zone de la feuille.
+
+### Les entrées
+
+La syntaxe complète et la vérification format par format : [le format du corrigé](../docs/03-specs/format-corrige.md#le-bloc-de-correction).
+
+```
+ex1-a = 17                                   nombre
+ex1-b = 5/6                                  fraction
+ex3-a = $x^2+7x+12$                          expression, en LaTeX
+ex3-b = $4x-3$ {toute écriture}              expression dont toute écriture égale convient
+ex2-c = Faux                                 choix : le nom de la bonne option
+ex3-a = écrire à la 1re personne ; raconter une découverte      choix multiple
+ex1-c = -3 ; -1 ; 2 {dans l'ordre}           liste
+ex3-a = armistice {article, presque}         texte
+ex2-a cible $30 - 2 \times (4 + 6) \div 5$   zone de calcul corrigée par la règle, critères dessous
+ex3-e                                        zone corrigée par l'IA, critères dessous
+ex2-d hors note                              correction d'une ligne de tableau dont la phrase est vraie
+```
+
+- **`|` sépare les formes acceptées** : `ex3-a = tranchée | tranchées`. Une seule suffit. **La première est celle qu'on affiche** dans la feuille corrigée : on écrit d'abord la forme qu'on veut montrer. C'est le moyen principal d'accepter plusieurs écritures, le même dans toutes les matières : ce qui est listé est juste, ce qui ne l'est pas est à revoir.
+- **Les variantes sont les écritures qu'on accepte** : une autre orthographe admise, un pluriel, un synonyme, `0,5 | 1/2` quand la consigne ne fixe pas l'écriture, `$10^5$ | 100000`. **Jamais une erreur que la question vérifie** : un arrondi fait trop tôt, l'orthographe d'un mot quand c'est elle qu'on vérifie.
+- **On ne liste pas ce que les règles acceptent déjà** (le test le signale) : la casse, les espaces, le type d'apostrophe, le point final, `oe` pour `œ`, `4,5 | 4.5`, l'article avec `{article}`, l'unité avec `{unité}`, `CO2 | CO₂`.
+- **Un chiffre en indice vaut le même chiffre écrit normalement**, en texte et en liste, avec ou sans `formule` (décidé par l'utilisateur le 02/12/2026) : « CO2 » est juste pour `CO₂`. On écrit donc la forme avec son indice, `CO₂`, et jamais `CO2` en variante. Cela ne vaut que pour l'indice : « CO² », un exposant à la place de l'indice, est à revoir, comme « 106 » pour `10⁶` ([le détail](../docs/03-specs/format-corrige.md#texte)).
+- **Les accents ne se listent pas.** Une réponse qui ne diffère d'une forme acceptée que par ses accents est à revoir, et reçoit d'office « Presque ! Vérifie les accents. », dans toutes les matières. On n'écrit donc jamais `tranchees`, `Petain` ou `croute` en variante. Une majuscule sans accent reste juste (« Etat » pour « État ») : un exercice ne porte pas sur une majuscule.
+- **Une forme ne contient jamais `|`** ; `;` ne sépare que les éléments d'une liste ou d'un choix multiple.
+
+### Les options
+
+Entre accolades, à la fin de l'entrée, séparées par des virgules : `ex1-a = 120 {±2, unité bpm}`. Une règle qui n'est pas écrite ne s'applique pas, quelle que soit la matière. [La liste fermée](../docs/03-specs/format-corrige.md#les-options).
+
+| Option | Quand l'écrire |
+|---|---|
+| aucune | **une réponse texte s'écrit exactement** : quand l'orthographe ou l'article sont l'objet de la question (homophones, accords, pronoms, groupe à recopier, formule de tableur, nom d'un segment, coordonnées) |
+| `{article, presque}` | **quand seul le sens compte** : un mot du vocabulaire d'histoire, un lieu, un organe, une notion. `{article}` accepte « l'armistice » pour `armistice` : la forme s'écrit donc sans article ; `{presque}` dit « Presque ! Vérifie l'orthographe. » à une lettre près, sans rendre la réponse juste |
+| `{accents}` | **quand l'accent est l'objet de la question** : homophones (où/ou, là/la, dû/du, sûr/sur), participe passé que l'accent distingue du verbe conjugué (mangé/mange). Il coupe la remarque sur les accents, qui donnerait la réponse |
+| `{casse}` | les majuscules comptent : un symbole chimique (`CO₂`, `Co`) |
+| `{unité U}` | l'unité est imprimée juste après le champ dans la fiche (`[nombre ex3-c court] €` → `{unité €}`) ; sa première écriture est celle de la fiche, d'autres s'ajoutent avec `\|`. Sans unité imprimée, pas d'option |
+| `{±T}` | une valeur lue sur une figure ou une image de l'exercice (un graphique, une carte à l'échelle) ; jamais un résultat calculé |
+| `{toute écriture}` | une expression dont toute écriture égale convient (« Écris le résultat du programme en fonction de $x$ ») ; sans elle, c'est la forme qui est évaluée : développer, factoriser, réduire |
+| `{dans l'ordre}`, `{sans ordre}` | toute liste, l'un ou l'autre, obligatoirement. Un élément qui contient « et » ou une virgule demande à l'élève de séparer par `;` : la consigne le dit |
+
+Pour les expressions, ce qui compte ou non dans « la même écriture » (l'ordre des termes, le × sous-entendu, les puissances) est dans [le format du corrigé](../docs/03-specs/format-corrige.md#expression).
+
+### Les zones : les critères
+
+Sous l'entrée d'une zone, une ligne par critère, indentée de deux espaces. C'est à partir d'eux que l'IA corrige ; ils ne s'affichent ni à l'élève ni au parent.
+
+```
+ex3-d
+  Attendu : un élément visible sur la photo qui montre des soldats enterrés (**tranchée**, abri, barbelés).
+  Accepté : « les soldats ne bougent pas, ils attendent ».
+  À revoir : un élément qui n'est pas sur la photo ; une définition de la guerre totale.
+```
+
+- **« Attendu : »**, toujours : ce sans quoi la réponse est à revoir, que l'on peut vérifier dans la réponse (une idée, un mot du cours, un élément du document, une étape de méthode). Une rédaction qui contient tous les éléments attendus est juste, même plus courte, avec d'autres mots ou des fautes. Pour un calcul : ce qui rend les étapes justes ; le résultat final n'y est jamais exigé, il a son champ.
+- **« Accepté : »** : ce qui est juste sans être dans la réponse modèle (une autre formulation, une date moins précise, une autre méthode). Pour un calcul, toujours : des étapes exactes, regroupées ou sautées, sont justes.
+- **« À revoir : »** : les erreurs qui rendent la réponse à revoir. Obligatoire pour un calcul (priorité, signe, formule inversée, unité oubliée dans une conversion), conseillé pour une rédaction (la notion voisine confondue, l'élément absent du document). Une erreur que l'IA doit reconnaître s'écrit ici, pas seulement dans `erreurs-frequentes`.
+- **En gras dans « Attendu »**, les réponses (`**tranchée**`), pas les mots de liaison : l'IA ne doit jamais les citer à l'élève qui ne les a pas écrits.
+- **Chaque critère tient sur une ligne.** Une zone a une seule entrée, même si elle sert plusieurs questions imprimées (« Tes calculs » pour les questions 1 à 3).
+- **La correction d'une ligne de tableau** : une ligne dont la phrase est fausse a une entrée normale, avec ses critères ; une ligne dont la phrase est vraie a `hors note`.
+
+### L'explication
+
+- **Chaque question sous sa lettre ou son numéro imprimés** (`a)`, `2.`) : la réponse, puis l'étape ou la raison qui y mène, en une ligne. Plusieurs réponses courtes peuvent partager une ligne (« 1. poilus · 2. tranchée · 3. armistice »).
+- **Chaque zone a sa réponse modèle** (une solution modèle pour un calcul), sous le numéro de la question : « 3. Réponse modèle : … ». Les critères ne s'affichant pas, c'est elle qui dit à l'élève ce qu'on attendait.
+- **Un modèle de rédaction en plusieurs paragraphes** (développement construit, rédaction de français, réponse argumentée en EMC) sépare ses paragraphes par une ligne vide. Sans elle, le Markdown les fusionne, et l'élève ne voit plus le plan qu'on lui demande.
+
+## La syntaxe des blocs
+
+En-tête de chaque fiche (rien d'autre ; le corrigé n'en a pas) :
 
 ```markdown
 ---
 titre: Calculs de base : priorités, relatifs, fractions
 duree: 15 min          # feuilles d'exercices uniquement
+calculatrice: non      # feuilles d'exercices, facultatif : oui ou non
 ---
 ```
 
-Le même titre dans les quatre fichiers du chapitre.
+`calculatrice: non` affiche « Sans calculatrice » en tête de la feuille, sur le site et dans le PDF ; `oui`, « Calculatrice autorisée » ; sans la clé, rien (une feuille de français).
 
 ```markdown
 ::: definition                    le titre par défaut est celui du type d'encadré
@@ -325,13 +384,9 @@ Colonne de gauche
 Colonne de droite
 ::::
 
-*Exemple :* $3^2 = 9$             exemple résolu, en tête d'exercice
-a) $2^4 =$ [...]                  champ à remplir
-[cadre 4]                         zone de calcul (4 lignes)
-[lignes 3]                        zone de rédaction (3 lignes)
-☐ vrai ☑ faux                     cases à cocher (☑ la bonne ; □ vaut ☐)
-Option A\                         \ en fin de ligne : retour à la ligne dans le même
-Option B                          paragraphe (QCM en colonne, voir « Les cases à cocher »)
+1\. Question                      un numéro de question en tête de paragraphe (sans \, une liste)
+Option A\                         \ en fin de ligne : retour à la ligne dans le même paragraphe
+Option B
 [saut]                            saut de page dans le PDF (rien à l'écran) ; une fiche de
                                   cours ou une feuille tient sur une page, il n'y sert pas
 [figure nom 60mm]                 figures/nom.svg du chapitre (largeur facultative)
@@ -345,17 +400,34 @@ Option B                          paragraphe (QCM en colonne, voir « Les cases 
 
 ## Avant de dire qu'un chapitre est fini
 
-1. `pnpm pdf <CODE>` (par exemple `pnpm pdf M05`) : aucun ⚠️, chaque fiche de cours et d'exercices tient sur une page.
-2. `cd api && npx mocha --reporter spec test/features/tracks/ContentTest.ts` (moins d'une seconde, sans base ; `pnpm test` le lance aussi) : il lit chaque chapitre comme le site et signale un champ sans réponse attendue, un groupe de cases sans `☑`, une expression que le correcteur ne sait pas lire, une marque non reconnue, une feuille sans sa partie `# Feuille N` dans le corrigé, un chapitre absent de la liste de sa matière.
+1. **La page** : aucun ⚠️, chaque fiche de cours et d'exercices tient sur une page et pas plus large qu'elle.
+   - **Pendant le chantier [« Mettre les feuilles au format de US-52 »](../docs/03-specs/chantiers-de-contenu.md#mettre-les-feuilles-au-format-de-us-52), jamais de PDF dans `chapitres/`** : on copie le parcours dans un dossier temporaire (à refaire après chaque modification), puis `FICHES_DIR=<copie> pnpm pdf <CODE>` lit la copie et y écrit les PDF. Les PDF de `chapitres/` restent ceux d'avant la migration, même s'ils ne reflètent plus les fiches : ils sont tous régénérés une seule fois, à la fin du chantier.
+   - **Ensuite**, `pnpm pdf <CODE>` (par exemple `pnpm pdf M05` ; `PARCOURS=4eme-2026-2027 pnpm pdf M05` pour un autre parcours).
+2. `cd api && npx mocha --require tsx --reporter spec test/features/tracks/ContentTest.ts` (quelques secondes, sans base ; `pnpm test` le lance aussi) : voir « Le test des fiches ».
 3. Relire les quatre fiches avec cette liste :
    - le cours a 2 à 4 parties titrées, un exemple corrigé, un piège, un « À retenir » de 3 à 5 points ;
    - chaque feuille va du facile au type brevet (⭐), avec des consignes faisables à l'écran ;
-   - chaque exercice, sauf le ⭐, commence par un exemple résolu, à la forme exacte de la réponse attendue ;
-   - chaque zone suit une phrase qui la nomme (jamais directement un tableau, une citation ou un début de colonne), et une longueur demandée (« 8 à 10 lignes ») tient dans sa zone ;
-   - un choix se coche, seule sa justification va en `[lignes N]` ;
+   - chaque exercice, sauf le ⭐, commence par un exemple résolu, à la forme exacte des réponses ;
+   - chaque question a son format, et sa consigne ne laisse qu'une réponse juste ;
+   - chaque champ hors tableau a sa taille, aucun dans une cellule ; dans un texte à trous, les champs d'une même phrase ont la même ;
+   - `formule` sur chaque champ ou zone dont la réponse s'écrit avec un exposant ou un indice, et seulement sur `texte`, `liste`, `calcul`, `rédaction` ;
+   - un choix se coche, seule sa justification va dans une zone ; la phrase qui suit un choix est dans un autre paragraphe ;
+   - chaque zone suit une phrase qui la nomme, et une longueur demandée tient dans sa zone ;
    - aucun tableau n'a de première cellule d'en-tête vide ;
-   - chaque champ a sa réponse dans le corrigé, aux mêmes numéros ; chaque zone a son « Attendu », et ses « Accepté » et « À revoir » quand il y a lieu (toujours pour une zone de calcul) ;
-   - les paragraphes d'un modèle de rédaction sont séparés par une ligne vide ;
+   - chaque question a son entrée dans le corrigé, avec les options que la question demande, et rien de ce que les règles acceptent déjà ;
+   - chaque zone a son « Attendu », et ses « Accepté » et « À revoir » quand il y a lieu (toujours pour un calcul), et sa réponse modèle dans l'explication, aux paragraphes séparés par une ligne vide ;
+   - aucun indice ne donne la réponse ;
    - le ton : tutoiement, rien de culpabilisant, pas de pression.
-4. `pnpm maquette`, puis ouvrir `docs/02-maquettes/index.html` : le chapitre apparaît dans le ciel, et sa feuille se remplit à l'écran.
-5. Cocher le chapitre dans la liste de la matière.
+4. Cocher le chapitre dans la liste de la matière.
+
+La maquette (`docs/02-maquettes/`) est archivée : on ne lance plus `pnpm maquette`.
+
+### Le test des fiches
+
+Il lit chaque feuille avec son corrigé, comme le site, et signale chaque problème avec le fichier, l'identifiant et la ligne. [Ce qu'il vérifie](../docs/03-specs/format-corrige.md#le-test-des-fiches), numéro par numéro.
+
+- **Une erreur** fait toujours échouer le test : la fiche n'est pas lisible, ou une question ne peut pas être corrigée.
+- **Un défaut** (une zone sans « Attendu », un libellé en double, une variante en trop…) le fait échouer, sauf s'il figure dans `a-reprendre.tsv`.
+
+**`a-reprendre.tsv`**, un par parcours : les défauts déjà présents dans les fiches, une ligne par défaut (vérification, identifiant, détail). Une fiche nouvelle ou reprise doit être juste : un défaut absent de la liste fait échouer le test. Quand une reprise corrige un défaut, le test demande de retirer sa ligne (« H01-f1-ex3-f : corrigé, retire la ligne de a-reprendre.tsv. ») : la liste ne peut que se vider, **on n'y ajoute jamais de ligne**. Les lignes « à vérifier » viennent des scripts de migration : ce qu'un script n'a pas su trancher ; on les retire une fois vues, en reprenant la question ou en la laissant telle quelle. Le chantier [« Mettre les feuilles au format de US-52 »](../docs/03-specs/chantiers-de-contenu.md#mettre-les-feuilles-au-format-de-us-52) dit quoi reprendre, et comment.
+

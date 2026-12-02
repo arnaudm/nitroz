@@ -9,10 +9,10 @@ Coche ce que demande chaque question. *Exemple :* « Relevez la date du discours
 
 | Question | Prélever | Analyser |
 |---|---|---|
-| a) Relevez deux mesures prises contre les Juifs. | ☑ | ☐ |
-| b) Expliquez pourquoi l'auteur dénonce ces mesures. | ☐ | ☑ |
-| c) Identifiez l'auteur du document. | ☑ | ☐ |
-| d) Montrez que ce régime n'est pas une démocratie. | ☐ | ☑ |
+| a) Relevez deux mesures prises contre les Juifs. | [choix ex1-a] ○ | ○ |
+| b) Expliquez pourquoi l'auteur dénonce ces mesures. | [choix ex1-b] ○ | ○ |
+| c) Identifiez l'auteur du document. | [choix ex1-c] ○ | ○ |
+| d) Montrez que ce régime n'est pas une démocratie. | [choix ex1-d] ○ | ○ |
 
 ## Exercice 2 : Deux points de vue
 
@@ -22,11 +22,11 @@ Coche ce que demande chaque question. *Exemple :* « Relevez la date du discours
 
 Réponds. *Exemple :* une lettre écrite en 1950 sur la Libération → écrite en 1950, faits de 1944.
 
-a) Le document A est écrit en [...=1976], mais les faits racontés datent de [...=1936].
+a) Le document A est écrit en [nombre ex2-a moyen], mais les faits racontés datent de [nombre ex2-b moyen].
 
-b) Le point de vue du document B sur les réformes du Front populaire : ☐ favorable ☑ hostile ☐ neutre
+b) Le point de vue du document B sur les réformes du Front populaire : [choix ex2-c] ○ favorable ○ hostile ○ neutre
 
-c) Pourquoi confronter ces deux documents ? ☐ Pour avoir plus de citations. ☑ Chacun ne montre qu'un point de vue. ☐ Le document B est faux.
+c) Pourquoi confronter ces deux documents ? [choix ex2-d] ○ Pour avoir plus de citations. ○ Chacun ne montre qu'un point de vue. ○ Le document B est faux.
 
 ## Exercice 3 : Comme au brevet ⭐
 
@@ -34,12 +34,12 @@ c) Pourquoi confronter ces deux documents ? ☐ Pour avoir plus de citations. �
 >
 > Témoignage d'une habitante, publié par un journal régional en 2025. *(Document écrit pour l'exercice.)*
 
-1\. Relève les deux mots qui expliquent qu'elle peut travailler à distance. [...=la fibre]
+1\. Relève les deux mots qui expliquent qu'elle peut travailler à distance. [texte ex3-a moyen]
 
 2\. Quelle est l'idée principale ?\
-☐ La Creuse n'a pas de médecin. ☐ Tous les habitants de Lyon partent à la campagne.\
-☑ De nouveaux habitants font revivre un village, même si des services restent loin.
+[choix ex3-b] ○ La Creuse n'a pas de médecin. ○ Tous les habitants de Lyon partent à la campagne.\
+○ De nouveaux habitants font revivre un village, même si des services restent loin.
 
 3\. Explique, avec le document et tes connaissances, un atout et une difficulté des espaces de faible densité.
 
-[lignes 3]
+[rédaction ex3-c 3 lignes]

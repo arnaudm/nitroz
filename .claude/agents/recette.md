@@ -29,8 +29,9 @@ telles qu'écrites.
      dans ton dossier temporaire, sur la réponse de l'élève et sur des réponses
      voisines, justes et fausses. Plusieurs essais : le modèle est petit et peut
      changer d'avis pour un mot. N'affiche jamais `AI_API_KEY`.
-   - Le contenu d'une fiche (`chapitres/…`) : énoncé, réponse attendue
-     (`[...=17]`), corrigé.
+   - Le contenu d'une fiche (`chapitres/…`) : énoncé et marque de la question
+     dans la fiche (`[nombre ex1-a court]`), réponse attendue et options dans
+     le `::: correction` de l'exercice, au corrigé (`ex1-a = 17`), explication.
 
 2. **Nommer la cause racine**, preuve à l'appui (ligne de base, sortie de
    script, ligne de code). Situe-la : code, prompt, contenu d'une fiche, données,

@@ -11,19 +11,19 @@ duree: 20 min
 
 1\. Qui raconte ? Comment le sais-tu ?
 
-[lignes 1]
+[rédaction ex1-a 1 ligne]
 
 2\. Relève une phrase où l'on suit **l'enfant** d'autrefois, et une phrase où parle **l'adulte** d'aujourd'hui.
 
-[lignes 2]
+[rédaction ex1-b 2 lignes]
 
 3\. Quels temps sont utilisés pour raconter le souvenir ? Et pour les réflexions de l'adulte ?
 
-[lignes 1]
+[rédaction ex1-c 1 ligne]
 
 4\. Qu'a compris l'adulte que l'enfant ne voyait pas ? Pourquoi, d'après toi ?
 
-[lignes 2]
+[rédaction ex1-d 2 lignes]
 
 ## Exercice 2 : À toi d'écrire
 
@@ -31,4 +31,4 @@ Raconte un **souvenir d'enfance** en 6 ou 7 lignes. *Exemple de début :* *J'ava
 - écris à la **1re personne** et aux **temps du passé** ;
 - termine par **une phrase au présent** qui commente ce souvenir.
 
-[lignes 7]
+[rédaction ex2-a 7 lignes]

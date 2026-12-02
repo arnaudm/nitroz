@@ -7,13 +7,13 @@ duree: 15 min
 
 Coche la bonne réponse. *Exemple :* « En Guyane, il fait chaud toute l'année » : climat.
 
-| | Météo | Climat |
+| Phrase | Météo | Climat |
 |---|---|---|
-| a) Demain matin, il y aura du brouillard à Lyon. | ☑ | ☐ |
-| b) Au Sahara, il pleut moins de 100 mm par an. | ☐ | ☑ |
-| c) Hier, il a fait 35 °C à Marseille. | ☑ | ☐ |
-| d) En Bretagne, les hivers sont doux et humides. | ☐ | ☑ |
-| e) Cet après-midi, un orage éclatera sur Paris. | ☑ | ☐ |
+| a) Demain matin, il y aura du brouillard à Lyon. | [choix ex1-a] ○ | ○ |
+| b) Au Sahara, il pleut moins de 100 mm par an. | [choix ex1-b] ○ | ○ |
+| c) Hier, il a fait 35 °C à Marseille. | [choix ex1-c] ○ | ○ |
+| d) En Bretagne, les hivers sont doux et humides. | [choix ex1-d] ○ | ○ |
+| e) Cet après-midi, un orage éclatera sur Paris. | [choix ex1-e] ○ | ○ |
 
 ## Exercice 2 : Expliquer l'effet de serre
 
@@ -21,24 +21,24 @@ Coche la bonne réponse. *Exemple :* « En Guyane, il fait chaud toute l'année 
 
 Explique ce qui se passe à chaque étape numérotée : une ligne par étape, de ① à ④. *Exemple, pour le cycle de l'eau :* « ② La vapeur d'eau monte, refroidit et forme des nuages. »
 
-[lignes 4]
+[rédaction ex2-a 4 lignes formule]
 
 ## Exercice 3 : D'où viennent les gaz ? ⭐
 
-Pour chaque activité, écris le gaz à effet de serre rejeté (**CO₂**, à écrire CO2, ou **méthane**).
+Pour chaque activité, écris le gaz à effet de serre rejeté (**CO₂** ou **méthane**).
 
 ::::colonnes
-a) Rouler en voiture à essence : [...=CO2|CO₂]
+a) Rouler en voiture à essence : [texte ex3-a court formule]
 
-b) Élever des vaches : [...=méthane]
+b) Élever des vaches : [texte ex3-b moyen]
 
 [colonne]
 
-c) Une centrale au charbon : [...=CO2|CO₂]
+c) Une centrale au charbon : [texte ex3-c court formule]
 
-d) Se chauffer au fioul : [...=CO2|CO₂]
+d) Se chauffer au fioul : [texte ex3-d court formule]
 ::::
 
 Pourquoi la **déforestation** augmente-t-elle aussi la quantité de CO₂ dans l'air ?
 
-[lignes 2]
+[rédaction ex3-e 2 lignes formule]

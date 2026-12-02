@@ -8,15 +8,15 @@ duree: 20 min
 Écris le contraire du mot en ajoutant un préfixe. *Exemple :* poli → *impoli*
 
 ::::colonnes
-a) possible → [...=impossible]
+a) possible → [texte ex1-a moyen]
 
-b) lisible → [...=illisible]
+b) lisible → [texte ex1-b moyen]
 
 [colonne]
 
-c) honnête → [...=malhonnête]
+c) honnête → [texte ex1-c moyen]
 
-d) régulier → [...=irrégulier]
+d) régulier → [texte ex1-d moyen]
 ::::
 
 ## Exercice 2 : Ajouter un suffixe
@@ -24,15 +24,15 @@ d) régulier → [...=irrégulier]
 Écris le mot formé avec le suffixe. Pense à l'orthographe. *Exemple :* chant + *-eur* → *chanteur*
 
 ::::colonnes
-a) laver + *-able* → [...=lavable]
+a) laver + *-able* → [texte ex2-a moyen]
 
-b) maison + *-ette* → [...=maisonnette]
+b) maison + *-ette* → [texte ex2-b moyen]
 
 [colonne]
 
-c) rapide + *-ment* → [...=rapidement]
+c) rapide + *-ment* → [texte ex2-c moyen]
 
-d) gentil + *-esse* → [...=gentillesse]
+d) gentil + *-esse* → [texte ex2-d moyen]
 ::::
 
 ## Exercice 3 : Un mot, plusieurs sens
@@ -41,9 +41,9 @@ Coche le sens du mot *pièce* dans chaque phrase. *Exemple :* « Sa chambre est 
 
 | Phrase | Monnaie | Partie d'un logement | Œuvre de théâtre |
 |---|---|---|---|
-| a) Elle glisse une pièce dans la machine. | ☑ | ☐ | ☐ |
-| b) La troupe joue une pièce de Molière. | ☐ | ☐ | ☑ |
-| c) Leur maison compte cinq pièces. | ☐ | ☑ | ☐ |
+| a) Elle glisse une pièce dans la machine. | [choix ex3-a] ○ | ○ | ○ |
+| b) La troupe joue une pièce de Molière. | [choix ex3-b] ○ | ○ | ○ |
+| c) Leur maison compte cinq pièces. | [choix ex3-c] ○ | ○ | ○ |
 
 ## Exercice 4 : Comme au brevet ⭐
 
@@ -54,14 +54,14 @@ Coche le sens du mot *pièce* dans chaque phrase. *Exemple :* « Sa chambre est 
 >
 > Victor Hugo, *Les Contemplations*, 1856.
 
-1\. Le verbe *blanchit* est formé sur un adjectif de couleur. Écris cet adjectif. [...=blanc]
+1\. Le verbe *blanchit* est formé sur un adjectif de couleur. Écris cet adjectif. [texte ex4-a moyen]
 
-2\. Ici, *blanchit la campagne* veut dire : ☐ la neige la couvre ☑ le jour l'éclaire ☐ elle perd ses couleurs
+2\. Ici, *blanchit la campagne* veut dire : [choix ex4-b] ○ la neige la couvre ○ le jour l'éclaire ○ elle perd ses couleurs
 
-3\. Ici, *demeurer* veut dire : ☐ habiter ☑ rester ☐ attendre
+3\. Ici, *demeurer* veut dire : [choix ex4-c] ○ habiter ○ rester ○ attendre
 
-4\. Écris le nom de la même famille que *demeurer* qui désigne une grande maison. [...=demeure]
+4\. Écris le nom de la même famille que *demeurer* qui désigne une grande maison. [texte ex4-d moyen]
 
 5\. Explique avec tes mots le sens du dernier vers.
 
-[lignes 2]
+[rédaction ex4-e 2 lignes]

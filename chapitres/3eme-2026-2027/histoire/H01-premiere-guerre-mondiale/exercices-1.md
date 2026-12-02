@@ -10,10 +10,10 @@ duree: 15 min
 ::::colonnes
 | Date | Lettre |
 |---|---|
-| a) 1915 | [...=C] |
-| b) 1916 | [...=D] |
-| c) 11 novembre 1918 | [...=A] |
-| d) 1919 | [...=B] |
+| a) 1915 | [texte ex1-a] |
+| b) 1916 | [texte ex1-b] |
+| c) 11 novembre 1918 | [texte ex1-c] |
+| d) 1919 | [texte ex1-d] |
 
 [colonne]
 
@@ -28,23 +28,23 @@ duree: 15 min
 
 Trouve le mot qui correspond à chaque définition. *Exemple :* Contrôle des journaux et des lettres pour cacher les mauvaises nouvelles : **censure**.
 
-1. Nom donné aux soldats français de la Grande Guerre : [...=poilus|les poilus|poilu]
-2. Long fossé creusé dans la terre où vivent et combattent les soldats : [...=tranchée|une tranchée|tranchées]
-3. Accord qui met fin aux combats : [...=armistice|un armistice|l'armistice]
-4. Extermination volontaire et organisée d'un peuple : [...=génocide|un génocide]
-5. Guerre qui mobilise toutes les ressources d'un pays (soldats, économie, civils) : [...=guerre totale|une guerre totale]
-6. Informations orientées pour influencer l'opinion : [...=propagande|la propagande|bourrage de crâne|le bourrage de crâne]
+1. Nom donné aux soldats français de la Grande Guerre : [texte ex2-a moyen]
+2. Long fossé creusé dans la terre où vivent et combattent les soldats : [texte ex2-b moyen]
+3. Accord qui met fin aux combats : [texte ex2-c moyen]
+4. Extermination volontaire et organisée d'un peuple : [texte ex2-d moyen]
+5. Guerre qui mobilise toutes les ressources d'un pays (soldats, économie, civils) : [texte ex2-e long]
+6. Informations orientées pour influencer l'opinion : [texte ex2-f long]
 
 ## Exercice 3 : Vrai ou faux ? ⭐
 
 | Phrase | Vrai | Faux |
 |---|---|---|
-| a) La Première Guerre mondiale commence en 1916. | ☐ | ☑ |
-| b) Pendant la guerre, des femmes travaillent dans les usines d'armement. | ☑ | ☐ |
-| c) Dès la fin de 1914, les soldats vivent dans des tranchées. | ☑ | ☐ |
-| d) Le génocide des Arméniens est commis par l'Allemagne. | ☐ | ☑ |
-| e) Les colonies françaises envoient des soldats en Europe. | ☑ | ☐ |
+| a) La Première Guerre mondiale commence en 1916. | [choix ex3-a] ○ | ○ |
+| b) Pendant la guerre, des femmes travaillent dans les usines d'armement. | [choix ex3-b] ○ | ○ |
+| c) Dès la fin de 1914, les soldats vivent dans des tranchées. | [choix ex3-c] ○ | ○ |
+| d) Le génocide des Arméniens est commis par l'Allemagne. | [choix ex3-d] ○ | ○ |
+| e) Les colonies françaises envoient des soldats en Europe. | [choix ex3-e] ○ | ○ |
 
 Corrige ici les phrases fausses :
 
-[lignes 2]
+[rédaction ex3-f 2 lignes]

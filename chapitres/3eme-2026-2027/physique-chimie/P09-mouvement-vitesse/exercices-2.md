@@ -7,27 +7,27 @@ duree: 20 min
 
 Inès se laisse monter par un escalator, sans marcher. Coche la bonne réponse. *Exemple :* dans une voiture qui roule, le conducteur est immobile par rapport à son siège.
 
-a) Inès, par rapport à la marche : ☑ immobile ☐ en mouvement
+a) Inès, par rapport à la marche : [choix ex1-a] ○ immobile ○ en mouvement
 
-b) Inès, par rapport au mur du magasin : ☐ immobile ☑ en mouvement
+b) Inès, par rapport au mur du magasin : [choix ex1-b] ○ immobile ○ en mouvement
 
-c) Un vendeur derrière son comptoir, par rapport à Inès : ☐ immobile ☑ en mouvement
+c) Un vendeur derrière son comptoir, par rapport à Inès : [choix ex1-c] ○ immobile ○ en mouvement
 
 d) Explique pourquoi on ne peut pas dire seulement « Inès est immobile ».
 
-[lignes 2]
+[rédaction ex1-d 2 lignes]
 
 ## Exercice 2 : Distance et durée
 
 Écris seulement le résultat. *Exemple :* une voiture roule à 50 km/h pendant 2 h : $d = 50 \times 2 = 100$ km.
 
-a) Complète la formule : $d =$ [...=$v \times t$]
+a) Complète la formule : $d =$ [expression ex2-a moyen]
 
-b) Le son parcourt 340 m chaque seconde dans l'air. Le tonnerre arrive 3 s après l'éclair, qu'on voit tout de suite. Distance de l'orage : $d =$ [...=1020] m
+b) Le son parcourt 340 m chaque seconde dans l'air. Le tonnerre arrive 3 s après l'éclair, qu'on voit tout de suite. Distance de l'orage : $d =$ [nombre ex2-b moyen] m
 
-c) Un cycliste parcourt 27 km à 18 km/h. Durée du trajet : $t =$ [...=1,5] h
+c) Un cycliste parcourt 27 km à 18 km/h. Durée du trajet : $t =$ [nombre ex2-c court] h
 
-d) Écris cette durée en heures et minutes : [...=1] h [...=30] min
+d) Écris cette durée en heures et minutes : [nombre ex2-d court] h [nombre ex2-e court] min
 
 ## Exercice 3 : La descente à ski — comme au brevet ⭐
 
@@ -41,6 +41,6 @@ d) Écris cette durée en heures et minutes : [...=1] h [...=30] min
 2. Calcule sa vitesse entre 0 et 8 s, en m/s, puis en km/h.
 3. Que se passe-t-il après 8 s ? Justifie à l'aide du tableau.
 
-[cadre 4]
+[calcul ex3-a 4 lignes]
 
-Vitesse entre 0 et 8 s : $v =$ [...=6] m/s $=$ [...=21,6] km/h
+Vitesse entre 0 et 8 s : $v =$ [nombre ex3-b court] m/s $=$ [nombre ex3-c moyen] km/h

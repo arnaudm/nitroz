@@ -9,12 +9,12 @@ Coche le pouvoir concerné. *Exemple :* diriger la politique du pays → **Exéc
 
 | Action | Législatif | Exécutif | Judiciaire |
 |---|---|---|---|
-| a) Voter une loi sur la protection des animaux | ☑ | ☐ | ☐ |
-| b) Condamner un voleur à une amende | ☐ | ☐ | ☑ |
-| c) Appliquer une loi en prenant un décret | ☐ | ☑ | ☐ |
-| d) Interroger un ministre sur son action | ☑ | ☐ | ☐ |
-| e) Promulguer une loi | ☐ | ☑ | ☐ |
-| f) Juger un litige entre deux voisins | ☐ | ☐ | ☑ |
+| a) Voter une loi sur la protection des animaux | [choix ex1-a] ○ | ○ | ○ |
+| b) Condamner un voleur à une amende | [choix ex1-b] ○ | ○ | ○ |
+| c) Appliquer une loi en prenant un décret | [choix ex1-c] ○ | ○ | ○ |
+| d) Interroger un ministre sur son action | [choix ex1-d] ○ | ○ | ○ |
+| e) Promulguer une loi | [choix ex1-e] ○ | ○ | ○ |
+| f) Juger un litige entre deux voisins | [choix ex1-f] ○ | ○ | ○ |
 
 ## Exercice 2 : Le parcours d'une loi
 
@@ -22,11 +22,11 @@ Numérote les étapes dans l'ordre, de 1 à 5. *Exemple, pour une élection :* l
 
 | Étape | N° |
 |---|---|
-| Le Président de la République promulgue la loi. | [...=4] |
-| Des députés déposent une proposition de loi. | [...=1] |
-| La loi est publiée au *Journal officiel*. | [...=5] |
-| L'Assemblée nationale et le Sénat débattent et votent le texte. | [...=2] |
-| Le Conseil constitutionnel vérifie que la loi respecte la Constitution. | [...=3] |
+| Le Président de la République promulgue la loi. | [nombre ex2-a] |
+| Des députés déposent une proposition de loi. | [nombre ex2-b] |
+| La loi est publiée au *Journal officiel*. | [nombre ex2-c] |
+| L'Assemblée nationale et le Sénat débattent et votent le texte. | [nombre ex2-d] |
+| Le Conseil constitutionnel vérifie que la loi respecte la Constitution. | [nombre ex2-e] |
 
 ## Exercice 3 : Un texte de 1789 ⭐
 
@@ -36,8 +36,8 @@ Numérote les étapes dans l'ordre, de 1 à 5. *Exemple, pour une élection :* l
 
 1\. Quelles sont les **deux conditions** pour qu'un pays ait une vraie Constitution, selon ce texte ?
 
-[lignes 2]
+[rédaction ex3-a 2 lignes]
 
 2\. Que pourrait faire un dirigeant qui aurait **les trois pouvoirs** à la fois ? Donne un exemple.
 
-[lignes 2]
+[rédaction ex3-b 2 lignes]

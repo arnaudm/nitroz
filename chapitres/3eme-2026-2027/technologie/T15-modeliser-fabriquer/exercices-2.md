@@ -9,7 +9,7 @@ duree: 20 min
 
 | Exporter le fichier | Dessiner l'esquisse cotée | Percer un trou | Extruder l'esquisse |
 |---|---|---|---|
-| [...=4] | [...=1] | [...=3] | [...=2] |
+| [nombre ex1-a] | [nombre ex1-b] | [nombre ex1-c] | [nombre ex1-d] |
 
 ## Exercice 2 : Lire une pièce cotée
 
@@ -20,15 +20,15 @@ duree: 20 min
 
 Écris seulement le nombre. *Exemple :* « Ø 6 » veut dire un trou de 6 mm de diamètre.
 
-a) Longueur : [...=80] mm
+a) Longueur : [nombre ex2-a court] mm
 
-b) Largeur : [...=50] mm
+b) Largeur : [nombre ex2-b court] mm
 
-c) Diamètre du trou : [...=10] mm
+c) Diamètre du trou : [nombre ex2-c court] mm
 
-d) Épaisseur : [...=4] mm
+d) Épaisseur : [nombre ex2-d court] mm
 
-e) Couches de 0,2 mm, à plat : [...=20]
+e) Couches de 0,2 mm, à plat : [nombre ex2-e court]
 ::::
 
 ## Exercice 3 : L'enseigne transparente — comme au brevet ⭐
@@ -50,10 +50,10 @@ e) Couches de 0,2 mm, à plat : [...=20]
 
 <p class="legende">Temps du document 3 : tableau d'un atelier de maquettes (EPFL).</p>
 
-1\. Écris la plaque choisie, comme dans le document 3 : [...=PMMA 3 mm|PMMA 3mm|PMMA|le PMMA 3 mm|le PMMA]
+1\. Écris la plaque choisie, comme dans le document 3 : [texte ex3-a moyen]
 
-2\. Durée de la découpe du contour avec cette plaque : [...=120] s
+2\. Durée de la découpe du contour avec cette plaque : [nombre ex3-b court] s
 
 3\. **Justifie** ton choix : explique pourquoi chacune des trois autres plaques est écartée.
 
-[lignes 3]
+[rédaction ex3-c 3 lignes]

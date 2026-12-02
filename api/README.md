@@ -36,6 +36,8 @@ app/
   routes.ts                 montage
 sql/                        migrations, une par fichier daté
 seeds/                      données de dev, jouées à la demande
+content/                    le test des fiches : les vérifications 1 à 17 (declared-checks.ts) et
+                            a-reprendre.tsv, la liste des défauts connus (US-52)
 test/                       miroir de app/
 ```
 

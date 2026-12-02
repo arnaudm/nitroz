@@ -7,27 +7,29 @@ duree: 20 min
 
 Coche la bonne réponse. *Exemple :* le vent est une ressource **renouvelable**.
 
-a) Pour former 1 cm de sol, il faut jusqu'à : ☐ 1 an ☐ 10 ans ☑ 1 000 ans
+a) Pour former 1 cm de sol, il faut jusqu'à : [choix ex1-a] ○ 1 an ○ 10 ans ○ 1 000 ans
 
-b) La part d'eau douce dans l'eau de la Terre : ☑ 2,5 % ☐ 25 % ☐ 75 %
+b) La part d'eau douce dans l'eau de la Terre : [choix ex1-b] ○ 2,5 % ○ 25 % ○ 75 %
 
-c) Les trois piliers du développement durable : ☑ environnement, économie, social ☐ eau, sol, énergie
+c) Les trois piliers du développement durable : [choix ex1-c] ○ environnement, économie, social ○ eau, sol, énergie
 
-d) Les poissons restent une ressource renouvelable : ☐ toujours ☑ si on n'en pêche pas plus qu'il en naît
+d) Les poissons restent une ressource renouvelable : [choix ex1-d] ○ toujours ○ si on n'en pêche pas plus qu'il en naît
 
 ## Exercice 2 : Un problème, une solution
 
-Écris la lettre de la solution qui répond au problème. *Exemple :* trop de poissons pêchés : **des quotas de pêche** (pas dans la liste).
+Écris la lettre de la solution qui répond au problème.
 
-**A.** Construire sur des terrains déjà bâtis · **B.** Arroser au goutte-à-goutte · **C.** Réparer les tuyaux du réseau · **D.** Isoler les murs et le toit
+**A.** Construire sur des terrains déjà bâtis · **B.** Arroser au goutte-à-goutte · **C.** Réparer les tuyaux du réseau · **D.** Isoler les murs et le toit · **E.** Fixer des quotas de pêche
 
-a) Une partie de l'eau potable se perd en fuites : [...=C]
+*Exemple :* trop de poissons pêchés → [exemple=E]
 
-b) Les champs disparaissent sous les lotissements : [...=A]
+a) Une partie de l'eau potable se perd en fuites : [texte ex2-a court]
 
-c) Une maison consomme beaucoup de gaz pour se chauffer : [...=D]
+b) Les champs disparaissent sous les lotissements : [texte ex2-b court]
 
-d) L'irrigation consomme beaucoup d'eau : [...=B]
+c) Une maison consomme beaucoup de gaz pour se chauffer : [texte ex2-c court]
+
+d) L'irrigation consomme beaucoup d'eau : [texte ex2-d court]
 
 ## Exercice 3 : L'électricité en France ⭐
 
@@ -38,13 +40,13 @@ d) L'irrigation consomme beaucoup d'eau : [...=B]
 
 [colonne]
 
-1\. Part du nucléaire : [...=68,1] %
+1\. Part du nucléaire : [nombre ex3-a moyen] %
 
-2\. Additionne les parts de l'hydraulique, de l'éolien et du solaire : [...=26,5] %
+2\. Additionne les parts de l'hydraulique, de l'éolien et du solaire : [nombre ex3-b moyen] %
 
-3\. L'uranium des centrales nucléaires est : ☐ renouvelable ☑ non renouvelable
+3\. L'uranium des centrales nucléaires est : [choix ex3-c] ○ renouvelable ○ non renouvelable
 ::::
 
 4\. Une commune veut installer des panneaux solaires : sur un champ, ou sur les toits de ses bâtiments. Donne un avantage et une limite de chaque choix, puis fais un choix argumenté.
 
-[lignes 5]
+[rédaction ex3-d 5 lignes]

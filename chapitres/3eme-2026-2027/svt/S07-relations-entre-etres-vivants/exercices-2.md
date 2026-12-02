@@ -1,6 +1,7 @@
 ---
 titre: Relations entre êtres vivants
 duree: 20 min
+calculatrice: oui
 ---
 
 ## Exercice 1 : Qui en profite ?
@@ -9,10 +10,10 @@ Coche ce que la relation apporte aux deux espèces. *Exemple :* abeille et fleur
 
 | Relation | Les deux profitent | L'un profite, l'autre est affaibli ou tué | Les deux sont gênés |
 |---|---|---|---|
-| a) La compétition | ☐ | ☐ | ☑ |
-| b) Le parasitisme | ☐ | ☑ | ☐ |
-| c) La symbiose | ☑ | ☐ | ☐ |
-| d) La prédation | ☐ | ☑ | ☐ |
+| a) La compétition | [choix ex1-a] ○ | ○ | ○ |
+| b) Le parasitisme | [choix ex1-b] ○ | ○ | ○ |
+| c) La symbiose | [choix ex1-c] ○ | ○ | ○ |
+| d) La prédation | [choix ex1-d] ○ | ○ | ○ |
 
 ## Exercice 2 : Le réseau alimentaire d'une prairie
 
@@ -23,14 +24,12 @@ Coche ce que la relation apporte aux deux espèces. *Exemple :* abeille et fleur
 
 *Exemple :* le criquet a un seul prédateur : le **lézard**.
 
-a) La proie commune au renard et à la buse : [...=lapin|lapins]
+a) La proie commune au renard et à la buse : [texte ex2-a moyen]
 
-b) La chaîne la plus longue, au singulier :\
-[...=herbe] → [...=criquet] →\
-[...=lézard] → [...=buse]
+b) La chaîne la plus longue, du producteur au dernier consommateur, séparés par « ; » : [liste ex2-g long]
 ::::
 
-c) Si les lapins disparaissent, les mulots risquent : ☐ d'augmenter, car le renard n'a plus faim ☑ de diminuer, car le renard en mangera plus ☐ de rester aussi nombreux
+c) Si les lapins disparaissent, les mulots risquent : [choix ex2-f] ○ d'augmenter, car le renard n'a plus faim ○ de diminuer, car le renard en mangera plus ○ de rester aussi nombreux
 
 ## Exercice 3 : Le pin et son champignon — comme au brevet ⭐
 
@@ -47,11 +46,11 @@ Des filaments de champignon entourent les racines du pin. **Cette association es
 
 1\. Définis le mot « symbiose ».
 
-[lignes 1]
+[rédaction ex3-a 1 ligne]
 ::::
 
-2\. Masse sans champignon : [...=2] g ; avec : [...=6] g ; soit [...=3] fois plus.
+2\. Masse sans champignon : [nombre ex3-b court] g ; avec : [nombre ex3-c court] g ; soit [nombre ex3-d court] fois plus.
 
 3\. À l'aide des deux documents, explique pourquoi l'association du pin et du champignon est une symbiose.
 
-[lignes 3]
+[rédaction ex3-e 3 lignes]

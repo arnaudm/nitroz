@@ -10,10 +10,10 @@ duree: 15 min
 
 | Définition | Le mot |
 |---|---|
-| a) Une cellule du système nerveux. | [...=neurone] |
-| b) La zone où un neurone transmet le message au neurone suivant. | [...=synapse] |
-| c) L'information qui circule dans les nerfs. | [...=message nerveux] |
-| d) Un organe qui analyse les messages et en envoie d'autres, comme le cerveau. | [...=centre nerveux] |
+| a) Une cellule du système nerveux. | [texte ex1-a] |
+| b) La zone où un neurone transmet le message au neurone suivant. | [texte ex1-b] |
+| c) L'information qui circule dans les nerfs. | [texte ex1-c] |
+| d) Un organe qui analyse les messages et en envoie d'autres, comme le cerveau. | [texte ex1-d] |
 
 ## Exercice 2 : Légender un neurone
 
@@ -24,12 +24,12 @@ duree: 15 min
 
 Écris le nom de chaque repère. *Exemple :* 1 → **noyau**
 
-2\. [...=corps cellulaire]
+2\. [texte ex2-a long]
 
-3\. [...=axone] 4\. [...=synapse]
+3\. [texte ex2-b moyen] 4\. [texte ex2-c moyen]
 ::::
 
-e) À la synapse, le message passe grâce à : ☐ un contact direct ☑ un neurotransmetteur
+e) À la synapse, le message passe grâce à : [choix ex2-d] ○ un contact direct ○ un neurotransmetteur
 
 ## Exercice 3 : La règle et le sommeil ⭐
 
@@ -45,13 +45,13 @@ e) À la synapse, le message passe grâce à : ☐ un contact direct ☑ un neur
 
 1\. Décris le trajet du message nerveux, de l'œil qui voit la règle tomber jusqu'aux muscles de la main.
 
-[lignes 3]
+[rédaction ex3-a 3 lignes]
 ::::
 
-2\. Relève le temps de réaction. Nuit de 8 h : [...=0,2] s ; nuit de 4 h : [...=0,25] s
+2\. Relève le temps de réaction. Nuit de 8 h : [nombre ex3-b court] s ; nuit de 4 h : [nombre ex3-c court] s
 
-3\. Le test témoin est celui fait après : ☑ la nuit de 8 h ☐ la nuit de 4 h
+3\. Le test témoin est celui fait après : [choix ex3-d] ○ la nuit de 8 h ○ la nuit de 4 h
 
 4\. Explique ce que montre cette expérience sur l'effet d'une nuit courte.
 
-[lignes 3]
+[rédaction ex3-e 3 lignes]

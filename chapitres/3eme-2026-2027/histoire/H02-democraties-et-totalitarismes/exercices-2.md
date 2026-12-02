@@ -12,19 +12,21 @@ duree: 20 min
 
 [colonne]
 
-*Exemple (autre document) :* « C'est une affiche électorale du parti nazi, en Allemagne, en 1932. »
+*Exemple (autre document) :* nature : affiche ; ville : Berlin ; date : juillet 1932.
 
-1\. Nature du document ? Quand et où a-t-il été pris ?
+1\. Présente le document.
 
-[lignes 2]
+Nature : [texte ex1-d moyen]\
+Ville : [texte ex1-e moyen]\
+Date (mois et année) : [texte ex1-f moyen]
 
 2\. Pourquoi, selon toi, tous ces gens sont-ils rassemblés devant la Bourse ?
 
-[lignes 2]
+[rédaction ex1-b 2 lignes]
 
 3\. Cite deux conséquences de cette crise en Europe dans les années 1930.
 
-[lignes 2]
+[rédaction ex1-c 2 lignes]
 ::::
 
 ## Exercice 2 : Analyser un témoignage — comme au brevet ⭐
@@ -35,8 +37,8 @@ duree: 20 min
 
 1\. Relève trois moyens utilisés par le régime nazi pour contrôler la population.
 
-[lignes 2]
+[rédaction ex2-a 2 lignes]
 
 2\. Explique en quelques lignes pourquoi ce témoignage montre que l'Allemagne nazie est un **régime totalitaire**.
 
-[lignes 3]
+[rédaction ex2-b 3 lignes]

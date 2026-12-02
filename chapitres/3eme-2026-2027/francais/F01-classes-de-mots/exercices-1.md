@@ -11,11 +11,11 @@ Recopie chaque mot sous sa classe, un mot par case : *maison, joyeux, nous, cour
 
 | Nom | Déterminant | Adjectif | Pronom | Verbe |
 |---|---|---|---|---|
-| [...=maison] | [...=cette] | [...=joyeux] | [...=nous] | [...=courir] |
+| [texte ex1-a] | [texte ex1-b] | [texte ex1-c] | [texte ex1-d] | [texte ex1-e] |
 
 | Adverbe | Préposition | Conj. de coordination | Conj. de subordination | Interjection |
 |---|---|---|---|---|
-| [...=lentement] | [...=avec] | [...=mais] | [...=parce que] | [...=hélas] |
+| [texte ex1-f] | [texte ex1-g] | [texte ex1-h] | [texte ex1-i] | [texte ex1-j] |
 
 ## Exercice 2 : Donner la classe de chaque mot
 
@@ -26,21 +26,21 @@ Recopie chaque mot sous sa classe, un mot par case : *maison, joyeux, nous, cour
 *« Hier, mon petit frère a mangé rapidement une énorme glace à la vanille. »*
 
 ::::colonnes
-- Hier : [...=adverbe]
-- mon : [...=déterminant|déterminant possessif]
-- petit : [...=adjectif|adjectif qualificatif]
-- frère : [...=nom|nom commun]
-- a mangé : [...=verbe]
-- rapidement : [...=adverbe]
+- Hier : [texte ex2-a long]
+- mon : [texte ex2-b long]
+- petit : [texte ex2-c long]
+- frère : [texte ex2-d long]
+- a mangé : [texte ex2-e long]
+- rapidement : [texte ex2-f long]
 
 [colonne]
 
-- une : [...=déterminant|article|article indéfini]
-- énorme : [...=adjectif|adjectif qualificatif]
-- glace : [...=nom|nom commun]
-- à : [...=préposition]
-- la : [...=déterminant|article|article défini]
-- vanille : [...=nom|nom commun]
+- une : [texte ex2-g long]
+- énorme : [texte ex2-h long]
+- glace : [texte ex2-i long]
+- à : [texte ex2-j long]
+- la : [texte ex2-k long]
+- vanille : [texte ex2-l long]
 ::::
 
 ## Exercice 3 : Trouver l'intrus ⭐
@@ -49,7 +49,7 @@ Dans chaque liste, un mot n'a pas la même classe que les autres. Recopie-le, pu
 
 | Liste | Intrus | Sa classe |
 |---|---|---|
-| 1. *table – liberté – chanter – Lyon – courage* | [...=chanter] | [...=verbe] |
-| 2. *souvent – très – hier – rapide – bientôt* | [...=rapide] | [...=adjectif\|adjectif qualificatif] |
-| 3. *mais – car – donc – quand – ou* | [...=quand] | [...=conjonction de subordination] |
-| 4. *dans – pour – sans – avec – lui* | [...=lui] | [...=pronom\|pronom personnel] |
+| 1. *table – liberté – chanter – Lyon – courage* | [texte ex3-a] | [texte ex3-b] |
+| 2. *souvent – très – hier – rapide – bientôt* | [texte ex3-c] | [texte ex3-d] |
+| 3. *mais – car – donc – quand – ou* | [texte ex3-e] | [texte ex3-f] |
+| 4. *dans – pour – sans – avec – lui* | [texte ex3-g] | [texte ex3-h] |

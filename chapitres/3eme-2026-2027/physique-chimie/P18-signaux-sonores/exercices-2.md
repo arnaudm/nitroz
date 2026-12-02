@@ -1,9 +1,10 @@
 ---
 titre: Les signaux sonores
 duree: 20 min
+calculatrice: oui
 ---
 
-Calculatrice autorisée. Vitesse du son dans l'air : $340$ m/s.
+Vitesse du son dans l'air : $340$ m/s.
 
 ## Exercice 1 : Lire un oscillogramme
 
@@ -14,37 +15,37 @@ Calculatrice autorisée. Vitesse du son dans l'air : $340$ m/s.
 
 Le son d'une flûte, vu à l'oscilloscope. *Exemple :* $T = 2$ ms $= 0{,}002$ s, donc $f = 1 \div 0{,}002 = 500$ Hz.
 
-a) Période : $T =$ [...=4] ms
+a) Période : $T =$ [nombre ex1-a court] ms
 
-b) En secondes : $T =$ [...=0,004] s
+b) En secondes : $T =$ [nombre ex1-b moyen] s
 
-c) Fréquence : $f =$ [...=250] Hz
+c) Fréquence : $f =$ [nombre ex1-c court] Hz
 
-d) ☐ infrason ☑ audible ☐ ultrason
+d) Ce son est : [choix ex1-d] ○ infrason ○ audible ○ ultrason
 ::::
 
 ## Exercice 2 : Calculer une durée ou une vitesse
 
-*Exemple :* un son parcourt $680$ m dans l'air : $t = 680 \div 340 = 2$ s.
+Calcule. *Exemple :* un son parcourt $680$ m dans l'air : $t = 680 \div 340 = 2$ s.
 
-a) Un orage est à $1{,}7$ km. Combien de temps le tonnerre met-il pour arriver ? $t =$ [...=5] s
+a) Un orage est à $1{,}7$ km. Combien de temps le tonnerre met-il pour arriver ? $t =$ [nombre ex2-a court] s
 
-b) Un son parcourt $85$ m en $0{,}25$ s. Formule : [...=$v = \frac{d}{t}$], donc $v =$ [...=340] m/s
+b) Un son parcourt $85$ m en $0{,}25$ s. Formule : [expression ex2-b moyen], donc $v =$ [nombre ex2-c court] m/s
 
 ## Exercice 3 : Protéger ses oreilles
 
 Écouté longtemps, un son abîme l'oreille à partir de $85$ dB. Est-il dangereux ? *Exemple :* rue, $70$ dB : **non**.
 
 ::::colonnes
-a) Une conversation, $60$ dB : ☐ oui ☑ non
+a) Une conversation, $60$ dB : [choix ex3-a] ○ oui ○ non
 
-b) Un casque audio à fond, $100$ dB : ☑ oui ☐ non
+b) Un casque audio à fond, $100$ dB : [choix ex3-b] ○ oui ○ non
 
 [colonne]
 
-c) Une tondeuse à gazon, $90$ dB : ☑ oui ☐ non
+c) Une tondeuse à gazon, $90$ dB : [choix ex3-c] ○ oui ○ non
 
-d) Une classe calme, $40$ dB : ☐ oui ☑ non
+d) Une classe calme, $40$ dB : [choix ex3-d] ○ oui ○ non
 ::::
 
 ## Exercice 4 : Le départ du 100 m — comme au brevet ⭐
@@ -53,10 +54,10 @@ d) Une classe calme, $40$ dB : ☐ oui ☑ non
 
 Calcule la durée mise par le son pour parcourir $100$ m, au centième (1). Le chronomètre affiche $12{,}50$ s : calcule la vraie durée de la course (2).
 
-[cadre 2]
+[calcul ex4-a 2 lignes]
 
-1\. $t \approx$ [...=0,29] s · 2. Vraie durée : [...=12,79] s
+1\. $t \approx$ [nombre ex4-b moyen] s · 2. Vraie durée : [nombre ex4-c moyen] s
 
 3\. Explique pourquoi il vaut mieux déclencher le chronomètre en voyant la fumée du pistolet.
 
-[lignes 2]
+[rédaction ex4-d 2 lignes]

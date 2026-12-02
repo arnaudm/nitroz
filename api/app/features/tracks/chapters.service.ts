@@ -1,10 +1,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { parseHTML } from 'linkedom';
+
+import { entriesOf, parseAnswerKey } from './answer-key';
+import type { AnswerKeyDoc, KeySheet } from './answer-key';
+import { toDeclaredForm } from './declared-form';
+import type { DeclaredForm } from './declared-form';
 import { reminderOf } from './reminder';
-import { renderFiche } from './render';
-import { toForm } from './worksheet';
-import type { WorksheetForm } from './worksheet';
+import { QUESTION_ID, renderFiche, renderInline } from './render';
+import { exerciseOf } from './worksheet';
+import type { Question, WorksheetForm } from './worksheet';
 import { findChaptersDir, frontMatter, getTrack } from './tracks.service';
 import type { SubjectCode } from './tracks.service';
 
@@ -128,9 +134,17 @@ export const getLessonHtml = (trackCode: string, code: string): string | null =>
   return html;
 };
 
+const chapterDir = (trackCode: string, code: string) => {
+  const chapter = getTrack(trackCode)
+    ?.subjects.flatMap((s) => s.chapters)
+    .find((c) => c.code === code);
+  return chapter?.dir ? path.join(findChaptersDir(), trackCode, chapter.dir) : null;
+};
+
 const forms = new Map<string, WorksheetForm | null>();
 
-// La feuille N en formulaire, préparée une fois puis gardée en mémoire
+// La feuille N en formulaire, préparée une fois puis gardée en mémoire : la fiche seule,
+// les réponses lues dans le corrigé, qui ne quittent jamais le serveur
 export const getWorksheetForm = (
   trackCode: string,
   code: string,
@@ -140,19 +154,17 @@ export const getWorksheetForm = (
   if (forms.has(key)) {
     return forms.get(key)!;
   }
-  const chapter = getTrack(trackCode)
-    ?.subjects.flatMap((s) => s.chapters)
-    .find((c) => c.code === code);
-  const file = chapter?.dir
-    ? path.join(findChaptersDir(), trackCode, chapter.dir, `exercices-${worksheet}.md`)
-    : null;
+  const dir = chapterDir(trackCode, code);
+  const file = dir ? path.join(dir, `exercices-${worksheet}.md`) : null;
   const form =
-    file && fs.existsSync(file)
-      ? toForm(
-          renderFiche(file, (name) => `/api/tracks/${trackCode}/chapters/${code}/figures/${name}`),
+    dir && file && fs.existsSync(file)
+      ? formOfFiles(
+          file,
+          path.join(dir, 'corrige.md'),
           code,
           worksheet,
-        )
+          `/api/tracks/${trackCode}/chapters/${code}/figures/`,
+        ).form
       : null;
   forms.set(key, form);
   return form;
@@ -160,30 +172,28 @@ export const getWorksheetForm = (
 
 const answerKeys = new Map<string, string | null>();
 
-// Le corrigé d'une feuille : la partie « # Feuille N » de corrige.md
-export const getAnswerKeyHtml = (trackCode: string, code: string, worksheet: number) => {
-  const key = `${trackCode}/${code}/${worksheet}`;
+// Le corrigé d'une feuille, tel qu'il s'affiche ; forStudent : sans « Pour le parent »,
+// qui ne part jamais vers le navigateur de l'élève
+export const getAnswerKeyHtml = (
+  trackCode: string,
+  code: string,
+  worksheet: number,
+  { forStudent }: { forStudent: boolean },
+) => {
+  const key = `${trackCode}/${code}/${worksheet}/${forStudent ? 'student' : 'adult'}`;
   if (answerKeys.has(key)) {
     return answerKeys.get(key)!;
   }
-  const chapter = getTrack(trackCode)
-    ?.subjects.flatMap((s) => s.chapters)
-    .find((c) => c.code === code);
-  const file = chapter?.dir
-    ? path.join(findChaptersDir(), trackCode, chapter.dir, 'corrige.md')
+  const dir = chapterDir(trackCode, code);
+  const html = dir
+    ? answerKeyHtmlOf(
+        path.join(dir, 'corrige.md'),
+        path.join(dir, `exercices-${worksheet}.md`),
+        worksheet,
+        (name) => `/api/tracks/${trackCode}/chapters/${code}/figures/${name}`,
+        { forStudent },
+      )
     : null;
-  let html: string | null = null;
-  if (file && fs.existsSync(file)) {
-    const rendered = renderFiche(
-      file,
-      (name) => `/api/tracks/${trackCode}/chapters/${code}/figures/${name}`,
-    );
-    // chaque partie commence par son titre <h1>Feuille N</h1>
-    const part = rendered
-      .split(/(?=<h1[^>]*>)/)
-      .find((p) => new RegExp(`^<h1[^>]*>\\s*Feuille ${worksheet}\\b`).test(p));
-    html = part ? part.replace(/^<h1[^>]*>[\s\S]*?<\/h1>\s*/, '') : null;
-  }
   answerKeys.set(key, html);
   return html;
 };
@@ -214,37 +224,156 @@ export const getBoxLabel = (trackCode: string, code: string, box: number): strin
     : null;
 };
 
-// Une partie « ## Exercice N » d'un Markdown (feuille, ou une feuille du corrigé)
-const exerciseOf = (markdown: string, exercise: number) =>
+// Une partie « ## Exercice N » d'un Markdown (une feuille)
+const exercisePart = (markdown: string, exercise: number) =>
   markdown
     .split(/^(?=## )/m)
     .find((part) => new RegExp(`^## Exercice ${exercise}\\b`).test(part))
     ?.trim() ?? null;
 
-// Pour corriger une rédaction : l'énoncé de l'exercice et sa partie du corrigé,
-// en Markdown, sans réponse attendue en marque ni explication
-export const getExerciseForAi = (
+const calculatorOf = (markdown: string) => {
+  const value = frontMatter(markdown).calculatrice?.trim();
+  return value === 'oui' ? true : value === 'non' ? false : null;
+};
+
+// Le corrigé d'un chapitre, lu dans son fichier
+export const readAnswerKey = (keyFile: string): AnswerKeyDoc | null =>
+  fs.existsSync(keyFile) ? parseAnswerKey(fs.readFileSync(keyFile, 'utf8')) : null;
+
+export const keySheetOf = (doc: AnswerKeyDoc | null, worksheet: number): KeySheet | null =>
+  doc?.sheets.find((s) => s.number === worksheet) ?? null;
+
+// Une feuille en formulaire : la fiche seule, les réponses lues dans l'entrée du corrigé
+// de chaque question (docs/03-specs/format-exercices.md, format-corrige.md) ; figures :
+// l'adresse du dossier figures/
+export const formOfFiles = (
+  file: string,
+  keyFile: string,
+  code: string,
+  worksheet: 1 | 2,
+  figures: string,
+): DeclaredForm => {
+  const declared = toDeclaredForm(
+    renderFiche(file, (name) => `${figures}${name}`),
+    code,
+    worksheet,
+    keySheetOf(readAnswerKey(keyFile), worksheet),
+  );
+  declared.form.calculator = calculatorOf(fs.readFileSync(file, 'utf8'));
+  return declared;
+};
+
+// Le corrigé d'une feuille, tel qu'il s'affiche : sans ses blocs de correction, chaque
+// explication sous le titre de son exercice lu dans la feuille ; forStudent : sans « Pour
+// le parent », qui ne part jamais vers le navigateur de l'élève
+export const answerKeyHtmlOf = (
+  keyFile: string,
+  file: string,
+  worksheet: number,
+  imageUrl: (name: string) => string,
+  { forStudent = false }: { forStudent?: boolean } = {},
+) => {
+  if (!fs.existsSync(keyFile)) {
+    return null;
+  }
+  const part = renderFiche(keyFile, imageUrl)
+    .split(/(?=<h1[^>]*>)/)
+    .find((p) => new RegExp(`^<h1[^>]*>\\s*Feuille ${worksheet}\\b`).test(p));
+  if (!part) {
+    return null;
+  }
+  const titles = new Map(
+    [...fs.readFileSync(file, 'utf8').matchAll(/^## (Exercice (\d+)\b.*)$/gm)].map(
+      ([, heading, n]) => [n, heading.trim()],
+    ),
+  );
+  const { document } = parseHTML(
+    `<!doctype html><html><body><div id="k">${part.replace(/^<h1[^>]*>[\s\S]*?<\/h1>\s*/, '')}</div></body></html>`,
+  );
+  const root = document.getElementById('k')!;
+  for (const h2 of root.querySelectorAll('h2')) {
+    const n = /^Exercice (\d+)$/.exec(h2.textContent?.trim() ?? '')?.[1];
+    const title = n && titles.get(n);
+    if (title) {
+      h2.innerHTML = renderInline(title);
+    }
+  }
+  if (forStudent) {
+    root.querySelectorAll('.pour-le-parent').forEach((box) => box.remove());
+  }
+  return root.innerHTML;
+};
+
+// Une feuille telle que l'IA la lit : chaque champ en [...], les options des choix avec
+// ○ ou ☐, les zones nommées, l'exemple rempli, sans indice
+export const statementForAi = (markdown: string) =>
+  markdown
+    .replace(/^---\n[\s\S]*?\n---\n/, '')
+    .replace(/^::: indice(?: [^\n]*)?\n[\s\S]*?\n:::$/gm, '')
+    .replace(
+      new RegExp(
+        `\\[(?:nombre|fraction|expression|texte|liste) ${QUESTION_ID}(?: (?:court|moyen|long))?(?: formule)?\\]`,
+        'g',
+      ),
+      '[...]',
+    )
+    .replace(new RegExp(`\\[(?:choix|choix-multiple) ${QUESTION_ID}\\] ?`, 'g'), '')
+    .replace(
+      new RegExp(`\\[calcul ${QUESTION_ID} \\d+ lignes?(?: formule)?\\]`, 'g'),
+      '[zone de calcul]',
+    )
+    .replace(
+      new RegExp(`\\[rédaction ${QUESTION_ID} \\d+ lignes?(?: formule)?\\]`, 'g'),
+      '[zone de rédaction]',
+    )
+    .replace(/\[exemple=([^\]]*)\]/g, '$1');
+
+// Pour corriger une zone, et seulement elle : l'énoncé de son exercice,
+// son entrée (sa cible, ses critères), l'explication de son exercice, les erreurs fréquentes
+// de la feuille, la calculatrice pour une zone de calcul. Jamais les entrées des autres
+// questions, ni « Pour le parent ».
+export const zoneForAi = (
+  ficheMarkdown: string,
+  key: KeySheet,
+  question: Question,
+): { statement: string; answerKey: string } | null => {
+  const exercise = exerciseOf(question);
+  const statement = exercisePart(statementForAi(ficheMarkdown), exercise);
+  const part = key.exercises.find((e) => e.number === exercise);
+  const entry = entriesOf(key).get(question.ref.replace(/^.*-f\d-/, ''));
+  if (!statement || !part || !entry) {
+    return null;
+  }
+  const calculator = calculatorOf(ficheMarkdown);
+  const answerKey = [
+    [
+      'Critères de cette zone :',
+      ...(entry.target === undefined ? [] : [`Cible : $${entry.target}$`]),
+      ...entry.criteria.map((c) => `${c.kind} : ${c.text}`),
+    ].join('\n'),
+    ...(part.explanation ? [`Explication de l'exercice :\n${part.explanation}`] : []),
+    ...key.frequentErrors.map((box) => `Erreurs fréquentes à surveiller :\n${box.markdown}`),
+    ...(question.kind === 'calc' && calculator !== null
+      ? [calculator ? 'Calculatrice autorisée.' : 'Sans calculatrice.']
+      : []),
+  ].join('\n\n');
+  return { statement, answerKey };
+};
+
+// Ce que l'IA reçoit pour corriger une zone d'une feuille d'un chapitre
+export const getZoneForAi = (
   trackCode: string,
   code: string,
   worksheet: number,
-  exercise: number,
+  question: Question,
 ) => {
-  const chapter = getTrack(trackCode)
-    ?.subjects.flatMap((s) => s.chapters)
-    .find((c) => c.code === code);
-  if (!chapter?.dir) {
+  const dir = chapterDir(trackCode, code);
+  if (!dir) {
     return null;
   }
-  const dir = path.join(findChaptersDir(), trackCode, chapter.dir);
-  const read = (name: string) =>
-    fs.existsSync(path.join(dir, name)) ? fs.readFileSync(path.join(dir, name), 'utf8') : '';
-  const statement = exerciseOf(
-    read(`exercices-${worksheet}.md`).replace(/\[\.\.\.(?:[=~][^\]]*)?\]/g, '[...]'),
-    exercise,
-  );
-  const keyPart = read('corrige.md')
-    .split(/^(?=# )/m)
-    .find((part) => new RegExp(`^# Feuille ${worksheet}\\b`).test(part));
-  const answerKey = keyPart ? exerciseOf(keyPart, exercise) : null;
-  return statement && answerKey ? { statement, answerKey } : null;
+  const fiche = path.join(dir, `exercices-${worksheet}.md`);
+  const key = keySheetOf(readAnswerKey(path.join(dir, 'corrige.md')), worksheet);
+  return key && fs.existsSync(fiche)
+    ? zoneForAi(fs.readFileSync(fiche, 'utf8'), key, question)
+    : null;
 };

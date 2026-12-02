@@ -8,15 +8,15 @@ duree: 15 min
 Coche vrai ou faux. *Exemple :* « Le Soleil émet de la lumière. » : **vrai**.
 
 ::::colonnes
-a) Un rayonnement traverse le vide. ☑ vrai ☐ faux
+a) Un rayonnement traverse le vide. [choix ex1-a] ○ vrai ○ faux
 
-b) Ton corps émet des infrarouges. ☑ vrai ☐ faux
+b) Ton corps émet des infrarouges. [choix ex1-b] ○ vrai ○ faux
 
 [colonne]
 
-c) Absorber un rayonnement réchauffe. ☑ vrai ☐ faux
+c) Absorber un rayonnement réchauffe. [choix ex1-c] ○ vrai ○ faux
 
-d) Le blanc absorbe plus que le noir. ☐ vrai ☑ faux
+d) Le blanc absorbe plus que le noir. [choix ex1-d] ○ vrai ○ faux
 ::::
 
 ## Exercice 2 : Expliquer l'effet de serre
@@ -28,22 +28,22 @@ d) Le blanc absorbe plus que le noir. ☐ vrai ☑ faux
 
 Écris le mot de chaque repère : *lumière, infrarouges, gaz à effet de serre* ou *espace*. *Exemple :* la bande du bas : le **sol**.
 
-① [...=lumière|lumière visible|la lumière] · ② [...=infrarouges|infrarouge|les infrarouges]
+① [texte ex2-a long] · ② [texte ex2-b long]
 
-③ [...=gaz à effet de serre|les gaz à effet de serre] · ④ [...=espace|l'espace]
+③ [texte ex2-c long] · ④ [texte ex2-d long]
 ::::
 
-Les gaz à effet de serre absorbent surtout : ☐ la lumière du Soleil ☑ les infrarouges émis par le sol
+Les gaz à effet de serre absorbent surtout : [choix ex2-e] ○ la lumière du Soleil ○ les infrarouges émis par le sol
 
 ## Exercice 3 : Le CO₂ dans l'air
 
-*Exemple :* un prix passe de $100$ € à $120$ € : $+20$ €, il est multiplié par $1{,}2$, soit $+20$ %.
+Calcule. *Exemple :* un prix passe de $100$ € à $120$ € : $+20$ €, il est multiplié par $1{,}2$, soit $+20$ %.
 
 Dans l'air, le CO₂ est passé de $280$ ppm en 1850 à $420$ ppm aujourd'hui.
 
-a) Hausse : [...=140] ppm · b) Multiplié par : [...=1,5] · c) Soit : $+$ [...=50] %
+a) Hausse : [nombre ex3-a court] ppm · b) Multiplié par : [nombre ex3-b court] · c) Soit : $+$ [nombre ex3-c court] %
 
-d) Lequel n'est **pas** un gaz à effet de serre ? ☐ CO₂ ☐ méthane ☐ vapeur d'eau ☑ dioxygène
+d) Lequel n'est **pas** un gaz à effet de serre ? [choix ex3-d] ○ CO₂ ○ méthane ○ vapeur d'eau ○ dioxygène
 
 ## Exercice 4 : Le chauffe-eau solaire — comme au brevet ⭐
 
@@ -51,10 +51,10 @@ d) Lequel n'est **pas** un gaz à effet de serre ? ☐ CO₂ ☐ méthane ☐ va
 
 Calcule la puissance reçue par les capteurs (1), la puissance transférée à l'eau (2), puis l'énergie reçue par l'eau en $3$ h, en kWh (3). Rappel : $E = P \times t$.
 
-[cadre 2]
+[calcul ex4-a 2 lignes]
 
-1\. [...=3200] W · 2. [...=1600] W · 3. [...=4,8] kWh
+1\. [nombre ex4-b moyen] W · 2. [nombre ex4-c moyen] W · 3. [nombre ex4-d court] kWh
 
 4\. Pourquoi les capteurs sont-ils noirs ?
 
-[lignes 2]
+[rédaction ex4-e 2 lignes]

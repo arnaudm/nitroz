@@ -7,12 +7,12 @@ duree: 15 min
 
 Coche le procédé. *Exemple :* « Bravo, quel courage de frapper plus petit que soi ! » → **ironie**
 
-| | Ironie | Caricature | Pathétique |
+| Phrase | Ironie | Caricature | Pathétique |
 |---|---|---|---|
-| a) « Quelle belle idée de raser la forêt pour un parking ! » | ☑ | ☐ | ☐ |
-| b) « Il mangeait pour dix et ne payait jamais personne. » | ☐ | ☑ | ☐ |
-| c) « Pieds nus dans la neige, la fillette tendait sa main gelée. » | ☐ | ☐ | ☑ |
-| d) « Son nez était si long qu'il entrait une minute avant lui. » | ☐ | ☑ | ☐ |
+| a) « Quelle belle idée de raser la forêt pour un parking ! » | [choix ex1-a] ○ | ○ | ○ |
+| b) « Il mangeait pour dix et ne payait jamais personne. » | [choix ex1-b] ○ | ○ | ○ |
+| c) « Pieds nus dans la neige, la fillette tendait sa main gelée. » | [choix ex1-c] ○ | ○ | ○ |
+| d) « Son nez était si long qu'il entrait une minute avant lui. » | [choix ex1-d] ○ | ○ | ○ |
 
 ## Exercice 2 : Lire « Melancholia »
 
@@ -31,20 +31,20 @@ Coche le procédé. *Exemple :* « Bravo, quel courage de frapper plus petit que
 
 *Exemple :* Recopie le nom du 6e vers qui désigne l'usine → *prison*
 
-1\. Recopie le nom du premier vers qui désigne les victimes : [...=enfants]
+1\. Recopie le nom du premier vers qui désigne les victimes : [texte ex2-a moyen]
 
-2\. Combien d'heures par jour travaillent-ils ? Écris le nombre en chiffres : [...=15]
+2\. Combien d'heures par jour travaillent-ils ? Écris le nombre en chiffres : [nombre ex2-b court]
 
-3\. Recopie les deux noms de lieux du vers « Innocents… », dans l'ordre : [...=bagne] puis [...=enfer]
+3\. Recopie les deux noms de lieux du vers « Innocents… », dans l'ordre : [texte ex2-c moyen] puis [texte ex2-d moyen]
 
 ## Exercice 3 : Comme au brevet ⭐
 
-1\. « Innocents dans un bagne, anges dans un enfer » : ☐ comparaison ☑ antithèse ☐ ironie
+1\. « Innocents dans un bagne, anges dans un enfer » : [choix ex3-a] ○ comparaison ○ antithèse ○ ironie
 
-2\. Le registre du poème : ☐ comique ☐ ironique ☑ pathétique
+2\. Le registre du poème : [choix ex3-b] ○ comique ○ ironique ○ pathétique
 
-3\. Hugo dénonce : ☐ la paresse des enfants ☑ le travail des enfants ☐ l'école
+3\. Hugo dénonce : [choix ex3-c] ○ la paresse des enfants ○ le travail des enfants ○ l'école
 
 4\. Que veut provoquer Hugo chez le lecteur, et par quel moyen ? Réponds en 2 phrases, avec une citation entre guillemets.
 
-[lignes 2]
+[rédaction ex3-d 2 lignes]

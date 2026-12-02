@@ -11,11 +11,11 @@ duree: 15 min
 | Capteur | Lettre |
 |---|---|
 | *Exemple :* capteur de pluie | **F** |
-| a) Capteur de température | [...=C] |
-| b) Capteur de luminosité | [...=D] |
-| c) Détecteur de présence infrarouge | [...=B] |
-| d) Capteur à ultrasons | [...=E] |
-| e) Capteur de fin de course | [...=A] |
+| a) Capteur de température | [texte ex1-a] |
+| b) Capteur de luminosité | [texte ex1-b] |
+| c) Détecteur de présence infrarouge | [texte ex1-c] |
+| d) Capteur à ultrasons | [texte ex1-d] |
+| e) Capteur de fin de course | [texte ex1-e] |
 
 [colonne]
 
@@ -32,17 +32,17 @@ duree: 15 min
 Écris la fonction de chaque constituant : *acquérir*, *traiter* ou *communiquer*. *Exemple :* clavier → **acquérir**.
 
 ::::colonnes
-- écran LCD : [...=communiquer]
-- microcontrôleur : [...=traiter]
-- capteur d'humidité : [...=acquérir]
-- buzzer : [...=communiquer]
+- écran LCD : [texte ex2-a moyen]
+- microcontrôleur : [texte ex2-b moyen]
+- capteur d'humidité : [texte ex2-c moyen]
+- buzzer : [texte ex2-d moyen]
 
 [colonne]
 
-- bouton-poussoir : [...=acquérir]
-- module Wi-Fi qui envoie une alerte : [...=communiquer]
-- carte programmable : [...=traiter]
-- voyant LED « batterie faible » : [...=communiquer]
+- bouton-poussoir : [texte ex2-e moyen]
+- module Wi-Fi qui envoie une alerte : [texte ex2-f moyen]
+- carte programmable : [texte ex2-g moyen]
+- voyant LED « batterie faible » : [texte ex2-h moyen]
 ::::
 
 ## Exercice 3 : Logique ou analogique ? ⭐
@@ -51,9 +51,9 @@ Coche le type d'information fournie par chaque capteur.
 
 | Capteur | Logique (0 ou 1) | Analogique (valeur qui varie) |
 |---|---|---|
-| a) Bouton-poussoir | ☑ | ☐ |
-| b) Capteur de température | ☐ | ☑ |
-| c) Détecteur de présence (« personne / pas personne ») | ☑ | ☐ |
-| d) Capteur de luminosité | ☐ | ☑ |
-| e) Capteur de fin de course | ☑ | ☐ |
-| f) Capteur de distance à ultrasons | ☐ | ☑ |
+| a) Bouton-poussoir | [choix ex3-a] ○ | ○ |
+| b) Capteur de température | [choix ex3-b] ○ | ○ |
+| c) Détecteur de présence (« personne / pas personne ») | [choix ex3-c] ○ | ○ |
+| d) Capteur de luminosité | [choix ex3-d] ○ | ○ |
+| e) Capteur de fin de course | [choix ex3-e] ○ | ○ |
+| f) Capteur de distance à ultrasons | [choix ex3-f] ○ | ○ |

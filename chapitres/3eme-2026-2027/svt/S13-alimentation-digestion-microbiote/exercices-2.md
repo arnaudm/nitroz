@@ -1,40 +1,41 @@
 ---
 titre: Alimentation, digestion et microbiote intestinal
 duree: 20 min
+calculatrice: oui
 ---
 
 ## Exercice 1 : Vrai ou faux ?
 
 Coche la bonne case. *Exemple :* « Les dents broient les aliments. » → **vrai**
 
-| | Vrai | Faux |
+| Phrase | Vrai | Faux |
 |---|---|---|
-| a) Les aliments passent dans le foie. | ☐ | ☑ |
-| b) Les nutriments passent dans le sang au niveau de l'intestin grêle. | ☑ | ☐ |
-| c) Nos enzymes digèrent les fibres. | ☐ | ☑ |
-| d) Le microbiote intestinal est surtout formé de bactéries. | ☑ | ☐ |
+| a) Les aliments passent dans le foie. | [choix ex1-a] ○ | ○ |
+| b) Les nutriments passent dans le sang au niveau de l'intestin grêle. | [choix ex1-b] ○ | ○ |
+| c) Nos enzymes digèrent les fibres. | [choix ex1-c] ○ | ○ |
+| d) Le microbiote intestinal est surtout formé de bactéries. | [choix ex1-d] ○ | ○ |
 
 ## Exercice 2 : Le mot exact
 
 Écris le mot du cours, au singulier, avec ses accents. *Exemple :* entre la bouche et l'estomac → **œsophage**
 
 ::::colonnes
-a) Elle découpe les aliments : [...=enzyme]
+a) Elle découpe les aliments : [texte ex2-a moyen]
 
-b) Une petite molécule qui passe dans le sang : [...=nutriment]
+b) Une petite molécule qui passe dans le sang : [texte ex2-b moyen]
 
 [colonne]
 
-c) L'organe où se fait l'absorption : [...=intestin grêle]
+c) L'organe où se fait l'absorption : [texte ex2-c long]
 
-d) Un repli de sa paroi : [...=villosité]
+d) Un repli de sa paroi : [texte ex2-d moyen]
 ::::
 
 ## Exercice 3 : À quoi sert le microbiote ? ⭐
 
 **Document :** des souris avec ou sans microbiote reçoivent la même nourriture (salmonelles : bactéries dangereuses). *(Données écrites pour l'exercice, inspirées d'études réelles.)*
 
-| | Avec microbiote | Sans microbiote |
+| Mesure | Avec microbiote | Sans microbiote |
 |---|---|---|
 | Nourriture pour garder le même poids (g par jour) | 4,0 | 5,2 |
 | Fibres du repas digérées | 40 % | moins de 5 % |
@@ -42,12 +43,14 @@ d) Un repli de sa paroi : [...=villosité]
 
 1\. Définis le microbiote intestinal.
 
-[lignes 1]
+[rédaction ex3-a 1 ligne]
 
-2\. Calcule combien de grammes de nourriture en plus les souris sans microbiote doivent manger chaque jour : [...=1,2] g. Compare ensuite les deux groupes pour les fibres et pour les salmonelles.
+2\. Calcule la nourriture que les souris sans microbiote doivent manger en plus chaque jour : [nombre ex3-b court] g
 
-[lignes 2]
+Compare ensuite les deux groupes pour les fibres et pour les salmonelles.
+
+[rédaction ex3-c 2 lignes]
 
 3\. Avec le document, explique deux rôles du microbiote, puis l'intérêt de manger varié et riche en fibres.
 
-[lignes 3]
+[rédaction ex3-d 3 lignes]

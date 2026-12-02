@@ -1,72 +1,71 @@
 ---
 titre: Grandeurs composées : vitesse, débit, conversions
 duree: 15 min
+calculatrice: oui
 ---
-
-Calculatrice autorisée.
 
 ## Exercice 1 : Échauffement : convertir des durées
 
 Complète. *Exemple :* 1 h 30 min = 1,5 h.
 
 ::::colonnes
-a) 2 h 15 min = [...=2,25] h
+a) 2 h 15 min = [nombre ex1-a court] h
 
-b) 45 min = [...=0,75] h
+b) 45 min = [nombre ex1-b court] h
 
-c) 0,2 h = [...=12] min
+c) 0,2 h = [nombre ex1-c court] min
 
 [colonne]
 
-d) 1,5 h = [...=90] min
+d) 1,5 h = [nombre ex1-d court] min
 
-e) 3,4 h = 3 h [...=24] min
+e) 3,4 h = 3 h [nombre ex1-e court] min
 ::::
 
 ## Exercice 2 : Calculer une vitesse
 
 Écris seulement le nombre. *Exemple :* 120 km en 2 h : $v = 120 \div 2 = 60$ km/h.
 
-a) Un train parcourt 450 km en 3 h. Sa vitesse : [...=150] km/h
+a) Un train parcourt 450 km en 3 h. Sa vitesse : [nombre ex2-a court] km/h
 
-b) Chloé court 10 km en 50 min. Sa vitesse : [...=12] km/h
+b) Chloé court 10 km en 50 min. Sa vitesse : [nombre ex2-b court] km/h
 
-c) Un guépard parcourt 300 m en 10 s. Sa vitesse : [...=30] m/s
+c) Un guépard parcourt 300 m en 10 s. Sa vitesse : [nombre ex2-c court] m/s
 
 ## Exercice 3 : Calculer une distance ou une durée
 
 Écris seulement le nombre. *Exemple :* à 80 km/h pendant 2 h : $d = 80 \times 2 = 160$ km.
 
-a) Nassim roule à vélo à 15 km/h pendant 2 h 30 min. Distance parcourue : [...=37,5] km
+a) Nassim roule à vélo à 15 km/h pendant 2 h 30 min. Distance parcourue : [nombre ex3-a court] km
 
-b) Un avion vole à 900 km/h. Durée pour parcourir 2 700 km : [...=3] h
+b) Un avion vole à 900 km/h. Durée pour parcourir 2 700 km : [nombre ex3-b court] h
 
-c) Une voiture roule à 90 km/h. Durée pour parcourir 30 km : [...=20] min
+c) Une voiture roule à 90 km/h. Durée pour parcourir 30 km : [nombre ex3-c court] min
 
 ## Exercice 4 : Le trajet de Sofia ⭐
 
 Sofia part de chez elle à vélo à 8 h 10. Elle arrive au collège, à 6 km, à 8 h 34.
 
 ::::colonnes
-1\. Durée du trajet : [...=24] min
+1\. Durée du trajet : [nombre ex4-a court] min
 
 [colonne]
 
-2\. Cette durée : [...=0,4] h
+2\. Cette durée : [nombre ex4-b court] h
 ::::
 
 3\. Calcule la vitesse moyenne de Sofia, en km/h.
 
-[cadre 2]
+[calcul ex4-c 2 lignes]
 
-Vitesse moyenne : [...=15] km/h
+Vitesse moyenne : [nombre ex4-d court] km/h
 
 4\. Son frère Ilyes roule à 4 m/s. Lequel des deux roule le plus vite ? Justifie.
 
-[cadre 2]
+[calcul ex4-e 2 lignes]
 
-Le plus rapide : ☑ Sofia ☐ Ilyes
+Le plus rapide : [choix ex4-f] ○ Sofia ○ Ilyes
 
 ## Exercice 5 : La masse volumique
 
-Le fer : 7,8 g/cm³. *Exemple :* 10 cm³ de fer pèsent 78 g. Masse de 50 cm³ de fer : [...=390] g
+Le fer : 7,8 g/cm³. *Exemple :* 10 cm³ de fer pèsent 78 g. Masse de 50 cm³ de fer : [nombre ex5-a court] g

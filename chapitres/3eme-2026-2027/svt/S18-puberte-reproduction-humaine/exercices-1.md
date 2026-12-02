@@ -10,15 +10,15 @@ duree: 15 min
 ::::colonnes
 [figure appareil-feminin-numeros 58mm]
 
-2\. [...=trompe|trompe utérine|trompe de Fallope|oviducte] 3\. [...=utérus]\
-4\. [...=vagin]
+2\. [texte ex1-a moyen] 3\. [texte ex1-b moyen]\
+4\. [texte ex1-c moyen]
 
 [colonne]
 
 [figure appareil-masculin-numeros 58mm]
 
-5\. [...=testicule] 6\. [...=spermiducte|canal déférent]\
-7\. [...=urètre]
+5\. [texte ex1-d moyen] 6\. [texte ex1-e moyen]\
+7\. [texte ex1-f moyen]
 ::::
 
 ## Exercice 2 : Le rôle de chaque organe
@@ -26,24 +26,24 @@ duree: 15 min
 Écris le nom de l'organe, au singulier. *Exemple :* entoure l'urètre, sous la vessie → **prostate**
 
 ::::colonnes
-a) Fabrique les spermatozoïdes : [...=testicule]
+a) Fabrique les spermatozoïdes : [texte ex2-a moyen]
 
-b) Libère un ovule par cycle : [...=ovaire]
+b) Libère un ovule par cycle : [texte ex2-b moyen]
 
 [colonne]
 
-c) Lieu de la fécondation : [...=trompe|trompe utérine|trompe de Fallope|oviducte]
+c) Lieu de la fécondation : [texte ex2-c long]
 
-d) Lieu de la nidation : [...=utérus]
+d) Lieu de la nidation : [texte ex2-d moyen]
 ::::
 
 ## Exercice 3 : Choisir une méthode
 
 Coche la bonne réponse. *Exemple :* placé dans l'utérus → **le DIU (stérilet)**
 
-1\. Pour éviter une grossesse et les IST : ☑ le préservatif ☐ la pilule ☐ l'implant
+1\. Pour éviter une grossesse et les IST : [choix ex3-a] ○ le préservatif ○ la pilule ○ l'implant
 
-2\. Préservatif déchiré lors d'un rapport : ☐ attendre les règles ☑ contraception d'urgence, au plus tôt
+2\. Préservatif déchiré lors d'un rapport : [choix ex3-b] ○ attendre les règles ○ contraception d'urgence, au plus tôt
 
 ## Exercice 4 : Les hormones du cycle ⭐
 
@@ -56,13 +56,13 @@ Coche la bonne réponse. *Exemple :* placé dans l'utérus → **le DIU (stéril
 
 1\. Définis l'ovulation.
 
-[lignes 2]
+[rédaction ex4-a 2 lignes]
 
-2\. Ovulation : jour [...=14]\
-Progestérone la plus forte : jour [...=21]\
-En fin de cycle, elles : ☐ augmentent ☑ diminuent
+2\. Ovulation : jour [nombre ex4-b court]\
+Progestérone la plus forte : jour [nombre ex4-c court]\
+En fin de cycle, elles : [choix ex4-d] ○ augmentent ○ diminuent
 ::::
 
 3\. Explique pourquoi les règles arrivent en fin de cycle, puis pourquoi bloquer l'ovulation évite une grossesse.
 
-[lignes 3]
+[rédaction ex4-e 3 lignes]

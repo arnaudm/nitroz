@@ -8,17 +8,17 @@ duree: 15 min
 Coche le type de transformation. *Exemple :* du beurre fond dans la poêle : physique (un changement d'état).
 
 ::::colonnes
-a) Un clou rouille dehors. ☑ chimique ☐ physique
+a) Un clou rouille dehors. [choix ex1-a] ○ chimique ○ physique
 
-b) Du sucre se dissout dans le thé. ☐ chimique ☑ physique
+b) Du sucre se dissout dans le thé. [choix ex1-b] ○ chimique ○ physique
 
-c) Une bougie brûle. ☑ chimique ☐ physique
+c) Une bougie brûle. [choix ex1-c] ○ chimique ○ physique
 
 [colonne]
 
-d) De l'eau bout dans une casserole. ☐ chimique ☑ physique
+d) De l'eau bout dans une casserole. [choix ex1-d] ○ chimique ○ physique
 
-e) Un comprimé effervescent fait des bulles. ☑ chimique ☐ physique
+e) Un comprimé effervescent fait des bulles. [choix ex1-e] ○ chimique ○ physique
 ::::
 
 ## Exercice 2 : Compter les atomes
@@ -29,14 +29,16 @@ a) $2\,\text{H}_2 + \text{O}_2 \rightarrow 2\,\text{H}_2\text{O}$ · b) $\text{C
 
 | Équation | H à gauche | H à droite | O à gauche | O à droite | Ajustée ? |
 |---|---|---|---|---|---|
-| a) | [...=4] | [...=4] | [...=2] | [...=2] | ☑ oui ☐ non |
-| b) | [...=4] | [...=4] | [...=2] | [...=4] | ☐ oui ☑ non |
+| a) | [nombre ex2-a] | [nombre ex2-b] | [nombre ex2-c] | [nombre ex2-d] | [choix ex2-e] ○ oui ○ non |
+| b) | [nombre ex2-f] | [nombre ex2-g] | [nombre ex2-h] | [nombre ex2-i] | [choix ex2-j] ○ oui ○ non |
 
 ## Exercice 3 : Reconnaître un gaz
 
-Écris le nom de l'espèce détectée, sans article (ou sa formule : O2 pour $\text{O}_2$). *Exemple :* le sulfate de cuivre anhydre devient bleu : eau.
+Écris le nom ou la formule de l'espèce détectée. *Exemple :* le sulfate de cuivre anhydre devient bleu : eau.
 
-a) Eau de chaux troublée : [...=dioxyde de carbone|CO2|CO₂] · b) Bûchette incandescente rallumée : [...=dioxygène|O2|O₂] · c) Détonation à l'approche d'une flamme : [...=dihydrogène|H2|H₂]
+a) Eau de chaux troublée : [texte ex3-a long formule]\
+b) Bûchette incandescente rallumée : [texte ex3-b long formule]\
+c) Détonation à l'approche d'une flamme : [texte ex3-c long formule]
 
 ## Exercice 4 : Le volcan de vinaigre ⭐
 
@@ -47,6 +49,6 @@ a) Eau de chaux troublée : [...=dioxyde de carbone|CO2|CO₂] · b) Bûchette i
 3. Calcule la masse de gaz qui s'est échappée du bécher.
 4. Un camarade dit que la masse ne s'est pas conservée. Explique pourquoi il a tort.
 
-[cadre 3]
+[calcul ex4-a 3 lignes formule]
 
-Gaz formé : [...=dioxyde de carbone|CO2|CO₂] · masse de gaz : [...=2,6] g · dans un flacon fermé, la balance indiquerait [...=55] g
+Gaz formé : [texte ex4-b long formule] · masse de gaz : [nombre ex4-c court] g · dans un flacon fermé, la balance indiquerait [nombre ex4-d court] g

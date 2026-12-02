@@ -12,15 +12,15 @@ duree: 15 min
 
 [colonne]
 
-1. [...=Lyon]
-2. [...=Marseille|Aix-Marseille|Marseille-Aix|Marseille-Aix-en-Provence]
-3. [...=Lille]
-4. [...=Toulouse]
-5. [...=Bordeaux]
-6. [...=Nantes]
-7. [...=Strasbourg]
-8. [...=Montpellier]
-9. [...=Rennes]
+1. [texte ex1-a moyen]
+2. [texte ex1-b moyen]
+3. [texte ex1-c moyen]
+4. [texte ex1-d moyen]
+5. [texte ex1-e moyen]
+6. [texte ex1-f moyen]
+7. [texte ex1-g moyen]
+8. [texte ex1-h moyen]
+9. [texte ex1-i moyen]
 ::::
 
 ## Exercice 2 : Fleuves et montagnes
@@ -32,16 +32,16 @@ Nomme les fleuves (lettres) et les montagnes (chiffres), avec leurs accents. *Ex
 
 [colonne]
 
-- A. [...=Seine|la Seine]
-- B. [...=Loire|la Loire]
-- C. [...=Garonne|la Garonne]
-- D. [...=Rhône|le Rhône]
+- A. [texte ex2-a moyen]
+- B. [texte ex2-b moyen]
+- C. [texte ex2-c moyen]
+- D. [texte ex2-d moyen]
 
-1. [...=Alpes|les Alpes]
-2. [...=Pyrénées|les Pyrénées]
-3. [...=Massif central|le Massif central]
-4. [...=Jura|le Jura]
-5. [...=Vosges|les Vosges]
+1. [texte ex2-e moyen]
+2. [texte ex2-f moyen]
+3. [texte ex2-g moyen]
+4. [texte ex2-h moyen]
+5. [texte ex2-i moyen]
 ::::
 
 ## Exercice 3 : Quel fleuve ? ⭐
@@ -50,8 +50,8 @@ Pour chaque ville, coche le fleuve qui la traverse.
 
 | Ville | Seine | Loire | Garonne | Rhône |
 |---|---|---|---|---|
-| a) Lyon | ☐ | ☐ | ☐ | ☑ |
-| b) Bordeaux | ☐ | ☐ | ☑ | ☐ |
-| c) Nantes | ☐ | ☑ | ☐ | ☐ |
-| d) Rouen | ☑ | ☐ | ☐ | ☐ |
-| e) Toulouse | ☐ | ☐ | ☑ | ☐ |
+| a) Lyon | [choix ex3-a] ○ | ○ | ○ | ○ |
+| b) Bordeaux | [choix ex3-b] ○ | ○ | ○ | ○ |
+| c) Nantes | [choix ex3-c] ○ | ○ | ○ | ○ |
+| d) Rouen | [choix ex3-d] ○ | ○ | ○ | ○ |
+| e) Toulouse | [choix ex3-e] ○ | ○ | ○ | ○ |

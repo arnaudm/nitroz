@@ -9,9 +9,9 @@ Coche *vrai* ou *faux*. *Exemple :* « On débranche un appareil avant de l'ouvr
 
 | Phrase | Vrai | Faux |
 |---|---|---|
-| a) L'indice de réparabilité est une note sur 20. | ☐ | ☑ |
-| b) Un appareil fiable tombe souvent en panne. | ☐ | ☑ |
-| c) Pour un lave-linge, l'indice de durabilité remplace l'indice de réparabilité depuis 2025. | ☑ | ☐ |
+| a) L'indice de réparabilité est une note sur 20. | [choix ex1-a] ○ | ○ |
+| b) Un appareil fiable tombe souvent en panne. | [choix ex1-b] ○ | ○ |
+| c) Pour un lave-linge, l'indice de durabilité remplace l'indice de réparabilité depuis 2025. | [choix ex1-c] ○ | ○ |
 
 ## Exercice 2 : La sonnette sans fil
 
@@ -19,9 +19,9 @@ Une sonnette sans fil ne sonne plus. Le **bouton**, dehors, a une pile ; le **ca
 
 a) Écris une **autre** hypothèse.
 
-[lignes 1]
+[rédaction ex2-a 1 ligne]
 
-b) Pour tester « la pile du bouton est vide » : ☑ je mesure sa tension ☐ je change le carillon
+b) Pour tester « la pile du bouton est vide » : [choix ex2-b] ○ je mesure sa tension ○ je change le carillon
 
 ## Exercice 3 : Le robot qui n'avance plus — comme au brevet ⭐
 
@@ -29,11 +29,11 @@ b) Pour tester « la pile du bouton est vide » : ☑ je mesure sa tension ☐ j
 
 1\. Écris **deux** hypothèses qui expliquent cette panne.
 
-[lignes 2]
+[rédaction ex3-a 2 lignes]
 
 2\. **Propose** un protocole pour vérifier que la carte envoie 6 V au moteur droit (étapes numérotées).
 
-[lignes 3]
+[rédaction ex3-b 3 lignes]
 
 | Document 2 — tests réalisés | Résultat |
 |---|---|
@@ -41,6 +41,6 @@ b) Pour tester « la pile du bouton est vide » : ☑ je mesure sa tension ☐ j
 | Tension envoyée par la carte au moteur droit | 6,0 V |
 | Moteur droit retiré du robot, relié à une alimentation de 6 V | ne tourne pas |
 
-3\. D'après le document 2, la pièce défectueuse est : [...=le moteur droit|moteur droit]
+3\. D'après le document 2, la pièce défectueuse est : [texte ex3-c moyen]
 
-4\. Après la réparation, on : ☐ démonte l'autre moteur ☑ vérifie que le robot avance tout droit
+4\. Après la réparation, on : [choix ex3-d] ○ démonte l'autre moteur ○ vérifie que le robot avance tout droit

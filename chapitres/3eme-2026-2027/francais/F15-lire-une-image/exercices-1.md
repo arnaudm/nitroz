@@ -11,7 +11,7 @@ duree: 15 min
 
 Nature en un mot, auteur, année. *Exemple :* *Guernica*, de Picasso (1937), huile sur toile → tableau · Picasso · 1937
 
-Nature : [...=tableau|peinture] $\qquad$ Auteur : [...=Eugène Delacroix|Delacroix] $\qquad$ Date : [...=1830]
+Nature : [texte ex1-a moyen] $\qquad$ Auteur : [texte ex1-b long] $\qquad$ Date : [nombre ex1-c moyen]
 
 ## Exercice 2 : Décrire
 
@@ -19,18 +19,18 @@ Sois précis. *Exemple sur un autre tableau :* « au premier plan, une barque av
 
 1\. Que voit-on au **premier plan** ?
 
-[lignes 1]
+[rédaction ex2-a 1 ligne]
 
 2\. Que voit-on à l'**arrière-plan** (à droite) ?
 
-[lignes 1]
+[rédaction ex2-b 1 ligne]
 
 3\. Qui est au **centre** du tableau ? Cite deux moyens utilisés par le peintre pour attirer le regard.
 
-[lignes 2]
+[rédaction ex2-c 2 lignes]
 
 ## Exercice 3 : Interpréter ⭐
 
 Sur l'homme à genoux, retrouve les couleurs du drapeau. Pourquoi le peintre a-t-il fait ce choix ?
 
-[lignes 2]
+[rédaction ex3-a 2 lignes]

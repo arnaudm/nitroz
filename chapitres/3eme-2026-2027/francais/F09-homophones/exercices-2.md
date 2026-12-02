@@ -9,12 +9,12 @@ Coche le mot qui complète la phrase. *Exemple :* Il … faim. *(a / à)* → *a
 
 | Phrase | Coche |
 |---|---|
-| a) Je ne … pas venir ce soir. | ☐ peu ☐ peut ☑ peux |
-| b) Il reste un … de pain. | ☑ peu ☐ peut ☐ peux |
-| c) … livre préfères-tu ? | ☑ quel ☐ quelle ☐ qu'elle |
-| d) Il dit … est malade. | ☐ quelle ☑ qu'elle |
-| e) Je … ai prêté mon vélo. | ☑ leur ☐ leurs |
-| f) Les élèves rangent … cahiers. | ☐ leur ☑ leurs |
+| a) Je ne … pas venir ce soir. | [choix ex1-a] ○ peu ○ peut ○ peux |
+| b) Il reste un … de pain. | [choix ex1-b] ○ peu ○ peut ○ peux |
+| c) … livre préfères-tu ? | [choix ex1-c] ○ quel ○ quelle ○ qu'elle |
+| d) Il dit … est malade. | [choix ex1-d] ○ quelle ○ qu'elle |
+| e) Je … ai prêté mon vélo. | [choix ex1-e] ○ leur ○ leurs |
+| f) Les élèves rangent … cahiers. | [choix ex1-f] ○ leur ○ leurs |
 
 ## Exercice 2 : Repérer l'homophone mal écrit
 
@@ -23,26 +23,26 @@ Chaque phrase contient **un** homophone mal écrit. Recopie-le tel qu'il est éc
 | Phrase | Mot mal écrit | Bonne forme |
 |---|---|---|
 | *Exemple : Il à faim.* | *à* | *a* |
-| 1. Mes parents on acheté une voiture. | [...=on] | [...=ont] |
-| 2. Les enfants son dans la cour. | [...=son] | [...=sont] |
-| 3. Je vais a la piscine. | [...=a] | [...=à] |
-| 4. Ses amis leurs ont écrit. | [...=leurs] | [...=leur] |
-| 5. Ou est ta veste ? | [...=ou] | [...=où] |
+| 1. Mes parents on acheté une voiture. | [texte ex2-a] | [texte ex2-b] |
+| 2. Les enfants son dans la cour. | [texte ex2-c] | [texte ex2-d] |
+| 3. Je vais a la piscine. | [texte ex2-e] | [texte ex2-f] |
+| 4. Ses amis leurs ont écrit. | [texte ex2-g] | [texte ex2-h] |
+| 5. Ou est ta veste ? | [texte ex2-i] | [texte ex2-j] |
 
 ## Exercice 3 : Comme au brevet ⭐
 
-1\. Complète ce début de fable de La Fontaine, *Le Corbeau et le Renard* (1668).
+1\. Complète ce début de la fable de La Fontaine *Le Corbeau et le Renard* (*Fables*, livre I, 1668).
 
-Maître Corbeau, sur un arbre perché,\
-Tenait en [...=son] bec un fromage.\
-Maître Renard, par l'odeur alléché,\
-Lui tint [...=à] [...=peu] près ce langage :\
-« Hé ! bonjour, Monsieur du Corbeau.\
+Maître corbeau, sur un arbre perché,\
+Tenait en [texte ex3-a court] bec un fromage.\
+Maître renard, par l'odeur alléché,\
+Lui tint à [texte ex3-c court] près ce langage :\
+Hé ! bonjour, monsieur du corbeau.\
 Que vous êtes joli ! que vous me semblez beau !\
 Sans mentir, si votre ramage\
-[...=Se] rapporte [...=à] votre plumage,\
-Vous êtes le Phénix des hôtes de [...=ces] bois. »
+[texte ex3-d court] rapporte [texte ex3-e court] votre plumage,\
+Vous êtes le phénix des hôtes de [texte ex3-f court] bois.
 
 2\. Explique pourquoi on écrit *ces* et non *ses* dans le dernier vers.
 
-[lignes 2]
+[rédaction ex3-g 2 lignes]

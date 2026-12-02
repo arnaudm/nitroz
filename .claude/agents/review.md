@@ -82,8 +82,9 @@ réinterprète pas.
      adulte en encouragement ne reçoit jamais de notes, de réponses ni de
      récompenses. Un adulte ne voit que les élèves qu'il suit.
    - **Fuites** :
-     - la réponse attendue (`data-expected`) n'arrive jamais au navigateur avant
-       le corrigé ;
+     - la réponse attendue (le bloc `::: correction` du corrigé) n'arrive
+       jamais au navigateur avant le corrigé, et le corrigé affiché ne contient
+       aucun bloc de correction ;
      - le corrigé d'une feuille pas faite n'est jamais envoyé ;
      - un retour de l'IA qui contient la réponse n'est pas montré ;
      - une réponse d'API ne dit pas si une adresse a un compte.

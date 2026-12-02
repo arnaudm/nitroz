@@ -7,25 +7,25 @@ duree: 15 min
 
 Coche vrai ou faux. *Exemple :* « Maupassant a écrit des nouvelles. » → vrai
 
-a) Une nouvelle est un récit court, avec peu de personnages. ☑ vrai ☐ faux
+a) Une nouvelle est un récit court, avec peu de personnages. [choix ex1-a] ○ vrai ○ faux
 
-b) Une histoire réaliste est forcément une histoire vraie. ☐ vrai ☑ faux
+b) Une histoire réaliste est forcément une histoire vraie. [choix ex1-b] ○ vrai ○ faux
 
-c) Balzac, Flaubert et Zola ont écrit au XIXe siècle. ☑ vrai ☐ faux
+c) Balzac, Flaubert et Zola ont écrit au XIXe siècle. [choix ex1-c] ○ vrai ○ faux
 
-d) La chute est la fin inattendue d'une nouvelle. ☑ vrai ☐ faux
+d) La chute est la fin inattendue d'une nouvelle. [choix ex1-d] ○ vrai ○ faux
 
 ## Exercice 2 : Repérer les détails réels
 
 > Madame Vauquer, née de Conflans, est une vieille femme qui, depuis quarante ans, tient à Paris une pension bourgeoise […].
 >
-> — Honoré de Balzac, *Le Père Goriot* (1835). *Une pension : une maison où l'on loue des chambres, repas compris.*
+> — Honoré de Balzac, *Le Père Goriot* (1835). *Pension : on y loue des chambres, repas compris.*
 
 Réponds avec le texte. *Exemple :* « les bourgeoises de Pont-l'Évêque » → la ville : *Pont-l'Évêque*
 
-a) La ville : [...=Paris] b) Depuis combien d'années (en chiffres) ? [...=40] ans
+a) La ville : [texte ex2-a moyen] b) Depuis combien d'années (en chiffres) ? [nombre ex2-b court] ans
 
-c) Que fait Mme Vauquer ? ☐ Elle est servante. ☑ Elle loue des chambres. ☐ Elle vend des légumes.
+c) Que fait Mme Vauquer ? [choix ex2-c] ○ Elle est servante. ○ Elle loue des chambres. ○ Elle vend des légumes.
 
 ## Exercice 3 : Maupassant, « Aux champs » ⭐
 
@@ -35,14 +35,16 @@ c) Que fait Mme Vauquer ? ☐ Elle est servante. ☑ Elle loue des chambres. ☐
 >
 > — Guy de Maupassant, « Aux champs », *Contes de la bécasse* (1883). *Une chaumière : une petite maison au toit de paille. Inféconde : qui donne peu de récoltes.*
 
-1\. Les deux familles sont : ☐ de riches bourgeois ☑ des paysans pauvres ☐ des ouvriers de la ville
+1\. Les deux familles sont : [choix ex3-a] ○ de riches bourgeois ○ des paysans pauvres ○ des ouvriers de la ville
 
-2\. Recopie l'adverbe qui dit comment vivent les familles : [...=péniblement]
+2\. Recopie l'adverbe qui dit comment vivent les familles : [texte ex3-b moyen]
 
 3\. « Un peu de viande […] était une fête pour tous » : que montre ce détail sur ces familles ?
 
-[lignes 2]
+[rédaction ex3-c 2 lignes]
 
-4\. Ce début est-il réaliste ? Réponds en citant deux indices du texte, entre guillemets.
+4\. Ce début est-il réaliste ? [choix ex3-e] ○ oui ○ non
 
-[lignes 3]
+Justifie en citant deux indices du texte, entre guillemets :
+
+[rédaction ex3-d 3 lignes]

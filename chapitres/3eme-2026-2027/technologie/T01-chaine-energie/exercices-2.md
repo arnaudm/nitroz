@@ -10,21 +10,21 @@ Coche la chaîne de chaque constituant d'un portail automatique. *Exemple :* le 
 ::::colonnes
 | Constituant | Énergie | Information |
 |---|---|---|
-| télécommande | ☐ | ☑ |
-| prise secteur 230 V | ☑ | ☐ |
-| récepteur radio | ☐ | ☑ |
-| carte électronique | ☐ | ☑ |
-| relais | ☑ | ☐ |
+| télécommande | [choix ex1-a] ○ | ○ |
+| prise secteur 230 V | [choix ex1-b] ○ | ○ |
+| récepteur radio | [choix ex1-c] ○ | ○ |
+| carte électronique | [choix ex1-d] ○ | ○ |
+| relais | [choix ex1-e] ○ | ○ |
 
 [colonne]
 
 | Constituant | Énergie | Information |
 |---|---|---|
-| moteur électrique | ☑ | ☐ |
-| capteur de fin de course | ☐ | ☑ |
-| réducteur à engrenages | ☑ | ☐ |
-| détecteur d'obstacle | ☐ | ☑ |
-| pignon et crémaillère | ☑ | ☐ |
+| moteur électrique | [choix ex1-f] ○ | ○ |
+| capteur de fin de course | [choix ex1-g] ○ | ○ |
+| réducteur à engrenages | [choix ex1-h] ○ | ○ |
+| détecteur d'obstacle | [choix ex1-i] ○ | ○ |
+| pignon et crémaillère | [choix ex1-j] ○ | ○ |
 ::::
 
 ## Exercice 2 : Le robot tondeuse — comme au brevet ⭐
@@ -34,14 +34,14 @@ Coche la chaîne de chaque constituant d'un portail automatique. *Exemple :* le 
 
 1\. À l'aide du document 1, **identifie** les constituants de la chaîne d'énergie qui permet au robot de **se déplacer**.
 
-[lignes 2]
+[rédaction ex2-a 2 lignes]
 
 2\. **Représente** cette chaîne d'énergie par un schéma-bloc. Écris la forme d'énergie sur chaque flèche.
 
-[cadre 4]
+[rédaction ex2-b 4 lignes]
 
 3\. Le capteur de pluie fait partie de l'objet. Explique pourquoi il n'appartient **pas** à la chaîne d'énergie.
 
-[lignes 2]
+[rédaction ex2-c 2 lignes]
 
-4\. D'après ton schéma, quelle forme d'énergie arrive à la roue ? Énergie [...=mécanique|cinétique]
+4\. D'après ton schéma, quelle forme d'énergie arrive à la roue ? Énergie [texte ex2-d moyen]

@@ -1,28 +1,27 @@
 ---
 titre: Calcul littéral : réduire, développer, factoriser
 duree: 15 min
+calculatrice: non
 ---
-
-Pas de calculatrice.
 
 ## Exercice 1 : Échauffement : réduire
 
 Écris seulement le résultat, réduit. *Exemple :* $5x + 2x = 7x$
 
 ::::colonnes
-a) $6x + 3x =$ [...=$9x$]
+a) $6x + 3x =$ [expression ex1-a court]
 
-b) $8x - 5x =$ [...=$3x$]
+b) $8x - 5x =$ [expression ex1-b court]
 
-c) $x + x + x =$ [...=$3x$]
+c) $x + x + x =$ [expression ex1-c court]
 
 [colonne]
 
-d) $4 \times 2x =$ [...=$8x$]
+d) $4 \times 2x =$ [expression ex1-d court]
 
-e) $5x + 3 - 2x + 4 =$ [...=$3x+7$]
+e) $5x + 3 - 2x + 4 =$ [expression ex1-e moyen]
 
-f) $2x \times 5x =$ [...=$10x^2$]
+f) $2x \times 5x =$ [expression ex1-f moyen]
 ::::
 
 ## Exercice 2 : Développer
@@ -30,19 +29,19 @@ f) $2x \times 5x =$ [...=$10x^2$]
 Écris seulement le résultat, réduit. *Exemple :* $4(x + 2) = 4x + 8$
 
 ::::colonnes
-a) $3(x + 5) =$ [...=$3x+15$]
+a) $3(x + 5) =$ [expression ex2-a moyen]
 
-b) $6(2x - 1) =$ [...=$12x-6$]
+b) $6(2x - 1) =$ [expression ex2-b moyen]
 
-c) $-2(x + 4) =$ [...=$-2x-8$]
+c) $-2(x + 4) =$ [expression ex2-c moyen]
 
 [colonne]
 
-d) $-5(x - 3) =$ [...=$-5x+15$]
+d) $-5(x - 3) =$ [expression ex2-d moyen]
 
-e) $x(x + 7) =$ [...=$x^2+7x$]
+e) $x(x + 7) =$ [expression ex2-e moyen]
 
-f) $-(x - 9) =$ [...=$-x+9$]
+f) $-(x - 9) =$ [expression ex2-f moyen]
 ::::
 
 ## Exercice 3 : Factoriser
@@ -50,15 +49,15 @@ f) $-(x - 9) =$ [...=$-x+9$]
 Factorise avec le plus grand facteur commun. *Exemple :* $4x + 12 = 4(x + 3)$
 
 ::::colonnes
-a) $5x + 20 =$ [...=$5(x+4)$]
+a) $5x + 20 =$ [expression ex3-a moyen]
 
-b) $3x - 21 =$ [...=$3(x-7)$]
+b) $3x - 21 =$ [expression ex3-b moyen]
 
 [colonne]
 
-c) $8x + 12 =$ [...=$4(2x+3)$]
+c) $8x + 12 =$ [expression ex3-c moyen]
 
-d) $x^2 + 9x =$ [...=$x(x+9)$]
+d) $x^2 + 9x =$ [expression ex3-d moyen]
 ::::
 
 ## Exercice 4 : Le programme de calcul ⭐
@@ -66,25 +65,25 @@ d) $x^2 + 9x =$ [...=$x(x+9)$]
 **Programme :** choisir un nombre ; ajouter 3 ; multiplier par 4 ; soustraire 12.
 
 ::::colonnes
-1\. Avec 5, on obtient : [...=20]
+1\. Avec 5, on obtient : [nombre ex4-a court]
 
 [colonne]
 
-2\. Avec $-2$, on obtient : [...=-8]
+2\. Avec $-2$, on obtient : [nombre ex4-b court]
 ::::
 
-3\. On choisit $x$. Écris le résultat en fonction de $x$, sans développer : [...=$4(x+3)-12$]
-
-4\. Développe et réduis cette expression.
+3\. On choisit $x$. Écris le résultat en fonction de $x$, sans développer : [expression ex4-c moyen]
 
 ::::colonnes
-[cadre 2]
+4\. Développe et réduis cette expression. Écris les étapes.
+
+[calcul ex4-d 2 lignes]
 
 [colonne]
 
-Résultat réduit : [...=$4x$]
+Résultat réduit : [expression ex4-e court]
 ::::
 
 5\. Que remarques-tu sur le résultat du programme, quel que soit le nombre choisi ?
 
-[lignes 2]
+[rédaction ex4-f 2 lignes]

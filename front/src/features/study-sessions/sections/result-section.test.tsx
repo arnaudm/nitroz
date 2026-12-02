@@ -23,6 +23,7 @@ const worksheet: Worksheet = {
   ],
   answers: { 'M01-f1-ex1-a': '17', 'M01-f1-ex1-b': '24', 'M01-f1-ex1-c': '30 − 4 = 26' },
   locked: [],
+  calculator: null,
 };
 
 const aResult = (overrides: Partial<Result> = {}): Result => ({
@@ -138,7 +139,7 @@ describe('ResultSection', () => {
     renderResult(
       aResult({
         marks: { 'M01-f1-ex1-a': false, 'M01-f1-ex1-b': false, 'M01-f1-ex1-c': null },
-        hints: { 'M01-f1-ex1-a': generic, 'M01-f1-ex1-b': generic },
+        hints: { 'M01-f1-ex1-b': generic },
         feedback: { 'M01-f1-ex1-a': 'Presque ! Vérifie les accents.' },
         redoCount: 2,
         editable: ['M01-f1-ex1-a', 'M01-f1-ex1-b', 'M01-f1-ex1-c'],

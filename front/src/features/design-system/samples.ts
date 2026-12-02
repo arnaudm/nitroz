@@ -82,6 +82,13 @@ export const STREAK: Today['streak'] = {
   ],
 };
 
+// Un vrai/faux : un choix unique par ligne, en boutons ronds
+const TRUE_FALSE = {
+  a: 'a) La Première Guerre mondiale commence en 1916.',
+  b: 'b) Verdun est une bataille de 1916.',
+  c: 'c) L’armistice est signé le 11 novembre 1918.',
+};
+
 // Une feuille d'exercices : un emplacement [data-q] par champ, comme la rend l'API
 export const QUESTIONS: Question[] = [
   { ref: 'ds-ex1-a', kind: 'text', required: true, label: 'a) (−6) × 4', math: false, width: 6 },
@@ -110,6 +117,15 @@ export const QUESTIONS: Question[] = [
     math: false,
   },
   { ref: 'ds-ex4-a', kind: 'writing', required: true, label: 'Rédaction', lines: 3, math: false },
+  ...(['a', 'b', 'c'] as const).map((row): Question => ({
+    ref: `ds-ex5-${row}`,
+    kind: 'check',
+    required: true,
+    label: TRUE_FALSE[row],
+    options: 2,
+    single: true,
+    math: false,
+  })),
 ];
 
 const WORKSHEET_HTML = `
@@ -124,6 +140,15 @@ const WORKSHEET_HTML = `
 <h2>Exercice 4 : rédaction</h2>
 <p>Raconte en quelques lignes la vie des soldats dans les tranchées.</p>
 <div data-q="ds-ex4-a"></div>
+<h2>Exercice 5 : vrai ou faux, un choix unique</h2>
+<table><thead><tr><th>Phrase</th><th>Vrai</th><th>Faux</th></tr></thead><tbody>
+${(['a', 'b', 'c'] as const)
+  .map(
+    (row) =>
+      `<tr><td>${TRUE_FALSE[row]}</td><td><span data-q="ds-ex5-${row}" data-option="0"></span></td><td><span data-q="ds-ex5-${row}" data-option="1"></span></td></tr>`,
+  )
+  .join('')}
+</tbody></table>
 `;
 
 export const WORKSHEET: Worksheet = {
@@ -133,7 +158,39 @@ export const WORKSHEET: Worksheet = {
   questions: QUESTIONS,
   answers: {},
   locked: [],
+  calculator: null,
 };
+
+// « formule » : un champ texte et une zone de rédaction avec la barre des exposants et
+// des indices (US-52)
+export const FORMULA_QUESTIONS: Question[] = [
+  {
+    ref: 'ds-f-ex1-b',
+    kind: 'text',
+    required: true,
+    label: 'b) Le gaz que les muscles rejettent (sa formule chimique) :',
+    math: false,
+    width: 6,
+    formula: true,
+  },
+  {
+    ref: 'ds-f-ex2-a',
+    kind: 'writing',
+    required: true,
+    label: 'Écris l’équation de la combustion du carbone.',
+    lines: 2,
+    math: false,
+    formula: true,
+  },
+];
+
+export const FORMULA_HTML = `
+<h2>Exercice 1 : un champ « formule »</h2>
+<p>b) Le gaz que les muscles rejettent (sa formule chimique) : <span data-q="ds-f-ex1-b"></span> pendant l’effort.</p>
+<h2>Exercice 2 : une zone « formule »</h2>
+<p>Écris l’équation de la combustion du carbone.</p>
+<div data-q="ds-f-ex2-a"></div>
+`;
 
 export const CORRECTED: { worksheet: Worksheet; result: Result } = {
   worksheet: {
@@ -144,6 +201,9 @@ export const CORRECTED: { worksheet: Worksheet; result: Result } = {
       'ds-ex2-a': 'Shoah',
       'ds-ex3-a': [1],
       'ds-ex4-a': 'Les soldats vivent dans la boue et le froid, sous les bombardements.',
+      'ds-ex5-a': [1],
+      'ds-ex5-b': [1],
+      'ds-ex5-c': [1],
     },
   },
   result: {
@@ -156,11 +216,18 @@ export const CORRECTED: { worksheet: Worksheet; result: Result } = {
       'ds-ex2-a': true,
       'ds-ex3-a': true,
       'ds-ex4-a': null,
+      'ds-ex5-a': true,
+      'ds-ex5-b': false,
+      'ds-ex5-c': false,
     },
-    hints: { 'ds-ex1-b': 'Divise le haut et le bas par le même nombre.' },
+    hints: {
+      'ds-ex1-b': 'Divise le haut et le bas par le même nombre.',
+      'ds-ex5-b': 'Relis chaque proposition jusqu’au bout avant de choisir.',
+    },
     feedback: {},
-    redoCount: 1,
-    editable: [],
+    redoCount: 3,
+    // à revoir et modifiable : la ligne c) ; à revoir et en lecture seule : la ligne b)
+    editable: ['ds-ex5-c'],
     pending: false,
     improved: null,
     canRetry: true,

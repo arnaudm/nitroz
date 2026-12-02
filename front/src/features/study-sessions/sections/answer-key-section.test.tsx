@@ -32,6 +32,7 @@ const session: StudySession = {
     ],
     answers: { 'M01-f1-ex1-a': '32' },
     locked: [],
+    calculator: null,
   },
   result: {
     score: 0,

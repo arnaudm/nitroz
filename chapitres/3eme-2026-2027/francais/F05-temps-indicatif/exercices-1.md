@@ -10,31 +10,31 @@ Conjugue le verbe à la personne et au temps donnés. Écris seulement le verbe 
 *Exemple :* chanter · *il* · passé simple → *chanta* ; chanter · *il* · futur antérieur → *aura chanté*
 
 ::::colonnes
-a) être · *il* · imparfait : [...=était|il était]
+a) être · *il* · imparfait : [texte ex1-a moyen]
 
-b) avoir · *ils* · passé simple : [...=eurent|ils eurent]
+b) avoir · *ils* · passé simple : [texte ex1-b moyen]
 
-c) faire · *nous* · futur : [...=ferons|nous ferons]
+c) faire · *nous* · futur : [texte ex1-c moyen]
 
-d) aller · *elle* · passé simple : [...=alla|elle alla]
+d) aller · *elle* · passé simple : [texte ex1-d moyen]
 
 [colonne]
 
-e) venir · *je* · futur : [...=viendrai|je viendrai]
+e) venir · *je* · futur : [texte ex1-e moyen]
 
-f) prendre · *ils* · passé simple : [...=prirent|ils prirent]
+f) prendre · *ils* · passé simple : [texte ex1-f moyen]
 
-g) finir · *nous* · imparfait : [...=finissions|nous finissions]
+g) finir · *nous* · imparfait : [texte ex1-g moyen]
 
-h) voir · *tu* · futur : [...=verras|tu verras]
+h) voir · *tu* · futur : [texte ex1-h moyen]
 ::::
 
 ::::colonnes
-i) venir · *elle* · futur antérieur : [...=sera venue|elle sera venue]
+i) venir · *elle* · futur antérieur : [texte ex1-i long]
 
 [colonne]
 
-j) prendre · *ils* · passé antérieur : [...=eurent pris|ils eurent pris]
+j) prendre · *ils* · passé antérieur : [texte ex1-j long]
 ::::
 
 ## Exercice 2 : Reconnaître le temps
@@ -42,27 +42,27 @@ j) prendre · *ils* · passé antérieur : [...=eurent pris|ils eurent pris]
 Écris le temps du verbe en gras. *Exemple :* Ils **chantaient** fort. → imparfait
 
 ::::colonnes
-a) Il **avait plu** toute la nuit. [...=plus-que-parfait|plus que parfait]
+a) Il **avait plu** toute la nuit. [texte ex2-a moyen]
 
-b) Nous **partirons** demain. [...=futur|futur simple]
+b) Nous **partirons** demain. [texte ex2-b moyen]
 
-c) Soudain, le chevalier **leva** son épée. [...=passé simple]
+c) Soudain, le chevalier **leva** l'épée. [texte ex2-c moyen]
 
 [colonne]
 
-d) Elle **a fini** ses devoirs. [...=passé composé]
+d) Elle **a fini** ses devoirs. [texte ex2-d moyen]
 
-e) Autrefois, on **lavait** le linge à la main. [...=imparfait]
+e) Autrefois, on **lavait** à la main. [texte ex2-e moyen]
 
-f) Je **lis** une bande dessinée. [...=présent]
+f) Je **lis** une bande dessinée. [texte ex2-f moyen]
 ::::
 
 ::::colonnes
-g) J'**aurai fini** avant ton retour. [...=futur antérieur]
+g) J'**aurai fini** avant ton retour. [texte ex2-g moyen]
 
 [colonne]
 
-h) Dès qu'elle **eut dîné**, elle partit. [...=passé antérieur]
+h) Dès qu'elle **eut dîné**, elle partit. [texte ex2-h moyen]
 ::::
 
 ## Exercice 3 : Le décor et l'action ⭐
@@ -71,13 +71,13 @@ h) Dès qu'elle **eut dîné**, elle partit. [...=passé antérieur]
 
 1\. Coche la valeur de chaque verbe.
 
-| | Description (décor) | Habitude | Action de premier plan |
+| Verbe | Description (décor) | Habitude | Action de premier plan |
 |---|---|---|---|
-| a) prenait | ☐ | ☑ | ☐ |
-| b) était | ☑ | ☐ | ☐ |
-| c) freina | ☐ | ☐ | ☑ |
-| d) traversa | ☐ | ☐ | ☑ |
+| a) prenait | [choix ex3-a] ○ | ○ | ○ |
+| b) était | [choix ex3-b] ○ | ○ | ○ |
+| c) freina | [choix ex3-c] ○ | ○ | ○ |
+| d) traversa | [choix ex3-d] ○ | ○ | ○ |
 
 2\. À quel temps est *freina* ? Pourquoi l'auteur a-t-il choisi ce temps ?
 
-[lignes 2]
+[rédaction ex3-e 2 lignes]

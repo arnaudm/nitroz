@@ -1,7 +1,7 @@
 import type { Instance } from '@igojs/db';
 
 import Answer from '../../models/Answer';
-import type { AnswerValue } from '../../models/Answer';
+import type { AnswerRow, AnswerValue } from '../../models/Answer';
 import Attempt from '../../models/Attempt';
 import type { AttemptRow } from '../../models/Attempt';
 import ChapterProgress from '../../models/ChapterProgress';
@@ -18,26 +18,27 @@ import { addDays, parisToday, parisTodayYmd, toYmd } from '../../shared/dates';
 import {
   getAnswerKeyHtml,
   getChapterContent,
-  getExerciseForAi,
   getLessonHtml,
   getWorksheetForm,
+  getZoneForAi,
 } from '../tracks/chapters.service';
-import type { Question } from '../tracks/worksheet';
+import { exerciseOf } from '../tracks/worksheet';
+import type { Question, WorksheetForm } from '../tracks/worksheet';
 import { streak, weekProgress, WORKSHEET_OF } from '../today/today.rules';
 import { outcomeOf } from './progress.rules';
-import { exerciseNumber, gradeExpressionWithAi, gradeWithAi } from './ai-grading';
+import { gradeExpressionWithAi, gradeWithAi } from './ai-grading';
 import { reachRewards } from '../rewards/rewards.service';
 import {
   AI_GRADED,
   MAX_ATTEMPTS,
   UNREADABLE,
+  calcTargetOf,
   feedbackFor,
   gradeAnswer,
-  gradeCalc,
+  gradeCalcAgainst,
   hintOf,
   nearMissHint,
   scoreOf,
-  statementTarget,
 } from './grading';
 
 // La première étape : le cours pour un nouveau chapitre, l'encadré « À retenir »
@@ -73,16 +74,6 @@ const starsOf = async (session: StudySessionRow) =>
 const formOf = (session: StudySessionRow) =>
   getWorksheetForm(session.track, session.chapter, session.worksheet as 1 | 2);
 
-// L'expression d'une zone de calcul seule dans son exercice, lue dans l'énoncé
-const calcTargetOf = (session: StudySessionRow, questions: Question[], question: Question) => {
-  const n = exerciseNumber(question.ref);
-  if (questions.filter((q) => q.kind === 'calc' && exerciseNumber(q.ref) === n).length !== 1) {
-    return null;
-  }
-  const exercise = getExerciseForAi(session.track, session.chapter, session.worksheet, n);
-  return exercise ? statementTarget(exercise.statement) : null;
-};
-
 // L'essai en cours : le dernier ; il est créé quand la feuille s'ouvre
 export const currentAttempt = async (session: StudySessionRow) => {
   const last = await Attempt.where({ study_session_id: session.id }).order('number desc').first();
@@ -116,11 +107,35 @@ const createUnlessTaken = async <T>(create: () => Promise<T>): Promise<T | null>
   }
 };
 
+// Une réponse est-elle encore celle de sa question ? Un libellé changé dit que la fiche a
+// changé ; le libellé d'avant les libellés précis (US-52) vaut encore
+const sameLabel = (question: Question, answer: { question_label: string }) =>
+  answer.question_label === question.label || answer.question_label === question.previousLabel;
+
+// Les réponses d'un essai pas encore validé, à part celles dont la question a changé de
+// libellé : masquées, leur champ revient vide et modifiable. La lecture n'efface rien
+const splitAnswers = async (attempt: AttemptRow, questions: Question[]) => {
+  const answers = await Answer.where({ attempt_id: attempt.id }).list();
+  if (attempt.submitted_at) {
+    return { fresh: answers, stale: [] };
+  }
+  const byRef = new Map(questions.map((q) => [q.ref, q]));
+  const isStale = (a: AnswerRow) => {
+    const question = byRef.get(a.question_ref);
+    return !!question && !sameLabel(question, a);
+  };
+  return { fresh: answers.filter((a) => !isStale(a)), stale: answers.filter(isStale) };
+};
+
+const freshAnswers = async (attempt: AttemptRow, questions: Question[]) =>
+  (await splitAnswers(attempt, questions)).fresh;
+
 // À la première correction, l'essai suivant reprend toutes les réponses : les justes
 // verrouillées, les autres à reprendre. Des corrections arrivent ensemble (« Valider mes
 // corrections » envoie ce qui attendait) : l'essai est créé une fois, et chacune complète
-// ce qui manque à la copie sans écraser ce qu'une autre y a déjà écrit.
-const ensureDraft = async (session: StudySessionRow, graded: AttemptRow) => {
+// ce qui manque à la copie sans écraser ce qu'une autre y a déjà écrit. Une réponse dont
+// la question a changé de libellé n'est pas reprise.
+const ensureDraft = async (session: StudySessionRow, graded: AttemptRow, questions: Question[]) => {
   const existing = await draftAttempt(session);
   const draft =
     existing && existing.number > graded.number
@@ -131,18 +146,21 @@ const ensureDraft = async (session: StudySessionRow, graded: AttemptRow) => {
   if (!draft) {
     throw new Error('Essai de correction introuvable');
   }
+  // une réponse masquée de la copie y reste : l'élève la remplacera en répondant
   const copied = new Set(
     (await Answer.where({ attempt_id: draft.id }).list()).map((a) => a.question_ref),
   );
+  const byRef = new Map(questions.map((q) => [q.ref, q]));
   for (const answer of await Answer.where({ attempt_id: graded.id }).list()) {
-    if (copied.has(answer.question_ref)) {
+    const question = byRef.get(answer.question_ref);
+    if (copied.has(answer.question_ref) || (question && !sameLabel(question, answer))) {
       continue;
     }
     await createUnlessTaken(() =>
       Answer.create({
         attempt_id: draft.id,
         question_ref: answer.question_ref,
-        question_label: answer.question_label,
+        question_label: question?.label ?? answer.question_label,
         value: answer.value,
         correct: answer.correct === true ? true : null,
         graded_by: answer.correct === true ? 'carried_over' : null,
@@ -172,7 +190,7 @@ export const describe = async (session: StudySessionRow) => {
   if (session.step === 'worksheet') {
     const form = formOf(session);
     const attempt = await currentAttempt(session);
-    const answers = await Answer.where({ attempt_id: attempt.id }).list();
+    const answers = await freshAnswers(attempt, form?.questions ?? []);
     worksheet = form && {
       number: session.worksheet,
       attempt: attempt.number,
@@ -180,6 +198,7 @@ export const describe = async (session: StudySessionRow) => {
       questions: form.questions,
       answers: Object.fromEntries(answers.map((a) => [a.question_ref, a.value])),
       locked: answers.filter((a) => a.graded_by === 'carried_over').map((a) => a.question_ref),
+      calculator: form.calculator,
     };
   }
   const graded =
@@ -192,7 +211,18 @@ export const describe = async (session: StudySessionRow) => {
     // les corrections commencées sur le résultat, pas encore validées
     const draft = session.step === 'result' ? await draftAttempt(session) : null;
     const pending = draft && draft.number > graded.number ? draft : null;
-    const shown = pending ? await Answer.where({ attempt_id: pending.id }).list() : answers;
+    const shown = pending ? await freshAnswers(pending, form.questions) : answers;
+    // une question dont le libellé a changé depuis la correction : ni sa note ni sa
+    // réponse ne la suivent, elle se refait
+    const questionOf = new Map(form.questions.map((q) => [q.ref, q]));
+    const changed = new Set(
+      answers
+        .filter((a) => {
+          const question = questionOf.get(a.question_ref);
+          return question && !sameLabel(question, a);
+        })
+        .map((a) => a.question_ref),
+    );
     const previous =
       graded.number > 1
         ? await Attempt.where({ study_session_id: session.id, number: graded.number - 1 }).first()
@@ -207,11 +237,27 @@ export const describe = async (session: StudySessionRow) => {
       attempt: graded.number,
       html: form.html,
       questions: form.questions,
-      answers: Object.fromEntries(shown.map((a) => [a.question_ref, a.value])),
+      answers: Object.fromEntries(
+        shown.filter((a) => !changed.has(a.question_ref)).map((a) => [a.question_ref, a.value]),
+      ),
       locked: [],
+      calculator: form.calculator,
     };
-    const marks = Object.fromEntries(answers.map((a) => [a.question_ref, a.correct]));
+    const marks = Object.fromEntries(
+      answers.map((a) => [a.question_ref, changed.has(a.question_ref) ? null : a.correct]),
+    );
     const toRedo = form.questions.filter((q) => marks[q.ref] === false);
+    const feedback: Record<string, string> = Object.fromEntries(
+      toRedo.flatMap((q) => {
+        const answer = answers.find((a) => a.question_ref === q.ref);
+        const exercise =
+          answer?.graded_by === 'ai'
+            ? getZoneForAi(session.track, session.chapter, session.worksheet, q)
+            : null;
+        const shownFeedback = feedbackFor(q, answer, form.questions, exercise);
+        return shownFeedback ? [[q.ref, shownFeedback]] : [];
+      }),
+    );
     const canRetry = session.step === 'result' && toRedo.length > 0 && graded.number < MAX_ATTEMPTS;
     result = {
       score: graded.score,
@@ -220,23 +266,8 @@ export const describe = async (session: StudySessionRow) => {
       // les questions à revoir de l'essai d'avant, justes à celui-ci
       improved: previous ? wasWrong.filter((ref) => marks[ref] === true).length : null,
       marks,
-      hints: Object.fromEntries(toRedo.map((q) => [q.ref, hintOf(q)])),
-      feedback: Object.fromEntries(
-        toRedo.flatMap((q) => {
-          const answer = answers.find((a) => a.question_ref === q.ref);
-          const exercise =
-            answer?.graded_by === 'ai'
-              ? getExerciseForAi(
-                  session.track,
-                  session.chapter,
-                  session.worksheet,
-                  exerciseNumber(q.ref),
-                )
-              : null;
-          const shownFeedback = feedbackFor(q, answer, form.questions, exercise);
-          return shownFeedback ? [[q.ref, shownFeedback]] : [];
-        }),
-      ),
+      hints: hintsOf(form, toRedo, feedback, graded.number),
+      feedback,
       redoCount: toRedo.length,
       // réussie ou non, une feuille qui a des questions à revoir se corrige, 3 essais au plus
       canRetry,
@@ -270,6 +301,32 @@ export const describe = async (session: StudySessionRow) => {
   };
 };
 
+// L'aide sous chaque question à revoir sans retour de la correction : son propre indice
+// (::: indice ex1-c), sinon, sous la première de son exercice qui n'en a pas, l'indice de
+// l'exercice ou l'indice générique
+export const hintsOf = (
+  form: WorksheetForm,
+  toRedo: Question[],
+  feedback: Record<string, string>,
+  attempt: number,
+) => {
+  const hints: Record<string, string> = {};
+  const seen = new Set<number>();
+  for (const q of toRedo) {
+    if (feedback[q.ref]) {
+      continue;
+    }
+    const own = form.questionHints?.[q.ref];
+    if (own?.length) {
+      hints[q.ref] = hintOf(q, own, attempt);
+    } else if (!seen.has(exerciseOf(q))) {
+      seen.add(exerciseOf(q));
+      hints[q.ref] = hintOf(q, form.hints[exerciseOf(q)], attempt);
+    }
+  }
+  return hints;
+};
+
 const filled = (question: Question, value: AnswerValue | null | undefined) =>
   question.kind === 'check'
     ? Array.isArray(value) && value.length > 0
@@ -287,7 +344,7 @@ export const doneExercises = async (session: StudySessionRow): Promise<number[]>
   }
   const byExercise = new Map<number, Question[]>();
   for (const q of form.questions) {
-    const n = Number(/-ex(\d+)-/.exec(q.ref)?.[1] ?? 0);
+    const n = exerciseOf(q);
     if (n > 0) {
       byExercise.set(n, [...(byExercise.get(n) ?? []), q]);
     }
@@ -319,7 +376,7 @@ const fits = (question: Question, value: AnswerValue) =>
 
 export type AnswerResult =
   | { ok: true }
-  | { error: 'not_worksheet' | 'unknown_question' | 'invalid' | 'locked' };
+  | { error: 'not_worksheet' | 'unknown_question' | 'invalid' | 'single_choice' | 'locked' };
 
 // Une réponse enregistrée au fil de la saisie, dans l'essai en cours
 export const saveAnswer = async (
@@ -337,6 +394,9 @@ export const saveAnswer = async (
   if (!fits(question, value)) {
     return { error: 'invalid' };
   }
+  if (question.single && Array.isArray(value) && value.length > 1) {
+    return { error: 'single_choice' };
+  }
   let attempt: AttemptRow;
   if (session.step === 'worksheet') {
     attempt = await currentAttempt(session);
@@ -346,14 +406,19 @@ export const saveAnswer = async (
     if (!graded || !(await canCorrect(graded))) {
       return { error: 'not_worksheet' };
     }
-    attempt = await ensureDraft(session, graded);
+    attempt = await ensureDraft(session, graded, formOf(session)?.questions ?? []);
   }
-  const existing = await Answer.where({ attempt_id: attempt.id, question_ref: ref }).first();
+  let existing = await Answer.where({ attempt_id: attempt.id, question_ref: ref }).first();
+  if (existing && !sameLabel(question, existing)) {
+    // la question a changé depuis cette réponse : elle repart de zéro
+    await existing.delete();
+    existing = null;
+  }
   if (existing?.graded_by === 'carried_over') {
     return { error: 'locked' };
   }
   if (existing) {
-    await existing.update({ value });
+    await existing.update({ value, question_label: question.label });
     return { ok: true };
   }
   const created = await createUnlessTaken(() =>
@@ -375,6 +440,43 @@ export const saveAnswer = async (
   return { ok: true };
 };
 
+// La correction d'une ligne de vrai/faux : hors note quand la ligne est vraie, à revoir
+// quand elle est fausse et vide ; undefined : l'IA la corrige comme une rédaction
+const gradeRowCorrection = async (
+  attempt: AttemptRow,
+  question: Question,
+  row: Instance<AnswerRow> | undefined,
+) => {
+  if (question.rowCorrection?.outOfScore) {
+    await row?.update({ correct: null, graded_by: null, feedback: null });
+    return null;
+  }
+  if (row && filled(question, row.value)) {
+    return undefined;
+  }
+  const values = { correct: false, graded_by: 'rule' as const, feedback: null };
+  if (row) {
+    await row.update(values);
+    return false;
+  }
+  const created = await createUnlessTaken(() =>
+    Answer.create({
+      attempt_id: attempt.id,
+      question_ref: question.ref,
+      question_label: question.label,
+      value: '',
+      ...values,
+    }),
+  );
+  if (!created) {
+    // une validation simultanée vient de la créer
+    await (
+      await Answer.where({ attempt_id: attempt.id, question_ref: question.ref }).first()
+    )?.update(values);
+  }
+  return false;
+};
+
 export type SubmitResult =
   | { session: Instance<StudySessionRow> }
   | { error: 'not_worksheet' }
@@ -393,9 +495,8 @@ export const submitWorksheet = async (
   }
   const form = formOf(session);
   const attempt = draft ?? (await currentAttempt(session));
-  const rows = new Map(
-    (await Answer.where({ attempt_id: attempt.id }).list()).map((a) => [a.question_ref, a]),
-  );
+  const { fresh, stale } = await splitAnswers(attempt, form?.questions ?? []);
+  const rows = new Map(fresh.map((a) => [a.question_ref, a]));
   // une juste gardée ne manque jamais, même si la fiche a changé le type de sa question
   const missing = (form?.questions ?? [])
     .filter((q) => {
@@ -406,6 +507,8 @@ export const submitWorksheet = async (
   if (missing.length > 0) {
     return { missing };
   }
+  // les réponses masquées, d'une question qui a changé, sont supprimées avant la correction
+  await Promise.all(stale.map((a) => a.delete()));
   // Correction par règle : juste, à revoir, ou hors note ; les justes gardées restent justes.
   // Les rédactions et les calculs passent par l'IA.
   const results = await Promise.all(
@@ -414,17 +517,19 @@ export const submitWorksheet = async (
       if (row?.graded_by === 'carried_over') {
         return true;
       }
+      if (question.rowCorrection) {
+        const rowGrade = await gradeRowCorrection(attempt, question, row);
+        if (rowGrade !== undefined) {
+          return rowGrade;
+        }
+      }
       if (!row || !filled(question, row.value)) {
         return null;
       }
       if (AI_GRADED.has(question.kind)) {
         const byRule =
           question.kind === 'calc'
-            ? gradeCalc(
-                question.label,
-                String(row.value),
-                calcTargetOf(session, form?.questions ?? [], question),
-              )
+            ? gradeCalcAgainst(calcTargetOf(question), String(row.value))
             : null;
         if (byRule !== null) {
           await row.update({
@@ -573,7 +678,9 @@ export const answerKey = async (session: StudySessionRow): Promise<AnswerKeyResu
   if (!(await answerKeyOpen(session))) {
     return { error: 'forbidden' };
   }
-  const html = getAnswerKeyHtml(session.track, session.chapter, session.worksheet);
+  const html = getAnswerKeyHtml(session.track, session.chapter, session.worksheet, {
+    forStudent: true,
+  });
   if (!html) {
     return { error: 'missing' };
   }

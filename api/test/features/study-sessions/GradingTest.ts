@@ -1,27 +1,70 @@
 import assert from 'assert';
 
 import {
+  asFraction,
+  asNumber,
+  calcTargetOf,
   expectedTerms,
   feedbackFor,
   gradeAnswer,
-  gradeCalc,
-  matches,
+  gradeCalcAgainst,
   nearMissHint,
   scoreOf,
-  statementTarget,
 } from '../../../app/features/study-sessions/grading';
+import { formsOf, itemsOf, parseAnswerKey } from '../../../app/features/tracks/answer-key';
+import type { DeclaredFormat } from '../../../app/features/tracks/answer-key';
 import type { Question } from '../../../app/features/tracks/worksheet';
 
-const text = (expected?: string[]): Question => ({
-  ref: 'M01-f1-ex1-a',
-  kind: 'text',
+// Une question et son entrée du corrigé : « ex1-a = <entry> »
+const field = (format: DeclaredFormat, entry: string, ref = 'H01-f1-ex1-a'): Question => {
+  const key = parseAnswerKey(
+    `# Feuille 1\n\n## Exercice 1\n\n::: correction\nex1-a = ${entry}\n:::\n`,
+  );
+  const e = key.sheets[0].exercises[0].entries[0];
+  return {
+    ref,
+    kind: 'text',
+    required: true,
+    label: 'a)',
+    format,
+    exercise: 1,
+    entry: e,
+    ...(format === 'liste'
+      ? { listItems: itemsOf(e), expected: itemsOf(e).flat() }
+      : { expected: formsOf(e) }),
+  };
+};
+
+// Une réponse correspond-elle à une forme, comparée selon sa nature : un nombre, une
+// fraction, sinon un texte ; unit : l'unité imprimée après le champ, {unité U}
+const matches = (value: string, expected: string, unit?: string) => {
+  const format =
+    asNumber(expected) !== null ? 'nombre' : asFraction(expected) !== null ? 'fraction' : 'texte';
+  const entry = `${expected}${unit && format !== 'texte' ? ` {unité ${unit}}` : ''}`;
+  return gradeAnswer(field(format, entry), value) === true;
+};
+
+const text = (expected?: string[]): Question =>
+  expected
+    ? field('nombre', expected.join(' | '), 'M01-f1-ex1-a')
+    : { ...field('nombre', '1'), entry: undefined, expected: undefined };
+
+// un champ de vocabulaire, où seul le sens compte : {article, presque}
+const vocab = (expected: string[], options = 'article, presque'): Question =>
+  field('texte', `${expected.join(' | ')}${options ? ` {${options}}` : ''}`);
+
+// Une zone de calcul et sa cible écrite dans le corrigé : « ex1-e cible $…$ »
+const calcZone = (target: string): Question => ({
+  ref: 'M01-f1-ex1-e',
+  kind: 'calc',
   required: true,
-  label: 'a)',
-  expected,
+  label: 'Tes étapes :',
+  format: 'calcul',
+  exercise: 1,
+  target: `$${target}$`,
 });
 
-// un champ de vocabulaire, hors français par défaut
-const vocab = (expected: string[], ref = 'H01-f1-ex2-b'): Question => ({ ...text(expected), ref });
+const grade = (q: Question, answer: string) => gradeCalcAgainst(calcTargetOf(q), answer);
 
 const byAi = (feedback: string | null) => ({ feedback, graded_by: 'ai' });
 
@@ -137,6 +180,33 @@ describe('study-sessions/grading', function () {
     });
   });
 
+  describe('un chiffre en indice', function () {
+    const co2 = field('texte', 'CO₂');
+
+    it('accepte le même chiffre écrit normalement, avec ou sans « formule »', () => {
+      assert.strictEqual(gradeAnswer(co2, 'CO₂'), true);
+      assert.strictEqual(gradeAnswer(co2, 'CO2'), true);
+      assert.strictEqual(gradeAnswer({ ...co2, formula: true }, 'co2'), true);
+      assert.strictEqual(gradeAnswer(field('texte', 'H₂O'), 'H2O'), true);
+      assert.strictEqual(gradeAnswer(field('liste', 'O₂ ; CO₂ {sans ordre}'), 'CO2 ; O2'), true);
+      // {casse} ne compte que les lettres
+      assert.strictEqual(gradeAnswer(field('texte', 'CO₂ {casse}'), 'CO2'), true);
+    });
+
+    it('refuse un exposant à sa place, ou un autre chiffre', () => {
+      assert.strictEqual(gradeAnswer(co2, 'CO²'), false);
+      assert.strictEqual(gradeAnswer(co2, 'CO3'), false);
+      assert.strictEqual(nearMissHint(co2, 'CO²'), null);
+    });
+
+    it('ne change rien aux exposants ni aux chiffres écrits normalement', () => {
+      assert.strictEqual(gradeAnswer(field('texte', '10⁶'), '106'), false);
+      assert.strictEqual(gradeAnswer(field('texte', 'Mg²⁺'), 'Mg2+'), false);
+      // une forme écrite sans indice n'accepte pas l'indice
+      assert.strictEqual(gradeAnswer(field('texte', 'CO2'), 'CO₂'), false);
+    });
+  });
+
   describe('un article ajouté devant un mot', function () {
     it('ne rend pas fausse une réponse attendue écrite sans article', () => {
       const tranchee = vocab(['tranchée', 'une tranchée', 'tranchées']);
@@ -165,14 +235,12 @@ describe('study-sessions/grading', function () {
       assert.strictEqual(gradeAnswer(vocab(['2/3']), 'les 2/3'), false);
     });
 
-    it('compte en français, où il peut être l’objet de la question', () => {
-      assert.strictEqual(gradeAnswer(vocab(['le'], 'F02-f2-ex2-a'), 'la'), false);
-      assert.strictEqual(gradeAnswer(vocab(['ont'], 'F09-f1-ex1-f'), "l'ont"), false);
-      assert.strictEqual(gradeAnswer(vocab(['lui'], 'F02-f2-ex2-c'), 'la lui'), false);
-      assert.strictEqual(
-        gradeAnswer(vocab(['sonnet', 'un sonnet'], 'F18-f1-ex2-c'), 'le sonnet'),
-        false,
-      );
+    it('est refusé sans {article}, dans toutes les matières', () => {
+      assert.strictEqual(gradeAnswer(vocab(['le'], ''), 'la'), false);
+      assert.strictEqual(gradeAnswer(vocab(['ont'], ''), "l'ont"), false);
+      assert.strictEqual(gradeAnswer(vocab(['lui'], ''), 'la lui'), false);
+      assert.strictEqual(gradeAnswer(vocab(['sonnet', 'un sonnet'], ''), 'le sonnet'), false);
+      assert.strictEqual(gradeAnswer(vocab(['sonnet'], ''), 'le sonnet'), false);
     });
   });
 
@@ -244,23 +312,26 @@ describe('study-sessions/grading', function () {
       assert.strictEqual(hint(vocab(['la fibre']), 'fibre'), null);
     });
 
-    it('ne s’applique pas en français, où l’orthographe est l’objet de la question', () => {
-      assert.strictEqual(hint(vocab(['à'], 'F09-f1-ex1-a'), 'a'), null);
-      assert.strictEqual(hint(vocab(['mangées'], 'F08-f1-ex1-a'), 'mangés'), null);
-      assert.strictEqual(hint(vocab(['tranchée'], 'F23-f1-ex1-a'), 'tranchee'), null);
+    it('sans {presque}, garde l’indice habituel ; avec {accents}, tait les accents', () => {
+      assert.strictEqual(hint(vocab(['mangées'], ''), 'mangés'), null);
+      assert.strictEqual(hint(vocab(['à'], ''), 'a'), null);
+      // les accents se remarquent d'office, sauf quand ils sont l'objet de la question
+      assert.strictEqual(hint(vocab(['tranchée'], ''), 'tranchee'), ACCENTS);
+      assert.strictEqual(hint(vocab(['où'], 'accents'), 'ou'), null);
+      assert.strictEqual(hint(vocab(['mangé'], 'accents'), 'mange'), null);
     });
 
     it('ne touche ni un nombre, ni une expression, ni une lettre seule, ni une case', () => {
       assert.strictEqual(hint(text(['12,5']), '12,6'), null);
-      assert.strictEqual(hint(text(['3/4']), '3/5'), null);
-      assert.strictEqual(nearMissHint(text(['$2x+3$']), '2y+3'), null);
+      assert.strictEqual(hint(field('fraction', '3/4'), '3/5'), null);
+      assert.strictEqual(nearMissHint(field('expression', '$2x+3$'), '2y+3'), null);
       assert.strictEqual(hint(vocab(['A']), 'B'), null);
       assert.strictEqual(hint(vocab(['é']), 'e'), null);
-      const check: Question = { ...vocab([]), kind: 'check', correct: [0] };
+      const check: Question = { ...vocab(['oui']), kind: 'check', format: 'choix', correct: [0] };
       assert.strictEqual(nearMissHint(check, [1]), null);
-      const calc: Question = { ...vocab(['armistice']), kind: 'calc' };
+      const calc: Question = { ...vocab(['armistice']), kind: 'calc', format: 'calcul' };
       assert.strictEqual(nearMissHint(calc, 'armistise'), null);
-      const writing: Question = { ...vocab(['armistice']), kind: 'writing' };
+      const writing: Question = { ...vocab(['armistice']), kind: 'writing', format: 'rédaction' };
       assert.strictEqual(nearMissHint(writing, 'armistise'), null);
     });
   });
@@ -271,7 +342,7 @@ describe('study-sessions/grading', function () {
       assert.strictEqual(gradeAnswer(text(['4,5']), '5'), false);
     });
 
-    it('est hors note sans réponse attendue', () => {
+    it('est hors note sans entrée dans le corrigé', () => {
       assert.strictEqual(gradeAnswer(text(), '12'), null);
       assert.strictEqual(
         gradeAnswer({ ref: 'x', kind: 'calc', required: true, label: 'calcul' }, '1 + 1 = 2'),
@@ -295,98 +366,77 @@ describe('study-sessions/grading', function () {
   });
 
   describe('une zone de calcul numérique', function () {
-    const e = 'e) 30−2×(4+6)÷5 :';
-    const A = 'A=−3+4×(−2)';
-
+    const e = calcZone('30 - 2 \\times (4 + 6) \\div 5');
+    const A = calcZone('-3 + 4 \\times (-2)');
+    const B = calcZone('(-3 + 4) \\times (-2)');
+    const fractions = calcZone('\\dfrac{2}{3} + \\dfrac{1}{3} \\times \\dfrac{5}{2}');
     const ok = { correct: true, feedback: null };
 
     it('accepte des étapes justes, même condensées et sans le résultat', () => {
-      assert.deepStrictEqual(gradeCalc(e, '30 - 2 * 2'), ok);
-      assert.deepStrictEqual(gradeCalc(A, '-3 -8'), ok);
-      assert.deepStrictEqual(gradeCalc('B=(−3+4)×(−2)', '1 * -2'), ok);
-      assert.deepStrictEqual(gradeCalc(e, '30 − 2×10÷5\n= 30 − 20÷5\n= 30 − 4\n= 26'), ok);
-      assert.deepStrictEqual(gradeCalc(A, 'A = -3 + (-8)\nA = -11'), ok);
+      assert.deepStrictEqual(grade(e, '30 - 2 * 2'), ok);
+      assert.deepStrictEqual(grade(A, '-3 -8'), ok);
+      assert.deepStrictEqual(grade(B, '1 * -2'), ok);
+      assert.deepStrictEqual(grade(e, '30 − 2×10÷5\n= 30 − 20÷5\n= 30 − 4\n= 26'), ok);
+      assert.deepStrictEqual(grade(A, 'A = -3 + (-8)\nA = -11'), ok);
+      // un exposant écrit en caractères, avec la barre « formule » ou non
+      assert.deepStrictEqual(grade(calcZone('3^2 + 4^2'), '3² + 4² = 9 + 16 = 25'), ok);
+      assert.deepStrictEqual(grade(calcZone('5 \\times 10^{-3}'), '5 × 10⁻³ = 5 × 0,001'), ok);
       // l'énoncé recopié en tête, puis des étapes
-      assert.deepStrictEqual(gradeCalc(A, '-3 + 4 × (-2) = -3 - 8 = -11'), ok);
+      assert.deepStrictEqual(grade(A, '-3 + 4 × (-2) = -3 - 8 = -11'), ok);
+      // des fractions faites de tête, regroupées ou pas simplifiées
+      assert.deepStrictEqual(grade(fractions, '2/3 + 5/6 = 9/6'), ok);
+      assert.deepStrictEqual(grade(fractions, 'A = 2/3 + 5/6 = 4/6 + 5/6 = 9/6 = 3/2'), ok);
     });
 
     it('refuse une égalité fausse, en citant la ligne', () => {
-      assert.deepStrictEqual(gradeCalc(e, '30 - 20 ÷ 5\n2 × 10 = 30'), {
+      assert.deepStrictEqual(grade(e, '30 - 20 ÷ 5\n2 × 10 = 30'), {
         correct: false,
         feedback: 'La ligne « 2 × 10 = 30 » est fausse : vérifie-la.',
       });
-      assert.strictEqual(gradeCalc(A, '-3 + 8 = -11')?.correct, false);
+      assert.strictEqual(grade(A, '-3 + 8 = -11')?.correct, false);
+      assert.strictEqual(grade(fractions, '2/3 + 5/6 = 7/9')?.correct, false);
     });
 
     it('refuse une zone sans étape : le résultat seul, l’énoncé recopié', () => {
-      assert.deepStrictEqual(gradeCalc(e, '26'), {
+      assert.deepStrictEqual(grade(e, '26'), {
         correct: false,
         feedback: 'Écris les étapes de ton calcul, pas seulement le résultat.',
       });
-      assert.deepStrictEqual(gradeCalc(e, '30 − 2 × (4 + 6) ÷ 5'), {
+      assert.deepStrictEqual(grade(e, '30 − 2 × (4 + 6) ÷ 5'), {
         correct: false,
         feedback: 'Continue le calcul : recopier l’énoncé ne suffit pas.',
       });
-      assert.deepStrictEqual(gradeCalc(A, '-3+4*(-2) = -11'), {
+      assert.deepStrictEqual(grade(A, '-3+4*(-2) = -11'), {
         correct: false,
         feedback: 'Écris les étapes entre le calcul de départ et le résultat.',
+      });
+      // une fraction de la cible se recopie comme au clavier
+      assert.deepStrictEqual(grade(fractions, '2/3 + 1/3 * 5/2'), {
+        correct: false,
+        feedback: 'Continue le calcul : recopier l’énoncé ne suffit pas.',
       });
     });
 
     it('laisse l’IA trancher ce qu’elle ne sait pas lire', () => {
       // une étape d'une autre valeur : une erreur, ou un calcul posé à part
-      assert.strictEqual(gradeCalc(e, '4+6=10\n2×10=20\n20÷5=4\n30-4=26'), null);
-      assert.strictEqual(gradeCalc(A, '1 * -2'), null);
-      assert.strictEqual(gradeCalc(A, 'je fais 4 fois -2'), null);
-      assert.strictEqual(gradeCalc('a) Développe 5(2x+3)', '10x + 15'), null);
-      assert.strictEqual(gradeCalc('Justifie ta réponse', '3 + 4'), null);
+      assert.strictEqual(grade(e, '4+6=10\n2×10=20\n20÷5=4\n30-4=26'), null);
+      assert.strictEqual(grade(A, '1 * -2'), null);
+      assert.strictEqual(grade(A, 'je fais 4 fois -2'), null);
+      assert.strictEqual(grade(fractions, '1/3 * 5/2 = 5/6\n2/3 + 5/6 = 9/6'), null);
     });
 
-    describe('dont l’expression est dans l’énoncé', function () {
-      // M01, feuille 2, exercice 5 : la zone s'appelle « Question 1 »
-      const statement =
-        'Calcule $A = \\dfrac{2}{3} + \\dfrac{1}{3} \\times \\dfrac{5}{2}$ en détaillant les étapes.\n\n[cadre 2]\n\n$A =$ [...]';
-      const target = statementTarget(statement);
-      const zone = (answer: string) => gradeCalc('Question 1', answer, target);
-
-      it('accepte des étapes faites de tête, regroupées ou pas simplifiées', () => {
-        assert.deepStrictEqual(zone('2/3 + 5/6 = 9/6'), ok);
-        assert.deepStrictEqual(zone('4/6 + 5/6 = 9/6'), ok);
-        assert.deepStrictEqual(zone('2/3 + 5/6'), ok);
-        assert.deepStrictEqual(zone('A = 2/3 + 5/6 = 4/6 + 5/6 = 9/6 = 3/2'), ok);
-      });
-
-      it('refuse une ligne fausse, le résultat seul ou l’énoncé recopié', () => {
-        assert.strictEqual(zone('2/3 + 5/6 = 7/9')?.correct, false);
-        assert.deepStrictEqual(zone('3/2'), {
-          correct: false,
-          feedback: 'Écris les étapes de ton calcul, pas seulement le résultat.',
-        });
-        assert.deepStrictEqual(zone('2/3 + 1/3 * 5/2'), {
-          correct: false,
-          feedback: 'Continue le calcul : recopier l’énoncé ne suffit pas.',
-        });
-      });
-
-      it('laisse l’IA suivre des calculs posés à part', () => {
-        assert.strictEqual(zone('1/3 * 5/2 = 5/6\n2/3 + 5/6 = 9/6'), null);
-        assert.strictEqual(zone('2/3 + 1/3 = 1\n1 * 5/2 = 5/2'), null);
-      });
-
-      it('ne lit que l’énoncé qui nomme une seule expression numérique', () => {
-        assert.strictEqual(statementTarget('Calcule $A = 2 + 3$ et $B = 4 × 5$.'), null);
-        assert.strictEqual(statementTarget('Développe $A = 3(x + 2)$.'), null);
-        assert.strictEqual(statementTarget('Léa dépense $\\frac{1}{4}$ de son argent.'), null);
-      });
+    it('sans cible, ou avec une lettre, laisse la zone à l’IA', () => {
+      assert.strictEqual(calcTargetOf({ ...e, target: undefined }), null);
+      assert.strictEqual(calcTargetOf(calcZone('5(2x + 3)')), null);
     });
   });
 
   describe('ce qui manque, montré à l’élève', function () {
     const questions: Question[] = [
-      { ref: 'M01-f1-ex4-a', kind: 'calc', required: true, label: 'A=−3+4×(−2)' },
-      { ...text(['-11']), ref: 'M01-f1-ex4-b' },
-      { ...text(['$10x+15$']), ref: 'M01-f1-ex4-d' },
-      { ...text(['26']), ref: 'M01-f1-ex1-f' },
+      { ref: 'M01-f1-ex4-a', kind: 'calc', required: true, label: 'A=−3+4×(−2)', exercise: 4 },
+      { ...text(['-11']), ref: 'M01-f1-ex4-b', exercise: 4 },
+      { ...field('expression', '$10x+15$'), ref: 'M01-f1-ex4-d', exercise: 4 },
+      { ...text(['26']), ref: 'M01-f1-ex1-f', exercise: 1 },
     ];
     const calc = questions[0];
 
@@ -406,6 +456,32 @@ describe('study-sessions/grading', function () {
       assert.strictEqual(feedbackFor(calc, byAi(null), questions), null);
     });
 
+    it('est caché s’il nomme la bonne option d’un choix de l’exercice', () => {
+      const choice: Question = {
+        ref: 'M01-f1-ex4-c',
+        kind: 'check',
+        required: true,
+        label: 'Le signe du produit',
+        format: 'choix',
+        single: true,
+        options: 2,
+        optionNames: ['positif', 'négatif'],
+        correct: [1],
+        exercise: 4,
+      };
+      const all = [...questions, choice];
+      assert.strictEqual(feedbackFor(calc, byAi('Le produit est NEGATIF.'), all), null);
+      // l'autre option, un mot qui la contient, ou un choix d'un autre exercice ne comptent pas
+      assert.ok(feedbackFor(calc, byAi('Le produit n’est pas positif.'), all));
+      assert.ok(feedbackFor(calc, byAi('Regarde les nombres négatifs.'), all));
+      assert.ok(
+        feedbackFor(calc, byAi('Le produit est négatif.'), [
+          ...questions,
+          { ...choice, exercise: 1 },
+        ]),
+      );
+    });
+
     it('vient de la règle : montré tel quel, même s’il cite la réponse de l’élève', () => {
       const line = 'La ligne « -3 + 8 = -11 » est fausse : vérifie-la.';
       assert.strictEqual(feedbackFor(calc, { feedback: line, graded_by: 'rule' }, questions), line);
@@ -418,12 +494,14 @@ describe('study-sessions/grading', function () {
       kind: 'check',
       required: true,
       label: `${l})`,
+      exercise: 3,
     }));
     const zone: Question = {
       ref: 'H01-f1-ex3-f',
       kind: 'writing',
       required: true,
       label: 'Corrige ici les phrases fausses :',
+      exercise: 3,
     };
     const questions = [...checks, zone];
     const exercise = {
@@ -445,10 +523,7 @@ describe('study-sessions/grading', function () {
       feedbackFor(zone, { feedback, graded_by: 'ai', value }, questions, ex);
 
     it('lit les termes en gras de l’« Attendu », sans ceux de « À revoir »', () => {
-      assert.deepStrictEqual(expectedTerms(exercise.answerKey, zone, questions), [
-        '1914',
-        'empire ottoman',
-      ]);
+      assert.deepStrictEqual(expectedTerms(exercise.answerKey), ['1914', 'empire ottoman']);
     });
 
     it('cache un retour qui donne un terme attendu que l’élève n’a pas écrit', () => {
@@ -490,29 +565,22 @@ describe('study-sessions/grading', function () {
       assert.ok(shown('Il manque une phrase à corriger.'));
     });
 
-    it('ne prend que l’« Attendu » de sa zone quand chaque zone a le sien', () => {
-      const first: Question = { ...zone, ref: 'H01-f2-ex1-a', label: '1. Nature du document ?' };
+    it('ne lit que les critères de sa zone, que reçoit l’IA', () => {
       const second: Question = { ...zone, ref: 'H01-f2-ex1-b', label: '2. Décris deux éléments.' };
+      // ce que zoneForAi donne pour la zone : ses critères, puis l'explication de l'exercice
       const answerKey = [
-        '1. Une photographie.',
-        '   Attendu : la nature (**photographie**), le lieu (la **Somme**).',
-        '2. Des soldats épuisés.',
-        '   Attendu : deux éléments, **donc** une difficulté (**fatigue**, **danger**).',
+        'Critères de cette zone :',
+        'Attendu : deux éléments, **donc** une difficulté (**fatigue**, **danger**).',
+        '',
+        'Explication de l’exercice :',
+        '1. Une **photographie** de la **Somme**.',
       ].join('\n');
+      assert.deepStrictEqual(expectedTerms(answerKey), ['fatigue', 'danger']);
       const ex = { statement: 'Soldats dans une tranchée.', answerKey };
-      assert.deepStrictEqual(expectedTerms(answerKey, second, [first, second]), [
-        'fatigue',
-        'danger',
-      ]);
       const forSecond = (feedback: string) =>
-        feedbackFor(second, { feedback, graded_by: 'ai', value: 'x' }, [first, second], ex);
+        feedbackFor(second, { feedback, graded_by: 'ai', value: 'x' }, [second], ex);
       assert.strictEqual(forSecond('Pense à la fatigue des soldats.'), null);
       assert.ok(forSecond('Ce document est une photographie : décris ce qu’elle montre.'));
-      // un « Attendu » qui manque : toute la partie de l'exercice compte
-      assert.deepStrictEqual(
-        expectedTerms(answerKey, second, [first, second, { ...zone, ref: 'H01-f2-ex1-c' }]),
-        ['photographie', 'somme', 'fatigue', 'danger'],
-      );
     });
 
     it('ne change rien sans l’exercice, ni pour un retour de la règle', () => {

@@ -64,6 +64,7 @@ const aWorksheet = (attempt = 1) => ({
   ],
   answers: {},
   locked: [],
+  calculator: null,
 });
 
 describe('SessionPage', () => {

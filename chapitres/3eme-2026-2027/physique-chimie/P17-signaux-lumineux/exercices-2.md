@@ -1,43 +1,44 @@
 ---
 titre: Les signaux lumineux
 duree: 20 min
+calculatrice: oui
 ---
 
-Calculatrice autorisée. Vitesse de la lumière : $c = 3 \times 10^8$ m/s.
+Vitesse de la lumière : $c = 3 \times 10^8$ m/s.
 
 ## Exercice 1 : Vrai ou faux ?
 
 Coche vrai ou faux. *Exemple :* « La Lune produit sa propre lumière. » : **faux**.
 
 ::::colonnes
-a) Dans l'air, la lumière va tout droit. ☑ vrai ☐ faux
+a) Dans l'air, la lumière va tout droit. [choix ex1-a] ○ vrai ○ faux
 
-b) La lumière ne traverse pas le vide. ☐ vrai ☑ faux
+b) La lumière ne traverse pas le vide. [choix ex1-b] ○ vrai ○ faux
 
 [colonne]
 
-c) L'année-lumière est une durée. ☐ vrai ☑ faux
+c) L'année-lumière est une durée. [choix ex1-c] ○ vrai ○ faux
 
-d) Le son va plus vite que la lumière. ☐ vrai ☑ faux
+d) Le son va plus vite que la lumière. [choix ex1-d] ○ vrai ○ faux
 ::::
 
 ## Exercice 2 : Que vaut une année-lumière ?
 
-*Exemple :* $1$ jour $= 24 \times 3\,600 = 86\,400$ s.
+Calcule. *Exemple :* $1$ jour $= 24 \times 3\,600 = 86\,400$ s.
 
-a) Nombre de secondes dans une année de $365$ jours : [...=31536000] s
+a) Nombre de secondes dans une année de $365$ jours : [nombre ex2-a moyen] s
 
-b) Distance parcourue par la lumière en un an, en m, en écriture scientifique avec deux chiffres après la virgule : [...=$9{,}46 \times 10^{15}$] m
+b) Distance parcourue par la lumière en un an, en m, en écriture scientifique avec deux chiffres après la virgule : [expression ex2-b moyen] m
 
-c) La même distance en km : [...=$9{,}46 \times 10^{12}$] km
+c) La même distance en km : [expression ex2-c moyen] km
 
 ## Exercice 3 : L'étoile la plus proche
 
 L'étoile la plus proche du Soleil, Proxima du Centaure, est à $4{,}2$ années-lumière. *Exemple :* Sirius est à $8{,}6$ al : sa lumière met $8{,}6$ ans à nous parvenir.
 
-a) Sa lumière met [...=4,2] ans à nous parvenir.
+a) Sa lumière met [nombre ex3-a court] ans à nous parvenir.
 
-b) Sa distance en km ($1$ al $= 9{,}46 \times 10^{12}$ km), avec deux chiffres après la virgule : [...=$3{,}97 \times 10^{13}$] km
+b) Sa distance en km ($1$ al $= 9{,}46 \times 10^{12}$ km), avec deux chiffres après la virgule : [expression ex3-b moyen] km
 
 ## Exercice 4 : Mesurer la distance de la Lune — comme au brevet ⭐
 
@@ -45,10 +46,10 @@ b) Sa distance en km ($1$ al $= 9{,}46 \times 10^{12}$ km), avec deux chiffres a
 
 Calcule la distance parcourue par la lumière (1), puis la distance Terre-Lune (2), en m, en écriture scientifique.
 
-[cadre 2]
+[calcul ex4-a 2 lignes formule]
 
-1\. [...=$7{,}68 \times 10^8$] m · 2. [...=$3{,}84 \times 10^8$] m
+1\. [expression ex4-b moyen] m · 2. [expression ex4-c moyen] m
 
 3\. Pourquoi divise-t-on par 2 ? Pourquoi utilise-t-on un laser, dont le faisceau est très fin et bien droit ?
 
-[lignes 2]
+[rédaction ex4-d 2 lignes]

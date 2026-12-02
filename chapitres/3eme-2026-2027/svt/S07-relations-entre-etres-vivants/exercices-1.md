@@ -10,23 +10,23 @@ duree: 15 min
 
 | Définition | Le mot |
 |---|---|
-| a) Un animal tue et mange un autre animal. | [...=prédation] |
-| b) Deux espèces associées durablement, qui profitent toutes les deux. | [...=symbiose] |
-| c) Des chaînes alimentaires reliées entre elles. | [...=réseau alimentaire\|réseau trophique] |
-| d) Deux espèces se disputent la même ressource. | [...=compétition] |
-| e) Un être vivant vit sur ou dans un autre, vivant, et se nourrit à ses dépens. | [...=parasitisme] |
+| a) Un animal tue et mange un autre animal. | [texte ex1-a] |
+| b) Deux espèces associées durablement, qui profitent toutes les deux. | [texte ex1-b] |
+| c) Des chaînes alimentaires reliées entre elles. | [texte ex1-c] |
+| d) Deux espèces se disputent la même ressource. | [texte ex1-d] |
+| e) Un être vivant vit sur ou dans un autre, vivant, et se nourrit à ses dépens. | [texte ex1-e] |
 
 ## Exercice 2 : Quelle relation ?
 
 Coche la relation. *Exemple :* le héron attrape et mange une grenouille → **prédation**.
 
-| | Prédation | Parasitisme | Symbiose | Compétition |
+| Situation | Prédation | Parasitisme | Symbiose | Compétition |
 |---|---|---|---|---|
-| a) Une tique boit le sang d'un chien. | ☐ | ☑ | ☐ | ☐ |
-| b) Une coccinelle mange des pucerons. | ☑ | ☐ | ☐ | ☐ |
-| c) Le corail abrite des algues qui le nourrissent. | ☐ | ☐ | ☑ | ☐ |
-| d) Renard et buse chassent les mêmes mulots. | ☐ | ☐ | ☐ | ☑ |
-| e) Le gui vit sur un pommier et lui prend de l'eau. | ☐ | ☑ | ☐ | ☐ |
+| a) Une tique boit le sang d'un chien. | [choix ex2-a] ○ | ○ | ○ | ○ |
+| b) Une coccinelle mange des pucerons. | [choix ex2-b] ○ | ○ | ○ | ○ |
+| c) Le corail abrite des algues qui le nourrissent. | [choix ex2-c] ○ | ○ | ○ | ○ |
+| d) Renard et buse chassent les mêmes mulots. | [choix ex2-d] ○ | ○ | ○ | ○ |
+| e) Le gui vit sur un pommier et lui prend de l'eau. | [choix ex2-e] ○ | ○ | ○ | ○ |
 
 ## Exercice 3 : Les lynx et les lièvres ⭐
 
@@ -39,12 +39,12 @@ Au Canada, le lynx mange surtout des lièvres. Leur nombre sur 10 ans (données 
 
 1\. Définis le mot « prédation ».
 
-[lignes 1]
+[rédaction ex3-a 1 ligne]
 
-2\. Écris seulement l'année du maximum. Lièvres : [...=4] ; lynx : [...=6].
+2\. Écris seulement l'année du maximum. Lièvres : [nombre ex3-b court] ; lynx : [nombre ex3-c court].
 
-Le maximum des lynx arrive : ☐ avant celui des lièvres ☐ en même temps ☑ après celui des lièvres
+Le maximum des lynx arrive : [choix ex3-d] ○ avant celui des lièvres ○ en même temps ○ après celui des lièvres
 
 3\. Explique pourquoi les lynx deviennent plus nombreux après les lièvres, puis pourquoi ils diminuent.
 
-[lignes 3]
+[rédaction ex3-e 3 lignes]

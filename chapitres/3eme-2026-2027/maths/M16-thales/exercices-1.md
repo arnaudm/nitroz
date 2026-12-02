@@ -5,17 +5,15 @@ duree: 15 min
 
 ## Exercice 1 : Écrire les rapports
 
-Complète les égalités de Thalès : écris le nom du segment de chaque case.
+Complète les égalités de Thalès : écris le nom du segment qui remplace chaque point d'interrogation.
 
 *Exemple :* $P \in [AB]$, $Q \in [AC]$ et $(PQ) \parallel (BC)$ : $\dfrac{AP}{AB} = \dfrac{AQ}{AC} = \dfrac{PQ}{BC}$
 
-a) $R \in [EF]$, $S \in [EG]$ et $(RS) \parallel (FG)$ : $\quad \dfrac{ER}{\boxed{1}} = \dfrac{\boxed{2}}{EG} = \dfrac{RS}{\boxed{3}}$
+a) $R \in [EF]$, $S \in [EG]$ et $(RS) \parallel (FG)$ : $\quad \dfrac{ER}{?_1} = \dfrac{?_2}{EG} = \dfrac{RS}{?_3}$\
+$?_1 =$ [texte ex1-a court] $\quad ?_2 =$ [texte ex1-b court] $\quad ?_3 =$ [texte ex1-c court]
 
-$\boxed{1}$ [...=EF|FE] $\quad \boxed{2}$ [...=ES|SE] $\quad \boxed{3}$ [...=FG|GF]
-
-b) Les droites $(UK)$ et $(VL)$ se coupent en $O$, et $(UV) \parallel (KL)$ : $\quad \dfrac{OU}{\boxed{1}} = \dfrac{OV}{\boxed{2}} = \dfrac{\boxed{3}}{\boxed{4}}$
-
-$\boxed{1}$ [...=OK|KO] $\quad \boxed{2}$ [...=OL|LO] $\quad \boxed{3}$ [...=UV|VU] $\quad \boxed{4}$ [...=KL|LK]
+b) Les droites $(UK)$ et $(VL)$ se coupent en $O$, et $(UV) \parallel (KL)$ : $\quad \dfrac{OU}{?_1} = \dfrac{OV}{?_2} = \dfrac{?_3}{?_4}$\
+$?_1 =$ [texte ex1-d court] $\quad ?_2 =$ [texte ex1-e court] $\quad ?_3 =$ [texte ex1-f court] $\quad ?_4 =$ [texte ex1-g court]
 
 ## Exercice 2 : Calculer (rédaction guidée)
 
@@ -35,9 +33,11 @@ Calcule $AN$ puis $MN$ : écris chaque calcul en fraction, sans le simplifier, p
 
 $A, M, B$ sont alignés, $A, N, C$ aussi, et $(MN) \parallel (BC)$. D'après le théorème de Thalès : $\frac{AM}{AB} = \frac{AN}{AC} = \frac{MN}{BC}$.
 
-$\dfrac{AM}{AB} =$ [...=$\dfrac{4}{10}$]
+$\dfrac{AM}{AB} =$ [expression ex2-a court]
 
-$AN =$ [...=$\dfrac{4 \times 15}{10}$] $=$ [...=6] cm $\qquad MN =$ [...=$\dfrac{4 \times 12}{10}$] $=$ [...=4,8] cm
+$AN =$ [expression ex2-b moyen] $=$ [nombre ex2-c court] cm
+
+$MN =$ [expression ex2-d moyen] $=$ [nombre ex2-e court] cm
 
 ## Exercice 3 : Le papillon ⭐
 
@@ -53,6 +53,8 @@ Calcule $AN$ et $BC$.
 [figure papillon 36mm]
 ::::
 
-[cadre 3]
+Tes étapes :
 
-$AN =$ [...=6] cm $\qquad BC =$ [...=7,5] cm
+[calcul ex3-a 3 lignes]
+
+$AN =$ [nombre ex3-b court] cm $\qquad BC =$ [nombre ex3-c court] cm

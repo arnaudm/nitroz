@@ -1,32 +1,33 @@
 ---
 titre: La racine carrée
 duree: 15 min
+calculatrice: non
 ---
 
-Pas de calculatrice. Aide-toi du tableau des carrés de la fiche de cours si besoin.
+Aide-toi du tableau des carrés de la fiche de cours si besoin.
 
 ## Exercice 1 : Racines qui tombent juste
 
 Écris le résultat, ou « impossible » si la racine n'existe pas. *Exemple :* $\sqrt{25} = 5$
 
 ::::colonnes
-a) $\sqrt{49} =$ [...=7]
+a) $\sqrt{49} =$ [nombre ex1-a court]
 
-b) $\sqrt{81} =$ [...=9]
+b) $\sqrt{81} =$ [nombre ex1-b court]
 
-c) $\sqrt{144} =$ [...=12]
+c) $\sqrt{144} =$ [nombre ex1-c court]
 
-d) $\sqrt{0} =$ [...=0]
+d) $\sqrt{0} =$ [nombre ex1-d court]
 
 [colonne]
 
-e) $\sqrt{1} =$ [...=1]
+e) $\sqrt{1} =$ [nombre ex1-e court]
 
-f) $\sqrt{100} =$ [...=10]
+f) $\sqrt{100} =$ [nombre ex1-f court]
 
-g) $\sqrt{400} =$ [...=20]
+g) $\sqrt{400} =$ [nombre ex1-g court]
 
-h) $\sqrt{-9} =$ [...=impossible]
+h) $\sqrt{-9} =$ [texte ex1-h moyen]
 ::::
 
 ## Exercice 2 : Calculer
@@ -34,41 +35,45 @@ h) $\sqrt{-9} =$ [...=impossible]
 Écris seulement le résultat. *Exemple :* $\sqrt{4} + \sqrt{25} = 7$
 
 ::::colonnes
-a) $\left(\sqrt{6}\right)^2 =$ [...=6]
+a) $\left(\sqrt{6}\right)^2 =$ [nombre ex2-a court]
 
-b) $\sqrt{5^2} =$ [...=5]
+b) $\sqrt{5^2} =$ [nombre ex2-b court]
 
-c) $\sqrt{9} \times \sqrt{9} =$ [...=9]
+c) $\sqrt{9} \times \sqrt{9} =$ [nombre ex2-c court]
 
 [colonne]
 
-d) $\sqrt{36} + \sqrt{64} =$ [...=14]
+d) $\sqrt{36} + \sqrt{64} =$ [nombre ex2-d court]
 
-e) $\sqrt{36 + 64} =$ [...=10]
+e) $\sqrt{36 + 64} =$ [nombre ex2-e court]
 ::::
 
 Compare les résultats de d) et e). Que remarques-tu ?
 
-[lignes 2]
+[rédaction ex2-f 2 lignes]
 
 ## Exercice 3 : Encadrer entre deux entiers qui se suivent
 
 Écris les deux entiers. *Exemple :* $3 < \sqrt{10} < 4$, car $9 < 10 < 16$.
 
 ::::colonnes
-a) [...=4] $< \sqrt{20} <$ [...=5]
+a) [nombre ex3-a court] $< \sqrt{20} <$ [nombre ex3-b court]
 
-b) [...=7] $< \sqrt{55} <$ [...=8]
+b) [nombre ex3-c court] $< \sqrt{55} <$ [nombre ex3-d court]
 
 [colonne]
 
-c) [...=9] $< \sqrt{90} <$ [...=10]
+c) [nombre ex3-e court] $< \sqrt{90} <$ [nombre ex3-f court]
 
-d) [...=11] $< \sqrt{130} <$ [...=12]
+d) [nombre ex3-g court] $< \sqrt{130} <$ [nombre ex3-h court]
 ::::
 
 ## Exercice 4 : Le carré mystère ⭐
 
-Un carré a une aire de $64\ \text{m}^2$. Quelle est la longueur de son côté ? Explique.
+Un carré a une aire de $64\ \text{m}^2$.
 
-[lignes 2]
+1\. Longueur de son côté : [nombre ex4-b court] m
+
+2\. Explique comment tu l'as trouvée.
+
+[rédaction ex4-c 2 lignes formule]

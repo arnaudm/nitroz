@@ -7,34 +7,34 @@ duree: 20 min
 
 Coche la bonne réponse. *Exemple :* la monnaie de 21 pays de l'UE est l'**euro**.
 
-a) Le 1er client de l'UE en 2025 : ☑ les États-Unis ☐ la Chine ☐ le Royaume-Uni
+a) Le 1er client de l'UE en 2025 : [choix ex1-a] ○ les États-Unis ○ la Chine ○ le Royaume-Uni
 
-b) Le 1er fournisseur de l'UE en 2025 : ☐ les États-Unis ☑ la Chine ☐ la Suisse
+b) Le 1er fournisseur de l'UE en 2025 : [choix ex1-b] ○ les États-Unis ○ la Chine ○ la Suisse
 
-c) Au Conseil de sécurité de l'ONU, la France est : ☑ membre permanent ☐ observatrice ☐ absente
+c) Au Conseil de sécurité de l'ONU, la France est : [choix ex1-c] ○ membre permanent ○ observatrice ○ absente
 
-d) La plupart des francophones vivent : ☐ en France ☐ au Canada ☑ en Afrique
+d) La plupart des francophones vivent : [choix ex1-d] ○ en France ○ au Canada ○ en Afrique
 
-e) Pour se défendre, la plupart des États de l'UE comptent sur : ☐ une armée européenne ☑ l'OTAN ☐ l'euro
+e) Pour se défendre, la plupart des États de l'UE comptent sur : [choix ex1-e] ○ une armée européenne ○ l'OTAN ○ l'euro
 
 ## Exercice 2 : Atout ou limite ?
 
 Écris **A** (un atout de la puissance) ou **L** (une limite). *Exemple :* « Airbus vend partout » : **A**.
 
 ::::colonnes
-a) Pas d'armée commune : [...=L]
+a) Pas d'armée commune : [texte ex2-a court]
 
-b) L'euro, 2e monnaie : [...=A]
+b) L'euro, 2e monnaie : [texte ex2-b court]
 
-c) La France : plus d'achats que de ventes : [...=L]
+c) La France : plus d'achats que de ventes : [texte ex2-c court]
 
 [colonne]
 
-d) 1re puissance commerciale : [...=A]
+d) 1re puissance commerciale : [texte ex2-d court]
 
-e) Pétrole et gaz importés : [...=L]
+e) Pétrole et gaz importés : [texte ex2-e court]
 
-f) 102 millions de touristes : [...=A]
+f) 102 millions de touristes : [texte ex2-f court]
 ::::
 
 ## Exercice 3 : Analyser un document ⭐
@@ -48,14 +48,14 @@ f) 102 millions de touristes : [...=A]
 >
 > Au total, l'UE a vendu **128 milliards d'euros** de plus qu'elle n'a acheté. *(Eurostat, mars 2026)*
 
-1\. Le 1er fournisseur de l'UE : [...=Chine|la Chine]
+1\. Le 1er fournisseur de l'UE : [texte ex3-a moyen]
 
-2\. Les pays des deux lignes, par ordre alphabétique : [...=États-Unis|les États-Unis] et [...=Royaume-Uni|le Royaume-Uni]
+2\. Les deux pays présents dans les deux lignes, séparés par « ; » : [liste ex3-g long]
 
-3\. Additionne les parts des trois premiers clients : [...=42,4] %
+3\. Additionne les parts des trois premiers clients : [nombre ex3-d moyen] %
 
-4\. En 2025, l'UE vend plus qu'elle n'achète : ☑ oui ☐ non
+4\. En 2025, l'UE vend plus qu'elle n'achète : [choix ex3-e] ○ oui ○ non
 
 5\. Avec le document et tes connaissances, montre que l'UE est une grande puissance économique, mais incomplète.
 
-[lignes 4]
+[rédaction ex3-f 4 lignes]

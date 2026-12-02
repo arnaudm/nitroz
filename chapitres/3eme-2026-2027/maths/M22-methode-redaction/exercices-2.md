@@ -21,7 +21,7 @@ Le triangle $RST$ a pour côtés $RS = 8$ cm, $ST = 15$ cm et $RT = 17$ cm. Reme
 
 **E.** On constate que $RT^2 = RS^2 + ST^2$.
 
-Ordre : [...=B, D, C, E, A]
+Ordre : [liste ex1-a moyen]
 ::::
 
 ## Exercice 2 : Repérer ce qui manque
@@ -30,17 +30,17 @@ Chaque rédaction oublie **une** chose. Coche ce qui manque.
 *Exemple :* « D'après le théorème de Pythagore, $BC^2 = 25$, donc $BC = 5$ cm. » : il manque « $ABC$ est rectangle en $A$ ».
 
 a) Yanis : « Le triangle $DEF$ est rectangle en $E$. $DF^2 = 36 + 64 = 100$, donc $DF = 10$ cm. »\
-☐ « rectangle en … » ☑ la propriété ☐ l'unité ☐ la phrase de conclusion
+[choix ex2-a] ○ « rectangle en … » ○ la propriété ○ l'unité ○ la phrase de conclusion
 
 b) Chloé : « $KLM$ est rectangle en $K$. D'après le théorème de Pythagore, $LM^2 = 25 + 144 = 169$, donc $LM = 13$. »\
-☐ « rectangle en … » ☐ la propriété ☑ l'unité ☐ la phrase de conclusion
+[choix ex2-b] ○ « rectangle en … » ○ la propriété ○ l'unité ○ la phrase de conclusion
 
 ## Exercice 3 : Rédiger un problème
 
 Un vélo coûte 240 €. Il est soldé à −15 %. Combien Bilal le paie-t-il ? Écris les calculs en entier, puis une phrase.
 *Exemple :* un jeu à 50 € soldé à −10 % : $50 \div 10 = 5$ €, puis $50 - 5 = 45$ €. Le jeu coûte 45 €.
 
-[lignes 3]
+[rédaction ex3-a 3 lignes]
 
 ## Exercice 4 : Parallèles ou pas ? — comme au brevet ⭐
 
@@ -48,11 +48,11 @@ Un vélo coûte 240 €. Il est soldé à −15 %. Combien Bilal le paie-t-il ? 
 Les points $A, M, B$ sont alignés dans cet ordre, ainsi que $A, N, C$.
 $AM = 4$ cm, $AB = 10$ cm, $AN = 6$ cm et $AC = 15$ cm.
 
-Les droites $(MN)$ et $(BC)$ sont-elles parallèles ? Rédige ta réponse.
-
 [colonne]
 
-[figure emboites 34mm]
+[figure emboites 26mm]
 ::::
 
-[lignes 4]
+Les droites $(MN)$ et $(BC)$ sont-elles parallèles ? Rédige ta réponse.
+
+[rédaction ex4-a 4 lignes]

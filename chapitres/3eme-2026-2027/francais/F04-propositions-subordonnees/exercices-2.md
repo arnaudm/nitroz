@@ -7,14 +7,14 @@ duree: 20 min
 
 Coche la nature de la subordonnée en gras. *Exemple :* « Je ne sais pas **si tu viens**. » → interrogative (indirecte).
 
-| | Relative | Complétive | Interrogative | Circonstancielle |
+| Phrase | Relative | Complétive | Interrogative | Circonstancielle |
 |---|---|---|---|---|
-| a) Le gâteau **que tu as fait** est bon. | ☑ | ☐ | ☐ | ☐ |
-| b) Je crois **que tu as raison**. | ☐ | ☑ | ☐ | ☐ |
-| c) Dis-moi **où tu as caché les clés**. | ☐ | ☐ | ☑ | ☐ |
-| d) La maison **où nous dormons** est vieille. | ☑ | ☐ | ☐ | ☐ |
-| e) J'ignore **quand le film commence**. | ☐ | ☐ | ☑ | ☐ |
-| f) **Quand le film commence**, on se tait. | ☐ | ☐ | ☐ | ☑ |
+| a) Le gâteau **que tu as fait** est bon. | [choix ex1-a] ○ | ○ | ○ | ○ |
+| b) Je crois **que tu as raison**. | [choix ex1-b] ○ | ○ | ○ | ○ |
+| c) Dis-moi **où tu as caché les clés**. | [choix ex1-c] ○ | ○ | ○ | ○ |
+| d) La maison **où nous dormons** est vieille. | [choix ex1-d] ○ | ○ | ○ | ○ |
+| e) J'ignore **quand le film commence**. | [choix ex1-e] ○ | ○ | ○ | ○ |
+| f) **Quand le film commence**, on se tait. | [choix ex1-f] ○ | ○ | ○ | ○ |
 
 ## Exercice 2 : Le pronom relatif et son antécédent
 
@@ -22,9 +22,9 @@ Recopie le pronom relatif, puis son antécédent (le nom seul). *Exemple :* « l
 
 | Phrase | Pronom relatif | Antécédent |
 |---|---|---|
-| a) J'ai lu le roman dont tout le monde parle. | [...=dont] | [...=roman] |
-| b) Voici le parc où nous jouions enfants. | [...=où] | [...=parc] |
-| c) Le cadeau que Nadia a reçu lui plaît. | [...=que] | [...=cadeau] |
+| a) J'ai lu le roman dont tout le monde parle. | [texte ex2-a] | [texte ex2-b] |
+| b) Voici le parc où nous jouions enfants. | [texte ex2-c] | [texte ex2-d] |
+| c) Le cadeau que Nadia a reçu lui plaît. | [texte ex2-e] | [texte ex2-f] |
 
 ## Exercice 3 : Comme au brevet ⭐
 
@@ -36,11 +36,11 @@ Recopie le pronom relatif, puis son antécédent (le nom seul). *Exemple :* « l
 
 | Subordonnée | Nature | Fonction |
 |---|---|---|
-| a) *Quand Lucas poussa la porte du grenier* | [...=circonstancielle\|subordonnée circonstancielle] | [...=CC de temps\|complément circonstanciel de temps] |
-| b) *qu'il avait vu la veille* | [...=relative\|subordonnée relative] | [...=complément de l'antécédent\|complément de l'antécédent interrupteur\|complément du nom\|complément du nom interrupteur] |
-| c) *Même s'il avait un peu peur* | [...=circonstancielle\|subordonnée circonstancielle] | [...=CC de concession\|complément circonstanciel de concession\|CC d'opposition\|complément circonstanciel d'opposition] |
-| d) *ce que cachait la vieille malle* | [...=interrogative indirecte\|subordonnée interrogative indirecte] | [...=COD\|complément d'objet direct] |
+| a) *Quand Lucas poussa la porte du grenier* | [texte ex3-a] | [texte ex3-b] |
+| b) *qu'il avait vu la veille* | [texte ex3-c] | [texte ex3-d] |
+| c) *Même s'il avait un peu peur* | [texte ex3-e] | [texte ex3-f] |
+| d) *ce que cachait la vieille malle* | [texte ex3-g] | [texte ex3-h] |
 
 2\. Pourquoi *qu'il avait vu la veille* n'est-elle pas une complétive ? Explique.
 
-[lignes 2]
+[rédaction ex3-i 2 lignes]

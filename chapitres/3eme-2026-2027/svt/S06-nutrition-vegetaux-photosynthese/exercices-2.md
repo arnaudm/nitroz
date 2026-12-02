@@ -8,31 +8,31 @@ duree: 20 min
 Coche d'où la plante tire chaque besoin. *Exemple :* le dioxygène rejeté par la feuille → il part dans **l'air**.
 
 ::::colonnes
-a) L'eau : ☑ le sol ☐ l'air ☐ la lumière
+a) L'eau : [choix ex1-a] ○ le sol ○ l'air ○ la lumière
 
-b) Le CO₂ : ☐ le sol ☑ l'air ☐ la lumière
+b) Le CO₂ : [choix ex1-b] ○ le sol ○ l'air ○ la lumière
 
 [colonne]
 
-c) Les sels minéraux : ☑ le sol ☐ l'air ☐ la lumière
+c) Les sels minéraux : [choix ex1-c] ○ le sol ○ l'air ○ la lumière
 
-d) L'énergie : ☐ le sol ☐ l'air ☑ la lumière
+d) L'énergie : [choix ex1-d] ○ le sol ○ l'air ○ la lumière
 ::::
 
 ## Exercice 2 : Vrai ou faux ?
 
 Coche vrai ou faux. *Exemple :* « Les racines prélèvent l'eau du sol. » → **vrai**.
 
-| | Vrai | Faux |
+| Phrase | Vrai | Faux |
 |---|---|---|
-| a) La plante fabrique l'essentiel de sa matière avec le CO₂ de l'air. | ☑ | ☐ |
-| b) La plante respire seulement la nuit. | ☐ | ☑ |
-| c) La partie blanche d'une feuille fabrique de l'amidon. | ☐ | ☑ |
-| d) La sève brute transporte les sucres fabriqués par les feuilles. | ☐ | ☑ |
+| a) La plante fabrique l'essentiel de sa matière avec le CO₂ de l'air. | [choix ex2-a] ○ | ○ |
+| b) La plante respire seulement la nuit. | [choix ex2-b] ○ | ○ |
+| c) La partie blanche d'une feuille fabrique de l'amidon. | [choix ex2-c] ○ | ○ |
+| d) La sève brute transporte les sucres fabriqués par les feuilles. | [choix ex2-d] ○ | ○ |
 
-e) Écris le nom de la sève qui transporte les sucres : [...=sève élaborée|la sève élaborée]
+e) Écris le nom de la sève qui transporte les sucres : [texte ex2-e long]
 
-f) Écris le nom de la réserve de sucres d'une pomme de terre : [...=amidon|l'amidon]
+f) Écris le nom de la réserve de sucres d'une pomme de terre : [texte ex2-f moyen]
 
 ## Exercice 3 : L'élodée à la lumière, comme au brevet ⭐
 
@@ -41,15 +41,15 @@ f) Écris le nom de la réserve de sucres d'une pomme de terre : [...=amidon|l'a
 ::::colonnes
 [figure elodee 82mm]
 
-<p class="legende">Document : résultats écrits pour l'exercice.</p>
-
 [colonne]
 
-1\. Écris le nom du phénomène qui produit le dioxygène à la lumière : [...=photosynthèse|la photosynthèse]
+<p class="legende" style="text-align:left">Document : résultats écrits pour l'exercice.</p>
 
-2\. Relève le dioxygène du flacon avec élodée. À 5 min : [...=8] mg/L ; à 15 min : [...=10] mg/L.
+1\. Écris le nom du phénomène qui produit le dioxygène à la lumière : [texte ex3-a moyen]
 
-3\. Explique comment varie le dioxygène dans le flacon avec élodée, à la lumière puis dans l'obscurité. Dis à quoi sert le flacon témoin.
+2\. Relève le dioxygène du flacon avec élodée. À 5 min : [nombre ex3-b court] mg/L ; à 15 min : [nombre ex3-c court] mg/L.
 ::::
 
-[lignes 4]
+3\. Explique comment varie le dioxygène avec élodée, à la lumière puis à l'obscurité, et à quoi sert le témoin.
+
+[rédaction ex3-d 4 lignes formule]

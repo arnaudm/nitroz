@@ -9,15 +9,15 @@ duree: 15 min
 *Exemple :* `mettre x à 2` puis `ajouter 5 à x` : x vaut 7.
 
 ::::colonnes
-a) `mettre x à 3` puis `ajouter 4 à x` : [...=7]
+a) `mettre x à 3` puis `ajouter 4 à x` : [nombre ex1-a court]
 
-b) `mettre x à 3` puis `mettre x à 4` : [...=4]
+b) `mettre x à 3` puis `mettre x à 4` : [nombre ex1-b court]
 
 [colonne]
 
-c) `mettre x à 6` puis `mettre x à (x * x)` : [...=36]
+c) `mettre x à 6` puis `mettre x à (x * x)` : [nombre ex1-c court]
 
-d) `mettre x à 10` puis `ajouter -2 à x` : [...=8]
+d) `mettre x à 10` puis `ajouter -2 à x` : [nombre ex1-d court]
 ::::
 
 ## Exercice 2 : Suivre un programme de calcul
@@ -39,9 +39,9 @@ dire x
 
 | Nombre choisi | Le lutin dit |
 |---|---|
-| 4 | [...=3] |
-| 10 | [...=15] |
-| $-2$ | [...=-9] |
+| 4 | [nombre ex2-a] |
+| 10 | [nombre ex2-b] |
+| $-2$ | [nombre ex2-c] |
 ::::
 
 ## Exercice 3 : Compléter un tracé
@@ -51,9 +51,9 @@ Le script `stylo en position d'écriture`, `répéter ? fois` : `avancer de 60 p
 
 | Figure | répéter … fois | tourner de … degrés |
 |---|---|---|
-| triangle équilatéral | [...=3] | [...=120] |
-| hexagone régulier (6 côtés) | [...=6] | [...=60] |
-| octogone régulier (8 côtés) | [...=8] | [...=45] |
+| triangle équilatéral | [nombre ex3-a] | [nombre ex3-b] |
+| hexagone régulier (6 côtés) | [nombre ex3-c] | [nombre ex3-d] |
+| octogone régulier (8 côtés) | [nombre ex3-e] | [nombre ex3-f] |
 
 ## Exercice 4 : Le programme de Nadia ⭐
 
@@ -71,13 +71,13 @@ Le script `stylo en position d'écriture`, `répéter ? fois` : `avancer de 60 p
 
 1\. Nadia choisit 5. Quel nombre le lutin dit-il ? Écris les étapes.
 
-[cadre 2]
+[calcul ex4-a 2 lignes]
 
-Le lutin dit [...=24].
+Le lutin dit [nombre ex4-b court].
 ::::
 
-2\. On appelle $x$ le nombre choisi. Écris le résultat en fonction de $x$ : [...~$(x+1)(x-1)$]
+2\. On appelle $x$ le nombre choisi. Écris le résultat en fonction de $x$ : [expression ex4-c moyen]
 
-3\. Coche l'expression égale à ce résultat : ☐ $x^2 + 1$ ☑ $x^2 - 1$ ☐ $2x$ ☐ $x^2 - 2x - 1$
+3\. Coche l'expression égale à ce résultat : [choix ex4-d] ○ $x^2 + 1$ ○ $x^2 - 1$ ○ $2x$ ○ $x^2 - 2x - 1$
 
-4\. On ajoute `si résultat > 20 alors dire « oui » sinon dire « non »`. Avec 4, le lutin dit enfin : [...=non]
+4\. On ajoute `si résultat > 20 alors dire « oui » sinon dire « non »`. Avec 4, le lutin dit enfin : [texte ex4-e court]

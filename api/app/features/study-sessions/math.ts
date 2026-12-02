@@ -27,7 +27,28 @@ type Token =
   | { t: 'frac' }
   | { t: 'eq' };
 
-const SUPERSCRIPTS: Record<string, string> = { '²': '^2', '³': '^3' };
+const SUPERSCRIPTS: Record<string, string> = {
+  '⁰': '0',
+  '¹': '1',
+  '²': '2',
+  '³': '3',
+  '⁴': '4',
+  '⁵': '5',
+  '⁶': '6',
+  '⁷': '7',
+  '⁸': '8',
+  '⁹': '9',
+  '⁺': '+',
+  '⁻': '-',
+  '⁽': '(',
+  '⁾': ')',
+};
+
+// Un exposant écrit en caractères (« 3² », « 10⁻³ ») : une puissance, comme « 10^{-3} »
+const superscript = (run: string) => {
+  const exp = [...run].map((c) => SUPERSCRIPTS[c]).join('');
+  return /^\d$/.test(exp) ? `^${exp}` : `^{${exp}}`;
+};
 
 // Le LaTeX du clavier et le texte tapé, ramenés à une même écriture
 const normalize = (input: string) =>
@@ -41,7 +62,7 @@ const normalize = (input: string) =>
     .replace(/[−–—]/g, '-')
     .replace(/\{,\}|,/g, '.')
     .replace(/√/g, '\\sqrt')
-    .replace(/[²³]/g, (c) => SUPERSCRIPTS[c])
+    .replace(/[⁰¹²³⁴-⁹⁺⁻⁽⁾]+/g, superscript)
     .replace(/\\mathrm\{([^}]*)\}/g, '$1');
 
 // Les lettres grecques des formules (ρ = m / V, λ, Δ…) : des variables, comme x ; π

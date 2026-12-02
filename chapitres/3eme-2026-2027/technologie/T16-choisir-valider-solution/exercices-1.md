@@ -9,9 +9,9 @@ Coche *oui* ou *non*. *Exemple :* exigence « masse de 500 g au plus », valeur 
 
 | Exigence | Valeur | Oui | Non |
 |---|---|---|---|
-| a) autonomie d'au moins 2 h | 1 h 45 min | ☐ | ☑ |
-| b) masse de 1,5 kg au plus | 1 200 g | ☑ | ☐ |
-| c) prix de 40 € au plus | 40 € | ☑ | ☐ |
+| a) autonomie d'au moins 2 h | 1 h 45 min | [choix ex1-a] ○ | ○ |
+| b) masse de 1,5 kg au plus | 1 200 g | [choix ex1-b] ○ | ○ |
+| c) prix de 40 € au plus | 40 € | [choix ex1-c] ○ | ○ |
 
 ## Exercice 2 : Test ou simulation ?
 
@@ -19,9 +19,9 @@ Coche ce que l'on fait. *Exemple :* on lâche le téléphone d'un mètre de haut
 
 | Ce que l'on fait | Test | Simulation |
 |---|---|---|
-| a) On chronomètre le prototype du robot sur 2 m. | ☑ | ☐ |
-| b) Avant de fabriquer une étagère, le logiciel de CAO calcule de combien elle va plier. | ☐ | ☑ |
-| c) On suspend 5 kg à l'étagère imprimée et on mesure de combien elle plie. | ☑ | ☐ |
+| a) On chronomètre le prototype du robot sur 2 m. | [choix ex2-a] ○ | ○ |
+| b) Avant de fabriquer une étagère, le logiciel de CAO calcule de combien elle va plier. | [choix ex2-b] ○ | ○ |
+| c) On suspend 5 kg à l'étagère imprimée et on mesure de combien elle plie. | [choix ex2-c] ○ | ○ |
 
 ## Exercice 3 : La roue et le moteur du robot — comme au brevet ⭐
 
@@ -37,9 +37,9 @@ Coche ce que l'on fait. *Exemple :* on lâche le téléphone d'un mètre de haut
 
 1\. Lis sur le document 3 la vitesse de rotation **minimale** pour 0,5 m/s, en tr/min.
 
-roue 1 : [...=300]\
-roue 2 : [...=200]\
-roue 3 : [...=150]
+roue 1 : [nombre ex3-a court]\
+roue 2 : [nombre ex3-b court]\
+roue 3 : [nombre ex3-c court]
 
 [colonne]
 
@@ -48,7 +48,8 @@ roue 3 : [...=150]
 [figure graphique-roues]
 ::::
 
-2\. **Déduis-en** la roue et le moteur à choisir, puis **justifie** avec les valeurs.\
-Roue (son numéro) : [...=3|roue 3] Moteur (sa lettre) : [...=A|moteur A]
+2\. **Déduis-en** la roue et le moteur à choisir. Roue (son numéro) : [nombre ex3-d court] · Moteur (sa lettre) : [texte ex3-e court]
 
-[lignes 3]
+**Justifie** ton choix avec les valeurs.
+
+[rédaction ex3-f 3 lignes]

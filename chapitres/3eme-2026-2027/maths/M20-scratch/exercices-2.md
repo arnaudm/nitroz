@@ -15,7 +15,7 @@ répéter 4 fois
 dire n
 ```
 
-a) Le lutin dit : [...=16]
+a) Le lutin dit : [nombre ex1-a court]
 
 [colonne]
 
@@ -28,7 +28,7 @@ répéter 3 fois
 dire total
 ```
 
-b) Le lutin dit : [...=6]
+b) Le lutin dit : [nombre ex1-b court]
 ::::
 
 ## Exercice 2 : Reconnaître la figure
@@ -42,7 +42,7 @@ répéter 3 fois
     tourner ↻ de 120 degrés
 ```
 
-a) ☐ carré ☑ triangle ☐ rectangle ☐ hexagone
+a) [choix ex2-a] ○ carré ○ triangle ○ rectangle ○ hexagone
 
 [colonne]
 
@@ -52,7 +52,7 @@ répéter 6 fois
     tourner ↻ de 60 degrés
 ```
 
-b) ☐ carré ☐ triangle ☐ rectangle ☑ hexagone
+b) [choix ex2-b] ○ carré ○ triangle ○ rectangle ○ hexagone
 ::::
 
 ## Exercice 3 : Corriger une ligne
@@ -70,11 +70,11 @@ Tom veut ajouter 3 au nombre choisi, puis multiplier par 4. *Exemple :* s'il cho
 
 [colonne]
 
-a) Avec 2, le lutin dit : [...=5]
+a) Avec 2, le lutin dit : [nombre ex3-a court]
 
-b) Ligne à corriger n° [...=5]
+b) Ligne à corriger n° [nombre ex3-b court]
 
-c) Ligne corrigée : [...=dire y|dire (y)]
+c) Ligne corrigée : [texte ex3-c moyen]
 ::::
 
 ## Exercice 4 : Le triangle d'Emma ⭐
@@ -92,13 +92,13 @@ Emma veut tracer un triangle équilatéral de côté 50 pas. Voici son script.
 
 [colonne]
 
-1\. Ce script trace : ☐ un triangle équilatéral ☑ une ligne qui ne se ferme pas ☐ un hexagone
+1\. Ce script trace : [choix ex4-a] ○ un triangle équilatéral ○ une ligne qui ne se ferme pas ○ un hexagone
 
-2\. Ligne à corriger n° [...=5]
+2\. Ligne à corriger n° [nombre ex4-b court]
 
-3\. Angle corrigé : [...=120] degrés
+3\. Angle corrigé : [nombre ex4-c court] degrés
 ::::
 
-4\. Pour un hexagone régulier, une seule ligne du script **de départ** change. Écris-la comme « 4 : avancer de 50 pas » : [...=3 : répéter 6 fois|ligne 3 : répéter 6 fois]
+4\. Pour un hexagone régulier, une seule ligne du script **de départ** change. Écris-la comme « 4 : avancer de 50 pas » : [texte ex4-d long]
 
-5\. Quelle longueur totale, en pas, le stylo trace-t-il pour cet hexagone ? [...=300]
+5\. Quelle longueur totale, en pas, le stylo trace-t-il pour cet hexagone ? [nombre ex4-e court]

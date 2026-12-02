@@ -10,10 +10,10 @@ duree: 15 min
 | Mot | Préfixe | Radical | Suffixe |
 |---|---|---|---|
 | *Exemple : démontable* | *dé* | *mont* | *able* |
-| 1. incassable | [...=in\|in-] | [...=cass\|casse] | [...=able\|-able] |
-| 2. malheureux | [...=mal\|mal-] | [...=heur] | [...=eux\|-eux] |
-| 3. jardinier | [...=aucun] | [...=jardin] | [...=ier\|-ier] |
-| 4. impoli | [...=im\|im-] | [...=poli] | [...=aucun] |
+| 1. incassable | [texte ex1-a] | [texte ex1-b] | [texte ex1-c] |
+| 2. malheureux | [texte ex1-d] | [texte ex1-e] | [texte ex1-f] |
+| 3. jardinier | [texte ex1-g] | [texte ex1-h] | [texte ex1-i] |
+| 4. impoli | [texte ex1-j] | [texte ex1-k] | [texte ex1-l] |
 
 ## Exercice 2 : Le sens du préfixe
 
@@ -21,19 +21,21 @@ Coche le sens du préfixe en gras. *Exemple :* ***im**patient* → contraire (qu
 
 | Mot | Contraire | De nouveau | Avant | Contre |
 |---|---|---|---|---|
-| a) **dé**faire | ☑ | ☐ | ☐ | ☐ |
-| b) **ré**écrire | ☐ | ☑ | ☐ | ☐ |
-| c) **pré**histoire | ☐ | ☐ | ☑ | ☐ |
-| d) **anti**vol | ☐ | ☐ | ☐ | ☑ |
+| a) **dé**faire | [choix ex2-a] ○ | ○ | ○ | ○ |
+| b) **ré**écrire | [choix ex2-b] ○ | ○ | ○ | ○ |
+| c) **pré**histoire | [choix ex2-c] ○ | ○ | ○ | ○ |
+| d) **anti**vol | [choix ex2-d] ○ | ○ | ○ | ○ |
 
 ## Exercice 3 : L'intrus de la famille
 
 Dans chaque liste, un mot n'est pas de la même famille. Recopie-le. *Exemple :* fleur – fleuve – fleurir → *fleuve*
 
-| Liste | Intrus | Liste | Intrus |
-|---|---|---|---|
-| 1. terre – terrain – terrible – enterrer | [...=terrible] | 2. lait – laitier – laid – allaiter | [...=laid] |
-| 3. pied – piéton – pierre – piétiner | [...=pierre] | 4. chant – chanteur – champ – enchanter | [...=champ] |
+| Liste | Intrus |
+|---|---|
+| 1. terre – terrain – terrible – enterrer | [texte ex3-a] |
+| 2. lait – laitier – laid – allaiter | [texte ex3-b] |
+| 3. pied – piéton – pierre – piétiner | [texte ex3-c] |
+| 4. chant – chanteur – champ – enchanter | [texte ex3-d] |
 
 ## Exercice 4 : Comme au brevet ⭐
 
@@ -41,10 +43,10 @@ Dans chaque liste, un mot n'est pas de la même famille. Recopie-le. *Exemple :*
 
 1\. Décompose *inébranlable*, sans tiret.
 
-Préfixe : [...=in|in-] Radical : [...=ébranl|ébranle] Suffixe : [...=able|-able]
+Préfixe : [texte ex4-a moyen] Radical : [texte ex4-b moyen] Suffixe : [texte ex4-c moyen]
 
-2\. Dans le texte, *inébranlable* veut dire : ☐ qui tremble ☑ qu'on ne peut pas faire bouger ☐ très ancien
+2\. Dans le texte, *inébranlable* veut dire : [choix ex4-d] ○ qui tremble ○ qu'on ne peut pas faire bouger ○ très ancien
 
-3\. Dans le texte, *déchaînée* veut dire : ☐ libérée de ses chaînes ☑ très agitée ☐ calme
+3\. Dans le texte, *déchaînée* veut dire : [choix ex4-e] ○ libérée de ses chaînes ○ très agitée ○ calme
 
-4\. Recopie le mot du texte qui est de la même famille que *marins*. [...=mer]
+4\. Recopie le mot du texte qui est de la même famille que *marins*. [texte ex4-f court]

@@ -18,6 +18,8 @@ const OTHER_SESSION_ONGOING = '/problems/other-session-ongoing';
 const NOT_AT_WORKSHEET = '/problems/not-at-worksheet';
 const UNKNOWN_QUESTION = '/problems/unknown-question';
 const MISSING_ANSWERS = '/problems/missing-answers';
+// deux options cochées dans un choix unique (○ et ●)
+const SINGLE_CHOICE = '/problems/single-choice';
 // une autre séance a été lancée ailleurs : celle-ci est arrêtée
 const SESSION_STOPPED = '/problems/study-session-stopped';
 
@@ -160,6 +162,7 @@ export const saveAnswer: ApiHandler<{
       locked: [409, '/problems/answer-locked'],
       unknown_question: [404, UNKNOWN_QUESTION],
       invalid: [400, 'urn:igo:validation-failed'],
+      single_choice: [400, SINGLE_CHOICE],
     } as const;
     const [status, type] = problems[result.error];
     return void sendProblem(res, status, { type });

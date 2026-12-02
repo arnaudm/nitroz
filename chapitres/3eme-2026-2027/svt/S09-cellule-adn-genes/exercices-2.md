@@ -7,27 +7,27 @@ duree: 20 min
 
 Coche vrai ou faux. *Exemple :* « Les êtres vivants sont formés de cellules. » → **vrai**.
 
-| | Vrai | Faux |
+| Phrase | Vrai | Faux |
 |---|---|---|
-| a) L'ADN se trouve dans le noyau des cellules. | ☑ | ☐ |
-| b) Une cellule humaine contient 46 paires de chromosomes. | ☐ | ☑ |
-| c) Un gène est une portion d'ADN. | ☑ | ☐ |
-| d) Les filles ont un chromosome Y. | ☐ | ☑ |
-| e) Un spermatozoïde contient 23 chromosomes. | ☑ | ☐ |
+| a) L'ADN se trouve dans le noyau des cellules. | [choix ex1-a] ○ | ○ |
+| b) Une cellule humaine contient 46 paires de chromosomes. | [choix ex1-b] ○ | ○ |
+| c) Un gène est une portion d'ADN. | [choix ex1-c] ○ | ○ |
+| d) Les filles ont un chromosome Y. | [choix ex1-d] ○ | ○ |
+| e) Un spermatozoïde contient 23 chromosomes. | [choix ex1-e] ○ | ○ |
 
 Corrige les deux phrases fausses.
 
-[lignes 1]
+[rédaction ex1-f 1 ligne]
 
 ## Exercice 2 : Quand une cellule se divise
 
 Écris le nombre ou coche. *Exemple :* une cellule de chat a 38 chromosomes, ses cellules filles **38**.
 
-a) Une cellule de peau humaine se divise : chaque cellule fille a [...=46] chromosomes.
+a) Une cellule de peau humaine se divise : chaque cellule fille a [nombre ex2-a court] chromosomes.
 
-b) Avant de se diviser, la cellule : ☐ perd la moitié de ses chromosomes ☑ copie ses chromosomes
+b) Avant de se diviser, la cellule : [choix ex2-b] ○ perd la moitié de ses chromosomes ○ copie ses chromosomes
 
-c) Chaque cellule fille a : ☐ la moitié de l'information ☑ la même information que la cellule de départ
+c) Chaque cellule fille a : [choix ex2-c] ○ la moitié de l'information ○ la même information que la cellule de départ
 
 ## Exercice 3 : Un chromosome en plus — comme au brevet ⭐
 
@@ -42,13 +42,13 @@ c) Chaque cellule fille a : ☐ la moitié de l'information ☑ la même informa
 
 1\. Définis le mot « gène ».
 
-[lignes 2]
+[rédaction ex3-a 2 lignes]
 ::::
 
-2\. Écris le nombre. Chromosomes : [...=47] ; paire qui en a un en plus : [...=21]
+2\. Écris le nombre. Chromosomes : [nombre ex3-b court] ; paire qui en a un en plus : [nombre ex3-c court]
 
-Cet enfant est : ☐ une fille ☑ un garçon
+Cet enfant est : [choix ex3-d] ○ une fille ○ un garçon
 
 3\. Explique pourquoi un chromosome en plus peut modifier certains caractères de cet enfant.
 
-[lignes 3]
+[rédaction ex3-e 3 lignes]

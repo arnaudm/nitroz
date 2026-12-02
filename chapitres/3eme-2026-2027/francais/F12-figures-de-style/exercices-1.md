@@ -7,12 +7,12 @@ duree: 15 min
 
 Coche la figure de style. *Exemple :* « Ses yeux brillaient comme des étoiles. » → comparaison (outil *comme*)
 
-| | Comparaison | Métaphore | Personnification |
+| Phrase | Comparaison | Métaphore | Personnification |
 |---|---|---|---|
-| a) « La Nature est un temple » (Baudelaire) | ☐ | ☑ | ☐ |
-| b) La vieille horloge soupirait dans le couloir. | ☐ | ☐ | ☑ |
-| c) « Le Poète est semblable au prince des nuées » (Baudelaire) | ☑ | ☐ | ☐ |
-| d) Mon petit frère est une vraie tornade. | ☐ | ☑ | ☐ |
+| a) « La Nature est un temple » (Baudelaire) | [choix ex1-a] ○ | ○ | ○ |
+| b) La vieille horloge soupirait dans le couloir. | [choix ex1-b] ○ | ○ | ○ |
+| c) « Le Poète est semblable au prince des nuées » (Baudelaire) | [choix ex1-c] ○ | ○ | ○ |
+| d) Mon petit frère est une vraie tornade. | [choix ex1-d] ○ | ○ | ○ |
 
 ## Exercice 2 : Nommer la figure
 
@@ -21,23 +21,23 @@ Coche la figure de style. *Exemple :* « Ses yeux brillaient comme des étoiles.
 *Exemple :* « Je te l'ai dit cent fois ! » → hyperbole *(b, c, f, g : Corneille ; e : Apollinaire)*
 
 ::::colonnes
-a) J'ai attendu une éternité. [...=hyperbole]
+a) J'ai attendu une éternité. [texte ex2-a moyen]
 
-b) « Cette obscure clarté » [...=oxymore]
+b) « Cette obscure clarté » [texte ex2-b moyen]
 
-c) « Va, je ne te hais point. » (à qui l'on aime) [...=litote]
+c) « Va, je ne te hais point. » (à qui l'on aime) [texte ex2-c moyen]
 
-d) Papi s'est éteint cet hiver. [...=euphémisme]
+d) Papi s'est éteint cet hiver. [texte ex2-d moyen]
 
 [colonne]
 
-e) « La joie venait toujours après la peine » [...=antithèse]
+e) « La joie venait toujours après la peine » [texte ex2-e moyen]
 
-f) « Va, cours, vole, et nous venge. » [...=gradation]
+f) « Va, cours, vole, et nous venge. » [texte ex2-f moyen]
 
-g) « Rome, l'unique objet… / Rome, à qui… » [...=anaphore]
+g) « Rome, l'unique objet… / Rome, à qui… » [texte ex2-g moyen]
 
-h) Clés, carnet, stylos, pomme, tickets… [...=énumération|accumulation]
+h) Clés, carnet, stylos, pomme, tickets… [texte ex2-h moyen]
 ::::
 
 ## Exercice 3 : Comme au brevet ⭐
@@ -49,10 +49,10 @@ h) Clés, carnet, stylos, pomme, tickets… [...=énumération|accumulation]
 >
 > — Charles Baudelaire, « Spleen », *Les Fleurs du mal* (1861)
 
-1\. « pèse comme un couvercle » : ☑ comparaison ☐ métaphore ☐ hyperbole
+1\. « pèse comme un couvercle » : [choix ex3-a] ○ comparaison ○ métaphore ○ hyperbole
 
-2\. Recopie l'outil de comparaison : [...=comme]
+2\. Recopie l'outil de comparaison : [texte ex3-b moyen]
 
 3\. Quel effet produit cette image ? Que ressent le poète ?
 
-[lignes 2]
+[rédaction ex3-c 2 lignes]

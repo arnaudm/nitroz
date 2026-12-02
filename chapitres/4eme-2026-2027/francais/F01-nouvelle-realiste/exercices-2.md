@@ -7,11 +7,11 @@ duree: 20 min
 
 L'histoire pourrait-elle arriver dans la vraie vie ? Coche. *Exemple :* « Un boulanger cuit son pain. » → réaliste
 
-a) Une servante travaille cinquante ans pour la même maîtresse. ☑ réaliste ☐ pas réaliste
+a) Une servante travaille cinquante ans pour la même maîtresse. [choix ex1-a] ○ réaliste ○ pas réaliste
 
-b) Un dragon garde un trésor au fond d'une grotte. ☐ réaliste ☑ pas réaliste
+b) Un dragon garde un trésor au fond d'une grotte. [choix ex1-b] ○ réaliste ○ pas réaliste
 
-c) Une famille de mineurs n'a plus de quoi manger pendant une grève. ☑ réaliste ☐ pas réaliste
+c) Une famille de mineurs n'a plus de quoi manger pendant une grève. [choix ex1-c] ○ réaliste ○ pas réaliste
 
 ## Exercice 2 : À quoi sert ce détail ?
 
@@ -19,9 +19,9 @@ Coche ce que montre chaque détail. *Exemple :* « autour de Goderville » → u
 
 | Détail | Un lieu réel | L'argent | La façon de parler |
 |---|---|---|---|
-| a) « une rente de cent francs par mois » | ☐ | ☑ | ☐ |
-| b) « Ah ben non, pour sûr. » | ☐ | ☐ | ☑ |
-| c) « un navire marchand allant du Havre à New-York » | ☑ | ☐ | ☐ |
+| a) « une rente de cent francs par mois » | [choix ex2-a] ○ | ○ | ○ |
+| b) « Ah ben non, pour sûr. » | [choix ex2-b] ○ | ○ | ○ |
+| c) « un navire marchand allant du Havre à New-York » | [choix ex2-c] ○ | ○ | ○ |
 
 ## Exercice 3 : La chute d'« Aux champs » ⭐
 
@@ -38,10 +38,10 @@ Coche ce que montre chaque détail. *Exemple :* « autour de Goderville » → u
 >
 > — Guy de Maupassant, « Aux champs », *Contes de la bécasse* (1883). *Festoyer : faire la fête. Manants : paysans grossiers (une insulte).*
 
-1\. Charlot reproche à ses parents : ☐ de l'avoir vendu ☑ de l'avoir gardé ☐ d'aimer Jean
+1\. Charlot reproche à ses parents : [choix ex3-a] ○ de l'avoir vendu ○ de l'avoir gardé ○ d'aimer Jean
 
-2\. Recopie l'insulte que Charlot lance à ses parents (un mot) : [...=Manants]
+2\. Recopie l'insulte que Charlot lance à ses parents (un mot) : [texte ex3-b moyen]
 
 3\. Selon toi, qui avait raison : les Tuvache ou les Vallin ? Quelle question pose cette chute ?
 
-[lignes 4]
+[rédaction ex3-c 4 lignes]

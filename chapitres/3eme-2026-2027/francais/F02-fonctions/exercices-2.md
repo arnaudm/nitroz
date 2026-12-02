@@ -10,12 +10,12 @@ Recopie chaque CC en entier, dans l'ordre de la phrase, puis écris son sens, un
 | Phrase | Complément circonstanciel (recopie-le) | Son sens |
 |---|---|---|
 | *Exemple : Il dort dans sa chambre.* | *dans sa chambre* | *lieu* |
-| 1. Demain, nous partirons à la montagne. | [...=Demain] | [...=temps] |
-| *1. (2e CC)* | [...=à la montagne] | [...=lieu] |
-| 2. Il a réussi grâce à son travail. | [...=grâce à son travail] | [...=cause] |
-| 3. Elle parle doucement. | [...=doucement] | [...=manière] |
-| 4. Il économise pour acheter un vélo. | [...=pour acheter un vélo] | [...=but] |
-| 5. Il ouvre la porte avec une clé. | [...=avec une clé] | [...=moyen] |
+| 1. Demain, nous partirons à la montagne. | [texte ex1-a] | [texte ex1-b] |
+| *1. (2e CC)* | [texte ex1-c] | [texte ex1-d] |
+| 2. Il a réussi grâce à son travail. | [texte ex1-e] | [texte ex1-f] |
+| 3. Elle parle doucement. | [texte ex1-g] | [texte ex1-h] |
+| 4. Il économise pour acheter un vélo. | [texte ex1-i] | [texte ex1-j] |
+| 5. Il ouvre la porte avec une clé. | [texte ex1-k] | [texte ex1-l] |
 
 ## Exercice 2 : Analyse complète
 
@@ -26,15 +26,15 @@ Recopie chaque CC en entier, dans l'ordre de la phrase, puis écris son sens, un
 *« Chaque soir, la vieille dame donnait du pain aux oiseaux du parc. »*
 
 ::::colonnes
-- Chaque soir : [...=CC de temps|complément circonstanciel de temps|CCT]
-- la vieille dame : [...=sujet]
-- du pain : [...=COD|complément d'objet direct]
+- Chaque soir : [texte ex2-a long]
+- la vieille dame : [texte ex2-b long]
+- du pain : [texte ex2-c long]
 
 [colonne]
 
-- aux oiseaux du parc : [...=COI|complément d'objet indirect|COS|complément d'objet second]
-- vieille : [...=épithète|adjectif épithète]
-- du parc : [...=complément du nom|CDN]
+- aux oiseaux du parc : [texte ex2-d long]
+- vieille : [texte ex2-e long]
+- du parc : [texte ex2-f long]
 ::::
 
 ## Exercice 3 : Comme au brevet ⭐
@@ -44,21 +44,21 @@ Recopie chaque CC en entier, dans l'ordre de la phrase, puis écris son sens, un
 1\. Donne la fonction des mots ou groupes suivants, sans dire de quel mot elle dépend.
 
 ::::colonnes
-- fatigué : [...=attribut du sujet|attribut]
-- Depuis des années : [...=CC de temps|complément circonstanciel de temps|CCT]
-- ses voyages : [...=COD|complément d'objet direct]
+- fatigué : [texte ex3-a long]
+- Depuis des années : [texte ex3-b long]
+- ses voyages : [texte ex3-c long]
 
 [colonne]
 
-- aux enfants du port : [...=COI|complément d'objet indirect|COS|complément d'objet second]
-- Ce soir-là : [...=CC de temps|complément circonstanciel de temps|CCT]
-- silencieux : [...=attribut du sujet|attribut]
+- aux enfants du port : [texte ex3-d long]
+- Ce soir-là : [texte ex3-e long]
+- silencieux : [texte ex3-f long]
 ::::
 
 2\. Justifie ta réponse pour *fatigué*.
 
-[lignes 1]
+[rédaction ex3-g 1 ligne]
 
 3\. Récris la 2e phrase en remplaçant *ses voyages* par un pronom.
 
-[lignes 1]
+[rédaction ex3-h 1 ligne]

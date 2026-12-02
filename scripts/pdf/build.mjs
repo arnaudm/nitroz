@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { ROOT, SRC, MATIERES, parse, docType, walk, pdfName } from '../lib/fiches.mjs';
+import { ROOT, SRC, MATIERES, parse, docType, walk, pdfName, withExerciseTitles } from '../lib/fiches.mjs';
 
 const OUT = SRC;
 const BUILD = path.join(os.tmpdir(), 'bepc-pdf', String(process.pid));
@@ -32,12 +32,17 @@ const footer = (meta) => `<style>@page {
   @bottom-right { content: "Généré le ${GENERE_LE}"; }
 }</style>`;
 
+// `calculatrice: oui | non` de l'en-tête de la feuille ; sans la clé, rien
+const CALCULATRICE = { oui: 'Calculatrice autorisée', non: 'Sans calculatrice' };
+const calculatrice = (meta) =>
+  CALCULATRICE[meta.calculatrice] ? `<span>${CALCULATRICE[meta.calculatrice]}</span>` : '';
+
 function header(meta, matiere) {
   const type = meta.type === 'corrige'
     ? `Corrigé · Feuille ${meta.numero}`
     : TYPES[meta.type] + (meta.numero ? ` ${meta.numero}` : '');
   const right = meta.type === 'exercices'
-    ? `<span>⏱ ${meta.duree}</span><span>Date : ………………</span>`
+    ? `<span>⏱ ${meta.duree}</span>${calculatrice(meta)}<span>Date : ………………</span>`
     : meta.type === 'corrige' ? '<span>Pour le parent</span>' : '';
   return `<header class="${meta.type}">
   <div class="marque">${LOGO}Nitroz</div>
@@ -88,7 +93,7 @@ for (const file of files) {
   const code = theme.split('-')[0];
   // Le corrigé donne un PDF par feuille (« # Feuille N »), servi dès que la feuille est faite
   const parts = type === 'corrige'
-    ? corrigeParFeuille(parsed.html, rel)
+    ? corrigeParFeuille(parsed.html, rel).map((p) => ({ ...p, html: withExerciseTitles(p.html, file, p.numero) }))
     : [{ numero, html: parsed.html, doc }];
   if (type === 'corrige') {
     fs.rmSync(path.join(OUT, matiere, theme, '9-corrige.pdf'), { force: true });

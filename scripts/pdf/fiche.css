@@ -135,6 +135,10 @@ body.corrige { font-size: 10.5pt; }
 td:empty { height: 9mm; }
 /* Dans une cellule, le champ suit la largeur de sa colonne : 28 mm × 5 colonnes débordait de la page */
 td .trou { min-width: 20mm; }
+/* Hors tableau, la taille déclarée dans la marque du champ (US-52) */
+.trou.court, .colonnes .trou.court { min-width: 16mm; }
+.trou.moyen, .colonnes .trou.moyen { min-width: 28mm; }
+.trou.long, .colonnes .trou.long { min-width: 30mm; }
 body.exercices table { width: 100%; }
 body.exercices .colonnes li { margin: 1.6mm 0; }
 blockquote {
@@ -168,3 +172,10 @@ pre {
   font-size: 10pt; line-height: 1.45; white-space: pre-wrap; break-inside: avoid;
 }
 pre code { background: none; padding: 0; font-family: "SF Mono", Menlo, Consolas, monospace; }
+
+/* Un choix unique : ○, de la largeur d'une case ☐, pour que rien ne bouge sur la ligne */
+.rond { display: inline-grid; }
+.rond::before { content: "☐"; visibility: hidden; grid-area: 1 / 1; }
+.rond > span { grid-area: 1 / 1; justify-self: center; font-size: 1.15em; line-height: 1; align-self: center; }
+/* L'exemple d'un exercice : imprimé rempli, sur la ligne du champ */
+.trou.exemple { min-width: 12mm; text-align: center; color: var(--muted); }

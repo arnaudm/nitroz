@@ -18,7 +18,8 @@
     "app/**/*.ts",
     "seeds/**/*.ts",
     "test/**/*.ts",
-    "eval/**/*.ts"
+    "eval/**/*.ts",
+    "content/**/*.ts"
   ],
   "exclude": ["node_modules", "dist"]
 }

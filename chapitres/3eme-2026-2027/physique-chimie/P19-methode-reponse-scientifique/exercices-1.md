@@ -1,9 +1,8 @@
 ---
 titre: Exploiter un document et rédiger une réponse
 duree: 15 min
+calculatrice: oui
 ---
-
-Calculatrice autorisée.
 
 ## Exercice 1 : Comprendre le verbe de la consigne
 
@@ -14,15 +13,15 @@ Pour chaque consigne, écris la lettre de ce qu'il faut faire.
 *Exemple :* « Calcule la vitesse du train. » → **B**
 
 ::::colonnes
-a) « Relève la masse. » [...=A]
+a) « Relève la masse. » [texte ex1-a court]
 
-b) « Compare les vitesses. » [...=C]
+b) « Compare les vitesses. » [texte ex1-b court]
 
 [colonne]
 
-c) « Justifie ta réponse. » [...=D]
+c) « Justifie ta réponse. » [texte ex1-c court]
 
-d) « Conclus. » [...=E]
+d) « Conclus. » [texte ex1-d court]
 ::::
 
 ## Exercice 2 : Relever et convertir
@@ -33,24 +32,24 @@ d) « Conclus. » [...=E]
 
 Fiche technique d'une trottinette (inventée pour l'exercice). *Exemple :* $12$ kg $= 12\,000$ g.
 
-a) Relève l'autonomie : [...=30] km · b) La batterie, en kWh : [...=0,36] kWh · c) La vitesse maximale en m/s, au dixième : [...=6,9] m/s
+a) Relève l'autonomie : [nombre ex2-a court] km · b) La batterie, en kWh : [nombre ex2-b court] kWh · c) La vitesse maximale en m/s, au dixième : [nombre ex2-c court] m/s
 
 ## Exercice 3 : Suivre les étapes d'un calcul
 
-*Exemple :* $6$ km en $30$ min : $t = 0{,}5$ h, donc $v = 6 \div 0{,}5 = 12$ km/h.
+Complète chaque étape. *Exemple :* $6$ km en $30$ min : $t = 0{,}5$ h, donc $v = 6 \div 0{,}5 = 12$ km/h.
 
 Une cycliste roule à $18$ km/h pendant $15$ min. Quelle distance parcourt-elle, en km ?
 
 ::::colonnes
-1\. Formule : [...=$d = v \times t$]
+1\. Formule : [expression ex3-a moyen]
 
-2\. Conversion : $t =$ [...=0,25] h
+2\. Conversion : $t =$ [nombre ex3-b moyen] h
 
 [colonne]
 
-3\. Calcul : $d =$ [...=$18 \times 0{,}25$]
+3\. Calcul : $d =$ [expression ex3-c moyen]
 
-4\. Résultat : $d =$ [...=4,5] km
+4\. Résultat : $d =$ [nombre ex3-d court] km
 ::::
 
 ## Exercice 4 : La trottinette est-elle conforme ? — comme au brevet ⭐
@@ -59,10 +58,10 @@ Une cycliste roule à $18$ km/h pendant $15$ min. Quelle distance parcourt-elle,
 
 Une trottinette parcourt $1{,}2$ km en $2$ min $24$ s. Convertis la durée en s, puis en h. Calcule sa vitesse en km/h.
 
-[cadre 2]
+[calcul ex4-a 2 lignes]
 
-$t =$ [...=144] s $=$ [...=0,04] h · $v =$ [...=30] km/h
+$t =$ [nombre ex4-b court] s $=$ [nombre ex4-c moyen] h · $v =$ [nombre ex4-d court] km/h
 
 Conclus : cette trottinette est-elle conforme ? Rédige ta réponse avec « Je sais que… Or… Donc… ».
 
-[lignes 2]
+[rédaction ex4-e 2 lignes]

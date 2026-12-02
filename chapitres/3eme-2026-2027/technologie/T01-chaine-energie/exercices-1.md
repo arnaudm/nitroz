@@ -8,17 +8,17 @@ duree: 15 min
 Écris la fonction de chaque constituant : **alimenter**, **distribuer**, **convertir** ou **transmettre**. *Exemple :* la prise secteur d'un portail → **alimenter**.
 
 ::::colonnes
-- pile : [...=alimenter]
-- interrupteur : [...=distribuer]
-- moteur électrique : [...=convertir]
-- engrenages : [...=transmettre]
+- pile : [texte ex1-a moyen]
+- interrupteur : [texte ex1-b moyen]
+- moteur électrique : [texte ex1-c moyen]
+- engrenages : [texte ex1-d moyen]
 
 [colonne]
 
-- batterie : [...=alimenter]
-- relais : [...=distribuer]
-- lampe LED : [...=convertir]
-- poulies et courroie : [...=transmettre]
+- batterie : [texte ex1-e moyen]
+- relais : [texte ex1-f moyen]
+- lampe LED : [texte ex1-g moyen]
+- poulies et courroie : [texte ex1-h moyen]
 ::::
 
 ## Exercice 2 : Quelle conversion ?
@@ -27,10 +27,10 @@ Complète le tableau avec un seul mot : *électrique*, *mécanique*, *thermique*
 
 | Constituant | Énergie reçue | Énergie produite (utile) |
 |---|---|---|
-| Moteur électrique | électrique | [...=mécanique] |
-| Lampe | [...=électrique] | [...=lumineuse] |
-| Radiateur électrique | [...=électrique] | [...=thermique] |
-| Dynamo de vélo (génératrice) | [...=mécanique] | [...=électrique] |
+| Moteur électrique | électrique | [texte ex2-a] |
+| Lampe | [texte ex2-b] | [texte ex2-c] |
+| Radiateur électrique | [texte ex2-d] | [texte ex2-e] |
+| Dynamo de vélo (génératrice) | [texte ex2-f] | [texte ex2-g] |
 
 ## Exercice 3 : La perceuse-visseuse sans fil ⭐
 
@@ -40,6 +40,6 @@ Complète le schéma-bloc : écris le constituant de chaque bloc (un nom en gras
 
 [figure chaine-vierge]
 
-Constituants : Alimenter [...=batterie] · Distribuer [...=variateur] · Convertir [...=moteur électrique] · Transmettre [...=réducteur à engrenages]
+Constituants : Alimenter [texte ex3-a moyen] · Distribuer [texte ex3-b moyen] · Convertir [texte ex3-c moyen] · Transmettre [texte ex3-d moyen]
 
-Énergies : flèche 1 [...=électrique] · flèche 2 [...=électrique] · flèche 3 [...=mécanique] · flèche 4 [...=mécanique]
+Énergies : flèche 1 [texte ex3-e moyen] · flèche 2 [texte ex3-f moyen] · flèche 3 [texte ex3-g moyen] · flèche 4 [texte ex3-h moyen]

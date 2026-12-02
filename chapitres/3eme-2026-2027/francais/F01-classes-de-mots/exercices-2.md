@@ -10,23 +10,23 @@ duree: 20 min
 *Exemple :* « Il **la** regarde. » → pronom personnel
 
 ::::colonnes
-a) Je **le** vois souvent. [...=pronom personnel|pronom]
+a) Je **le** vois souvent. [texte ex1-a long]
 
-b) **Le** chat dort. [...=déterminant|article|article défini]
+b) **Le** chat dort. [texte ex1-b long]
 
-c) Je **leur** ai écrit. [...=pronom personnel|pronom]
+c) Je **leur** ai écrit. [texte ex1-c long]
 
-d) **Leurs** parents sont partis. [...=déterminant|déterminant possessif]
+d) **Leurs** parents sont partis. [texte ex1-d long]
 
 [colonne]
 
-e) Le film **que** j'ai vu était long. [...=pronom relatif|pronom]
+e) Le film **que** j'ai vu était long. [texte ex1-e long]
 
-f) Je crois **que** tu as raison. [...=conjonction de subordination]
+f) Je crois **que** tu as raison. [texte ex1-f long]
 
-g) Il parle **fort**. [...=adverbe]
+g) Il parle **fort**. [texte ex1-g long]
 
-h) C'est un homme **fort**. [...=adjectif|adjectif qualificatif]
+h) C'est un homme **fort**. [texte ex1-h long]
 ::::
 
 ## Exercice 2 : Comme au brevet ⭐
@@ -38,29 +38,29 @@ Lis le texte, puis réponds aux questions.
 1\. Donne la classe grammaticale des mots suivants, en toutes lettres.
 
 ::::colonnes
-- lentement : [...=adverbe]
-- car : [...=conjonction de coordination]
-- il (*il craignait*) : [...=pronom personnel|pronom]
-- étrange : [...=adjectif|adjectif qualificatif]
+- lentement : [texte ex2-a long]
+- car : [texte ex2-b long]
+- il (*il craignait*) : [texte ex2-c long]
+- étrange : [texte ex2-d long]
 
 [colonne]
 
-- derrière : [...=préposition]
-- Soudain : [...=adverbe]
-- Qui : [...=pronom interrogatif|pronom]
-- chez : [...=préposition]
+- derrière : [texte ex2-e long]
+- Soudain : [texte ex2-f long]
+- Qui : [texte ex2-g long]
+- chez : [texte ex2-h long]
 ::::
 
 2\. Relève dans le texte deux déterminants de types différents.
 
-[lignes 1]
+[rédaction ex2-i 1 ligne]
 
-3\. Remplace *étrange* par un adjectif de sens proche. Attention à l'accord !
+3\. Remplace *étrange* par un adjectif de sens proche, accordé avec *lumière*.
 
-[lignes 1]
+[rédaction ex2-j 1 ligne]
 
 ## Exercice 3 : À toi d'écrire
 
 Écris une phrase sur ta journée qui contient **un adverbe**, **un pronom** et **une préposition**. Puis, à la ligne, recopie ces trois mots. *Exemple :* « Ce matin, je lui ai vite répondu avant le cours. » → adverbe : vite · pronom : lui · préposition : avant
 
-[lignes 3]
+[rédaction ex3-a 3 lignes]

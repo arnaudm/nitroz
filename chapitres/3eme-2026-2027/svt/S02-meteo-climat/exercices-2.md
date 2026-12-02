@@ -1,6 +1,7 @@
 ---
 titre: Météo, climat et changement climatique
 duree: 20 min
+calculatrice: oui
 ---
 
 ## Exercice 1 : Lire un graphique
@@ -12,20 +13,22 @@ duree: 20 min
 
 <p class="legende" style="text-align:left">Document 1 : quantité de CO₂ dans l'air depuis 1850, en ppm (parties par million).<br>Valeurs arrondies, d'après les mesures dans les glaces de l'Antarctique et à l'observatoire de Mauna Loa (Hawaï).</p>
 
-*Exemple :* en 2000, environ 370 ppm.
+*Exemple :* en 2000 → [exemple=370] ppm
 
-1\. Relève la quantité de CO₂ en 1850 et en 2020.
+1\. Relève la quantité de CO₂.
 
-[lignes 1]
+En 1850 : [nombre ex1-d court] ppm
+
+En 2020 : [nombre ex1-e court] ppm
 
 2\. Calcule l'augmentation entre ces deux dates.
 
-[lignes 1]
+[calcul ex1-b 1 ligne]
+
+Augmentation : [nombre ex1-f court] ppm
 ::::
 
-3\. À partir de quelle période l'augmentation devient-elle beaucoup plus rapide ?
-
-[lignes 1]
+3\. L'augmentation devient beaucoup plus rapide à partir de : [choix ex1-g] ○ 1850 ○ 1900 ○ 1950 ○ 2000
 
 ## Exercice 2 : Le réchauffement — comme au brevet ⭐
 
@@ -39,12 +42,12 @@ On cherche à savoir si l'augmentation du CO₂ est liée à celle des températ
 
 1\. Définis l'effet de serre.
 
-[lignes 2]
+[rédaction ex2-a 2 lignes formule]
 
 2\. Compare l'évolution du CO₂ (document 1) et celle de la température (document 2).
 
-[lignes 2]
+[rédaction ex2-b 2 lignes formule]
 
 3\. Explique le lien entre les activités humaines et le réchauffement climatique, puis propose deux actions pour le limiter.
 
-[lignes 3]
+[rédaction ex2-c 3 lignes formule]

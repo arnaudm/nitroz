@@ -7,11 +7,11 @@ duree: 20 min
 
 Coche la bonne réponse. *Exemple :* la cellule formée par la fécondation → **la cellule-œuf**
 
-1\. La puberté est déclenchée par : ☐ la croissance des os ☑ des hormones ☐ les premières règles
+1\. La puberté est déclenchée par : [choix ex1-a] ○ la croissance des os ○ des hormones ○ les premières règles
 
-2\. La fécondation a lieu : ☐ dans l'ovaire ☑ dans une trompe ☐ dans le vagin
+2\. La fécondation a lieu : [choix ex1-b] ○ dans l'ovaire ○ dans une trompe ○ dans le vagin
 
-3\. La nidation, c'est : ☐ la libération de l'ovule ☑ l'implantation de l'embryon dans la muqueuse utérine
+3\. La nidation, c'est : [choix ex1-c] ○ la libération de l'ovule ○ l'implantation de l'embryon dans la muqueuse utérine
 
 ## Exercice 2 : Vrai ou faux ?
 
@@ -19,10 +19,10 @@ Coche la bonne case. *Exemple :* « Le VIH est un virus. » → **vrai**
 
 | Affirmation | Vrai | Faux |
 |---|---|---|
-| a) La pilule protège des IST. | ☐ | ☑ |
-| b) On peut avoir une IST sans aucun symptôme. | ☑ | ☐ |
-| c) Un vaccin protège contre certains papillomavirus. | ☑ | ☐ |
-| d) La contraception d'urgence est une méthode à utiliser à chaque rapport. | ☐ | ☑ |
+| a) La pilule protège des IST. | [choix ex2-a] ○ | ○ |
+| b) On peut avoir une IST sans aucun symptôme. | [choix ex2-b] ○ | ○ |
+| c) Un vaccin protège contre certains papillomavirus. | [choix ex2-c] ○ | ○ |
+| d) La contraception d'urgence est une méthode à utiliser à chaque rapport. | [choix ex2-d] ○ | ○ |
 
 ## Exercice 3 : Se protéger des IST ⭐
 
@@ -47,11 +47,11 @@ Cette IST est due à une bactérie. Moins de 30 % des femmes et moins de 50 % de
 
 1\. Qu'est-ce qu'une IST ? Donne un exemple.
 
-[lignes 2]
+[rédaction ex3-a 2 lignes]
 
-2\. D'après le document 1, le seul moyen qui protège des IST : [...=le préservatif|préservatif|un préservatif|les préservatifs]\
-D'après le document 2, femmes infectées sans aucun symptôme : plus de [...=70|70 %] %
+2\. D'après le document 1, le seul moyen qui protège des IST : [texte ex3-b moyen]\
+D'après le document 2, femmes infectées sans aucun symptôme : plus de [nombre ex3-c court] %
 
 3\. L'implant suffit-il ici ? Explique, à l'aide des documents, ce qui est conseillé et pourquoi.
 
-[lignes 3]
+[rédaction ex3-d 3 lignes]

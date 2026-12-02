@@ -8,8 +8,7 @@ import type {
 import type { AnswerValue } from '../../models/Answer';
 import type { ChapterContent } from '../tracks/chapters.service';
 import { getReminderHtml } from '../tracks/chapters.service';
-import { fieldWidth } from '../tracks/worksheet';
-import type { Question } from '../tracks/worksheet';
+import type { FieldSize, Question } from '../tracks/worksheet';
 
 export const StartSession = z.object({
   chapter: z.string().regex(/^[A-Z]\d{2}$/),
@@ -39,12 +38,20 @@ export interface QuestionView {
   required: boolean;
   label: string;
   options?: number;
+  // des cases : un choix unique (boutons ronds) ou multiple ; jamais la bonne option
+  single?: boolean;
   lines?: number;
   // un champ mathématique : clavier de maths, réponse en LaTeX
   math: boolean;
-  // un champ court : sa largeur de départ, en caractères
+  // un champ hors tableau : sa largeur de départ, en caractères, d'après sa taille ;
+  // dans une cellule, il prend la largeur de sa colonne
   width?: number;
+  // « formule » : la barre des exposants et des indices (US-52, lot 8)
+  formula?: boolean;
 }
+
+// La largeur de départ de chaque taille de champ, en caractères
+const WIDTHS: Record<FieldSize, number> = { court: 6, moyen: 10, long: 20 };
 
 export interface StudySession {
   id: number;
@@ -65,6 +72,8 @@ export interface StudySession {
     answers: Record<string, AnswerValue | null>;
     // essai 2 ou 3 : les justes gardées (verrouillées), les questions à revoir
     locked: string[];
+    // calculatrice: oui | non en tête de la feuille ; null si elle ne le dit pas
+    calculator: boolean | null;
   } | null;
   // la correction de l'essai, au résultat : juste, à revoir, hors note (null)
   result: {
@@ -146,9 +155,11 @@ export const serialize = (
       required: q.required,
       label: q.label,
       options: q.options,
+      ...(q.kind === 'check' ? { single: q.single ?? false } : {}),
       lines: q.lines,
       math: q.math ?? false,
-      width: fieldWidth(q),
+      ...(q.size ? { width: WIDTHS[q.size] } : {}),
+      ...(q.formula ? { formula: true } : {}),
     })),
   },
   result,

@@ -1,53 +1,52 @@
 ---
 titre: La trigonométrie : cosinus, sinus, tangente
 duree: 15 min
+calculatrice: oui
 ---
-
-Calculatrice autorisée, en mode degrés.
 
 ## Exercice 1 : Repérer les côtés
 
 ::::colonnes
-Le triangle $EFG$ est rectangle en $F$. Écris le nom du côté, ou le rapport.
+Le triangle $EFG$ est rectangle en $F$. Écris le nom du côté, ou le rapport, avec les lettres de chaque côté dans l'ordre alphabétique.
 
 *Exemples :* l'hypoténuse est $EG$ ; $\cos \widehat{G} = \dfrac{FG}{EG}$.
 
-[figure efg 44mm]
+[figure efg 36mm]
 
 [colonne]
 
-a) Le côté opposé à $\widehat{G}$ : [...=EF|FE]
+a) Le côté opposé à $\widehat{G}$ : [texte ex1-a court]
 
-b) Le côté adjacent à $\widehat{G}$ : [...=FG|GF]
+b) Le côté adjacent à $\widehat{G}$ : [texte ex1-b court]
 
-c) $\sin \widehat{G} =$ [...=$\dfrac{EF}{EG}$]
+c) $\sin \widehat{G} =$ [expression ex1-c moyen]
 
-d) $\tan \widehat{G} =$ [...=$\dfrac{EF}{FG}$]
+d) $\tan \widehat{G} =$ [expression ex1-d moyen]
 
-e) Le côté opposé à $\widehat{E}$ : [...=FG|GF]
+e) Le côté opposé à $\widehat{E}$ : [texte ex1-e court]
 
-f) $\cos \widehat{E} =$ [...=$\dfrac{EF}{EG}$]
+f) $\cos \widehat{E} =$ [expression ex1-f moyen]
 ::::
 
 ## Exercice 2 : Calculer une longueur
 
-Coche le rapport à utiliser, puis calcule. Arrondis au dixième.
+Coche le rapport à utiliser, puis calcule, la calculatrice en mode degrés. Arrondis au dixième.
 *Exemple :* $ABC$ rectangle en $A$, $BC = 6$ cm, $\widehat{B} = 50°$ : $AB$ est adjacent à $\widehat{B}$, donc $AB = 6 \times \cos 50° \approx 3{,}9$ cm.
 
 ::::colonnes
 [figure klm 36mm]
 
-a) Rapport : ☑ cos ☐ sin ☐ tan
+a) Rapport : [choix ex2-a] ○ cos ○ sin ○ tan
 
-b) $LM \approx$ [...=7,7] cm
+b) $LM \approx$ [nombre ex2-b court] cm
 
 [colonne]
 
 [figure rst 42mm]
 
-c) Rapport : ☐ cos ☐ sin ☑ tan
+c) Rapport : [choix ex2-c] ○ cos ○ sin ○ tan
 
-d) $ST \approx$ [...=2,9] cm
+d) $ST \approx$ [nombre ex2-d court] cm
 ::::
 
 ## Exercice 3 : La rampe de skate ⭐
@@ -57,15 +56,17 @@ Une rampe de skate mesure 3 m de long. Son sommet est à 1,2 m du sol. Le club v
 
 1\. Calcule l'angle entre la rampe et le sol, arrondi au degré.
 
-[cadre 2]
+[calcul ex3-a 2 lignes formule]
 
-L'angle mesure environ [...=24] °.
+L'angle mesure environ [nombre ex3-b court] °.
 
 [colonne]
 
 [figure rampe 70mm]
 
-2\. La rampe convient-elle au club ? Justifie.
+2\. La rampe convient-elle au club ? [choix ex3-d] ○ oui ○ non
 
-[lignes 2]
+Justifie en comparant deux angles.
+
+[rédaction ex3-c 2 lignes]
 ::::

@@ -160,7 +160,7 @@ Dans la colonne **Chapitres**, « partiel » veut dire qu'une partie du point n'
 | **D15** | « Le théorème de Thalès et sa réciproque (configurations des triangles emboîtés et du papillon) » | 4ème (emboîtés), 3ème (papillon) | M16 | Couvert. |
 | **D16** | « Le théorème de Pythagore et sa réciproque » | 4ème | M15 | Couvert. |
 | **D17** | « Lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente » | 4ème (cosinus), 3ème (sinus, tangente) | M17 | Couvert. |
-| **D18** | « Mettre en œuvre ou écrire un protocole de construction d'une figure géométrique » | 5ème, 4ème | non couvert | Acceptable en partie : une construction ne se fait pas à l'écran. Écrire un protocole pourrait se faire en `[lignes N]`. |
+| **D18** | « Mettre en œuvre ou écrire un protocole de construction d'une figure géométrique » | 5ème, 4ème | non couvert | Acceptable en partie : une construction ne se fait pas à l'écran. Écrire un protocole pourrait se faire dans une zone de rédaction (`[rédaction exN-x N lignes]`). |
 | **D19** | « Comprendre l'effet […] d'une symétrie (axiale et centrale) […] sur une figure » | 5ème (centrale ; axiale au cycle 3) | M18 | Couvert. |
 | **D20** | Effet d'une translation | 4ème | M18 | Couvert. |
 | **D21** | Effet d'une rotation | 3ème | M18 | Couvert (la rosace des exercices compris). |

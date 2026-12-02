@@ -7,23 +7,26 @@ Données : numéros atomiques : O ($Z = 8$), Na ($Z = 11$), Mg ($Z = 12$), Cl ($
 
 ## Exercice 1 : Les ions
 
-Pour chaque ion, coche si l'atome a perdu ou gagné des électrons, puis complète. *Exemple :* $\text{K}^+$ ($Z = 19$) : 1 électron perdu, 19 protons, 18 électrons.
+Pour chaque ion, coche, puis complète. *Exemple :* $\text{K}^+$ ($Z = 19$) : 1 électron perdu, 19 protons, 18 électrons.
 
 | Ion | Perdus | Gagnés | Combien d'électrons ? | Nombre de protons | Nombre d'électrons |
 |---|---|---|---|---|---|
-| $\text{Na}^+$ | ☑ | ☐ | [...=1] | [...=11] | [...=10] |
-| $\text{Cl}^-$ | ☐ | ☑ | [...=1] | [...=17] | [...=18] |
-| $\text{Cu}^{2+}$ | ☑ | ☐ | [...=2] | [...=29] | [...=27] |
-| $\text{Fe}^{3+}$ | ☑ | ☐ | [...=3] | [...=26] | [...=23] |
+| $\text{Na}^+$ | [choix ex1-a] ○ | ○ | [nombre ex1-b] | [nombre ex1-c] | [nombre ex1-d] |
+| $\text{Cl}^-$ | [choix ex1-e] ○ | ○ | [nombre ex1-f] | [nombre ex1-g] | [nombre ex1-h] |
+| $\text{Cu}^{2+}$ | [choix ex1-i] ○ | ○ | [nombre ex1-j] | [nombre ex1-k] | [nombre ex1-l] |
+| $\text{Fe}^{3+}$ | [choix ex1-m] ○ | ○ | [nombre ex1-n] | [nombre ex1-o] | [nombre ex1-p] |
 
 ## Exercice 2 : Atome ou ion ?
 
-Coche atome ou ion, écris le symbole (Ca2+ pour $\text{Ca}^{2+}$), puis justifie. *Exemple :* 8 protons et 10 électrons : 2 électrons en plus, donc un ion, O2-.
+Écris le symbole de la particule, puis coche atome ou ion. *Exemple :* 8 protons et 10 électrons : $\text{O}^{2-}$, un ion, car il a 2 électrons en plus.
 
-1. Une particule possède 17 protons et 17 électrons. ☑ atome ☐ ion · Symbole : [...=Cl]
-2. Une particule possède 12 protons et 10 électrons. ☐ atome ☑ ion · Symbole : [...=Mg2+|Mg²⁺]
+1\. 17 protons et 17 électrons. Symbole : [texte ex2-b court formule] · [choix ex2-a] ○ atome ○ ion
 
-[lignes 2]
+2\. 12 protons et 10 électrons. Symbole : [texte ex2-d court formule] · [choix ex2-c] ○ atome ○ ion
+
+Justifie tes deux réponses :
+
+[rédaction ex2-e 2 lignes formule]
 
 ## Exercice 3 : De la place dans l'atome — comme au brevet ⭐
 
@@ -33,6 +36,6 @@ Coche atome ou ion, écris le symbole (Ca2+ pour $\text{Ca}^{2+}$), puis justifi
 2. Si le noyau était une bille de 1 cm de diamètre, quel serait le diamètre de l'atome ? Donne le résultat en cm, puis en km.
 3. Explique pourquoi on dit que la matière est essentiellement constituée de vide.
 
-[cadre 5]
+[calcul ex3-a 5 lignes formule]
 
-1\. [...=100000|10^5|10⁵] fois plus grand · 2. Diamètre de l'atome : [...=100000] cm, soit [...=1] km
+1\. [expression ex3-b moyen] fois plus grand · 2. Diamètre de l'atome : [nombre ex3-c moyen] cm, soit [nombre ex3-d court] km

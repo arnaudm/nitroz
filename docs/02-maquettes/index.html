@@ -129,6 +129,7 @@
 .feuille .redac.calc { background-image: radial-gradient(var(--paper-rule) .8px, transparent .8px); background-size: 18px 18px; }
 .coche { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: var(--r-s); box-shadow: inset 0 0 0 2px var(--rule); background: #fff; vertical-align: middle; margin: 0 4px; font-weight: 700; color: #fff; }
 .coche[aria-pressed="true"] { background: var(--m); box-shadow: none; }
+.coche.unique { border-radius: 50%; }
 .coche[aria-pressed="true"]::after { content: "✓"; }
 .feuille [data-etat="ok"] { border-color: var(--paper-ok) !important; background-color: var(--paper-ok-soft) !important; }
 .feuille [data-etat="redo"] { border-color: var(--paper-redo) !important; background-color: var(--paper-redo-soft) !important; }
@@ -811,17 +812,17 @@ function feuille(code, numero) {
   const walker = document.createTreeWalker(d, NodeFilter.SHOW_TEXT);
   const cases = [];
   while (walker.nextNode()) {
-    if (/[☐□]/.test(walker.currentNode.nodeValue)) {
+    if (/[☐□○]/.test(walker.currentNode.nodeValue) && !walker.currentNode.parentElement.closest('svg')) {
       cases.push(walker.currentNode);
     }
   }
   for (const n of cases) {
     const frag = document.createDocumentFragment();
-    for (const part of n.nodeValue.split(/([☐□])/)) {
-      if (part === '☐' || part === '□') {
+    for (const part of n.nodeValue.split(/([☐□○])/)) {
+      if (part === '☐' || part === '□' || part === '○') {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'coche';
+        b.className = part === '○' ? 'coche unique' : 'coche';
         b.setAttribute('aria-pressed', 'false');
         frag.append(b);
       } else if (part) {

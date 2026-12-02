@@ -333,9 +333,23 @@
   border-color: var(--m);
   background: var(--m-soft);
 }
-.fiche td .rep {
+.fiche td .rep,
+.fiche td math-field.mf {
   min-width: 0;
   width: 100%;
+}
+/* L'exemple d'un exercice : un champ déjà rempli, grisé, qu'on ne modifie pas */
+.fiche .exemple .valeur {
+  display: inline-block;
+  min-width: 48px;
+  min-height: 36px;
+  padding: 1px 8px;
+  border-bottom: 2px dashed var(--rule);
+  border-radius: var(--r-s) var(--r-s) 0 0;
+  background: var(--fill-1);
+  color: var(--muted);
+  line-height: 34px;
+  text-align: center;
 }
 /* Un champ mathématique (MathLive) : la réponse s'écrit comme dans le cahier */
 .fiche math-field.mf {
@@ -389,6 +403,61 @@
   outline: none;
   border-color: var(--m);
 }
+/* « formule » : la barre des exposants et des indices, sous le champ ou la zone (US-52) */
+.fiche .formule {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+.fiche .formule-zone {
+  display: block;
+}
+/* sous un champ, par-dessus ce qui suit, sans déplacer le texte ; sous une zone, à sa place */
+.fiche .formule-barre {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 5;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-m);
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1.5px var(--rule),
+    0 6px 16px rgba(22, 32, 46, 0.18);
+  white-space: nowrap;
+}
+.fiche .formule-zone .formule-barre {
+  position: static;
+  width: fit-content;
+  margin: -6px 0 12px;
+}
+.fiche .formule-barre button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  border-radius: var(--r-s);
+  box-shadow: inset 0 0 0 2px var(--rule);
+  background: #fff;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fiche .formule-glyphe::before {
+  content: attr(data-glyphe);
+}
+.fiche .formule-barre button[aria-pressed='true'] {
+  box-shadow: none;
+  background: var(--m);
+  color: #fff;
+}
+.fiche .formule-barre button:focus-visible {
+  outline: 3px solid var(--m);
+  outline-offset: 2px;
+}
 .fiche .coche {
   appearance: none;
   display: inline-grid;
@@ -411,6 +480,13 @@
 .fiche .coche:focus-visible {
   outline: 3px solid var(--m);
   outline-offset: 2px;
+}
+/* Un choix unique : un bouton rond, un point au centre quand il est coché */
+.fiche .coche[type='radio'] {
+  border-radius: 50%;
+}
+.fiche .coche[type='radio']:checked {
+  background: var(--m) radial-gradient(circle, #fff 0 5px, transparent 6px);
 }
 
 /* Après correction : juste ou à revoir, sans jamais montrer la bonne réponse */

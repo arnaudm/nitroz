@@ -1,24 +1,23 @@
 ---
 titre: Calcul littéral : réduire, développer, factoriser
 duree: 20 min
+calculatrice: non
 ---
-
-Pas de calculatrice.
 
 ## Exercice 1 : Remplacer la lettre par un nombre
 
 $A = 3x - 5$ et $B = x^2 - 4x$. Écris seulement la valeur. *Exemple :* pour $x = 4$, $2x + 1 = 2 \times 4 + 1 = 9$.
 
 ::::colonnes
-a) Pour $x = 2$ : $A =$ [...=1]
+a) Pour $x = 2$ : $A =$ [nombre ex1-a court]
 
-b) Pour $x = -3$ : $A =$ [...=-14]
+b) Pour $x = -3$ : $A =$ [nombre ex1-b court]
 
 [colonne]
 
-c) Pour $x = 5$ : $B =$ [...=5]
+c) Pour $x = 5$ : $B =$ [nombre ex1-c court]
 
-d) Pour $x = -2$ : $B =$ [...=12]
+d) Pour $x = -2$ : $B =$ [nombre ex1-d court]
 ::::
 
 ## Exercice 2 : Développer et réduire
@@ -26,25 +25,25 @@ d) Pour $x = -2$ : $B =$ [...=12]
 Écris seulement le résultat (pour c et e, les étapes). *Exemple :* $3(x + 2) - x = 3x + 6 - x = 2x + 6$
 
 ::::colonnes
-a) $5(x - 2) + 7 =$ [...=$5x-3$]
+a) $5(x - 2) + 7 =$ [expression ex2-a moyen]
 
-b) $4(2x + 3) - 3x =$ [...=$5x+12$]
+b) $4(2x + 3) - 3x =$ [expression ex2-b moyen]
 
 c) $2(x + 4) + 3(x - 1)$
 
-[cadre 1]
+[calcul ex2-c 1 ligne]
 
-Résultat : [...=$5x+5$]
+Résultat du c) : [expression ex2-d moyen]
 
 [colonne]
 
-d) $-(x - 6) + 2x =$ [...=$x+6$]
+d) $-(x - 6) + 2x =$ [expression ex2-e court]
 
 e) $6 - 2(x + 3)$
 
-[cadre 1]
+[calcul ex2-f 1 ligne]
 
-Résultat : [...=$-2x$]
+Résultat du e) : [expression ex2-g court]
 ::::
 
 ## Exercice 3 : Factoriser
@@ -52,39 +51,38 @@ Résultat : [...=$-2x$]
 Factorise avec le plus grand facteur commun. *Exemple :* $10x + 25 = 5(2x + 5)$
 
 ::::colonnes
-a) $9x + 6 =$ [...=$3(3x+2)$]
+a) $9x + 6 =$ [expression ex3-a moyen]
 
-b) $10x - 15 =$ [...=$5(2x-3)$]
+b) $10x - 15 =$ [expression ex3-b moyen]
 
 [colonne]
 
-c) $x^2 - 6x =$ [...=$x(x-6)$]
+c) $x^2 - 6x =$ [expression ex3-c moyen]
 ::::
 
-d) Quelle est la forme factorisée de $12x + 18$, avec le plus grand facteur commun ?
-
-☐ $2(6x + 18)$ $\qquad$ ☐ $3(4x + 6)$ $\qquad$ ☑ $6(2x + 3)$ $\qquad$ ☐ $6(2x + 18)$
+d) Quelle est la forme factorisée de $12x + 18$, avec le plus grand facteur commun ? [choix ex3-d]\
+○ $2(6x + 18)$ $\qquad$ ○ $3(4x + 6)$ $\qquad$ ○ $6(2x + 3)$ $\qquad$ ○ $6(2x + 18)$
 
 ## Exercice 4 : Trois nombres qui se suivent ⭐
 
 Samir affirme : « La somme de trois nombres entiers qui se suivent est toujours un multiple de 3. »
 
-1\. Essaie avec 7, 8 et 9. La somme vaut : [...=24]
+1\. Essaie avec 7, 8 et 9. La somme vaut : [nombre ex4-a court]
 
-2\. $n$ est le plus petit des trois. Écris les deux suivants avec $n$ : [...=$n+1$] et [...=$n+2$]
+2\. $n$ est le plus petit des trois. Écris les deux suivants avec $n$ : [expression ex4-b court] et [expression ex4-c court]
 
 ::::colonnes
 3\. Écris la somme des trois nombres, puis réduis-la.
 
-[cadre 1]
+[calcul ex4-d 1 ligne]
 
 [colonne]
 
-Somme réduite : [...=$3n+3$]
+Somme réduite : [expression ex4-e moyen]
 
-4\. Factorise cette somme par 3 : [...=$3(n+1)$]
+4\. Factorise cette somme par 3 : [expression ex4-f moyen]
 ::::
 
 5\. Explique pourquoi Samir a raison.
 
-[lignes 2]
+[rédaction ex4-g 2 lignes]

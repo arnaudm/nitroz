@@ -1,24 +1,23 @@
 ---
 titre: Triangles semblables et triangles égaux
 duree: 15 min
+calculatrice: oui
 ---
-
-Calculatrice autorisée.
 
 ## Exercice 1 : Semblables ou pas ?
 
 Coche. *Exemple :* $ABC$ : 30°, 70° ; $DEF$ : 70°, 80°. Le 3e angle de $ABC$ fait 80°, donc **oui**.
 
 ::::colonnes
-a) $ABC$ : 40°, 60° ; $DEF$ : 60°, 80° ☑ oui ☐ non
+a) $ABC$ : 40°, 60° ; $DEF$ : 60°, 80° [choix ex1-a] ○ oui ○ non
 
-b) $ABC$ : 50°, 70° ; $DEF$ : 50°, 50° ☐ oui ☑ non
+b) $ABC$ : 50°, 70° ; $DEF$ : 50°, 50° [choix ex1-b] ○ oui ○ non
 
 [colonne]
 
-c) $ABC$ : 35°, 100° ; $DEF$ : 45°, 35° ☑ oui ☐ non
+c) $ABC$ : 35°, 100° ; $DEF$ : 45°, 35° [choix ex1-c] ○ oui ○ non
 
-d) $ABC$ : 90°, 25° ; $DEF$ : 90°, 55° ☐ oui ☑ non
+d) $ABC$ : 90°, 25° ; $DEF$ : 90°, 55° [choix ex1-d] ○ oui ○ non
 ::::
 
 ## Exercice 2 : Le rapport d'agrandissement
@@ -29,7 +28,7 @@ $DEF$ agrandit $ABC$ ; les côtés d'une colonne sont homologues. *Exemple :* $A
 |---|---|---|---|
 | $DEF$ | $DE = 10$ cm | $EF = ?$ | $DF = ?$ |
 
-a) $k =$ [...=2,5] $\qquad$ b) $EF =$ [...=15] cm $\qquad$ c) $DF =$ [...=17,5] cm
+a) $k =$ [nombre ex2-a court] $\qquad$ b) $EF =$ [nombre ex2-b court] cm $\qquad$ c) $DF =$ [nombre ex2-c court] cm
 
 ## Exercice 3 : Quel cas d'égalité ?
 
@@ -38,25 +37,25 @@ Coche le cas qui prouve que $ABC$ et $DEF$ sont égaux, ou « aucun ».
 
 | On sait que… | 3 côtés | angle entre 2 côtés | côté entre 2 angles | aucun |
 |---|---|---|---|---|
-| a) $AB = DE$, $BC = EF$, $AC = DF$ | ☑ | ☐ | ☐ | ☐ |
-| b) $AB = DE$, $AC = DF$, $\widehat{A} = \widehat{D}$ | ☐ | ☑ | ☐ | ☐ |
-| c) $\widehat{A} = \widehat{D}$, $\widehat{B} = \widehat{E}$, $\widehat{C} = \widehat{F}$ | ☐ | ☐ | ☐ | ☑ |
-| d) $AB = DE$, $BC = EF$, $\widehat{C} = \widehat{F}$ | ☐ | ☐ | ☐ | ☑ |
+| a) $AB = DE$, $BC = EF$, $AC = DF$ | [choix ex3-a] ○ | ○ | ○ | ○ |
+| b) $AB = DE$, $AC = DF$, $\widehat{A} = \widehat{D}$ | [choix ex3-b] ○ | ○ | ○ | ○ |
+| c) $\widehat{A} = \widehat{D}$, $\widehat{B} = \widehat{E}$, $\widehat{C} = \widehat{F}$ | [choix ex3-c] ○ | ○ | ○ | ○ |
+| d) $AB = DE$, $BC = EF$, $\widehat{C} = \widehat{F}$ | [choix ex3-d] ○ | ○ | ○ | ○ |
 
 ## Exercice 4 : Comme au brevet ⭐
 
 ::::colonnes
 $ABC$ est rectangle en $A$, $DEF$ en $D$.
 
-1\. $\widehat{ACB} =$ [...=30]°
+1\. $\widehat{ACB} =$ [nombre ex4-a court]°
 
 2\. Justifie que $ABC$ et $DEF$ sont semblables.
 
-[lignes 2]
+[rédaction ex4-b 2 lignes]
 
-3\. Côté homologue de $[BC]$ : [...=EF|FE]
+3\. Côté homologue de $[BC]$ : [texte ex4-c court]
 
-4\. Le rapport est $k =$ [...=1,5]
+4\. Le rapport est $k =$ [nombre ex4-d court]
 
 [colonne]
 
@@ -64,7 +63,7 @@ $ABC$ est rectangle en $A$, $DEF$ en $D$.
 
 5\. Calcule $DF$.
 
-[cadre 2]
+[calcul ex4-e 2 lignes]
 
-Donc $DF =$ [...=4,5] cm
+Donc $DF =$ [nombre ex4-f court] cm
 ::::

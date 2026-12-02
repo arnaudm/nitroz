@@ -9,15 +9,15 @@ Relie ces deux phrases en une seule, de trois façons : *Il faisait froid. Nous 
 
 **Juxtaposition :**
 
-[lignes 1]
+[rédaction ex1-a 1 ligne]
 
 **Coordination :**
 
-[lignes 1]
+[rédaction ex1-b 1 ligne]
 
 **Subordination :**
 
-[lignes 1]
+[rédaction ex1-c 1 ligne]
 
 ## Exercice 2 : Principale et subordonnée
 
@@ -25,9 +25,9 @@ Recopie chaque partie de la phrase. *Exemple :* « Je sais qu'il ment. » → *J
 
 | Phrase | Principale | Subordonnée | Mot subordonnant |
 |---|---|---|---|
-| a) Je pense que tu as raison. | [...=Je pense] | [...=que tu as raison] | [...=que] |
-| b) La maison où j'ai grandi a été vendue. | [...=La maison a été vendue\|La maison ... a été vendue\|La maison… a été vendue\|La maison … a été vendue] | [...=où j'ai grandi] | [...=où] |
-| c) Si tu viens, préviens-moi. | [...=préviens-moi] | [...=Si tu viens] | [...=si] |
+| a) Je pense que tu as raison. | [texte ex2-a] | [texte ex2-b] | [texte ex2-c] |
+| b) La maison où j'ai grandi a été vendue. | [texte ex2-d] | [texte ex2-e] | [texte ex2-f] |
+| c) Si tu viens, préviens-moi. | [texte ex2-g] | [texte ex2-h] | [texte ex2-i] |
 
 ## Exercice 3 : Comme au brevet ⭐
 
@@ -35,18 +35,18 @@ Recopie chaque partie de la phrase. *Exemple :* « Je sais qu'il ment. » → *J
 
 1\. La première phrase est-elle simple ou complexe ? Justifie.
 
-[lignes 1]
+[rédaction ex3-a 1 ligne]
 
 2\. Comment les propositions de cette phrase sont-elles reliées ? Quel effet cela produit-il sur le lecteur ?
 
-[lignes 1]
+[rédaction ex3-b 1 ligne]
 
 3\. Dans la dernière phrase, relève la proposition subordonnée et le mot qui l'introduit. Qu'exprime-t-elle ?
 
-[lignes 1]
+[rédaction ex3-c 1 ligne]
 
 ## Exercice 4 : À toi d'écrire
 
 Raconte ton réveil en 3 phrases : juxtaposition, coordination, subordination. *Ex. :* *Le bus partait, j'ai couru.*
 
-[lignes 2]
+[rédaction ex4-a 2 lignes]

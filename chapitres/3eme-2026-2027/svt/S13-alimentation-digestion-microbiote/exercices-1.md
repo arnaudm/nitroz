@@ -8,19 +8,19 @@ duree: 15 min
 Coche la bonne case. *Exemple :* « le pain » → **aliment**
 
 ::::colonnes
-a) le glucose : ☐ aliment ☑ nutriment
+a) le glucose : [choix ex1-a] ○ aliment ○ nutriment
 
-b) un steak : ☑ aliment ☐ nutriment
+b) un steak : [choix ex1-b] ○ aliment ○ nutriment
 
-c) les acides aminés : ☐ aliment ☑ nutriment
+c) les acides aminés : [choix ex1-c] ○ aliment ○ nutriment
 
 [colonne]
 
-d) une banane : ☑ aliment ☐ nutriment
+d) une banane : [choix ex1-d] ○ aliment ○ nutriment
 
-e) les acides gras : ☐ aliment ☑ nutriment
+e) les acides gras : [choix ex1-e] ○ aliment ○ nutriment
 
-f) un bol de riz : ☑ aliment ☐ nutriment
+f) un bol de riz : [choix ex1-f] ○ aliment ○ nutriment
 ::::
 
 ## Exercice 2 : Légender l'appareil digestif
@@ -30,15 +30,15 @@ f) un bol de riz : ☑ aliment ☐ nutriment
 
 [colonne]
 
-Écris le nom de chaque organe, sans article, avec ses accents. *Exemple :* le repère 1 est la **bouche**.
+Écris le nom de chaque organe, avec ses accents. *Exemple :* le repère 1 est la **bouche**.
 
-2\. [...=œsophage|oesophage] 3\. [...=foie]
+2\. [texte ex2-a moyen] 3\. [texte ex2-b moyen]
 
-4\. [...=estomac] 5\. [...=pancréas]
+4\. [texte ex2-c moyen] 5\. [texte ex2-d moyen]
 
-6\. [...=intestin grêle] 7\. [...=gros intestin]
+6\. [texte ex2-e long] 7\. [texte ex2-f long]
 
-8\. [...=anus]
+8\. [texte ex2-g moyen]
 ::::
 
 ## Exercice 3 : La salive digère-t-elle l'amidon ? ⭐
@@ -53,12 +53,14 @@ f) un bol de riz : ☑ aliment ☐ nutriment
 
 1\. Définis le mot « enzyme ».
 
-[lignes 1]
+[rédaction ex3-a 1 ligne]
 
-2\. Écris la lettre du tube témoin : [...=A|tube A] Compare les tubes A et B : que devient l'amidon en présence de salive ?
+2\. Écris la lettre du tube témoin : [texte ex3-b court]
 
-[lignes 2]
+Compare les tubes A et B : que devient l'amidon en présence de salive ?
+
+[rédaction ex3-c 2 lignes]
 
 3\. Que montre le tube C ? Explique pourquoi la digestion se fait bien dans notre corps.
 
-[lignes 2]
+[rédaction ex3-d 2 lignes]
