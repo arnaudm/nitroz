@@ -172,10 +172,10 @@ Aujourd'hui ── Lancer la séance          (séance du jour, autre matière o
 ## La trajectoire, côté parent
 
 - **Le graphe** va de l'inscription de l'élève au brevet, ou à la fin de l'année scolaire pour une classe sans examen (4ème, US-42). En abscisse, les semaines ; en ordonnée, les chapitres commencés (cours lu et feuille 1 faite).
-- **La cible** répartit les chapitres du parcours sur les jours de séance qui restent jusqu'au brevet. Elle est recalculée quand l'élève change ses jours de séance.
+- **La cible** répartit les chapitres du parcours en ligne droite sur le calendrier, de l'inscription au brevet.
 - **Le réel** est le nombre de chapitres commencés à chaque date. **La projection** prolonge le rythme des quatre dernières semaines jusqu'au brevet.
 - Le graphe dit les choses sans juger : « En avance de 3 chapitres », « 5 chapitres de retard sur la cible ».
-- Le code calcule aujourd'hui une cible en ligne droite sur le calendrier, et compte un chapitre commencé au lancement de sa première séance : les deux points sont à trancher, voir les décisions D1 et D2 des [règles métier](../03-specs/regles-metier.md).
+- Le code compte un chapitre commencé au lancement de sa première séance : à trancher, voir la décision D2 du [backlog](../03-specs/backlog.md#à-trancher).
 
 ## La mascotte
 
@@ -220,8 +220,7 @@ Les fiches restent écrites en Markdown dans `chapitres/<parcours>/`. Il n'y a p
 
 ## À trancher avant de valider la maquette
 
-- **Deux séances par jour ne suffisent pas encore cette année.** 137 chapitres à trois séances chacun font 411 séances. Du 30/11/2026 au brevet (148 jours du lundi au vendredi), deux séances 5 jours par semaine en font 296 ; il en faudrait 7 jours sur 7. Dès la rentrée de septembre (212 jours de semaine), 5 jours suffisent. Les options sont chiffrées dans [les règles métier](../03-specs/regles-metier.md#10-la-cible-de-la-saison-pilote) (décision D1).
-- **Règle des 3 étoiles** : la maquette reprend feuille 1 juste après le cours, feuille 2 à J+2, révision à J+7. Faut-il un retour à J+21 ? Voir la décision D4 des [règles métier](../03-specs/regles-metier.md).
+- **Règle des 3 étoiles** : la maquette reprend feuille 1 juste après le cours, feuille 2 à J+2, révision à J+7. Faut-il un retour à J+21 ? Voir la décision D4 du [backlog](../03-specs/backlog.md#à-trancher).
 - **Nombre d'exercices par feuille** : il varie aujourd'hui (feuille 1 : 3 ou 4, feuille 2 : 2 à 5). Faut-il le fixer ?
 
 ## Plus tard

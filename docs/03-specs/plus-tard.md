@@ -79,7 +79,7 @@ Classé « plus tard » dans le plan : sujet de fin de matière, échauffement e
 
 **Envoyer les e-mails depuis l'Union européenne** (noté le 30/11/2026) : Mandrill est américain, et « Tes données » le dit depuis le 30/11 (US-35). Un service d'envoi européen (Brevo, Mailjet) rendrait vraie la promesse « tout reste dans l'UE », simple à donner aux parents d'élèves mineurs. Le changement ne touche que la configuration de l'envoi.
 
-**Passer de la 4ème à la 3ème** (noté le 30/11/2026, après US-42) : à la rentrée 2027, un élève de 4ème de la saison pilote doit continuer en 3ème avec le même compte, sans écrire au contact. C'est le moment où l'on garde ou perd les élèves : une US avant la rentrée 2027.
+**Passer de la 4ème à la 3ème** (noté le 30/11/2026, après US-42) : à la rentrée 2027, un élève de 4ème en 2026-2027 doit continuer en 3ème avec le même compte, sans écrire au contact. C'est le moment où l'on garde ou perd les élèves : une US avant la rentrée 2027.
 
 **Voir les e-mails non délivrés dans l'administration** (noté le 30/11/2026, après US-45 et US-46) : une adresse mal tapée ne se voit aujourd'hui que lorsque l'élève ou le parent écrit au contact. Mandrill sait quels e-mails ont rebondi. L'administration pourrait les lister, avec le compte concerné, pour corriger l'adresse (US-46) avant que quelqu'un ne se plaigne. Le cas le plus utile est l'e-mail d'accord du parent : s'il rebondit, l'accord n'arrivera jamais.
 

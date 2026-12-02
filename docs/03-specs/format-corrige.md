@@ -1,12 +1,9 @@
 # Le format d'un corrigé
 
-Version du 02/12/2026. Ce que doit contenir un fichier `corrige.md` : comment vérifier chaque réponse de l'élève, question par question, et ce que lisent l'élève et le parent après la correction. C'est la référence du format, avec [le format d'une feuille d'exercices](format-exercices.md), qui dit ce que l'élève voit et saisit. Les deux remplacent « Le format des feuilles » du 01/12/2026.
+Ce que doit contenir un fichier `corrige.md` : comment vérifier chaque réponse de l'élève, question par question, et ce que lisent l'élève et le parent après la correction. C'est la référence du format, avec [le format d'une feuille d'exercices](format-exercices.md), qui dit ce que l'élève voit et saisit.
 
-- **Comment bien écrire un corrigé** (ton, explications, réponses modèles) : les [consignes de rédaction](../../chapitres/README.md), tenues par content.
-- **Pourquoi** une rédaction se juge sur ses éléments « Attendu », et ce que l'IA a le droit de dire : [les réponses attendues](reponses-attendues.md).
-- **Les décisions**, la migration et ce qui reste à développer : [US-52](us/US-52.md).
-
-**Statut.** Ce format est décidé le 02/12/2026 et lu par le site depuis la bascule de [US-52](us/US-52.md) (lot 7, 02/12/2026), qui a écrit d'un coup le bloc de correction de chaque exercice à partir des fiches d'avant. Les règles du lot 8 (le chiffre en indice, les exposants d'une zone de calcul, le nom de la bonne option tu par l'IA) s'appliquent depuis le 02/12/2026.
+- **Comment bien écrire un corrigé** (ton, explications, réponses modèles) : les [consignes de rédaction](../../chapitres/README.md).
+- **Les décisions** qui ont fixé ce format : [US-52](us/US-52.md).
 
 ## Le principe
 
@@ -57,7 +54,7 @@ ex1-a = 17
 - **L'explication** de l'exercice suit le bloc : tout ce qui est écrit jusqu'au titre suivant, sauf les encadrés `pour-le-parent` et `erreurs-frequentes`.
 - **`::: erreurs-frequentes`** : exactement un par feuille, à la fin de sa partie (vérification 15). Le site l'affiche sous le titre « Erreurs fréquentes à surveiller ».
 - **`::: pour-le-parent`** : autant qu'il faut, où l'on veut dans la partie de la feuille. Le site l'affiche sous le titre « Pour le parent ». Il vouvoie l'adulte.
-- Ces deux encadrés ont leur propre marque : le site les reconnaît par elle, plus par leur titre. Les anciens `::: piege Erreurs fréquentes à surveiller` et `::: astuce Pour le parent` sont renommés par la migration.
+- Ces deux encadrés ont leur propre marque : le site les reconnaît par elle, plus par leur titre.
 
 ## Le bloc de correction
 
@@ -241,7 +238,7 @@ Une zone de calcul se corrige **par la règle** quand son entrée donne une cibl
 
 Un nombre seul est un entier ou une fraction d'entiers. Le résultat final n'est jamais exigé dans la zone : il se saisit dans le champ qui la suit, noté à part.
 
-**Les exposants** : la règle lit une puissance écrite `^` (« 3^2 »), et un exposant écrit en caractères, que la zone ait `formule` ou non : « 3² + 4² », « 10⁻³ » (depuis le lot 8 de [US-52](us/US-52.md) ; avant, seulement `²` et `³`).
+**Les exposants** : la règle lit une puissance écrite `^` (« 3^2 »), et un exposant écrit en caractères, que la zone ait `formule` ou non : « 3² + 4² », « 10⁻³ ».
 
 **Les critères** (voir « Les critères pour l'IA ») : « Attendu : » et « À revoir : » obligatoires (vérification 3), « Accepté : » toujours conseillé : des étapes exactes, regroupées ou sautées, sont justes ; la solution modèle n'est pas une liste d'étapes obligatoires.
 
@@ -271,7 +268,7 @@ ex3-d
 - **« À revoir : »** : les erreurs qui rendent la réponse à revoir (la notion voisine confondue, l'élément absent du document, la priorité, le signe, la formule inversée). Une erreur que l'IA doit reconnaître s'écrit ici, pas seulement dans « Erreurs fréquentes ».
 - **Les termes en gras** de « Attendu » (`**tranchée**`) sont les éléments que le retour de l'IA ne doit jamais citer à l'élève qui ne les a pas écrits (« Ce que l'IA doit taire »). On met en gras les réponses, pas les mots de liaison.
 - Chaque critère tient sur une ligne, et chacun figure une fois au plus par entrée.
-- L'orthographe et la longueur d'une rédaction ne comptent que si « Attendu » les cite (« au moins 4 lignes », « sans faute d'accord ») : décision D7, recommandée et pas encore tranchée ([réponses attendues](reponses-attendues.md#les-décisions-à-prendre)).
+- L'orthographe et la longueur d'une rédaction ne comptent que si « Attendu » les cite (« au moins 4 lignes », « sans faute d'accord ») : décision D7, recommandée et pas encore tranchée ([backlog](backlog.md#à-trancher)). Compter l'orthographe dans chaque rédaction ferait échouer l'élève sur ce qu'on ne lui demande pas ; elle se travaille par règle dans les champs courts (F08, F09, F22, F23).
 
 **La réponse modèle** n'est pas un critère : elle s'écrit dans l'explication de l'exercice, sous le numéro imprimé de la question (« 3. Réponse modèle : … »), où l'élève la lit, et l'IA la reçoit avec l'explication.
 
@@ -289,6 +286,8 @@ Pour corriger une zone, et seulement elle :
 Jamais : les entrées des autres questions (leurs réponses, leurs critères), l'encadré `pour-le-parent`, le nom ni l'adresse de l'élève. Une zone sans « Attendu » (vérification 3, à reprendre) est corrigée avec l'explication seule.
 
 Elle répond juste ou à revoir et, pour une réponse à revoir, une piste en une phrase adressée à l'élève, qui dit où chercher sans donner la réponse. Température 0, 20 secondes au plus, une nouvelle tentative ; sans réponse, la question est hors note et le résultat le dit ([US-22](us/US-22.md)).
+
+**Le jeu d'essai** : 77 réponses d'élève avec leur verdict, dans `api/eval/ai-grading.cases.ts`, rejouées par `pnpm eval:ai [modèle,…]` (à la main, le service est payant). Un changement de consigne ou de modèle ne se déploie que s'il corrige comme attendu au moins 9 réponses sur 10.
 
 ### Ce que l'IA doit taire
 
@@ -354,7 +353,7 @@ Le test des fiches (`api/test/features/tracks/ContentTest.ts`, lancé par `pnpm 
 
 ### `a-reprendre.tsv`
 
-Un fichier par parcours, `chapitres/<parcours>/a-reprendre.tsv` : les défauts déjà présents dans les fiches, et ce que la migration n'a pas su trancher. Une ligne par défaut :
+Un fichier par parcours, `chapitres/<parcours>/a-reprendre.tsv` : les défauts déjà présents dans les fiches. Une ligne par défaut :
 
 ```
 vérification	ref	détail
@@ -366,8 +365,7 @@ vérification	ref	détail
 - Un défaut qui figure dans la liste ne fait pas échouer le test ; un défaut qui n'y est pas le fait échouer. Une fiche nouvelle ou reprise doit donc être juste.
 - Une ligne qui ne correspond plus à un défaut fait échouer le test : « H01-f1-ex3-f : corrigé, retire la ligne de a-reprendre.tsv. » La liste ne peut que se vider.
 - Une erreur n'y figure jamais.
-- Les lignes « à vérifier » venaient de la migration ([US-52](us/US-52.md), lot 7) : une traduction qui garde la correction d'aujourd'hui mais qui est sans doute à reprendre. Le test vérifie seulement que leur identifiant existe ; content les retire une fois vues, en reprenant la question ou en la laissant telle quelle.
-- On n'y ajoute jamais une ligne : la relecture du diff le refuse. Le fichier a été recréé une fois, par la migration du lot 7 de US-52, puis vidé au lot 9 : les deux fichiers sont vides depuis le 02/12/2026. Il ne reste au [chantier de contenu](chantiers-de-contenu.md#mettre-les-feuilles-au-format-de-us-52) que la régénération des PDF.
+- On n'y ajoute jamais une ligne : la relecture du diff le refuse. Les deux fichiers sont vides depuis le 02/12/2026.
 
 ## Exemples complets
 

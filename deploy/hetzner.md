@@ -95,8 +95,8 @@ pnpm run deploy
 
 Refusé hors de `main` ou avec des modifications non commitées : la prod
 correspond toujours à un commit. Le déploiement attend que `/health/ready`
-réponde, et échoue sinon. Rollback : `git checkout <commit>` puis
-déploiement, la vérification de branche adaptée.
+réponde, et échoue sinon. Retour arrière : `git revert` du commit fautif sur
+`main`, puis déploiement ; si une migration a abîmé des données, restaurer.
 
 Les commandes suivantes supposent :
 
@@ -109,6 +109,25 @@ dc() { docker --context nitroz compose -f deploy/docker-compose.yml --env-file d
 | Logs de l'API (JSON) | `dc logs -f app` |
 | Commit déployé | `docker --context nitroz inspect nitroz-app --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}'` |
 | API en direct, Caddy en panne | `ssh -N -L 3000:127.0.0.1:3000 deploy@<IP>` puis `http://localhost:3000/api/…` |
+
+## Diagnostiquer
+
+- **Les logs de l'API** ne gardent que les requêtes en erreur (≥ 400), avec
+  leur corps. Les robots qui sondent `/api/.env` ou `/api/graphql` sont du
+  bruit.
+- **Un e-mail** laisse deux lignes : `mailer.send: Sending mail <gabarit>`,
+  puis `Message <gabarit> sent: 250 …` ou une erreur. S'il n'y a que la
+  première, la connexion SMTP bloque : tester le port depuis le serveur
+  (`timeout 6 bash -c "</dev/tcp/smtp.mandrillapp.com/587"`). Hetzner bloque
+  les ports 25 et 465 en sortie, d'où le 587 en STARTTLS.
+- **« Une erreur est survenue » juste après un déploiement**, qui disparaît en
+  rechargeant : un onglet resté ouvert demande un fichier JS du build
+  précédent (voir les tâches techniques).
+- **Une erreur dans le navigateur** ne laisse aucune trace serveur tant que
+  Faro n'est pas branché, quoi qu'en dise l'écran « L'incident a été
+  signalé » : la reproduire avec Playwright.
+- **Ressources** : `ssh deploy@<IP> 'df -h /; free -m'` et
+  `docker --context nitroz system df` ; alerte au-delà de 80 % du disque.
 
 ## Sauvegardes
 

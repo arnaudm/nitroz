@@ -35,7 +35,7 @@ pnpm migrate       # migrations SQL
 pnpm seed          # données de dev
 pnpm reseed        # recrée la base, migre et resème (demande son nom)
 pnpm pdf           # PDF des fiches — voir « Fiches et PDF »
-pnpm maquette      # données de la maquette
+pnpm maquette      # données de la maquette (archivée, ne plus lancer)
 pnpm eval:ai       # rejoue le jeu d'essai de la correction par l'IA (payant)
 ```
 
@@ -260,16 +260,11 @@ python3 scripts/figures/figures_svt_s04_s05.py <figures de S04> <figures de S05>
 python3 scripts/figures/physique/p13.py      # circuits de P13 (et p14, p16, p17), écrits dans leur chapitre
 ```
 
-### Mettre à jour la maquette
+### La maquette
 
-Après avoir ajouté ou modifié des fiches :
-
-```sh
-pnpm maquette        # régénère docs/02-maquettes/fiches-data.js
-```
-
-Puis ouvrir `docs/02-maquettes/index.html` : la maquette s’ouvre sur l’accueil du site, déconnecté ; le pied de page mène à la liste de toutes les pages (les formules utilisent KaTeX depuis `node_modules`).
+Archivée : elle ne se régénère plus après une modification des fiches. Pour la
+consulter, ouvrir `docs/02-maquettes/index.html` : la maquette s’ouvre sur l’accueil du site, déconnecté ; le pied de page mène à la liste de toutes les pages (les formules utilisent KaTeX depuis `node_modules`).
 
 ### Écrire une fiche
 
-Les consignes (rôle de chaque fiche, structure, ton, syntaxe, vérifications) sont dans [chapitres/README.md](chapitres/README.md). Pour Claude, l'agent `content` (`.claude/agents/content.md`) donne la marche à suivre et renvoie à ce fichier.
+Les consignes (rôle de chaque fiche, structure, ton, syntaxe, vérifications) sont dans [chapitres/README.md](chapitres/README.md).

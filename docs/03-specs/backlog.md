@@ -8,6 +8,21 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 
 **Statuts** : « À faire », « En cours » (l'US dit ce qui reste) ou « ✅ Livrée le JJ/MM/AAAA ».
 
+**Une US n'est terminée que si elle respecte aussi ces règles :**
+
+- **Le ton** : on tutoie l'élève et on vouvoie les adultes qui le suivent (décidé le 27/11/2026), on décrit sans juger (« à revoir », jamais « faux »), aucune pression (pas de chrono, pas de compte à rebours, pas de date de fin).
+- **Sobre, sans habillage de jeu** : on compte en séances et en étoiles. Pas de palier, de badge, de cadre, de coffre ni de niveau.
+- **Une seule action principale par écran**, en violet. L'or est réservé à ce qui est gagné : les étoiles, la récompense des parents atteinte.
+- **La prochaine marche, pas tout l'escalier** : l'élève ne voit jamais le programme de l'année ni ce qui lui reste. La vue d'ensemble est pour le parent.
+- **Le code devant le titre** partout où un chapitre est nommé : « M05 · Calcul littéral… ».
+- **Mobile** : tout fonctionne à 390 px de large, sans défilement horizontal de la page.
+- **La mascotte** n'apparaît qu'aux endroits fixés par [US-44](us/US-44.md), une par écran au plus, jamais triste, jamais pendant qu'on lit ou qu'on répond. Une nouvelle US qui l'ajoute à un écran dit la pose, la taille et la bulle.
+- **Accessibilité** : navigation au clavier, focus visible, cibles de 44 px au moins, animations coupées si l'appareil le demande.
+- **Les réponses attendues, les consignes de correction et le corrigé** ne partent jamais vers le navigateur de l'élève avant l'heure.
+- **Les e-mails** sont courts, disent ce qui se passe et ce qu'il faut faire.
+
+**Ajouter une US** : au numéro qui suit le dernier, en fin de tableau, au format des US existantes (récit, ce qu'on voit avec les libellés exacts entre « », critères avec les cas limites, références). Un numéro ne bouge jamais. Une US livrée ne se réécrit pas : un comportement à changer devient une nouvelle US qui dit ce qu'elle reprend.
+
 | US | Titre | Statut |
 |---|---|---|
 | [US-01](us/US-01.md) | Découvrir le site | ✅ Livrée le 24/11/2026 |
@@ -63,12 +78,29 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 | [US-51](us/US-51.md) | Savoir que ma réponse est presque juste, à l'orthographe près | ✅ Livrée le 01/12/2026 |
 | [US-52](us/US-52.md) | Écrire une feuille d'exercices qui déclare ce que l'élève saisit, et un corrigé qui déclare comment le vérifier | ✅ Livrée le 02/12/2026 |
 
+## Tâches techniques
+
+Ce qui ne relève d'aucune US.
+
+- **R1 · La 2e séance du jour ne change pas en cours de journée** : le chapitre de la 1re carte compte comme commencé dans le calcul de la 2e. Aujourd'hui, après M01, la 2e carte passe de M02 à F01.
+- **R2 · Deux étapes dues le même jour** : à date égale, l'ordre des matières (maths, français…), puis celui des chapitres. Aujourd'hui, l'ordre de lecture en base.
+- **R6 · « Où ça bloque »** selon l'étoile de la séance : bloque la dernière séance terminée sans étoile après 3 essais. Aujourd'hui, le dernier essai : une feuille réussie puis reprise (US-40) avec un 3e essai moins bon apparaît à tort.
+- Ajouter aux tests des règles les exemples des [règles métier](regles-metier.md) qui n'y sont pas : la semaine type, G01, la série à cheval sur deux semaines, le jour de repos travaillé, la trajectoire de Léo.
+- Après un déploiement, un onglet resté ouvert demande un fichier de `/assets/` qui n'existe plus, et Caddy répond `index.html` en 200 : un 404 pour `/assets/` absent, et un rechargement sur `vite:preloadError` côté front.
+
+## À trancher
+
+Les décisions qui attendent l'utilisateur, avec la recommandation.
+
+- **D2 · Ce qu'est un chapitre commencé.** Le code en a trois définitions : la trajectoire compte le lancement de la première séance, même abandonnée ; le compteur de la famille, une séance terminée ; la liste des chapitres de la famille ajoute la séance en cours. Recommandation : **la première séance terminée**, partout. Un élève qui ouvre un cours et quitte n'a pas commencé le chapitre.
+- **D3 · Travailler une étape avant sa date.** « Travailler ce chapitre » lance la feuille 2 le jour même du cours, et la révision le lendemain de la feuille 2. Options : garder tel quel ; avant la date, proposer « Relire le cours » en action principale, avec « Feuille 2, dans 2 jours : elle marche mieux en attendant » et un lien « Faire la feuille 2 maintenant » ; bloquer l'étape jusqu'à sa date. Recommandation : **la deuxième**, qui garde « rien n'est verrouillé » et l'effet de la révision espacée.
+- **D4 · Un retour à J+21.** Une 4e séance par chapitre ferait 548 séances pour 137 chapitres, quand une année à 2 séances par jour de semaine en permet environ 300. Recommandation : **pas de J+21 pour l'instant** ; y revenir avec le sujet de fin de matière.
+- **D5 · Une feuille dont rien n'est noté** compte comme réussie (26/11/2026). Cela n'arrive plus que si l'IA ne répond pas sur une feuille corrigée seulement par elle. Recommandation : **garder** : l'élève a fait le travail, et le parent voit dans le détail (US-31) que ses réponses n'ont pas été corrigées.
+- **D7 · L'orthographe et la longueur dans une rédaction.** Recommandation : **ne les compter que si « Attendu » les cite** ([format du corrigé](format-corrige.md#les-critères-pour-lia)).
+
 ## À lire avec les US
 
-- [Règles valables pour toutes les US](regles.md) : ton, sobriété, mobile, accessibilité.
-- [Tâches techniques](taches-techniques.md) : ce qui sert plusieurs US.
-- [Chantiers de contenu](chantiers-de-contenu.md) : ce que les fiches doivent avoir pour que les US marchent, dont [la régénération des PDF après US-52](chantiers-de-contenu.md#mettre-les-feuilles-au-format-de-us-52) ; la mise au format des fiches est le lot 9 de US-52.
-- [Règles métier](regles-metier.md) : étoiles, essais, séances du jour, semaine, série, récompenses, trajectoire et cible, avec des exemples chiffrés.
-- [Réponses attendues](reponses-attendues.md) : ce que porte une feuille pour être corrigée sans personne (réponses, consigne pour l'IA, indices, identifiants).
-- [Format des exercices](format-exercices.md) et [format du corrigé](format-corrige.md) (02/12/2026, avec US-52) : ce que déclare une feuille d'exercices (formats de saisie, identifiants, aide), et comment son corrigé dit de vérifier chaque réponse et ce qu'il affiche.
+- [Règles métier](regles-metier.md) : étoiles, essais, séances du jour, semaine, série, récompenses, trajectoire, avec des exemples chiffrés.
+- [Format des exercices](format-exercices.md) et [format du corrigé](format-corrige.md) : ce que déclare une feuille d'exercices, et comment son corrigé dit de vérifier chaque réponse et ce qu'il affiche.
+- [Chantiers de contenu](chantiers-de-contenu.md) : ce qui reste à faire sur les fiches.
 - [Plus tard](plus-tard.md) : mascotte, badges, squad, et ce qui est hors backlog pour l'instant.

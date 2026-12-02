@@ -1,11 +1,11 @@
 # Le format d'une feuille d'exercices
 
-Version du 02/12/2026. Ce que doit contenir un fichier `exercices-N.md` : ce que l'élève voit, et comment il répond. C'est la référence du format, avec [le format du corrigé](format-corrige.md) qui dit comment chaque réponse se vérifie. Les deux remplacent « Le format des feuilles » du 01/12/2026.
+Ce que doit contenir un fichier `exercices-N.md` : ce que l'élève voit, et comment il répond. C'est la référence du format, avec [le format du corrigé](format-corrige.md) qui dit comment chaque réponse se vérifie.
 
-- **Comment bien écrire une feuille** (ton, progression, exemples, consignes faisables à l'écran) : les [consignes de rédaction](../../chapitres/README.md), tenues par content.
-- **Les décisions** qui ont fixé ce format, la migration et ce qui reste à développer : [US-52](us/US-52.md).
+- **Comment bien écrire une feuille** (ton, progression, exemples, consignes faisables à l'écran) : les [consignes de rédaction](../../chapitres/README.md).
+- **Les décisions** qui ont fixé ce format : [US-52](us/US-52.md).
 
-**Statut.** Ce format est décidé le 02/12/2026 et lu par le site depuis la bascule de [US-52](us/US-52.md) (lot 7, 02/12/2026), qui a réécrit toutes les fiches d'un coup. L'ancien format (la réponse dans la marque, `[...=17]`, `●`, `☑`) n'est plus lu : le test des fiches le refuse (vérification 11). La barre des exposants et des indices (`formule`) est livrée au lot 8 (02/12/2026).
+L'ancien format (la réponse dans la marque, `[...=17]`, `●`, `☑`) n'est plus lu : le test des fiches le refuse (vérification 11).
 
 ## Le principe
 
@@ -104,7 +104,7 @@ Les formats, les tailles et les mots qui les suivent forment des listes fermées
 | `[calcul ex1-h 2 lignes]` | une zone de calcul de 2 lignes : l'élève tape une étape par ligne, au clavier ordinaire (`*` ou `x` pour ×, `/` ou `:` pour ÷) ; le clavier de maths ne s'y ouvre pas ; avec `formule`, la barre des exposants et des indices | les étapes d'un calcul ; toujours suivie d'un champ pour le résultat | une cible (facultative) et des critères |
 | `[rédaction ex1-i 3 lignes]` | une zone de rédaction de 3 lignes ; avec `formule`, la barre des exposants et des indices | une phrase, une justification, un paragraphe | des critères pour l'IA |
 
-Ce qui ne se saisit pas n'est pas une question : une cellule de tableau vide reste vide (le format du 01/12/2026 en faisait un champ facultatif, aucune fiche ne s'en servait au 02/12/2026), un texte à lire, une figure.
+Ce qui ne se saisit pas n'est pas une question : une cellule de tableau vide reste vide, un texte à lire, une figure.
 
 ### Choisir le format
 
@@ -129,7 +129,7 @@ Une zone a au moins 2 lignes à l'écran, quel que soit `N` ; le PDF en imprime 
 
 ### La taille d'un champ
 
-Décidé par l'utilisateur le 02/12/2026 ([US-52](us/US-52.md), lu par le site à la bascule du lot 7) : **la taille d'un champ est déclarée dans sa marque**, jamais tirée du corrigé. Elle dit la place qu'on laisse à l'élève, pas la longueur de la réponse attendue.
+**La taille d'un champ est déclarée dans sa marque**, jamais tirée du corrigé. Elle dit la place qu'on laisse à l'élève, pas la longueur de la réponse attendue.
 
 | Taille | Pour | À l'écran, au départ | Sur un téléphone (390 px) | Dans le PDF |
 |---|---|---|---|---|
@@ -138,16 +138,14 @@ Décidé par l'utilisateur le 02/12/2026 ([US-52](us/US-52.md), lu par le site �
 | `long` | plusieurs mots, une liste : `la guerre de position`, `France ; Allemagne` | 20 caractères | environ 215 px, un peu plus de la moitié de la ligne | 30 mm |
 
 - **À l'écran**, un caractère est la largeur d'un chiffre dans la police de la feuille (l'unité `ch`, environ 10 px) : la même taille sur ordinateur et sur téléphone, à la taille du texte près (18 px, 17 px). Un champ mathématique, écrit plus grand, est d'autant plus large. Le champ grandit ensuite avec ce que l'élève tape, sans jamais dépasser la largeur de sa ligne (environ 350 px sur un téléphone de 390 px).
-- **Dans le PDF**, le champ est un trait pointillé de cette longueur, pour écrire à la main. Avant le lot 7, tous les champs y faisaient 28 mm ; les PDF de `chapitres/` prennent ces largeurs à leur régénération, dernière étape du [chantier de contenu](chantiers-de-contenu.md#mettre-les-feuilles-au-format-de-us-52). `long` y fait 30 mm, pas 40 : à 40 mm, cinq feuilles passaient sur deux pages, un champ long renvoyant la suite de sa phrase à la ligne (décidé par l'utilisateur le 02/12/2026, [US-52](us/US-52.md), lot 8). À l'écran, rien ne change.
+- **Dans le PDF**, le champ est un trait pointillé de cette longueur, pour écrire à la main. `long` y fait 30 mm, pas 40 : à 40 mm, cinq feuilles passaient sur deux pages, un champ long renvoyant la suite de sa phrase à la ligne. À l'écran, rien ne change.
 - **Obligatoire sur chaque champ hors tableau** : `nombre`, `fraction`, `expression`, `texte`, `liste`. Un choix n'en a pas (ses options s'affichent telles quelles), une zone a son nombre de lignes.
 - **Dans une cellule de tableau, pas de taille** : le champ prend la largeur de sa colonne, à l'écran comme dans le PDF (20 mm au moins). Une taille y serait sans effet, ou élargirait les colonnes au-delà d'un écran de téléphone.
 - **Choisir la taille** : la place d'une réponse juste écrite simplement, sans viser sa longueur exacte. Dans un texte à trous, une même taille pour les champs d'une phrase évite que la largeur souffle la réponse (règle de rédaction, tenue par content).
 
-La migration a écrit sur chaque champ la taille qui correspondait à la largeur que le site lui donnait (6 caractères `court`, 10 ou 14 `moyen`, 20 `long`) : à la bascule, seuls les champs de 14 caractères sont partis un peu plus étroits, et les 11 champs mathématiques d'une cellule ont pris la largeur de leur colonne ([US-52](us/US-52.md), lot 7).
-
 ### Les exposants et les indices : `formule`
 
-Décidé par l'utilisateur le 02/12/2026 ([US-52](us/US-52.md) : lu au lot 7, la barre livrée au lot 8). Le clavier de l'élève n'écrit ni CO₂, ni Fe³⁺, ni 10⁶. **`formule`, à la fin de la marque, ajoute sous le champ ou la zone une barre qui écrit de vrais caractères en exposant ou en indice dans le texte.**
+Le clavier de l'élève n'écrit ni CO₂, ni Fe³⁺, ni 10⁶. **`formule`, à la fin de la marque, ajoute sous le champ ou la zone une barre qui écrit de vrais caractères en exposant ou en indice dans le texte.**
 
 ```markdown
 b) Le gaz que les muscles rejettent (sa formule chimique) : [texte ex1-b court formule]
@@ -176,7 +174,7 @@ b) Le gaz que les muscles rejettent (sa formule chimique) : [texte ex1-b court f
 
 **La réponse reste du texte simple** : les exposants et les indices sont des caractères Unicode (`²`, `₂`, `⁺`), enregistrés tels quels, et un texte collé n'est pas converti. La correction compare « CO₂ » à « CO₂ » sans conversion ([format du corrigé](format-corrige.md#texte)), l'IA lit la réponse telle quelle, le PDF imprime le champ ou la zone comme d'habitude.
 
-**Une forme qui contient un exposant ou un indice exige `formule`** sur son champ : sans la barre, l'élève ne pourrait pas l'écrire (vérification 13). La migration pose `formule` sur les 25 champs dont une forme en contient ([US-52](us/US-52.md), lot 7).
+**Une forme qui contient un exposant ou un indice exige `formule`** sur son champ : sans la barre, l'élève ne pourrait pas l'écrire (vérification 13).
 
 ## L'identifiant
 
@@ -191,7 +189,7 @@ M21-f1-ex4-b          la référence complète, en base (answers.question_ref)
 - **Il est unique dans la feuille.** La référence complète, `<CODE>-f<N>-<identifiant>`, est donc unique dans le parcours.
 - **C'est un nom, pas une position.** Réordonner les questions, en insérer une au milieu, déplacer un exercice ne change aucun identifiant : les réponses déjà enregistrées et le corrigé restent attachés à leur question. Le site ne tire jamais le numéro de l'exercice de l'identifiant : `ex4-b` déplacée dans l'exercice 3 reste `ex4-b`.
 - **Il ne s'affiche pas** : l'élève voit la lettre ou le numéro imprimés (`a)`, `2.`), qui n'ont pas à le suivre.
-- **Une nouvelle feuille** prend des identifiants qui suivent ce qui est imprimé : l'exercice, puis `a`, `b`, `c`… dans l'ordre des questions, `z` puis `aa`, `ab`. C'est la règle qu'appliquait le site jusqu'ici : les identifiants actuels (`M21-f1-ex4-b`) sont gardés tels quels par la migration, et aucune réponse en base n'est à reprendre.
+- **Une nouvelle feuille** prend des identifiants qui suivent ce qui est imprimé : l'exercice, puis `a`, `b`, `c`… dans l'ordre des questions, `z` puis `aa`, `ab`.
 - **Une question ajoutée ensuite** prend le numéro de l'exercice où elle s'ajoute et la lettre qui suit la plus haute qui y ait jamais servi, même si elle est imprimée au milieu :
 
   ```markdown
@@ -310,7 +308,7 @@ Calcule d'abord 4 + 6.
 
 ### L'indice d'une question
 
-Décidé par l'utilisateur le 02/12/2026 ([US-52](us/US-52.md), lot 6) : le même bloc, suivi de l'identifiant d'une question de l'exercice, placé juste après le bloc de cette question. Il remplace l'indice de l'exercice pour cette question seulement.
+Le même bloc, suivi de l'identifiant d'une question de l'exercice, placé juste après le bloc de cette question. Il remplace l'indice de l'exercice pour cette question seulement.
 
 ```markdown
 c) Range dans l'ordre croissant : $2$ ; $-3$ ; $-1$. [liste ex1-c moyen]
@@ -342,7 +340,7 @@ Une aide visible dès le départ (« *Aide :* », « Rappel : », « Aide-toi du
 
 `calculatrice: oui` ou `calculatrice: non` dans l'en-tête de la feuille.
 
-- Le site l'affiche en tête de la feuille : « Calculatrice autorisée » ou « Sans calculatrice ». Le PDF l'imprime sur la ligne de l'en-tête, au même texte ([US-52](us/US-52.md) lot 5 : il ne l'imprimait pas au 02/12/2026).
+- Le site l'affiche en tête de la feuille : « Calculatrice autorisée » ou « Sans calculatrice ». Le PDF l'imprime sur la ligne de l'en-tête, au même texte.
 - Sans la clé, rien ne s'affiche : une feuille de français, d'histoire.
 - L'IA le reçoit pour une zone de calcul : avec la calculatrice, un calcul fait sans étape intermédiaire n'est pas un manque.
 - Une autre valeur que `oui` ou `non` fait échouer le test (vérification 11).
