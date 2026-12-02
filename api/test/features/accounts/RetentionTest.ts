@@ -134,6 +134,18 @@ describe('accounts/retention', function () {
       assert.strictEqual(outbox.length, 4);
     });
 
+    it('est averti à l’heure même quand février raccourcit les mois', async () => {
+      // 6 mois après le 01/09/2025, c'est le 01/03/2026 : l'e-mail part dès le 30/01
+      await createStudent({ last_seen_at: new Date(2025, 8, 1, 12) });
+
+      await purgeAccounts(new Date(2026, 0, 30, 11));
+      assert.strictEqual(outbox.length, 0);
+
+      await purgeAccounts(new Date(2026, 0, 30, 13));
+      assert.strictEqual(outbox.length, 1);
+      assert.strictEqual(outbox[0].data.date, '1 mars');
+    });
+
     it('n’est jamais supprimé sans le rappel, même si la tâche a pris du retard', async () => {
       const student = await createStudent({ last_seen_at: monthsAgo(12) });
 

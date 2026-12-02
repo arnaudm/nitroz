@@ -94,10 +94,10 @@ const deleteUsers = async (users: Instance<UserRow>[], reason: string) => {
 
 // Les élèves inactifs : un e-mail 30 jours avant, un rappel 7 jours avant, puis la suppression
 const purgeInactiveStudents = async (now: Date) => {
-  // un premier tri large en SQL, la date exacte se compare ensuite, mois par mois
+  // un premier tri large en SQL (un mois dure au moins 28 jours), la date exacte se compare ensuite
   const inactive = await User.where(
     'role = ? AND last_login_at IS NOT NULL AND deletion_warned_at IS NULL AND COALESCE(last_seen_at, last_login_at) <= ?',
-    ['student', addMonths(now, 1 - INACTIVE_MONTHS)],
+    ['student', addDays(now, WARNING_DAYS - 28 * INACTIVE_MONTHS)],
   ).list();
   for (const student of inactive) {
     if (addDays(deletionDate(student), -WARNING_DAYS) <= now) {
