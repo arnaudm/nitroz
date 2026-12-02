@@ -158,8 +158,9 @@ describe('accounts/retention', function () {
     });
 
     it('garde son compte s’il revient après l’avertissement', async () => {
+      // suppression dans 20 à 23 jours selon les mois : loin des bornes, la base arrondit à la seconde
       const student = await createStudent({
-        last_seen_at: new Date(monthsAgo(6).getTime() + 29 * DAY),
+        last_seen_at: monthsAgo(6, new Date(Date.now() + 20 * DAY)),
       });
       await purgeAccounts();
       assert.strictEqual(outbox.length, 1);
