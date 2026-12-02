@@ -52,7 +52,7 @@ e) $f(x) = 2x + 1$. Image de 3 par $f$ : [...=7]
 
 3\. Médiane de 15 ; 8 ; 11 ; 20 ; 9 ; 14 : [...=12,5]
 
-4\. $10^5 \times 10^{-2} =$ ☐ $10^{-10}$ ☑ $10^3$ ☐ $10^7$
+4\. $10^5 \times 10^{-2} =$ [...=$10^3$|1000]
 
 5\. Un sac contient 3 billes rouges et 7 bleues. On en tire une au hasard. Probabilité qu'elle soit rouge : [...=3/10|0,3]
 

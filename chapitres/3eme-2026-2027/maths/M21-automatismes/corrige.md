@@ -22,7 +22,7 @@ titre: Automatismes et définitions
 
 ## Exercice 4 : Comme au brevet
 1. **12** ($48 \div 4$)
-2. **$\dfrac{5}{6}$** : $\dfrac{2}{3} = \dfrac{4}{6}$, et $\dfrac{4}{6} + \dfrac{1}{6} = \dfrac{5}{6}$.
+2. **$\dfrac{5}{6}$** : $\dfrac{2}{3} = \dfrac{4}{6}$, et $\dfrac{4}{6} + \dfrac{1}{6} = \dfrac{5}{6}$, déjà irréductible.
 3. **40 €** : 20 % de 50 €, c'est 10 € ; $50 - 10 = 40$ (ou $50 \times 0{,}8$).
 4. **$x = 5$** : $3x = 19 - 4 = 15$, donc $x = 15 \div 3 = 5$.
 5. **3 500** : on décale la virgule de 3 rangs vers la droite.
@@ -36,7 +36,7 @@ Attendu : le mot défini (« un nombre premier »), ce que c'est (un **nombre en
 ::: piege Erreurs fréquentes à surveiller
 - Ex. 2e : 1,5 h = 1 h 50 min. Le « ,5 » veut dire une **demi**-heure, donc 30 min.
 - Ex. 3b : prendre le nombre du milieu **sans ranger** la série (on trouverait 4).
-- Ex. 4.2 : additionner les dénominateurs ($\dfrac{3}{9}$).
+- Ex. 4.2 : additionner les numérateurs et les dénominateurs ($\dfrac{3}{9}$) au lieu de passer au même dénominateur.
 - Ex. 5 : oublier « exactement deux » : 1 n'a qu'un seul diviseur, il n'est pas premier.
 :::
 
@@ -57,7 +57,7 @@ Attendu : le mot défini (« un nombre premier »), ce que c'est (un **nombre en
 1. **7**
 2. **105** min ($60 + 45$)
 3. **12,5** : dans l'ordre, 8 ; 9 ; **11** ; **14** ; 15 ; 20. Il y a 6 valeurs : la médiane est entre la 3e et la 4e, $(11 + 14) \div 2 = 12{,}5$.
-4. **$10^3$** : on additionne les exposants, $5 + (-2) = 3$.
+4. **$10^3$** (ou 1 000) : on additionne les exposants, $5 + (-2) = 3$.
 5. **$\dfrac{3}{10}$** (ou 0,3) : 3 billes rouges sur 10 billes en tout.
 6. **$\dfrac{3}{4}$** : on divise en haut et en bas par 6.
 7. **3 cm** : d'après le théorème de Thalès, $\dfrac{AM}{AB} = \dfrac{MN}{BC}$, soit $\dfrac{2}{6} = \dfrac{MN}{9}$, donc $MN = 9 \div 3 = 3$.

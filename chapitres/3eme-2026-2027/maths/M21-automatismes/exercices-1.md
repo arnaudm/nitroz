@@ -68,7 +68,7 @@ e) On lance un dé à 6 faces. Probabilité d'obtenir un nombre pair : [...=1/2|
 ::::colonnes
 1\. Le quart de 48 : [...=12]
 
-2\. $\dfrac{2}{3} + \dfrac{1}{6} =$ ☐ $\dfrac{3}{9}$ ☑ $\dfrac{5}{6}$ ☐ $\dfrac{2}{18}$ ☐ $1$
+2\. $\dfrac{2}{3} + \dfrac{1}{6} =$ [...=5/6] *(fraction irréductible)*
 
 3\. 50 € baissés de 20 % : [...=40] €
 
