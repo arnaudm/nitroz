@@ -28,7 +28,7 @@ Coche le point de vue. *Exemple :* « Je vis la lumière s'éteindre et j'eus pe
 | c) frappa | [texte ex2-e] | [choix ex2-f] ○ | ○ |
 | d) se leva | [texte ex2-g] | [choix ex2-h] ○ | ○ |
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 > Le train s'arrêta enfin. Jeanne descendit sur le quai. Comme la gare lui parut petite ! Dix ans plus tôt, elle avait quitté ce village en courant, sans se retourner. Elle se rappelait le regard triste de sa mère. Deux mois plus tard, Jeanne ouvrit une boulangerie au village. *(Texte écrit pour l'exercice.)*
 

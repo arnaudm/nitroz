@@ -63,7 +63,7 @@ b) Probabilité de Pile : [nombre ex3-b court]
 c) Sur 10 000 lancers, la fréquence de Pile se rapproche de : [nombre ex3-c court]
 ::::
 
-## Exercice 4 : Quel sac choisir ? — comme au brevet ⭐
+## Exercice 4 : Quel sac choisir ? — comme au brevet 🎓
 
 Sac A : 3 jetons rouges, 2 noirs. Sac B : 7 rouges, 5 noirs. Zoé gagne si elle tire un jeton rouge.
 

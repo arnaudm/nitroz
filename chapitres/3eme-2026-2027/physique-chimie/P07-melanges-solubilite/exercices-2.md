@@ -54,7 +54,7 @@ e) Une élève dit que le sel « disparaît » dans l'eau. Explique pourquoi ce 
 
 [rédaction ex3-e 2 lignes]
 
-## Exercice 4 : Le sirop de sucre — comme au brevet ⭐
+## Exercice 4 : Le sirop de sucre — comme au brevet 🎓
 
 > **Document.** Yanis prépare un sirop : il verse 1,2 kg de sucre dans 0,5 L d'eau à 20 °C, et remue.
 >

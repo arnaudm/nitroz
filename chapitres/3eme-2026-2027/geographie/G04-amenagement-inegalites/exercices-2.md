@@ -29,7 +29,7 @@ c) Le chômage est plus de deux fois plus élevé à La Réunion que dans l'Hexa
 
 d) Le tramway dessert le centre-ville, mais pas le quartier des Tilleuls : [texte ex2-d court]
 
-## Exercice 3 : Développement construit ⭐
+## Exercice 3 : Développement construit 🎓
 
 **Sujet :** *Montrez que l'aménagement du territoire cherche à réduire les inégalités entre les territoires.*
 

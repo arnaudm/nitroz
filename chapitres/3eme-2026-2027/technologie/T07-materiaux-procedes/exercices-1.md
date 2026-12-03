@@ -37,7 +37,7 @@ Coche le procédé utilisé. *Exemple :* on scie une planche en deux → **enlè
 
 e) Deux planches vissées forment un assemblage : [choix ex2-e] ○ fixe ○ démontable
 
-## Exercice 3 : L'équerre du panneau solaire — comme au brevet ⭐
+## Exercice 3 : L'équerre du panneau solaire — comme au brevet 🎓
 
 > **Document 1 — cahier des charges** d'une équerre de panneau solaire *(inventée)*, faite de **400 cm³** de matière. Exigence 1 : ne pas rouiller ni pourrir sous la pluie. Exigence 2 : **1,5 kg au plus**.
 

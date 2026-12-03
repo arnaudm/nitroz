@@ -25,7 +25,7 @@ duree: 15 min
 2\. Écris le producteur : [texte ex2-e moyen]\
 Combien cette chaîne compte-t-elle de consommateurs ? [nombre ex2-k court]
 
-3\. Si les mésanges disparaissaient, que deviendraient les chenilles ? Et le chêne ? ⭐
+3\. Si les mésanges disparaissaient, que deviendraient les chenilles ? Et le chêne ?
 
 [rédaction ex2-i 2 lignes]
 

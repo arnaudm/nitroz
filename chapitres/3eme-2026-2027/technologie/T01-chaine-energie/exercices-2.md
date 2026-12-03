@@ -27,7 +27,7 @@ Coche la chaîne de chaque constituant d'un portail automatique. *Exemple :* le 
 | pignon et crémaillère | [choix ex1-j] ○ | ○ |
 ::::
 
-## Exercice 2 : Le robot tondeuse — comme au brevet ⭐
+## Exercice 2 : Le robot tondeuse — comme au brevet 🎓
 
 > **Document 1 — le robot tondeuse** *(document écrit pour l'exercice)*\
 > Le robot tondeuse est alimenté par une **batterie lithium-ion**. Une **carte électronique** commande deux **variateurs** qui règlent la vitesse des deux **moteurs de roues**. Chaque moteur entraîne sa **roue** grâce à un **réducteur à engrenages**. Un troisième moteur fait tourner la **lame de coupe**. Le robot repère les limites du jardin grâce à un **fil enterré**, détecte les obstacles avec un **capteur de choc** et rentre à la station quand son **capteur de pluie** détecte de l'eau. On le programme depuis une **application** sur smartphone.

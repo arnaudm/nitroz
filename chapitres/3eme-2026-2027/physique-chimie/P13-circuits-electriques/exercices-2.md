@@ -54,7 +54,7 @@ c) Nombre de nœuds : [nombre ex3-c court]
 
 d) Loi d'additivité des intensités, avec $I$ (branche principale), $I_1$ (lampe), $I_2$ (moteur) : [expression ex3-d moyen]
 
-## Exercice 4 : La guirlande — comme au brevet ⭐
+## Exercice 4 : La guirlande — comme au brevet 🎓
 
 > **Document.** Une guirlande de $8$ lampes identiques, branchées **en série**, est alimentée par un adaptateur de $24$ V. Près de l'adaptateur, un ampèremètre indique $0{,}15$ A.
 

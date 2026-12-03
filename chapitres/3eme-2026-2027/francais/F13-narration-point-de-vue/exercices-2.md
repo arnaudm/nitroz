@@ -32,7 +32,7 @@ c) Depuis le matin, il (pleuvoir) [texte ex2-c moyen] sur la ville.
 d) Soudain, une voiture (s'arrêter) [texte ex2-d moyen].
 ::::
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 > C'était une de ces jolies et charmantes filles, nées, comme par une erreur du destin, dans une famille d'employés. Elle n'avait pas de dot, pas d'espérances, aucun moyen d'être connue, comprise, aimée, épousée par un homme riche et distingué ; et elle se laissa marier avec un petit commis du ministère de l'Instruction publique.
 >

@@ -35,7 +35,7 @@ Coche le nom le plus précis de la transformation qui envoie $F$ sur chaque figu
 [figure points 76mm]
 ::::
 
-## Exercice 3 : L'homothétie ⭐
+## Exercice 3 : L'homothétie 🎓
 
 ::::colonnes
 Une homothétie de centre $O$ transforme $ABC$ en $A'B'C'$. Un carreau mesure 1 cm.

@@ -33,7 +33,7 @@ f) Plus proche parent du lapin : [choix ex2-e] ○ tortue ○ sardine
 g) Combien de groupes pour la poule ? [nombre ex2-f court]
 ::::
 
-## Exercice 3 : La chauve-souris ⭐
+## Exercice 3 : La chauve-souris 🎓
 
 **Document :** la chauve-souris vole, comme le pigeon ; ses ailes sont de la peau tendue entre ses doigts.
 

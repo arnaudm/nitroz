@@ -33,7 +33,7 @@ e) Lire rend curieux. **…**, un roman de Jules Verne donne envie de voyager. [
 
 f) **…**, le sport apporte plus d'avantages que d'inconvénients. [choix ex2-f] ○ Par exemple ○ En conclusion ○ Pourtant
 
-## Exercice 3 : Préparer le sujet comme au brevet ⭐
+## Exercice 3 : Préparer le sujet comme au brevet 🎓
 
 **Sujet :** *Les jeux vidéo sont-ils seulement une perte de temps ?*
 

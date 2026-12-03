@@ -35,7 +35,7 @@ c) Avec ces couches plus fines, l'impression est : [choix ex3-c] ○ plus longue
 
 d) Un contour de 1,5 m dans du MDF de 3 mm, à 30 s par mètre : [nombre ex3-d court] s
 
-## Exercice 4 : Des supports de téléphone pour la classe — comme au brevet ⭐
+## Exercice 4 : Des supports de téléphone pour la classe — comme au brevet 🎓
 
 **Document 1 — besoin** *(inventé)*. Il faut **24 supports**, fabriqués en **2 h de machine au plus**.
 

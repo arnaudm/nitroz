@@ -46,7 +46,7 @@ c) Une coureuse parcourt 100 m en 12,5 s : $v =$ [nombre ex3-c court] m/s
 
 d) Un TGV parcourt 450 km en 1 h 30 min : $v =$ [nombre ex3-d court] km/h
 
-## Exercice 4 : La distance de réaction ⭐
+## Exercice 4 : La distance de réaction 🎓
 
 > **Document.** Entre le moment où le conducteur voit un obstacle et celui où il freine, la voiture garde sa vitesse : c'est la **distance de réaction**. Temps de réaction : 1 s si le conducteur est attentif, 2 s s'il regarde son téléphone. Une voiture roule à 90 km/h ; un obstacle apparaît à 40 m.
 

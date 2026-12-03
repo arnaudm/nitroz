@@ -28,7 +28,7 @@ b) Le point de vue du document B sur les réformes du Front populaire : [choix e
 
 c) Pourquoi confronter ces deux documents ? [choix ex2-d] ○ Pour avoir plus de citations. ○ Chacun ne montre qu'un point de vue. ○ Le document B est faux.
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 > « Il y a trois ans, nous avons quitté notre appartement de Lyon pour un village de la Creuse. Je travaille à distance grâce à la fibre. L'école du village a gardé sa classe grâce aux nouvelles familles. Mais le médecin le plus proche est à quarante minutes. »
 >

@@ -42,7 +42,7 @@ Coche le cas qui prouve que $ABC$ et $DEF$ sont égaux, ou « aucun ».
 | c) $\widehat{A} = \widehat{D}$, $\widehat{B} = \widehat{E}$, $\widehat{C} = \widehat{F}$ | [choix ex3-c] ○ | ○ | ○ | ○ |
 | d) $AB = DE$, $BC = EF$, $\widehat{C} = \widehat{F}$ | [choix ex3-d] ○ | ○ | ○ | ○ |
 
-## Exercice 4 : Comme au brevet ⭐
+## Exercice 4 : Comme au brevet 🎓
 
 ::::colonnes
 $ABC$ est rectangle en $A$, $DEF$ en $D$.

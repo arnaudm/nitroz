@@ -40,7 +40,7 @@ e) des idées *(original)* [texte ex2-e moyen]
 f) Mes sœurs restent *(silencieux)* [texte ex2-f moyen].
 ::::
 
-## Exercice 3 : Le participe passé ⭐
+## Exercice 3 : Le participe passé 🎓
 
 Écris le participe passé du verbe entre parenthèses, accordé s'il le faut.
 

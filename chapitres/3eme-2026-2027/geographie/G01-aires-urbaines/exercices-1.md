@@ -30,7 +30,7 @@ Complète avec : *banlieue, couronne périurbaine, espace rural, mobilités pend
 5. Les flèches : [texte ex2-e long]
 ::::
 
-## Exercice 3 : La journée de Léa ⭐
+## Exercice 3 : La journée de Léa 🎓
 
 > Léa habite une maison avec jardin dans un lotissement, à 30 km de Lyon. Chaque matin, elle prend sa voiture pour aller travailler dans un bureau du quartier d'affaires de la Part-Dieu, au centre de Lyon. Elle met 50 minutes à cause des bouchons sur la rocade.
 >

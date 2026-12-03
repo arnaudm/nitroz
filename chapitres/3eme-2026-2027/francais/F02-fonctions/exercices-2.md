@@ -37,7 +37,7 @@ Recopie chaque CC en entier, dans l'ordre de la phrase, puis écris son sens, un
 - du parc : [texte ex2-f long]
 ::::
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 > Le vieux marin semblait fatigué. Depuis des années, il racontait ses voyages aux enfants du port. Ce soir-là, pourtant, il resta silencieux.
 

@@ -26,7 +26,7 @@ Complète avec : *délégués, conseil de classe, conseil d'administration, cons
 3. Il vote le règlement intérieur et le budget du collège : le [texte ex2-c long]
 4. Il fait des propositions sur la vie au collège : le [texte ex2-d long]
 
-## Exercice 3 : Une marche devant le collège ⭐
+## Exercice 3 : Une marche devant le collège 🎓
 
 > **Document :** Après plusieurs accidents, des parents et des élèves veulent organiser une marche, samedi, pour demander un passage piéton devant leur collège de village.
 >

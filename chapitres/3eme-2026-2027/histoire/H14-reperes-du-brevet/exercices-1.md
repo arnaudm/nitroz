@@ -37,7 +37,7 @@ b) La Seconde Guerre mondiale : de [nombre ex2-c moyen] à [nombre ex2-d moyen]
 
 c) La guerre froide : de [nombre ex2-e moyen] à [nombre ex2-f moyen]
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 1\. En 1944, les femmes obtiennent :\
 [choix ex3-a] ○ le droit à l'IVG ○ le droit de vote ○ les congés payés

@@ -41,7 +41,7 @@ e) Une frontière : [choix ex1-e] ○ ponctuel ○ linéaire ○ flèche ○ sur
 | 6 | [texte ex2-f] |
 ::::
 
-## Exercice 3 : Compléter un croquis ⭐
+## Exercice 3 : Compléter un croquis 🎓
 
 ::::colonnes
 [figure croquis-france-vide 70mm]

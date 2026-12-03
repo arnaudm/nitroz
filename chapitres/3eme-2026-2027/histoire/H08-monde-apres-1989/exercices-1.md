@@ -32,7 +32,7 @@ Coche la bonne case. *Exemple :* 1990, l'Irak envahit le Koweït → entre État
 | e) 2015 : attentats contre des civils à Paris. | [choix ex2-e] ○ | ○ | ○ |
 | f) 2022 : l'armée russe envahit l'Ukraine. | [choix ex2-f] ○ | ○ | ○ |
 
-## Exercice 3 : Analyser une résolution de l'ONU ⭐
+## Exercice 3 : Analyser une résolution de l'ONU 🎓
 
 > « Le Conseil de sécurité, […] 1. Condamne catégoriquement dans les termes les plus forts les épouvantables attaques terroristes qui ont eu lieu le 11 septembre 2001 à New York, Washington (DC) et en Pennsylvanie et considère de tels actes, comme tout acte de terrorisme international, comme une menace à la paix et à la sécurité internationales; […] 3. […] souligne que ceux qui portent la responsabilité d'aider, soutenir et héberger les auteurs, organisateurs et commanditaires de ces actes devront rendre des comptes; »
 >

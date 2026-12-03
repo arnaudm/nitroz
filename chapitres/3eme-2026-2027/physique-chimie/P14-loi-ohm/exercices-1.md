@@ -32,7 +32,7 @@ b) Formule de $R$ : [expression ex3-b moyen]. Calcule $R$ en $\Omega$ pour $U = 
 
 a) $I =$ [nombre ex3-d moyen] A · b) $R =$ [nombre ex3-e court] $\Omega$
 
-## Exercice 4 : Une résistance inconnue — comme au brevet ⭐
+## Exercice 4 : Une résistance inconnue — comme au brevet 🎓
 
 En TP, une élève mesure la tension aux bornes d'un dipôle et l'intensité qui le traverse.
 

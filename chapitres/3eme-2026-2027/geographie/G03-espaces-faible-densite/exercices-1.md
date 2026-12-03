@@ -39,7 +39,7 @@ e) Un parc éolien est construit : [texte ex2-e court]
 f) La moitié des habitants a plus de 60 ans : [texte ex2-f court]
 ::::
 
-## Exercice 3 : Vrai ou faux ? ⭐
+## Exercice 3 : Vrai ou faux ? 🎓
 
 | Phrase | Vrai | Faux |
 |---|---|---|

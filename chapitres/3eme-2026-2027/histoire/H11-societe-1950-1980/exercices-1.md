@@ -32,7 +32,7 @@ Coche la bonne case. *Exemple :* les salaires augmentent vite → Trente Glorieu
 | e) Réfrigérateurs et télévisions entrent dans les foyers. | [choix ex2-e] ○ | ○ |
 | f) Des usines ferment et licencient leurs ouvriers. | [choix ex2-f] ○ | ○ |
 
-## Exercice 3 : Analyser la loi Veil ⭐
+## Exercice 3 : Analyser la loi Veil 🎓
 
 > « La loi garantit le respect de tout être humain dès le commencement de la vie. Il ne saurait être porté atteinte à ce principe qu'en cas de nécessité et selon les conditions définies par la présente loi. […] La femme enceinte que son état place dans une situation de détresse peut demander à un médecin l'interruption de sa grossesse. Cette interruption ne peut être pratiquée qu'avant la fin de la dixième semaine de grossesse. »
 >

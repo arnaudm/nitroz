@@ -31,7 +31,7 @@ d) Chez les animaux qui vivent sur terre, la fécondation est : [choix ex1-d] �
 e) Reproduction : [choix ex2-e] ○ sexuée ○ asexuée
 ::::
 
-## Exercice 3 : Des tortues et du sable chaud, comme au brevet ⭐
+## Exercice 3 : Des tortues et du sable chaud, comme au brevet 🎓
 
 **Document 1.** Chez les tortues marines, la femelle pond ses œufs dans le sable d'une plage. Le **sexe** des petits dépend de la **température** du sable pendant leur développement.
 

@@ -44,7 +44,7 @@ b) Elle est perpendiculaire à $[BC]$ et passe par son milieu : [choix ex3-b] �
 
 c) $M$ est sur la médiatrice de $[EF]$ et $ME = 6$ cm. Donc $MF =$ [nombre ex3-c court] cm.
 
-## Exercice 4 : Le triangle dans le cercle ⭐
+## Exercice 4 : Le triangle dans le cercle 🎓
 
 ::::colonnes
 $O$ est le centre d'un cercle de rayon 6 cm. $A$ et $B$ sont deux points du cercle, et $\widehat{AOB} = 80°$.

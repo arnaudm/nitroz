@@ -53,7 +53,7 @@ d) 8 élèves sur 25 ont un chien. Pourcentage : [nombre ex3-d court] %
 e) Nina réussit 26 tirs sur 40. Pourcentage : [nombre ex3-e court] %
 ::::
 
-## Exercice 4 : Les soldes ⭐
+## Exercice 4 : Les soldes 🎓
 
 Un sweat coûte 45 €. Pendant les soldes, son prix baisse de 20 %.
 

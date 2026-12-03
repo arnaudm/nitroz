@@ -28,7 +28,7 @@ Corrige la phrase c) : explique comment les girafes ont pu avoir un long cou.
 
 [rédaction ex2-d 2 lignes]
 
-## Exercice 3 : La phalène du bouleau ⭐
+## Exercice 3 : La phalène du bouleau 🎓
 
 La phalène du bouleau, un papillon de nuit, existe en forme claire ou sombre (apparue par mutation). Le jour, elle se pose sur les troncs ; les oiseaux mangent celles qu'ils repèrent.
 

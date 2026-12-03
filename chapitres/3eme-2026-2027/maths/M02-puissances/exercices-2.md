@@ -32,7 +32,7 @@ $A = 3 \times 10^4$ ; $B = 5 \times 10^3$ ; $C = 2{,}1 \times 10^5$ ; $D = 9 \ti
 
 Dans l'ordre croissant : [liste ex2-b moyen]
 
-## Exercice 3 : La lumière du Soleil ⭐
+## Exercice 3 : La lumière du Soleil 🎓
 
 Calculatrice autorisée pour cet exercice. La Terre est à environ 150 millions de km du Soleil. La lumière parcourt environ 300 000 km par seconde.
 

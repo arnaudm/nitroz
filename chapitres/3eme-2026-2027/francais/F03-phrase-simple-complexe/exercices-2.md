@@ -29,7 +29,7 @@ Recopie chaque partie de la phrase. *Exemple :* « Il dormait quand je suis rent
 | b) La maison où j'ai grandi a été vendue. | [texte ex2-d] | [texte ex2-e] | [texte ex2-f] |
 | c) Si tu viens, préviens-moi. | [texte ex2-g] | [texte ex2-h] | [texte ex2-i] |
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 > Il ouvrit la porte, entra, traversa le couloir. Quand il atteignit l'escalier, une marche craqua.
 

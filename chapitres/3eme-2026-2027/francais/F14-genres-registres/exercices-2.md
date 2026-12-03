@@ -39,7 +39,7 @@ e) Exprimer ses sentiments personnels : [texte ex2-e moyen]
 f) Se moquer pour dénoncer : [texte ex2-f moyen]
 ::::
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 > HARPAGON, *seul, criant au voleur dès le jardin, et venant sans chapeau.* Au voleur ! au voleur ! à l'assassin ! au meurtrier ! Justice, juste ciel ! je suis perdu, je suis assassiné ! on m'a coupé la gorge : on m'a dérobé mon argent ! […] N'est-il point là ? N'est-il point ici ? Qui est-ce ? Arrête ! *(À lui-même, se prenant par le bras.)* Rends-moi mon argent, coquin !… Ah ! c'est moi !
 >

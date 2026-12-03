@@ -46,7 +46,7 @@ b) On dilue de l'eau de Javel (pH 12). Son pH : [choix ex3-b] ○ augmente ○ d
 
 c) Très dilué, le vinaigre peut avoir un pH de : [choix ex3-c] ○ 2 ○ 6 ○ 9
 
-## Exercice 4 : Le fer dans l'acide ⭐
+## Exercice 4 : Le fer dans l'acide 🎓
 
 > **Document 1.** Dans un bécher, on verse de l'acide chlorhydrique (pH = 1) sur 2,00 g de poudre de fer. Il se forme un gaz, qui produit une petite détonation à l'approche d'une flamme. Après 15 minutes, il reste 1,30 g de fer et le pH vaut 2. Quelques gouttes de soude ajoutées au liquide donnent un précipité vert.
 >

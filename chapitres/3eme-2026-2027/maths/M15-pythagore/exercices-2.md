@@ -38,7 +38,7 @@ b) $DEF$ : $DE = 7$ cm, $EF = 8$ cm, $DF = 11$ cm.
 $DEF$ est rectangle : [choix ex2-d] ○ oui ○ non
 ::::
 
-## Exercice 3 : L'échelle — comme au brevet ⭐
+## Exercice 3 : L'échelle — comme au brevet 🎓
 
 ::::colonnes
 Une échelle de 5 m est appuyée contre un mur vertical. Son pied est posé à 1,4 m du mur. À quelle hauteur l'échelle touche-t-elle le mur ? *La figure n'est pas à l'échelle.*

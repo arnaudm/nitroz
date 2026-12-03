@@ -27,7 +27,7 @@ d) À 14 ans, pour qu'un site utilise tes données : [choix ex2-d] ○ ton accor
 
 e) Cookies : « Tout accepter » en gros, « Refuser » caché. [choix ex2-e] ○ C'est permis ○ Ce n'est pas permis
 
-## Exercice 3 : Le compte piraté — comme au brevet ⭐
+## Exercice 3 : Le compte piraté — comme au brevet 🎓
 
 > **Document 1 — un message** *(inventé)* du compte d'un camarade : « Vote pour moi au concours ! Connecte-toi ici avec ton identifiant et ton mot de passe : `http://concours-photo-exemple.top` »
 >

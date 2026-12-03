@@ -21,7 +21,7 @@ duree: 20 min
 
 4\. Écris le nom de cette situation : [texte ex1-d long]
 
-## Exercice 2 : Développement construit — comme au brevet ⭐
+## Exercice 2 : Développement construit — comme au brevet 🎓
 
 **Sujet** : Décrivez l'évolution de la **Ve République** de 1958 à 1986.
 

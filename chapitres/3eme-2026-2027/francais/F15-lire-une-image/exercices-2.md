@@ -25,7 +25,7 @@ d) Arrière-plan : [texte ex1-d court]
 **E.** Ce qui est le plus près de nous
 ::::
 
-## Exercice 2 : Analyser une photographie — comme au brevet ⭐
+## Exercice 2 : Analyser une photographie — comme au brevet 🎓
 
 ::::colonnes
 [image lange-migrant-mother.jpg 56mm]

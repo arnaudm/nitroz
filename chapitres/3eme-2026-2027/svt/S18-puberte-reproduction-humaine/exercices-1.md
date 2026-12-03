@@ -45,7 +45,7 @@ Coche la bonne réponse. *Exemple :* placé dans l'utérus → **le DIU (stéril
 
 2\. Préservatif déchiré lors d'un rapport : [choix ex3-b] ○ attendre les règles ○ contraception d'urgence, au plus tôt
 
-## Exercice 4 : Les hormones du cycle ⭐
+## Exercice 4 : Les hormones du cycle 🎓
 
 **Document :** deux hormones des ovaires dans le sang, pendant un cycle de 28 jours *(simplifié)*.
 

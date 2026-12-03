@@ -27,7 +27,7 @@ d) néologisme : [texte ex1-d court]
 
 3\. Recopie les deux adjectifs qui décrivent les rues, dans l'ordre : [texte ex2-c long] puis [texte ex2-d long]
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 1\. La société de Néo-Lyon est : [choix ex3-a] ○ une utopie ○ une dystopie
 

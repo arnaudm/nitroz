@@ -48,7 +48,7 @@ b) Réfrigérateur 2 : [nombre ex3-b court] €
 c) Économie par an avec le 1 : [nombre ex3-c court] €
 ::::
 
-## Exercice 4 : La multiprise — comme au brevet ⭐
+## Exercice 4 : La multiprise — comme au brevet 🎓
 
 > **Document.** Sur une multiprise : « $16$ A maximum ». Au-delà, les fils chauffent : risque d'incendie.
 

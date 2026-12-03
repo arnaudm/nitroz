@@ -34,7 +34,7 @@ Sa longueur : [nombre ex2-c court] cm. Sa largeur : [nombre ex2-d court] cm.
 
 c) Une boule de rayon 5 cm est coupée par un plan qui passe par son centre. La section est un disque de rayon [nombre ex2-e court] cm.
 
-## Exercice 3 : Le pavé coupé ⭐
+## Exercice 3 : Le pavé coupé 🎓
 
 ::::colonnes
 Le pavé droit $ABCDEFGH$ est coupé par le plan qui contient les arêtes $[AE]$ et $[CG]$. La section est $AEGC$.

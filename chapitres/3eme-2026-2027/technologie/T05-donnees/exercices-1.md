@@ -47,7 +47,7 @@ c) 1010 en binaire → [nombre ex3-c court]
 d) 1111 en binaire → [nombre ex3-d court]
 ::::
 
-## Exercice 4 : Les souvenirs de la sortie ⭐
+## Exercice 4 : Les souvenirs de la sortie 🎓
 
 Une classe veut garder les fichiers d'une sortie sur une **clé USB de 32 Go**.
 

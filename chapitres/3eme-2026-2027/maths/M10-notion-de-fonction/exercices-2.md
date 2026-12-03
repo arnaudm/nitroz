@@ -40,7 +40,7 @@ On donne $g(x) = x^2 - 4$. Complète le tableau. *Exemple :* $g(4) = 4^2 - 4 = 1
 |---|---|---|---|---|---|
 | $g(x)$ | [nombre ex3-a] | [nombre ex3-b] | [nombre ex3-c] | [nombre ex3-d] | [nombre ex3-e] |
 
-## Exercice 4 : La température à Briançon ⭐
+## Exercice 4 : La température à Briançon 🎓
 
 ::::colonnes
 Le graphique donne la température $T$ (en °C) à Briançon un jour d'hiver, en fonction de l'heure. Les relevés sont faits toutes les 2 heures.

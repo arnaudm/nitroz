@@ -27,7 +27,7 @@ Transforme chaque phrase, groupe par groupe. Garde le temps du verbe.
 | 2. Le match sera arbitré par Emma. | [texte ex2-d] | [texte ex2-e] | [texte ex2-f] |
 | 3. Le roi fut trahi par ses ministres. | [texte ex2-g] | [texte ex2-h] | [texte ex2-i] |
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 > Dans la nuit de samedi, la vitrine de la boulangerie a été brisée. Une partie de la caisse a été emportée. Le lendemain matin, les gendarmes ont arrêté les voleurs. Le boulanger, lui, a été félicité par tout le quartier pour son calme. *(Texte écrit pour l'exercice.)*
 

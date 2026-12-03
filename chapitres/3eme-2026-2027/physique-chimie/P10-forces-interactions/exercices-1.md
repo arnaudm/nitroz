@@ -56,7 +56,7 @@ c) Sens : [choix ex3-c] ○ vers le haut ○ vers le bas
 d) Valeur : $F =$ [nombre ex3-d court] N
 ::::
 
-## Exercice 4 : La lampe suspendue ⭐
+## Exercice 4 : La lampe suspendue 🎓
 
 > **Document.** Une lampe de 2,5 kg est suspendue au plafond par un fil. Elle est immobile.
 

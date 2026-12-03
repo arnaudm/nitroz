@@ -31,7 +31,7 @@ b) Humain et gorille : [nombre ex2-b court]
 c) Écris le nom de l'espèce la plus proche parente de l'humain : [texte ex2-c moyen]
 ::::
 
-## Exercice 3 : Des bactéries résistantes — comme au brevet ⭐
+## Exercice 3 : Des bactéries résistantes — comme au brevet 🎓
 
 **Document 1.** Quelques bactéries portent une **mutation**, apparue au hasard avant tout traitement, qui les rend **résistantes** à un antibiotique : il ne les tue pas.
 

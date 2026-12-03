@@ -44,7 +44,7 @@ d) En classe B, il consommerait : [choix ex2-d] ○ moins ○ plus
 
 e) Un aspirateur a un indice de réparabilité de 3,1/10. Il se répare : [choix ex2-e] ○ facilement ○ difficilement
 
-## Exercice 3 : Le lave-vaisselle — comme au brevet ⭐
+## Exercice 3 : Le lave-vaisselle — comme au brevet 🎓
 
 > **Document 1 — cahier des charges.** Exigence 1 : prix de **600 €** au plus. Exigence 2 : indice de réparabilité d'au moins **7/10**. Exigence 3 : consommation la plus **faible** possible.
 

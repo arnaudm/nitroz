@@ -32,7 +32,7 @@ b) Situe **Strasbourg**.
 
 [rédaction ex2-b 1 ligne]
 
-## Exercice 3 : Compléter une carte, comme au brevet ⭐
+## Exercice 3 : Compléter une carte, comme au brevet 🎓
 
 Nomme les villes (1 à 5), les fleuves (A à D) et les montagnes (E et F), avec leurs accents.
 

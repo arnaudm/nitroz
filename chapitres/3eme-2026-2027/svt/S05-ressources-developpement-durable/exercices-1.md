@@ -36,7 +36,7 @@ c) Une énergie tirée du pétrole, du gaz ou du charbon : [texte ex2-c long]
 
 d) Répondre aux besoins d'aujourd'hui sans priver les générations futures : [texte ex2-d long]
 
-## Exercice 3 : Qui consomme l'eau ? ⭐
+## Exercice 3 : Qui consomme l'eau ? 🎓
 
 > **L'eau consommée en France métropolitaine**, c'est-à-dire prélevée et non rendue aux rivières ni aux nappes : environ **4,1 milliards de m³ par an**.
 > Agriculture **58 %** · eau potable **26 %** · refroidissement des centrales électriques **12 %** · industrie **4 %**

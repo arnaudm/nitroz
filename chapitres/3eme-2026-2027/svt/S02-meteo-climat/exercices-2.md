@@ -30,7 +30,7 @@ Augmentation : [nombre ex1-f court] ppm
 
 3\. L'augmentation devient beaucoup plus rapide à partir de : [choix ex1-g] ○ 1850 ○ 1900 ○ 1950 ○ 2000
 
-## Exercice 2 : Le réchauffement — comme au brevet ⭐
+## Exercice 2 : Le réchauffement — comme au brevet 🎓
 
 On cherche à savoir si l'augmentation du CO₂ est liée à celle des températures.
 

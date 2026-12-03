@@ -28,7 +28,7 @@ c) $AB = 4$ cm, $A'B' = 10$ cm, et $A'$ est du même côté de $O$ que $A$. Le r
 
 d) Avec un rapport $-2$, l'image d'un point $A$ est-elle du même côté de $O$ que $A$ ? [choix ex2-d] ○ oui ○ non
 
-## Exercice 3 : La rosace ⭐
+## Exercice 3 : La rosace 🎓
 
 ::::colonnes
 Le carré $BDFH$, de centre $O$, est partagé en huit triangles numérotés. En 1 et 2, écris seulement le nom de la transformation, sans son axe ni son centre.

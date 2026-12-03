@@ -31,7 +31,7 @@ c) À La Réunion, des pierres tombent de la falaise sur la route du bord de mer
 
 d) À Mayotte, une population jeune qui augmente vite : [texte ex2-d court]
 
-## Exercice 3 : Développement construit ⭐
+## Exercice 3 : Développement construit 🎓
 
 **Sujet :** *Montrez que les territoires ultramarins ont des atouts, mais aussi des difficultés que l'aménagement cherche à réduire.*
 

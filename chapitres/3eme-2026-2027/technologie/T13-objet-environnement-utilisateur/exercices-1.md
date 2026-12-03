@@ -47,7 +47,7 @@ Coche *vrai* ou *faux*. *Exemple :* « Une norme fixe des règles communes aux f
 | b) Un jouet vendu dans l'Union européenne doit porter le marquage CE. | [choix ex3-b] ○ | ○ |
 | c) Un objet IPX7 peut être plongé jusqu'à 1 m de profondeur pendant 30 min. | [choix ex3-c] ○ | ○ |
 
-## Exercice 4 : La lampe de vélo — comme au brevet ⭐
+## Exercice 4 : La lampe de vélo — comme au brevet 🎓
 
 **Document 1 — cahier des charges.** Exigence 1 : résister à la pluie, **IPX4**. Exigence 2 : bouton de **10 mm** de large **au moins** (pour les gants). Exigence 3 : la plus **légère** possible.
 

@@ -52,7 +52,7 @@ d) Dans le c), la pile a une tension de $4{,}5$ V. Tension de la lampe 2 : [nomb
 
 e) Loi d'additivité des tensions du b), avec $U$ (pile), $U_1$ (lampe), $U_2$ (moteur) : [expression ex3-e moyen]
 
-## Exercice 4 : Les feux arrière d'une voiture — comme au brevet ⭐
+## Exercice 4 : Les feux arrière d'une voiture — comme au brevet 🎓
 
 > **Document.** Dans une voiture, les lampes sont branchées **en dérivation** sur la batterie de $12$ V. À l'arrière : deux feux de position de $0{,}4$ A chacun et l'éclairage de la plaque d'immatriculation, $0{,}2$ A.
 

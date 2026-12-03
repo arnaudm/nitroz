@@ -34,7 +34,7 @@ e) Écris le nom de la sève qui transporte les sucres : [texte ex2-e long]
 
 f) Écris le nom de la réserve de sucres d'une pomme de terre : [texte ex2-f moyen]
 
-## Exercice 3 : L'élodée à la lumière, comme au brevet ⭐
+## Exercice 3 : L'élodée à la lumière, comme au brevet 🎓
 
 **Problème :** *que rejette une plante verte à la lumière ?* Une élodée, plante qui vit sous l'eau, est placée dans un flacon d'eau fermé, avec un capteur de dioxygène. Un flacon identique **sans élodée** sert de témoin. Une lampe éclaire les deux flacons de 5 à 15 min.
 

@@ -35,7 +35,7 @@ Coche **toutes** les cases justes en 2026. *Exemple :* l'Allemagne est dans les 
 | d) Norvège | [choix-multiple ex2-d] ☐ | ☐ | ☐ |
 | e) Bulgarie | [choix-multiple ex2-e] ☐ | ☐ | ☐ |
 
-## Exercice 3 : Analyser un document ⭐
+## Exercice 3 : Analyser un document 🎓
 
 > **PIB par habitant en 2025** (moyenne de l'UE = 100) *(Eurostat, 2026)* :
 > Luxembourg **239** · Pays-Bas **133** · Allemagne **115** · France **98** · Pologne **81** · Grèce **68** · Bulgarie **68**

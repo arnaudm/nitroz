@@ -25,7 +25,7 @@ duree: 20 min
 
 [rédaction ex1-d 2 lignes]
 
-## Exercice 2 : Développement construit — comme au brevet ⭐
+## Exercice 2 : Développement construit — comme au brevet 🎓
 
 **Sujet** : Montrez qu'entre 1944 et 1947, la République est **refondée** et la démocratie **élargie**.
 

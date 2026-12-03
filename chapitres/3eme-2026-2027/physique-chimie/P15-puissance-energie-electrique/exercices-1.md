@@ -40,7 +40,7 @@ Formule : [expression ex3-a moyen]. Calcule $E$ : a) bouilloire de $2$ kW pendan
 
 a) $E =$ [nombre ex3-c moyen] kWh · b) $E =$ [nombre ex3-d moyen] J · c) $E =$ [nombre ex3-e moyen] kWh
 
-## Exercice 4 : Halogène ou LED ? — comme au brevet ⭐
+## Exercice 4 : Halogène ou LED ? — comme au brevet 🎓
 
 > **Document.** Une lampe halogène de $40$ W et une lampe LED de $5$ W éclairent autant l'une que l'autre. Elles sont allumées $4$ h par jour, $365$ jours par an. Prix de l'électricité : $0{,}20$ € par kWh.
 

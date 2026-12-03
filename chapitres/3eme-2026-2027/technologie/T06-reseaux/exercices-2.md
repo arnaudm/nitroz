@@ -51,7 +51,7 @@ Range les étapes dans l'ordre. *Exemple :* (P) poster la lettre, (Q) écrire la
 
 a) Paquet pour 10.0.0.8 : [texte ex3-a court] b) Paquet pour 172.16.0.5 : [texte ex3-b court]
 
-## Exercice 4 : Télécharger une vidéo ⭐
+## Exercice 4 : Télécharger une vidéo 🎓
 
 **Document 1.** Pour afficher un site, l'ordinateur interroge d'abord un serveur DNS. Ses données passent ensuite par la box, puis par plusieurs routeurs d'Internet, jusqu'au serveur web.
 

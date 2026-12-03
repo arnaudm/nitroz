@@ -41,7 +41,7 @@ a) Eau de chaux troublée : [texte ex3-a long formule]\
 b) Bûchette incandescente rallumée : [texte ex3-b long formule]\
 c) Détonation à l'approche d'une flamme : [texte ex3-c long formule]
 
-## Exercice 4 : Le volcan de vinaigre ⭐
+## Exercice 4 : Le volcan de vinaigre 🎓
 
 > **Document.** Dans un bécher, on verse 5,0 g de bicarbonate de soude dans 50,0 g de vinaigre. Le mélange fait de nombreuses bulles. Le gaz recueilli trouble l'eau de chaux. À la fin, la balance indique 52,4 g (elle ne compte pas la masse du bécher).
 

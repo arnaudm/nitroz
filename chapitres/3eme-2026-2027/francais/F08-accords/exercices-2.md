@@ -29,7 +29,7 @@ duree: 20 min
 | d) Cette histoire, Ana me l'a *(raconter)*. | [texte ex2-g] | [choix ex2-h] ○ | ○ | ○ |
 | e) Les enfants se sont *(lever)* tôt. | [texte ex2-i] | [choix ex2-j] ○ | ○ | ○ |
 
-## Exercice 3 : Réécriture, comme au brevet ⭐
+## Exercice 3 : Réécriture, comme au brevet 🎓
 
 > Le voyageur était épuisé. Il est entré dans l'auberge et s'est assis près du feu. Il a mangé la soupe que l'aubergiste lui avait servie. *(Texte écrit pour l'exercice.)*
 

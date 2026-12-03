@@ -32,7 +32,7 @@ c) Une maison consomme beaucoup de gaz pour se chauffer : [texte ex2-c court]
 
 d) L'irrigation consomme beaucoup d'eau : [texte ex2-d court]
 
-## Exercice 3 : L'électricité en France ⭐
+## Exercice 3 : L'électricité en France 🎓
 
 ::::colonnes
 [figure mix-electrique 92mm]

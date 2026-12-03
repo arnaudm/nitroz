@@ -24,7 +24,7 @@ Pour une trottinette électrique, coche. *Exemple :* lampe de poche, « une LED 
 | b) Stocker l'énergie électrique. | [choix ex2-b] ○ | ○ | ○ |
 | c) Un patin qui frotte sur un disque, pour freiner. | [choix ex2-c] ○ | ○ | ○ |
 
-## Exercice 3 : Écouter de la musique — comme au brevet ⭐
+## Exercice 3 : Écouter de la musique — comme au brevet 🎓
 
 **Document — des objets pour écouter de la musique enregistrée**
 

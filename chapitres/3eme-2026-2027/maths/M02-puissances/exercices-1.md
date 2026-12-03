@@ -64,7 +64,7 @@ c) $3{,}2 \times 10^3 =$ [nombre ex3-c moyen]
 d) $4{,}5 \times 10^{-2} =$ [nombre ex3-d moyen]
 ::::
 
-## Exercice 4 : Les priorités avec des puissances ⭐
+## Exercice 4 : Les priorités avec des puissances 🎓
 
 Calcule en écrivant les étapes, une par ligne.
 

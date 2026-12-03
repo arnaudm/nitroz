@@ -36,7 +36,7 @@ b) Quelle phrase peut ouvrir la suite ?\
 [choix ex3-b] ○ Je sortis mon téléphone pour m'éclairer. ○ Il fait beau, et l'homme se repose au soleil.\
 ○ Soudain, au loin, l'homme aperçut des feux rouges.
 
-## Exercice 4 : Imagine la suite ⭐
+## Exercice 4 : Imagine la suite 🎓
 
 L'homme voit une lumière. Raconte la suite (4 ou 5 lignes) à la 3e personne, à l'imparfait et au passé simple, avec un bruit ou une odeur.
 

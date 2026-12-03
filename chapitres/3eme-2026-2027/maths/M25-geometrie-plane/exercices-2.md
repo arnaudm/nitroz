@@ -43,7 +43,7 @@ d) $OD =$ [nombre ex3-d court] cm
 
 e) Diagonales qui ont le même milieu : le quadrilatère est toujours [choix ex3-e] ○ un parallélogramme ○ un rectangle
 
-## Exercice 4 : La hauteur du triangle équilatéral ⭐
+## Exercice 4 : La hauteur du triangle équilatéral 🎓
 
 $ABC$ est un triangle équilatéral de côté 8 cm. $H$ est le pied de la hauteur issue de $A$.
 

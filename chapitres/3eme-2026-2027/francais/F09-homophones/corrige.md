@@ -11,6 +11,8 @@ ex1-e = On
 ex1-f = ont
 ex1-g = sont
 ex1-h = son
+ex1-i = s'est
+ex1-j = l'a
 :::
 
 a) *a* : Malo **avait** froid.
@@ -21,6 +23,8 @@ e) *On* : **il** part demain.
 f) *ont* : ils **avaient** gagné le match.
 g) *sont* : mes clés **étaient** ici.
 h) *son* : on peut dire *Yanis range **mon** sac* ; c'est un déterminant.
+i) *s'est* : à la forme *je*, on dirait *je **me** suis coupé les cheveux* ; c'est *se* + *être*.
+j) *l'a* : Lina **l'avait** rangé ; *l'* remplace *ton livre*.
 
 ## Exercice 2
 
@@ -37,6 +41,9 @@ ex2-i = peut
 ex2-j = peu
 ex2-k = Quelle
 ex2-l = qu'elle
+ex2-m = sa
+ex2-n = n'y
+ex2-o = sans
 :::
 
 a) *ses* : les quinze ans de Léo, **les siens** ; *ces quinze ans-là* n'aurait pas de sens.
@@ -51,6 +58,9 @@ i) *peut* : Lou **pouvait** venir.
 j) *peu* : on peut dire *il mange **beaucoup*** ; c'est un adverbe.
 k) *Quelle* : déterminant, au féminin comme *heure*.
 l) *qu'elle* : je sais **qu'il** ment.
+m) *sa* : elle a perdu **ma** montre a du sens ; c'est un possessif.
+n) *n'y* : sans le *ne*, on dit *il **y** croit*.
+o) *sans* : le contraire de *avec* ; il part **sans** dire au revoir.
 
 ## Exercice 3
 
@@ -76,6 +86,7 @@ ex3-i
 - Écrire *a* sans faire le test : si *avait* ne va pas, c'est *à*.
 - Mettre un *s* à *leur* devant un verbe : *je leur parle*.
 - Confondre *quelle* et *qu'elle* : remplace par *qu'il*.
+- Oublier l'apostrophe devant un verbe : *elle s'est coupé*, *il l'a rangé*.
 :::
 
 # Feuille 2
@@ -89,6 +100,12 @@ ex1-c = quel
 ex1-d = qu'elle
 ex1-e = leur
 ex1-f = leurs
+ex1-g = l'a
+ex1-h = là
+ex1-i = s'est
+ex1-j = ni
+ex1-k = s'en
+ex1-l = Ça
 :::
 
 a) *peux* : *je* + verbe *pouvoir* (je **pouvais**).
@@ -97,6 +114,12 @@ c) *quel* : déterminant, masculin comme *livre*.
 d) *qu'elle* : il dit **qu'il** est malade.
 e) *leur* : devant le verbe *ai prêté* (je **lui** ai prêté).
 f) *leurs* : devant le nom pluriel *cahiers*.
+g) *l'a* : le voisin **l'avait** adopté.
+h) *là* : un lieu, on peut dire **là-bas**.
+i) *s'est* : à la forme *je*, *je **me** suis trompé de route*.
+j) *ni* : il n'aime pas le froid **et pas** la pluie.
+k) *s'en* : à la forme *je*, *je **m'en** vais*.
+l) *Ça* : **cela** m'amuse beaucoup.
 
 ## Exercice 2
 
@@ -111,6 +134,12 @@ ex2-g = leurs
 ex2-h = leur
 ex2-i = ou {accents}
 ex2-j = où {accents}
+ex2-k = S'est
+ex2-l = C'est
+ex2-m = s'en
+ex2-n = sans
+ex2-o = la {accents}
+ex2-p = là {accents}
 :::
 
 1. *on* → *ont* : mes parents **avaient** acheté.
@@ -118,6 +147,9 @@ ex2-j = où {accents}
 3. *a* → *à* : *je vais avait la piscine* n'a pas de sens.
 4. *leurs* → *leur* : devant le verbe *ont écrit*, c'est le pronom (ses amis **lui** ont écrit).
 5. *ou* → *où* : question sur le lieu.
+6. *S'est* → *C'est* : **cela est** une belle journée ; aucun *me* n'apparaît à la forme *je*.
+7. *s'en* → *sans* : le contraire de *avec* ; il est sorti **sans** son manteau.
+8. *la* → *là* : un lieu, le livre est **là-bas**, sur la table.
 
 ## Exercice 3
 

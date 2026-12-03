@@ -38,7 +38,7 @@ Corrige ici les phrases fausses. *Exemple :* « Le noyau est en surface. » Faux
 
 [rédaction ex3-f 2 lignes]
 
-## Exercice 4 : Des séismes en lignes ⭐
+## Exercice 4 : Des séismes en lignes 🎓
 
 *Sur une carte du monde, les séismes et les volcans forment de longues lignes. Ces lignes dessinent les contours d'une quinzaine de grandes zones où il y a très peu de séismes.*
 

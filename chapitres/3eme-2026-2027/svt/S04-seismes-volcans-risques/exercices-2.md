@@ -36,7 +36,7 @@ b) Se mettre sous une table solide : [choix ex3-e] ○ avant ○ pendant ○ apr
 
 c) Sortir sans prendre l'ascenseur : [choix ex3-f] ○ avant ○ pendant ○ après
 
-## Exercice 4 : Les Antilles, une région exposée ⭐
+## Exercice 4 : Les Antilles, une région exposée 🎓
 
 > Martinique, Guadeloupe : zone de sismicité 5, la plus forte de France. La plaque Amérique y plonge sous la plaque Caraïbe. La Pelée et la Soufrière sont deux des **30 volcans actifs** des Petites Antilles. En 1976, la Soufrière a fait évacuer **plus de 40 000 personnes**. *(SDES, 2023)*
 

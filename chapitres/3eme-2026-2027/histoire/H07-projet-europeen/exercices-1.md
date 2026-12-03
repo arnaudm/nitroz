@@ -32,7 +32,7 @@ Coche la bonne case. *Exemple :* 1995, l'Autriche, la Finlande et la Suède entr
 | e) 2002 : l'euro remplace douze monnaies nationales. | [choix ex2-e] ○ | ○ |
 | f) 2004 : dix pays entrent, dont la Pologne. | [choix ex2-f] ○ | ○ |
 
-## Exercice 3 : Analyser la déclaration Schuman ⭐
+## Exercice 3 : Analyser la déclaration Schuman 🎓
 
 > « L'Europe ne se fera pas d'un coup, ni dans une construction d'ensemble: elle se fera par des réalisations concrètes créant d'abord une solidarité de fait. […] Le Gouvernement français propose de placer l'ensemble de la production franco-allemande de charbon et d'acier sous une Haute Autorité commune, dans une organisation ouverte à la participation des autres pays d'Europe. […] La solidarité de production qui sera ainsi nouée manifestera que toute guerre entre la France et l'Allemagne devient non seulement impensable, mais matériellement impossible. »
 >

@@ -46,7 +46,7 @@ Texte d'introduction (facultatif)      données valables pour toute la feuille
 
 ## Exercice 2 : …
 …
-## Exercice 3 ⭐ : …                    le dernier, au format du brevet, sans exemple
+## Exercice 3 🎓 : …                    facultatif : le dernier, au format du brevet, sans exemple
 ```
 
 - **L'en-tête** n'a que `titre`, `duree` et `calculatrice`. Une autre clé fait échouer le test (vérification 11).
@@ -283,7 +283,7 @@ D'où trois règles d'écriture :
 
 ## L'exemple
 
-Un exemple résolu ouvre chaque exercice, sauf le ⭐ (consignes de rédaction). Deux façons de l'écrire :
+Un exemple résolu ouvre chaque exercice, sauf un exercice 🎓 (consignes de rédaction). Deux façons de l'écrire :
 
 - **en prose** : `*Exemple :* $10 \div 2 = 5$`, `*Exemple :* août 1914 → **E**` ;
 - **pré-rempli** : `[exemple=E]` dans la phrase d'exemple. Il s'affiche comme un champ rempli, grisé, qu'on ne peut pas modifier, lu « Exemple : E » par un lecteur d'écran ; le PDF l'imprime rempli. Sa valeur est un texte ou un nombre, sans `]`.
@@ -427,7 +427,7 @@ a) $30 - 2 \times (4 + 6) \div 5$ :
 
 Résultat : [nombre ex2-b court]
 
-## Exercice 3 ⭐ : Développer et raisonner
+## Exercice 3 🎓 : Développer et raisonner
 
 1\. Développe et réduis $(x + 3)(x + 4)$ : [expression ex3-a moyen]
 
@@ -469,7 +469,7 @@ Coche la fonction du groupe en gras.
 | a) Elle regarde **la mer**. | [choix ex2-a] ○ | ○ |
 | b) Il parle **à sa sœur**. | [choix ex2-b] ○ | ○ |
 
-## Exercice 3 ⭐ : Préparer un récit
+## Exercice 3 🎓 : Préparer un récit
 
 Sujet : *Au grenier, tu découvres un objet ancien. Raconte cette découverte.*
 
@@ -513,7 +513,7 @@ Coche Vrai ou Faux. Corrige chaque phrase fausse sur sa ligne.
 | a) La guerre commence en 1916. | [choix ex2-a] ○ | ○ | [rédaction ex2-b 1 ligne] |
 | b) Verdun est une bataille de 1916. | [choix ex2-c] ○ | ○ | [rédaction ex2-d 1 ligne] |
 
-## Exercice 3 ⭐ : Analyser une photographie
+## Exercice 3 🎓 : Analyser une photographie
 
 [image tranchee.jpg 70mm]
 
@@ -555,7 +555,7 @@ Coche **les deux** grandeurs qui augmentent pendant l'effort.
 
 [choix-multiple ex2-a] ☐ la fréquence cardiaque ☐ la taille du cœur ☐ la consommation de dioxygène
 
-## Exercice 3 ⭐ : Calculer un débit
+## Exercice 3 🎓 : Calculer un débit
 
 Le cœur de Léa envoie $70$ mL de sang à chaque battement, $68$ fois par minute. Calcule le volume de sang envoyé en une minute, en litres.
 

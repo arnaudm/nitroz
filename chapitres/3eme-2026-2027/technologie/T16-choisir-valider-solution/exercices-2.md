@@ -29,7 +29,7 @@ a) Épaisseur choisie : [nombre ex2-a court] mm
 
 b) On simule avant d'imprimer pour : [choix ex2-b] ○ être toujours exact ○ ne pas imprimer pour rien ○ ne plus tester
 
-## Exercice 3 : La batterie du drone — comme au brevet ⭐
+## Exercice 3 : La batterie du drone — comme au brevet 🎓
 
 **Document 1 — cahier des charges d'un drone.** Exigence 1 : autonomie de vol d'au moins **20 min**. Exigence 2 : batterie de **300 g** au plus. Exigence 3 : la batterie la plus **légère** possible.
 

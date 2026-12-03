@@ -49,7 +49,7 @@ c) Rapport : [choix ex2-c] ○ cos ○ sin ○ tan
 d) $ST \approx$ [nombre ex2-d court] cm
 ::::
 
-## Exercice 3 : La rampe de skate ⭐
+## Exercice 3 : La rampe de skate 🎓
 
 ::::colonnes
 Une rampe de skate mesure 3 m de long. Son sommet est à 1,2 m du sol. Le club veut un angle avec le sol inférieur à 25°.

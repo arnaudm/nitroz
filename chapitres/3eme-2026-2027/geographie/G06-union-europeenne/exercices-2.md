@@ -39,7 +39,7 @@ d) Citoyenneté européenne : [texte ex2-d court]
 **E.** Programme pour étudier dans un autre pays de l'UE *(exemple)*
 ::::
 
-## Exercice 3 : Analyser un document ⭐
+## Exercice 3 : Analyser un document 🎓
 
 J'habite à Thionville, en Moselle, et je travaille dans une banque à Luxembourg. Chaque matin, je prends le train : une demi-heure, sans contrôle à la frontière. Les salaires sont plus élevés qu'en France, mais les trains sont bondés. Le samedi, je fais parfois mes courses en Allemagne, tout près, et je paie en euros comme chez moi. *(Texte écrit pour l'exercice. Plus de 120 000 habitants de France travaillent au Luxembourg : Statec, 2023.)*
 

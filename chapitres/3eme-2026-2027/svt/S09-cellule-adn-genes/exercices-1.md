@@ -27,7 +27,7 @@ Mots à placer : *mère, noyau, chromosomes, gène, 46, 23*. *Exemple :* les êt
 
 L'ADN se trouve dans le [texte ex2-a moyen] de la cellule. Il forme les [texte ex2-b moyen]. Une portion d'ADN qui porte l'information d'un caractère héréditaire est un [texte ex2-c moyen]. Une cellule humaine contient [nombre ex2-d court] chromosomes, rangés en [nombre ex2-e court] paires. Dans chaque paire, un chromosome vient du père et l'autre de la [texte ex2-f moyen].
 
-## Exercice 3 : Lire un caryotype ⭐
+## Exercice 3 : Lire un caryotype 🎓
 
 Au laboratoire, on a photographié les chromosomes d'une cellule d'une personne, puis on les a rangés.
 

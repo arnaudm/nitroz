@@ -23,7 +23,7 @@ a) Le connecteur : [texte ex2-a moyen] · b) L'acteur qui aménage : [texte ex2-
 
 c) La ville de l'exemple : [texte ex2-c moyen] · d) Le mot qui dit qu'on y arrive plus facilement : [texte ex2-d moyen]
 
-## Exercice 3 : Écrire un paragraphe — comme au brevet ⭐
+## Exercice 3 : Écrire un paragraphe — comme au brevet 🎓
 
 **Sujet :** *Dans un développement construit, expliquez pourquoi les métropoles françaises attirent toujours plus d'habitants et d'activités.* Pour vous aider : métropolisation, technopôle, mobilités pendulaires, ligne à grande vitesse.
 

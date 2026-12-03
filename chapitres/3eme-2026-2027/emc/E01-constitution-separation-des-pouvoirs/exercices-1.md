@@ -28,7 +28,7 @@ Numérote les étapes dans l'ordre, de 1 à 5. *Exemple, pour une élection :* l
 | L'Assemblée nationale et le Sénat débattent et votent le texte. | [nombre ex2-d] |
 | Le Conseil constitutionnel vérifie que la loi respecte la Constitution. | [nombre ex2-e] |
 
-## Exercice 3 : Un texte de 1789 ⭐
+## Exercice 3 : Un texte de 1789 🎓
 
 > « Toute société dans laquelle la garantie des droits n'est pas assurée, ni la séparation des pouvoirs déterminée, n'a point de Constitution. »
 >

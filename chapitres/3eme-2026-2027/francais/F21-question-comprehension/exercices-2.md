@@ -29,7 +29,7 @@ Question : « Quelle atmosphère règne dans le grenier ? » Coche le rôle de c
 
 Écris les trois lettres dans l'ordre où la réponse doit être rédigée, séparées par des virgules : [liste ex2-e moyen]
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 > Le train repartit sans lui. Théo resta seul sur le quai désert, sa valise à la main. La nuit tombait ; une lampe grésillait au-dessus du panneau rouillé. Il chercha son téléphone : plus de batterie. Alors il s'assit sur le banc glacé et serra les dents pour ne pas pleurer. *(Texte écrit pour l'exercice.)*
 

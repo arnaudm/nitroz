@@ -33,7 +33,7 @@ e) Le prof nous ordonna : « Rangez vos affaires ! » → Il nous ordonna [texte
 
 f) Inès me demanda : « Qu'est-ce que tu fais ici ? » → Elle me demanda [texte ex2-k long] je [texte ex2-p long].
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 > Le gardien s'approcha de Lucas. « Je fermerai la grille demain à six heures », lui dit-il. Lucas lui demanda s'il pouvait revenir le soir même. Le vieil homme secoua la tête et s'éloigna. Encore une journée perdue ! Comment allait-il retrouver son chien, maintenant ? *(Texte écrit pour l'exercice.)*
 

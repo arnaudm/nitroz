@@ -40,7 +40,7 @@ c) Les trois angles : 50°, 60° et 70°. [choix ex3-c] ○ oui ○ non
 
 d) Un côté de 6 cm et les angles à ses deux bouts : 50° et 60°. [choix ex3-d] ○ oui ○ non
 
-## Exercice 4 : La hauteur du triangle rectangle ⭐
+## Exercice 4 : La hauteur du triangle rectangle 🎓
 
 ::::colonnes
 $ABC$ est rectangle en $B$, et $(BH) \perp (AC)$.

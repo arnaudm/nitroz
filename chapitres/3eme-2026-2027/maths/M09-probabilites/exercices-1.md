@@ -50,7 +50,7 @@ b) $P(\text{une Pile et une Face}) =$ [fraction ex3-b court]
 c) $P(\text{au moins un Pile}) =$ [fraction ex3-c court]
 ::::
 
-## Exercice 4 : La roue de la kermesse ⭐
+## Exercice 4 : La roue de la kermesse 🎓
 
 ::::colonnes
 À la kermesse, Sami fait tourner une roue de 8 secteurs de même taille. Rouge (R) : il gagne un bonbon. Jaune (J) : une peluche. Blanc (B) : il ne gagne rien.

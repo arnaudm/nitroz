@@ -46,7 +46,7 @@ a) Hausse : [nombre ex3-a court] ppm · b) Multiplié par : [nombre ex3-b court]
 
 d) Lequel n'est **pas** un gaz à effet de serre ? [choix ex3-d] ○ CO₂ ○ méthane ○ vapeur d'eau ○ dioxygène
 
-## Exercice 4 : Le chauffe-eau solaire — comme au brevet ⭐
+## Exercice 4 : Le chauffe-eau solaire — comme au brevet 🎓
 
 > **Document.** Un chauffe-eau solaire a $4$ m² de capteurs **noirs** sur le toit. Par beau temps, chaque m² reçoit $800$ W de rayonnement solaire. Les capteurs transfèrent $50$ % de cette puissance à l'eau.
 

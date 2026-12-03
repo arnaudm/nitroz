@@ -32,7 +32,7 @@ duree: 15 min
 6\. Le gaz 2 entre par : [choix ex2-e] ○ racines ○ stomates ○ tige
 ::::
 
-## Exercice 3 : La feuille de géranium ⭐
+## Exercice 3 : La feuille de géranium 🎓
 
 Une feuille de géranium est verte au centre, **blanche** au bord (sans chlorophylle). Après 2 jours dans le noir (plus d'amidon), on cache une bande de la feuille avec un papier noir, on éclaire la plante une journée, puis on verse de l'**eau iodée** sur la feuille décolorée.
 

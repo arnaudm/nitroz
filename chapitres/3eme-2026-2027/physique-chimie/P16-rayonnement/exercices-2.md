@@ -40,7 +40,7 @@ b) Émet le moins : [texte ex3-b moyen]
 c) La caméra capte : [choix ex3-c] ○ la lumière ○ les infrarouges
 ::::
 
-## Exercice 4 : Le bilan de la Terre — comme au brevet ⭐
+## Exercice 4 : Le bilan de la Terre — comme au brevet 🎓
 
 > **Document.** Valeurs moyennes pour chaque m² de la Terre, simplifiées pour l'exercice. Le Soleil apporte $340$ W. Nuages, glaces et sols clairs en **réfléchissent** $100$ W vers l'espace. La Terre **émet** aussi $239$ W d'infrarouges qui partent vers l'espace.
 

@@ -32,7 +32,7 @@ Coche l'auteur de chaque œuvre. *Exemple :* *L'Ève future* → Villiers de L'I
 
 3\. Quel nom fait de l'électricité un être vivant ? Recopie-le : [texte ex2-c moyen]
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 1\. « puissant, obéissant, rapide, facile » : [choix ex3-a] ○ une anaphore ○ une énumération ○ une comparaison
 

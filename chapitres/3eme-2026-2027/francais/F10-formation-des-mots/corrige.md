@@ -40,12 +40,16 @@ ex3-a = terrible
 ex3-b = laid
 ex3-c = pierre
 ex3-d = champ
+ex3-e = géant
+ex3-f = biscuit
 :::
 
 1. *terrible* : il parle de peur, pas de terre.
 2. *laid* : il veut dire « pas beau » ; *laitier* et *allaiter* parlent de lait.
 3. *pierre* : *piéton* et *piétiner* viennent de *pied*.
 4. *champ* : *chanteur* et *enchanter* viennent de *chant*.
+5. *géant* : il parle de taille, pas de terre ; les trois autres ont la racine *géo* (terre).
+6. *biscuit* : *bis* (deux fois) + *cuit* ; les trois autres ont la racine *bio* (vie).
 
 ## Exercice 4
 
@@ -99,9 +103,15 @@ a) *lavable* (la terminaison *-er* de *laver* disparaît) · b) *maisonnette* (d
 ex3-a = Monnaie
 ex3-b = Œuvre de théâtre
 ex3-c = Partie d'un logement
+ex3-d = temps
+ex3-e = eau {article}
+ex3-f = mange | se nourrit
+ex3-g = loin | lointain | éloigné | très loin
 :::
 
 a) monnaie (on la glisse dans une machine) · b) œuvre de théâtre (une troupe, Molière) · c) partie d'un logement (une maison)
+
+d) *temps* : *chrono* (temps) + *mètre* (mesure) · e) *l'eau* : *hydr* (eau) + *avion* · f) *mange* : *-vore* (qui mange) · g) *loin* : *télé* (loin) + *scope* (observer)
 
 ## Exercice 4
 
@@ -126,4 +136,5 @@ ex4-e
 - Oublier de doubler la consonne : *maisonnette*, *gentillesse*.
 - Écrire *inpossible* ou *inrégulier* : devant *p*, *b*, *m*, on écrit *im-* ; devant *l*, *il-* ; devant *r*, *ir-*.
 - Donner le premier sens d'un mot sans relire la phrase : *demeurer* veut dire *rester* dans ce vers, pas *habiter*.
+- Deviner le sens d'un mot savant sans le découper : *herbi* + *vore* (qui mange) = qui mange de l'herbe.
 :::

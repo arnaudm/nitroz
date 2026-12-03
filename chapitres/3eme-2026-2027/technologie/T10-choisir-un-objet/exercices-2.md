@@ -30,7 +30,7 @@ d) Total de B : [nombre ex2-d moyen] €\
 e) Le moins cher : [choix ex2-e] ○ A ○ B
 ::::
 
-## Exercice 3 : Des ordinateurs pour le collège — comme au brevet ⭐
+## Exercice 3 : Des ordinateurs pour le collège — comme au brevet 🎓
 
 > **Document 1 — cahier des charges.** Exigence 1 : autonomie d'au moins **8 h**. Exigence 2 : masse de **1,6 kg** au plus. Exigence 3 : le meilleur indice de réparabilité.
 

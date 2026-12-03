@@ -43,7 +43,7 @@ Recopie chaque mot sous sa classe, un mot par case : *maison, joyeux, nous, cour
 - vanille : [texte ex2-l long]
 ::::
 
-## Exercice 3 : Trouver l'intrus ⭐
+## Exercice 3 : Trouver l'intrus 🎓
 
 Dans chaque liste, un mot n'a pas la même classe que les autres. Recopie-le, puis écris sa classe en toutes lettres.
 

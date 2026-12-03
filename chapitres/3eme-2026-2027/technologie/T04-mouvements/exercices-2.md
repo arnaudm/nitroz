@@ -34,7 +34,7 @@ a) $r =$ [nombre ex3-a court] (fraction irréductible ou nombre décimal)
 
 b) Nombre de dents de la roue menée : [nombre ex3-b court]
 
-## Exercice 4 : Le tapis de caisse ⭐
+## Exercice 4 : Le tapis de caisse 🎓
 
 ::::colonnes
 **Document 1.** Le moteur entraîne le tambour du tapis par des poulies et une courroie.

@@ -48,7 +48,7 @@ c) Une tondeuse à gazon, $90$ dB : [choix ex3-c] ○ oui ○ non
 d) Une classe calme, $40$ dB : [choix ex3-d] ○ oui ○ non
 ::::
 
-## Exercice 4 : Le départ du 100 m — comme au brevet ⭐
+## Exercice 4 : Le départ du 100 m — comme au brevet 🎓
 
 > **Document.** Au départ d'un $100$ m, un pistolet donne le signal. Sur la ligne d'arrivée, à $100$ m, le chronométreur déclenche son chronomètre quand il **entend** le coup de feu.
 

@@ -51,7 +51,7 @@ e) elle mange → [texte ex3-e moyen]
 f) nous commençons → [texte ex3-f moyen]
 ::::
 
-## Exercice 4 : Comme au brevet ⭐
+## Exercice 4 : Comme au brevet 🎓
 
 > Chaque soir, je descends à la rivière avec mon chien. Je m'installe sur un rocher et je regarde l'eau. Mon chien me rapporte des bâtons ; je suis heureux.
 

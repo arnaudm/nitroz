@@ -32,7 +32,7 @@ Complète le tableau avec un seul mot : *électrique*, *mécanique*, *thermique*
 | Radiateur électrique | [texte ex2-d] | [texte ex2-e] |
 | Dynamo de vélo (génératrice) | [texte ex2-f] | [texte ex2-g] |
 
-## Exercice 3 : La perceuse-visseuse sans fil ⭐
+## Exercice 3 : La perceuse-visseuse sans fil 🎓
 
 *Document écrit pour l'exercice.* La perceuse est alimentée par une **batterie**. Quand on appuie sur la **gâchette**, un **variateur** envoie plus ou moins d'énergie au **moteur électrique**. Le moteur fait tourner le mandrin par l'intermédiaire d'un **réducteur à engrenages**, qui diminue la vitesse et augmente la force.
 

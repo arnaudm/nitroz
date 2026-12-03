@@ -23,7 +23,7 @@ a) Écris une **autre** hypothèse.
 
 b) Pour tester « la pile du bouton est vide » : [choix ex2-b] ○ je mesure sa tension ○ je change le carillon
 
-## Exercice 3 : Le robot qui n'avance plus — comme au brevet ⭐
+## Exercice 3 : Le robot qui n'avance plus — comme au brevet 🎓
 
 > **Document 1 — un robot** *(inventé)*. Une **batterie** (7,4 V) alimente une **carte**, qui envoie 6 V à **deux moteurs**, un par roue. Seule la roue gauche tourne : le robot tourne sur place.
 

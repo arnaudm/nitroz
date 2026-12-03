@@ -25,7 +25,7 @@ duree: 20 min
 
 [rédaction ex1-d 2 lignes]
 
-## Exercice 2 : Développement construit — comme au brevet ⭐
+## Exercice 2 : Développement construit — comme au brevet 🎓
 
 **Sujet** : Montrez que la place des **femmes** change des années 1960 aux années 1980.
 

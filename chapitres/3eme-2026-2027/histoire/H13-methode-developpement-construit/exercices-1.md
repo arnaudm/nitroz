@@ -28,7 +28,7 @@ Coche la place de chaque idée. *Exemple :* les bombes atomiques sur Hiroshima, 
 | e) Le siège de Leningrad : des centaines de milliers de civils meurent de faim | [choix ex2-e] ○ | ○ | ○ |
 | f) L'armistice du 11 novembre 1918 | [choix ex2-f] ○ | ○ | ○ |
 
-## Exercice 3 : L'introduction et la conclusion ⭐
+## Exercice 3 : L'introduction et la conclusion 🎓
 
 **Sujet :** *Racontez les grandes étapes de la guerre froide, de 1947 à 1991.*
 

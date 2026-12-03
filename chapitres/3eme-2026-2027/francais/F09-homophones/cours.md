@@ -53,9 +53,31 @@ Pour *on n'*, mets *il* à la place : si tu entends « il n'a pas », il faut au
 *Leur* + verbe : jamais de *s*. *On* + *pas* : n'oublie pas le *n'*.
 :::
 
+## 3. Les homophones avec apostrophe
+
+Une apostrophe cache **deux mots** : un petit pronom (*l'*, *s'*, *n'*) collé au mot qui suit. *Il **l'a** vu* = il **le** a vu. Le plus souvent, un verbe est tout près.
+
+| Homophones | Ce que c'est | Je remplace par… | Exemple |
+|---|---|---|---|
+| **la** / **là** / **l'a** | déterminant ou pronom / lieu / *l'* + *avoir* | ***une*** ou ***le*** / ***là-bas*** / ***l'avait*** | ***La** porte. Pose-le **là**. Il **l'a** vu.* |
+| **sa** / **ça** | possessif / pronom | ***ma*** / ***cela*** | ***Sa** sœur. **Ça** brille.* |
+| **c'est** / **s'est** | *ce* + *être* / *se* + *être* | ***cela est*** / ***je me suis*** | ***C'est** l'heure. Il **s'est** levé.* |
+| **ni** / **n'y** | « et pas » / *ne* + *y* | ***et pas*** / ***y***, sans le *ne* | ***Ni** thé **ni** café. Il **n'y** va pas.* |
+| **sans** / **s'en** | contraire de *avec* / *se* + *en* | ***avec*** / ***m'en*** | *Un thé **sans** sucre. Il **s'en** va.* |
+
+::: explication
+L'apostrophe, c'est la trace d'une lettre qui est tombée : *le a* est devenu *l'a*, *se est* est devenu *s'est*. Pour voir si elle est là, remets la phrase à la forme *je* : *il s'est levé* devient *je **me** suis levé*, *il s'en va* devient *je **m'en** vais*. Si un *me* apparaît, il fallait l'apostrophe.
+
+Pour *n'y*, enlève le *ne* : *il n'y va pas* devient *il **y** va*. Pour *ni*, dis « et pas » : *ni thé ni café*, pas de thé et pas de café.
+
+[plus simple]
+Un verbe juste après ? Souvent une apostrophe : *l'a*, *s'est*, *n'y*, *s'en*.
+:::
+
 ::: retenir
 - Homophones = même son, classes différentes
 - Je **remplace** : *avait* (a), *était* (est), *avaient* (ont), *étaient* (sont)
 - *ses* = les siens ; *ces* = ces…-là ; *se* devant un verbe
 - *leur* devant un verbe ne prend jamais de *s*
+- L'apostrophe cache un pronom : *l'a* (l'avait), *s'est* (je me suis), *n'y* (y), *s'en* (je m'en)
 :::

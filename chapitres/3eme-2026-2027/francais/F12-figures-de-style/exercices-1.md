@@ -40,7 +40,7 @@ g) « Rome, l'unique objet… / Rome, à qui… » [texte ex2-g moyen]
 h) Clés, carnet, stylos, pomme, tickets… [texte ex2-h moyen]
 ::::
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 > Quand le ciel bas et lourd pèse comme un couvercle\
 > Sur l'esprit gémissant en proie aux longs ennuis,\

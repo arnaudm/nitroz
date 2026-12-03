@@ -30,7 +30,7 @@ c) Durée totale du projet : [nombre ex2-c court]
 d) Sans tâches en même temps : [nombre ex2-d court]
 ::::
 
-## Exercice 3 : La lampe de bureau écoconçue — comme au brevet ⭐
+## Exercice 3 : La lampe de bureau écoconçue — comme au brevet 🎓
 
 | Document 1 — deux lampes *(inventées)* | Lampe A | Lampe B |
 |---|---|---|

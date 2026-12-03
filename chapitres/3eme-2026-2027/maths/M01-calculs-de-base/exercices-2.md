@@ -61,7 +61,7 @@ Tes calculs :
 3. Léa avait 40 €. Il lui reste [nombre ex4-d court] €
 ::::
 
-## Exercice 5 : Comme au brevet ⭐
+## Exercice 5 : Comme au brevet 🎓
 
 ::::colonnes
 Calcule $A = \dfrac{2}{3} + \dfrac{1}{3} \times \dfrac{5}{2}$ en détaillant les étapes.

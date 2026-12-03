@@ -27,7 +27,7 @@ Justifie chaque réponse par une phrase :
 
 [rédaction ex2-d 3 lignes]
 
-## Exercice 3 : La glace qui fond ⭐
+## Exercice 3 : La glace qui fond 🎓
 
 On fait fondre 200 g de glace dans un récipient fermé.
 

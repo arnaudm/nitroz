@@ -29,7 +29,7 @@ Justifie tes deux réponses :
 
 [rédaction ex2-e 2 lignes formule]
 
-## Exercice 3 : De la place dans l'atome — comme au brevet ⭐
+## Exercice 3 : De la place dans l'atome — comme au brevet 🎓
 
 > **Document.** L'atome d'hydrogène a un diamètre d'environ $1 \times 10^{-10}$ m. Son noyau a un diamètre d'environ $1 \times 10^{-15}$ m. Presque toute la masse de l'atome est concentrée dans le noyau.
 

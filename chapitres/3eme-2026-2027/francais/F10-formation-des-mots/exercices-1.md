@@ -36,8 +36,10 @@ Dans chaque liste, un mot n'est pas de la même famille. Recopie-le. *Exemple :*
 | 2. lait – laitier – laid – allaiter | [texte ex3-b] |
 | 3. pied – piéton – pierre – piétiner | [texte ex3-c] |
 | 4. chant – chanteur – champ – enchanter | [texte ex3-d] |
+| 5. géographie – géologie – géant – géomètre | [texte ex3-e] |
+| 6. biologie – biographie – biscuit – antibiotique | [texte ex3-f] |
 
-## Exercice 4 : Comme au brevet ⭐
+## Exercice 4 : Comme au brevet 🎓
 
 > Au bout de la jetée, le vieux phare restait inébranlable. Chaque nuit, sa lumière balayait la mer déchaînée, et les marins retrouvaient le chemin du port. *(Texte écrit pour l'exercice.)*
 

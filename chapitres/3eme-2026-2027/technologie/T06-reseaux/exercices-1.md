@@ -41,7 +41,7 @@ c) Partie réseau de 192.168.1.42 : [texte ex3-c moyen]
 d) Sa partie appareil : [nombre ex3-d court]
 ::::
 
-## Exercice 4 : L'imprimante du CDI ⭐
+## Exercice 4 : L'imprimante du CDI 🎓
 
 **Document.** Le réseau du CDI (masque 255.255.255.0). La tablette C n'arrive pas à imprimer sur D.
 

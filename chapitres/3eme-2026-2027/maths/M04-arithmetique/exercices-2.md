@@ -45,7 +45,7 @@ b) $\dfrac{126}{180} =$ [fraction ex3-b court]
 
 c) On donne $525 = 3 \times 5^2 \times 7$ et $735 = 3 \times 5 \times 7^2$. $\quad \dfrac{525}{735} =$ [fraction ex3-c court]
 
-## Exercice 4 : Les sachets de la kermesse ⭐
+## Exercice 4 : Les sachets de la kermesse 🎓
 
 Samia prépare des sachets identiques avec 270 bonbons et 126 sucettes. Elle utilise tout, sans reste.
 

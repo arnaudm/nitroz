@@ -62,7 +62,7 @@ d) $ABC$ est rectangle en $A$, $AB = 6$ cm et $AC = 8$ cm. Longueur $BC$ : [nomb
 
 e) On lance un dé à 6 faces. Probabilité d'obtenir un nombre pair : [fraction ex3-e court]
 
-## Exercice 4 : Comme au brevet ⭐
+## Exercice 4 : Comme au brevet 🎓
 
 Écris seulement le résultat, comme au brevet.
 
@@ -82,7 +82,7 @@ e) On lance un dé à 6 faces. Probabilité d'obtenir un nombre pair : [fraction
 6\. Pour un pentagone régulier (5 côtés), le lutin tourne de [nombre ex4-f court] degrés.
 ::::
 
-## Exercice 5 : Énoncer une définition ⭐
+## Exercice 5 : Énoncer une définition 🎓
 
 Énonce la définition d'un nombre premier. Écris une phrase complète.
 

@@ -37,7 +37,7 @@ c) Le bon code : [nombre ex2-c moyen]
 
 d) Le cadenas répond pour : [choix ex2-d] ○ dire au téléphone si l'ordre a marché ○ recharger sa batterie ○ ouvrir le téléphone
 
-## Exercice 3 : Le compteur de visiteurs — comme au brevet ⭐
+## Exercice 3 : Le compteur de visiteurs — comme au brevet 🎓
 
 **Document 1** *(document écrit pour l'exercice)*. À l'entrée d'une exposition, la carte A détecte chaque visiteur et envoie le texte « ENTRÉE » par radio, sur le **groupe 3**. À l'accueil, la carte B compte les visiteurs et allume le voyant rouge quand il y en a **plus de 50** : la salle est pleine.
 

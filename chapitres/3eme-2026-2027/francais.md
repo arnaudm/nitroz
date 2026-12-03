@@ -14,8 +14,8 @@ Rappel de l'épreuve : questions de grammaire et de compréhension sur un texte 
 | F06 | Modes : subjonctif, conditionnel, impératif | ☑ |
 | F07 | Voix active et voix passive | ☑ |
 | F08 | Accords : sujet-verbe, adjectif, participe passé (avec être, avoir) | ☑ |
-| F09 | Homophones grammaticaux (a/à, et/est, ces/ses, leur/leurs...) | ☑ |
-| F10 | Formation des mots : préfixes, suffixes, familles, sens d'un mot | ☑ |
+| F09 | Homophones grammaticaux (a/à, et/est, ces/ses, leur/leurs, c'est/s'est, la/là/l'a...) | ☑ |
+| F10 | Formation des mots : préfixes, suffixes, racines grecques et latines, familles, sens d'un mot | ☑ |
 | F11 | Discours direct, indirect, indirect libre | ☑ |
 
 ## Lecture et analyse de texte

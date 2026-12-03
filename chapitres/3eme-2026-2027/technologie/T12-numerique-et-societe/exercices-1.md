@@ -34,7 +34,7 @@ b) Le nombre de caractères conseillé, au minimum : [nombre ex3-b court]
 
 c) Un site propose la double authentification : [choix ex3-c] ○ je l'active ○ je refuse, mon mot de passe suffit
 
-## Exercice 4 : Le SMS du colis — comme au brevet ⭐
+## Exercice 4 : Le SMS du colis — comme au brevet 🎓
 
 > **Document 1 — un SMS reçu** *(inventé)*. « LIVRAISON : votre colis n'a pas pu être livré. Payez 1,99 € avant minuit, sinon il sera renvoyé : `http://transporteur-exemple.colis-paiement.top/regler` »
 >

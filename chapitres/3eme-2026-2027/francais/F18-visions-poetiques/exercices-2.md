@@ -39,7 +39,7 @@ d) huées : [texte ex1-d court]
 
 3\. Recopie le mot qui introduit la comparaison du vers « Le Poète est… » : [texte ex2-c moyen]
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 1\. Les rimes du premier quatrain (*planches, honteux, blanches, d'eux*) : [choix ex3-a] ○ plates ○ croisées ○ embrassées
 

@@ -56,7 +56,7 @@ Le script `stylo en position d'écriture`, `répéter ? fois` : `avancer de 60 p
 | hexagone régulier (6 côtés) | [nombre ex3-c] | [nombre ex3-d] |
 | octogone régulier (8 côtés) | [nombre ex3-e] | [nombre ex3-f] |
 
-## Exercice 4 : Le programme de Nadia ⭐
+## Exercice 4 : Le programme de Nadia 🎓
 
 ::::colonnes
 ```

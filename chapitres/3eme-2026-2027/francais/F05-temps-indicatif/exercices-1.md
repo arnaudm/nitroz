@@ -65,7 +65,7 @@ g) J'**aurai fini** avant ton retour. [texte ex2-g moyen]
 h) Dès qu'elle **eut dîné**, elle partit. [texte ex2-h moyen]
 ::::
 
-## Exercice 3 : Le décor et l'action ⭐
+## Exercice 3 : Le décor et l'action 🎓
 
 > Chaque matin, Inès prenait le bus de 7 h 30. Ce jour-là, le ciel était gris et il faisait froid. Soudain, le bus freina : un renard traversa la route. *(Texte écrit pour l'exercice.)*
 

@@ -26,7 +26,7 @@ Trouve le mot qui correspond à chaque définition. *Exemple :* Quartier fermé 
 4. Camp où les nazis assassinent les déportés dès leur arrivée, comme Treblinka : [texte ex2-d long]
 5. Crime jugé pour la première fois à Nuremberg en 1945-1946 : [texte ex2-e long]
 
-## Exercice 3 : Expliquer ⭐
+## Exercice 3 : Expliquer 🎓
 
 Pourquoi dit-on que la Seconde Guerre mondiale touche surtout les **civils** ? Donne deux exemples précis.
 

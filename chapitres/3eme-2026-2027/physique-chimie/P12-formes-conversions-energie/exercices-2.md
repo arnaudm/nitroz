@@ -43,7 +43,7 @@ a) $E_c =$ [nombre ex3-d moyen] J · b) $E_c =$ [nombre ex3-e moyen] J
 
 c) La vitesse a doublé : $E_c$ a été multipliée par [nombre ex3-f court]
 
-## Exercice 4 : Freiner — comme au brevet ⭐
+## Exercice 4 : Freiner — comme au brevet 🎓
 
 > **Document.** Pour s'arrêter, une voiture doit perdre toute son énergie cinétique : les freins la convertissent en chaleur. Plus cette énergie est grande, plus la distance de freinage est longue.
 

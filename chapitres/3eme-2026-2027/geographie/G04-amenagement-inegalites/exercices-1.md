@@ -34,7 +34,7 @@ d) Il faut 1 h de route pour se faire aider dans ses démarches : [texte ex2-d c
 
 e) Une grande ville est à 5 h de train de Paris : [texte ex2-e court]
 
-## Exercice 3 : Analyser un aménagement ⭐
+## Exercice 3 : Analyser un aménagement 🎓
 
 > Dans notre bourg de 1 800 habitants, la poste et la trésorerie ont fermé. Depuis l'an dernier, une maison France Services est installée dans l'ancienne gare. Deux conseillères aident les habitants à faire leurs démarches : impôts, retraite, allocations, permis de conduire. La commune a prêté le bâtiment et l'État paie une partie des salaires. Avant, il fallait faire 35 km pour trouver ces services.
 >

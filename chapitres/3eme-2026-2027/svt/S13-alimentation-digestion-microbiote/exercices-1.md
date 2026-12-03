@@ -41,7 +41,7 @@ f) un bol de riz : [choix ex1-f] ○ aliment ○ nutriment
 8\. [texte ex2-g moyen]
 ::::
 
-## Exercice 3 : La salive digère-t-elle l'amidon ? ⭐
+## Exercice 3 : La salive digère-t-elle l'amidon ? 🎓
 
 **Document :** trois tubes contiennent de l'empois d'amidon (de l'amidon dans de l'eau). Après 20 min, on ajoute de l'eau iodée, qui devient **bleu-noir s'il y a de l'amidon**. *(Résultats écrits pour l'exercice.)*
 

@@ -38,7 +38,7 @@ Coche l'image. *Exemple :* « Ses yeux brillent comme deux étoiles. » → **co
 
 3\. Le poème complet a 2 quatrains et 2 tercets. Écris le nom de cette forme : [texte ex2-c moyen]
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 1\. « Mon auberge était à la Grande-Ourse » : [choix ex3-a] ○ comparaison ○ métaphore ○ personnification
 

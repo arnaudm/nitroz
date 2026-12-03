@@ -44,7 +44,7 @@ c) $98 =$ [expression ex3-c moyen]
 d) $77 =$ [expression ex3-d moyen]
 ::::
 
-## Exercice 4 : Une fraction irréductible ⭐
+## Exercice 4 : Une fraction irréductible 🎓
 
 1\. Décompose 140 et 168 en produits de facteurs premiers, avec des puissances.
 

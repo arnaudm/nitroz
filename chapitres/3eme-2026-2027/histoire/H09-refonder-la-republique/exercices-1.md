@@ -31,7 +31,7 @@ Coche la bonne case. *Exemple :* le droit à une retraite → démocratie social
 | e) Les familles reçoivent des allocations familiales. | [choix ex2-e] ○ | ○ |
 | f) 33 femmes sont élues députées. | [choix ex2-f] ○ | ○ |
 
-## Exercice 3 : Analyser le programme du CNR ⭐
+## Exercice 3 : Analyser le programme du CNR 🎓
 
 > « 4° Afin d'assurer :
 >

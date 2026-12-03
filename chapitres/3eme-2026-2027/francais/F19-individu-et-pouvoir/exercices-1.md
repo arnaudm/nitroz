@@ -44,7 +44,7 @@ Coche la guerre dont parle chaque œuvre. *Exemple :* *Le Feu*, Barbusse → 191
 
 3\. Recopie le nom que le poète écrit partout (le dernier mot du poème) : [texte ex2-c moyen]
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 1\. Le mot « Sur » répété en début de vers : [choix ex3-a] ○ une comparaison ○ une anaphore ○ une ironie
 

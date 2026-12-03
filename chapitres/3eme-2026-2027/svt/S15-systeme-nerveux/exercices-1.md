@@ -31,7 +31,7 @@ duree: 15 min
 
 e) À la synapse, le message passe grâce à : [choix ex2-d] ○ un contact direct ○ un neurotransmetteur
 
-## Exercice 3 : La règle et le sommeil ⭐
+## Exercice 3 : La règle et le sommeil 🎓
 
 **Problème :** *une nuit courte change-t-elle le temps de réaction ?* Vingt adultes volontaires font le test de la règle (rattraper une règle lâchée sans prévenir) après une nuit de 8 h, puis de 4 h. *(Résultats écrits pour l'exercice.)*
 

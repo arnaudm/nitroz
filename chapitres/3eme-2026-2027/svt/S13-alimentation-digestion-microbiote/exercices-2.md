@@ -31,7 +31,7 @@ c) L'organe où se fait l'absorption : [texte ex2-c long]
 d) Un repli de sa paroi : [texte ex2-d moyen]
 ::::
 
-## Exercice 3 : À quoi sert le microbiote ? ⭐
+## Exercice 3 : À quoi sert le microbiote ? 🎓
 
 **Document :** des souris avec ou sans microbiote reçoivent la même nourriture. *(Données écrites pour l'exercice, inspirées d'études réelles.)*
 

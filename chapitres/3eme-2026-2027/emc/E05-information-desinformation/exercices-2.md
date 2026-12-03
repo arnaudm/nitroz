@@ -21,7 +21,7 @@ Coche la bonne réponse. *Exemple :* Une photo publiée sur un réseau social �
 2. La loi du 22 décembre 2018 vise les infox pendant : [choix ex2-b] ○ les vacances ○ les élections ○ les matchs
 3. Irène Frachon a révélé les dangers : [choix ex2-c] ○ d'un pesticide ○ d'un médicament ○ d'un réseau social
 
-## Exercice 3 : Situation pratique — comme au brevet ⭐
+## Exercice 3 : Situation pratique — comme au brevet 🎓
 
 ::::colonnes
 > **Document 1 :** « Un lanceur d'alerte est une personne physique qui signale ou divulgue, sans contrepartie financière directe et de bonne foi, des informations portant sur un crime, un délit, une menace ou un préjudice pour l'intérêt général […]. » — Loi du 9 décembre 2016, art. 6 (version de 2022)

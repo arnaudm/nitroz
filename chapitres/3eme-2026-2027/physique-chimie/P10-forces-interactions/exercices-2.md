@@ -47,7 +47,7 @@ Un carton est tiré par une corde. Complète. *Exemple :* 4 carreaux, à 20 N le
 | d) Valeur (N) | [nombre ex3-g] | [nombre ex3-h] |
 ::::
 
-## Exercice 4 : L'haltérophile — comme au brevet ⭐
+## Exercice 4 : L'haltérophile — comme au brevet 🎓
 
 > **Document.** Une haltérophile tient une barre de 120 kg, immobile, au-dessus de sa tête.
 

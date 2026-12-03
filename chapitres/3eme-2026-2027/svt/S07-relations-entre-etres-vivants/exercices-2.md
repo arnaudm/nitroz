@@ -31,7 +31,7 @@ b) La chaîne la plus longue, du producteur au dernier consommateur, séparés p
 
 c) Si les lapins disparaissent, les mulots risquent : [choix ex2-f] ○ d'augmenter, car le renard n'a plus faim ○ de diminuer, car le renard en mangera plus ○ de rester aussi nombreux
 
-## Exercice 3 : Le pin et son champignon — comme au brevet ⭐
+## Exercice 3 : Le pin et son champignon — comme au brevet 🎓
 
 Des filaments de champignon entourent les racines du pin. **Cette association est-elle utile ?**
 

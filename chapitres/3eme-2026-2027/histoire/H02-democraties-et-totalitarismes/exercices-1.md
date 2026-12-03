@@ -33,7 +33,7 @@ Coche la bonne case. *Exemple :* les procès de Moscou (1936-1938) → **URSS de
 | f) La collectivisation des terres | [choix ex2-f] ○ | ○ | ○ |
 | g) La propagande et l'embrigadement de la jeunesse | [choix ex2-g] ○ | ○ | ○ |
 
-## Exercice 3 : Le Front populaire ⭐
+## Exercice 3 : Le Front populaire 🎓
 
 Cite trois mesures obtenues par les ouvriers grâce au Front populaire en 1936.
 

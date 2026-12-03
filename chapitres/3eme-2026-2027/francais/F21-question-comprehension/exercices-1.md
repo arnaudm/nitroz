@@ -33,7 +33,7 @@ a) Malik est timide. [choix ex3-a] ○ « Le car s'arrêta » ○ « riaient tr�
 
 b) La cour est animée. [choix ex3-b] ○ « descendit le dernier » ○ « riaient très fort » ○ « ses joues devenir brûlantes »
 
-## Exercice 4 : Maupassant, « La Parure » ⭐
+## Exercice 4 : Maupassant, « La Parure » 🎓
 
 > C'était une de ces jolies et charmantes filles, nées, comme par une erreur du destin, dans une famille d'employés. […] Elle souffrait sans cesse, se sentant née pour toutes les délicatesses et tous les luxes.
 >

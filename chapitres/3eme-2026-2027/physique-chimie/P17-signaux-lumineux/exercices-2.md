@@ -40,7 +40,7 @@ a) Sa lumière met [nombre ex3-a court] ans à nous parvenir.
 
 b) Sa distance en km ($1$ al $= 9{,}46 \times 10^{12}$ km), avec deux chiffres après la virgule : [expression ex3-b moyen] km
 
-## Exercice 4 : Mesurer la distance de la Lune — comme au brevet ⭐
+## Exercice 4 : Mesurer la distance de la Lune — comme au brevet 🎓
 
 > **Document.** Depuis 1969, des réflecteurs déposés sur la Lune renvoient la lumière vers la Terre. Un observatoire envoie vers eux une impulsion **laser** : elle revient $2{,}56$ s plus tard.
 

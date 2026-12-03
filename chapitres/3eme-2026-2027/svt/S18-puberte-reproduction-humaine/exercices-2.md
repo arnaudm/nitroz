@@ -24,7 +24,7 @@ Coche la bonne case. *Exemple :* « Le VIH est un virus. » → **vrai**
 | c) Un vaccin protège contre certains papillomavirus. | [choix ex2-c] ○ | ○ |
 | d) La contraception d'urgence est une méthode à utiliser à chaque rapport. | [choix ex2-d] ○ | ○ |
 
-## Exercice 3 : Se protéger des IST ⭐
+## Exercice 3 : Se protéger des IST 🎓
 
 **Situation :** une personne qui a un implant contraceptif a un ou une nouvelle partenaire.
 

@@ -47,7 +47,7 @@ $a =$ [nombre ex3-b court]
 $b =$ [nombre ex3-c court]
 ::::
 
-## Exercice 4 : Louer un vélo ⭐
+## Exercice 4 : Louer un vélo 🎓
 
 ::::colonnes
 **A** : 4 € par heure. **B** : 6 € au départ, puis 2 € par heure. Le graphique donne le prix selon la durée.

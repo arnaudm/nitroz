@@ -37,7 +37,7 @@ e) Pétrole et gaz importés : [texte ex2-e court]
 f) 102 millions de touristes : [texte ex2-f court]
 ::::
 
-## Exercice 3 : Analyser un document ⭐
+## Exercice 3 : Analyser un document 🎓
 
 > **Les trois premiers partenaires de l'UE en 2025** (part du commerce hors UE)
 >

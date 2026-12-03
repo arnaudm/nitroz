@@ -30,7 +30,7 @@ c) Un cycliste parcourt 27 km à 18 km/h. Durée du trajet : $t =$ [nombre ex2-c
 
 d) Écris cette durée en heures et minutes : [nombre ex2-d court] h [nombre ex2-e court] min
 
-## Exercice 3 : La descente à ski — comme au brevet ⭐
+## Exercice 3 : La descente à ski — comme au brevet 🎓
 
 > **Document.** Une skieuse descend une piste en ligne droite. On relève la distance qu'elle a parcourue toutes les 2 secondes.
 >

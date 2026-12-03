@@ -11,7 +11,7 @@ Complète avec : *Conseil européen*, *Conseil de l'Union européenne*, *Conseil
 2. Réunit **46 États** et défend les droits de l'homme : le [texte ex1-b long]
 3. Réunit les **ministres** des 27 pays et vote les lois avec le Parlement : le [texte ex1-c long]
 
-## Exercice 2 : Situation pratique — comme au brevet ⭐
+## Exercice 2 : Situation pratique — comme au brevet 🎓
 
 > **Document 1 :** Grâce à l'**initiative citoyenne européenne**, les citoyens de l'UE peuvent demander à la Commission européenne de proposer une loi. Il faut réunir au moins **un million de signatures**, venues d'au moins sept pays de l'UE. La Commission doit alors répondre.
 >

@@ -41,7 +41,7 @@ Explique pourquoi la masse se conserve pendant cette transformation.
 
 [rédaction ex2-g 2 lignes formule]
 
-## Exercice 3 : La bougie sous un verre — comme au brevet ⭐
+## Exercice 3 : La bougie sous un verre — comme au brevet 🎓
 
 > **Document.** On allume une bougie et on la recouvre d'un grand verre retourné. Au bout de quelques secondes, la flamme s'éteint. **Test 1** : de la buée apparaît sur le verre ; elle rend bleu le sulfate de cuivre anhydre. **Test 2** : on verse de l'eau de chaux dans le verre et on agite ; elle se trouble. Pendant l'expérience, 40 mg de paraffine (la cire de la bougie) ont réagi avec 138 mg de dioxygène. Il s'est formé 125 mg de dioxyde de carbone.
 

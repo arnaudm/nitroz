@@ -31,7 +31,7 @@ b) Les deux à sang **riche** en O₂, séparés par « ; » : [liste ex2-f moye
 c) Les deux **veines**, séparées par « ; » : [liste ex2-g moyen]
 ::::
 
-## Exercice 3 : Sportif ou pas ? ⭐
+## Exercice 3 : Sportif ou pas ? 🎓
 
 **Document :** deux élèves de 3ème : 5 min de repos, 10 min de course à la même vitesse, puis repos. A fait du sport trois fois par semaine, B pas régulièrement. *(Données écrites pour l'exercice.)*
 

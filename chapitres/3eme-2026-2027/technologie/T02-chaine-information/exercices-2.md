@@ -16,7 +16,7 @@ Un mot par case. Fonctions : *alimenter, distribuer, convertir, transmettre, acq
 | Batterie | [texte ex1-e] | [texte ex1-f] |
 | Transistor | [texte ex1-g] | [texte ex1-h] |
 
-## Exercice 2 : La poubelle automatique — comme au brevet ⭐
+## Exercice 2 : La poubelle automatique — comme au brevet 🎓
 
 > **Document 1 — la poubelle automatique** *(document écrit pour l'exercice)*\
 > Quand une main passe à moins de 15 cm du **capteur de distance**, la **carte micro:bit** commande un **servomoteur** qui ouvre le couvercle pendant 5 secondes. Une **LED verte** s'allume tant que le couvercle est ouvert. Un second capteur mesure le **niveau de déchets** : au-delà de 80 %, l'**écran** affiche « PLEINE » et un **module Wi-Fi** envoie une notification au téléphone. L'ensemble est alimenté par **4 piles**.

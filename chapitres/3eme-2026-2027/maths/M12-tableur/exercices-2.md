@@ -54,7 +54,7 @@ En B2, on a saisi `=A2^2-3` ; en C2, `=5*A2+1`. Puis on a étiré B2 et C2 vers 
 | **3** | $3$ | [nombre ex3-c] | [nombre ex3-d] |
 ::::
 
-## Exercice 4 : Un programme de calcul ⭐
+## Exercice 4 : Un programme de calcul 🎓
 
 **Programme :** choisir un nombre, ajouter 3, multiplier par 2, soustraire 6. Léna l'écrit en B2 et l'étire à droite.
 

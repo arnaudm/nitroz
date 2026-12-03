@@ -47,7 +47,7 @@ b) $x(x - 8) = 0$ : $\quad x =$ [nombre ex3-c court] ou $x =$ [nombre ex3-d cour
 
 c) $(2x - 6)(x + 1) = 0$ : $\quad x =$ [nombre ex3-e court] ou $x =$ [nombre ex3-f court]
 
-## Exercice 4 : Les cahiers d'Ilyes ⭐
+## Exercice 4 : Les cahiers d'Ilyes 🎓
 
 Ilyes achète 4 cahiers identiques et une trousse à 7 €. Il paie 17 € en tout.
 

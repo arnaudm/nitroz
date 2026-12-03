@@ -36,7 +36,7 @@ a) « Il est rentré tard et il a retrouvé son frère. », avec « elles » :\
 b) « Je leur parle doucement. », avec « ils » et à l'imparfait :\
 [choix ex2-b] ○ Ils leurs parlaient doucement. ○ Ils leur parlaient doucement. ○ Ils leur parlait doucement.
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 > Je saisis mon sac et je sors sans bruit. Dehors, le vent se lève. Je marche longtemps, puis je m'arrête devant la gare.
 

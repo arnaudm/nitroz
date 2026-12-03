@@ -50,7 +50,7 @@ c) Une lave visqueuse : [choix ex3-c] ○ effusif ○ explosif
 d) Des coulées de lave : [choix ex3-d] ○ effusif ○ explosif
 ::::
 
-## Exercice 4 : Surveiller un volcan ⭐
+## Exercice 4 : Surveiller un volcan 🎓
 
 > Le Piton de la Fournaise (La Réunion) produit des laves fluides, en coulées. De 1979 à 2021 : **83 éruptions**. **103 capteurs** sur 70 sites le surveillent. La plupart des éruptions restent dans une zone presque sans habitations. *(SDES, 2023 ; OVPF)*
 

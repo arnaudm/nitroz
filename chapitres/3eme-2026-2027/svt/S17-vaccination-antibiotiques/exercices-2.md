@@ -33,7 +33,7 @@ a) Calcule le pourcentage d'élèves vaccinés : [nombre ex3-a court] %
 
 b) Pour bloquer la rougeole, il faut plus de 95 % de vaccinés. Est-ce atteint ? [choix ex3-b] ○ oui ○ non
 
-## Exercice 4 : Choisir un antibiotique ⭐
+## Exercice 4 : Choisir un antibiotique 🎓
 
 **Document :** la bactérie d'une infection est étalée sur une boîte de culture, avec quatre pastilles d'antibiotiques (A à D). Autour d'une pastille, une zone claire montre que la bactérie n'a pas pu s'y multiplier : plus elle est large, plus l'antibiotique est efficace. *(Schéma simplifié pour l'exercice.)*
 

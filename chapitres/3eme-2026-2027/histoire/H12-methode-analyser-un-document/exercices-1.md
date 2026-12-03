@@ -28,7 +28,7 @@ d) Les destinataires : [choix ex2-d] ○ les Allemands ○ les Français ○ les
 
 e) Le contexte : [choix ex2-e] ○ la France a gagné la guerre ○ la France est vaincue et occupée ○ la France est libérée
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 > « J'ai vingt-quatre ans et je travaille à l'usine d'obus depuis que mon mari est parti au front. Douze heures par jour, debout, dans le bruit. On gagne moins que les hommes, mais sans nous, il n'y aurait plus d'obus pour les soldats. »
 >

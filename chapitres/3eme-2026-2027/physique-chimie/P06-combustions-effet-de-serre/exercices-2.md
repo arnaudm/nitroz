@@ -36,7 +36,7 @@ a) 12 g de carbone et 32 g de dioxygène donnent [nombre ex3-a court] g de dioxy
 
 b) Dans un garage fermé, le barbecue forme un gaz toxique : [choix ex3-b] ○ dioxyde de carbone ○ monoxyde de carbone
 
-## Exercice 4 : Un clou qui grossit — comme au brevet ⭐
+## Exercice 4 : Un clou qui grossit — comme au brevet 🎓
 
 > **Document.** Un clou en fer neuf pèse 4,20 g. On le laisse un mois à moitié plongé dans de l'eau salée, dans un bécher ouvert. Il se couvre de rouille. Sec, avec toute sa rouille, il pèse 4,35 g.
 

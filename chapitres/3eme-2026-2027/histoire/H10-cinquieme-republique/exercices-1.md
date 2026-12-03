@@ -32,7 +32,7 @@ Coche la bonne case, d'après la Constitution de 1958. *Exemple :* négocier les
 | e) Renverser le Gouvernement par une motion de censure | [choix ex2-e] ○ | ○ | ○ |
 | f) Soumettre un projet de loi au référendum | [choix ex2-f] ○ | ○ | ○ |
 
-## Exercice 3 : Comparer deux versions d'un article ⭐
+## Exercice 3 : Comparer deux versions d'un article 🎓
 
 > **Constitution du 4 octobre 1958, article 6 (version initiale) :** « Le Président de la République est élu pour sept ans par un collège électoral comprenant les membres du Parlement, des conseils généraux et des assemblées des territoires d'Outre-Mer, ainsi que les représentants élus des conseils municipaux. »
 

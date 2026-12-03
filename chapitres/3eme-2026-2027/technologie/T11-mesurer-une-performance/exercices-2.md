@@ -26,7 +26,7 @@ b) Réécris l'étape 3 pour qu'elle soit **précise**.
 
 [rédaction ex2-b 1 ligne]
 
-## Exercice 3 : Le capteur de la serre — comme au brevet ⭐
+## Exercice 3 : Le capteur de la serre — comme au brevet 🎓
 
 **Document 1.** Le capteur de température d'une serre doit être **précis à 0,5 °C près**. Matériel : le capteur, un **thermomètre de référence** très précis, un récipient d'eau, des glaçons, une bouilloire.
 

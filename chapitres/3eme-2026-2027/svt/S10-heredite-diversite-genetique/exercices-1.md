@@ -36,7 +36,7 @@ a) Les allèles d'Inès sont : [choix ex3-a] ○ identiques ○ différents
 b) Chacun de ses ovules contient : [choix ex3-b] ○ les deux allèles ○ un seul allèle, A ou O
 ::::
 
-## Exercice 4 : La méiose ⭐
+## Exercice 4 : La méiose 🎓
 
 ::::colonnes
 [figure meiose-2paires 60mm]

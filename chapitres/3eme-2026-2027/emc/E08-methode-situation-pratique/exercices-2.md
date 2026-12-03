@@ -28,7 +28,7 @@ d) Un principe qui sépare l'État et les religions et garantit la liberté de c
 
 e) À qui ce texte s'adresse-t-il ? [choix ex2-e] ○ au ministre ○ aux élèves du collège ○ aux parents
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 > **Document 1 :** « La loi favorise l'égal accès des femmes et des hommes aux mandats électoraux et fonctions électives, ainsi qu'aux responsabilités professionnelles et sociales. » *Constitution du 4 octobre 1958, article 1.*
 >

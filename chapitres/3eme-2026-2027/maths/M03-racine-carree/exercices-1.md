@@ -68,7 +68,7 @@ c) [nombre ex3-e court] $< \sqrt{90} <$ [nombre ex3-f court]
 d) [nombre ex3-g court] $< \sqrt{130} <$ [nombre ex3-h court]
 ::::
 
-## Exercice 4 : Le carré mystère ⭐
+## Exercice 4 : Le carré mystère 🎓
 
 Un carré a une aire de $64\ \text{m}^2$.
 

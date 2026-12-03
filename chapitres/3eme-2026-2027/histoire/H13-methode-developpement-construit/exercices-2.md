@@ -33,7 +33,7 @@ Coche. *Exemple :* un paragraphe sans connecteur → il lui manque un mot de lia
 
 3\. Les deux défauts de C : [choix-multiple ex2-c] ☐ il n'explique rien ☐ il n'a pas de date ☐ une phrase sort du sujet ☐ il est long
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 **Sujet :** *Dans un développement construit, expliquez comment la France est vaincue et occupée, et comment des Français résistent, de 1940 à 1944.* Pour vous aider, vous pouvez utiliser certains des mots suivants : armistice, régime de Vichy, collaboration, Résistance, France libre.
 

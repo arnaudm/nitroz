@@ -42,7 +42,7 @@ c) Le même cartable, sur la Lune : $P =$ [nombre ex3-c court] N
 
 d) Une pomme de 150 g, sur Terre : $P =$ [nombre ex3-d moyen] N
 
-## Exercice 4 : Un astronaute sur la Lune ⭐
+## Exercice 4 : Un astronaute sur la Lune 🎓
 
 > **Document.** Sur la Lune, un astronaute porte une combinaison spatiale et un sac qui lui fournit de l'air. Avec tout cet équipement, sa masse totale est de 150 kg. Sur Terre, il a du mal à se déplacer ainsi équipé. Sur la Lune, il avance en faisant des bonds.
 

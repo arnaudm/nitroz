@@ -54,7 +54,7 @@ e) (avoir, *tu*) [texte ex3-e moyen] confiance.
 f) (prendre, *nous*) [texte ex3-f moyen] le bus.
 ::::
 
-## Exercice 4 : Comme au brevet ⭐
+## Exercice 4 : Comme au brevet 🎓
 
 > « Viens vite, Malo ! Il faut que tu voies ça. » Malo hésita : il aurait préféré rester au chaud. Pourtant, il rejoignit sa sœur.
 >

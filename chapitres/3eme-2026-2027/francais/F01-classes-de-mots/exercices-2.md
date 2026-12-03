@@ -29,7 +29,7 @@ g) Il parle **fort**. [texte ex1-g long]
 h) C'est un homme **fort**. [texte ex1-h long]
 ::::
 
-## Exercice 2 : Comme au brevet ⭐
+## Exercice 2 : Comme au brevet 🎓
 
 Lis le texte, puis réponds aux questions.
 

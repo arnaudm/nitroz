@@ -5,7 +5,7 @@ duree: 15 min
 
 ## Exercice 1 : Avec avoir et être
 
-Complète avec : *a* ou *à* ; *et* ou *est* ; *on* ou *ont* ; *son* ou *sont*. Fais le test du remplacement.
+Complète avec : *a* ou *à* ; *et* ou *est* ; *on* ou *ont* ; *son* ou *sont* ; *c'est* ou *s'est* ; *la*, *là* ou *l'a*. Fais le test du remplacement.
 
 *Exemple :* Elle … un chat. → *a* (elle **avait** un chat)
 
@@ -18,15 +18,19 @@ c) Le ciel [texte ex1-c court] gris.
 
 d) Paul [texte ex1-d court] Inès rient.
 
-[colonne]
-
 e) [texte ex1-e court] part demain.
+
+[colonne]
 
 f) Ils [texte ex1-f court] gagné le match.
 
 g) Mes clés [texte ex1-g court] ici.
 
 h) Yanis range [texte ex1-h court] sac.
+
+i) Ce matin, Inès [texte ex1-i court] coupé les cheveux.
+
+j) Ton livre ? Lina [texte ex1-j court] rangé.
 ::::
 
 ## Exercice 2 : Déterminants, pronoms et petits mots
@@ -48,11 +52,11 @@ e) Je [texte ex2-e moyen] parle. *(leur / leurs)*
 
 f) Ils ont vu [texte ex2-f moyen] amis. *(leur / leurs)*
 
-[colonne]
-
 g) Thé [texte ex2-g moyen] café ? *(ou / où)*
 
 h) [texte ex2-h moyen] habites-tu ? *(ou / où)*
+
+[colonne]
 
 i) Lou [texte ex2-i moyen] venir. *(peu / peut)*
 
@@ -61,9 +65,15 @@ j) Il mange [texte ex2-j moyen]. *(peu / peut)*
 k) [texte ex2-k moyen] heure est-il ? *(quelle / qu'elle)*
 
 l) Je sais [texte ex2-l moyen] ment. *(quelle / qu'elle)*
+
+m) Elle a perdu [texte ex2-m moyen] montre. *(sa / ça)*
+
+n) Il [texte ex2-n moyen] croit plus. *(ni / n'y)*
+
+o) Il part [texte ex2-o moyen] dire au revoir. *(sans / s'en)*
 ::::
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 1\. Complète le texte avec le bon homophone.
 

@@ -41,7 +41,7 @@ b) Appui sur le bouton A de A : [texte ex2-b court]
 c) B est réglée sur le groupe 5. Appui sur le bouton A de A : [choix ex2-c] ○ OUI ○ NON ○ rien
 ::::
 
-## Exercice 3 : L'arrosage automatique — comme au brevet ⭐
+## Exercice 3 : L'arrosage automatique — comme au brevet 🎓
 
 **Document 1** *(document écrit pour l'exercice)*. Au jardin, la carte A mesure l'**humidité du sol** (en %) et l'envoie par radio, en nombre, sur le **groupe 4**, toutes les 10 minutes. Près du robinet, la carte B allume la **pompe** si l'humidité est **inférieure à 30 %**, et l'éteint sinon.
 

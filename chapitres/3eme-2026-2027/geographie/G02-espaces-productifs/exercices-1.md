@@ -44,7 +44,7 @@ f) Les champs de blé de la Beauce : [texte ex1-f court]
 **E.** Mise en relation des économies du monde entier *(exemple)*
 ::::
 
-## Exercice 3 : Compléter la légende d'une ZIP ⭐
+## Exercice 3 : Compléter la légende d'une ZIP 🎓
 
 ::::colonnes
 [figure schema-zip]

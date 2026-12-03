@@ -30,7 +30,7 @@ b) Peut-on conclure que l'engrais fait grandir les haricots ? [choix ex2-b] ○ 
 
 c) Deux améliorations : [choix-multiple ex2-c] ☐ tous les plants au même endroit ☐ plusieurs plants par lot ☐ un seul plant arrosé
 
-## Exercice 3 : Les bourdons et l'insecticide, comme au brevet ⭐
+## Exercice 3 : Les bourdons et l'insecticide, comme au brevet 🎓
 
 **Problème :** *un insecticide, même à faible dose, nuit-il aux bourdons ?* Trois lots de colonies sont nourris, puis remis dehors. On compte les nouvelles reines, qui fondent les colonies l'année suivante. *(Document écrit pour l'exercice.)*
 

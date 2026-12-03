@@ -33,7 +33,7 @@ d) bourrage de crâne : [texte ex1-h court]
 
 3\. Recopie le prénom du soldat qui est mort : [texte ex2-c moyen]
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 1\. « les obus ont hurlé » : [choix ex3-a] ○ une comparaison ○ une personnification ○ une anaphore
 

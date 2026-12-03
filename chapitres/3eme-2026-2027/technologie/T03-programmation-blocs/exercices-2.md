@@ -23,7 +23,7 @@ Ton algorithme :
 [rédaction ex1-a 5 lignes]
 ::::
 
-## Exercice 2 : Le ventilateur automatique — comme au brevet ⭐
+## Exercice 2 : Le ventilateur automatique — comme au brevet 🎓
 
 > **Document 1 — fonctionnement souhaité** *(document écrit pour l'exercice)*
 

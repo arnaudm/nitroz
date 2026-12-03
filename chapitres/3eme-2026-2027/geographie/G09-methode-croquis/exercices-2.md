@@ -37,7 +37,7 @@ Croquis « Les espaces productifs français » : **1.** Des espaces productifs v
 | f) Touristes étrangers (flèche) | [nombre ex2-f] |
 ::::
 
-## Exercice 3 : Compléter un schéma ⭐
+## Exercice 3 : Compléter un schéma 🎓
 
 ::::colonnes
 [figure schema-reunion-vide 78mm]

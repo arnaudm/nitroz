@@ -29,7 +29,7 @@ b) Avant de se diviser, la cellule : [choix ex2-b] ○ perd la moitié de ses ch
 
 c) Chaque cellule fille a : [choix ex2-c] ○ la moitié de l'information ○ la même information que la cellule de départ
 
-## Exercice 3 : Un chromosome en plus — comme au brevet ⭐
+## Exercice 3 : Un chromosome en plus — comme au brevet 🎓
 
 ::::colonnes
 [figure caryotype-t21]

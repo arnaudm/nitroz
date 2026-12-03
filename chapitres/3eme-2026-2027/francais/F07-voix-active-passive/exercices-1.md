@@ -30,7 +30,7 @@ Transforme chaque phrase, groupe par groupe. Garde le temps du verbe et accorde 
 | 3. Les pompiers éteindront l'incendie. | [texte ex2-g] | [texte ex2-h] | [texte ex2-i] |
 | 4. La directrice félicitait les élèves. | [texte ex2-j] | [texte ex2-k] | [texte ex2-l] |
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 > La vieille ville fut détruite par un incendie. Les habitants furent accueillis par les villages voisins. Plus tard, les maisons furent reconstruites. *(Texte écrit pour l'exercice.)*
 

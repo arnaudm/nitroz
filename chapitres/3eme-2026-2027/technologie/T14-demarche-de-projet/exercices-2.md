@@ -27,7 +27,7 @@ Le projet commence à la séance 1. Complète. *Exemple :* une tâche de 2 séan
 
 Durée totale du projet : [nombre ex2-g court] séances
 
-## Exercice 3 : La mangeoire connectée — comme au brevet ⭐
+## Exercice 3 : La mangeoire connectée — comme au brevet 🎓
 
 **Document 1 — cahier des charges** *(document écrit pour l'exercice)*. Exigence 1 : masse de **800 g au plus**. Exigence 2 : autonomie de **7 jours au moins**. Exigence 3 : boîtier **démontable** (batterie, recyclage).
 

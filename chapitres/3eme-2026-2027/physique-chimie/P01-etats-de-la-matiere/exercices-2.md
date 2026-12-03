@@ -32,7 +32,7 @@ Tes justifications pour les questions 2, 3 et 4 :
 
 [rédaction ex1-f 4 lignes]
 
-## Exercice 2 : La bouteille qui éclate — comme au brevet ⭐
+## Exercice 2 : La bouteille qui éclate — comme au brevet 🎓
 
 > **Document.** Quand l'eau liquide se transforme en glace, sa masse ne change pas, mais son volume augmente d'environ 9 %.
 

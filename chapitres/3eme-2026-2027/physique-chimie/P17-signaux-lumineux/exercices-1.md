@@ -48,7 +48,7 @@ a) Formule : [expression ex3-a moyen]. En $5$ s, en écriture scientifique : $d 
 
 b) Un satellite est à $3{,}6 \times 10^7$ m. Durée du trajet d'un signal radio jusqu'à lui : [nombre ex3-c moyen] s
 
-## Exercice 4 : Un robot sur Mars — comme au brevet ⭐
+## Exercice 4 : Un robot sur Mars — comme au brevet 🎓
 
 > **Document.** Le 18 février 2021, le robot *Perseverance* s'est posé sur Mars, à environ $2{,}04 \times 10^8$ km de la Terre. L'atterrissage a duré environ $7$ min. Les signaux radio vont à la vitesse de la lumière.
 

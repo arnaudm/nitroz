@@ -53,7 +53,7 @@ b) Le guide ordonna aux touristes : « Restez ici ! » → Il leur ordonna [text
 
 c) Hugo affirma : « J'ai vu ce film hier. » → Il affirma qu'il [texte ex3-f long] ce film [texte ex3-g long].
 
-## Exercice 4 : Comme au brevet ⭐
+## Exercice 4 : Comme au brevet 🎓
 
 > Clara posa la lettre sur la table. Son père entra et lui demanda ce qu'elle lisait.
 >

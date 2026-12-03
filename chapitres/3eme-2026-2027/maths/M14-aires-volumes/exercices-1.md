@@ -36,7 +36,7 @@ Complète le tableau. La première ligne est l'exemple.
 | b) $k = 10$ | 10 | [nombre ex3-c] | [nombre ex3-d] |
 | c) $k = 0{,}5$ | 0,5 | [nombre ex3-e] | [nombre ex3-f] |
 
-## Exercice 4 : La piscine ⭐
+## Exercice 4 : La piscine 🎓
 
 Une piscine a la forme d'un cylindre de 3 m de diamètre. On la remplit d'eau sur une hauteur de 60 cm.
 

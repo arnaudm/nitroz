@@ -44,7 +44,7 @@ c) Masse maximale de sucre qu'on peut dissoudre dans 0,5 L d'eau : [nombre ex3-c
 
 d) Masse maximale de sel qu'on peut dissoudre dans 2 L d'eau : [nombre ex3-d court] g
 
-## Exercice 4 : L'air d'une chambre ⭐
+## Exercice 4 : L'air d'une chambre 🎓
 
 > **Document.** La chambre de Maëlys mesure 4 m de long, 3 m de large et 2,5 m de haut. L'air contient environ 78 % de diazote et 21 % de dioxygène, en volume.
 

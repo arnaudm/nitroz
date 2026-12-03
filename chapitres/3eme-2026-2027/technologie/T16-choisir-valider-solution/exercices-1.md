@@ -24,7 +24,7 @@ Coche ce que l'on fait. *Exemple :* on lâche le téléphone d'un mètre de haut
 | b) Avant de fabriquer une étagère, le logiciel de CAO calcule de combien elle va plier. | [choix ex2-b] ○ | ○ |
 | c) On suspend 5 kg à l'étagère imprimée et on mesure de combien elle plie. | [choix ex2-c] ○ | ○ |
 
-## Exercice 3 : La roue et le moteur du robot — comme au brevet ⭐
+## Exercice 3 : La roue et le moteur du robot — comme au brevet 🎓
 
 > **Document 1 — cahier des charges.** Exigence 1 : robot roulant à **0,5 m/s au moins**. Exigence 2 : moteur le plus **léger** possible.
 

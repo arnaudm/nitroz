@@ -30,7 +30,7 @@ Le groupe en gras est-il COD ou COI ? Coche.
 | e) Je pense **à toi**. | [choix ex2-e] ○ | ○ |
 | f) Il **la** regarde. | [choix ex2-f] ○ | ○ |
 
-## Exercice 3 : Attribut ou COD ? ⭐
+## Exercice 3 : Attribut ou COD ? 🎓
 
 Pour chaque groupe en gras, coche **Attribut** ou **COD**. Aide-toi du verbe.
 

@@ -35,7 +35,7 @@ d) Plus proche parent du pigeon : [choix ex2-d] ○ lézard ○ chat
 
 e) Écris le numéro de l'ancêtre chez qui l'attribut « quatre membres » est apparu : [nombre ex2-e court]
 
-## Exercice 3 : Le dauphin, comme au brevet ⭐
+## Exercice 3 : Le dauphin, comme au brevet 🎓
 
 **Problème :** *le dauphin vit dans l'eau et a la forme d'un poisson. Est-il plus proche parent du requin ou de la vache ?* **Document :** les attributs de trois animaux (le dauphin naît avec quelques poils sur le museau ; ses nageoires avant sont des membres transformés, et il garde de petits os des membres arrière).
 

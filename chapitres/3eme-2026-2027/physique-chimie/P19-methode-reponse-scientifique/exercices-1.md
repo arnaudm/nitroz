@@ -52,7 +52,7 @@ Une cycliste roule à $18$ km/h pendant $15$ min. Quelle distance parcourt-elle,
 4\. Résultat : $d =$ [nombre ex3-d court] km
 ::::
 
-## Exercice 4 : La trottinette est-elle conforme ? — comme au brevet ⭐
+## Exercice 4 : La trottinette est-elle conforme ? — comme au brevet 🎓
 
 > **Document.** En France, une trottinette électrique ne doit pas dépasser $25$ km/h (Code de la route).
 

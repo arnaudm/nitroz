@@ -81,9 +81,47 @@ Le texte, c'est un indice géant. « Il glisse une pièce dans la machine » : u
 Le sens d'un mot dépend de la phrase où il est.
 :::
 
+## 4. Les racines grecques et latines
+
+Beaucoup de mots savants sont faits de **racines** venues du grec ou du latin. Chaque racine a un sens : je traduis les morceaux, puis je les recolle.
+
+*Exemple :* ***chrono*** (temps) + ***mètre*** (mesure) = *chronomètre*, ce qui mesure le temps.
+
+::::colonnes
+| Racine grecque | Sens | Exemple |
+|---|---|---|
+| **bio** | vie | *biologie* |
+| **chrono** | temps | *chronomètre* |
+| **géo** | terre | *géographie* |
+| **graph** | écrire | *biographie* |
+| **hydr(o)** | eau | *hydravion* |
+| **-logie** | étude, science | *biologie* |
+| **-mètre** | mesure | *thermomètre* |
+| **télé** | loin | *téléphone* |
+
+[colonne]
+
+| Racine latine | Sens | Exemple |
+|---|---|---|
+| **aqu(a)** | eau | *aquarium* |
+| **-cide** | qui tue | *insecticide* |
+| **équi** | égal | *équilatéral* |
+| **multi** | nombreux | *multicolore* |
+| **omni** | tout | *omnivore* |
+| **-vore** | qui mange | *herbivore* |
+::::
+
+::: explication
+Les racines, ce sont des briques de Lego. Avec la brique *bio* (vie), tu construis *biologie* (l'étude de la vie), *biographie* (le récit d'une vie), *antibiotique* (contre la vie des microbes). Connaître une brique, c'est comprendre tous les mots qui l'utilisent.
+
+[plus simple]
+Je traduis chaque racine, je recolle : j'ai le sens du mot.
+:::
+
 ::: retenir
 - Un mot = **préfixe** + **radical** + **suffixe** (pas toujours les trois)
 - Le préfixe change le **sens**, le suffixe souvent la **classe**
 - Une famille de mots partage le **même radical** et la **même idée**
 - Le sens d'un mot se lit **dans sa phrase** : je remplace pour vérifier
+- Les **racines** grecques et latines donnent le sens des mots savants : *bio* = vie, *chrono* = temps
 :::

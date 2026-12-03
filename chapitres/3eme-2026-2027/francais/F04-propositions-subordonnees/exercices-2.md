@@ -26,7 +26,7 @@ Recopie le pronom relatif, puis son antécédent (le nom seul). *Exemple :* « l
 | b) Voici le parc où nous jouions enfants. | [texte ex2-c] | [texte ex2-d] |
 | c) Le cadeau que Nadia a reçu lui plaît. | [texte ex2-e] | [texte ex2-f] |
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 > Quand Lucas poussa la porte du grenier, une odeur de poussière le saisit. Il chercha l'interrupteur qu'il avait vu la veille, mais la lampe resta éteinte. Même s'il avait un peu peur, il avança. Il se demandait ce que cachait la vieille malle.
 >

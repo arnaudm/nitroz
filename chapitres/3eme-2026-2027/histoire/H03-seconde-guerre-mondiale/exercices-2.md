@@ -28,7 +28,7 @@ La ville où tombe la seconde bombe, trois jours plus tard : [texte ex1-e moyen]
 [rédaction ex1-c 2 lignes]
 ::::
 
-## Exercice 2 : Développement construit — comme au brevet ⭐
+## Exercice 2 : Développement construit — comme au brevet 🎓
 
 **Sujet** : Montrez que la Seconde Guerre mondiale est une **guerre d'anéantissement**.
 

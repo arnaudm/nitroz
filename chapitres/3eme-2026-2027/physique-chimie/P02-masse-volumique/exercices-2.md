@@ -41,7 +41,7 @@ Justifie ce classement en une phrase :
 
 [rédaction ex2-d 1 ligne]
 
-## Exercice 3 : La couronne du roi — comme au brevet ⭐
+## Exercice 3 : La couronne du roi — comme au brevet 🎓
 
 > **Document.** Le roi demande à Archimède si sa couronne (1 000 g, 60 cm³) est en or pur.
 

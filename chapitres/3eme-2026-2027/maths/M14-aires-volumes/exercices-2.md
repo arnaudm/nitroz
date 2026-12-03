@@ -40,7 +40,7 @@ a) Aire de la base de la petite pyramide : [nombre ex3-a court] cm²
 
 b) Volume de la petite pyramide : [nombre ex3-b court] cm³
 
-## Exercice 4 : Le cornet de glace ⭐
+## Exercice 4 : Le cornet de glace 🎓
 
 ::::colonnes
 Un cornet est un cône de rayon 3 cm et de hauteur 10 cm, rempli de glace. Il est surmonté d'une demi-boule de glace de même rayon.

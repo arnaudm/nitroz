@@ -29,7 +29,7 @@ Date (mois et année) : [texte ex1-f moyen]
 [rédaction ex1-c 2 lignes]
 ::::
 
-## Exercice 2 : Analyser un témoignage — comme au brevet ⭐
+## Exercice 2 : Analyser un témoignage — comme au brevet 🎓
 
 > « À dix ans, je suis entré dans la jeunesse du parti. Chaque semaine, nous marchions au pas en chantant et nous écoutions les discours du Führer à la radio. À l'école, le maître nous répétait que les Juifs étaient les ennemis de l'Allemagne. À la maison, mon père ne parlait plus de politique : il avait peur que je répète ses paroles. »
 >

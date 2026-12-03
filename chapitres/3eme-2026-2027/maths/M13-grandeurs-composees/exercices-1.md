@@ -42,7 +42,7 @@ b) Un avion vole à 900 km/h. Durée pour parcourir 2 700 km : [nombre ex3-b cou
 
 c) Une voiture roule à 90 km/h. Durée pour parcourir 30 km : [nombre ex3-c court] min
 
-## Exercice 4 : Le trajet de Sofia ⭐
+## Exercice 4 : Le trajet de Sofia 🎓
 
 Sofia part de chez elle à vélo à 8 h 10. Elle arrive au collège, à 6 km, à 8 h 34.
 

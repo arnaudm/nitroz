@@ -61,7 +61,7 @@ b) Complète la ligne 2 avec les nombres affichés.
 | **1** | $x$ | $-2$ | $0$ | $1{,}5$ | $4$ |
 | **2** | Résultat | [nombre ex3-b] | [nombre ex3-c] | [nombre ex3-d] | [nombre ex3-e] |
 
-## Exercice 4 : Les bracelets d'Ali ⭐
+## Exercice 4 : Les bracelets d'Ali 🎓
 
 Ali vend des bracelets 6 € pièce et a payé 15 € pour son stand. Son bénéfice : l'argent gagné moins 15 €.
 

@@ -45,7 +45,7 @@ duree: 15 min
 - voyant LED « batterie faible » : [texte ex2-h moyen]
 ::::
 
-## Exercice 3 : Logique ou analogique ? ⭐
+## Exercice 3 : Logique ou analogique ? 🎓
 
 Coche le type d'information fournie par chaque capteur.
 

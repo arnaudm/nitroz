@@ -40,7 +40,7 @@ Calcule la masse de **50 cm³** : acier 7,8 g/cm³, aluminium 2,7 g/cm³.\
 
 a) acier : [nombre ex3-a court] g · b) aluminium : [nombre ex3-b court] g · c) écart entre les deux : [nombre ex3-c court] g
 
-## Exercice 4 : Le boîtier de l'enceinte — comme au brevet ⭐
+## Exercice 4 : Le boîtier de l'enceinte — comme au brevet 🎓
 
 > **Document 1 — le boîtier d'une enceinte** *(inventée)*. Exigence 1 : s'ouvrir pour changer la batterie. Exigence 2 : des matériaux faciles à trier. Exigence 3 : **250 g au plus**.
 

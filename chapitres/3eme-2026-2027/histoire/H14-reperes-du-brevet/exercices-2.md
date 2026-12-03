@@ -48,7 +48,7 @@ Coche. *Exemple :* « La Grande Guerre dure de 1914 à 1918. » → vrai.
 | d) Les Françaises votent pour la première fois en 1945. | [choix ex3-d] ○ | ○ |
 | e) L'Algérie devient indépendante en 1958. | [choix ex3-e] ○ | ○ |
 
-## Exercice 4 : Comme au brevet ⭐
+## Exercice 4 : Comme au brevet 🎓
 
 Écris chaque date en entier : le jour, le mois en lettres, l'année (comme « 14 juillet 1789 »).
 

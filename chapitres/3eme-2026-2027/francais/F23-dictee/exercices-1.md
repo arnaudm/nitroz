@@ -37,7 +37,7 @@ duree: 15 min
 | c) Elles ont (mangé) des crêpes. | [texte ex3-c] |
 | d) Il porte des chaussures (noir). | [texte ex3-d] |
 
-## Exercice 4 : Comme après une dictée ⭐
+## Exercice 4 : Comme après une dictée 🎓
 
 Chaque phrase contient **une** erreur. Écris le mot corrigé.
 

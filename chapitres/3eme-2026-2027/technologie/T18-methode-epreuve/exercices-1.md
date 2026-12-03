@@ -25,7 +25,7 @@ b) La justification la mieux rédigée : [choix ex2-b] ○ Je prends B, c'est le
 ○ D'après le document, le modèle B tient 4 h, plus que 3 h, donc il respecte l'exigence.\
 ○ B tient plus longtemps que les autres.
 
-## Exercice 3 : Le vélo à assistance électrique ⭐
+## Exercice 3 : Le vélo à assistance électrique 🎓
 
 > Une **batterie** alimente le vélo. Un **capteur de pédalage** détecte quand le cycliste pédale. La **carte électronique** commande alors le **contrôleur**, qui dose l'énergie envoyée au **moteur électrique**. Le moteur fait tourner la roue grâce à un **réducteur à engrenages**. Un **écran** affiche la vitesse. *(Document écrit pour l'exercice.)*
 

@@ -51,7 +51,7 @@ d) La droite d'une fonction linéaire : [choix ex3-d] ○ $(d_1)$ ○ $(d_2)$ �
 [figure droites-feuille1 46mm]
 ::::
 
-## Exercice 4 : La bougie ⭐
+## Exercice 4 : La bougie 🎓
 
 Une bougie de 20 cm perd 2,5 cm par heure en brûlant. On note $h(x)$ sa hauteur (en cm) après $x$ heures.
 

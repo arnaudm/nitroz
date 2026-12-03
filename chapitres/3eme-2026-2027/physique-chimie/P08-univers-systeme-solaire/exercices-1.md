@@ -56,7 +56,7 @@ c) $4\,500\,000\,000$ km $=$ [expression ex3-c moyen] km
 
 d) Durée du trajet de la lumière du Soleil jusqu'à Mars, à $2{,}28 \times 10^8$ km : $t =$ [nombre ex3-d court] s
 
-## Exercice 4 : Voyager jusqu'à Proxima ⭐
+## Exercice 4 : Voyager jusqu'à Proxima 🎓
 
 > **Document.** La lumière de Proxima du Centaure, l'étoile la plus proche du Soleil, met 4,2 ans pour nous parvenir. La sonde Voyager 1 s'éloigne de nous d'environ $5 \times 10^8$ km par an.
 

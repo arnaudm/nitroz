@@ -31,7 +31,7 @@ Un gardien de but voit le ballon et lève le bras. Écris le nom de chaque repè
 e) Message conduit par 4 : [choix ex2-e] ○ sensitif ○ moteur
 ::::
 
-## Exercice 3 : Le son et l'audition, comme au brevet ⭐
+## Exercice 3 : Le son et l'audition, comme au brevet 🎓
 
 **Problème :** *pourquoi un son trop fort peut-il abîmer l'audition pour toujours ?*
 

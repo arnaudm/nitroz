@@ -29,7 +29,7 @@ Sois précis. *Exemple sur un autre tableau :* « au premier plan, une barque av
 
 [rédaction ex2-c 2 lignes]
 
-## Exercice 3 : Interpréter ⭐
+## Exercice 3 : Interpréter 🎓
 
 Sur l'homme à genoux, retrouve les couleurs du drapeau. Pourquoi le peintre a-t-il fait ce choix ?
 

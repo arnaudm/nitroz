@@ -28,7 +28,7 @@ c) Un élève propose d'élire les délégués à main levée. Est-ce conforme a
 
 d) L'adjectif non respecté : [texte ex2-d moyen]
 
-## Exercice 3 : Une situation pratique ⭐
+## Exercice 3 : Une situation pratique 🎓
 
 > **Document 1 :** « La libre communication des pensées et des opinions est un des droits les plus précieux de l'homme : tout citoyen peut donc parler, écrire, imprimer librement, sauf à répondre de l'abus de cette liberté dans les cas déterminés par la loi. » *Déclaration des droits de l'homme et du citoyen, 26 août 1789, article 11.*
 >

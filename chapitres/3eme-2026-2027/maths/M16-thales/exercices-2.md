@@ -26,7 +26,7 @@ b) $AM = 2$, $AB = 5$, $AN = 3$, $AC = 8$ (en cm)
 En b), parallèles : [choix ex1-d] ○ oui ○ non
 ::::
 
-## Exercice 2 : La hauteur de l'arbre — comme au brevet ⭐
+## Exercice 2 : La hauteur de l'arbre — comme au brevet 🎓
 
 ::::colonnes
 Léo plante un bâton vertical pour que son ombre et celle de l'arbre se terminent au même point $S$.

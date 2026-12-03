@@ -29,7 +29,7 @@ d) Un espace réunit entreprises de haute technologie, universités et laboratoi
 
 e) Les habitants et les activités se concentrent sur les côtes : [texte ex2-e long]
 
-## Exercice 3 : Préparer un sujet du brevet ⭐
+## Exercice 3 : Préparer un sujet du brevet 🎓
 
 **Sujet :** *Dans un développement construit, expliquez la diversité des dynamiques et les atouts des espaces de faible densité.* Pour vous aider : déprise, vieillissement, tourisme vert, aménagement, néo-ruraux. *(D'après le sujet de référence du brevet 2027.)*
 

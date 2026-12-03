@@ -37,7 +37,7 @@ b) Soleil – Neptune, $4{,}5 \times 10^9$ km : $t =$ [expression ex3-b moyen] s
 
 c) Distance parcourue par la lumière en 1 min, en écriture scientifique : [expression ex3-d moyen] km
 
-## Exercice 4 : La galaxie d'Andromède — comme au brevet ⭐
+## Exercice 4 : La galaxie d'Andromède — comme au brevet 🎓
 
 > **Document.** La galaxie d'Andromède est la grande galaxie la plus proche de la nôtre, à environ 2,5 millions d'années-lumière. Par une nuit très noire, on peut la voir à l'œil nu.
 

@@ -45,7 +45,7 @@ b) Le Cap (34° S ; 18° E) est dans l'hémisphère : [choix ex3-b] ○ Nord ○
 
 c) Quito (0° ; 78° O) est sur : [choix ex3-c] ○ l'équateur ○ le méridien de Greenwich
 
-## Exercice 4 : La boule coupée ⭐
+## Exercice 4 : La boule coupée 🎓
 
 ::::colonnes
 Une boule de centre $O$ et de rayon $R = 10$ cm est coupée par un plan à $d = OH = 6$ cm du centre.

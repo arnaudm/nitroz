@@ -29,7 +29,7 @@ Le mot en gras est à revoir. Coche ce qui permet de le corriger, puis écris le
 | d) Nous avons (finir) nos devoirs. | [texte ex2-d] |
 | e) Les gâteaux sont (cuire). | [texte ex2-e] |
 
-## Exercice 3 : Relire une dictée ⭐
+## Exercice 3 : Relire une dictée 🎓
 
 Chaque phrase contient **une** erreur. Écris le mot corrigé.
 

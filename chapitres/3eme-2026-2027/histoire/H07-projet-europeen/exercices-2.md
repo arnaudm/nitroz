@@ -23,7 +23,7 @@ duree: 20 min
 
 [rédaction ex1-e 2 lignes]
 
-## Exercice 2 : Développement construit — comme au brevet ⭐
+## Exercice 2 : Développement construit — comme au brevet 🎓
 
 **Sujet** : Montrez que, depuis 1950, la construction européenne s'est **approfondie** et **élargie**.
 

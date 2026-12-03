@@ -21,7 +21,7 @@ duree: 20 min
 
 [rédaction ex1-d 3 lignes]
 
-## Exercice 2 : Développement construit — comme au brevet ⭐
+## Exercice 2 : Développement construit — comme au brevet 🎓
 
 **Sujet** : Montrez qu'après 1989, le monde connaît de **nouveaux conflits**.
 

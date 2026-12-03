@@ -48,7 +48,7 @@ d) $15\,000$ Hz : [choix ex3-d] ○ infrason ○ audible ○ ultrason
 
 e) $20$ kHz $=$ [nombre ex3-e moyen] Hz
 
-## Exercice 4 : Le sonar — comme au brevet ⭐
+## Exercice 4 : Le sonar — comme au brevet 🎓
 
 > **Document.** Le sonar d'un bateau envoie vers le fond des ultrasons de fréquence $50$ kHz. Ils se réfléchissent sur le fond et reviennent au bateau. Vitesse du son dans l'eau de mer : $1\,500$ m/s.
 

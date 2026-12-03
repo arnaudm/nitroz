@@ -35,7 +35,7 @@ e) La molécule fabriquée par les lymphocytes B : [texte ex1-e moyen]
 4\. [texte ex2-c long]
 ::::
 
-## Exercice 3 : Une plaie qui s'infecte ⭐
+## Exercice 3 : Une plaie qui s'infecte 🎓
 
 **Document :** une collégienne s'écorche le genou à vélo. Le lendemain, la plaie est rouge, chaude, gonflée et douloureuse. Bactéries et phagocytes dans la plaie *(données écrites pour l'exercice)* :
 

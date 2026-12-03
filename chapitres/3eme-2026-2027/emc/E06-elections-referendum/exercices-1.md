@@ -33,7 +33,7 @@ Coche la bonne case. *Exemple :* « Le vote est secret. » → **vrai**
 | d) Une Italienne qui vit à Lyon peut voter aux élections municipales de Lyon. | [choix ex2-d] ○ | ○ |
 | e) Le vote blanc compte dans les suffrages exprimés. | [choix ex2-e] ○ | ○ |
 
-## Exercice 3 : Qui peut voter ? ⭐
+## Exercice 3 : Qui peut voter ? 🎓
 
 > **Document :** Dimanche, c'est le premier tour de l'élection présidentielle. Hugo, Français, a eu 18 ans la semaine dernière ; il a fait son recensement à 16 ans. Sa sœur Nora a 16 ans. Leur voisine, Mme Rossi, est italienne et vit en France depuis dix ans. Leur grand-père, Français et inscrit, sera à l'hôpital ce jour-là.
 >

@@ -42,7 +42,7 @@ d) Factorise $x^2 - 9$ : [expression ex2-d moyen]
 e) $f(x) = 2x + 1$. Image de 3 par $f$ : [nombre ex2-e court]
 ::::
 
-## Exercice 3 : Une partie automatismes complète ⭐
+## Exercice 3 : Une partie automatismes complète 🎓
 
 Écris seulement le résultat, comme au brevet.
 
@@ -68,7 +68,7 @@ e) $f(x) = 2x + 1$. Image de 3 par $f$ : [nombre ex2-e court]
 9\. `mettre x à 3`, puis `mettre x à (x * 5)`, puis `ajouter 2 à x`, puis `dire x`. Le lutin dit : [nombre ex3-i court]
 ::::
 
-## Exercice 4 : Énoncer une définition ⭐
+## Exercice 4 : Énoncer une définition 🎓
 
 1\. Donne, en une phrase, la définition de l'image d'un nombre $a$ par une fonction $f$.
 

@@ -13,7 +13,7 @@ Complète avec : *neutre, conscience, 1905, égaux, ordre public*. *Exemple :* L
 4. Tous les citoyens sont [texte ex1-d moyen], quelle que soit leur religion.
 5. On peut pratiquer sa religion tant qu'on respecte l'[texte ex1-e moyen].
 
-## Exercice 2 : Situation pratique — comme au brevet ⭐
+## Exercice 2 : Situation pratique — comme au brevet 🎓
 
 > **Document :** Dans la cour du collège, Lucas affirme à ses camarades : « La laïcité, ça veut dire que la France est contre les religions. D'ailleurs, ma voisine n'a pas le droit de porter son foulard au marché. » Sarah n'est pas d'accord.
 >

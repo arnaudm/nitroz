@@ -39,7 +39,7 @@ Voici une introduction, dans le désordre. Coche le rôle de chaque phrase.
 | b) Chaque jour, des millions de personnes ouvrent un livre. | [choix ex3-b] ○ | ○ | ○ |
 | c) Mais un roman aide-t-il à comprendre les autres ? | [choix ex3-c] ○ | ○ | ○ |
 
-## Exercice 4 : Écrire un paragraphe — comme au brevet ⭐
+## Exercice 4 : Écrire un paragraphe — comme au brevet 🎓
 
 Sur le sujet de l'exercice 2, écris le premier paragraphe du développement (4 ou 5 lignes) : un **argument**, un **exemple précis**, une **explication**, au moins **deux connecteurs**.
 

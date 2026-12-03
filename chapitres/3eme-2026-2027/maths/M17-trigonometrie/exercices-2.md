@@ -49,7 +49,7 @@ c) $DEF$ est rectangle en $E$, avec $DE = 8$ cm et $EF = 5$ cm. Calcule $\wideha
 $\widehat{D} \approx$ [nombre ex3-c court]°
 ::::
 
-## Exercice 4 : La hauteur de l'immeuble ⭐
+## Exercice 4 : La hauteur de l'immeuble 🎓
 
 ::::colonnes
 Inès se place à 20 m d'un immeuble. Ses yeux sont à 1,5 m du sol. Elle voit le haut de l'immeuble avec un angle de 35° par rapport à l'horizontale. *La figure n'est pas à l'échelle.*

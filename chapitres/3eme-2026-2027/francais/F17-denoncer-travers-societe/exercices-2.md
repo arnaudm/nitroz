@@ -38,7 +38,7 @@ d) pendable : [texte ex1-d court]
 
 3\. Recopie le nom qui dit la punition de l'Âne : [texte ex2-d moyen]
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 1\. « Manger l'herbe d'autrui ! quel crime abominable ! » : [choix ex3-a] ○ ironie ○ comparaison ○ pathétique
 

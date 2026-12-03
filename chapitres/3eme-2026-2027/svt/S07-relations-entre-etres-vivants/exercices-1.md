@@ -28,7 +28,7 @@ Coche la relation. *Exemple :* le héron attrape et mange une grenouille → **p
 | d) Renard et buse chassent les mêmes mulots. | [choix ex2-d] ○ | ○ | ○ | ○ |
 | e) Le gui vit sur un pommier et lui prend de l'eau. | [choix ex2-e] ○ | ○ | ○ | ○ |
 
-## Exercice 3 : Les lynx et les lièvres ⭐
+## Exercice 3 : Les lynx et les lièvres 🎓
 
 Au Canada, le lynx mange surtout des lièvres. Leur nombre sur 10 ans (données écrites pour l'exercice) :
 

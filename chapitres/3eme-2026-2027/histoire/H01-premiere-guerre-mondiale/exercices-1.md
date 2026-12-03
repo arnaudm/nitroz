@@ -35,7 +35,7 @@ Trouve le mot qui correspond à chaque définition. *Exemple :* Contrôle des jo
 5. Guerre qui mobilise toutes les ressources d'un pays (soldats, économie, civils) : [texte ex2-e long]
 6. Informations orientées pour influencer l'opinion : [texte ex2-f long]
 
-## Exercice 3 : Vrai ou faux ? ⭐
+## Exercice 3 : Vrai ou faux ? 🎓
 
 | Phrase | Vrai | Faux |
 |---|---|---|

@@ -58,7 +58,7 @@ f) Dès qu'il … ses devoirs, il sortit jouer. [choix ex3-f] ○ eût fini ○ 
 
 g) Dès qu'elle …, le film commença. [choix ex3-g] ○ eut arrivé ○ sera arrivée ○ fut arrivée
 
-## Exercice 4 : Réécriture — comme au brevet ⭐
+## Exercice 4 : Réécriture — comme au brevet 🎓
 
 1\. Récris la phrase en remplaçant *je* par *nous*. Garde le même temps.
 

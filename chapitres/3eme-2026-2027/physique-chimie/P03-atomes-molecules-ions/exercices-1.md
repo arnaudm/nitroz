@@ -25,7 +25,7 @@ Complète le tableau. Tous les atomes sont électriquement neutres. *Exemple :* 
 | $\text{CH}_4$ | [nombre ex2-g] | [nombre ex2-h] | – | – | [nombre ex2-i] |
 | $\text{N}_2\text{O}$ | – | – | [nombre ex2-j] | [nombre ex2-k] | [nombre ex2-l] |
 
-## Exercice 3 : Les modèles moléculaires ⭐
+## Exercice 3 : Les modèles moléculaires 🎓
 
 [figure molecules-abc 110mm]
 

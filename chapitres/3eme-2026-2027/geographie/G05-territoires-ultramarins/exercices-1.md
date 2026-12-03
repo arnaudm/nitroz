@@ -42,7 +42,7 @@ e) 1 actif sur 6 au chômage : [texte ex2-e court]
 f) Une immense ZEE : [texte ex2-f court]
 ::::
 
-## Exercice 3 : Lire un tableau ⭐
+## Exercice 3 : Lire un tableau 🎓
 
 | Indicateur | Guadeloupe | Martinique | Guyane | La Réunion | Mayotte | Hexagone |
 |---|---|---|---|---|---|---|

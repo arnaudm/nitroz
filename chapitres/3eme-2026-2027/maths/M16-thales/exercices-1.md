@@ -40,7 +40,7 @@ $AN =$ [expression ex2-b moyen] $=$ [nombre ex2-c court] cm
 
 $MN =$ [expression ex2-d moyen] $=$ [nombre ex2-e court] cm
 
-## Exercice 3 : Le papillon ⭐
+## Exercice 3 : Le papillon 🎓
 
 ::::colonnes
 Sur la figure, $(MN) \parallel (BC)$.

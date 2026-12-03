@@ -66,7 +66,7 @@ c) $x^2 + 3x =$ [expression ex3-c moyen]
 d) $x^2 - 25 =$ [expression ex3-d moyen]
 ::::
 
-## Exercice 4 : Vrai pour tous les nombres ? ⭐
+## Exercice 4 : Vrai pour tous les nombres ? 🎓
 
 Inès affirme : « Pour n'importe quel nombre $x$, $\;(x + 5)(x - 1) = x^2 + 4x - 5$. »
 

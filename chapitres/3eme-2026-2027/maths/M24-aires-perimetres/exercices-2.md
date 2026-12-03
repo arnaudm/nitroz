@@ -56,7 +56,7 @@ c) $35\,000\ \text{m}^2 =$ [nombre ex3-c court] ha
 d) $250$ ha $=$ [nombre ex3-d court] km²
 ::::
 
-## Exercice 4 : L'étiquette de la boîte de conserve ⭐
+## Exercice 4 : L'étiquette de la boîte de conserve 🎓
 
 Une boîte de conserve a la forme d'un cylindre de rayon 4 cm et de hauteur 11 cm. Son étiquette fait exactement le tour de la boîte, sur toute sa hauteur : une fois déroulée, c'est un rectangle.
 

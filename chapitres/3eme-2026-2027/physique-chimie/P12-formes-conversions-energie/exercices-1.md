@@ -46,7 +46,7 @@ Formule : $E_c =$ [expression ex3-a moyen]. Calcule $E_c$ : a) ballon de $0{,}4$
 
 a) $E_c =$ [nombre ex3-c court] J · b) $E_c =$ [nombre ex3-d moyen] J
 
-## Exercice 4 : Le panneau solaire — comme au brevet ⭐
+## Exercice 4 : Le panneau solaire — comme au brevet 🎓
 
 > **Document.** Un panneau solaire photovoltaïque convertit environ **20 %** de l'énergie lumineuse qu'il reçoit en énergie électrique. Le reste chauffe le panneau.
 

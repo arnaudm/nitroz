@@ -42,7 +42,7 @@ Un vélo coûte 240 €. Il est soldé à −15 %. Combien Bilal le paie-t-il ? 
 
 [rédaction ex3-a 3 lignes]
 
-## Exercice 4 : Parallèles ou pas ? — comme au brevet ⭐
+## Exercice 4 : Parallèles ou pas ? — comme au brevet 🎓
 
 ::::colonnes
 Les points $A, M, B$ sont alignés dans cet ordre, ainsi que $A, N, C$.

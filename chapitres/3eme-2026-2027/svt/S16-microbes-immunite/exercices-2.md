@@ -31,7 +31,7 @@ On part d'une bactérie, et chaque bactérie se divise en deux toutes les 30 min
 
 a) Après 1 h : [nombre ex3-a court] b) Après 2 h : [nombre ex3-b court] c) Après 3 h : [nombre ex3-c court]
 
-## Exercice 4 : Le virus et les anticorps ⭐
+## Exercice 4 : Le virus et les anticorps 🎓
 
 **Document :** virus et anticorps dans le sang après une contamination *(données écrites pour l'exercice)*.
 

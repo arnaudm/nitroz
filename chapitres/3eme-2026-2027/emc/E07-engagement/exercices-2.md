@@ -22,7 +22,7 @@ Coche la bonne réponse. *Exemple :* une personne qui aide une association sans 
 2. Défendre les intérêts des salariés, c'est le rôle : [choix ex2-b] ○ d'un parti ○ d'un syndicat ○ d'un club de sport
 3. Le CVC est présidé par : [choix ex2-c] ○ un élève ○ le chef d'établissement ○ le maire
 
-## Exercice 3 : Situation pratique — comme au brevet ⭐
+## Exercice 3 : Situation pratique — comme au brevet 🎓
 
 ::::colonnes
 > **Document 1 :** « Le conseil de la vie collégienne formule des propositions : […] c) Sur les actions ayant pour objet d'améliorer le bien-être des élèves et le climat scolaire et de promouvoir les pratiques participatives ; » — Code de l'éducation, article R. 421-45-2

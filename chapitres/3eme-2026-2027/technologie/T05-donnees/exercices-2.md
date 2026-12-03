@@ -54,7 +54,7 @@ d) Filtre Électrique = VRAI : [nombre ex3-d court] lignes
 
 e) Formule pour la moyenne des prix : [texte ex3-e long] · Nombre affiché : [nombre ex3-f moyen]
 
-## Exercice 4 : La station météo du collège ⭐
+## Exercice 4 : La station météo du collège 🎓
 
 ::::colonnes
 **Document 1 — début du fichier mesures.csv**

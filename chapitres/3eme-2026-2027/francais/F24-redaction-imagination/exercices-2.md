@@ -33,7 +33,7 @@ a) Coche **toutes** les contraintes du sujet.\
 
 b) Aux temps du texte, c'est-à-dire : [choix ex3-b] ○ présent et futur ○ passé simple et imparfait ○ passé composé seul
 
-## Exercice 4 : Rédiger la suite ⭐
+## Exercice 4 : Rédiger la suite 🎓
 
 Écris la suite du texte (6 à 8 lignes) en respectant le sujet, avec au moins deux détails des sens.
 

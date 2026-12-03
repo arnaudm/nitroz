@@ -58,7 +58,7 @@ c) Un antécédent de $-4$ est [nombre ex3-c court]
 
 d) Les deux antécédents de 2, du plus petit au plus grand : [nombre ex3-d court] et [nombre ex3-e court]
 
-## Exercice 4 : Lire un graphique ⭐
+## Exercice 4 : Lire un graphique 🎓
 
 ::::colonnes
 La courbe ci-contre représente une fonction $f$.

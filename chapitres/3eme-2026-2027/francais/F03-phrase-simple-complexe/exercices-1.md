@@ -29,7 +29,7 @@ Recopie les deux propositions, avec leur mot de liaison s'il y en a un, sans la 
 | 3. Je lirai ce livre quand j'aurai le temps. | [texte ex2-e] | [texte ex2-f] |
 | 4. Le garçon qui court là-bas est mon cousin. | [texte ex2-g] | [texte ex2-h] |
 
-## Exercice 3 : Quelle relation ? ⭐
+## Exercice 3 : Quelle relation ? 🎓
 
 Coche la façon dont les deux propositions sont reliées.
 

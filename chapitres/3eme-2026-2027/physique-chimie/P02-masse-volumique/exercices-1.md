@@ -54,7 +54,7 @@ Une bouteille contient 1,5 L d'huile. La masse volumique de l'huile est $\rho = 
 
 Donc $m =$ [nombre ex3-b moyen] kg
 
-## Exercice 4 : Flotte ou coule ? ⭐
+## Exercice 4 : Flotte ou coule ? 🎓
 
 On plonge ces objets dans de l'eau ($\rho = 1{,}00$ g/cm³). Pour chacun, coche s'il flotte ou s'il coule, puis justifie.
 

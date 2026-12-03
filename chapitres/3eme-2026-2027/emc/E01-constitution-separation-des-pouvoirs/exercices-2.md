@@ -12,7 +12,7 @@ Coche la bonne réponse. *Exemple :* Le Premier ministre est nommé par → **le
 3. Qui peut renverser le Gouvernement ? [choix ex1-c] ○ le Sénat  ○ l'Assemblée nationale  ○ le Conseil constitutionnel
 4. Notre Constitution date de : [choix ex1-d] ○ 1789  ○ 1905  ○ 1958
 
-## Exercice 2 : Situation pratique — comme au brevet ⭐
+## Exercice 2 : Situation pratique — comme au brevet 🎓
 
 > **Document 1 :** « Lorsque, à l'occasion d'une instance en cours devant une juridiction, il est soutenu qu'une disposition législative porte atteinte aux droits et libertés que la Constitution garantit, le Conseil constitutionnel peut être saisi de cette question sur renvoi du Conseil d'État ou de la Cour de cassation qui se prononce dans un délai déterminé. »
 >

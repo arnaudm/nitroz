@@ -20,7 +20,7 @@ Un fait se vérifie, une opinion est un avis. *Exemple :* « Le stade a 20 000 p
 3. « Les travaux dureront huit mois, d'après la mairie. » [choix ex2-c] ○ fait ○ opinion
 4. « Les travaux auraient dû commencer bien plus tôt. » [choix ex2-d] ○ fait ○ opinion
 
-## Exercice 3 : Situation pratique — comme au brevet ⭐
+## Exercice 3 : Situation pratique — comme au brevet 🎓
 
 ::::colonnes
 > **Document 1 :** « La libre communication des pensées et des opinions est un des droits les plus précieux de l'homme : tout citoyen peut donc parler, écrire, imprimer librement, sauf à répondre de l'abus de cette liberté dans les cas déterminés par la loi. » — *Déclaration des droits de l'homme et du citoyen*, 26 août 1789, article 11

@@ -40,7 +40,7 @@ e) Il faut qu'ils (prendre) [texte ex2-e moyen] le train.
 f) Il faut que vous (avoir) [texte ex2-f moyen] du courage.
 ::::
 
-## Exercice 3 : -rai ou -rais ? ⭐
+## Exercice 3 : -rai ou -rais ? 🎓
 
 Écris la fin du verbe : *rai* (futur) ou *rais* (conditionnel).
 

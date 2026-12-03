@@ -27,7 +27,7 @@ Complète avec : *opinion publique, échantillon, marge d'erreur, algorithme, pl
 4. Un [texte ex2-d moyen] trie les publications qui s'affichent sur ton fil.
 5. Grâce au [texte ex2-e moyen], on entend des opinions différentes dans les médias.
 
-## Exercice 3 : Lire un sondage ⭐
+## Exercice 3 : Lire un sondage 🎓
 
 > **Document :** Sondage réalisé par un institut pour un journal régional, du 3 au 5 mars, auprès de **1 000 habitants** de la région, formant un échantillon représentatif. Question posée : « Êtes-vous favorable à la création d'une piste cyclable le long du fleuve ? » Oui : **54 %** · Non : **41 %** · Sans opinion : **5 %**. Marge d'erreur : **3 points**.
 >

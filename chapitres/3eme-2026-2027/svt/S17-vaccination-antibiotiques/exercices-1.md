@@ -33,7 +33,7 @@ Coche la bonne réponse. *Exemple :* pour nettoyer une écorchure → **eau et s
 
 3\. Pour éternuer, le mieux est : [choix ex3-c] ○ dans sa main ○ dans son coude ○ sans rien devant la bouche
 
-## Exercice 4 : Un rappel de vaccin ⭐
+## Exercice 4 : Un rappel de vaccin 🎓
 
 **Document :** anticorps après un vaccin (jour 0), puis un contact avec le même antigène (jour 60).
 

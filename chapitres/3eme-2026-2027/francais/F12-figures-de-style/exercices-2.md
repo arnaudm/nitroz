@@ -39,7 +39,7 @@ e) « Les riches dînaient ; les pauvres avaient faim. » [choix ex2-e] ○ anap
 
 f) « Toujours la même rue, toujours les mêmes visages. » [choix ex2-f] ○ oxymore ○ litote ○ anaphore
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 > C'est un trou de verdure où chante une rivière\
 > Accrochant follement aux herbes des haillons\

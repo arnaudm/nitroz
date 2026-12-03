@@ -36,7 +36,7 @@ d) Explique pourquoi le pH du mélange change.
 
 [rédaction ex2-d 2 lignes formule]
 
-## Exercice 3 : Le détartrant — comme au brevet ⭐
+## Exercice 3 : Le détartrant — comme au brevet 🎓
 
 > **Document 1 : l'étiquette.** Détartrant pour bouilloire. pH = 1. Pictogramme « corrosif ». Porter des gants et des lunettes. Diluer 50 mL de produit dans 1 L d'eau.
 >

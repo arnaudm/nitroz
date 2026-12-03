@@ -29,7 +29,7 @@ Justifie avec un élément de la photo :
 
 [rédaction ex1-h 2 lignes]
 
-## Exercice 2 : Développement construit — comme au brevet ⭐
+## Exercice 2 : Développement construit — comme au brevet 🎓
 
 **Sujet** : Montrez que la Première Guerre mondiale est une **guerre totale**.
 

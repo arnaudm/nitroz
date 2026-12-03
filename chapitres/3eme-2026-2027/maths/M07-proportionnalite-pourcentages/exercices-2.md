@@ -38,7 +38,7 @@ b) Une console passe de 400 € à 340 €.\
 Taux : [nombre ex3-f court] %
 ::::
 
-## Exercice 4 : Le prix du vélo — comme au brevet ⭐
+## Exercice 4 : Le prix du vélo — comme au brevet 🎓
 
 Un vélo coûte 500 €. En janvier, son prix augmente de 10 %. En février, le nouveau prix baisse de 10 %.
 

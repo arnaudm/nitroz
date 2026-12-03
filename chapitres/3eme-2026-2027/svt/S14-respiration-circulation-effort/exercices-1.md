@@ -38,7 +38,7 @@ a) Au repos, Léa compte 17 battements : [nombre ex3-a court] bpm
 
 b) Après la corde à sauter, 35 battements : [nombre ex3-b court] bpm, soit [nombre ex3-c court] bpm de plus.
 
-## Exercice 4 : Le corps pendant une course ⭐
+## Exercice 4 : Le corps pendant une course 🎓
 
 **Document :** une jeune adulte au repos, puis pendant une course *(données écrites pour l'exercice)*.
 

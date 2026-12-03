@@ -23,7 +23,7 @@ Numérote les étapes de 2 à 5. *Exemple :* montrer sa carte électorale et une
 | Signer la liste d'émargement. | [nombre ex2-c] |
 | Prendre une enveloppe et des bulletins. | [nombre ex2-d] |
 
-## Exercice 3 : Situation pratique — comme au brevet ⭐
+## Exercice 3 : Situation pratique — comme au brevet 🎓
 
 ::::colonnes
 > **Document 1 :** « La souveraineté nationale appartient au peuple qui l'exerce par ses représentants et par la voie du référendum. » — Constitution du 4 octobre 1958, article 3

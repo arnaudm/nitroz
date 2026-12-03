@@ -53,7 +53,7 @@ Un rectangle mesure $x$ cm de large et $(x + 5)$ cm de long. Son périmètre est
 
 3\. Largeur : [nombre ex3-c court] cm $\qquad$ Longueur : [nombre ex3-d court] cm
 
-## Exercice 4 : Deux programmes de calcul ⭐
+## Exercice 4 : Deux programmes de calcul 🎓
 
 **Programme A :** choisir un nombre ; le multiplier par 4 ; soustraire 3.\
 **Programme B :** choisir un nombre ; lui ajouter 5 ; multiplier le résultat par 2.

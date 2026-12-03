@@ -31,7 +31,7 @@ Coche la bonne case. *Exemple :* l'Indonésie (1949), après des combats contre 
 | d) La Côte d'Ivoire, en 1960, par un accord avec la France, sans combats | [choix ex2-d] ○ | ○ |
 | e) Le Ghana, en 1957, après des élections organisées par les Britanniques | [choix ex2-e] ○ | ○ |
 
-## Exercice 3 : Analyser une déclaration de l'ONU ⭐
+## Exercice 3 : Analyser une déclaration de l'ONU 🎓
 
 > « 1\. La sujétion des peuples à une subjugation, à une domination et à une exploitation étrangères constitue un déni des droits fondamentaux de l'homme, est contraire à la Charte des Nations Unies et compromet la cause de la paix et de la coopération mondiales.
 >

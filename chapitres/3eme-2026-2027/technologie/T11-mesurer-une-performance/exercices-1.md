@@ -36,7 +36,7 @@ a) Durée moyenne : [nombre ex3-a court] min · b) Écart avec les 13 min annonc
 
 c) L'exigence « au moins 12 min » est respectée : [choix ex3-c] ○ oui ○ non
 
-## Exercice 4 : Le capteur du robot — comme au brevet ⭐
+## Exercice 4 : Le capteur du robot — comme au brevet 🎓
 
 **Document 1.** Un robot aspirateur doit s'arrêter à **30 cm** d'un obstacle. Son capteur est annoncé **précis à 2 cm près**. On le teste devant un obstacle placé au mètre ruban.
 

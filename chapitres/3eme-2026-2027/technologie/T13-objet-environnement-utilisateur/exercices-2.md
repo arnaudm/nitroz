@@ -32,7 +32,7 @@ Recopie l'interacteur du diagramme. *Exemple :* « Ne pas dépasser 45 °C l'ét
 e) Indice le plus bas qui convient pour c), forme IPX… : [texte ex2-e moyen]
 ::::
 
-## Exercice 3 : Le thermostat le plus simple à régler — comme au brevet ⭐
+## Exercice 3 : Le thermostat le plus simple à régler — comme au brevet 🎓
 
 **Document 1 — cahier des charges** *(document écrit pour l'exercice)*. Exigence 1 : temps moyen de réglage de **20 s au plus**. Exigence 2 : chiffres de **15 mm** de haut **au moins**. Exigence 3 : le moins d'erreurs possible.
 

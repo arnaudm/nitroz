@@ -35,7 +35,7 @@ b) L'eau d'un aquarium tropical doit être entre $24$ et $28$ °C. Elle est à $
 
 [rédaction ex2-b 2 lignes]
 
-## Exercice 3 : Le camion peut-il passer ? — comme au brevet ⭐
+## Exercice 3 : Le camion peut-il passer ? — comme au brevet 🎓
 
 > **Document.** Un pont est interdit aux véhicules de plus de $3{,}5$ t, chargement compris. Masse volumique du sable : $1\,600$ kg/m³. Rappel : $m = \rho \times V$ ; $1$ t $= 1\,000$ kg.
 

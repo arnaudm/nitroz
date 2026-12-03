@@ -44,7 +44,7 @@ a) $3$ V aux bornes de la résistance et $20$ mA : $R =$ [nombre ex3-a court] $\
 
 b) $4{,}5$ V aux bornes d'une résistance de $1$ k$\Omega$. En mA : $I =$ [nombre ex3-b court] mA
 
-## Exercice 4 : Le dégivrage de la lunette arrière — comme au brevet ⭐
+## Exercice 4 : Le dégivrage de la lunette arrière — comme au brevet 🎓
 
 > **Document.** La lunette arrière d'une voiture est dégivrée par une résistance chauffante de $1{,}2$ $\Omega$, branchée sur la batterie de $12$ V. Un **fusible** fond, et coupe le courant, si l'intensité dépasse $15$ A.
 

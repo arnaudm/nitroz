@@ -18,7 +18,7 @@ Réponds par une phrase en 1, par le mot du cours en 2. *Exemple :* « 3 actifs 
 
 2\. Quel phénomène le second chiffre illustre-t-il ? [texte ex1-c long]
 
-## Exercice 2 : Développement construit — comme au brevet ⭐
+## Exercice 2 : Développement construit — comme au brevet 🎓
 
 **Sujet :** *Montrez que la plupart des Français vivent aujourd'hui sous l'influence des villes.*
 

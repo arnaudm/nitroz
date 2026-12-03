@@ -34,7 +34,7 @@ Coche la bonne case. *Exemple :* un journal fait l'éloge de l'Allemagne nazie �
 | e) La Milice traque les maquisards. | [choix ex2-e] ○ | ○ |
 | f) Une famille cache des enfants juifs dans sa ferme. | [choix ex2-f] ○ | ○ |
 
-## Exercice 3 : Analyser une loi de Vichy ⭐
+## Exercice 3 : Analyser une loi de Vichy 🎓
 
 > « Nous, Maréchal de France, chef de l'Etat français, / Le conseil des ministres entendu, / Décrétons : […] Art. 2. — L'accès et l'exercice des fonctions publiques et mandats énumérés ci-après sont interdits aux Juifs : […] Membres des corps enseignants ; Officiers des Armées de terre, de Mer et de l'Air ; […] »
 >

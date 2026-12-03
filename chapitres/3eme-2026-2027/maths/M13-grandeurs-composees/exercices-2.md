@@ -42,7 +42,7 @@ b) Cette vitesse, arrondie à l'unité : [nombre ex3-b court] m/s
 
 c) Kenza marche à 5 km/h pendant 36 min. Distance parcourue : [nombre ex3-c court] km
 
-## Exercice 4 : La piscine — comme au brevet ⭐
+## Exercice 4 : La piscine — comme au brevet 🎓
 
 Une piscine a la forme d'un pavé droit : 8 m de long, 4 m de large et 1,5 m de profondeur. On la remplit avec un tuyau dont le débit est de 40 L/min.
 

@@ -37,7 +37,7 @@ Coche le procédé. *Exemple :* « Bravo, quel courage de frapper plus petit que
 
 3\. Recopie les deux noms de lieux du vers « Innocents… », dans l'ordre : [texte ex2-c moyen] puis [texte ex2-d moyen]
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 1\. « Innocents dans un bagne, anges dans un enfer » : [choix ex3-a] ○ comparaison ○ antithèse ○ ironie
 

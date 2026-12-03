@@ -49,7 +49,7 @@ Justifie en comparant deux valeurs du tableau.
 
 [rédaction ex4-g 1 ligne]
 
-## Exercice 5 : Le trajet jusqu'au collège ⭐
+## Exercice 5 : Le trajet jusqu'au collège 🎓
 
 ::::colonnes
 L'histogramme donne le temps de trajet des élèves de la 3ème C. Lis-le pour compléter.

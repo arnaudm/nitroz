@@ -34,7 +34,7 @@ Coche. *Exemple :* « Un téléphone sort avec une batterie qui tient 2 h de plu
 | c) Une ingénieure brevète un mécanisme nouveau, jamais vendu. | [choix ex2-c] ○ | ○ | ○ |
 | d) Le Web (1989) change la façon de s'informer et de communiquer. | [choix ex2-d] ○ | ○ | ○ |
 
-## Exercice 3 : La poubelle qui trie — comme au brevet ⭐
+## Exercice 3 : La poubelle qui trie — comme au brevet 🎓
 
 > **Document 1.** Une poubelle *(inventée)* photographie le déchet ; une IA dit s'il va au bac de tri. Elle a appris avec **5 000 photos** marquées du nom du déchet (« canette », « bouteille »…), toutes prises **en plein jour**, sur **fond blanc**, avec des déchets **propres et entiers**.
 

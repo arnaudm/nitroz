@@ -31,7 +31,7 @@ c) Les trois tests sont bons. On cherche : [choix ex2-c] ○ une pile ○ un fil
 d) Les piles d'abord, car : [choix ex2-d] ○ c'est le test le plus simple ○ c'est la pièce la plus chère
 ::::
 
-## Exercice 3 : Quel aspirateur ? — comme au brevet ⭐
+## Exercice 3 : Quel aspirateur ? — comme au brevet 🎓
 
 > **Document 1 — besoin d'une famille.** Exigence 1 : indice de réparabilité d'au moins **7/10**. Exigence 2 : prix de **250 €** au plus. Exigence 3 : l'indice le plus **haut** possible.
 

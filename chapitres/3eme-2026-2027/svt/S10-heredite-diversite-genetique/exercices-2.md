@@ -27,7 +27,7 @@ Groupe sanguin. Père : **A** et **O** ; mère : **B** et **O**. Écris les deux
 
 Combien de ces 4 combinaisons ont deux allèles O ? [nombre ex2-e court]
 
-## Exercice 3 : Vrais et faux jumeaux — comme au brevet ⭐
+## Exercice 3 : Vrais et faux jumeaux — comme au brevet 🎓
 
 **Document 1.** Les **vrais jumeaux** viennent d'une seule cellule-œuf, qui s'est séparée en deux. Les **faux jumeaux** viennent de deux ovules fécondés par deux spermatozoïdes.
 

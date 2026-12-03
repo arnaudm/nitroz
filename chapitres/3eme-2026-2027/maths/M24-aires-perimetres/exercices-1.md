@@ -45,7 +45,7 @@ c) $2$ ha $=$ [nombre ex3-c moyen] m²
 d) $6\ \text{km}^2 =$ [nombre ex3-d moyen] ha
 ::::
 
-## Exercice 4 : Le jardin ⭐
+## Exercice 4 : Le jardin 🎓
 
 Un jardin rectangulaire mesure 12 m sur 8 m. Au milieu, on creuse un bassin en forme de disque, de 2 m de rayon. Le reste du jardin est semé de gazon.
 

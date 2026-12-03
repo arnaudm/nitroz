@@ -35,7 +35,7 @@ e) Justifie ton choix en deux phrases : l'exigence 1, puis l'exigence 2, avec le
 
 [rédaction ex1-e 3 lignes]
 
-## Exercice 2 : La barrière de parking, comme au brevet ⭐
+## Exercice 2 : La barrière de parking, comme au brevet 🎓
 
 Une voiture arrive : le **capteur de présence** la détecte. La **carte programmable** commande le **variateur**, qui alimente le **moteur électrique** à partir du **secteur 230 V**. Un **réducteur à engrenages** fait pivoter la barrière, et le **feu bicolore** passe au vert. *(Document écrit pour l'exercice.)*
 

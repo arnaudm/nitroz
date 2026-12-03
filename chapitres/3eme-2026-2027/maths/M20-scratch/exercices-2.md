@@ -78,7 +78,7 @@ b) Ligne à corriger n° [nombre ex3-b court]
 c) Ligne corrigée, sans ajouter de calcul : [texte ex3-c moyen]
 ::::
 
-## Exercice 4 : Le triangle d'Emma ⭐
+## Exercice 4 : Le triangle d'Emma 🎓
 
 Emma veut tracer un triangle équilatéral de côté 50 pas. Voici son script.
 

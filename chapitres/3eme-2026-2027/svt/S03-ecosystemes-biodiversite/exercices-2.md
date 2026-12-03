@@ -13,7 +13,7 @@ Pour chaque phrase, coche le niveau de biodiversité dont il s'agit. *Exemple :*
 | b) Trente espèces d'oiseaux vivent dans ce jardin. | [choix ex1-b] ○ | ○ | ○ |
 | c) Les escargots de cette espèce ont des coquilles de couleurs différentes. | [choix ex1-c] ○ | ○ | ○ |
 
-## Exercice 2 : Les abeilles et les pesticides — comme au brevet ⭐
+## Exercice 2 : Les abeilles et les pesticides — comme au brevet 🎓
 
 Les abeilles assurent la **pollinisation** des fleurs, indispensable à la formation des fruits. Leurs populations diminuent : **un pesticide peut-il en être responsable ?**
 

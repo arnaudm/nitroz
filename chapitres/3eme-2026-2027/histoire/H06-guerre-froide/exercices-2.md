@@ -25,7 +25,7 @@ duree: 20 min
 4\. Comment la crise se termine-t-elle ? [choix ex1-d] ○ par une guerre nucléaire ○ par le retrait des missiles soviétiques ○ par l'invasion de Cuba
 ::::
 
-## Exercice 2 : Développement construit — comme au brevet ⭐
+## Exercice 2 : Développement construit — comme au brevet 🎓
 
 **Sujet** : Montrez que, de 1947 à 1991, **deux blocs** s'affrontent **sans guerre directe**.
 

@@ -35,7 +35,7 @@ d) Œufs de truite fécondés : [choix ex2-d] ○ sexuée ○ asexuée
 
 e) Les plants obtenus en a) et c) sont : [choix ex2-e] ○ identiques à leur parent ○ tous différents
 
-## Exercice 3 : Les œufs de la grenouille rousse ⭐
+## Exercice 3 : Les œufs de la grenouille rousse 🎓
 
 Au printemps, la femelle pond environ 1 500 œufs dans une mare ; le mâle libère ses spermatozoïdes dessus. Beaucoup d'œufs et de têtards sont mangés ou meurent si la mare sèche. *(Données écrites pour l'exercice.)*
 

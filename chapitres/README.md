@@ -9,7 +9,7 @@ Les consignes de rédaction des fiches : à suivre pour tout nouveau chapitre et
 
 ## Ce qu'est un chapitre
 
-Un chapitre est l'unité de travail : un code (`M05`), un cours, deux feuilles d'exercices, un corrigé, et trois étoiles à gagner.
+Un chapitre est l'unité de travail : un code (`M05`), un cours, deux feuilles d'exercices, un corrigé, et trois étoiles à gagner : une étoile s'allume quand l'élève réussit une feuille à 80 % ou plus.
 
 | Fiche | Fichier | Quand l'élève s'en sert |
 |---|---|---|
@@ -121,7 +121,7 @@ Une feuille est un **formulaire à l'écran** : chaque question est corrigée au
 - **L'en-tête** : `titre` (le même que la fiche de cours), `duree` (environ 15 min pour la feuille 1, 20 min pour la feuille 2), et `calculatrice: oui` ou `non` quand la feuille a des calculs. Rien d'autre. Une calculatrice permise pour un seul exercice se dit dans sa consigne.
 - **En tête de feuille, seulement ce qui vaut pour toute la feuille** : des données utiles. Une consigne sur la forme des réponses (« écris les étapes ») va sur l'exercice concerné.
 - **2 à 4 exercices**, titrés `## Exercice 1 : …`, numérotés dans l'ordre. Ces titres sont repris sur le site comme étapes de la séance (« Exercice 1 · Échauffement : les priorités ») : court, parlant, souvent un verbe à l'infinitif (« Trouver le sujet », « Calculer l'hypoténuse »).
-- **Du plus simple au plus difficile.** Le premier exercice est un échauffement : l'élève doit réussir vite. Le dernier, marqué ⭐ dans son titre, est dans le style du brevet.
+- **Du plus simple au plus difficile.** Le premier exercice est un échauffement : l'élève doit réussir vite. Une feuille peut finir par un exercice dans le style du brevet, marqué 🎓 dans son titre ; ce n'est pas obligatoire. Le ⭐ est réservé aux étoiles gagnées : il n'apparaît jamais dans une fiche.
 - **La feuille 1** applique directement le cours. **La feuille 2** vérifie, deux jours plus tard, ce qui est resté : pas de question qui demande de relire le cours, et des énoncés différents de la feuille 1.
 - **Dans un exercice, dans cet ordre** : la consigne, l'exemple, l'indice s'il y en a un, les questions.
 - **Une consigne courte par exercice, avec un verbe d'action** : calcule, écris, complète, coche, choisis, explique, justifie. Elle dit ce qu'on écrit dans le champ : « Écris seulement le résultat », « Écris les étapes, une par ligne ».
@@ -227,7 +227,7 @@ b) Le gaz que les muscles rejettent (sa formule chimique) : [texte ex1-b court f
 
 ### L'exemple
 
-**Un exemple résolu ouvre chaque exercice**, juste après la consigne : l'élève voit exactement ce qu'on attend. Seul l'exercice ⭐ n'en a pas : il reste au format du brevet. L'exemple n'est pas une question : il n'a pas d'identifiant ni d'entrée dans le corrigé.
+**Un exemple résolu ouvre chaque exercice**, juste après la consigne : l'élève voit exactement ce qu'on attend. Seul un exercice 🎓 n'en a pas : il reste au format du brevet. L'exemple n'est pas une question : il n'a pas d'identifiant ni d'entrée dans le corrigé.
 
 - **D'autres valeurs que les questions**, et jamais une de leurs réponses.
 - **La forme exacte des réponses de l'exercice** : ce que l'élève écrirait dans le champ, ni plus ni moins. Une lettre si le champ attend une lettre, une fraction irréductible si le champ attend une fraction irréductible, le groupe entier si le champ attend un groupe recopié.
@@ -406,8 +406,8 @@ Option B
 2. `cd api && npx mocha --require tsx --reporter spec test/features/tracks/ContentTest.ts` (quelques secondes, sans base ; `pnpm test` le lance aussi) : voir « Le test des fiches ».
 3. Relire les quatre fiches avec cette liste :
    - le cours a 2 à 4 parties titrées, un exemple corrigé, un piège, un « À retenir » de 3 à 5 points ;
-   - chaque feuille va du facile au type brevet (⭐), avec des consignes faisables à l'écran ;
-   - chaque exercice, sauf le ⭐, commence par un exemple résolu, à la forme exacte des réponses ;
+   - chaque feuille va du plus simple au plus difficile, avec des consignes faisables à l'écran ;
+   - chaque exercice, sauf un exercice 🎓, commence par un exemple résolu, à la forme exacte des réponses ;
    - chaque question a son format, et sa consigne ne laisse qu'une réponse juste ;
    - chaque champ hors tableau a sa taille, aucun dans une cellule ; dans un texte à trous, les champs d'une même phrase ont la même ;
    - `formule` sur chaque champ ou zone dont la réponse s'écrit avec un exposant ou un indice, et seulement sur `texte`, `liste`, `calcul`, `rédaction` ;

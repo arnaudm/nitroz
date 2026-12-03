@@ -42,7 +42,7 @@ b) Dans le tube 2, il manque : [choix ex3-b] ○ le dioxygène ○ l'eau
 c) Pour rouiller, le fer a besoin : [choix ex3-c] ○ de dioxygène seulement ○ d'eau seulement ○ des deux
 ::::
 
-## Exercice 4 : Le trajet en voiture ⭐
+## Exercice 4 : Le trajet en voiture 🎓
 
 > **Document.** Une voiture à essence rejette en moyenne 120 g de dioxyde de carbone par kilomètre. Une famille habite à 6 km du collège ; chaque jour d'école, la voiture fait un aller-retour. L'année compte 150 jours d'école.
 

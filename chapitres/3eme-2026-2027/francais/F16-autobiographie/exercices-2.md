@@ -3,7 +3,7 @@ titre: Se raconter, se représenter : l'autobiographie
 duree: 20 min
 ---
 
-## Exercice 1 : Analyser un souvenir — comme au brevet ⭐
+## Exercice 1 : Analyser un souvenir — comme au brevet 🎓
 
 > J'avais sept ans quand nous avons quitté la maison de ma grand-mère. Je revois encore le camion bleu garé devant la grille, et ma mère qui comptait les cartons à voix basse. Je n'ai pas pleuré : j'étais bien trop occupé à cacher mon chat dans mon sac à dos. Aujourd'hui, quand je repense à ce matin-là, je comprends que ma mère, elle, retenait ses larmes.
 >

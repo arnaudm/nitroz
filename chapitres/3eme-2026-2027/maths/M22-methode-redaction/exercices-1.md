@@ -36,7 +36,7 @@ $M \in [AB]$, $N \in [AC]$, $(MN) \parallel (BC)$, $AM = 3$ cm, $AB = 9$ cm et $
 
 **Or**, d'après [texte ex3-c long], $\dfrac{AM}{AB} = \dfrac{AN}{AC} = \dfrac{MN}{BC}$. **Donc** $\dfrac{3}{9} = \dfrac{MN}{12}$, et $MN =$ [nombre ex3-d court] cm.
 
-## Exercice 4 : Le raccourci de Sami ⭐
+## Exercice 4 : Le raccourci de Sami 🎓
 
 Un terrain rectangulaire mesure 40 m de long et 30 m de large. Pour aller d'un coin au coin opposé, Sami traverse en diagonale au lieu de longer les bords. Combien de mètres économise-t-il ? Rédige ta réponse.
 

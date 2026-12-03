@@ -47,7 +47,7 @@ e) Le festival de Cannes : [texte ex2-e court]
 f) Des vins exportés : [texte ex2-f court]
 ::::
 
-## Exercice 3 : Analyser un document ⭐
+## Exercice 3 : Analyser un document 🎓
 
 > **La France dans le monde.** **102 millions** de visiteurs étrangers en 2025 : la 1re destination touristique du monde. Une ZEE de **10,2 millions de km²**, la 2e du monde, à 97 % grâce aux territoires ultramarins. **614,7 milliards d'euros** de marchandises vendues à l'étranger en 2025, mais **69,2 milliards** de plus achetés que vendus. *(Atout France ; Shom ; douanes)*
 

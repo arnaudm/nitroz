@@ -25,7 +25,7 @@ duree: 20 min
 
 5\. La date du document 1, telle que l'écrit sa source (jour, mois en lettres, année) : [texte ex1-f long]
 
-## Exercice 2 : Développement construit — comme au brevet ⭐
+## Exercice 2 : Développement construit — comme au brevet 🎓
 
 **Sujet** : Montrez comment les colonies deviennent **indépendantes**, puis trouvent leur **place dans le monde**.
 

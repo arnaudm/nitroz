@@ -44,7 +44,7 @@ Nomme les fleuves (lettres) et les montagnes (chiffres), avec leurs accents. *Ex
 5. [texte ex2-i moyen]
 ::::
 
-## Exercice 3 : Quel fleuve ? ⭐
+## Exercice 3 : Quel fleuve ? 🎓
 
 Pour chaque ville, coche le fleuve qui la traverse.
 

@@ -55,7 +55,7 @@ Que fait le chauffage pour chaque température ? Écris *allumé* ou *éteint*. 
 |---|---|---|
 | [texte ex3-a] | [texte ex3-b] | [texte ex3-c] |
 
-## Exercice 4 : ET ou OU ? ⭐
+## Exercice 4 : ET ou OU ? 🎓
 
 Un four démarre avec le test : *si (porte fermée) **ET** (bouton appuyé) alors démarrer*. Coche ce que fait le four dans chaque cas.
 

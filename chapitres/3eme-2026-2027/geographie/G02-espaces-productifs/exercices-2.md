@@ -3,7 +3,7 @@ titre: Les espaces productifs et leurs évolutions
 duree: 20 min
 ---
 
-## Exercice 1 : Analyser un document — comme au brevet ⭐
+## Exercice 1 : Analyser un document — comme au brevet 🎓
 
 > Autrefois, la ville vivait de ses mines de charbon et de ses hauts fourneaux. Dans les années 1980, les usines ont fermé les unes après les autres et des milliers d'ouvriers ont perdu leur emploi. Aujourd'hui, la ville se transforme : un grand musée a ouvert sur un ancien site minier, des entrepôts logistiques se sont installés près de l'autoroute qui mène vers la Belgique et l'Allemagne, et une école d'ingénieurs forme les jeunes aux métiers du numérique.
 >

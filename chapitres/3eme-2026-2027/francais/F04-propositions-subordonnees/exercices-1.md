@@ -32,7 +32,7 @@ La subordonnée est en gras. Coche sa nature (*Interrogative* = interrogative in
 | e) Voici le livre **dont tu parlais**. | [choix ex2-e] ○ | ○ | ○ | ○ |
 | f) Je reste **parce que j'ai froid**. | [choix ex2-f] ○ | ○ | ○ | ○ |
 
-## Exercice 3 : Le sens de la circonstancielle ⭐
+## Exercice 3 : Le sens de la circonstancielle 🎓
 
 Écris la fonction de la subordonnée en gras, sous la forme « CC de … » : *temps, cause, conséquence, but, condition, concession*.
 

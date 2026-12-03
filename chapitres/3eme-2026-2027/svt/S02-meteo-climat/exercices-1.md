@@ -23,7 +23,7 @@ Explique ce qui se passe à chaque étape numérotée : une ligne par étape, de
 
 [rédaction ex2-a 4 lignes formule]
 
-## Exercice 3 : D'où viennent les gaz ? ⭐
+## Exercice 3 : D'où viennent les gaz ? 🎓
 
 Pour chaque activité, écris le gaz à effet de serre rejeté (**CO₂** ou **méthane**).
 

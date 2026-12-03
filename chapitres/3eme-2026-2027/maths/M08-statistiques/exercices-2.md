@@ -44,7 +44,7 @@ c) Note médiane : [nombre ex2-c court]
 d) Étendue : [nombre ex2-d court]
 ::::
 
-## Exercice 3 : Le club de course — comme au brevet ⭐
+## Exercice 3 : Le club de course — comme au brevet 🎓
 
 Voici les temps, en minutes, de 9 coureuses et coureurs d'un club sur 5 km :
 

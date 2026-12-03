@@ -25,7 +25,7 @@ duree: 15 min
 3. *« J'ai vu tomber le mur de Berlin. Voici ce que fut cette nuit pour tout un peuple. »* → [texte ex2-c long]
 4. *« Dans ce roman, Julien, quinze ans, vit dans la même ville que l'auteur au même âge et connaît les mêmes chagrins. »* → [texte ex2-d long]
 
-## Exercice 3 : Rousseau, *Les Confessions* ⭐
+## Exercice 3 : Rousseau, *Les Confessions* 🎓
 
 > Je forme une entreprise qui n'eut jamais d'exemple, et dont l'exécution n'aura point d'imitateur. Je veux montrer à mes semblables un homme dans toute la vérité de la nature, et cet homme, ce sera moi.
 >

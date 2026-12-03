@@ -28,7 +28,7 @@ b) Effet du sel sur la germination. Test : 20 graines de radis sur coton imbibé
 ○ 20 graines sur du coton imbibé d'eau salée, à 5 °C\
 ○ 20 graines sur du coton imbibé d'eau sans sel, à 20 °C
 
-## Exercice 3 : Le pain qui moisit, comme au brevet ⭐
+## Exercice 3 : Le pain qui moisit, comme au brevet 🎓
 
 Lina met 5 tranches de pain humidifiées, en sacs fermés, au placard, et 5 autres au réfrigérateur. Sept jours plus tard, elle mesure la surface couverte de moisissures. *(Document écrit pour l'exercice.)*
 

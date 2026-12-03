@@ -25,7 +25,7 @@ L'océan Atlantique s'élargit d'environ **2,5 cm par an**. *Aide : 1 km = 100 0
 
 Donc il s'élargit de [nombre ex2-b court] m en 100 ans ; il a fallu environ [nombre ex2-c court] millions d'années.
 
-## Exercice 3 : Les séismes du Japon — comme au brevet ⭐
+## Exercice 3 : Les séismes du Japon — comme au brevet 🎓
 
 Au large du Japon, une plaque océanique s'enfonce sous une autre plaque. Des scientifiques ont mesuré la profondeur des séismes en fonction de leur distance à la fosse océanique.
 

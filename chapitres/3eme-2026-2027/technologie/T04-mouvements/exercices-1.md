@@ -39,7 +39,7 @@ b) Ce montage est : [choix ex3-c] ○ un réducteur ○ un multiplicateur
 
 c) Moteur à 900 tr/min, poulie motrice de 6 cm, réceptrice de 18 cm : [nombre ex3-d court] tr/min
 
-## Exercice 4 : Le portail coulissant ⭐
+## Exercice 4 : Le portail coulissant 🎓
 
 ::::colonnes
 [figure portail 70mm]

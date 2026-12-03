@@ -36,7 +36,7 @@ Coche la bonne case. *Exemple :* « Tous les pays de l'UE ont l'euro. » → **f
 | d) Un Français peut aller travailler en Espagne sans autorisation spéciale. | [choix ex2-d] ○ | ○ |
 | e) La citoyenneté européenne a été créée par le traité de Maastricht. | [choix ex2-e] ○ | ○ |
 
-## Exercice 3 : Emma vit à Lisbonne ⭐
+## Exercice 3 : Emma vit à Lisbonne 🎓
 
 Emma, 25 ans, est française. Elle vit et travaille à Lisbonne, au Portugal (pays de l'UE).
 Coche **les deux** élections auxquelles elle peut voter **au Portugal**.

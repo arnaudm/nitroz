@@ -51,7 +51,7 @@ c) $x^2 = -4$ a-t-elle une solution ? [choix ex3-g] ○ oui ○ non
 d) $x^2 = 20$. Valeurs exactes : $x =$ [expression ex3-h moyen] (la positive) ou $x =$ [expression ex3-i moyen] (la négative).\
 Arrondies au centième : [liste ex3-j moyen]
 
-## Exercice 4 : Le jardin carré ⭐
+## Exercice 4 : Le jardin carré 🎓
 
 Un jardin carré a une aire de $40\ \text{m}^2$.
 

@@ -32,7 +32,7 @@ d) Épaisseur : [nombre ex2-d court] mm
 e) Couches de 0,2 mm, à plat : [nombre ex2-e court]
 ::::
 
-## Exercice 3 : L'enseigne transparente — comme au brevet ⭐
+## Exercice 3 : L'enseigne transparente — comme au brevet 🎓
 
 **Document 1 — besoin** *(document écrit pour l'exercice)*. Le club photo veut une enseigne découpée au laser dans une plaque **transparente**. Le contour mesure **2,5 m**. Exigence : la découpe la plus **rapide** possible.
 

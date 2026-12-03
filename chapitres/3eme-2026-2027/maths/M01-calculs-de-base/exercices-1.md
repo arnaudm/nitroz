@@ -72,7 +72,7 @@ f) $(-1) \times (-1) \times (-1) \times (-1) =$ [nombre ex3-f court]
 
 ::::
 
-## Exercice 4 : Tout mélangé ⭐
+## Exercice 4 : Tout mélangé 🎓
 
 Calcule. Écris les étapes, une par ligne.
 

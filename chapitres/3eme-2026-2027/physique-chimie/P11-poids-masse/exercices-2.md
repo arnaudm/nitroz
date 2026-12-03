@@ -50,7 +50,7 @@ a) Si $m_A$ est multipliée par 2, $F$ est : [choix ex3-a] ○ multipliée par 2
 
 b) Si $d$ est multipliée par 2, $F$ est : [choix ex3-b] ○ multipliée par 2 ○ divisée par 2 ○ divisée par 4
 
-## Exercice 4 : Un robot sur Mars — comme au brevet ⭐
+## Exercice 4 : Un robot sur Mars — comme au brevet 🎓
 
 > **Document.** Le robot Perseverance s'est posé sur Mars en février 2021. Sa masse est de 1 025 kg. Sur Terre, $g = 9{,}8$ N/kg ; sur Mars, $g = 3{,}7$ N/kg.
 

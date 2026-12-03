@@ -29,7 +29,7 @@ c) « Des pas au grenier, cette nuit encore. Je monte : personne. Pourtant, dans
 
 d) « Il pleure dans mon cœur / Comme il pleut sur la ville, / Quelle est cette langueur / Qui pénètre mon cœur ? » (Verlaine) [choix ex2-d] ○ lyrique ○ épique ○ satirique
 
-## Exercice 3 : Comme au brevet ⭐
+## Exercice 3 : Comme au brevet 🎓
 
 > Rien n'était si beau, si leste, si brillant, si bien ordonné que les deux armées. Les trompettes, les fifres, les hautbois, les tambours, les canons, formaient une harmonie telle qu'il n'y en eut jamais en enfer. Les canons renversèrent d'abord à peu près six mille hommes de chaque côté ; ensuite la mousqueterie ôta du meilleur des mondes environ neuf à dix mille coquins qui en infectaient la surface.
 >

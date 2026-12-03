@@ -35,9 +35,9 @@ c) rapide + *-ment* → [texte ex2-c moyen]
 d) gentil + *-esse* → [texte ex2-d moyen]
 ::::
 
-## Exercice 3 : Un mot, plusieurs sens
+## Exercice 3 : Le sens d'un mot
 
-Coche le sens du mot *pièce* dans chaque phrase. *Exemple :* « Sa chambre est la plus petite pièce de l'appartement. » → partie d'un logement
+1\. Coche le sens du mot *pièce* dans chaque phrase. *Exemple :* « Sa chambre est la plus petite pièce de l'appartement. » → partie d'un logement
 
 | Phrase | Monnaie | Partie d'un logement | Œuvre de théâtre |
 |---|---|---|---|
@@ -45,7 +45,17 @@ Coche le sens du mot *pièce* dans chaque phrase. *Exemple :* « Sa chambre est 
 | b) La troupe joue une pièce de Molière. | [choix ex3-b] ○ | ○ | ○ |
 | c) Leur maison compte cinq pièces. | [choix ex3-c] ○ | ○ | ○ |
 
-## Exercice 4 : Comme au brevet ⭐
+2\. Grâce aux racines grecques et latines, complète chaque phrase. *Exemple :* La *biologie* est l'étude de la vie (*bio* = vie, *logie* = étude).
+
+d) Un *chronomètre* mesure le [texte ex3-d moyen].
+
+e) Un *hydravion* décolle et se pose sur [texte ex3-e moyen].
+
+f) Un animal *herbivore* [texte ex3-f moyen] de l'herbe.
+
+g) Un *télescope* sert à observer ce qui est [texte ex3-g moyen].
+
+## Exercice 4 : Comme au brevet 🎓
 
 > Demain, dès l'aube, à l'heure où blanchit la campagne,\
 > Je partirai. Vois-tu, je sais que tu m'attends.\

@@ -31,7 +31,7 @@ Justifie **deux** de tes réponses :
 
 [rédaction ex2-f 2 lignes]
 
-## Exercice 3 : La loi de 1905 ⭐
+## Exercice 3 : La loi de 1905 🎓
 
 > « Article premier. La République assure la liberté de conscience. Elle garantit le libre exercice des cultes sous les seules restrictions édictées ci-après dans l'intérêt de l'ordre public.
 > Art. 2. La République ne reconnaît, ne salarie ni ne subventionne aucun culte. »

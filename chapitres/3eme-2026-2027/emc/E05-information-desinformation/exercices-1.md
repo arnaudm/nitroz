@@ -27,7 +27,7 @@ Coche la bonne case. *Exemple :* « Une information peut être fausse même si e
 | d) Une vieille photo peut être republiée comme si elle était récente. | [choix ex2-d] ○ | ○ |
 | e) Un lanceur d'alerte est payé pour révéler des informations. | [choix ex2-e] ○ | ○ |
 
-## Exercice 3 : Un message inquiétant ⭐
+## Exercice 3 : Un message inquiétant 🎓
 
 > **Document :** Message publié par un compte anonyme et partagé 15 000 fois : « URGENT !!! On nous cache tout : l'eau du robinet de notre ville est empoisonnée. Les médias se taisent ! Partagez avant que ce message soit supprimé ! » Le site de la mairie publie chaque mois les analyses de l'eau : elles sont conformes. *(Situation écrite pour l'exercice.)*
 

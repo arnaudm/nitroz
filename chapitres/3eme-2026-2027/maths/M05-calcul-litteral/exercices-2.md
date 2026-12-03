@@ -58,7 +58,7 @@ b) Pour $x = -1$ : $A =$ [nombre ex3-b court]
 c) Pour $x = 0$ : $A =$ [nombre ex3-c court]
 ::::
 
-## Exercice 4 : Le programme de calcul ⭐
+## Exercice 4 : Le programme de calcul 🎓
 
 **Programme :** choisir un nombre ; ajouter 6 ; multiplier par le nombre de départ ; ajouter 9.
 

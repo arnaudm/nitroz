@@ -32,7 +32,7 @@ Coche la bonne case. *Exemple :* l'URSS → bloc de l'Est.
 | e) Des élections libres avec plusieurs partis | [choix ex2-e] ○ | ○ |
 | f) Le pacte de Varsovie | [choix ex2-f] ○ | ○ |
 
-## Exercice 3 : Analyser une photographie ⭐
+## Exercice 3 : Analyser une photographie 🎓
 
 ::::colonnes
 [image pont-aerien-berlin-1948.jpg 70mm]

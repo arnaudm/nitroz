@@ -29,7 +29,7 @@ Les carrés calculés : $DF^2 =$ [nombre ex2-d court] $+$ [nombre ex2-e court] $
 
 Donc $DF =$ [expression ex2-g court] $=$ [nombre ex2-h court] cm
 
-## Exercice 3 : À toi de rédiger ⭐
+## Exercice 3 : À toi de rédiger 🎓
 
 Le triangle $MNP$ est rectangle en $M$, avec $MN = 5$ cm et $MP = 7$ cm.
 Calcule $NP$. Donne la valeur exacte, puis l'arrondi au dixième.
