@@ -11,6 +11,7 @@ import family from './features/family/family.routes';
 import friends, { links as friendLinks } from './features/friends/friends.routes';
 import invitations from './features/invitations/invitations.routes';
 import rewards from './features/rewards/rewards.routes';
+import team from './features/team/team.routes';
 import studySessions from './features/study-sessions/study-sessions.routes';
 import today from './features/today/today.routes';
 import tracks from './features/tracks/tracks.routes';
@@ -30,6 +31,7 @@ export const init = (app: Express) => {
   app.api('/invitations', invitations);
   app.api('/rewards', rewards);
   app.api('/study-sessions', studySessions);
+  app.api('/team', team);
   app.api('/today', today);
   app.api('/tracks', tracks);
 };

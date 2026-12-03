@@ -151,7 +151,8 @@ export function InvitationPage() {
         )}
         {consent && (
           <p className="text-muted">
-            {name} pourra ajouter des amis sur Nitroz. Ils ne verront que son prénom et son avatar.
+            {name} pourra ajouter des amis sur Nitroz. Ils verront son prénom, son avatar, le nombre
+            de séances de sa semaine et sa série. Jamais ses notes ni ses réponses.
           </p>
         )}
         {!consent && (

@@ -66,7 +66,7 @@ describe('FriendLinkPage', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Voir mes amis' })).toHaveAttribute(
       'href',
-      '/reglages/amis',
+      '/team/amis',
     );
     expect(body).toEqual({ code: 'K7P3QX' });
   });

@@ -9,7 +9,7 @@ import { AVATARS } from '../types';
 import type { Me } from '../types';
 
 const tab =
-  'inline-flex min-h-(--hit) items-center rounded-m px-4 font-bold whitespace-nowrap text-muted hover:text-ink aria-[current=page]:bg-fill-2 aria-[current=page]:text-ink aria-[current=page]:shadow-[inset_0_-2px_0_var(--accent)]';
+  'inline-flex min-h-(--hit) items-center rounded-m px-4 font-bold max-sm:px-3 whitespace-nowrap text-muted hover:text-ink aria-[current=page]:bg-fill-2 aria-[current=page]:text-ink aria-[current=page]:shadow-[inset_0_-2px_0_var(--accent)]';
 
 // La coquille de l'espace élève : ses onglets, sa série et son avatar, qui mène aux réglages
 export function StudentShell({ me }: { me: Me }) {
@@ -35,6 +35,9 @@ export function StudentShell({ me }: { me: Me }) {
           >
             Mes chapitres
           </Link>
+          <NavLink to="/team" className={tab}>
+            Ma team
+          </NavLink>
         </nav>
       }
       actions={

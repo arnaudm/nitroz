@@ -27,7 +27,7 @@ function Message({ icon, title, children }: { icon: string; title: string; child
 }
 
 const SEE_FRIENDS = (
-  <ButtonLink to="/reglages/amis" size="big">
+  <ButtonLink to="/team/amis" size="big">
     Voir mes amis
   </ButtonLink>
 );

@@ -164,18 +164,6 @@ export function SettingsPage() {
               </span>
             </Link>
             <Link
-              to="/reglages/amis"
-              className="flex items-center gap-4 rounded-(--r-l) border border-line bg-card px-5.5 py-5 hover:bg-fill-1"
-            >
-              <span aria-hidden="true" className="text-[30px]">
-                🤝
-              </span>
-              <span className="flex flex-col">
-                <b className="font-head font-bold">Mes amis</b>
-                <span className="text-muted">Envoyer ton lien à ceux qui révisent aussi.</span>
-              </span>
-            </Link>
-            <Link
               to="/compte"
               className="flex items-center gap-4 rounded-(--r-l) border border-line bg-card px-5.5 py-5 hover:bg-fill-1"
             >

@@ -26,7 +26,7 @@ describe('InvitationPage', () => {
     expect(screen.getByText(/prévoir une récompense/)).toBeInTheDocument();
     expect(
       screen.getByText(
-        'Léo pourra ajouter des amis sur Nitroz. Ils ne verront que son prénom et son avatar.',
+        'Léo pourra ajouter des amis sur Nitroz. Ils verront son prénom, son avatar, le nombre de séances de sa semaine et sa série. Jamais ses notes ni ses réponses.',
       ),
     ).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Je suis d’accord' }));

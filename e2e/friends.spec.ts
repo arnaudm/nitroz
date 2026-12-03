@@ -12,10 +12,13 @@ const audit = async (page: Page) => {
   expect(results.violations).toEqual([]);
 };
 
-// Le code d'ami d'un élève, lu sur « Mes amis »
+// Le code d'ami d'un élève, lu sur « Mes amis », depuis « Ma team »
 const myCode = async (page: Page) => {
-  await page.goto('/reglages');
-  await page.getByRole('link', { name: /Mes amis/ }).click();
+  await page
+    .getByRole('navigation', { name: 'Menu' })
+    .getByRole('link', { name: 'Ma team' })
+    .click();
+  await page.getByRole('link', { name: 'Inviter un ami' }).click();
   return (await page.getByText(/^[A-HJ-NP-Z2-9]{6}$/).textContent())!;
 };
 
@@ -53,6 +56,12 @@ test.describe('les amis', () => {
     await audit(other);
     await other.getByRole('link', { name: 'Voir mes amis' }).click();
     await expect(other.getByRole('heading', { name: 'Tes amis (1)' })).toBeVisible();
+    // dans « Ma team », la carte de Zoé, puis celle de Léo
+    await other.getByRole('link', { name: '← Ma team' }).click();
+    await expect(other.getByRole('heading', { name: 'Cette semaine' })).toBeVisible();
+    await expect(other.getByRole('heading', { level: 3 })).toHaveText(['Léo', 'Léo']);
+    await expect(other.getByText('Pas encore de séance cette semaine')).toHaveCount(2);
+    await audit(other);
     await otherContext.close();
 
     await page.reload();
@@ -62,15 +71,21 @@ test.describe('les amis', () => {
     await expect(page.getByText('Pas encore d’amis ici.', { exact: false })).toBeVisible();
   });
 
-  test('le lien et le code tiennent sur un téléphone', async ({ page }) => {
+  test('les onglets, le lien et le code tiennent sur un téléphone', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     const leo = await createStudent({ onboarded: true });
     await new TodayPage(page).loginWith(leo.token);
-    await myCode(page);
+    const overflow = () =>
+      page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
 
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    );
-    expect(overflow).toBe(0);
+    await myCode(page);
+    expect(await overflow()).toBe(0);
+    await page.goto('/team');
+    await expect(
+      page.getByText('Ta team est vide pour l’instant.', { exact: false }),
+    ).toBeVisible();
+    expect(await overflow()).toBe(0);
   });
 });

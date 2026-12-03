@@ -35,8 +35,9 @@ export function DataNotice({ titleId, titled = true }: { titleId?: string; title
           réponses.
         </li>
         <li>
-          Tes amis sur Nitroz : ton prénom et ton avatar, rien d’autre. Un adulte en suivi complet
-          voit le prénom de tes amis.
+          Tes amis sur Nitroz : ton prénom, ton avatar, le nombre de séances de ta semaine et ta
+          série. Jamais tes notes ni tes réponses. Un adulte en suivi complet voit le prénom de tes
+          amis.
         </li>
         <li>
           L’éditeur de Nitroz peut consulter les informations de ton compte (adresse, prénom,

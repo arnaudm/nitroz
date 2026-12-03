@@ -56,8 +56,11 @@ export interface FriendView {
   avatar: string | null;
 }
 
-// Les amis d'un élève, par ordre alphabétique du prénom
-export const friendsOf = async (studentId: number): Promise<FriendView[]> => {
+// Les amis d'un élève, par ordre alphabétique du prénom, puis de la plus ancienne amitié.
+// `userId` reste côté serveur : il ne part jamais vers le navigateur
+export const friendsOf = async (
+  studentId: number,
+): Promise<(FriendView & { userId: number })[]> => {
   const rows = await mine(studentId).order('id').list();
   if (rows.length === 0) {
     return [];
@@ -68,7 +71,12 @@ export const friendsOf = async (studentId: number): Promise<FriendView[]> => {
   return rows
     .map((row) => {
       const other = others.find((u) => u.id === otherOf(row));
-      return { id: row.id, firstName: other?.first_name ?? '', avatar: other?.avatar ?? null };
+      return {
+        id: row.id,
+        userId: otherOf(row),
+        firstName: other?.first_name ?? '',
+        avatar: other?.avatar ?? null,
+      };
     })
     .toSorted((a, b) => a.firstName.localeCompare(b.firstName, 'fr'));
 };

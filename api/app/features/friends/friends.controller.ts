@@ -45,7 +45,11 @@ export const list: ApiHandler = async (req, res: Response<dto.FriendList>) => {
   }
   res.json({
     code: await service.codeOf(student),
-    friends: await service.friendsOf(student.id),
+    friends: (await service.friendsOf(student.id)).map(({ id, firstName, avatar }) => ({
+      id,
+      firstName,
+      avatar,
+    })),
   });
 };
 

@@ -211,8 +211,8 @@ export function FriendsPage() {
   return (
     <>
       <PageTitle>Mes amis</PageTitle>
-      <Link to="/reglages" className="text-xs font-bold text-muted hover:text-ink">
-        ← Mes réglages
+      <Link to="/team" className="text-xs font-bold text-muted hover:text-ink">
+        ← Ma team
       </Link>
       <PageHeading className="mt-1.5 mb-6.5">Mes amis</PageHeading>
       {list.isPending && <p className="text-muted">Chargement…</p>}

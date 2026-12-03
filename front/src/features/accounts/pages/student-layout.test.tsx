@@ -54,6 +54,18 @@ describe('StudentLayout', () => {
     );
   });
 
+  it('ouvre « Ma team », actif aussi sur « Mes amis »', async () => {
+    server.use(
+      http.get('/api/accounts/me', () => HttpResponse.json(aStudent({ onboarded: true }))),
+    );
+
+    renderWithProviders(<StudentLayout />, { route: '/team/amis' });
+
+    const tab = await screen.findByRole('link', { name: 'Ma team' });
+    expect(tab).toHaveAttribute('href', '/team');
+    expect(tab).toHaveAttribute('aria-current', 'page');
+  });
+
   it('renvoie vers la bienvenue tant qu’elle n’est pas faite', async () => {
     renderWithProviders(<StudentLayout />, { route: '/aujourdhui' });
 

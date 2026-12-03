@@ -81,13 +81,11 @@ describe('SettingsPage', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('n’ont pas pu être chargés');
   });
 
-  it('mène à « Mes amis »', async () => {
+  it('ne mène plus à « Mes amis », passé dans « Ma team »', async () => {
     renderPage();
 
-    expect(await screen.findByRole('link', { name: /Mes amis/ })).toHaveAttribute(
-      'href',
-      '/reglages/amis',
-    );
+    expect(await screen.findByRole('link', { name: /Mon compte/ })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Mes amis/ })).not.toBeInTheDocument();
   });
 
   it('mène à « Mon compte »', async () => {

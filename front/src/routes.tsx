@@ -1,5 +1,5 @@
 import { withFaroRouterInstrumentation } from '@grafana/faro-react';
-import { createBrowserRouter } from 'react-router';
+import { createBrowserRouter, Navigate } from 'react-router';
 
 import { FocusLayout } from '@/components/layout/focus-layout';
 import { RouteError } from '@/components/layout/route-error';
@@ -108,10 +108,13 @@ const routes = createBrowserRouter([
                 path: 'reglages/famille',
                 lazy: () => import('@/features/family/pages/my-family-page'),
               },
+              { path: 'team', lazy: () => import('@/features/team/pages/team-page') },
               {
-                path: 'reglages/amis',
+                path: 'team/amis',
                 lazy: () => import('@/features/friends/pages/friends-page'),
               },
+              // « Mes amis » a quitté les réglages pour « Ma team » (US-54)
+              { path: 'reglages/amis', element: <Navigate to="/team/amis" replace /> },
             ],
           },
           {
