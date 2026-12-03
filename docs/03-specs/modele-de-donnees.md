@@ -1,6 +1,6 @@
 # Modèle de données
 
-Version du 24/11/2026, à relire. Il découle du [plan du site](../01-cadrage/plan-du-site.md) et de la [maquette](../02-maquettes/index.html). C'est le modèle physique (tables, colonnes, types). Il est écrit dans la migration [`api/sql/20261124-init.sql`](../../api/sql/20261124-init.sql) et les modèles de [`api/app/models/`](../../api/app/models/).
+Version du 24/11/2026, à relire. Il découle du [plan du site](../01-cadrage/plan-du-site.md) et de la [maquette](../02-maquettes/index.html). C'est le modèle physique (tables, colonnes, types). Il est écrit dans les migrations de [`api/sql/`](../../api/sql/), à partir de [`20261124-init.sql`](../../api/sql/20261124-init.sql), et les modèles de [`api/app/models/`](../../api/app/models/).
 
 Base MySQL 8. Les identifiants sont des `INT AUTO_INCREMENT`, comme dans le squelette.
 
