@@ -6,11 +6,11 @@ titre: Napoléon et l'Empire : une société révolutionnée (1799-1815)
 
 ## 1. Bonaparte prend le pouvoir
 
-En 1799, la France est en guerre et lasse des troubles de la Révolution. Le général **Napoléon Bonaparte**, célèbre pour ses victoires, en profite.
+En 1799, la France est lasse des troubles : le général **Napoléon Bonaparte** en profite.
 
 ::::colonnes
 ::: definition Du Consulat à l'Empire
-Le **9 novembre 1799** (18 brumaire), Bonaparte fait un **coup d'État** : il prend le pouvoir par la force. Il devient **Premier consul** : c'est le **Consulat**. Le **2 décembre 1804**, il est **sacré empereur** à Notre-Dame : c'est l'**Empire** (1804-1815).
+Le **9 novembre 1799** (18 brumaire), Bonaparte fait un **coup d'État**. **Premier consul**, il dirige le **Consulat**. Le **2 décembre 1804**, il est **sacré empereur** à Notre-Dame.
 :::
 
 ::: explication
@@ -24,7 +24,7 @@ Un coup d'État, c'est prendre le pouvoir sans être élu, avec l'aide de soldat
 [colonne]
 
 ::: definition Un pouvoir autoritaire
-Napoléon décide presque seul. La **censure** contrôle les journaux, la **police** surveille les opposants. Il fait approuver ses décisions par **plébiscite** : un vote où le peuple répond seulement oui ou non.
+Napoléon décide presque seul. La **censure** contrôle les journaux, la **police** surveille les opposants. Au **plébiscite**, le peuple répond seulement oui ou non.
 :::
 
 ::: explication
@@ -40,7 +40,7 @@ Un seul chef, qui décide de tout et fait taire ceux qui le critiquent.
 
 ::::colonnes
 ::: definition Code civil (21 mars 1804)
-Recueil de lois sur la vie de tous les jours : famille, mariage, propriété, héritage. Il garde des **acquis de la Révolution** : l'**égalité devant la loi**, le **droit de propriété**, la fin des privilèges. Mais la femme doit **obéissance** à son mari.
+Les lois de la vie privée (famille, propriété). Il garde des **acquis de la Révolution** : **égalité devant la loi**, **propriété**, fin des privilèges. Mais la femme doit **obéissance** à son mari.
 :::
 
 ::: explication
@@ -54,7 +54,7 @@ Une seule loi pour tous, sans privilèges ; mais l'homme commande dans le couple
 [colonne]
 
 ::: definition D'autres créations
-Les **préfets** (1800) dirigent chaque département pour l'État ; les **lycées** (1802) forment les futurs cadres ; la **Légion d'honneur** (1802) récompense les plus méritants. Le **Concordat** (1801) fait la paix avec l'Église. Mais en **1802**, Bonaparte **rétablit l'esclavage**, aboli en 1794.
+Les **préfets** (1800) dirigent les départements pour l'État. Puis le **Concordat** avec l'Église (1801), les **lycées** et la **Légion d'honneur** (1802). Mais en **1802**, il **rétablit l'esclavage**.
 :::
 
 ::: explication
@@ -69,7 +69,7 @@ Des préfets, des lycées, des médailles… et un grand recul : l'esclavage.
 ## 3. L'Empire en Europe
 
 ::: definition Le Grand Empire (1811)
-Après ses victoires (**Austerlitz**, 1805), Napoléon domine l'Europe : **130 départements** et des États alliés ou soumis. Le Code civil et la fin des privilèges s'y répandent. Mais l'occupation réveille le **sentiment national** des peuples dominés (Espagne, 1808). Après la **campagne de Russie** (1812), Napoléon **abdique** (1814), revient, puis est battu à **Waterloo** (18 juin 1815).
+Après **Austerlitz** (1805), Napoléon domine l'Europe. Le Code civil et la fin des privilèges s'y répandent, mais l'occupation réveille le **sentiment national** (Espagne, 1808). Après la **campagne de Russie** (1812), il **abdique** (1814), revient, puis est battu à **Waterloo** (18 juin 1815).
 :::
 
 ::: explication
@@ -82,7 +82,7 @@ Napoléon conquiert l'Europe, puis les peuples se retournent contre lui.
 
 ::::colonnes
 ::: exemple Acquis ou recul ?
-« Tout Français jouira des droits civils » (article 8 du Code civil) : les mêmes droits pour tous, sans privilèges. C'est un **acquis** de la Révolution.
+« Tout Français jouira des droits civils » (article 8 du Code civil) : mêmes droits pour tous. C'est un **acquis** de la Révolution.
 :::
 
 ::: explication
@@ -96,8 +96,8 @@ Comme en 1789 : acquis. Retour avant 1789 : recul.
 [colonne]
 
 ::: piege
-- Le **Consulat** (1799-1804) vient **avant** l'**Empire** (1804-1815).
-- Le Code civil règle la **vie privée** (famille, propriété) : ce n'est pas une constitution.
+- Le **Consulat** (1799) **avant** l'**Empire** (1804).
+- Code civil : la **vie privée**, pas le pouvoir.
 - **1804** : Code civil et sacre. **1815** : Waterloo.
 :::
 
@@ -113,6 +113,6 @@ Consul d'abord, empereur ensuite. Le Code civil, c'est la vie de tous les jours.
 ::: retenir Les repères à connaître
 - **1799** : coup d'État de Bonaparte ; **1804** : Code civil et sacre ; **1815** : Waterloo
 - Un pouvoir **autoritaire** : censure, police, plébiscites
-- Des **acquis** de la Révolution gardés (égalité devant la loi, propriété), mais des reculs : l'esclavage rétabli (1802), la femme soumise au mari
+- **Acquis** gardés (égalité, propriété) ; **reculs** : esclavage rétabli (1802), femme soumise au mari
 - En Europe, l'Empire répand le Code civil, mais réveille le **sentiment national** des peuples
 :::

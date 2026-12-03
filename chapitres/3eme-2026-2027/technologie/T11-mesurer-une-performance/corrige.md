@@ -20,12 +20,6 @@ ex2-c = 4
 ex2-d = 2
 :::
 
-Dans l'ordre du tableau : **3, 1, 4, 2**.
-1. Charger complètement la batterie (pour partir toujours des mêmes conditions).
-2. Allumer la lampe et lancer le chronomètre en même temps.
-3. Arrêter le chronomètre quand la lampe s'éteint, noter la durée.
-4. Recommencer 2 fois, puis calculer la moyenne.
-
 ## Exercice 3
 
 ::: correction

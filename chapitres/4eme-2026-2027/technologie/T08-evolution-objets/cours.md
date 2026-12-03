@@ -6,10 +6,10 @@ titre: L'évolution des objets et l'intelligence artificielle
 
 ::::colonnes
 ::: definition Les mots pour décrire un objet
-- **Besoin** : ce que l'on veut faire (parler à quelqu'un de loin).
+- **Besoin** : ce que l'on veut (parler de loin).
 - **Fonction technique** : ce que doit faire une partie (transmettre la voix).
 - **Principe technique** : comment elle le fait (par un fil, par ondes radio).
-- **Famille** : objets au **même usage** ; **lignée** : même **principe**, de génération en génération.
+- **Famille** : **même usage** ; **lignée** : même **principe**, de génération en génération.
 :::
 
 ::: explication
@@ -60,7 +60,7 @@ Chaque évolution a des plus et des moins. On regarde les deux.
 
 ::: methode Justifier l'évolution d'un objet
 1. Je compare l'**ancien** et le **nouveau** objet.
-2. Je cite ce qui a changé (**principe**, matériau, énergie).
+2. Je cite ce qui a changé (**principe**, énergie).
 3. Je dis à quel **besoin** nouveau cela répond.
 
 *Exemple :* le téléphone devient sans fil (ondes radio) **pour** appeler de partout.
@@ -80,10 +80,10 @@ Ce qui a changé, puis « pour » ou « parce que », puis le besoin.
 ::::colonnes
 ::: definition Une IA apprend avec des données
 - **Supervisé** : des exemples avec la **bonne réponse** (« chat », « chien »).
-- **Non supervisé** : des données **sans réponse** ; elle **regroupe** ce qui se ressemble.
-- **Par renforcement** : elle **essaie** et reçoit des **récompenses**.
+- **Non supervisé** : **sans réponse** ; elle **regroupe** ce qui se ressemble.
+- **Par renforcement** : elle **essaie**, gagne des **récompenses**.
 
-**Usages** : itinéraire, reconnaissance d'un visage, traduction, calcul.
+**Usages** : traduire, reconnaître un visage.
 :::
 
 ::: explication
@@ -97,7 +97,7 @@ Une IA apprend avec des exemples corrigés, en regroupant, ou en essayant.
 [colonne]
 
 ::: piege Le biais d'une IA
-- Une IA ne connaît que ses **données** : s'il manque des cas, elle se trompe sur ces cas. C'est un **biais**.
+- S'il manque des cas dans ses **données**, une IA se trompe sur eux : c'est un **biais**.
 - Elle peut répondre **faux** avec assurance : on **vérifie**.
 :::
 
@@ -108,11 +108,11 @@ Si tu n'as appris à reconnaître les oiseaux qu'avec des photos de pigeons, tu 
 
 Pas de bons exemples, pas de bonnes réponses.
 :::
+::::
 
 ::: retenir
-- **Famille** : même usage ; **lignée** : même principe technique
+- **Famille** : même usage ; **lignée** : même principe
 - **Invention** (nouvelle) → **innovation** (achetée, utilisée)
-- Un objet évolue avec les **besoins**, les inventions et les **contraintes** de la société
+- Un objet évolue avec les **besoins**, les inventions, les **contraintes**
 - **IA** : apprend des données (supervisé, non supervisé, renforcement) ; **biais**
 :::
-::::

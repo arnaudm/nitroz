@@ -15,9 +15,6 @@ ex1-i = parce que
 ex1-j = hélas
 :::
 
-- **Nom** : maison · **Déterminant** : cette · **Adjectif** : joyeux · **Pronom** : nous · **Verbe** : courir
-- **Adverbe** : lentement · **Préposition** : avec · **Conj. de coordination** : mais · **Conj. de subordination** : parce que · **Interjection** : hélas
-
 ## Exercice 2
 
 ::: correction
@@ -98,9 +95,9 @@ ex2-i
   Accepté : les déterminants écrits avec leur nom (« une lumière, la nuit ») ; le type de chaque déterminant précisé ou non.
   À revoir : deux articles définis (*la* et *le*) ; un pronom (*il*, *lui*) pris pour un déterminant.
 ex2-j
-  Attendu : un adjectif de sens proche d'*étrange*, accordé au féminin singulier avec *lumière*.
+  Attendu : un adjectif de sens proche d'*étrange*, accordé au féminin singulier avec *lumière*, sans faute d'orthographe.
   Accepté : l'adjectif seul (« bizarre ») ou avec le nom (« une lumière mystérieuse »).
-  À revoir : un adjectif au masculin (« mystérieux ») ; un adjectif de sens éloigné (« belle », « grande »).
+  À revoir : un adjectif au masculin (« mystérieux ») ; un adjectif de sens éloigné (« belle », « grande ») ; un adjectif mal orthographié (« suprenante », « misterieuse »).
 :::
 
 1. lentement : adverbe · car : conjonction de coordination · il : pronom personnel · étrange : adjectif qualificatif · derrière : préposition · Soudain : adverbe · Qui : pronom interrogatif · chez : préposition

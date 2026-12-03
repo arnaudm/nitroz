@@ -10,8 +10,6 @@ ex1-d = 1804
 ex1-e = 1815
 :::
 
-a) **1799** (le 9 novembre, ou 18 brumaire) · b) **1802** · c) **1804** (le 21 mars) · d) **1804** (le 2 décembre) · e) **1815** (le 18 juin)
-
 ## Exercice 2
 
 ::: correction

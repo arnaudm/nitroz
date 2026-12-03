@@ -11,8 +11,6 @@ ex1-e = I
 ex1-f = A
 :::
 
-a) A · b) S · c) T · d) I · e) I · f) A
-
 ## Exercice 2
 
 ::: correction
@@ -34,8 +32,6 @@ ex3-d = entrepôts {article, presque}
 ex3-e = autoroute et voie ferrée | l'autoroute et la voie ferrée | voie ferrée et autoroute {article, presque}
 ex3-f = porte-conteneurs {article, presque}
 :::
-
-1. Terminal à conteneurs · 2. Raffinerie (pétrochimie, cuves) · 3. Usines · 4. Entrepôts (logistique) · 5. Autoroute et voie ferrée vers l'intérieur du pays et l'Europe · 6. Porte-conteneurs
 
 ::: erreurs-frequentes
 - Croire que la France est surtout un pays industriel ou agricole : **3 emplois sur 4** sont dans les **services**.

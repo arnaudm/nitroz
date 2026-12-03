@@ -82,8 +82,6 @@ ex2-c = 5
 ex2-d = 2
 :::
 
-Prendre une enveloppe et des bulletins (**2**) · dans l'isoloir, mettre un bulletin dans l'enveloppe (**3**) · glisser l'enveloppe dans l'urne (**4**) · signer la liste d'émargement (**5**).
-
 ## Exercice 3
 
 ::: correction

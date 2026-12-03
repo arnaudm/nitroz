@@ -11,13 +11,6 @@ ex1-e = 2
 ex1-f = 5
 :::
 
-1. Invasion de la Pologne (1er septembre 1939)
-2. Pearl Harbor (7 décembre 1941)
-3. Stalingrad (février 1943)
-4. Débarquement en Normandie (6 juin 1944)
-5. Capitulation de l'Allemagne (8 mai 1945)
-6. Hiroshima et Nagasaki (6 et 9 août 1945)
-
 ## Exercice 2
 
 ::: correction
@@ -27,8 +20,6 @@ ex2-c = guerre d'anéantissement {article, presque}
 ex2-d = centre de mise à mort | centres de mise à mort | camp d'extermination | camps d'extermination {article, presque}
 ex2-e = crime contre l'humanité | crimes contre l'humanité {article, presque}
 :::
-
-1. l'Axe · 2. la Shoah · 3. une guerre d'anéantissement · 4. un centre de mise à mort (on dit aussi un camp d'extermination) · 5. le crime contre l'humanité
 
 ## Exercice 3
 

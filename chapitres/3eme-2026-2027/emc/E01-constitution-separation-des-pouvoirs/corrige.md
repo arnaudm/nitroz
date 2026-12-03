@@ -11,8 +11,6 @@ ex1-e = Exécutif
 ex1-f = Judiciaire
 :::
 
-a) législatif · b) judiciaire · c) exécutif · d) législatif (le Parlement contrôle le Gouvernement) · e) exécutif (le Président) · f) judiciaire
-
 ## Exercice 2
 
 ::: correction
@@ -22,12 +20,6 @@ ex2-c = 5
 ex2-d = 2
 ex2-e = 3
 :::
-
-1. Des députés déposent une proposition de loi.
-2. L'Assemblée nationale et le Sénat débattent et votent le texte.
-3. Le Conseil constitutionnel vérifie la loi (s'il est saisi : ce n'est pas automatique pour une loi ordinaire).
-4. Le Président promulgue la loi.
-5. La loi est publiée au *Journal officiel*.
 
 ## Exercice 3
 
@@ -63,8 +55,6 @@ ex1-b = l'Assemblée nationale et le Sénat
 ex1-c = l'Assemblée nationale
 ex1-d = 1958
 :::
-
-1. 5 ans · 2. l'Assemblée nationale et le Sénat · 3. l'Assemblée nationale (motion de censure) · 4. 1958
 
 ## Exercice 2
 

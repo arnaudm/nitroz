@@ -6,8 +6,8 @@ titre: Actions mécaniques et forces
 
 ::::colonnes
 ::: definition
-Un objet qui agit sur un autre exerce une **action mécanique**. Elle peut le **mettre en mouvement**, **modifier son mouvement** (plus vite, moins vite, changer de direction) ou le **déformer**.
-- Action **de contact** : les deux objets se touchent (une main, le sol, une corde, l'air, l'eau).
+Un objet qui agit sur un autre exerce une **action mécanique**. Elle peut le **mettre en mouvement**, **modifier son mouvement** (vitesse, direction) ou le **déformer**.
+- Action **de contact** : les objets se touchent (main, sol, corde, air, eau).
 - Action **à distance** : ils ne se touchent pas (la Terre qui attire, un aimant).
 :::
 
@@ -45,9 +45,9 @@ L'objet au milieu, ceux qui agissent sur lui autour, un trait plein ou pointill�
 ::::colonnes
 ::: definition
 Une action se modélise par une **force**, dessinée par une **flèche** :
-- **point d'application** : là où part la flèche (le point de contact ; le centre G de l'objet pour l'action de la Terre) ;
-- **direction** : la droite de la flèche (verticale, horizontale) ;
-- **sens** : vers où pointe la flèche (vers le haut, vers la droite) ;
+- **point d'application** : là où part la flèche (point de contact ; centre G pour l'action de la Terre) ;
+- **direction** : sa droite (verticale, horizontale) ;
+- **sens** : vers où elle pointe (vers le haut…) ;
 - **valeur** : en **newtons** (N), mesurée avec un **dynamomètre**. La longueur de la flèche suit une **échelle**.
 :::
 
@@ -80,7 +80,7 @@ Je compte les carreaux, puis je multiplie.
 
 ::::colonnes
 ::: definition
-L'action de la Terre s'appelle le **poids** : verticale, vers le bas, appliquée en G. Sur un objet **immobile**, les forces **se compensent** : un livre posé sur une table est poussé vers le haut par la table aussi fort que son poids le tire vers le bas.
+L'action de la Terre est le **poids** : verticale, vers le bas, appliquée en G. Sur un objet **immobile**, les forces **se compensent** : la table pousse un livre vers le haut aussi fort que son poids le tire vers le bas.
 :::
 
 ::: explication
@@ -94,8 +94,8 @@ Immobile : même valeur, sens contraires.
 [colonne]
 
 ::: piege
-- **Direction** et **sens**, ce n'est pas pareil : « verticale » est une direction, « vers le bas » est un sens.
-- Une force se mesure en **newtons**, jamais en kilogrammes.
+- **Direction** ≠ **sens** : « verticale » est une direction, « vers le bas » un sens.
+- Une force se mesure en **newtons**, pas en kilogrammes.
 - L'air et l'eau agissent **par contact**.
 :::
 
@@ -109,7 +109,7 @@ Direction : la ligne. Sens : le bout de la flèche. Force : en N.
 ::::
 
 ::: retenir
-- Une action mécanique met en mouvement, modifie le mouvement ou déforme ; elle est **de contact** ou **à distance**.
+- Une action mécanique met en mouvement, modifie le mouvement ou déforme ; **de contact** ou **à distance**.
 - Diagramme objet-interaction : **trait plein** pour un contact, **pointillés** pour une action à distance.
 - Une force : **point d'application**, **direction**, **sens**, **valeur** en newtons (N).
 - La longueur de la flèche suit l'échelle : nombre de carreaux × valeur d'un carreau.

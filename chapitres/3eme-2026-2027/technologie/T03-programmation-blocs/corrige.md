@@ -9,8 +9,6 @@ ex1-c = a
 ex1-d = b
 :::
 
-Événement : **c** · Variable : **d** · Condition : **a** · Boucle : **b**
-
 ## Exercice 2
 
 ::: correction

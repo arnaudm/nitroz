@@ -5,12 +5,12 @@ titre: Les volcans : éruptions effusives et explosives, risques et prévention
 ## 1. Comment fonctionne un volcan
 
 ::::colonnes
-[figure volcan 82mm]
+[figure volcan 64mm]
 
 [colonne]
 
 ::: definition Éruption
-Le **magma** est de la roche fondue, chargée de **gaz**. Il s'accumule en profondeur dans une **chambre magmatique**. Quand il monte par la **cheminée** et sort par le **cratère**, c'est une **éruption** : il sort de la **lave**, des **gaz** et parfois des **cendres**.
+Le **magma**, roche fondue riche en **gaz**, s'accumule dans la **chambre magmatique**. S'il monte par la **cheminée** et sort par le **cratère**, c'est l'**éruption** : **lave**, **gaz**, parfois **cendres**.
 :::
 
 ::: explication
@@ -28,18 +28,18 @@ Le magma monte, ses gaz le poussent, il sort : c'est l'éruption.
 | Éruption | **Effusive** | **Explosive** |
 |---|---|---|
 | Lave | **fluide** | **visqueuse** (pâteuse) |
-| Gaz | s'échappent facilement | restent piégés, puis explosent |
-| On voit | des **coulées** de lave | des **explosions**, des **nuées ardentes**, des cendres |
-| Exemple | Piton de la Fournaise (La Réunion) | Montagne Pelée (Martinique) |
-
-::: astuce Fluide ou visqueuse ?
-Souffle avec une paille dans l'eau : les bulles sortent sans peine (**effusif**). Dans du miel, la bulle reste bloquée, puis éclate d'un coup (**explosif**).
-:::
+| Gaz | s'échappent | restent **piégés** |
+| On voit | **coulées** | **nuées ardentes**, cendres |
+| Exemple | Piton de la Fournaise | Montagne Pelée |
 
 [colonne]
 
+::: astuce Fluide ou visqueuse ?
+Paille dans l'eau : les bulles sortent sans peine (**effusif**). Dans du miel, la bulle reste bloquée, puis éclate (**explosif**).
+:::
+
 ::: definition Nuée ardente
-Un nuage brûlant de gaz, de cendres et de blocs, qui dévale les pentes à des centaines de km/h. Le 8 mai 1902, une nuée ardente de la Montagne Pelée a rasé Saint-Pierre, en Martinique : **29 000 morts** (BRGM).
+Un nuage brûlant de gaz et de cendres qui dévale les pentes à des centaines de km/h. En 1902, à Saint-Pierre : **29 000 morts**.
 :::
 
 ::: explication
@@ -54,16 +54,15 @@ Un nuage brûlant qui descend le volcan plus vite qu'une voiture.
 ## 3. Où sont les volcans ?
 
 ::::colonnes
-[figure carte-volcans 85mm]
+[figure carte-volcans 76mm]
 
-<p class="legende">Smithsonian Institution, Global Volcanism Program, base consultée en 2026.</p>
+<p class="legende">Smithsonian Institution, Global Volcanism Program (2026).</p>
 
 [colonne]
 
 ::: exemple Calculer une proportion
-Sur **439** volcans entrés en éruption depuis 1900, **347** sont dans une zone de **subduction**.\
-$347 \div 439 \approx 0{,}79$, soit environ **79 %**.\
-Les autres sont sur des zones où les plaques s'écartent (Islande) ou sur des **points chauds**, au milieu d'une plaque (La Réunion, Hawaï).
+Sur **439** volcans en éruption depuis 1900, **347** sont en zone de **subduction** : $347 \div 439 \approx 0{,}79$, soit **79 %**.\
+Les autres : plaques qui s'écartent, ou **points chauds**, au milieu d'une plaque (La Réunion).
 :::
 ::::
 
@@ -71,22 +70,22 @@ Les autres sont sur des zones où les plaques s'écartent (Islande) ou sur des *
 
 ::::colonnes
 ::: methode
-1. **Surveiller** : petits séismes, **gonflement** du volcan (GPS), **gaz**.
-2. **Alerter** : quand le magma monte, les autorités sont prévenues.
-3. **Protéger** : fermer les zones dangereuses, **évacuer** si besoin.
+1. **Surveiller** : séismes, **gonflement**, **gaz**.
+2. **Alerter** les autorités si le magma monte.
+3. **Protéger** : fermer les zones, **évacuer**.
 :::
 
 [colonne]
 
 ::: piege
 - On ne peut **pas empêcher** une éruption, mais elle **s'annonce** souvent.
-- Une lave fluide n'est pas « sans danger » : ses coulées détruisent routes et maisons.
+- Une lave fluide n'est pas **sans danger**.
 :::
 ::::
 
 ::: retenir
 - Le **magma** monte de la **chambre magmatique** par la **cheminée** et sort par le **cratère**
-- Lave **fluide** : éruption **effusive** (coulées) ; lave **visqueuse** : éruption **explosive** (nuées ardentes, cendres)
+- Lave **fluide** → **effusive** (coulées) ; lave **visqueuse** → **explosive** (nuées ardentes, cendres)
 - La plupart des volcans sont aux **frontières des plaques**, surtout en zone de **subduction**
 - On ne peut pas empêcher une éruption : on la **surveille** pour **alerter** et **évacuer**
 :::

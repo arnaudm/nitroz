@@ -8,7 +8,7 @@ titre: Conditions féminines dans une société en mutation
 
 ::::colonnes
 ::: definition Soumise à son mari
-Le **Code civil** de **1804** : « Le mari doit protection à sa femme, la femme **obéissance** à son mari. » La femme mariée ne peut ni acheter, ni vendre, ni aller en justice sans l'**autorisation** de son mari.
+Le **Code civil** de **1804** : « Le mari doit protection à sa femme, la femme **obéissance** à son mari. » Sans l'**autorisation** de son mari, elle ne peut ni acheter ni vendre.
 :::
 
 ::: explication
@@ -38,9 +38,9 @@ Au XIXe siècle, seuls les hommes votent.
 
 ::::colonnes
 ::: definition Bourgeoises, paysannes, ouvrières
-- La **bourgeoise** tient sa maison et dirige les domestiques. Elle ne travaille pas au-dehors.
-- La **paysanne**, la plus nombreuse, travaille aux champs et à la ferme, en plus de la maison.
-- L'**ouvrière** travaille à l'usine (textile surtout) ou coud chez elle, payée à la pièce.
+- La **bourgeoise** dirige les domestiques, sans travailler au-dehors.
+- La **paysanne** : champs, ferme et maison.
+- L'**ouvrière** : usine textile, ou couture chez elle à la pièce.
 :::
 
 ::: explication
@@ -54,7 +54,7 @@ Riche ou pauvre, à la ville ou aux champs : des vies différentes, les mêmes l
 [colonne]
 
 ::: exemple Le salaire d'une ouvrière
-Dans les années 1860, dans la ganterie à Paris, un ouvrier gagne de 3 à 10 francs par jour, une ouvrière de **1 à 4 francs**. Rentrée chez elle, elle fait le ménage : c'est la **double journée**.
+Vers 1860, dans la ganterie à Paris, un ouvrier gagne 3 à 10 francs par jour, une ouvrière **1 à 4 francs**. Le soir, le ménage : la **double journée**.
 :::
 
 ::: explication
@@ -72,11 +72,11 @@ L'école s'ouvre aux filles : lycées de jeunes filles (1880), école obligatoir
 
 ::::colonnes
 ::: definition Le féminisme
-Le combat pour l'**égalité des droits** entre femmes et hommes, dont le droit de vote (les **suffragistes**).
-- **Jeanne Deroin** se présente aux élections en **1849**, sans en avoir le droit.
-- **Julie-Victoire Daubié** est la première bachelière (**1861**).
-- **Hubertine Auclert** refuse de payer l'impôt (**1880**) : « je ne vote pas, je ne paye pas ».
-- **Marguerite Durand** fonde *La Fronde* (**1897**), un journal fait par des femmes.
+Le combat pour l'**égalité des droits** femmes-hommes, dont le vote (les **suffragistes**).
+- **Jeanne Deroin** est candidate en **1849**, sans en avoir le droit.
+- **Julie-Victoire Daubié** : première bachelière (**1861**).
+- **Hubertine Auclert** refuse l'impôt (**1880**).
+- **Marguerite Durand** fonde *La Fronde* (**1897**).
 :::
 
 ::: explication

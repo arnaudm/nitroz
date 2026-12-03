@@ -9,8 +9,6 @@ ex1-c = noyau externe {article, presque}
 ex1-d = noyau interne {article, presque}
 :::
 
-1 : croûte · 2 : manteau · 3 : noyau externe (liquide) · 4 : noyau interne (solide)
-
 ## Exercice 2
 
 ::: correction
@@ -80,12 +78,6 @@ ex1-d = Se rapprochent
 ex1-e = subduction {article, presque}
 ex1-f = Se rapprochent
 :::
-
-| Lieu | Frontière | Mouvement |
-|---|---|---|
-| Islande | Dorsale (divergence) | S'écartent |
-| Himalaya | Collision (convergence) | Se rapprochent |
-| Japon | Subduction (convergence) | Se rapprochent |
 
 ## Exercice 2
 

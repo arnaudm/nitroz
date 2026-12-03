@@ -5,7 +5,7 @@ titre: Libertés individuelles et libertés collectives
 ## 1. Des libertés garanties par des textes
 
 ::: definition Les libertés fondamentales
-Ce sont des **droits que nul ne peut t'enlever**, parce qu'ils sont liés à la **dignité humaine**. Trois grands textes les garantissent :
+Ce sont des **droits que nul ne peut t'enlever**, liés à la **dignité humaine**. Trois textes les garantissent :
 
 - la **Déclaration des droits de l'homme et du citoyen** (**DDHC**, 26 août 1789) : « Ces droits sont la liberté, la propriété, la sûreté, et la résistance à l'oppression. » (art. 2) ;
 - la **Déclaration universelle des droits de l'homme** (ONU, 10 décembre 1948) : « Tous les êtres humains naissent libres et égaux en dignité et en droits. » (art. 1) ;
@@ -22,10 +22,10 @@ Trois textes disent tes libertés : 1789, 1948, et 1989 pour les enfants.
 
 ## 2. Seul ou à plusieurs
 
-| Libertés **individuelles** : je les exerce seul | Libertés **collectives** : on les exerce à plusieurs |
+| **Individuelles** : je les exerce seul | **Collectives** : on les exerce à plusieurs |
 |---|---|
 | aller et venir (**circulation**), se **marier** avec qui on veut | se **réunir**, créer ou rejoindre une **association** |
-| penser ce qu'on veut (**opinion**), croire ou ne pas croire (**conscience**) | **manifester**, adhérer à un **syndicat** |
+| penser (**opinion**), croire ou ne pas croire (**conscience**) | **manifester**, adhérer à un **syndicat** |
 | dire ce qu'on pense (**expression**), aussi en ligne | publier un journal (**liberté de la presse**) |
 
 ::: exemple Classer une liberté
@@ -49,9 +49,9 @@ Seul : individuelle. À plusieurs : collective.
 ::: definition Un droit précieux, avec des limites
 « Tout citoyen peut donc parler, écrire, imprimer librement, sauf à répondre de l'abus de cette liberté dans les cas déterminés par la loi. » (DDHC, art. 11)
 
-- **Ses atouts** : débattre, critiquer, s'informer. La presse est libre depuis la **loi de 1881**.
-- **Ses menaces** : censure dans les dictatures, journalistes menacés.
-- **Ses limites** : la loi punit la **diffamation** (accuser quelqu'un d'un fait faux), l'**injure**, l'appel à la **haine**.
+- **Ses atouts** : débattre, critiquer, s'informer. Presse libre depuis la **loi de 1881**.
+- **Ses menaces** : censure, intimidations.
+- **Ses limites** : la loi punit la **diffamation** (accuser à tort), l'**injure**, l'appel à la **haine**.
 :::
 
 ::: explication

@@ -90,11 +90,11 @@ Le même début, plusieurs fois.
 
 ::::colonnes
 ::: methode Repérer, nommer, expliquer
-1. Je **repère** l'indice : un outil, un verbe humain, une exagération, un mot répété au début.
+1. Je **repère** l'indice : outil, verbe humain, exagération, mot répété.
 2. Je **nomme** la figure.
-3. Je dis son **effet** : ce qu'elle fait voir ou ressentir.
+3. Je dis son **effet** : ce qu'elle fait sentir.
 
-*La ville dort sous la neige.* → *dort* est une action humaine : **personnification**. Effet : la ville paraît calme, silencieuse, comme une personne endormie.
+*La ville dort.* → action humaine : **personnification**. Effet : la ville paraît calme, comme endormie.
 :::
 
 ::: explication

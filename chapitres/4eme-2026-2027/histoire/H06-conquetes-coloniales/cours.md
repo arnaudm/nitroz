@@ -6,11 +6,9 @@ titre: Conquêtes et sociétés coloniales, abolition de l'esclavage (XIXe sièc
 
 ## 1. La conquête d'un empire
 
-Au XIXe siècle, les pays d'Europe conquièrent une grande partie de l'Afrique et de l'Asie. La France commence par l'**Algérie** (1830), puis s'étend surtout après 1880 : Tunisie, Afrique de l'Ouest, Madagascar, Indochine.
-
 ::::colonnes
 ::: definition Colonie
-Territoire **conquis** et dirigé par un pays étranger, la **métropole**. En Algérie, l'émir **Abd el-Kader** résiste jusqu'en **1847**. À la **conférence de Berlin** (1884-1885), les Européens fixent les règles du partage de l'Afrique.
+Territoire **conquis** et dirigé par un pays étranger, la **métropole**. En Algérie, l'émir **Abd el-Kader** résiste jusqu'en **1847**. À **Berlin** (1884-1885), les Européens fixent les règles du partage de l'Afrique.
 :::
 
 ::: explication
@@ -24,9 +22,9 @@ Une colonie, c'est un pays dominé et dirigé par un autre pays, qui l'a conquis
 [colonne]
 
 ::: definition Les raisons de la conquête
-- **Économiques** : trouver des matières premières et des **débouchés** (des clients) pour les usines.
-- **Politiques** : rendre la France plus **puissante**, face au Royaume-Uni.
-- **« Civiliser »** : Jules Ferry (1885) parle d'un devoir des « races supérieures ». Cette idée est **raciste** et fausse.
+- **Économiques** : matières premières et **débouchés** (des clients) pour les usines.
+- **Politiques** : la **puissance** du pays.
+- **« Civiliser »** : Jules Ferry (1885) parle d'un devoir des « races supérieures ». Idée **raciste** et fausse.
 :::
 
 ::: explication
@@ -41,7 +39,7 @@ Gagner de l'argent, être puissant, et une fausse idée : se croire supérieur.
 ## 2. Une société coloniale inégale
 
 ::: definition Société coloniale
-Les **colons**, venus d'Europe, sont peu nombreux mais ont le pouvoir, les meilleures terres et les droits de citoyens. Les **colonisés**, appelés « indigènes », sont la grande majorité : ce sont des **sujets**, sans droit de vote. En Algérie, le **code de l'indigénat** (1881) permet de les punir **sans jugement**. Les routes, les écoles et les hôpitaux sont peu nombreux, et d'abord pour les colons.
+Les **colons**, venus d'Europe, peu nombreux, ont le pouvoir, les meilleures terres et les droits de citoyens. Les **colonisés** (« indigènes »), la grande majorité, sont des **sujets**, sans droit de vote. En Algérie, le **code de l'indigénat** (1881) permet de les punir **sans jugement**.
 :::
 
 ::: explication
@@ -55,12 +53,12 @@ Deux groupes, deux sortes de droits : les colons décident, les colonisés obéi
 ## 3. L'abolition de l'esclavage
 
 ::: definition Une abolition en deux temps
-Après la révolte des esclaves de **Saint-Domingue** (1791), la Convention **abolit l'esclavage** le **4 février 1794**. Bonaparte le **rétablit en 1802**. Le **27 avril 1848**, un décret de la IIe République, préparé par **Victor Schœlcher**, l'abolit pour de bon : environ **250 000 esclaves** sont libérés.
+Après la révolte de **Saint-Domingue** (1791), l'esclavage est **aboli** le **4 février 1794**, **rétabli** par Bonaparte en **1802**. Le **27 avril 1848**, un décret de la IIe République, préparé par **Victor Schœlcher**, l'abolit pour de bon.
 :::
 
 ::::colonnes
 ::: exemple Qui gagne la liberté ?
-En **Martinique**, les esclaves se révoltent le **22 mai 1848** : le gouverneur proclame l'abolition dès le lendemain, avant que le décret arrive. Les esclaves ont donc **agi** pour leur liberté.
+En **Martinique**, les esclaves se révoltent le **22 mai 1848** : l'abolition est proclamée le lendemain, avant le décret. Ils ont **agi**.
 :::
 
 ::: explication
@@ -74,9 +72,9 @@ La liberté n'a pas seulement été donnée : les esclaves l'ont aussi réclamé
 [colonne]
 
 ::: piege
-- **1794** : 1re abolition ; **1848** : abolition définitive.
-- L'abolition ne met **pas fin** à la colonisation : la France conquiert la plus grande partie de son empire **après 1848**.
-- Ce sont les **propriétaires** qui reçoivent une indemnité, pas les anciens esclaves.
+- **1794** : 1re abolition ; **1848** : la définitive.
+- L'abolition ne met **pas fin** aux colonies : l'empire grandit surtout **après 1848**.
+- L'indemnité va aux **colons**, pas aux esclaves.
 :::
 
 ::: explication

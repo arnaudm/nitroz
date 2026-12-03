@@ -2,18 +2,16 @@
 titre: Repères : le planisphère
 ---
 
-Un **planisphère** : une carte du monde entier, mise à plat. On y repère les continents et les océans, puis les métropoles et les flux qui les relient.
+[figure planisphere-reperes 92mm]
 
-[figure planisphere-reperes 108mm]
-
-<p class="legende">Les continents, les océans et 10 grandes métropoles (fond de carte : Natural Earth)</p>
+<p class="legende">Un planisphère (le monde mis à plat) : continents, océans et 10 grandes métropoles</p>
 
 ## 1. Continents et océans
 
 ::::colonnes
 ::: methode Les repères à connaître
-- **6 continents habités** : Amérique du Nord, Amérique du Sud, Europe, Afrique, Asie, Océanie ; et l'**Antarctique**, couvert de glace
-- **5 océans** : **Pacifique** (entre l'Asie et l'Amérique, le plus grand), **Atlantique** (entre l'Amérique et l'Europe-Afrique), **Indien** (entre l'Afrique et l'Océanie), Arctique, Austral
+- **6 continents habités** : Amérique du Nord, Amérique du Sud, Europe, Afrique, Asie, Océanie ; et l'**Antarctique**, glacé
+- **5 océans** : **Pacifique** (le plus grand), **Atlantique**, **Indien**, Arctique, Austral
 :::
 
 ::: explication
@@ -27,7 +25,7 @@ Des blocs de terre (les continents), séparés par de grandes mers (les océans)
 [colonne]
 
 ::: piege
-- L'Amérique compte **deux** continents, reliés par l'Amérique centrale.
+- L'Amérique compte **deux** continents.
 - L'**Indien** est sous l'Inde ; le **Pacifique** est à gauche de l'Amérique.
 - L'**Océanie** n'est pas seulement l'Australie : il y a aussi des milliers d'îles.
 :::
@@ -45,10 +43,11 @@ Atlantique à droite de l'Amérique, Pacifique à gauche, Indien sous l'Inde.
 
 ::::colonnes
 ::: methode Dix métropoles, par continent
-- **Amérique du Nord** : New York, Mexico ; **du Sud** : São Paulo
-- **Europe** : Londres, Paris · **Afrique** : Le Caire, Lagos
+- **Amérique du Nord** : New York, Mexico
+- **Amérique du Sud** : São Paulo
+- **Europe** : Londres, Paris
+- **Afrique** : Le Caire, Lagos
 - **Asie** : Mumbai, Shanghai, Tokyo
-- En 2025, **33 villes** dépassent 10 millions d'habitants, dont **19 en Asie** (ONU, 2025).
 :::
 
 ::: explication
@@ -79,12 +78,15 @@ Continent, océan, pays.
 
 ## 3. Les grands flux de la mondialisation
 
-[figure planisphere-flux 108mm]
+::::colonnes
+[figure planisphere-flux]
+
+[colonne]
 
 ::: methode Lire les flux
-- Les **routes maritimes** relient l'**Asie de l'Est**, l'**Europe** et l'**Amérique du Nord**.
-- Elles passent par des **passages stratégiques** : des canaux, **Suez** (de la Méditerranée à la mer Rouge) et **Panama** (de l'Atlantique au Pacifique), et des détroits (Gibraltar, Bab-el-Mandeb, Ormuz, Malacca).
-- Les **migrations** vont vers les pays riches, mais aussi d'un pays du Sud à un autre.
+- Les **routes maritimes** relient l'**Asie de l'Est**, l'**Europe**, l'**Amérique du Nord**.
+- **Passages stratégiques** : **Suez** (Méditerranée-mer Rouge), **Panama**, Gibraltar, Bab-el-Mandeb, Ormuz, Malacca.
+- Flèches orange : des **migrations**.
 :::
 
 ::: explication
@@ -94,6 +96,7 @@ Les routes maritimes, c'est comme les couloirs d'un collège à l'interclasse : 
 
 Les bateaux passent tous par les mêmes passages.
 :::
+::::
 
 ::: retenir
 - **6 continents** habités et l'Antarctique ; **5 océans**, dont le Pacifique, le plus grand

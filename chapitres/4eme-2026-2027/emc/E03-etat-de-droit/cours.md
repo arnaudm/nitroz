@@ -3,7 +3,7 @@ titre: L'État de droit : la hiérarchie des normes et ses gardiens
 ---
 
 ::: definition L'État de droit
-Un État où **tous sont soumis au droit**, l'État compris : une loi, la décision d'un ministre ou d'un maire respecte les règles supérieures, sinon **un juge peut l'écarter**. C'est ce qui **garantit nos libertés**. Son contraire : l'**arbitraire**.
+Un État où **tous sont soumis au droit**, l'État compris : toute règle respecte les règles supérieures, sinon **un juge peut l'écarter**. Cela **garantit nos libertés**. Contraire : l'**arbitraire**.
 :::
 
 ::: explication
@@ -18,12 +18,12 @@ Personne n'est au-dessus des règles, pas même l'État.
 
 ::::colonnes
 ::: methode Du haut vers le bas
-1. Le **bloc de constitutionnalité** : la **Constitution** de 1958, la **DDHC** (1789), le **Préambule de 1946**, la **Charte de l'environnement** (2004).
-2. Les **traités internationaux** : « une autorité supérieure à celle des lois » (Constitution, art. 55).
+1. Le **bloc de constitutionnalité** : **Constitution** de 1958, **DDHC** (1789), **Préambule de 1946**, **Charte de l'environnement**.
+2. Les **traités** : « une autorité supérieure à celle des lois » (art. 55).
 3. Les **lois**, votées par le Parlement.
-4. Les **règlements** : décrets du Gouvernement, arrêtés d'un préfet ou d'un maire.
+4. Les **règlements** : décrets, arrêtés du maire.
 
-Chaque règle doit respecter **toutes celles du dessus**.
+Chacune respecte **toutes celles du dessus**.
 :::
 
 ::: explication
@@ -37,10 +37,10 @@ En haut, la Constitution ; en bas, les décisions d'un maire. Le bas obéit au h
 [colonne]
 
 ::: exemple Une loi écartée
-*En 1971, une loi veut qu'un juge contrôle certaines associations avant qu'elles puissent exister officiellement.*
+*En 1971, une loi veut qu'un juge contrôle certaines associations avant leur création.*
 1. Quelle liberté est en jeu ? La **liberté d'association**.
 2. Où est-elle protégée ? Dans le **Préambule** de la Constitution.
-3. Le 16 juillet 1971, le **Conseil constitutionnel** la juge contraire à la Constitution : ce point ne s'appliquera pas.
+3. Le **Conseil constitutionnel** l'écarte : contraire à la Constitution.
 :::
 
 ::: explication
@@ -56,10 +56,10 @@ Une loi qui viole une liberté de la Constitution est écartée.
 
 | Gardien | Son rôle | Exemple |
 |---|---|---|
-| **Conseil constitutionnel** | vérifie que les lois respectent la Constitution, aussi par une **QPC** depuis 2010 | 2010 : la garde à vue sans vrai avocat, contraire à la Constitution |
-| **Défenseur des droits** | aide gratuitement face à un service public, une **discrimination**, une atteinte aux droits d'un enfant ; **un enfant peut le saisir** | un élève sourd privé d'activités périscolaires |
-| **Contrôleur général des lieux de privation de liberté** (2007) | visite **prisons**, locaux de **garde à vue**, centres de **rétention**, hôpitaux **psychiatriques**, centres éducatifs fermés | des rapports de visite publics |
-| **Cour européenne des droits de l'homme** (Strasbourg) | juge si un des **46 États** du Conseil de l'Europe a violé la **Convention européenne** (1950), **après** les juges du pays | 2010 : la France condamnée, l'avocat d'un gardé à vue arrivé après 20 heures |
+| **Conseil constitutionnel** | vérifie que les lois respectent la Constitution, aussi par une **QPC** | 2010 : la garde à vue sans avocat |
+| **Défenseur des droits** | aide gratuitement face à un service public, une **discrimination** ; **un enfant peut le saisir** | un élève sourd privé de périscolaire |
+| **Contrôleur général des lieux de privation de liberté** (2007) | visite **prisons**, locaux de **garde à vue**, centres de **rétention**, hôpitaux **psychiatriques** | des rapports de visite publics |
+| **Cour européenne des droits de l'homme** (Strasbourg) | juge si un des **46 États** du Conseil de l'Europe a violé la **Convention européenne** (1950), **après** les juges du pays | 2010 : la France condamnée |
 
 ::: piege
 - Confondre **Conseil constitutionnel** (France, contrôle les lois), **Conseil d'État** (France, juge l'administration) et **Conseil de l'Europe** (46 États, dont dépend la Cour de Strasbourg).

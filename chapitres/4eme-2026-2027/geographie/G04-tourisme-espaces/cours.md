@@ -3,7 +3,7 @@ titre: Le tourisme et ses espaces
 ---
 
 ::: definition
-Un **touriste** passe **au moins une nuit** hors de chez lui, pour **moins d'un an** (vacances, famille, affaires), puis **rentre chez lui**. Quand il change de pays, c'est du **tourisme international** : **1,52 milliard d'arrivées** dans le monde en 2025 (ONU Tourisme). C'est le plus grand déplacement de population de l'histoire.
+Un **touriste** passe **au moins une nuit** hors de chez lui, pour **moins d'un an**, puis **rentre chez lui**. S'il change de pays, c'est du **tourisme international** : **1,52 milliard d'arrivées** en 2025.
 :::
 
 ::: explication
@@ -14,24 +14,24 @@ Une famille de Lyon qui passe une semaine en Espagne, ce sont des touristes : à
 Le touriste part, dort ailleurs, puis rentre chez lui.
 :::
 
-[figure carte-tourisme 115mm]
+[figure carte-tourisme 95mm]
 
-<p class="legende">Les arrivées de touristes internationaux par région du monde en 2025, en millions (ONU Tourisme, janvier 2026)</p>
+<p class="legende">Les arrivées de touristes internationaux par région du monde en 2025, en millions (ONU Tourisme)</p>
 
 ## 1. Un tourisme mondialisé
 
-- **Pourquoi il grandit** : l'**avion** coûte moins cher, les salariés ont des **congés payés**, et de nouvelles **classes moyennes** voyagent (Chine, Inde).
-- **Où vont les touristes** : d'abord en **Europe** (793 millions d'arrivées). La **France** est la **1re destination du monde** : **102 millions** de visiteurs étrangers en 2025 (Atout France), devant l'Espagne (96,8 millions, INE).
-- **D'où ils viennent** : surtout des pays riches, et souvent de la même région du monde (un Allemand en Italie).
+- **Pourquoi il grandit** : l'**avion** moins cher, les **congés payés**, les **classes moyennes** de Chine, d'Inde.
+- **Où vont les touristes** : d'abord en **Europe** (793 millions d'arrivées). La **France** est la **1re destination du monde** : **102 millions** de visiteurs étrangers en 2025.
+- **D'où ils viennent** : surtout des pays riches, souvent de la même région du monde.
 
 ## 2. Des espaces aménagés pour les touristes
 
-Le **littoral** (stations balnéaires), la **montagne** (stations de ski), les **villes** et leur patrimoine (Paris, Venise), les **espaces naturels** (parcs). On y construit hôtels, aéroports, ports de plaisance, remontées mécaniques : le tourisme **transforme** les lieux.
+Le **littoral** (stations balnéaires), la **montagne** (ski), les **villes** (patrimoine), les **espaces naturels** (parcs). Hôtels, aéroports, remontées mécaniques : le tourisme **transforme** les lieux.
 
 ::::colonnes
 ::: exemple Lire la carte
-Europe : **793 millions** d'arrivées sur **1 520 millions** dans le monde.
-793 ÷ 1 520 ≈ 0,52 : **plus d'une arrivée sur deux** se fait en Europe.
+Europe : **793 millions** d'arrivées sur **1 520 millions**.
+793 ÷ 1 520 ≈ 0,52 : **plus d'une arrivée sur deux** est en Europe.
 :::
 
 ::: explication
@@ -63,7 +63,7 @@ Le touriste revient, et il voyage souvent près de chez lui.
 ::::colonnes
 ::: methode Des effets positifs
 - Des **emplois** : hôtels, restaurants, guides
-- De l'**argent** : **77,5 milliards €** dépensés en France par les touristes étrangers en 2025 (Atout France)
+- De l'**argent** : **77,5 milliards €** dépensés en France par les touristes étrangers (2025)
 :::
 
 ::: explication
@@ -79,7 +79,7 @@ Les touristes dépensent : ça crée des emplois.
 ::: methode Des effets négatifs
 - Le **surtourisme** : trop de touristes au même endroit (Venise, Barcelone)
 - **Pollution**, manque d'**eau**, côtes bétonnées
-- Des **logements** trop chers pour les habitants
+- Des **logements** trop chers
 :::
 
 ::: explication
@@ -91,11 +91,11 @@ Trop de touristes au même endroit, ça abîme le lieu.
 :::
 ::::
 
-Pour limiter ces effets, on cherche un **tourisme durable**. Venise fait payer **5 à 10 €** l'entrée aux visiteurs d'un jour, certains jours (Ville de Venise, 2026).
+On cherche un **tourisme durable** : Venise fait payer l'entrée (**5 à 10 €**) aux visiteurs d'un jour.
 
 ::: retenir
-- **Touriste** : au moins une nuit ailleurs, moins d'un an, puis retour chez soi ; **1,52 milliard** d'arrivées internationales en 2025
+- **Touriste** : au moins une nuit ailleurs, moins d'un an, puis retour ; **1,52 milliard** d'arrivées internationales (2025)
 - 1re région : l'**Europe** ; 1re destination : la **France**
 - Quatre espaces aménagés : **littoral**, **montagne**, **villes**, **espaces naturels**
-- Des effets **positifs** (emplois, argent) et **négatifs** (surtourisme, pollution, logements chers) : d'où le **tourisme durable**
+- Effets **positifs** (emplois, argent), **négatifs** (surtourisme, pollution, logements chers) : d'où le **tourisme durable**
 :::

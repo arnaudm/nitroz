@@ -5,14 +5,14 @@ titre: Reproduction humaine : fécondation, grossesse, contraception, IST
 ## 1. De l'ovulation à la nidation
 
 ::::colonnes
-[figure fecondation 74mm]
+[figure fecondation 62mm]
 
-<p class="legende">1 ovulation · 2 fécondation · 3 premières divisions · 4 nidation. Pointillés : trajet des spermatozoïdes.</p>
+<p class="legende">1 ovulation · 2 fécondation · 3 divisions · 4 nidation</p>
 
 [colonne]
 
 ::: definition La fécondation
-L'**ovaire** libère un **ovule** (**ovulation**). Dans une **trompe**, un seul **spermatozoïde** entre dans l'ovule : c'est la **fécondation**. Elle forme la **cellule-œuf**, qui se divise et devient un **embryon**. Il s'implante dans la **muqueuse utérine** : c'est la **nidation**.
+L'**ovaire** libère un **ovule** (**ovulation**). Dans une **trompe**, un seul **spermatozoïde** y entre : c'est la **fécondation**. La **cellule-œuf** formée se divise et devient un **embryon**, qui s'implante dans la **muqueuse utérine** : la **nidation**.
 :::
 
 ::: explication
@@ -28,7 +28,7 @@ Ovule + spermatozoïde, dans la trompe = cellule-œuf. Elle s'installe dans l'ut
 
 ::::colonnes
 ::: definition Embryon, fœtus, placenta
-La grossesse dure environ **9 mois**. Après le 3e mois, l'**embryon** devient un **fœtus**. Le **placenta** fait les **échanges** entre le sang de la mère et le fœtus, relié à lui par le **cordon ombilical**.
+Après le 3e mois, l'**embryon** devient un **fœtus**. Le **placenta** fait les **échanges** entre le sang de la mère et lui, via le **cordon ombilical**.
 :::
 
 ::: explication
@@ -40,7 +40,7 @@ Le placenta apporte au fœtus ce qu'il lui faut et emporte ses déchets.
 :::
 
 ::: exemple Le calendrier
-**Ovulation** → **fécondation**, dans les 24 h → **nidation**, quelques jours après → **fœtus**, après le 3e mois → **naissance**, vers 9 mois.
+**Ovulation** → **fécondation** (24 h) → **nidation** (quelques jours) → **fœtus** (3e mois) → **naissance** (9 mois).
 :::
 
 ::: explication
@@ -63,7 +63,7 @@ Ovulation, fécondation, nidation, fœtus, naissance.
 
 ::::colonnes
 ::: definition Choisir d'avoir un enfant, ou pas
-La **contraception** évite une grossesse. **Préservatif** : une barrière pour les spermatozoïdes. **Pilule**, **implant** : des hormones qui bloquent en général l'ovulation. **DIU** (stérilet) : placé dans l'utérus, il empêche la fécondation.
+La **contraception** évite une grossesse. **Préservatif** : une barrière pour les spermatozoïdes. **Pilule**, **implant** : des hormones qui bloquent en général l'ovulation. **DIU** (stérilet), dans l'utérus : il empêche la fécondation.
 :::
 
 ::: explication
@@ -88,7 +88,7 @@ Un accident ? Contraception d'urgence, le plus tôt possible.
 [colonne]
 
 ::: definition Infections sexuellement transmissibles
-Des **virus** (**VIH**, **papillomavirus**) ou des **bactéries** (**chlamydia**) qui passent d'une personne à l'autre lors des rapports sexuels. Souvent **sans symptôme** : seul un **dépistage** permet de savoir. On s'en protège avec le **préservatif** ; un **vaccin** protège des papillomavirus.
+Des **virus** (**VIH**, **papillomavirus**) ou **bactéries** (**chlamydia**) transmis lors des rapports sexuels. Souvent **sans symptôme** : seul un **dépistage** le dit. Le **préservatif** en protège ; un **vaccin**, des papillomavirus.
 :::
 
 ::: explication
@@ -100,9 +100,9 @@ Pas de signe ne veut pas dire pas d'IST. Préservatif, dépistage, vaccin.
 :::
 
 ::: piege
-- Pilule, implant et DIU ne protègent **pas des IST** : seul le **préservatif** protège des deux.
+- Pilule, implant, DIU ne protègent **pas des IST** : seul le **préservatif** protège des deux.
 - La fécondation a lieu dans la **trompe**, pas dans l'utérus.
-- Le placenta n'est **pas un filtre parfait** : l'alcool passe.
+- Le placenta **ne filtre pas** l'alcool.
 :::
 
 ::: explication

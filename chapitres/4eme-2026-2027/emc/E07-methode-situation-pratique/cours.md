@@ -2,16 +2,16 @@
 titre: Méthode : répondre à une situation pratique d'EMC
 ---
 
-Au brevet, l'EMC est notée **sur 20 points**. Le sujet part d'une **situation pratique** (un cas concret : une rumeur, un incendie, une vidéo publiée) et d'**un ou deux documents**. Viennent des questions courtes, puis un **texte à rédiger**. En 4ème, tu t'entraînes avec les mêmes étapes.
+Au brevet, l'EMC est notée **sur 20 points** : une **situation pratique** (un cas concret) et **un ou deux documents**, des questions courtes, puis un **texte à rédiger**. En 4ème, tu t'entraînes de même.
 
 ## 1. Lire la situation et les documents
 
 ::::colonnes
 ::: methode Avant d'écrire
 1. **Lis les questions** d'abord : tu sais quoi chercher.
-2. **Présente chaque document** : sa nature (loi, article de presse, témoignage), son auteur, sa date.
+2. **Présente chaque document** : nature (loi, article, témoignage), auteur, date.
 3. **Trouve le problème** : qui est concerné ? qu'est-ce qui ne va pas ?
-4. **Trouve la règle en jeu** : un droit, une liberté, un principe, une loi.
+4. **Trouve la règle** : droit, liberté, loi…
 :::
 
 ::: explication
@@ -43,10 +43,10 @@ Ma liberté s'arrête là où elle nuit aux autres.
 
 ::::colonnes
 ::: methode Un verbe, une réponse
-- **« Qu'est-ce que… ? »** : une définition, en une phrase.
-- **« Relevez »** : recopie le passage **entre guillemets**.
+- **« Qu'est-ce que… ? »** : une définition.
+- **« Relevez »** : recopie **entre guillemets**.
 - **« Pourquoi peut-on dire que… ? »** : l'idée, puis la **preuve** tirée du document.
-- **« Identifiez et définissez un principe »** : nomme-le, définis-le, montre-le dans le document.
+- **« Identifiez et définissez un principe »** : nomme-le, définis-le, montre-le.
 - **« Au moins quatre phrases »** : la réponse, deux exemples, une conclusion.
 :::
 
@@ -73,7 +73,7 @@ Le mot, « c'est », son sens.
 ::::colonnes
 ::: methode Constat, règle, solutions
 Souvent **8 à 10 lignes**, pour un **destinataire** (tes camarades, les habitants…).
-1. **Le constat** : le problème, appuyé sur un document.
+1. **Le constat** : le problème, tiré d'un document.
 2. **La règle** : le droit, la liberté ou la loi en jeu.
 3. **Les solutions** : deux actions concrètes.
 :::
@@ -95,8 +95,8 @@ Problème, règle, solutions, en parlant aux camarades.
 [colonne]
 
 ::: piege
-- Donner son avis sans argument : « c'est nul ».
-- Recopier tout le document au lieu de s'en servir.
+- Un avis sans argument : « c'est nul ».
+- Recopier le document au lieu de s'en servir.
 - Oublier le **destinataire** demandé.
 - **Signer**, ou écrire ton nom ou celui de ton collège : la copie reste anonyme.
 :::

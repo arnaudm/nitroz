@@ -6,7 +6,7 @@ titre: Reproduction sexuée et asexuée
 
 ::::colonnes
 ::: definition Gamètes et cellule-œuf
-Chaque parent fabrique des **gamètes**, des cellules reproductrices : le **spermatozoïde** chez le mâle, l'**ovule** chez la femelle. La **fécondation** unit un spermatozoïde et un ovule : ils forment une seule cellule, la **cellule-œuf**. Elle se divise des milliers de fois et devient un nouvel individu.
+Chaque parent fabrique des **gamètes** (cellules reproductrices) : **spermatozoïde** chez le mâle, **ovule** chez la femelle. La **fécondation** les unit en une cellule, la **cellule-œuf**, qui se divise et devient un nouvel individu.
 :::
 
 ::: explication
@@ -21,7 +21,7 @@ Spermatozoïde + ovule = cellule-œuf, le tout début d'un nouvel individu.
 
 [figure fecondation 72mm]
 
-<p class="legende">La reproduction sexuée, de deux parents à un nouvel individu.</p>
+<p class="legende">De deux parents à un nouvel individu.</p>
 ::::
 
 ::: definition Des descendants tous différents
@@ -40,8 +40,8 @@ Sexuée : chaque petit est un nouveau mélange de ses deux parents.
 
 ::::colonnes
 ::: definition Externe ou interne
-- **Fécondation externe**, hors du corps, dans l'**eau** : les gamètes sont libérés en très grand nombre (oursin, truite, grenouille).
-- **Fécondation interne**, dans le corps de la femelle, chez les animaux qui vivent **sur terre** (mammifères, oiseaux, reptiles, insectes) : les gamètes ne se dessèchent pas.
+- **Fécondation externe**, dans l'**eau** (oursin, truite, grenouille).
+- **Fécondation interne**, dans le corps de la femelle, **sur terre** (mammifères, oiseaux, reptiles) : les gamètes ne se dessèchent pas.
 :::
 
 ::: explication
@@ -55,7 +55,7 @@ Dans l'eau : dehors. Sur terre : dedans.
 [colonne]
 
 ::: definition Chez les plantes à fleurs
-Le grain de **pollen** apporte le gamète mâle. Le gamète femelle est dans l'**ovule**, à l'intérieur du **pistil**. La **pollinisation** (par le vent ou les insectes) transporte le pollen jusqu'au pistil. Après la fécondation, l'ovule devient une **graine**, et le pistil un **fruit**.
+Le **pollen** apporte le gamète mâle ; le gamète femelle est dans l'**ovule**, au cœur du **pistil**. La **pollinisation** (vent, insectes) porte le pollen au pistil. Après la fécondation, l'ovule devient une **graine**, et le pistil un **fruit**.
 :::
 
 ::: explication
@@ -71,7 +71,7 @@ Le pollen voyage jusqu'au pistil, puis l'ovule fécondé devient une graine.
 
 ::::colonnes
 ::: definition Un seul parent
-**Sans gamètes ni fécondation** : un morceau d'un seul être vivant donne un nouvel individu, **identique** à son parent (un **clone**). Exemples : la **bouture**, le **tubercule**, le **bourgeon** d'une hydre, la bactérie qui se divise en deux.
+**Sans gamètes ni fécondation** : un seul être vivant donne un individu **identique** à lui (un **clone**). Exemples : **bouture**, **tubercule**, **bourgeon** d'une hydre, bactérie qui se divise.
 :::
 
 ::: explication
@@ -84,7 +84,7 @@ Asexuée : un seul parent, des copies de lui.
 
 ::: piege
 - **Asexuée** veut dire **sans gamètes**, pas « sans parent » : il y a **un** parent.
-- Une **graine** vient toujours d'une **fécondation** : elle est issue d'une reproduction sexuée.
+- Une **graine** vient toujours d'une **fécondation** (sexuée).
 :::
 
 ::: explication
@@ -98,7 +98,7 @@ Asexuée : un parent. Graine : toujours sexuée.
 [colonne]
 
 ::: exemple La pomme de terre fait les deux
-1. On plante un **tubercule** : il donne un plant **identique** (asexuée). Un agriculteur garde ainsi sa variété telle quelle, d'une année sur l'autre.
+1. On plante un **tubercule** : il donne un plant **identique** (asexuée).
 2. Ses **fleurs**, fécondées, donnent des fruits pleins de **graines** (sexuée).
 3. Semées, ces graines donnent des pommes de terre **toutes différentes**.
 :::

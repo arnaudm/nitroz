@@ -63,7 +63,7 @@ Efficace = même travail, moins d'énergie. A est la meilleure note.
 
 ::: piege
 - **A** est la meilleure classe, **G** la moins bonne.
-- Une bonne classe énergie ne dit rien de la **fabrication** : elle ne parle que de l'utilisation.
+- Une bonne classe énergie ne dit rien de la **fabrication**, seulement de l'utilisation.
 :::
 
 ::: explication
@@ -98,14 +98,14 @@ Centrale à **charbon** : 1 060 g de CO₂ ; à **gaz** : 418 g ; **nucléaire**
 [colonne]
 
 ::: methode Choisir une source pour un objet
-Je regarde : y a-t-il une **prise** ? Quelle **autonomie** ? Quelles **émissions** ? Quel **coût**, quel **entretien** ?
+Je regarde : une **prise** ? l'**autonomie** ? les **émissions** ? le **coût**, l'**entretien** ?
 
-*Exemple :* une balise loin de toute prise → **batterie + panneau solaire**.
+*Exemple :* une balise sans prise → **batterie + panneau solaire**.
 :::
 
 ::: retenir
 - **Cycle de vie** : extraction → fabrication → transport → utilisation → fin de vie
-- **Bilan carbone** en kg CO₂e ; gardé plus longtemps, l'objet pèse moins par an
+- **Bilan carbone** en kg CO₂e : moins par an si on garde l'objet longtemps
 - **Efficace** : même service, moins d'énergie ; étiquette de A à G
 - **Renouvelable** (soleil, vent) ou non (charbon, gaz, uranium)
 :::

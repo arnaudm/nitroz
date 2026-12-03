@@ -8,8 +8,6 @@ ex1-b = Eugène Delacroix | Delacroix
 ex1-c = 1830
 :::
 
-Tableau (huile sur toile) · Eugène Delacroix · 1830. *Peinture* est juste aussi pour la nature, et *Delacroix* seul pour l'auteur.
-
 ## Exercice 2
 
 ::: correction

@@ -40,7 +40,7 @@ Corrige ici les phrases fausses. *Exemple :* « Le noyau est en surface. » Faux
 
 ## Exercice 4 : Des séismes en lignes 🎓
 
-*Sur une carte du monde, les séismes et les volcans forment de longues lignes. Ces lignes dessinent les contours d'une quinzaine de grandes zones où il y a très peu de séismes.*
+*Sur une carte du monde, les séismes et les volcans forment de longues lignes. Ces lignes dessinent les contours d'une douzaine de grandes zones où il y a très peu de séismes.*
 
 1\. Comment s'appellent ces grandes zones ? Écris un seul mot. [texte ex4-a moyen]
 

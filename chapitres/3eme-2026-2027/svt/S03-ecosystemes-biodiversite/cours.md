@@ -50,7 +50,7 @@ Une population, c'est une espèce dans un lieu.
 :::
 
 ::: definition Biodiversité
-La diversité du vivant à **3 niveaux** : les **écosystèmes**, les **espèces**, et les différences entre **individus** d'une même espèce (diversité génétique).
+La diversité du vivant à **3 niveaux** : **écosystèmes**, **espèces**, et **individus** d'une même espèce (diversité génétique).
 :::
 
 ::: explication
@@ -64,10 +64,10 @@ Biodiversité = des milieux variés, des espèces variées, et des individus tou
 
 ## 2. Qui mange qui ?
 
-[figure chaine 105mm]
+[figure chaine 100mm]
 
 - Les **producteurs** (végétaux verts) fabriquent leur matière grâce à la **lumière** ; les **consommateurs** mangent d'autres êtres vivants ; les **décomposeurs** recyclent les restes.
-- Plusieurs chaînes reliées forment un **réseau alimentaire** : si une espèce disparaît, tout le réseau est **perturbé**.
+- Plusieurs chaînes reliées forment un **réseau alimentaire** : si une espèce disparaît, tout est **perturbé**.
 
 ## 3. L'Homme menace la biodiversité
 
@@ -80,7 +80,7 @@ Biodiversité = des milieux variés, des espèces variées, et des individus tou
 | **Changement climatique** | Des espèces doivent migrer ou disparaissent |
 
 ::: astuce Comment la protéger ?
-**Aires protégées** (parcs nationaux, réserves) · **corridors écologiques** (haies, passages pour animaux) · moins de **pesticides** · **quotas** de pêche.
+**Aires protégées** (parcs) · **corridors écologiques** (passages) · moins de **pesticides** · **quotas** de pêche.
 :::
 
 ::: explication

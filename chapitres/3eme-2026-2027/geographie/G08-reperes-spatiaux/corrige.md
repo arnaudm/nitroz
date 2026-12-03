@@ -44,8 +44,6 @@ ex3-d = Seine
 ex3-e = Garonne
 :::
 
-a) Lyon : **Rhône** · b) Bordeaux : **Garonne** · c) Nantes : **Loire** · d) Rouen : **Seine** · e) Toulouse : **Garonne**
-
 ::: erreurs-frequentes
 - Confondre la **Seine** (Paris, au nord) et la **Loire** (Nantes, au centre-ouest).
 - Placer le **Massif central** dans les Alpes : il est au centre-sud, à l'ouest du Rhône.

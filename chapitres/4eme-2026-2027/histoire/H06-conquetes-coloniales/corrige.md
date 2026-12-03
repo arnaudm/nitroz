@@ -10,8 +10,6 @@ ex1-d = 1848
 ex1-e = 1881
 :::
 
-a) **1794** (le 4 février) · b) **1802** · c) **1830** (en juillet) · d) **1848** (le 27 avril) · e) **1881**
-
 ## Exercice 2
 
 ::: correction

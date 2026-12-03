@@ -10,7 +10,7 @@ De 1815 à 1870, la France change quatre fois de régime. À chaque fois, une m�
 
 ::::colonnes
 ::: definition Le suffrage censitaire
-Seuls votent les hommes qui paient assez d'impôts : ce montant s'appelle le **cens**. Sous la **Restauration**, il faut avoir 30 ans et payer **300 francs** d'impôts directs : à peine **100 000 électeurs**, pour plus de 30 millions d'habitants.
+Seuls votent les hommes qui paient assez d'impôts : le **cens**. Sous la **Restauration**, il faut 30 ans et **300 francs** d'impôts directs : à peine **100 000 électeurs**.
 :::
 
 ::: explication
@@ -24,7 +24,7 @@ Censitaire : pour voter, il faut être riche.
 [colonne]
 
 ::: exemple Après 1830, un peu plus d'électeurs
-Après la révolution de juillet 1830 (les « Trois Glorieuses »), Louis-Philippe devient roi. Le cens baisse à **200 francs**, l'âge à 25 ans : **166 000** électeurs, puis **240 000** en 1846. Moins d'un Français sur cent vote encore.
+Après la révolution de juillet 1830 (les « Trois Glorieuses »), Louis-Philippe devient roi. Le cens baisse à **200 francs** : **240 000** électeurs en 1846. Moins d'un Français sur cent vote.
 :::
 
 ::: explication
@@ -42,7 +42,7 @@ En février 1848, une révolution chasse Louis-Philippe : c'est la **IIe Républ
 
 ::::colonnes
 ::: definition Le suffrage universel masculin
-Décret du **5 mars 1848** : « sont électeurs tous les Français âgés de vingt et un ans ». Plus de cens : on passe d'environ 250 000 à **9 millions** d'électeurs. Mais les **femmes** ne votent pas.
+Décret du **5 mars 1848** : « sont électeurs tous les Français âgés de vingt et un ans ». Plus de cens : **9 millions** d'électeurs. Mais les **femmes** ne votent pas.
 :::
 
 ::: explication
@@ -56,9 +56,9 @@ Du jour au lendemain, le paysan, l'ouvrier et le patron ont chacun une voix, la 
 [colonne]
 
 ::: methode Comment vote-t-on en 1848 ?
-1. On va au **chef-lieu de canton**, parfois loin de chez soi.
-2. On met son **bulletin** dans l'**urne**. Il n'y a pas encore d'isoloir : le vote n'est pas vraiment secret.
-3. Le **10 décembre 1848**, on élit aussi un président : **Louis-Napoléon Bonaparte**, avec 5,5 millions de voix.
+1. On va au **chef-lieu de canton**, parfois loin.
+2. On met son **bulletin** dans l'**urne**. Pas d'isoloir : le vote n'est pas vraiment secret.
+3. Le **10 décembre 1848**, on élit un président : **Louis-Napoléon Bonaparte**.
 :::
 
 ::: explication
@@ -74,7 +74,7 @@ En 1848, on vote dans une urne, mais pas encore en secret.
 
 ::::colonnes
 ::: definition Le plébiscite
-Le **2 décembre 1851**, Louis-Napoléon fait un **coup d'État**, puis devient l'empereur **Napoléon III** (1852). Les hommes votent toujours, et l'empereur organise des **plébiscites** : on répond oui ou non à une question qu'il pose.
+Le **2 décembre 1851**, Louis-Napoléon fait un **coup d'État** ; en 1852, il devient l'empereur **Napoléon III**. Il organise des **plébiscites** : on répond oui ou non à sa question.
 :::
 
 ::: explication
@@ -88,8 +88,8 @@ Plébiscite : l'empereur demande « êtes-vous d'accord ? », on répond oui ou 
 [colonne]
 
 ::: piege
-- « Suffrage universel » en 1848 : **les hommes** seulement. Les femmes votent en **1944**.
-- Napoléon III ne supprime pas le vote : il le **contrôle** (préfets, **candidats officiels**).
+- « Suffrage universel » en 1848 : **les hommes** seulement (femmes : **1944**).
+- Napoléon III ne supprime pas le vote : il le **contrôle** (**candidats officiels**).
 :::
 
 ::: explication

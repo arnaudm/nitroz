@@ -13,8 +13,6 @@ ex1-g = convertir {presque}
 ex1-h = transmettre {presque}
 :::
 
-pile : alimenter · interrupteur : distribuer · moteur électrique : convertir · engrenages : transmettre · batterie : alimenter · relais : distribuer · lampe LED : convertir · poulies et courroie : transmettre
-
 ## Exercice 2
 
 ::: correction
@@ -26,13 +24,6 @@ ex2-e = thermique {presque}
 ex2-f = mécanique {presque}
 ex2-g = électrique {presque}
 :::
-
-| Constituant | Énergie reçue | Énergie produite (utile) |
-|---|---|---|
-| Moteur électrique | électrique | mécanique (mouvement de rotation) |
-| Lampe | électrique | lumineuse |
-| Radiateur électrique | électrique | thermique |
-| Dynamo de vélo | mécanique | électrique |
 
 ## Exercice 3
 

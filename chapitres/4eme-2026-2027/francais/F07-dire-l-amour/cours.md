@@ -6,9 +6,9 @@ titre: Dire l'amour : la poésie lyrique
 
 ::::colonnes
 ::: definition
-- Le **lyrisme**, c'est l'expression des **sentiments personnels** : l'amour, la joie, le chagrin, le manque.
-- Le mot vient de la **lyre**, l'instrument d'Orphée, le poète de la mythologie grecque.
-- Ses marques : la **1re personne** (*je, me, mon*), l'**apostrophe** à l'être aimé (*Mignonne, ô toi*), les phrases **exclamatives**, le vocabulaire des **sentiments**.
+- Le **lyrisme** exprime des **sentiments personnels** : amour, joie, chagrin, manque.
+- Le mot vient de la **lyre**, l'instrument d'Orphée (mythologie grecque).
+- Ses marques : la **1re personne** (*je, mon*), l'**apostrophe** à l'être aimé (*Mignonne*), les **exclamations**, le vocabulaire des **sentiments**.
 :::
 
 ::: explication
@@ -43,8 +43,8 @@ Il dit *je* et il dit qu'il aime.
 |---|---|---|
 | **Antiquité** | Sappho, Catulle, Ovide | la passion et ses tourments |
 | **Moyen Âge** | les troubadours | l'**amour courtois** : le chevalier sert sa dame |
-| **XVIe siècle** | Ronsard, Louise Labé | profiter du présent (*carpe diem*, « cueille le jour ») ; les contradictions de l'amour |
-| **XIXe siècle** | Lamartine, Hugo, Desbordes-Valmore, Verlaine | le souvenir, le temps qui fuit |
+| **XVIe siècle** | Ronsard, Louise Labé | le *carpe diem* (profiter du présent) ; l'amour qui déchire |
+| **XIXe siècle** | Hugo, Desbordes-Valmore, Verlaine | le souvenir, le temps qui fuit |
 | **XXe siècle** | Apollinaire, Éluard, Aragon | l'amour qui s'en va, l'amour plus fort que tout |
 
 ## 3. Les images de l'amour
@@ -91,7 +91,7 @@ Deux contraires ensemble : l'amour secoue.
 
 ::: retenir
 - **Lyrisme** : dire ses sentiments ; marques : *je*, **apostrophe**, exclamations, vocabulaire des sentiments.
-- On écrit des poèmes d'amour depuis l'**Antiquité** : Sappho, Ronsard, Louise Labé, Verlaine, Apollinaire…
-- Les grands thèmes : l'éloge de l'être aimé, le **temps qui passe** (*carpe diem*), le manque, la souffrance.
-- Les images : **comparaison**, **métaphore** (le feu, la rose), **antithèse** (*je vis, je meurs*) ; dis toujours leur **effet**.
+- On écrit des poèmes d'amour depuis l'**Antiquité** : Sappho, Ronsard, Louise Labé, Verlaine…
+- Les thèmes : l'éloge de l'être aimé, le **temps qui passe** (*carpe diem*), le manque, la souffrance.
+- Les images : **comparaison**, **métaphore** (le feu, la rose), **antithèse** (*je vis, je meurs*) ; dis leur **effet**.
 :::

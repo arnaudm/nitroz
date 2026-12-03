@@ -6,11 +6,11 @@ titre: La Troisième République : s'installer et s'enraciner
 
 ## 1. Une République qui s'installe (1870-1880)
 
-Le **4 septembre 1870**, après la défaite de Sedan face à la Prusse, la République est proclamée. Elle est d'abord fragile.
+Le **4 septembre 1870**, après la défaite de Sedan face à la Prusse, la République est proclamée.
 
 ::::colonnes
 ::: definition La Commune de Paris (1871)
-De **mars à mai 1871**, des Parisiens refusent la paix avec la Prusse et gouvernent Paris eux-mêmes. L'armée les écrase pendant la « **Semaine sanglante** » (fin mai) : des milliers de morts.
+De **mars à mai 1871**, des Parisiens refusent la paix avec la Prusse et gouvernent Paris eux-mêmes. L'armée les écrase : c'est la « **Semaine sanglante** ».
 :::
 
 ::: explication
@@ -24,8 +24,8 @@ Paris a tenu un long siège face aux Prussiens. Beaucoup de Parisiens, surtout d
 [colonne]
 
 ::: exemple Comment la République gagne
-1. **1875** : des lois constitutionnelles organisent la République (un président, des députés, des sénateurs).
-2. **1877-1879** : les républicains gagnent les élections.
+1. **1875** : des lois constitutionnelles organisent la République.
+2. **1877-1879** : les républicains gagnent.
 3. **1879-1880** : *La Marseillaise* devient l'hymne national, le **14 Juillet** la fête nationale.
 :::
 
@@ -42,7 +42,7 @@ Par le vote, les Français choisissent la République.
 
 ::::colonnes
 ::: definition Les lois Ferry (1881-1882)
-Jules Ferry, ministre, rend l'école primaire **gratuite** (1881), puis **obligatoire** de 6 à 13 ans pour les filles et les garçons, et **laïque** (loi du 28 mars 1882) : on n'y enseigne plus la religion, mais la **morale et l'instruction civique**.
+Jules Ferry rend l'école primaire **gratuite** (1881), puis **obligatoire** de 6 à 13 ans pour filles et garçons, et **laïque** (28 mars 1882) : plus de religion, mais la **morale et l'instruction civique**.
 :::
 
 ::: explication
@@ -56,9 +56,9 @@ Gratuite, obligatoire, laïque : l'école de Jules Ferry forme des républicains
 [colonne]
 
 ::: definition De nouvelles libertés
-- **1881** : liberté de la **presse** et liberté de **réunion**.
-- **1884** : les ouvriers peuvent créer des **syndicats** ; le **maire** est élu par le conseil municipal.
-- À la **caserne**, les jeunes hommes font leur **service militaire** : ils apprennent à servir la patrie.
+- **1881** : liberté de la **presse** et de **réunion**.
+- **1884** : **syndicats** autorisés ; le **maire** est élu par le conseil municipal.
+- À la **caserne**, les jeunes hommes font leur **service militaire**.
 :::
 
 ::: explication
@@ -76,7 +76,7 @@ Monarchistes, nationalistes et une partie de l'Église catholique la combattent.
 
 ::::colonnes
 ::: definition La loi de séparation (9 décembre 1905)
-« La République assure la **liberté de conscience**. […] La République ne reconnaît, ne salarie ni ne subventionne aucun culte. » L'État ne paie plus les prêtres, les pasteurs ni les rabbins : c'est la **laïcité**.
+« La République assure la **liberté de conscience**. […] La République ne reconnaît, ne salarie ni ne subventionne aucun culte. » L'État ne paie plus prêtres, pasteurs ni rabbins : c'est la **laïcité**.
 :::
 
 ::: explication

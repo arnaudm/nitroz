@@ -10,8 +10,6 @@ ex1-d = D
 ex1-e = E
 :::
 
-1. **B**, les Casques bleus · 2. **A**, la souveraineté nationale · 3. **C**, une cyberattaque · 4. **D**, une ingérence numérique étrangère · 5. **E**, le Conseil de sécurité. La lettre F servait d'exemple.
-
 ## Exercice 2
 
 ::: correction

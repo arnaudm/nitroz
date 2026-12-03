@@ -10,8 +10,6 @@ ex1-d = E
 ex1-e = A
 :::
 
-a) C : la chaleur de l'air · b) D : la quantité de lumière · c) B : une personne qui passe · d) E : la distance d'un obstacle · e) A : la position d'une pièce en bout de course
-
 ## Exercice 2
 
 ::: correction
@@ -24,8 +22,6 @@ ex2-f = communiquer {presque}
 ex2-g = traiter {presque}
 ex2-h = communiquer {presque}
 :::
-
-écran LCD : communiquer · microcontrôleur : traiter · capteur d'humidité : acquérir · buzzer : communiquer · bouton-poussoir : acquérir · module Wi-Fi qui envoie une alerte : communiquer · carte programmable : traiter · voyant « batterie faible » : communiquer
 
 ## Exercice 3
 

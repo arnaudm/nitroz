@@ -3,7 +3,7 @@ titre: La chaîne d'énergie : constituants, énergies, mouvements
 ---
 
 ::: definition
-La **chaîne d'énergie** est le chemin de l'énergie dans un objet, de la **source** jusqu'à l'**action** (bouger, chauffer, éclairer). Ses constituants se rangent sous **4 fonctions**, toujours dans le même ordre.
+**Chaîne d'énergie** : le chemin de l'énergie, de la **source** à l'**action**, en **4 fonctions** dans cet ordre.
 :::
 
 ::: explication
@@ -14,31 +14,30 @@ Suis l'énergie d'un volet roulant, du mur jusqu'au volet qui monte. Le courant 
 On fournit l'énergie, on la laisse passer, on la transforme, on l'amène là où ça bouge.
 :::
 
-[figure volet-roulant 150mm]
+[figure volet-roulant 120mm]
 
 ## 1. Les constituants et leurs fonctions
 
 | Fonction | Rôle | Constituants |
 |---|---|---|
-| **ALIMENTER** | Fournir l'énergie, parfois la stocker | prise secteur, pile, **batterie**, panneau solaire |
-| **DISTRIBUER** | Laisser passer ou couper l'énergie, sur **ordre** | **interrupteur**, **relais**, variateur |
-| **CONVERTIR** | Changer la forme de l'énergie | **moteur**, **lampe**, **radiateur**, **génératrice**, **vérin** |
-| **TRANSMETTRE** | Amener le mouvement jusqu'à la pièce qui agit | engrenages, poulies et courroie, pignons et chaîne |
+| **ALIMENTER** | Fournir l'énergie, parfois la stocker | secteur, pile, **batterie**, panneau solaire |
+| **DISTRIBUER** | Laisser passer ou couper, sur **ordre** | **interrupteur**, **relais**, variateur |
+| **CONVERTIR** | Changer la forme de l'énergie | **moteur**, **lampe**, **radiateur**… |
+| **TRANSMETTRE** | Amener le mouvement à la pièce qui agit | engrenages, courroie, chaîne |
 
 ::: methode Identifier une chaîne d'énergie dans un document
 1. **Trier** : je garde les constituants qui transportent l'énergie de l'action demandée.
 2. **Ranger** : alimenter → distribuer → convertir → transmettre.
 3. **Légender** : j'écris la forme d'énergie sur chaque flèche.
 
-*Exemple :* « La batterie de la voiture télécommandée fournit le courant. Le variateur le dose selon les ordres du récepteur radio. Le moteur tourne et des engrenages font tourner les roues. »\
-batterie (alimenter) → *électrique* → variateur (distribuer) → *électrique* → moteur (convertir) → *mécanique* → engrenages (transmettre) → *mécanique* → roues. Le récepteur radio donne des ordres : je le laisse de côté.
+*Exemple :* voiture télécommandée : batterie → *électrique* → variateur → *électrique* → moteur → *mécanique* → engrenages → *mécanique* → roues. Le récepteur radio donne des ordres : je l'écarte.
 :::
 
 ## 2. Les formes d'énergie
 
 ::::colonnes
 ::: definition Cinq formes
-**électrique** · **mécanique** : cinétique (vitesse) ou potentielle (hauteur) · **thermique** (chaleur) · **lumineuse** · **chimique** (dans une pile, une batterie)
+**électrique** · **mécanique** : cinétique (vitesse) ou potentielle (hauteur) · **thermique** (chaleur) · **lumineuse** · **chimique** (pile)
 :::
 
 ::: explication
@@ -52,11 +51,8 @@ Une batterie de téléphone garde l'énergie sous forme **chimique** et la rend 
 [colonne]
 
 ::: definition Qui convertit quoi ?
-- moteur : électrique → **mécanique**
-- lampe : électrique → **lumineuse**
-- radiateur : électrique → **thermique**
-- génératrice : mécanique → **électrique**
-- vérin : électrique ou pneumatique (air comprimé) → **mécanique**
+- électrique → **mécanique** (moteur), **lumineuse** (lampe), **thermique** (radiateur)
+- mécanique → **électrique** (génératrice)
 :::
 
 ::: explication
@@ -72,11 +68,8 @@ Ce qui entre, ce qui sort. Moteur : électricité → mouvement. Génératrice :
 
 ::::colonnes
 ::: definition Les mécanismes
-- **engrenage** : rotation → rotation, sens **inversé**
-- **poulies et courroie**, **pignons et chaîne** : rotation → rotation, à distance, **même sens**
-- **pignon et crémaillère** : rotation → **translation** (en ligne droite)
-
-Rotation → rotation : on **transmet**. Rotation → translation : on **transforme**.
+- **engrenage** (sens **inversé**), **courroie**, **chaîne** (**même sens**) : on **transmet** la rotation ;
+- **pignon et crémaillère** : on la **transforme** en **translation**.
 :::
 
 ::: explication
@@ -87,11 +80,9 @@ Deux roues dentées qui se touchent se poussent par leurs dents : l'une tourne �
 Engrenage : sens inversé. Chaîne ou courroie : même sens. Crémaillère : ça tourne, la barre avance.
 :::
 
-[colonne]
-
 ::: piege
-- Bouton, capteur, carte : ils donnent des **ordres**, ils sont dans la **chaîne d'information**.
-- Chaque conversion perd une partie de l'énergie en **chaleur** : ce sont les **pertes**.
+- Capteur, carte : **chaîne d'information**.
+- Toute conversion a des **pertes** (**chaleur**).
 :::
 
 ::: explication
@@ -101,11 +92,13 @@ Le bouton de la télécommande ne lève pas le volet : il donne seulement l'ordr
 
 Ce qui donne des ordres n'est pas dans la chaîne d'énergie. Une partie de l'énergie part toujours en chaleur.
 :::
-::::
+
+[colonne]
 
 ::: retenir
-- **A**limenter → **D**istribuer → **C**onvertir → **T**ransmettre, toujours dans cet ordre
-- Sur chaque flèche : la **forme d'énergie** (électrique avant le moteur, mécanique après)
-- **Distribuer** obéit aux ordres de la chaîne d'information
-- Engrenage : sens inversé ; courroie, chaîne : même sens ; crémaillère : rotation → translation
+- **A**limenter → **D**istribuer → **C**onvertir → **T**ransmettre
+- Sur chaque flèche : la **forme d'énergie**
+- **Distribuer** obéit à la chaîne d'information
+- Engrenage : sens inversé ; courroie, chaîne : même sens ; crémaillère : translation
 :::
+::::

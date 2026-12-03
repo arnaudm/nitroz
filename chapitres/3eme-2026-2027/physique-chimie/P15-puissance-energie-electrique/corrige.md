@@ -88,8 +88,6 @@ ex1-c = énergie
 ex1-d = intensité
 :::
 
-a) kW : **puissance** (kilowatt) · b) kWh : **énergie** (kilowattheure) · c) J : **énergie** (joule) · d) A : **intensité** (ampère).
-
 ## Exercice 2
 
 ::: correction

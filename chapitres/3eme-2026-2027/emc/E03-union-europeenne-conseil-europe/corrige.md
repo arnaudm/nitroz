@@ -53,8 +53,6 @@ ex1-b = Conseil de l'Europe {presque}
 ex1-c = Conseil de l'Union européenne | Conseil de l'UE {presque}
 :::
 
-1. Conseil européen · 2. Conseil de l'Europe · 3. Conseil de l'Union européenne
-
 ## Exercice 2
 
 ::: correction

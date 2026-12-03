@@ -6,8 +6,8 @@ titre: La défense nationale : armées, ONU et cyberdéfense
 
 ::::colonnes
 ::: definition Souveraineté et défense
-- La **souveraineté nationale** : la France décide seule de ses lois et de son destin, sur **son territoire**.
-- La **défense** la protège : « La politique de défense a pour objet d'assurer l'intégrité du territoire et la protection de la population contre les agressions armées. » (Code de la défense, art. L1111-1)
+- La **souveraineté nationale** : la France décide seule de ses lois, sur **son territoire**.
+- La **défense** protège le **territoire** et la **population** contre les agressions armées.
 :::
 
 ::: explication
@@ -22,8 +22,8 @@ Les armées protègent le territoire et les habitants contre une attaque.
 
 ::: definition Qui décide ?
 - Le **président de la République** : « Le Président de la République est le chef des armées. » (Constitution, art. 15)
-- Le **Parlement** autorise une déclaration de guerre ; le Gouvernement l'informe, au plus tard trois jours après, d'une intervention à l'étranger (art. 35).
-- Les **armées** (Terre, Marine, Air et Espace) obéissent au pouvoir **civil** élu.
+- Le **Parlement** autorise la guerre ; il est informé d'une intervention à l'étranger sous trois jours (art. 35).
+- Les **armées** obéissent au pouvoir **civil** élu.
 :::
 
 ::: explication
@@ -39,7 +39,7 @@ Les élus décident, les militaires obéissent.
 
 ::::colonnes
 ::: definition Alliances et ONU
-La France s'engage aussi par des **traités** (alliance de l'**OTAN**, Union européenne) et dans l'**ONU**, dont le premier but est de « Maintenir la paix et la sécurité internationales » (Charte des Nations unies, 1945, art. 1). La France est l'un des **5 membres permanents** du **Conseil de sécurité** (art. 23).
+La France s'engage aussi par des **traités** (**OTAN**, Union européenne) et dans l'**ONU**, dont le premier but est de « Maintenir la paix et la sécurité internationales » (Charte des Nations unies, 1945). Elle est l'un des **5 membres permanents** du **Conseil de sécurité**.
 :::
 
 ::: explication
@@ -81,7 +81,7 @@ Des mensonges venus de l'étranger, répandus exprès : VIGINUM les repère.
 :::
 
 ::: exemple Une campagne détectée par VIGINUM
-En juin 2023, la France révèle une campagne impliquant des acteurs russes : « de fausses pages internet usurpant l'identité de médias nationaux et de sites gouvernementaux » et de faux comptes sur les réseaux sociaux (ministère de l'Europe et des Affaires étrangères, 13 juin 2023).
+En juin 2023, la France révèle une campagne impliquant des acteurs russes : de fausses pages imitant des **médias nationaux** et des **sites gouvernementaux**, et de faux comptes sur les réseaux sociaux.
 :::
 
 ::: explication
@@ -92,10 +92,8 @@ Les faux sites copiaient l'apparence de vrais journaux et même celle d'un minis
 De faux sites imitaient de vrais journaux pour tromper les lecteurs.
 :::
 
-[colonne]
-
 ::: definition La cyberdéfense
-Protéger les ordinateurs et les réseaux contre les **cyberattaques** (vol de données, sabotage). L'**ANSSI** (2009), « pompier » du cyberespace, protège l'État ; le **COMCYBER** (2017) défend les armées.
+Protéger ordinateurs et réseaux contre les **cyberattaques** (vol de données, sabotage). L'**ANSSI** (2009) protège l'État ; le **COMCYBER** (2017), les armées.
 :::
 
 ::: explication
@@ -106,10 +104,12 @@ Une cyberattaque, c'est un cambriolage par Internet : on vole des données ou on
 La cyberdéfense protège les ordinateurs du pays contre les attaques.
 :::
 
+[colonne]
+
 ::: piege
-- Les **Casques bleus** ne sont pas l'armée de l'ONU : ce sont des soldats **prêtés** par les États.
+- Les **Casques bleus** ne sont pas l'armée de l'ONU : des soldats **prêtés** par les États.
 - Une **erreur** n'est pas de la **désinformation** : désinformer, c'est mentir **exprès**.
-- Ce sont les **élus**, pas les militaires, qui décident d'engager les armées.
+- Ce sont les **élus**, pas les militaires, qui engagent les armées.
 :::
 
 ::: retenir

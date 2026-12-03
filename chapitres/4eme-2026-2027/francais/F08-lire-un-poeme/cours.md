@@ -2,16 +2,15 @@
 titre: Lire un poème : vers, rimes, strophes, sonnet
 ---
 
-Un poème se lit avec les yeux **et** avec l'oreille : on compte les syllabes, on écoute les sons de fin de vers, on regarde les groupes de vers.
+Un poème se lit avec les yeux **et** avec l'oreille.
 
 ## 1. Le vers et ses syllabes
 
 ::::colonnes
 ::: definition Le vers
-- Un **vers** est une ligne du poème. Il commence souvent par une **majuscule**.
-- Il se mesure en **syllabes** prononcées.
+- Un **vers** est une ligne du poème. Il se mesure en **syllabes** prononcées.
 - **Alexandrin** : 12 syllabes · **décasyllabe** : 10 · **octosyllabe** : 8.
-- Sans nombre fixe de syllabes : des **vers libres**.
+- Sans nombre fixe : des **vers libres**.
 :::
 
 ::: explication
@@ -25,7 +24,7 @@ Alexandrin 12, décasyllabe 10, octosyllabe 8.
 [colonne]
 
 ::: methode Compter les syllabes
-1. Je dis le vers à voix haute, en tapant dans mes mains à chaque syllabe.
+1. Je dis le vers en tapant chaque syllabe.
 2. Le **e muet** (et *-es*, *-ent* en fin de mot) **compte** devant une **consonne**.
 3. Il **s'efface** devant une **voyelle** ou un **h muet** : *seul(e) hélas*.
 4. Il ne compte **jamais à la fin du vers**.
@@ -41,7 +40,7 @@ Un *e* devant une consonne compte. Devant une voyelle ou au bout du vers, il ne 
 ::::
 
 ::: exemple Hugo, « Oceano nox » (1840)
-« Combien ont disparu, dure et triste fortune ! » → *Com / bien / ont / dis / pa / ru / du / r(e) et / tris / te / for / tu / n(e)* = **12** : un alexandrin. Le *e* de *dure* s'efface (devant *et*) ; celui de *triste* compte (devant *f*) ; celui de *fortune*, en fin de vers, ne compte pas.
+« Combien ont disparu, dure et triste fortune ! » → *Com / bien / ont / dis / pa / ru / du / r(e) et / tris / te / for / tu / n(e)* = **12** : un alexandrin. Le *e* de *dure* s'efface (devant *et*), celui de *triste* compte (devant *f*), celui de *fortune* (fin de vers) non.
 :::
 
 ::: explication
@@ -82,14 +81,14 @@ Même son à la fin de deux vers : une rime.
 
 ::::colonnes
 ::: definition Les strophes
-- Une **strophe** est un groupe de vers, séparé du suivant par un blanc.
+- **Strophe** : un groupe de vers, puis un blanc.
 - **Tercet** : 3 vers · **quatrain** : 4 vers.
 :::
 
 ::: definition Le sonnet
 - **14 vers** : **2 quatrains**, puis **2 tercets**.
-- Souvent en alexandrins, avec des rimes embrassées dans les quatrains.
-- Venu d'Italie, il arrive en France au XVIe siècle (Du Bellay, Ronsard). Le dernier vers, la **chute**, frappe souvent le lecteur.
+- Souvent en alexandrins, rimes embrassées dans les quatrains.
+- Le dernier vers, la **chute**, frappe le lecteur.
 :::
 
 ::: explication

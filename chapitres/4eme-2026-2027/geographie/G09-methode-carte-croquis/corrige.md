@@ -72,7 +72,7 @@ ex2-e = 1
 ex2-f = 3
 :::
 
-a) **1** · b) **2** · c) **3** · d) **2** · e) **1** · f) **3**. La métropole et les migrations vers la côte montrent une population qui se concentre en ville (partie 1) ; le port et les exportations relient la région au monde (partie 2) ; le Sahel et les conflits la fragilisent (partie 3).
+La métropole et les migrations vers la côte montrent une population qui se concentre en ville (partie 1) ; le port et les exportations relient la région au monde (partie 2) ; le Sahel et les conflits la fragilisent (partie 3).
 
 ## Exercice 3
 

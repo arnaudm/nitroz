@@ -3,7 +3,7 @@ titre: La chaîne d'information : capteurs, traitement, actionneurs
 ---
 
 ::: definition
-La **chaîne d'information**, ce sont les « sens » et le « cerveau » de l'objet : elle **acquiert** des informations, les **traite** avec un programme, puis **communique** des ordres à la chaîne d'énergie et des messages à l'utilisateur.
+La **chaîne d'information** (les « sens » et le « cerveau » de l'objet) **acquiert**, **traite**, puis **communique**.
 :::
 
 ::: explication
@@ -14,27 +14,27 @@ Prends le volet roulant du salon. Le capteur de luminosité « voit » que la nu
 Je repère, je décide, je donne l'ordre : acquérir, traiter, communiquer.
 :::
 
-[figure volet-deux-chaines 125mm]
+[figure volet-deux-chaines 105mm]
 
 ## 1. Les trois fonctions
 
 | Fonction | Rôle | Constituants |
 |---|---|---|
-| **ACQUÉRIR** | Capter une information : une grandeur (lumière, distance) ou une action de l'utilisateur | **capteurs**, bouton, clavier, récepteur radio |
-| **TRAITER** | Décider en suivant le **programme** | **microcontrôleur** (carte programmable) |
-| **COMMUNIQUER** | Envoyer des **ordres** à la chaîne d'énergie, des **messages** à l'utilisateur | sortie vers un relais, écran, voyant, buzzer, Wi-Fi |
+| **ACQUÉRIR** | Capter une grandeur, une action | **capteurs**, bouton, récepteur radio |
+| **TRAITER** | Décider en suivant le **programme** | **microcontrôleur** (carte) |
+| **COMMUNIQUER** | Envoyer des **ordres** et des **messages** | ordre au relais, écran, voyant, buzzer |
 
 ## 2. Capteurs et IHM
 
 ::::colonnes
 ::: definition Ce que repère un capteur
 - température → **capteur de température**
-- quelqu'un qui passe → **détecteur de présence**
-- distance d'un obstacle → **capteur à ultrasons**
-- quantité de lumière → **capteur de luminosité**
-- pièce arrivée au bout → **capteur de fin de course**
+- passage → **détecteur de présence**
+- obstacle → **capteur à ultrasons**
+- lumière → **capteur de luminosité**
+- bout atteint → **capteur de fin de course**
 
-Il envoie un **oui/non** (présence, fin de course) ou une **valeur** (21,5 °C, 37 cm).
+Il envoie un **oui/non** ou une **valeur** (21,5 °C).
 :::
 
 ::: explication
@@ -48,7 +48,7 @@ Un capteur repère une chose. Il répond oui/non, ou il donne un nombre.
 [colonne]
 
 ::: definition L'IHM
-L'**interface humain-machine** permet à l'utilisateur de dialoguer avec l'objet :
+L'**interface humain-machine** sert à dialoguer :
 - il **donne** des ordres : boutons, clavier, écran tactile (**acquérir**) ;
 - il **reçoit** des messages : écran, voyant, buzzer (**communiquer**).
 :::
@@ -64,8 +64,9 @@ Je parle à l'objet avec les boutons. Il me répond avec l'écran et les bips.
 
 ## 3. Les ordres et les actionneurs
 
+::::colonnes
 ::: definition
-Le microcontrôleur n'a pas assez d'énergie pour faire bouger le volet : il envoie un **ordre** à la fonction **distribuer** (le relais). L'**actionneur** (moteur, vérin, lampe) reçoit alors l'énergie et **agit** : il est dans la **chaîne d'énergie**.
+Le microcontrôleur envoie un **ordre** à la fonction **distribuer** (le relais). L'**actionneur** (moteur, vérin, lampe) reçoit l'énergie et **agit** : il est dans la **chaîne d'énergie**.
 :::
 
 ::: explication
@@ -76,18 +77,19 @@ Le microcontrôleur, c'est l'arbitre d'un match : il siffle, mais il ne marque p
 La carte donne l'ordre. L'actionneur fait le travail, avec l'énergie.
 :::
 
-::::colonnes
-::: methode Repérer la fonction grâce aux verbes
-*détecter, mesurer, appuyer* → **acquérir** ; *décider, comparer, calculer* → **traiter** ; *afficher, signaler, envoyer, commander* → **communiquer**.
-
-*Exemple :* « Le capteur **mesure** la distance, la carte la **compare** à 20 cm, le buzzer **signale** l'obstacle. » → capteur : acquérir ; carte : traiter ; buzzer : communiquer.
-:::
-
 [colonne]
 
+::: methode Repérer la fonction grâce aux verbes
+*mesurer* → **acquérir** ; *comparer* → **traiter** ; *afficher, signaler* → **communiquer**.
+
+*Exemple :* le capteur **mesure**, la carte **compare**, le buzzer **signale**.
+:::
+::::
+
+::::colonnes
 ::: piege
-- Une LED **témoin** prévient l'utilisateur : **communiquer**. Une LED qui **éclaire** une pièce : **convertir** (chaîne d'énergie).
-- Le moteur reçoit un ordre, mais c'est un **actionneur** : chaîne d'**énergie**.
+- LED **témoin** : **communiquer**. LED qui **éclaire** : **convertir** (énergie).
+- Le moteur reçoit un ordre, mais il est dans la chaîne d'**énergie**.
 :::
 
 ::: explication
@@ -97,11 +99,12 @@ La petite lumière qui clignote sur ton téléphone quand tu as un message te pr
 
 Une LED qui prévient : information. Une LED qui éclaire : énergie.
 :::
-::::
+
+[colonne]
 
 ::: retenir
-- **A**cquérir → **T**raiter → **C**ommuniquer
-- Capteurs, boutons : acquérir ; microcontrôleur : traiter ; écran, voyant, buzzer : communiquer
-- Un capteur donne un **oui/non** ou une **valeur**
-- Les **ordres** vont à **distribuer** ; l'**actionneur** (moteur, vérin, lampe) est dans la chaîne d'énergie
+- **A**cquérir (capteurs) → **T**raiter (carte) → **C**ommuniquer (écran, buzzer)
+- Un capteur : **oui/non** ou **valeur**
+- **Ordres** → **distribuer** ; **actionneur** : énergie
 :::
+::::

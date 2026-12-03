@@ -21,8 +21,6 @@ ex2-d = monarchie absolue | absolutisme {article, presque}
 ex2-e = despotisme éclairé {article, presque}
 :::
 
-1. les **Lumières** · 2. la **censure** · 3. un **salon** · 4. la **monarchie absolue** (on dit aussi l'absolutisme) · 5. le **despotisme éclairé**
-
 ## Exercice 3
 
 ::: correction

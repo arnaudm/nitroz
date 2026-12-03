@@ -6,8 +6,8 @@ titre: Corps purs et mélanges
 
 ::::colonnes
 ::: definition
-- Une **espèce chimique** est une sorte de matière : l'eau, le sel, le sucre, le dioxygène…
-- Un **corps pur** contient **une seule** espèce chimique : l'eau distillée, le cuivre d'un fil électrique.
+- Une **espèce chimique** : une sorte de matière (eau, sel, sucre…).
+- Un **corps pur** en contient **une seule** : l'eau distillée, le cuivre d'un fil électrique.
 - Un **mélange** en contient **plusieurs** : l'eau minérale, le jus d'orange, l'air.
 :::
 
@@ -24,10 +24,10 @@ Une seule espèce chimique : corps pur. Plusieurs : mélange.
 [colonne]
 
 ::: definition Ce qu'on voit à l'œil nu
-- **Homogène** : on ne voit qu'une seule partie (l'eau sucrée, le sirop à l'eau).
-- **Hétérogène** : on voit plusieurs parties (l'eau boueuse, l'huile posée sur l'eau).
+- **Homogène** : une seule partie visible (eau sucrée, sirop à l'eau).
+- **Hétérogène** : plusieurs parties (eau boueuse, huile sur l'eau).
 
-Deux liquides qui se mélangent sont **miscibles** : l'eau et le sirop. L'eau et l'huile ne le sont pas.
+Deux liquides qui se mélangent sont **miscibles** (eau et sirop) ; l'eau et l'huile, non.
 :::
 
 ::: explication
@@ -44,17 +44,17 @@ Une seule partie visible : homogène. Plusieurs parties : hétérogène.
 ## 2. L'air, un mélange de gaz
 
 ::::colonnes
-[figure composition-air 44mm]
+[figure composition-air 32mm]
 
 [colonne]
 
 ::: definition
-L'air est un **mélange**. Dans 100 L d'air, il y a environ :
+L'air est un **mélange**. Dans 100 L d'air, environ :
 - **78 L** de **diazote** $\text{N}_2$ (78 %) ;
-- **21 L** de **dioxygène** $\text{O}_2$ (21 %), le gaz dont on a besoin pour respirer ;
-- **1 L** d'autres gaz (1 %) : argon, dioxyde de carbone $\text{CO}_2$…
+- **21 L** de **dioxygène** $\text{O}_2$ (21 %), pour respirer ;
+- **1 L** d'autres gaz (1 %) : argon, $\text{CO}_2$…
 
-L'air a une masse : **1 L** d'air a une masse d'environ **1,2 g**.
+**1 L** d'air a une masse d'environ **1,2 g**.
 :::
 
 ::: explication
@@ -70,18 +70,17 @@ L'air, c'est surtout du diazote (presque 4/5), et un peu plus d'un cinquième de
 
 ## 3. Les changements d'état
 
-| On chauffe | On refroidit |
-|---|---|
-| **Fusion** : solide → liquide | **Solidification** : liquide → solide |
-| **Vaporisation** : liquide → gaz | **Liquéfaction** : gaz → liquide |
-| **Sublimation** : solide → gaz | **Condensation** : gaz → solide |
+| | solide ⇄ liquide | liquide ⇄ gaz | solide ⇄ gaz |
+|---|---|---|---|
+| **On chauffe** (→) | **Fusion** | **Vaporisation** | **Sublimation** |
+| **On refroidit** (←) | **Solidification** | **Liquéfaction** | **Condensation** |
 
 ::::colonnes
 ::: methode Pendant un changement d'état
-- La **masse se conserve** : rien n'est ajouté, rien ne disparaît.
-- Le **volume change** : l'eau qui gèle prend un peu plus de place.
+- La **masse se conserve** : rien ne se perd.
+- Le **volume change** (la glace gonfle).
 
-*Exemple :* 200 g de glace fondent dans un flacon fermé. On obtient **200 g** d'eau liquide, qui prend un peu **moins** de place que la glace.
+*Exemple :* 200 g de glace fondent dans un flacon fermé : on obtient **200 g** d'eau liquide, un peu **moins** volumineuse.
 :::
 
 ::: explication
@@ -97,14 +96,12 @@ La masse ne change pas. Seule la place prise change.
 [colonne]
 
 ::: definition Reconnaître un corps pur
-Pendant son changement d'état, la **température** d'un corps pur **reste constante** : sur la courbe, c'est un **palier**. Chaque corps pur a ses températures :
+Pendant un changement d'état, un corps pur garde une **température constante** : un **palier**.
 
-| Corps pur | Fusion | Ébullition |
-|---|---|---|
-| eau | $0$ °C | $100$ °C |
-| éthanol | $-114$ °C | $78$ °C |
+- **eau** : fusion $0$ °C, ébullition $100$ °C ;
+- **éthanol** : fusion $-114$ °C, ébullition $78$ °C.
 
-Un mélange, comme l'eau salée, n'a **pas de palier**.
+Un mélange (eau salée) n'a **pas de palier**.
 :::
 
 ::: explication
@@ -120,7 +117,7 @@ Corps pur : la température fait une pause pendant le changement d'état. Mélan
 
 ::: piege
 - Le sucre ne « fond » pas dans le thé : il **se dissout**. Ce n'est pas un changement d'état.
-- La vapeur d'eau est **invisible**. Le petit nuage blanc au-dessus d'une casserole, ce sont de fines gouttes d'eau **liquide**.
+- La vapeur d'eau est **invisible** : le nuage blanc d'une casserole, ce sont des gouttes d'eau **liquide**.
 :::
 
 ::: explication

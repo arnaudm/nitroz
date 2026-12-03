@@ -6,10 +6,10 @@ titre: La justice en France : tribunaux, procès et justice des mineurs
 
 | Niveau | Ordre **judiciaire** | Ordre **administratif** |
 |---|---|---|
-| **Ce qu'il juge** | les litiges entre personnes (civil) et les auteurs d'**infractions** (pénal) | les litiges entre un particulier et l'**administration** (mairie, préfecture, État) |
-| **1re instance** | au pénal : **tribunal de police** (contraventions), **tribunal correctionnel** (délits), **cour criminelle départementale** ou **cour d'assises** (crimes) | **tribunal administratif** |
-| **Appel** : l'affaire est rejugée | **cour d'appel** | **cour administrative d'appel** |
-| **Cassation** : le droit est vérifié, l'affaire n'est pas rejugée | **Cour de cassation** | **Conseil d'État** |
+| **Ce qu'il juge** | litiges entre personnes (civil), **infractions** (pénal) | litiges avec l'**administration** (mairie, préfecture) |
+| **1re instance** | pénal : **tribunal de police** (contraventions), tribunal **correctionnel** (délits), **cour criminelle** ou **d'assises** (crimes) | **tribunal administratif** |
+| **Appel** : on rejuge | **cour d'appel** | **cour administrative d'appel** |
+| **Cassation** : on vérifie le droit | **Cour de cassation** | **Conseil d'État** |
 
 ::: explication
 Il y a deux « maisons » de la justice. Dans la première, on juge les disputes entre personnes et ceux qui ont enfreint la loi. Dans la seconde, on juge les disputes avec l'administration. Dans chaque maison, trois étages : on est jugé une première fois, on peut être rejugé en appel, puis la plus haute cour vérifie seulement que les règles ont été bien appliquées.
@@ -23,10 +23,10 @@ Deux ordres, et dans chacun : juger, rejuger, vérifier.
 
 ::::colonnes
 ::: exemple Une audience au tribunal correctionnel
-*Un homme de 30 ans est jugé pour le vol d'un scooter.*
+*Un homme est jugé pour le vol d'un scooter.*
 - Le **prévenu** est présumé **innocent** jusqu'au jugement.
 - La **victime**, partie civile, demande réparation.
-- Le **procureur** demande une peine au nom de la société.
+- Le **procureur** accuse au nom de la société.
 - L'**avocat** défend le prévenu.
 - Les **juges**, indépendants, décident.
 :::
@@ -44,7 +44,7 @@ Accusation, défense, puis les juges décident.
 ::: definition Une justice indépendante et équitable
 - « Le Président de la République est garant de l'indépendance de l'autorité judiciaire. » (Constitution, art. 64)
 - « Tout homme étant présumé innocent jusqu'à ce qu'il ait été déclaré coupable […] » (DDHC, art. 9)
-- **Les jurés** : à la **cour d'assises**, **6 citoyens tirés au sort** sur les listes électorales jugent les crimes avec 3 juges.
+- **Les jurés** : **6 citoyens tirés au sort** sur les listes électorales, à la **cour d'assises**.
 :::
 
 ::: explication
@@ -59,9 +59,9 @@ Des juges libres, et des citoyens qui jugent les crimes.
 ## 3. La justice des mineurs
 
 ::: definition Protéger et éduquer d'abord
-Depuis 2021, le **code de la justice pénale des mineurs** reprend les principes de l'ordonnance de **1945** :
-- des juges **spécialisés** : le **juge des enfants** (qui protège aussi les **mineurs en danger**), le **tribunal pour enfants**, la cour d'assises des mineurs ;
-- un mineur de **moins de 13 ans** est présumé **ne pas avoir de discernement** (pas capable, en principe, de mesurer la portée de son acte) ;
+Le **code de la justice pénale des mineurs** (2021) reprend les principes de l'ordonnance de **1945** :
+- des juges **spécialisés**, dont le **juge des enfants**, qui protège aussi les **mineurs en danger** ;
+- avant **13 ans**, un mineur est présumé **sans discernement** (incapable de mesurer son acte) ;
 - l'**éducation** passe avant la sanction ; la prison seulement après 13 ans, **en dernier recours**.
 :::
 
@@ -74,7 +74,7 @@ Pour un mineur, la justice éduque avant de punir.
 :::
 
 ::: piege
-- Croire que la **Cour de cassation** rejuge l'affaire : elle vérifie seulement que le droit a été bien appliqué.
+- Croire que la **Cour de cassation** rejuge l'affaire : elle vérifie seulement le droit.
 - Confondre le **procureur** (il accuse au nom de la société) et l'**avocat** (il défend).
 - Envoyer un litige avec une mairie au tribunal judiciaire : c'est l'ordre **administratif**.
 :::

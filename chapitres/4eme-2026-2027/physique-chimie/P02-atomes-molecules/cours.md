@@ -10,10 +10,10 @@ titre: Atomes et molécules
 [colonne]
 
 ::: definition Le modèle particulaire
-La matière est faite de **particules** minuscules, trop petites pour être vues, même au microscope.
-- **Solide** : particules **serrées** et **rangées**.
-- **Liquide** : particules **serrées** mais **en désordre**.
-- **Gaz** : particules **éloignées**, qui bougent dans tous les sens.
+La matière est faite de **particules** minuscules, invisibles même au microscope.
+- **Solide** : **serrées** et **rangées**.
+- **Liquide** : **serrées** mais **en désordre**.
+- **Gaz** : **éloignées**, agitées en tous sens.
 :::
 
 ::: explication
@@ -31,10 +31,9 @@ Solide : serrées et rangées. Liquide : serrées, en désordre. Gaz : éloigné
 
 ::::colonnes
 ::: definition
-- Les particules sont souvent des **molécules**.
-- Une **molécule** est un assemblage d'**atomes** accrochés entre eux.
-- Dans un **modèle moléculaire**, chaque atome est une boule. Une couleur = une sorte d'atome.
-- **Corps pur** : toutes ses molécules sont **identiques**. **Mélange** : plusieurs sortes de molécules.
+- Une **molécule** est un assemblage d'**atomes**.
+- **Modèle moléculaire** : 1 atome = 1 boule.
+- **Corps pur** : molécules **identiques**. **Mélange** : plusieurs sortes.
 :::
 
 ::: explication
@@ -56,9 +55,9 @@ Une molécule est faite d'atomes. Corps pur : une seule sorte de molécules.
 
 ::::colonnes
 ::: methode Lire une formule
-Chaque **symbole** est une sorte d'atome. Le **petit chiffre en bas à droite** compte l'atome **juste avant** lui. Pas de chiffre : il y en a **1**.
+Un **symbole** = une sorte d'atome. Le **petit chiffre en bas à droite** compte l'atome **juste avant** lui. Pas de chiffre : **1**.
 
-*Exemple :* $\text{CH}_4$ : 1 atome de carbone et 4 atomes d'hydrogène, soit $1 + 4 = 5$ atomes.
+*Exemple :* $\text{CH}_4$ : 1 C + 4 H = 5 atomes.
 :::
 
 ::: explication
@@ -76,7 +75,7 @@ Le petit chiffre compte l'atome juste avant lui. Pas de chiffre : 1.
 ::: astuce À connaître
 eau $\text{H}_2\text{O}$ · dioxygène $\text{O}_2$ · diazote $\text{N}_2$ · dihydrogène $\text{H}_2$ · dioxyde de carbone $\text{CO}_2$ · méthane $\text{CH}_4$ · protoxyde d'azote $\text{N}_2\text{O}$
 
-« **Di** » veut dire **deux** : le **di**oxygène a **2** atomes d'oxygène.
+« **Di** » = **deux** : le **di**oxygène a **2** oxygène.
 :::
 
 ::: explication
@@ -90,7 +89,7 @@ Di = 2.
 
 ## 4. Le tableau périodique
 
-Il range toutes les sortes d'atomes connues : 118. Chacune a un **symbole** et un **numéro atomique**, son numéro dans le tableau.
+Il range les 118 sortes d'atomes. Chacune a un **symbole** et un **numéro atomique** (sa case).
 
 | Nom | hydrogène | hélium | carbone | azote | oxygène | sodium | chlore | fer |
 |---|---|---|---|---|---|---|---|---|
@@ -99,7 +98,7 @@ Il range toutes les sortes d'atomes connues : 118. Chacune a un **symbole** et u
 
 ::::colonnes
 ::: definition Écrire un symbole
-Une **majuscule**, parfois suivie d'une **minuscule** : C (carbone), Ca (calcium), Cl (chlore). Il vient parfois du nom latin : Na (sodium), Fe (fer).
+Une **majuscule**, parfois suivie d'une **minuscule** : C, Ca, Cl. Parfois du latin : Na (sodium), Fe (fer).
 :::
 
 ::: explication
@@ -115,8 +114,8 @@ Une grande lettre, parfois une petite après.
 [colonne]
 
 ::: piege
-- $\text{CO}_2$, c'est 1 carbone et **2 oxygène**, pas 2 carbone.
-- La majuscule compte : **Co** est le cobalt, un atome ; **CO** est une molécule, 1 carbone + 1 oxygène.
+- $\text{CO}_2$ : **2 oxygène**, pas 2 carbone.
+- La **majuscule** compte : **Co** (cobalt) est un atome ; **CO**, une molécule.
 :::
 
 ::: explication

@@ -23,7 +23,7 @@ Je suis libre tant que je ne fais pas de tort aux autres.
 ::::colonnes
 ::: definition Ce que protège l'ordre public
 Ce sont les conditions qui permettent à chacun de **profiter de ses libertés** :
-- la **sécurité** (pas d'accident, pas de violence) ;
+- la **sécurité** (ni accident, ni violence) ;
 - la **tranquillité** (pas de bruit ni de désordre) ;
 - la **salubrité** (l'hygiène, la santé publique) ;
 - la **dignité** de la personne humaine.

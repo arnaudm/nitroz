@@ -3,7 +3,7 @@ titre: Des villes inégalement connectées à la mondialisation
 ---
 
 ::: definition La mondialisation
-La **mondialisation**, c'est la mise en relation de toutes les régions du monde par des **échanges** : marchandises, personnes, argent, informations.
+La **mondialisation** relie le monde par des **échanges** : marchandises, personnes, argent, informations.
 :::
 
 ::: explication
@@ -16,15 +16,17 @@ Mondialisation = tout le monde échange avec tout le monde.
 
 ## 1. Les villes mondiales, au cœur des réseaux
 
-[figure villes-mondiales 115mm]
-
-<p class="legende">Les villes mondiales (classement GaWC, université de Loughborough, 2024)</p>
-
 ::::colonnes
+[figure villes-mondiales]
+
+<p class="legende">Les villes mondiales (classement GaWC, 2024)</p>
+
+[colonne]
+
 ::: definition Une ville mondiale
 Une **métropole** qui **commande** la mondialisation. On y trouve :
-- des **sièges sociaux** de grandes entreprises et une **Bourse** ;
-- un **hub** : un aéroport ou un port où se croisent de très nombreuses lignes ;
+- des **sièges sociaux** et une **Bourse** ;
+- un **hub** : aéroport ou port où se croisent de très nombreuses lignes ;
 - des universités, des organisations internationales.
 :::
 
@@ -35,20 +37,22 @@ Une ville mondiale, c'est comme une gare centrale : tous les trains y passent, e
 
 Une ville mondiale commande et relie le reste du monde.
 :::
+::::
 
-[colonne]
-
+::::colonnes
 ::: exemple New York, une ville mondiale
 - **Wall Street** : la Bourse, les banques
 - le **siège de l'ONU**
 - de grands aéroports et un grand port
 
-Avec **Londres**, elle est au **1er rang** des villes mondiales.
+Avec **Londres**, au **1er rang** mondial.
 :::
 
+[colonne]
+
 ::: piege
-- La **plus peuplée** n'est pas la **plus connectée** : Jakarta (42 millions d'habitants) n'est pas au 1er rang.
-- Les villes mondiales sont surtout en **Amérique du Nord**, en **Europe** et en **Asie** : aucune en Afrique parmi les 27 premières.
+- La **plus peuplée** n'est pas la **plus connectée** : Jakarta n'est pas au 1er rang.
+- Elles sont surtout en **Amérique du Nord**, **Europe** et **Asie** : aucune en Afrique dans les 27 premières.
 :::
 ::::
 
@@ -56,7 +60,7 @@ Avec **Londres**, elle est au **1er rang** des villes mondiales.
 
 ::::colonnes
 ::: definition Une ville en déclin
-Une ville qui **perd des habitants** pendant longtemps : les usines ferment, les emplois partent, les maisons se vident. En anglais : *shrinking city*.
+Une ville qui **perd des habitants** pendant longtemps : les usines ferment, les emplois partent, les maisons se vident.
 :::
 
 ::: explication
@@ -72,17 +76,17 @@ Une ville en déclin perd ses habitants et ses emplois.
 2. La valeur du **début** et celle de la **fin**.
 3. La **tendance** : hausse ou baisse ?
 
-*Exemple :* 1 850 milliers en 1950, 649 en 2025 : Detroit a perdu près des **deux tiers** de ses habitants.
+*Exemple :* 1 850 milliers en 1950, 649 en 2025 : Detroit a perdu près des **deux tiers**.
 :::
 
 [colonne]
 
-[figure detroit-population]
+[figure detroit-population 75mm]
 
-<p class="legende">Recensements des États-Unis (1950 à 2010), estimation du Census Bureau (2025)</p>
+<p class="legende">Recensements des États-Unis, Census Bureau (2025)</p>
 
 ::: exemple Detroit (États-Unis)
-La « capitale de l'automobile » (Ford, General Motors). Les usines ferment ou partent ailleurs : chômage, maisons abandonnées. En **2013**, la ville fait **faillite**. Son centre se rénove depuis.
+La « capitale de l'automobile » (Ford, General Motors). Les usines ferment : chômage, maisons abandonnées. En **2013**, la ville fait **faillite**. Son centre se rénove depuis.
 :::
 ::::
 

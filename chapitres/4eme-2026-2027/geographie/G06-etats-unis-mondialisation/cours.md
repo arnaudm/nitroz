@@ -3,7 +3,7 @@ titre: Le territoire des États-Unis dans la mondialisation
 ---
 
 ::: definition
-Les **États-Unis** sont la **1re puissance économique** du monde : **341,8 millions** d'habitants en 2025 (US Census Bureau), le 3e pays le plus peuplé, et environ **un quart de la richesse mondiale**. Leur territoire **s'adapte** à la mondialisation : les habitants et les activités se déplacent vers les **littoraux** et vers le **Sud**.
+Les **États-Unis** sont la **1re puissance économique** du monde : **341,8 millions** d'habitants (2025), **un quart de la richesse mondiale**. Son territoire **s'adapte** à la mondialisation : on va vers les **littoraux** et le **Sud**.
 :::
 
 ::: explication
@@ -22,7 +22,7 @@ Un pays très riche, dont les habitants bougent vers le Sud et les côtes.
 [colonne]
 
 ::: methode Ce qui attire
-- **Des immigrés** : **50,2 millions** d'habitants sont nés à l'étranger, **14,8 %** de la population (US Census Bureau, 2024), surtout en **Amérique latine** et en **Asie**.
+- **Des immigrés** : **14,8 %** des habitants sont nés à l'étranger, surtout en **Amérique latine** et en **Asie**.
 - **Trois façades maritimes** : **Pacifique** (Los Angeles, vers l'Asie), **Atlantique** (New York, vers l'Europe), **golfe du Mexique** (Houston, le pétrole).
 - **La Mégalopolis**, de Boston à Washington, autour de **New York** : finance, sièges d'entreprises, l'ONU.
 :::
@@ -54,7 +54,7 @@ Les usines ferment, les habitants partent.
 [colonne]
 
 ::: methode La Sun Belt attire
-Le **Sud** et l'**Ouest**, de la Californie à la Floride, attirent habitants et entreprises : le soleil, des terrains, les **hautes technologies** (Silicon Valley), le pétrole (Houston). De 2024 à 2025, le **Texas** a gagné **391 243 habitants** (US Census Bureau).
+Le **Sud** et l'**Ouest**, de la Californie à la Floride, attirent habitants et entreprises : le soleil, des terrains, les **hautes technologies** (Silicon Valley), le pétrole (Houston). De 2024 à 2025, le **Texas** a gagné **391 243 habitants**.
 :::
 
 ::: explication
@@ -66,12 +66,12 @@ Le Sud a du soleil et du travail : il attire.
 :::
 ::::
 
-La **frontière avec le Mexique** est une **interface** : des usines, beaucoup d'échanges, et des migrants qui la franchissent. Un mur en ferme une partie.
+La **frontière avec le Mexique** est une **interface** : usines, échanges, migrants. Un mur en ferme une partie.
 
 ::::colonnes
 ::: exemple Calculer une part
-PIB des États-Unis en 2025 : **30 770** milliards de dollars ; PIB du monde : **118 350** (Banque mondiale).
-30 770 ÷ 118 350 ≈ 0,26 : **environ un quart** de la richesse mondiale, avec **4 %** des habitants de la planète.
+PIB en 2025 : États-Unis **30 770** milliards de dollars ; monde **118 350**.
+30 770 ÷ 118 350 ≈ 0,26 : **environ un quart** de la richesse mondiale, avec **4 %** des habitants.
 :::
 
 ::: explication

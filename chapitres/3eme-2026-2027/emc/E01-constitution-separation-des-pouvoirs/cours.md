@@ -20,16 +20,16 @@ La Constitution est la règle du jeu du pays : toutes les lois doivent la respec
 
 Pour éviter qu'une seule personne ait tous les pouvoirs (idée de **Montesquieu**, XVIIIe siècle), on les sépare :
 
-| Question | Pouvoir **législatif** | Pouvoir **exécutif** | Pouvoir **judiciaire** |
+| Pouvoir | **Législatif** | **Exécutif** | **Judiciaire** |
 |---|---|---|---|
-| **Qui ?** | Le **Parlement** : Assemblée nationale (577 députés) + Sénat (348 sénateurs) | Le **Président de la République** + le **Gouvernement** (dirigé par le Premier ministre) | Les **juges** et les tribunaux, indépendants |
+| **Qui ?** | Le **Parlement** : Assemblée nationale + Sénat | Le **Président de la République** + le **Gouvernement** | Les **juges**, indépendants |
 | **Rôle** | **Vote la loi**, contrôle le Gouvernement | **Applique la loi**, dirige la politique du pays | **Fait respecter la loi**, juge |
-| **Choisi comment ?** | Députés élus au suffrage universel **direct** (5 ans) ; sénateurs élus par des élus (6 ans) | Président élu au suffrage universel **direct** (5 ans) ; il nomme le Premier ministre | Juges recrutés par concours |
+| **Choisi comment ?** | Députés : suffrage universel **direct** ; sénateurs : par des élus | Président élu au suffrage universel **direct** (5 ans) ; il nomme le Premier ministre | Par concours |
 
 ## 2. Le parcours d'une loi
 
 ::: methode
-**Projet** (du Gouvernement) ou **proposition** de loi (de parlementaires) → **débat et vote** à l'Assemblée nationale et au Sénat (la **navette**) → contrôle possible du **Conseil constitutionnel** → **promulgation** par le Président → publication au **Journal officiel** : la loi s'applique.
+**Projet** (Gouvernement) ou **proposition** de loi (parlementaires) → **débat et vote** à l'Assemblée nationale et au Sénat (la **navette**) → contrôle du **Conseil constitutionnel** → **promulgation** par le Président → **Journal officiel**.
 :::
 
 ::: explication
@@ -44,7 +44,7 @@ Proposer, voter dans les deux assemblées, vérifier, signer, publier.
 
 ::::colonnes
 ::: definition Le Parlement contrôle le Gouvernement
-Questions au Gouvernement, commissions d'enquête. L'Assemblée peut **renverser** le Gouvernement en votant une **motion de censure**.
+Il l'interroge et enquête. L'Assemblée peut le **renverser** en votant une **motion de censure**.
 :::
 
 ::: explication
@@ -58,7 +58,7 @@ Le Parlement surveille le Gouvernement, et les députés peuvent le renverser.
 [colonne]
 
 ::: definition Le Conseil constitutionnel
-Il vérifie que les lois **respectent la Constitution**. Depuis 2010, avec la **QPC** (question prioritaire de constitutionnalité), un citoyen peut contester une loi qui porte atteinte à ses droits.
+Il vérifie que les lois **respectent la Constitution**. Un citoyen peut le saisir (**QPC**).
 :::
 
 ::: explication
@@ -71,7 +71,7 @@ Le Conseil constitutionnel est l'arbitre qui vérifie que les lois respectent la
 ::::
 
 ::: astuce Une Constitution qui évolue
-**1962** : le Président est élu au suffrage universel direct · **2000** : mandat de 5 ans (quinquennat) · **2008** : QPC et 2 mandats consécutifs maximum · **2024** : la liberté de recourir à l'IVG entre dans la Constitution
+**1962** : Président élu par tous · **2000** : quinquennat · **2008** : QPC, 2 mandats de suite · **2024** : IVG
 :::
 
 ::: explication

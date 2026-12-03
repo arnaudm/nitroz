@@ -10,9 +10,9 @@ titre: Le théorème de Thalès et sa réciproque
 [colonne]
 
 ::: definition
-$M$ est sur le côté $[AB]$, $N$ sur le côté $[AC]$, et $(MN) \parallel (BC)$.
+$M \in [AB]$, $N \in [AC]$ et $(MN) \parallel (BC)$.
 
-Le petit triangle $AMN$ est une **réduction** du grand triangle $ABC$ : leurs côtés sont **proportionnels**.
+Le petit triangle $AMN$ est une **réduction** du grand $ABC$ : côtés **proportionnels**.
 
 | Petit triangle | $AM$ | $AN$ | $MN$ |
 |---|---|---|---|
@@ -77,7 +77,7 @@ Je trouve le rapport connu, puis un produit en croix pour chaque longueur.
 ::: methode
 1. Je vérifie que $M$ est sur $[AB]$ et $N$ sur $[AC]$.
 2. Je calcule **séparément** $\dfrac{AM}{AB}$ et $\dfrac{AN}{AC}$.
-3. Égaux : $(MN) \parallel (BC)$, d'après la **réciproque** du théorème de Thalès. Différents : les droites ne sont pas parallèles.
+3. Égaux : $(MN) \parallel (BC)$ (**réciproque** du théorème de Thalès). Sinon, elles ne sont pas parallèles.
 
 *Exemple :* $AM = 3$, $AB = 12$, $AN = 2$, $AC = 8$. $\dfrac{3}{12} = 0{,}25$ et $\dfrac{2}{8} = 0{,}25$, donc $(MN) \parallel (BC)$.
 :::
@@ -94,7 +94,7 @@ Deux calculs à part. Égaux : parallèles. Différents : pas parallèles.
 
 ::::colonnes
 ::: piege
-- Le côté du grand triangle, c'est $AB$, pas $MB$ : on mesure **toujours depuis le sommet $A$**.
+- Le côté du grand triangle, c'est $AB$, pas $MB$ : on mesure **depuis $A$**.
 - Petit en haut, grand en bas, **dans les trois rapports**.
 - Pour la réciproque, on ne part **pas** des rapports égaux : on les calcule **séparément**.
 :::
@@ -112,9 +112,9 @@ Je pars toujours de $A$. Petit en haut, grand en bas.
 [colonne]
 
 ::: retenir
-- Parallèles connues → théorème de Thalès → **calculer** une longueur.
-- $\dfrac{AM}{AB} = \dfrac{AN}{AC} = \dfrac{MN}{BC}$ : petit triangle en haut, grand en bas.
-- Rapports égaux → réciproque → **montrer** que deux droites sont parallèles.
+- Parallèles connues → Thalès → **calculer** une longueur.
+- $\dfrac{AM}{AB} = \dfrac{AN}{AC} = \dfrac{MN}{BC}$ : petit en haut, grand en bas.
+- Rapports égaux → réciproque → **parallèles**.
 - Phrase type : « $M \in [AB]$, $N \in [AC]$ et $(MN) \parallel (BC)$, donc d'après le théorème de Thalès : … »
 :::
 ::::

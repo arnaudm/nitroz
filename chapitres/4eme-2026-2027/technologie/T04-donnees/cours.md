@@ -6,9 +6,9 @@ titre: Les données : décrire, coder, analyser une table
 
 ::::colonnes
 ::: definition Le vocabulaire
-- **objet** : ce que l'on décrit (un vélo, une mesure) ;
-- **descripteur** : une caractéristique (masse, couleur) ;
-- **valeur** : ce que vaut le descripteur pour cet objet (18 kg) ;
+- **objet** : ce que l'on décrit (un vélo) ;
+- **descripteur** : une caractéristique (masse) ;
+- **valeur** : ce que vaut le descripteur (18 kg) ;
 - **collection** (ou liste) : plusieurs objets décrits par les mêmes descripteurs.
 :::
 
@@ -23,8 +23,8 @@ Objet : la carte. Descripteur : la rubrique. Valeur : ce qui est écrit dedans.
 [colonne]
 
 ::: definition Trois types de données
-- **nombre** : on calcule avec (masse, prix, température) ;
-- **mot** (chaîne de caractères) : on le lit (nom, couleur, numéro de téléphone) ;
+- **nombre** : on calcule avec (masse, prix) ;
+- **mot** (chaîne de caractères) : on le lit (nom, numéro de téléphone) ;
 - **booléen** : **VRAI** ou **FAUX** seulement (allumé ? porte ouverte ?).
 :::
 
@@ -100,7 +100,7 @@ Une ligne : une mesure. Une colonne : une caractéristique. Trier, filtrer, calc
 3. Je **filtre**, je **trie** ou je **calcule**.
 4. Je relie deux colonnes : quand l'une change, que fait l'autre ?
 
-*Exemple :* quand *fenetre* = VRAI, la température baisse de 21 °C à 17 °C : ouvrir la fenêtre refroidit la pièce.
+*Exemple :* *fenetre* = VRAI, la température baisse de 21 °C à 17 °C : ouvrir la fenêtre refroidit la pièce.
 :::
 ::::
 

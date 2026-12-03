@@ -3,7 +3,7 @@ titre: Mers et océans : un monde maritimisé
 ---
 
 ::: definition
-La **maritimisation**, c'est la place de plus en plus grande des **mers et des océans** dans l'économie mondiale : on y transporte, on y pêche, on y exploite des ressources, et les hommes s'installent sur les **littoraux**. Plus de **80 %** des marchandises échangées dans le monde voyagent par la mer (CNUCED, 2025).
+La **maritimisation** : les **mers et océans** comptent de plus en plus dans l'économie, et les hommes s'installent sur les **littoraux**. Plus de **80 %** des marchandises voyagent par la mer.
 :::
 
 ::: explication
@@ -14,21 +14,21 @@ Ton téléphone, tes baskets, la console du salon : la plupart ont traversé un 
 Presque tout ce qu'on achète a voyagé en bateau.
 :::
 
-[figure carte-mers 108mm]
+[figure carte-mers 100mm]
 
 <p class="legende">Les grandes routes maritimes, leurs passages stratégiques et de grands ports</p>
 
 ## 1. Les routes de la mondialisation
 
-- Le **conteneur** : une boîte en métal de taille standard, qui passe du navire au camion sans être ouverte ; un **porte-conteneurs** en porte des milliers.
+- Le **conteneur** : une boîte en métal de taille standard ; un **porte-conteneurs** en porte des milliers.
 - Les grandes routes relient l'**Asie de l'Est**, l'**Europe** et l'**Amérique du Nord**.
-- Elles passent par des **passages stratégiques** : des **détroits** (Malacca, Gibraltar, Ormuz) et des **canaux** (Suez, Panama). En 2024, des attaques en mer Rouge ont obligé des navires à prendre des routes plus longues (CNUCED).
+- Les **passages stratégiques** : **détroits** (Malacca, Gibraltar, Ormuz), **canaux** (Suez, Panama).
 
 ## 2. Des littoraux qui attirent hommes et activités
 
 ::::colonnes
 ::: definition La littoralisation
-Hommes et activités se concentrent sur les **littoraux** : **37 %** des habitants du monde vivent à moins de 100 km d'une côte (ONU, 2026). On y trouve **ports**, **zones industrialo-portuaires** (ZIP : usines au bord des quais) et **tourisme**. Les plus grands ports sont en **Asie de l'Est**, qui fabrique et exporte une grande partie des produits du monde.
+Hommes et activités se concentrent sur les **littoraux** : **ports**, **zones industrialo-portuaires** (ZIP : usines au bord des quais), **tourisme**. Les plus grands ports sont en **Asie de l'Est**.
 :::
 
 ::: explication
@@ -42,8 +42,8 @@ Les ports attirent les usines, et les usines attirent les habitants.
 [colonne]
 
 ::: exemple Comparer deux ports
-Conteneurs traités en 2025, en millions d'**EVP** (une unité qui compte les conteneurs) : Shanghai **55**, Rotterdam, 1er port d'Europe, **14,2**.
-55 ÷ 14,2 ≈ 3,9 : Shanghai en traite **presque 4 fois plus**.
+Conteneurs traités en 2025, en millions d'**EVP** (unité qui compte les conteneurs) : Shanghai **55**, Rotterdam (1er port d'Europe) **14,2**.
+55 ÷ 14,2 ≈ 3,9 : **presque 4 fois plus** à Shanghai.
 :::
 
 ::: explication
@@ -59,9 +59,9 @@ On divise le grand nombre par le petit.
 
 ::::colonnes
 ::: methode Des mers partagées
-- Chaque État côtier a sa **ZEE** (zone économique exclusive), jusqu'à **370 km** des côtes : lui seul y pêche et y exploite le sous-sol (convention de Montego Bay, 1982).
+- La **ZEE** (zone économique exclusive) va jusqu'à **370 km** des côtes : seul l'État côtier y pêche et exploite le sous-sol.
 - On en tire du **poisson**, du **pétrole**, du **gaz**.
-- Des **tensions** : îles disputées (mer de Chine), piraterie.
+- Des **tensions** : îles disputées, piraterie.
 :::
 
 ::: explication
@@ -75,7 +75,7 @@ Dans sa ZEE, un État est le seul à pêcher et à creuser.
 [colonne]
 
 ::: methode Des milieux fragiles
-- La **surpêche** : plus d'un tiers des stocks de poissons sont trop pêchés (FAO, 2024).
+- La **surpêche** : plus d'un tiers des stocks de poissons sont trop pêchés.
 - La **pollution** : plastiques, marées noires.
 - Pour protéger : des **aires marines protégées**, des quotas de pêche.
 :::

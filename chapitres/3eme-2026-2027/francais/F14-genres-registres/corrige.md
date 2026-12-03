@@ -79,9 +79,6 @@ ex2-e = lyrique {article, presque}
 ex2-f = satirique {article, presque}
 :::
 
-- a) **comique** · b) **pathétique** · c) **épique**
-- d) **fantastique** · e) **lyrique** · f) **satirique**
-
 ## Exercice 3
 
 ::: correction

@@ -24,8 +24,6 @@ ex2-d = Code noir {article, presque}
 ex2-e = marronnage {article, presque}
 :::
 
-1. la **traite** (négrière) · 2. une **plantation** · 3. un **négociant** · 4. le **Code noir** · 5. le **marronnage** (l'esclave en fuite est appelé un « marron »)
-
 ## Exercice 3
 
 ::: correction

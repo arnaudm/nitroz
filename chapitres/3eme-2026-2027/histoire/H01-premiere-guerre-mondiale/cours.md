@@ -39,7 +39,7 @@ Des armes nouvelles et très puissantes : les soldats meurent par millions.
 ::::
 
 ::: definition Génocide
-Extermination volontaire et organisée d'un peuple. En **1915**, l'Empire ottoman massacre plus d'un million d'**Arméniens**.
+Extermination volontaire et organisée d'un peuple. En **1915**, l'Empire ottoman massacre les **Arméniens**.
 :::
 
 ::: explication
@@ -53,7 +53,7 @@ Génocide : vouloir tuer tout un peuple, de façon organisée. En 1915, les Arm�
 ## 3. Les civils : une guerre totale
 
 ::: definition Guerre totale
-Guerre qui **mobilise toutes les ressources** d'un pays : les soldats, mais aussi l'**économie**, les **civils** et les **esprits**.
+Guerre qui **mobilise toutes les ressources** d'un pays : soldats, **économie**, **civils** et **esprits**.
 :::
 
 ::: explication
@@ -64,13 +64,13 @@ Dans une guerre totale, les soldats ne sont pas les seuls à faire la guerre : t
 Tout le pays travaille pour la guerre : soldats, usines, femmes, journaux, colonies.
 :::
 
-- **L'économie** : les usines fabriquent des armes et des obus. Les **femmes** remplacent les hommes partis au front (les « munitionnettes »).
+- **L'économie** : on fabrique des obus ; les **femmes** remplacent les hommes partis (« munitionnettes »).
 - **Les esprits** : la **propagande** et la **censure** cachent la réalité des combats (« bourrage de crâne »).
 - **Les colonies** fournissent des soldats (tirailleurs sénégalais…) et des travailleurs.
 
 ## 4. La fin de la guerre
 
-**Armistice** le **11 novembre 1918**. Le **traité de Versailles** (1919) rend l'Allemagne responsable : elle perd l'Alsace-Moselle et doit payer des réparations. Bilan : environ **10 millions de soldats morts** (1,4 million de Français) et des millions de blessés.
+**Armistice** le **11 novembre 1918**. Le **traité de Versailles** (1919) rend l'Allemagne responsable : elle perd l'Alsace-Moselle et paie des réparations. Bilan : environ **10 millions de soldats morts** (1,4 million de Français).
 
 ::: piege
 - **11 novembre 1918** : l'armistice arrête les combats ; **1919** : le traité de Versailles fixe la paix.

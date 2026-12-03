@@ -10,8 +10,6 @@ ex1-d = Massif central {article, presque}
 ex1-e = Paris {article, presque}
 :::
 
-1. La diagonale des faibles densités · 2. Les Alpes · 3. Les Pyrénées · 4. Le Massif central · 5. Paris
-
 ## Exercice 2
 
 ::: correction
@@ -22,8 +20,6 @@ ex2-d = A
 ex2-e = A
 ex2-f = D
 :::
-
-a) D · b) A · c) D · d) A · e) A · f) D
 
 ## Exercice 3
 

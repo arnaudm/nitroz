@@ -10,10 +10,6 @@ ex1-d = 2
 ex1-e = 3
 :::
 
-Tester et valider : **5** · Exprimer le besoin : **1** · Fabriquer le prototype : **4** · Écrire le cahier des charges : **2** · Choisir une solution : **3**.
-
-On part toujours du **besoin**, on l'écrit en **exigences**, on cherche une solution, on la **fabrique**, puis on la **teste**.
-
 ## Exercice 2
 
 ::: correction

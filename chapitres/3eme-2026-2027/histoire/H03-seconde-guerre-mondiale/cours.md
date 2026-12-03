@@ -6,7 +6,7 @@ titre: La Seconde Guerre mondiale, une guerre d'anéantissement
 
 ## 1. Une guerre mondiale (1939-1945)
 
-L'**Axe** (Allemagne, Italie, Japon) affronte les **Alliés** (Royaume-Uni, France jusqu'en 1940, URSS dès 1941, États-Unis dès décembre 1941). L'Axe gagne jusqu'en 1942 ; **Stalingrad** (1943) marque le tournant ; les Alliés l'emportent en **1945**.
+L'**Axe** (Allemagne, Italie, Japon) affronte les **Alliés** (Royaume-Uni, France jusqu'en 1940, URSS et États-Unis dès 1941). **Stalingrad** (1943) marque le tournant ; les Alliés l'emportent en **1945**.
 
 ## 2. Une guerre d'anéantissement
 
@@ -22,8 +22,8 @@ Dans cette guerre, il ne s'agit plus seulement de battre l'armée ennemie : on v
 On ne cherche pas seulement à gagner : on veut détruire l'ennemi, civils compris.
 :::
 
-- **À l'Est**, les nazis mènent une guerre **raciste** contre l'URSS : les Slaves sont jugés « inférieurs ». Des millions de civils et de prisonniers soviétiques sont tués.
-- **Les bombardements** frappent les villes : Londres, Dresde, puis **Hiroshima** et **Nagasaki** (bombes atomiques, **6 et 9 août 1945**).
+- **À l'Est**, guerre **raciste** des nazis contre les Slaves (URSS) : des millions de civils et de prisonniers tués.
+- **Bombardements** : Londres, Dresde, **Hiroshima** et **Nagasaki** (bombes atomiques, **6 et 9 août 1945**).
 
 ## 3. Le génocide des Juifs et des Tsiganes
 
@@ -42,7 +42,7 @@ La Shoah : le génocide des Juifs d'Europe par les nazis, environ 6 millions de 
 ::: methode Les étapes
 1. **Persécutions** : lois antisémites, étoile jaune, enfermement dans des **ghettos**.
 2. **Fusillades de masse** à l'Est dès 1941 (la « Shoah par balles »).
-3. **Centres de mise à mort** (Auschwitz-Birkenau, Treblinka…) : après la conférence de Wannsee (**janvier 1942**), les nazis organisent la « solution finale ».
+3. **Centres de mise à mort** (Auschwitz-Birkenau, Treblinka…) : la « solution finale » (**1942**).
 :::
 
 ::: explication

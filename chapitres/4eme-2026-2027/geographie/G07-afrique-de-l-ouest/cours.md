@@ -2,13 +2,13 @@
 titre: Les dynamiques de l'Afrique de l'Ouest
 ---
 
-L'**Afrique de l'Ouest** : une quinzaine de pays au sud du Sahara, du Sénégal au Nigeria. La **mondialisation** la transforme vite, mais pas partout pareil.
+L'**Afrique de l'Ouest** : une quinzaine de pays au sud du Sahara, que la **mondialisation** transforme vite.
 
 ## 1. Une population jeune qui grandit vite
 
 ::::colonnes
 ::: definition
-La **croissance démographique** : l'augmentation du nombre d'habitants. Elle est forte quand il y a beaucoup plus de **naissances** que de **décès**.
+La **croissance démographique** : le nombre d'habitants augmente. Elle est forte quand il y a bien plus de **naissances** que de **décès**.
 :::
 
 ::: explication
@@ -21,7 +21,7 @@ Beaucoup plus de bébés que de décès : la population grandit.
 
 [colonne]
 
-| Le Nigeria et la France | Nigeria | France |
+| Pays | Nigeria | France |
 |---|---|---|
 | Habitants en 1960 | 45 millions | 47 millions |
 | Habitants en 2024 | **233 millions** | 69 millions |
@@ -34,14 +34,14 @@ Beaucoup plus de bébés que de décès : la population grandit.
 ## 2. Des métropoles qui grandissent sur le littoral
 
 ::::colonnes
-[figure afrique-ouest 80mm]
+[figure afrique-ouest 76mm]
 
 <p class="legende">Croquis : l'Afrique de l'Ouest, une région en mouvement</p>
 
 [colonne]
 
 ::: definition
-L'**urbanisation** : la part des habitants qui vivent en ville augmente. Au Nigeria, **35 %** en 1990, **63 %** en 2024 (Banque mondiale). L'**exode rural** : le départ des habitants des campagnes vers les villes.
+L'**urbanisation** : la part des habitants qui vivent en ville augmente. Au Nigeria, **35 %** en 1990, **63 %** en 2024. L'**exode rural** : le départ des habitants des campagnes vers les villes.
 :::
 
 ::: explication
@@ -53,7 +53,7 @@ Les gens quittent les campagnes pour les villes de la côte.
 :::
 
 ::: exemple Lire une évolution
-**Lagos** : 0,8 million d'habitants en 1960, **17,2 millions** en 2025 (Banque mondiale, d'après l'ONU).
+**Lagos** : 0,8 million d'habitants en 1960, **17,2 millions** en 2025.
 1. Je divise : $17{,}2 \div 0{,}8 = 21{,}5$.
 2. J'écris : la population a été multipliée par **plus de 20**.
 :::
@@ -71,8 +71,8 @@ Diviser la population d'arrivée par celle de départ dit combien de fois elle a
 
 ::::colonnes
 ::: methode Ouverte sur le monde
-- De **grands ports** : Dakar, Abidjan, Tema (Accra), Lagos
-- Elle **exporte** des **matières premières** : le pétrole fait **86 %** des ventes de marchandises du Nigeria ; les produits agricoles comme le **cacao**, **55 %** de celles de la Côte d’Ivoire (Banque mondiale, 2025)
+- **Grands ports** : Dakar, Abidjan, Tema (Accra), Lagos
+- Elle **exporte** des **matières premières** : le pétrole, **86 %** des ventes de marchandises du Nigeria ; le **cacao**, **55 %** de celles de la Côte d’Ivoire
 :::
 
 ::: explication
@@ -86,9 +86,9 @@ Elle vend surtout des matières premières, par ses ports.
 [colonne]
 
 ::: piege
-- Exporter des matières premières ne rend pas riche : leur **prix change** sans arrêt.
+- Vendre des matières premières ne rend pas riche : leur **prix change** sans arrêt.
 - Le **Sahel**, au nord, est **fragile** : sécheresses, **conflits armés**.
-- Beaucoup de migrants vont dans un **pays voisin** (migration **sud-sud**), pas en Europe.
+- Beaucoup de migrants vont dans un **pays voisin** (**sud-sud**), pas en Europe.
 :::
 
 ::: explication

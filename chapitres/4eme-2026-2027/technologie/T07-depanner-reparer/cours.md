@@ -6,7 +6,7 @@ titre: Dépanner et réparer : trouver la panne, remplacer une pièce
 
 ::::colonnes
 ::: methode Un protocole de recherche de panne
-1. **Constater** : ce qui ne marche pas, ce qui marche encore.
+1. **Constater** : ce qui marche ou pas.
 2. **Hypothèses** : les pièces en cause (pile, câble, capteur, carte, moteur).
 3. **Tester une hypothèse à la fois**, de la plus simple à la plus difficile.
 4. **Conclure** : la pièce défectueuse.
@@ -109,7 +109,7 @@ Fiable : peu de pannes. Réparable : facile à réparer. Durable : dure longtemp
 :::
 
 ::: definition L'indice de réparabilité
-Depuis le **1er janvier 2021**, une note sur **10**, avec **5 critères** : **documentation**, **démontage**, **disponibilité** et **prix** des pièces détachées, un critère propre à l'objet. Téléviseurs et lave-linge : **indice de durabilité** (2025), qui ajoute la **fiabilité**.
+Depuis le **1er janvier 2021**, une note sur **10**, avec **5 critères** : **documentation**, **démontage**, **disponibilité** et **prix** des pièces détachées, un critère propre à l'objet.
 :::
 
 ::: explication
@@ -124,8 +124,8 @@ Une note sur 10 : plus elle est haute, plus l'objet se répare facilement.
 
 ::: retenir
 - **Protocole** : constater, hypothèses, **un test à la fois**, conclure
-- **Tester** : observer, mesurer (multimètre), échanger
+- **Tester** : observer, mesurer, échanger
 - **Remplacer** : couper l'énergie, photographier, même pièce, tester
-- **Indice de réparabilité** : sur 10, plus il est haut, plus l'objet se répare facilement
+- **Indice de réparabilité** : sur 10 ; haut = facile à réparer
 :::
 ::::

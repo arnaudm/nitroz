@@ -8,8 +8,6 @@ titre: La formation des mots
 - Le **radical** porte le sens du mot : *cass* dans *incassable*.
 - Le **préfixe** se place **avant** le radical et change le sens : ***in**cassable*.
 - Le **suffixe** se place **après** le radical et change souvent la classe : *cass**able*** (verbe → adjectif).
-
-*Exemple :* ***in** + **cass** + **able*** = qu'on ne peut pas casser.
 :::
 
 ::: explication
@@ -23,7 +21,7 @@ Préfixe devant, radical au milieu, suffixe derrière.
 | Préfixe | Sens | Exemple |
 |---|---|---|
 | **in-, im-, il-, ir-** | contraire | *impoli* |
-| **dé-, dés-** | contraire, séparation | *défaire* |
+| **dé-, dés-** | contraire | *défaire* |
 | **re-, ré-** | de nouveau | *relire* |
 | **pré-** | avant | *préhistoire* |
 | **anti-** | contre | *antivol* |
@@ -38,13 +36,14 @@ Préfixe devant, radical au milieu, suffixe derrière.
 | **-ette, -et** | petit | *fillette* |
 | **-ment** (adverbe) | de façon… | *lentement* |
 | **-age** | action | *lavage* |
-| **-té, -ité** | qualité | *bonté* |
+| **-eux** | qui a… | *peureux* |
+| **-té, -ité, -esse** | qualité | *bonté* |
 ::::
 
 ## 2. Les familles de mots
 
 ::: definition
-Une **famille de mots** = tous les mots formés sur le **même radical**. *terre* → *terrain, terrestre, enterrer, atterrir, souterrain*.
+Une **famille de mots** = les mots formés sur le **même radical** : *terre* → *terrain, enterrer, atterrir*.
 :::
 
 ::: explication
@@ -56,7 +55,7 @@ Même radical et même idée = même famille.
 
 ::: piege
 - Le radical peut **changer de forme** : *mer, marin, maritime* ; *boire, buvable*.
-- Des lettres communes ne suffisent pas : *terrible* n'est pas de la famille de *terre*. Il faut aussi **le même sens**.
+- Les mêmes lettres ne suffisent pas, il faut **le même sens** : *terrible* n'est pas de la famille de *terre*.
 :::
 
 ::: explication
@@ -69,9 +68,9 @@ Mêmes lettres ne suffit pas : il faut le même sens.
 ## 3. Le sens d'un mot dans un texte
 
 ::: methode Trouver le sens d'un mot
-1. Je **relis la phrase** entière : un mot peut avoir plusieurs sens (*une pièce* de monnaie, de théâtre, d'un appartement).
-2. Je **décompose** le mot : *inépuisable* = *in* (pas) + *épuis* + *able* (qu'on peut) = qu'on ne peut pas épuiser.
-3. Je **remplace** le mot par ma proposition et je vérifie que la phrase garde son sens.
+1. Je **relis la phrase** : un mot peut avoir plusieurs sens (*une pièce* de monnaie, de théâtre…).
+2. Je **décompose** *inépuisable* : *in* (pas) + *épuis* + *able* (qu'on peut) = qu'on ne peut pas épuiser.
+3. Je **remplace** le mot par ma proposition : la phrase doit garder son sens.
 :::
 
 ::: explication
@@ -83,33 +82,10 @@ Le sens d'un mot dépend de la phrase où il est.
 
 ## 4. Les racines grecques et latines
 
-Beaucoup de mots savants sont faits de **racines** venues du grec ou du latin. Chaque racine a un sens : je traduis les morceaux, puis je les recolle.
+Je traduis chaque **racine**, puis je recolle : ***chrono*** (temps) + ***mètre*** (mesure) = *chronomètre*.
 
-*Exemple :* ***chrono*** (temps) + ***mètre*** (mesure) = *chronomètre*, ce qui mesure le temps.
-
-::::colonnes
-| Racine grecque | Sens | Exemple |
-|---|---|---|
-| **bio** | vie | *biologie* |
-| **chrono** | temps | *chronomètre* |
-| **géo** | terre | *géographie* |
-| **graph** | écrire | *biographie* |
-| **hydr(o)** | eau | *hydravion* |
-| **-logie** | étude, science | *biologie* |
-| **-mètre** | mesure | *thermomètre* |
-| **télé** | loin | *téléphone* |
-
-[colonne]
-
-| Racine latine | Sens | Exemple |
-|---|---|---|
-| **aqu(a)** | eau | *aquarium* |
-| **-cide** | qui tue | *insecticide* |
-| **équi** | égal | *équilatéral* |
-| **multi** | nombreux | *multicolore* |
-| **omni** | tout | *omnivore* |
-| **-vore** | qui mange | *herbivore* |
-::::
+**Grec** : ***bio*** = vie · ***chrono*** = temps · ***géo*** = terre · ***graph*** = écrire · ***hydr(o)*** = eau · ***télé*** = loin · ***-logie*** = étude\
+**Latin** : ***aqu(a)*** = eau · ***-cide*** = qui tue · ***équi*** = égal · ***multi*** = nombreux · ***omni*** = tout · ***-vore*** = qui mange
 
 ::: explication
 Les racines, ce sont des briques de Lego. Avec la brique *bio* (vie), tu construis *biologie* (l'étude de la vie), *biographie* (le récit d'une vie), *antibiotique* (contre la vie des microbes). Connaître une brique, c'est comprendre tous les mots qui l'utilisent.

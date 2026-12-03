@@ -72,7 +72,7 @@ ex1-c = murmura
 ex1-d = s'étonna
 :::
 
-- a) **cria** · b) **affirma** · c) **murmura** · d) **s'étonna**. Le verbe de parole peut venir avant les paroles (b, c) ou après, en incise (a, d).
+Le verbe de parole peut venir avant les paroles (b, c) ou après, en incise (a, d).
 
 ## Exercice 2
 

@@ -3,7 +3,7 @@ titre: Les villes du monde : centres et périphéries
 ---
 
 ::: definition L'urbanisation
-L'**urbanisation**, c'est l'augmentation de la part des habitants qui vivent **en ville**. En 2025, **58 %** des humains sont des **urbains** (ONU, 2025).
+L'**urbanisation** : la part des gens **en ville** augmente. En 2025, **58 %** des humains sont **urbains**.
 :::
 
 ::: explication
@@ -18,8 +18,8 @@ Urbanisation = de plus en plus de gens vivent en ville.
 
 ::::colonnes
 ::: definition Mégapole ou métropole ?
-- **Mégapole** : une ville de **plus de 10 millions** d'habitants. C'est une question de **taille**.
-- **Métropole** : une grande ville qui **concentre les pouvoirs** (entreprises, universités, gouvernement). C'est une question de **rôle**.
+- **Mégapole** : **plus de 10 millions** d'habitants. Une question de **taille**.
+- **Métropole** : elle **concentre les pouvoirs** (entreprises, État). Une question de **rôle**.
 :::
 
 ::: explication
@@ -41,15 +41,15 @@ Mégapole = très peuplée. Métropole = qui commande.
 ## 2. Les centres et les périphéries
 
 ::::colonnes
-[figure schema-ville]
+[figure schema-ville 80mm]
 
 <p class="legende">Schéma d'une grande ville</p>
 
 [colonne]
 
 ::: definition Les espaces de la ville
-- **Centre** : le **CBD** (quartier d'affaires, gratte-ciel, sièges d'entreprises) et le **centre historique**.
-- **Périphéries** : les **banlieues**, puis le **périurbain** (maisons, voiture). Au Sud, des **bidonvilles** (habitat précaire, sans eau courante) et des **quartiers fermés** pour les riches.
+- **Centre** : le **CBD** (quartier d'affaires, gratte-ciel) et le **centre historique**.
+- **Périphéries** : **banlieues**, puis **périurbain** (maisons, voiture). Au Sud, **bidonvilles** (habitat précaire, sans eau courante) et **quartiers fermés** des riches.
 - **Étalement urbain** : la ville grignote les campagnes.
 :::
 
@@ -70,15 +70,15 @@ Au centre, on travaille ; en périphérie, on habite.
 2. **Où** : centre ou périphérie ?
 3. **Qui y vit**, ce qu'on y fait.
 
-*Exemple :* des tours de bureaux et la Bourse, au sud de Mumbai → le **CBD**, au **centre**, où travaillent banquiers et employés.
+*Exemple :* des tours de bureaux et la Bourse, au sud de Mumbai → le **CBD**, au **centre**.
 :::
 
 [colonne]
 
 ::: exemple Mumbai, une ville très inégale
-- Au sud, le **CBD** : gratte-ciel, banques, la Bourse.
-- **53 %** des habitants vivent dans un **bidonville** (recensement de l'Inde, 2011).
-- **Dharavi**, un immense bidonville, est **près du centre**.
+- Au sud, le **CBD** : gratte-ciel, banques.
+- **53 %** des habitants vivent dans un **bidonville** (2011).
+- Le bidonville de **Dharavi** est **près du centre**.
 :::
 
 ::: explication
@@ -93,7 +93,7 @@ Au centre, on travaille ; en périphérie, on habite.
 ::: piege
 - **Mégapole** ≠ **métropole** : l'une parle de la taille, l'autre du rôle.
 - **Banlieue** ≠ **bidonville** : une banlieue peut être riche, un bidonville est fait d'abris précaires.
-- Au Sud, le pauvre n'est pas toujours loin du centre (Dharavi), le riche pas toujours au centre (quartiers fermés).
+- Au Sud, le pauvre n'est pas toujours loin du centre (Dharavi), ni le riche au centre (quartiers fermés).
 :::
 
 ::: retenir

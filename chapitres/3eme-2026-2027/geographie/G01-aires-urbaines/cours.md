@@ -3,8 +3,8 @@ titre: Les aires urbaines
 ---
 
 ::: definition Aire urbaine ou aire d'attraction d'une ville ?
-Une **aire urbaine** = une ville (le **pôle**) + les communes autour dont des habitants viennent y **travailler** chaque jour (la **couronne**).
-Depuis 2020, l'INSEE dit **aire d'attraction d'une ville** : même idée, les deux expressions sont acceptées.
+Une **aire urbaine** = une ville (le **pôle**) + les communes autour d'où l'on vient y **travailler** chaque jour (la **couronne**).
+Depuis 2020, l'INSEE dit **aire d'attraction d'une ville** : même idée.
 :::
 
 ::: explication
@@ -23,11 +23,11 @@ Aire urbaine = la ville + les communes autour d'où l'on vient y travailler.
 [colonne]
 
 ::: definition Le chiffre clé
-**93 %** des habitants vivent dans l'aire d'attraction d'une ville (INSEE, 2020, population de 2017) : presque tous sont **sous l'influence d'une ville**.
+**93 %** des habitants vivent dans l'aire d'attraction d'une ville (INSEE, 2020) : presque tous sont **sous l'influence d'une ville**.
 :::
 
 ::: definition Les mobilités pendulaires
-Les **navettes** quotidiennes entre le **domicile** (souvent périurbain) et le **travail** (souvent au centre). Elles relient tous les espaces de l'aire urbaine.
+Les **navettes** quotidiennes entre le **domicile** (souvent périurbain) et le **travail** (souvent au centre).
 :::
 
 ::: explication
@@ -44,13 +44,13 @@ Pendulaire = l'aller-retour maison-travail, tous les jours.
 | Espace | Ce qu'on y trouve |
 |---|---|
 | **Ville-centre** | Beaucoup d'**emplois**, commerces, quartier d'affaires, monuments, logements **chers** |
-| **Banlieue** | Communes collées à la ville-centre : grands ensembles, zones d'activités, centres commerciaux |
+| **Banlieue** | Collée à la ville-centre : grands ensembles, zones d'activités, centres commerciaux |
 | **Couronne périurbaine** | Lotissements de **maisons individuelles** au milieu des champs, on se déplace **en voiture** |
 
 ## 2. La métropolisation
 
 ::: definition
-**Métropolisation** : les habitants, les emplois et les pouvoirs (sièges d'entreprises, universités) se concentrent dans les plus grandes villes, les **métropoles**.
+**Métropolisation** : habitants, emplois et pouvoirs se concentrent dans les **métropoles**.
 :::
 
 ::: explication
@@ -62,7 +62,7 @@ Les plus grandes villes attirent toujours plus d'habitants, d'emplois et de pouv
 :::
 
 - **Paris** domine : environ **13 millions d'habitants** dans son aire, presque **1 Français sur 5** (INSEE, 2020).
-- Les **métropoles régionales** grandissent vite : Lyon, Marseille, Toulouse, Lille, Bordeaux, Nantes… reliées par les **LGV** et les aéroports.
+- Les **métropoles régionales** grandissent vite : Lyon, Marseille, Toulouse, Lille… reliées par les **LGV**.
 
 ## 3. Les problèmes de la croissance urbaine
 
@@ -74,8 +74,8 @@ Les plus grandes villes attirent toujours plus d'habitants, d'emplois et de pouv
 :::
 
 ::: retenir
-- Aire urbaine = **pôle** (ville-centre + banlieue) + **couronne périurbaine**, reliés par les **mobilités pendulaires**
+- Aire urbaine = **pôle** + **couronne périurbaine**, reliés par les **mobilités pendulaires**
 - **93 %** des habitants vivent dans l'aire d'attraction d'une ville
 - **Métropolisation** : tout se concentre dans les grandes villes, Paris en tête
-- Problèmes : **étalement urbain**, dépendance à la voiture ; réponses : transports en commun, construire plus dense
+- Problèmes : **étalement urbain**, tout-voiture ; réponses : transports en commun, ville plus dense
 :::

@@ -47,7 +47,7 @@ Récepteur → nerf sensitif → cerveau → nerf moteur → muscle.
 [colonne]
 
 ::: exemple Le coup de sifflet
-Lou entend le sifflet : l'**oreille** produit un message, le **nerf auditif** le conduit au **cerveau**. Le cerveau commande la course : le message descend par la **moelle épinière**, puis un **nerf moteur**, jusqu'aux **muscles** des jambes. Le temps écoulé est le **temps de réaction**.
+Lou entend le sifflet : l'**oreille** émet un message, le **nerf auditif** le conduit au **cerveau**, qui commande la course : le message passe par la **moelle épinière**, puis un **nerf moteur**, aux **muscles**. Ce délai est le **temps de réaction**.
 :::
 
 ::: explication
@@ -67,7 +67,7 @@ Plus le trajet et la décision sont longs, plus on réagit tard.
 [colonne]
 
 ::: definition Neurone, axone, synapse
-Le système nerveux est fait de **neurones** : un **corps cellulaire** avec son **noyau**, des **dendrites** et un long **axone**. Le message nerveux est **électrique** dans l'axone. À la **synapse**, un **neurotransmetteur**, une substance chimique, le transmet au neurone suivant. Un **nerf** est un faisceau d'axones.
+Un **neurone** a un **corps cellulaire** et son **noyau**, des **dendrites**, un long **axone**. Dans l'axone, le message est **électrique**. À la **synapse**, un **neurotransmetteur** (substance chimique) le transmet au neurone suivant. Un **nerf** est un faisceau d'axones.
 :::
 
 ::: explication
@@ -80,7 +80,7 @@ Dans le neurone : de l'électricité. Entre deux neurones : une substance chimiq
 ::::
 
 ::: piege
-- Le message ne va **jamais** directement de l'organe des sens au muscle : il passe par un **centre nerveux**.
+- Le message ne va **jamais** droit de l'organe des sens au muscle : il passe par un **centre nerveux**.
 - Un **nerf** n'est pas un neurone : c'est un faisceau de milliers d'axones.
 - À la synapse, les neurones **ne se touchent pas**.
 :::

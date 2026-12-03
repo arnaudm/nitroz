@@ -9,8 +9,6 @@ ex1-c = écosystème {article, presque}
 ex1-d = espèce {article, presque}
 :::
 
-Biodiversité · population · écosystème · espèce
-
 ## Exercice 2
 
 ::: correction
@@ -58,8 +56,6 @@ ex1-a = Écosystèmes
 ex1-b = Espèces
 ex1-c = Individus (génétique)
 :::
-
-a) écosystèmes · b) espèces · c) individus (diversité génétique)
 
 ## Exercice 2
 

@@ -2,7 +2,7 @@
 titre: Enrichir le nom : épithète, complément du nom, apposition, relative
 ---
 
-Un **nom noyau** peut être précisé par des **expansions**. On peut les **supprimer** : la phrase reste correcte, mais elle dit moins de choses.
+Un **nom noyau** peut être précisé par des **expansions**, qu'on peut **supprimer**.
 
 ## 1. L'épithète et le complément du nom
 
@@ -77,8 +77,8 @@ Virgule, préposition, adjectif : dans cet ordre.
 
 ::::colonnes
 ::: definition
-- Elle commence par un **pronom relatif** (*qui, que, dont, où, lequel…*) et contient un **verbe conjugué**.
-- Elle complète un nom placé juste avant : son **antécédent**. *La maison **où j'ai grandi*** : antécédent *maison*.
+- Un **pronom relatif** (*qui, que, dont, où…*) + un **verbe conjugué**.
+- Elle complète le nom juste avant, son **antécédent** : *la **maison** où j'ai grandi*.
 - **qui** est sujet (*le chat **qui** dort*) ; **que**, COD (*le livre **que** je lis*) ; **dont** remplace *de* + nom (*le film **dont** je parle*) ; **où** dit le lieu ou le temps.
 :::
 

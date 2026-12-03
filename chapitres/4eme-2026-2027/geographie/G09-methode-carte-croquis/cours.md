@@ -2,8 +2,6 @@
 titre: Méthode : lire une carte et compléter un croquis
 ---
 
-Une carte ne se lit pas comme un texte : on commence par ce qui l'entoure, puis on regarde le dessin.
-
 ## 1. Lire une carte
 
 ::::colonnes
@@ -42,11 +40,11 @@ Trouve les cinq éléments, un par un.
 :::
 ::::
 
-[figure croquis-mondialisation 112mm]
+[figure croquis-mondialisation 96mm]
 
 ## 2. Les quatre familles de figurés
 
-[figure figures-familles 112mm]
+[figure figures-familles 95mm]
 
 ::: methode Choisir le bon figuré
 - **Plus c'est important, plus c'est gros** : un point plus gros pour une plus grande ville
@@ -68,7 +66,7 @@ Point = lieu, ligne = axe, flèche = mouvement, aplat = espace.
 1. Lire le **titre** et la **légende**.
 2. Trouver la **famille** du figuré.
 3. Le placer ; écrire les noms **à l'horizontale**.
-4. Ranger chaque élément dans la **partie** de la légende qui lui répond.
+4. Le ranger dans la bonne **partie** de la légende.
 :::
 
 ::: explication
@@ -82,9 +80,9 @@ Le titre et la légende d'abord, puis chaque élément à sa place.
 [colonne]
 
 ::: piege
-- Un **aplat** pour une ville : c'est un lieu, donc un **point**.
+- Un **aplat** pour une ville : il faut un **point**.
 - Une **flèche** dans le mauvais sens : elle va du départ vers l'arrivée.
-- Un figuré **absent de la légende** : le lecteur ne peut pas le comprendre.
+- Un figuré **absent de la légende** : personne ne le comprend.
 :::
 
 ::: explication

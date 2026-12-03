@@ -22,8 +22,6 @@ ex2-e = guerre totale {article, presque}
 ex2-f = propagande | bourrage de crâne {article, presque}
 :::
 
-1. poilus · 2. tranchée · 3. armistice · 4. génocide · 5. guerre totale · 6. propagande (on disait aussi le « bourrage de crâne »)
-
 ## Exercice 3
 
 ::: correction

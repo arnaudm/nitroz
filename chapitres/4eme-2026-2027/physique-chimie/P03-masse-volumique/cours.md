@@ -6,9 +6,9 @@ titre: La masse volumique
 
 ::::colonnes
 ::: definition Mesurer
-- La **masse** $m$ se mesure avec une **balance**, en g ou en kg.
-- Le **volume** $V$ se mesure avec une **éprouvette graduée**, en mL ou en L.
-- **Volume d'un solide** : on le plonge dans l'eau d'une éprouvette. Son volume = niveau après − niveau avant.
+- **Masse** $m$ : avec une **balance**, en g ou en kg.
+- **Volume** $V$ : **éprouvette graduée** (mL, L).
+- **Volume d'un solide** : on le plonge dans l'eau ; volume = niveau après − niveau avant.
 :::
 
 ::: explication
@@ -39,9 +39,9 @@ Un petit cube de 1 cm de côté contient exactement 1 mL : c'est pour ça que mL
 ## 2. La masse volumique
 
 ::: definition
-La **masse volumique** $\rho$ (« rhô ») d'une matière est la **masse d'un volume de 1** : de 1 cm³, de 1 L ou de 1 m³ de cette matière.
+La **masse volumique** $\rho$ (« rhô ») est la **masse de 1 cm³** (ou de 1 L, de 1 m³) d'une matière.
 $$\rho = \frac{m}{V}$$
-Pour une même matière, la masse est **proportionnelle** au volume : 2 fois plus de volume, 2 fois plus de masse.
+Pour une même matière, la masse est **proportionnelle** au volume : volume × 2, masse × 2.
 :::
 
 ::: explication
@@ -55,7 +55,7 @@ La masse volumique, c'est la masse d'un petit cube de 1 cm³ de la matière.
 ::::colonnes
 ::: methode Calculer
 1. Je vérifie les unités : g et cm³, ou kg et L.
-2. J'écris la formule : $\rho = \dfrac{m}{V}$, ou $m = \rho \times V$, ou $V = \dfrac{m}{\rho}$.
+2. J'écris : $\rho = \dfrac{m}{V}$, $m = \rho \times V$ ou $V = \dfrac{m}{\rho}$.
 3. Je remplace, je calcule, j'écris l'unité.
 
 *Exemple :* 10 cm³ d'aluminium ont une masse de 27 g. $\rho = \dfrac{m}{V} = \dfrac{27}{10} = 2{,}7$ g/cm³.
@@ -71,18 +71,13 @@ Pour $\rho$, je divise la masse par le volume.
 
 [colonne]
 
-::: definition Quelques valeurs
-| Matière | $\rho$ (g/cm³) |
-|---|---|
-| éthanol (un alcool) | 0,79 |
-| huile d'olive | 0,91 |
-| glace | 0,92 |
-| eau | 1,00 |
-| aluminium | 2,7 |
-| fer | 7,9 |
-| or | 19,3 |
-
-Eau : $1$ g/cm³ $= 1$ kg/L.
+::: definition Quelques valeurs (g/cm³)
+| Matière | $\rho$ | Matière | $\rho$ |
+|---|---|---|---|
+| éthanol | 0,79 | eau | 1,00 |
+| huile d'olive | 0,91 | aluminium | 2,7 |
+| glace | 0,92 | fer | 7,9 |
+| | | or | 19,3 |
 :::
 ::::
 
@@ -90,7 +85,7 @@ Eau : $1$ g/cm³ $= 1$ kg/L.
 
 ::::colonnes
 ::: methode Prévoir
-- Un objet **flotte** si sa masse volumique est **plus petite** que celle du liquide. Sinon, il **coule**.
+- Masse volumique **plus petite** que celle du liquide : l'objet **flotte** ; sinon, il **coule**.
 - Deux liquides qui ne se mélangent pas : le **moins dense** reste **au-dessus**.
 :::
 
@@ -105,7 +100,7 @@ Moins dense que le liquide : ça flotte. Plus dense : ça coule.
 [colonne]
 
 ::: definition La température compte
-Quand on chauffe de l'eau, elle se **dilate** : la même masse prend plus de place, donc sa masse volumique **diminue**. Les océans qui se réchauffent prennent plus de place : c'est une des causes de la montée du niveau des mers.
+Chauffée, l'eau se **dilate** : la même masse prend plus de place, donc sa masse volumique **diminue**. Les océans qui se réchauffent participent à la montée des mers.
 :::
 
 ::: explication
@@ -119,7 +114,7 @@ Plus chaude, l'eau prend plus de place.
 
 ::: piege
 - Convertir **avant** de calculer : pour $\rho$ en g/cm³, la masse en g et le volume en cm³ (1,5 L = 1 500 cm³).
-- Un objet lourd ne coule pas forcément : un gros glaçon flotte. Ce qui compte, c'est la **masse volumique**.
+- Un objet lourd peut flotter (un gros glaçon) : c'est la **masse volumique** qui compte.
 :::
 
 ::: explication
@@ -133,7 +128,7 @@ J'écris les unités avant de diviser. Pour flotter, c'est la masse volumique qu
 :::
 
 ::: retenir
-- $\rho = \dfrac{m}{V}$ ; $m = \rho \times V$ ; $V = \dfrac{m}{\rho}$
+- $\rho = m \div V$ ; $m = \rho \times V$ ; $V = m \div \rho$
 - Eau : $\rho = 1$ g/cm³ $= 1$ kg/L ; $1$ mL $= 1$ cm³ ; $1$ L $= 1\,000$ mL
 - Plus petite masse volumique que le liquide : l'objet **flotte**.
 - Chauffée, l'eau se dilate : sa masse volumique diminue.

@@ -29,4 +29,4 @@ Chaque liste de matière cite ses sources.
 
 - `parcours.md` : ce fichier. L'en-tête est lu par le site. Sans examen, c'est `date-fin` qui borne la trajectoire que voient les parents (« Trajectoire jusqu'à la fin de l'année ») : le samedi 3 juillet 2027, début des vacances d'été en métropole, en Guadeloupe, en Martinique, en Guyane et à La Réunion (arrêté du 22 octobre 2025 fixant le calendrier scolaire 2026-2027, d'après service-public.gouv.fr ; à Mayotte, le 10 juillet).
 - `<matiere>.md` : la liste des chapitres prévus dans la matière (code, nom, priorité, état). L'ordre des lignes est celui où une classe de 4ème voit les chapitres depuis la rentrée ; c'est aussi l'ordre où on les écrit. Il n'y a pas de brevet en fin de 4ème : la priorité dit l'importance pour la suite (3ème, brevet 2028) et la fréquence en classe.
-- `<matiere>/<CODE>-<nom>/` : un dossier par chapitre, avec ses fiches (`cours.md`, `exercices-1.md`, `exercices-2.md`, `corrige.md`), ses figures et ses PDF.
+- `<matiere>/<CODE>-<nom>/` : un dossier par chapitre, avec ses fiches (`cours.md`, `feuille-1.md`, `feuille-2.md`, `corrige.md`), ses figures et ses PDF.

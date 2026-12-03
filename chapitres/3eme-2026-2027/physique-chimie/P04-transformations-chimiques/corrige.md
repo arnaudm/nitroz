@@ -42,8 +42,6 @@ ex3-b = dioxygène | O₂ {article, presque}
 ex3-c = dihydrogène | H₂ {article, presque}
 :::
 
-a) **dioxyde de carbone** ($\text{CO}_2$) · b) **dioxygène** ($\text{O}_2$) · c) **dihydrogène** ($\text{H}_2$)
-
 ## Exercice 4
 
 ::: correction

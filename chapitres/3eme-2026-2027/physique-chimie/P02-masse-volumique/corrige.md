@@ -11,8 +11,6 @@ ex1-e = 1 000 {unité L}
 ex1-f = 1 {unité kg/L}
 :::
 
-a) $1\,000$ mL · b) $250$ cm³ · c) $500$ mL · d) $2$ L · e) $1\,000$ L · f) $1$ kg/L
-
 ## Exercice 2
 
 ::: correction

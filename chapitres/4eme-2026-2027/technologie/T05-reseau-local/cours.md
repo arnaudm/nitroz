@@ -9,9 +9,9 @@ titre: Les réseaux : réseau local et adresse IP
 
 ::::colonnes
 ::: definition Les éléments du réseau
-- **Terminal** : un appareil qui envoie ou reçoit des données, grâce à sa **carte réseau**.
-- **Liaison** : **filaire** (câble Ethernet) ou **sans fil** (Wi-Fi).
-- **Serveur** : il rend un service aux autres (fichiers de la classe).
+- **Terminal** : envoie ou reçoit des données, par sa **carte réseau**.
+- **Liaison** : **filaire** (câble) ou **sans fil** (Wi-Fi).
+- **Serveur** : il rend un service aux autres.
 :::
 
 ::: explication
@@ -26,7 +26,7 @@ Terminal : l'appareil. Liaison : le câble ou le Wi-Fi. Serveur : celui qui rend
 
 ::: definition Commutateur et routeur
 - **Commutateur** (*switch*) : il relie les terminaux d'un **même réseau local**.
-- **Routeur** : il relie le réseau local à **d'autres réseaux**, comme Internet. À la maison, c'est la **box**.
+- **Routeur** : il relie à **d'autres réseaux** (Internet). À la maison, c'est la **box**.
 :::
 
 ::: explication
@@ -55,10 +55,9 @@ L'adresse IP, c'est l'adresse postale du terminal. Sans elle, les données ne sa
 
 [colonne]
 
-::: methode Lire une adresse IP
-Masque **255.255.255.0** (maison, collège) :
-1. **3 premiers nombres** : la **partie réseau**, la même pour tout le réseau.
-2. **Dernier** : le **numéro du terminal**, de 1 à 254.
+::: methode Lire une adresse IP (masque 255.255.255.0)
+1. **3 premiers nombres** : la **partie réseau**.
+2. **Dernier** : le **numéro du terminal**.
 
 *Exemple :* 192.168.1.20 → réseau 192.168.1, terminal 20.
 :::
@@ -76,7 +75,7 @@ Début : le réseau. Dernier nombre : le terminal.
 
 ::::colonnes
 ::: definition Adresse automatique ou fixe
-La box donne souvent une adresse **automatique**, qui peut changer. Un objet que les autres doivent retrouver (imprimante, caméra) reçoit une adresse **fixe**, écrite dans ses réglages.
+La box donne une adresse **automatique**, qui peut changer. Un objet qu'on doit retrouver (imprimante, caméra) reçoit une adresse **fixe**.
 :::
 
 ::: explication
@@ -89,7 +88,7 @@ Adresse fixe : elle ne change jamais, on la retrouve toujours.
 
 ::: piege
 - Une adresse **déjà prise**.
-- Une **autre partie réseau** (192.168.**2**.30) : l'objet ne parle plus aux autres.
+- Une **autre partie réseau** (192.168.**2**.30).
 - **256** ou plus ; **0** ou **255** à la fin.
 :::
 
@@ -105,7 +104,7 @@ Même début que les autres, un dernier nombre libre entre 1 et 254.
 
 ::: methode Paramétrer une adresse IP fixe
 La caméra du schéma :
-1. **Partie réseau** d'un autre terminal : 192.168.1.
+1. **Partie réseau** des autres : 192.168.1.
 2. Un **numéro libre** (1 à 254) : 30.
 3. **Adresse** 192.168.1.30, **masque** 255.255.255.0, **passerelle** (le routeur) 192.168.1.1.
 4. **Test** depuis un ordinateur : `ping 192.168.1.30`. La caméra répond.
@@ -118,6 +117,7 @@ Le ping, c'est comme frapper à une porte : si quelqu'un répond « oui ? », on
 
 Même début, numéro libre, masque, passerelle, puis un ping pour vérifier.
 :::
+::::
 
 ::: retenir
 - **Commutateur** : dans le réseau local ; **routeur** : vers les autres réseaux
@@ -125,4 +125,3 @@ Même début, numéro libre, masque, passerelle, puis un ping pour vérifier.
 - Masque 255.255.255.0 : même réseau = **mêmes 3 premiers nombres**
 - **Adresse fixe** : partie réseau + numéro libre, masque, passerelle, puis un **ping**
 :::
-::::

@@ -70,7 +70,7 @@ ex2-e = 2
 ex2-f = 3
 :::
 
-a) **1** · b) **2** · c) **3** · d) **1** · e) **2** · f) **3**. Les aplats montrent les espaces productifs (partie 1) ; les points et les axes, les pôles qui organisent le territoire (partie 2) ; le port et les touristes étrangers relient la France au reste du monde (partie 3).
+Les aplats montrent les espaces productifs (partie 1) ; les points et les axes, les pôles qui organisent le territoire (partie 2) ; le port et les touristes étrangers relient la France au reste du monde (partie 3).
 
 ## Exercice 3
 

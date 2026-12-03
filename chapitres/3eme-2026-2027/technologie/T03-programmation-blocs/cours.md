@@ -5,7 +5,7 @@ titre: Programmer un objet par blocs
 ## 1. Algorithme et programme
 
 ::: definition Algorithme et programme
-Un **algorithme** est une suite d'instructions écrites en français pour résoudre un problème. Un **programme**, c'est cet algorithme traduit dans un langage que la carte comprend, par exemple des **blocs** (Scratch, mBlock, MakeCode).
+Un **algorithme** est une suite d'instructions écrites en français pour résoudre un problème. Un **programme**, c'est cet algorithme traduit pour la carte, par exemple en **blocs** (Scratch).
 :::
 
 ::: explication
@@ -42,9 +42,9 @@ Mesurer, comparer à 20 cm, allumer ou éteindre, et recommencer sans arrêt.
 | Notion | À quoi ça sert | Exemple |
 |---|---|---|
 | **Événement** | Déclencher une suite d'instructions | *quand le bouton A est appuyé* |
-| **Variable** | Mémoriser une valeur : nombre, mot ou booléen (vrai / faux) | *mettre vitesse à 5* |
+| **Variable** | Mémoriser un nombre, un mot, vrai/faux | *mettre vitesse à 5* |
 | **Condition** | Choisir selon un test | *si température > 30 alors … sinon …* |
-| **Boucle** | Répéter des instructions | *répéter 4 fois*, *répéter indéfiniment*, *répéter jusqu'à* |
+| **Boucle** | Répéter des instructions | *répéter 4 fois*, *indéfiniment* |
 | **Opérateurs** | Calculer, comparer, combiner des tests | *+ − × ÷* ; *< > =* ; **ET**, **OU**, **NON** |
 | **Sous-programme** | Regrouper des instructions sous un nom | *définir « ouvrir la porte »* |
 

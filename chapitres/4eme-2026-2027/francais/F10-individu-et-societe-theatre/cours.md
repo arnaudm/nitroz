@@ -2,14 +2,14 @@
 titre: Individu et société : confrontations de valeurs au théâtre
 ---
 
-Au théâtre, l'action avance par des **conflits** : un personnage veut une chose, la société ou sa famille en exige une autre.
+Au théâtre, l'action avance par des **conflits** entre un personnage et la société.
 
 ## 1. Des valeurs qui s'affrontent
 
 ::::colonnes
 ::: definition Valeur et dilemme
-- Une **valeur** est ce qu'une personne juge important et juste : l'**honneur**, l'**amour**, la **famille**, la **liberté**, la **justice**, l'**argent**, le **rang** (sa place dans la société).
-- L'**individu** (un personnage et ses désirs) s'oppose à la **société** (sa famille, le roi, les règles de son milieu).
+- Une **valeur** est ce qu'on juge important : l'**honneur**, l'**amour**, la **famille**, la **liberté**, la **justice**, l'**argent**, le **rang** social.
+- L'**individu** (un personnage) s'oppose à la **société** (famille, roi, règles).
 - Un **dilemme** est un choix impossible entre deux valeurs : quoi qu'il choisisse, le personnage perd quelque chose.
 :::
 
@@ -43,11 +43,11 @@ Venger son père, ou garder celle qu'il aime.
 ## 2. Trois genres, deux siècles
 
 ::: definition Tragédie, tragicomédie, comédie
-| Genre | Personnages | Fin | Exemples |
-|---|---|---|---|
-| **Tragédie** (XVIIe) | rois, princes, héros | **malheureuse**, souvent la mort | Racine, *Andromaque* (1667), *Phèdre* (1677) |
-| **Tragicomédie** (XVIIe) | nobles, héros | **heureuse**, après de grands dangers | Corneille, *Le Cid* (1637) |
-| **Comédie** (XVIIIe) | maîtres, valets, servantes | **heureuse**, souvent un mariage | Marivaux, *L'Île des esclaves* (1725) ; Beaumarchais, *Le Mariage de Figaro* (1784) |
+| Genre | Siècle | Personnages | Fin | Exemples |
+|---|---|---|---|---|
+| **Tragédie** | XVIIe | rois, héros | **malheureuse** | Racine, *Phèdre* (1677) |
+| **Tragicomédie** | XVIIe | nobles, héros | **heureuse** après le danger | Corneille, *Le Cid* (1637) |
+| **Comédie** | XVIIIe | maîtres, valets | **heureuse** | Marivaux, *L'Île des esclaves* (1725) ; Beaumarchais, *Le Mariage de Figaro* (1784) |
 :::
 
 ::: explication
@@ -62,7 +62,7 @@ Tragédie : fin triste. Tragicomédie et comédie : fin heureuse.
 
 ::::colonnes
 ::: definition Une comédie qui fait réfléchir
-- Au XVIIIe siècle, la comédie fait **rire**, mais elle **critique** aussi la société : les **privilèges** des nobles, l'injustice entre **maîtres** et **valets**.
+- Au XVIIIe siècle, elle fait **rire** mais **critique** aussi les **privilèges** des nobles et l'injustice entre **maîtres** et **valets**.
 - Chez Marivaux, maîtres et serviteurs **échangent leurs rôles**.
 - Chez Beaumarchais, le valet Figaro s'en prend au comte, son maître : « Vous vous êtes donné la peine de naître, et rien de plus. » Le **mérite** contre la **naissance**.
 :::
@@ -96,5 +96,5 @@ Personnages, fin, rire : trois indices.
 - Une **valeur** : ce qu'on juge important (honneur, amour, famille, liberté, justice, argent, rang).
 - Un **dilemme** : un choix impossible entre deux valeurs (Rodrigue : honneur contre amour).
 - **Tragédie** (XVIIe) : héros nobles, fin malheureuse ; **tragicomédie** : fin heureuse après le danger.
-- **Comédie** (XVIIIe) : maîtres et valets, fin heureuse ; elle fait rire **et** critique la société (Marivaux, Beaumarchais).
+- **Comédie** (XVIIIe) : fin heureuse ; elle fait rire **et** critique la société (Marivaux, Beaumarchais).
 :::

@@ -74,8 +74,6 @@ ex2-c = A
 ex2-d = C
 :::
 
-a) **B** : la mégalopole, le centre de l'UE · b) **D** · c) **A** · d) **C**
-
 ## Exercice 3
 
 ::: correction

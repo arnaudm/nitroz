@@ -12,8 +12,6 @@ ex1-f = 1936
 ex1-g = 1938
 :::
 
-1. 1917 · 2. de 1924 à 1953 · 3. 1929 (en octobre) · 4. 1933 (le 30 janvier) · 5. 1936 · 6. 1938 (en novembre)
-
 ## Exercice 2
 
 ::: correction
@@ -25,8 +23,6 @@ ex2-e = Allemagne d'Hitler
 ex2-f = URSS de Staline
 ex2-g = Les deux
 :::
-
-a) les deux · b) URSS · c) Allemagne · d) les deux · e) Allemagne · f) URSS · g) les deux
 
 ## Exercice 3
 

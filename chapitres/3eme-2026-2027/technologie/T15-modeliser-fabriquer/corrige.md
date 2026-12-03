@@ -70,10 +70,6 @@ ex1-c = 3
 ex1-d = 2
 :::
 
-Exporter le fichier : **4** · Dessiner l'esquisse cotée : **1** · Percer un trou : **3** · Extruder l'esquisse : **2**.
-
-On dessine d'abord à plat, on donne l'épaisseur, on enlève de la matière, puis on envoie le fichier à la machine.
-
 ## Exercice 2
 
 ::: correction

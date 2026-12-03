@@ -10,10 +10,10 @@ titre: Structure du globe et tectonique des plaques
 [colonne]
 
 ::: definition Deux couches à connaître
-- La **lithosphère** : couche **rigide** d'environ 100 km d'épaisseur (la croûte + le haut du manteau). Elle est découpée en **plaques**.
-- L'**asthénosphère** : la partie du manteau située dessous, **solide** mais qui se déforme lentement.
+- La **lithosphère** : couche **rigide** d'environ 100 km (croûte + haut du manteau), découpée en **plaques**.
+- L'**asthénosphère** : le manteau dessous, **solide** mais qui se déforme lentement.
 
-⚠️ Les plaques ne flottent **pas** sur du magma liquide !
+⚠️ Les plaques ne flottent **pas** sur du magma !
 :::
 
 ::: explication
@@ -30,7 +30,7 @@ Dessus : des plaques rigides. Dessous : de la roche solide qui se déforme très
 ## 2. La tectonique des plaques
 
 ::: definition
-Une **douzaine de grandes plaques** se déplacent de **quelques centimètres par an** sur l'asthénosphère. Moteur : la **chaleur interne** de la Terre, qui fait bouger lentement le manteau (**convection**).
+Une **douzaine de grandes plaques** se déplacent de **quelques centimètres par an** sur l'asthénosphère, poussées par la **chaleur interne** de la Terre (**convection** du manteau).
 :::
 
 ::: explication
@@ -47,12 +47,12 @@ Les plaques avancent à la vitesse de tes ongles, poussées par la chaleur de la
 
 | Frontière | Mouvement | Ce qui se passe | Exemple |
 |---|---|---|---|
-| **Dorsale** | Elles **s'écartent** (divergence) | Le magma remonte : nouveau fond océanique | Islande |
-| **Subduction** | Une plaque **plonge** sous l'autre | Fosse, séismes, volcans explosifs | Japon, Andes |
+| **Dorsale** | Elles **s'écartent** (divergence) | Nouveau fond océanique | Islande |
+| **Subduction** | L'une **plonge** dessous | Fosse, séismes, volcans explosifs | Japon, Andes |
 | **Collision** | Deux continents **se heurtent** | Chaîne de **montagnes** | Himalaya, Alpes |
 
 ::: astuce Les preuves que les plaques bougent
-**Séismes** et **volcans** alignés le long des frontières ; mesures **GPS** ; fond océanique de plus en plus **vieux** quand on s'éloigne de la dorsale.
+**Séismes** et **volcans** aux frontières ; mesures **GPS** ; fond océanique plus **vieux** loin de la dorsale.
 :::
 
 ::: explication

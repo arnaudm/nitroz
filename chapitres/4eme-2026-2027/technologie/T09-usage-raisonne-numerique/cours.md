@@ -7,7 +7,7 @@ titre: Usage raisonné du numérique
 ::::colonnes
 ::: definition Identité numérique
 Tout ce qu'on peut trouver **sur toi** en ligne :
-- ce que **tu publies** (photos, commentaires, pseudo) ;
+- ce que **tu publies** (photos, pseudo) ;
 - ce que **d'autres publient** sur toi ;
 - les **traces** laissées sans y penser (recherches, positions).
 :::
@@ -23,11 +23,11 @@ Ton identité numérique, c'est l'image de toi que donne Internet.
 [colonne]
 
 ::: methode Avant de publier
-1. Est-ce que je l'accepterais **affiché au collège** ?
+1. Je l'accepterais **affiché au collège** ?
 2. Les personnes visibles sont-elles **d'accord** ?
-3. **Qui** le verra ? Je règle la **confidentialité** (amis seulement).
+3. **Qui** le verra ? Je règle la **confidentialité**.
 
-*Exemple :* une photo d'équipe après le match. 1. Oui. 2. Je demande aux coéquipiers visibles. 3. Je la partage avec l'équipe seulement.
+*Exemple :* une photo d'équipe. 1. Oui. 2. Je demande aux coéquipiers. 3. Pour l'équipe.
 :::
 
 ::: explication
@@ -44,10 +44,10 @@ Je réfléchis avant de publier : ce qui est en ligne peut y rester.
 ::::colonnes
 ::: definition Témoin de connexion (cookie)
 Un petit fichier qu'un site dépose sur ton appareil pour te **reconnaître**.
-- **Sans ton accord** : ceux qui font marcher le site (panier, rester connecté, garder ton choix).
-- **Avec ton accord** : la **publicité personnalisée**, les boutons de partage des réseaux sociaux.
+- **Sans ton accord** : ceux qui font marcher le site (panier, connexion).
+- **Avec ton accord** : la **publicité personnalisée**, les boutons « Partager ».
 
-**Refuser** doit être **aussi simple qu'accepter**, et tu peux changer d'avis à tout moment (CNIL).
+**Refuser** doit être **aussi simple qu'accepter** ; tu peux changer d'avis (CNIL).
 :::
 
 ::: explication
@@ -61,7 +61,7 @@ Les cookies de publicité demandent ton accord. Refuser doit être aussi facile 
 [colonne]
 
 ::: definition Géolocalisation
-Ton appareil connaît ta **position**. Elle révèle où tu dors, où tu étudies, tes habitudes : **quelques positions suffisent** souvent à reconnaître quelqu'un (CNIL, 2026).
+Ta **position** révèle où tu dors, où tu étudies, tes habitudes : **quelques positions suffisent** souvent à te reconnaître (CNIL, 2026).
 :::
 
 ::: explication
@@ -73,7 +73,7 @@ Ta position en dit beaucoup sur toi. On la partage peu.
 :::
 
 ::: methode Régler sa position
-- Position **seulement pendant l'utilisation** de l'appli, et **jamais** pour une appli qui n'en a pas besoin.
+- **Seulement pendant l'utilisation**, et **jamais** si l'appli n'en a pas besoin.
 - Partager **pour un temps**, avec des **personnes de confiance**.
 - Vérifier les accès et **effacer l'historique**.
 :::
@@ -111,7 +111,7 @@ Pour publier la photo d'une personne **reconnaissable**, il faut son **accord** 
 ::: definition Les licences Creative Commons (CC)
 L'auteur dit à l'avance ce qui est permis :
 - **BY** : citer l'**auteur** ;
-- **NC** : pas d'usage **commercial** (pas de vente) ;
+- **NC** : pas d'usage **commercial** (vente) ;
 - **ND** : pas de **modification** ;
 - **SA** : partager **sous la même licence**.
 :::
@@ -126,8 +126,9 @@ CC : l'auteur te dit ce que tu as le droit de faire avec son œuvre.
 
 ::: piege
 - « Trouvée sur Internet » ne veut pas dire **libre** : on vérifie la licence.
-- Même dans la rue, une personne **seule et reconnaissable** sur la photo doit être d'accord.
+- Dans la rue aussi, une personne **seule et reconnaissable** doit être d'accord.
 :::
+::::
 
 ::: retenir
 - **Identité numérique** : ce que je publie, ce qu'on publie sur moi, mes traces
@@ -135,4 +136,3 @@ CC : l'auteur te dit ce que tu as le droit de faire avec son œuvre.
 - **Position** : seulement pendant l'utilisation, avec des personnes de confiance
 - **Droit d'auteur** : on demande ou on suit la licence (BY : citer l'auteur)
 :::
-::::

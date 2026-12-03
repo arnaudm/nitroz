@@ -70,8 +70,6 @@ ex1-d = égaux {presque}
 ex1-e = ordre public {presque}
 :::
 
-1. 1905 · 2. neutre · 3. conscience · 4. égaux · 5. ordre public
-
 ## Exercice 2
 
 ::: correction

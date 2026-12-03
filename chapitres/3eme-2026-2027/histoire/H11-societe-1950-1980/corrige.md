@@ -11,8 +11,6 @@ ex1-e = 1974
 ex1-f = 1975
 :::
 
-1. 1965 (loi du 13 juillet) · 2. 1967 (le 28 décembre) · 3. 1968 (en mai) · 4. 1973 (en octobre) · 5. 1974 (loi du 5 juillet) · 6. 1975 (le 17 janvier)
-
 ## Exercice 2
 
 ::: correction

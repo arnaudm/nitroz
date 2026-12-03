@@ -5,14 +5,14 @@ titre: Structure du globe et tectonique des plaques
 ## 1. Les enveloppes de la Terre
 
 ::::colonnes
-[figure globe 82mm]
+[figure globe 70mm]
 
 [colonne]
 
 ::: definition De la surface vers le centre
-- La **croûte** : fine, **6 km** sous les océans, **25 à 70 km** sous les continents.
-- Le **manteau** : **solide**, jusqu'à **2 900 km** de profondeur.
-- Le **noyau** : **externe liquide**, puis **interne solide**. Le centre est à **6 371 km**.
+- La **croûte**, fine : **6 km** sous les océans, **25 à 70 km** sous les continents.
+- Le **manteau** : **solide**, jusqu'à **2 900 km**.
+- Le **noyau** : **externe liquide**, **interne solide**.
 :::
 
 ::: explication
@@ -26,12 +26,12 @@ Croûte fine, manteau épais et solide, noyau au centre.
 
 ## 2. Une carapace rigide découpée en plaques
 
-[figure lithosphere 105mm]
+[figure lithosphere 92mm]
 
 ::::colonnes
 ::: definition
-- La **lithosphère** : la **croûte** et le **haut du manteau**. Elle est **rigide**, épaisse d'environ **100 km**, et découpée en **plaques**.
-- L'**asthénosphère**, dessous : du manteau **solide**, mais chaud, qui se **déforme lentement**.
+- La **lithosphère** : la **croûte** et le **haut du manteau**, **rigide**, découpée en **plaques**.
+- L'**asthénosphère**, dessous : manteau **solide**, qui se **déforme lentement**.
 :::
 
 ::: explication
@@ -45,23 +45,17 @@ Dessus : des plaques dures. Dessous : de la roche solide qui se déforme douceme
 [colonne]
 
 ::: piege
-- Les plaques ne flottent **pas** sur un océan de lave : le manteau est **solide**.
-- Une plaque n'est pas un continent : la plaque africaine porte l'Afrique **et** une partie de l'océan.
+- Les plaques ne flottent **pas** sur de la lave : le manteau est **solide**.
+- Une plaque n'est pas un continent : la plaque africaine porte aussi de l'océan.
 :::
 ::::
 
 ## 3. Des plaques qui bougent
 
-[figure carte-plaques 120mm]
+::::colonnes
+[figure carte-plaques 86mm]
 
 <p class="legende">Limites des plaques : modèle PB2002 (Bird, 2003).</p>
-
-::::colonnes
-| Frontière | Les plaques… | Exemple |
-|---|---|---|
-| **Dorsale** | **s'écartent** : du magma remonte | Islande |
-| **Subduction** | se rapprochent : l'une **plonge** sous l'autre | Japon, Andes |
-| **Collision** | se rapprochent : deux continents se **heurtent** | Himalaya |
 
 [colonne]
 
@@ -78,6 +72,12 @@ $2{,}5 \times 100 = 250$ cm, soit **2,5 m**.
 Les plaques avancent comme poussent tes ongles : quelques centimètres par an.
 :::
 ::::
+
+| Frontière | Les plaques… | Exemple |
+|---|---|---|
+| **Dorsale** | **s'écartent** : du magma remonte | Islande |
+| **Subduction** | se rapprochent : l'une **plonge** sous l'autre | Japon, Andes |
+| **Collision** | se rapprochent : deux continents se **heurtent** | Himalaya |
 
 ::: retenir
 - De la surface au centre : **croûte**, **manteau** (solide), **noyau** (externe liquide, interne solide)

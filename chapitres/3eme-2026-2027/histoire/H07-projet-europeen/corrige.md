@@ -11,8 +11,6 @@ ex1-e = 2002
 ex1-f = 2020
 :::
 
-1. 1950 (le 9 mai) · 2. 1957 (le 25 mars) · 3. 1979 (en juin) · 4. 1992 (le 7 février) · 5. 2002 (le 1er janvier) · 6. 2020 (le 31 janvier)
-
 ## Exercice 2
 
 ::: correction

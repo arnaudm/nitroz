@@ -14,8 +14,8 @@ Un chapitre est l'unité de travail : un code (`M05`), un cours, deux feuilles d
 | Fiche | Fichier | Quand l'élève s'en sert |
 |---|---|---|
 | Fiche de cours | `cours.md` | au début de la première séance du chapitre ; l'encadré « À retenir » sert de rappel avant de refaire une feuille ou de réviser |
-| Feuille 1 | `exercices-1.md` | juste après le cours (1re étoile), puis une semaine plus tard pour la révision (3e étoile) |
-| Feuille 2 | `exercices-2.md` | deux jours après, **sans regarder le cours** (2e étoile) |
+| Feuille 1 | `feuille-1.md` | juste après le cours (1re étoile), puis une semaine plus tard pour la révision (3e étoile) |
+| Feuille 2 | `feuille-2.md` | deux jours après, **sans regarder le cours** (2e étoile) |
 | Corrigé | `corrige.md` | montré à l'élève après la réussite d'une feuille (80 %) ou après son 3e essai, et consultable par le parent |
 
 **Les mots** : la *fiche de cours*, la *feuille* (d'exercices), l'*exercice* (une partie numérotée d'une feuille), la *question* (ce que l'élève saisit : un champ, un groupe de choix, une zone), le *corrigé*. On dit « M01, feuille 2, exercice 3 », jamais « exercices 2 ».
@@ -44,10 +44,10 @@ chapitres/3eme-2026-2027/                le parcours : un programme et une anné
   maths.md                               la liste des chapitres prévus en maths
   a-reprendre.tsv                        les défauts déjà connus des fiches (voir « Le test des fiches »)
   maths/M05-calcul-litteral/             un dossier par chapitre : <CODE>-<nom-court>
-    cours.md  exercices-1.md  exercices-2.md  corrige.md
+    cours.md  feuille-1.md  feuille-2.md  corrige.md
     figures/                             SVG et images du chapitre
-    1-cours.pdf  2-exercices-1.pdf  …    générés par `pnpm pdf`, ne pas modifier à la main ;
-                                         le corrigé donne un PDF par feuille : 8-corrige-1.pdf, 9-corrige-2.pdf
+    1-cours.pdf  2-feuille-1.pdf  …      générés par `pnpm pdf`, ne pas modifier à la main ;
+                                         le corrigé donne un PDF par feuille : 3-corrige-1.pdf, 5-corrige-2.pdf
 ```
 
 - **Le code** vient de la liste de la matière (`maths.md`) : M pour maths, F français, H histoire, G géographie, E EMC, P physique-chimie, S SVT, T technologie. On ne renumérote jamais un chapitre existant, car les réponses des élèves y sont rattachées.
@@ -281,10 +281,10 @@ b) $\dfrac{4}{6} + \dfrac{1}{6} = \dfrac{5}{6}$ : on écrit d'abord $\dfrac{2}{3
 ```
 
 - **Pas d'en-tête** `---` : le titre du chapitre vient de la fiche de cours.
-- **Une partie par feuille**, `# Feuille 1` puis `# Feuille 2` : le site et `pnpm pdf` découpent le corrigé à cet endroit (`8-corrige-1.pdf`, `9-corrige-2.pdf`).
+- **Une partie par feuille**, `# Feuille 1` puis `# Feuille 2` : le site et `pnpm pdf` découpent le corrigé à cet endroit (`3-corrige-1.pdf`, `5-corrige-2.pdf`).
 - **Une partie par exercice**, `## Exercice N`, au numéro de la feuille, **sans titre** : `## Exercice 2 : Le vocabulaire` est refusé.
 - **Un bloc `::: correction`** juste sous `## Exercice N`, une entrée par question de l'exercice, et seulement elles.
-- **L'explication** suit le bloc.
+- **L'explication** suit le bloc, si elle a quelque chose à dire (voir « L'explication »).
 - **`::: pour-le-parent`**, facultatif, où l'on veut dans la feuille : il vouvoie l'adulte. Il ne contient rien que l'élève ne doive pas lire : le site ne le lui montre pas, mais le PDF du corrigé l'imprime.
 - **`::: erreurs-frequentes`**, un par feuille, à la fin : les deux ou trois erreurs que font vraiment les élèves. L'IA le reçoit pour corriger chaque zone de la feuille.
 
@@ -341,7 +341,7 @@ ex3-d
   À revoir : un élément qui n'est pas sur la photo ; une définition de la guerre totale.
 ```
 
-- **« Attendu : »**, toujours : ce sans quoi la réponse est à revoir, que l'on peut vérifier dans la réponse (une idée, un mot du cours, un élément du document, une étape de méthode). Une rédaction qui contient tous les éléments attendus est juste, même plus courte, avec d'autres mots ou des fautes. Pour un calcul : ce qui rend les étapes justes ; le résultat final n'y est jamais exigé, il a son champ.
+- **« Attendu : »**, toujours : ce sans quoi la réponse est à revoir, que l'on peut vérifier dans la réponse (une idée, un mot du cours, un élément du document, une étape de méthode). Une rédaction qui contient tous les éléments attendus est juste, même plus courte, avec d'autres mots ou des fautes. L'orthographe et la longueur ne comptent que si « Attendu » les cite : quand l'orthographe est l'objet de la question (un adjectif à accorder, un mot à réécrire), écrire « sans faute d'orthographe ». Pour un calcul : ce qui rend les étapes justes ; le résultat final n'y est jamais exigé, il a son champ. Le parent le lit dans la zone de la feuille corrigée : il s'écrit pour lui aussi, en phrases claires.
 - **« Accepté : »** : ce qui est juste sans être dans la réponse modèle (une autre formulation, une date moins précise, une autre méthode). Pour un calcul, toujours : des étapes exactes, regroupées ou sautées, sont justes.
 - **« À revoir : »** : les erreurs qui rendent la réponse à revoir. Obligatoire pour un calcul (priorité, signe, formule inversée, unité oubliée dans une conversion), conseillé pour une rédaction (la notion voisine confondue, l'élément absent du document). Une erreur que l'IA doit reconnaître s'écrit ici, pas seulement dans `erreurs-frequentes`.
 - **En gras dans « Attendu »**, les réponses (`**tranchée**`), pas les mots de liaison : l'IA ne doit jamais les citer à l'élève qui ne les a pas écrits.
@@ -351,7 +351,8 @@ ex3-d
 ### L'explication
 
 - **Chaque question sous sa lettre ou son numéro imprimés** (`a)`, `2.`) : la réponse, puis l'étape ou la raison qui y mène, en une ligne. Plusieurs réponses courtes peuvent partager une ligne (« 1. poilus · 2. tranchée · 3. armistice »).
-- **Chaque zone a sa réponse modèle** (une solution modèle pour un calcul), sous le numéro de la question : « 3. Réponse modèle : … ». Les critères ne s'affichant pas, c'est elle qui dit à l'élève ce qu'on attendait.
+- **Rien qui ne fasse que redire les réponses** : le corrigé est la feuille, chaque champ y porte sa réponse attendue et chaque choix sa bonne option. Un exercice dont aucune réponse n'appelle de raison ni de précision (des mots à compléter, des lettres à associer) n'a pas d'explication, et le site n'affiche pas d'encadré « Corrigé de l'exercice ».
+- **Chaque zone a sa réponse modèle** (une solution modèle pour un calcul), sous le numéro de la question : « 3. Réponse modèle : … ». Les critères ne s'affichant pas à l'élève, c'est elle qui lui dit ce qu'on attendait.
 - **Un modèle de rédaction en plusieurs paragraphes** (développement construit, rédaction de français, réponse argumentée en EMC) sépare ses paragraphes par une ligne vide. Sans elle, le Markdown les fusionne, et l'élève ne voit plus le plan qu'on lui demande.
 
 ## La syntaxe des blocs

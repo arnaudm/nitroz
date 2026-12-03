@@ -6,11 +6,9 @@ titre: L'Europe de la « révolution industrielle » (XIXe siècle)
 
 ## 1. Des machines, du charbon, des trains
 
-Mines, usines et fumées transforment les paysages ; les **villes** grandissent, car des paysans partent travailler à l'usine (l'**exode rural**).
-
 ::::colonnes
 ::: definition Révolution industrielle
-On passe d'une production **à la main**, dans de petits ateliers, à une production **en grande quantité**, avec des **machines**, dans des **usines**. Elle commence au **Royaume-Uni** à la fin du XVIIIe siècle, puis gagne l'Europe au XIXe siècle.
+On passe du travail **à la main** à la production **en grande quantité**, en **usine**, avec des **machines**. Elle naît au **Royaume-Uni** (fin du XVIIIe siècle), puis gagne l'Europe.
 :::
 
 ::: explication
@@ -24,7 +22,7 @@ Les machines et les usines remplacent le travail à la main.
 [colonne]
 
 ::: definition Nouvelles énergies
-Le **charbon** fait tourner la **machine à vapeur** : usines, bateaux et **chemins de fer** (Liverpool-Manchester en 1830, Paris-Saint-Germain en 1837). À la fin du siècle arrivent le **pétrole** et l'**électricité**.
+Le **charbon** fait tourner la **machine à vapeur** : usines, bateaux, **trains** (Liverpool-Manchester 1830, Paris-Saint-Germain 1837). Fin du siècle : **pétrole**, **électricité**.
 :::
 
 ::: explication
@@ -39,7 +37,7 @@ Charbon → vapeur → machines et trains.
 ## 2. Les ouvriers et la « question sociale »
 
 ::: definition Condition ouvrière
-L'**ouvrier** est un **salarié** : il vend son travail contre un salaire. Journées de **12 à 15 heures**, salaire faible, logement insalubre, aucune aide en cas de maladie ou de chômage. Des **femmes** et des **enfants** travaillent aussi à l'usine.
+L'**ouvrier** est un **salarié** : il vend son travail contre un salaire. Journées de **12 à 15 heures**, salaire faible, logement insalubre, aucune aide. Des **femmes** et des **enfants** travaillent aussi.
 :::
 
 ::: explication
@@ -51,7 +49,7 @@ Beaucoup de travail, peu d'argent, et aucune protection.
 :::
 
 ::: definition Question sociale
-Comment améliorer la vie des ouvriers ? Des **lois** (1841 : pas d'enfants de moins de 8 ans à l'usine), des **grèves** (permises en 1864), des **syndicats** (autorisés en 1884), et des idées nouvelles : le **socialisme** (Karl Marx, 1848) veut que les ouvriers prennent le pouvoir.
+Comment améliorer la vie des ouvriers ? Des **lois** (1841 : pas d'enfants de moins de 8 ans à l'usine), des **grèves** (permises en 1864), des **syndicats** (1884), le **socialisme** (Karl Marx, 1848).
 :::
 
 ::: explication
@@ -66,7 +64,7 @@ Les ouvriers s'unissent, et l'État fait ses premières lois pour les protéger.
 
 ::::colonnes
 ::: definition Printemps des peuples (1848)
-Des **révolutions** éclatent dans toute l'Europe. Les peuples réclament des **libertés** et le droit de former une **nation**. En France, en **février 1848**, la république est proclamée et promet le **droit au travail**.
+Des **révolutions** éclatent dans toute l'Europe : les peuples veulent des **libertés** et une **nation**. En France (**février 1848**), la république promet le **droit au travail**.
 :::
 
 ::: explication
@@ -80,7 +78,7 @@ En 1848, des Parisiens, des Viennois, des Berlinois, des Italiens descendent dan
 [colonne]
 
 ::: definition Émigration
-Quitter son pays pour vivre ailleurs. En **Irlande**, une maladie détruit les pommes de terre : la **famine** (1845-1852) fait environ **un million de morts**, et plus d'un million d'Irlandais partent, surtout vers les **États-Unis**.
+Quitter son pays pour vivre ailleurs. En **Irlande**, la **famine** (1845-1852) fait environ **un million de morts** ; plus d'un million d'Irlandais partent, surtout aux **États-Unis**.
 :::
 
 ::: explication
@@ -94,7 +92,7 @@ Pas de travail ou pas de pain : on part vivre ailleurs.
 
 ::::colonnes
 ::: exemple Lire un témoignage
-« une journée […] au moins de 15 heures » (Villermé, médecin, 1840) : ce détail montre les **journées trop longues**, une des conditions de vie difficiles des ouvriers.
+« une journée […] au moins de 15 heures » (Villermé, médecin, 1840) : ce détail montre des **journées trop longues**.
 :::
 
 ::: explication
@@ -108,9 +106,8 @@ Un détail du texte, puis ce qu'il prouve.
 [colonne]
 
 ::: piege
-- La révolution industrielle n'est pas une révolution politique : elle dure **tout le XIXe siècle**.
-- Le **charbon** d'abord ; le pétrole et l'électricité **à la fin** du siècle.
-- Émigrer, c'est **quitter** son pays.
+- La révolution industrielle n'est pas politique : elle dure **tout le XIXe siècle**.
+- Le **charbon** d'abord, l'électricité **à la fin**.
 :::
 
 ::: explication
@@ -123,7 +120,7 @@ Pas une bataille : un long changement.
 ::::
 
 ::: retenir Les repères à connaître
-- Les **machines**, le **charbon** et la **vapeur** transforment la production, les paysages et les villes
+- **Machines**, **charbon** et **vapeur** changent la production ; l'**exode rural** fait grandir les villes
 - Les **ouvriers** vivent mal : longues journées, bas salaires, travail des enfants
 - La **question sociale** : lois (1841), grèves (1864), syndicats (1884), socialisme
 - **1848** : révolutions en Europe ; famine et **émigration** irlandaise (1845-1852)

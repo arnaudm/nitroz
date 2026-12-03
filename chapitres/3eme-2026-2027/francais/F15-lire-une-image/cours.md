@@ -2,7 +2,7 @@
 titre: Lire et analyser une image
 ---
 
-Au brevet, une image accompagne souvent le texte. On l'analyse en **3 étapes** : **identifier**, **décrire**, **interpréter**.
+Au brevet, une image accompagne souvent le texte. **3 étapes** : **identifier**, **décrire**, **interpréter**.
 
 ## 1. Identifier : la carte d'identité de l'image
 
@@ -12,7 +12,7 @@ Au brevet, une image accompagne souvent le texte. On l'analyse en **3 étapes** 
 
 ::::colonnes
 ::: definition Les plans (la profondeur)
-- **Premier plan** : ce qui est le plus proche de nous
+- **Premier plan** : le plus proche de nous
 - **Second plan** : le milieu
 - **Arrière-plan** : le fond
 :::
@@ -26,7 +26,7 @@ Devant, milieu, fond.
 :::
 
 ::: definition Le cadrage
-**Plan d'ensemble** (tout le décor) → **plan moyen** (personnage en entier) → **plan rapproché** (buste) → **gros plan** (visage) → **très gros plan** (détail)
+**Plan d'ensemble** (décor) → **plan moyen** (en entier) → **plan rapproché** (buste) → **gros plan** (visage) → **très gros plan** (détail)
 :::
 
 ::: explication
@@ -40,8 +40,8 @@ Plus on zoome, moins on voit de décor et plus on voit de détails.
 [colonne]
 
 ::: definition L'angle de vue
-- **Plongée** : vu d'en haut → le sujet paraît **petit, faible**
-- **Contre-plongée** : vu d'en bas → le sujet paraît **grand, puissant**
+- **Plongée** : vu d'en haut → **petit, faible**
+- **Contre-plongée** : vu d'en bas → **grand, puissant**
 :::
 
 ::: explication
@@ -53,9 +53,9 @@ Plongée : vu d'en haut, petit. Contre-plongée : vu d'en bas, grand.
 :::
 
 ::: definition Composition, couleurs, lumière
-- **Lignes de force**, forme en **triangle** (pyramide), **centre** de l'image
-- Couleurs **chaudes** (rouge, orange, jaune) ou **froides** (bleu, vert)
-- La **lumière** et les **contrastes** attirent le regard
+- **Lignes de force**, **triangle**, **centre**
+- Couleurs **chaudes** (rouge) ou **froides** (bleu)
+- **Lumière** et **contrastes** attirent l'œil
 :::
 
 ::: explication

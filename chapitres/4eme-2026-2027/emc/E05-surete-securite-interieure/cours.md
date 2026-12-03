@@ -6,7 +6,7 @@ titre: La sûreté : forces de sécurité et sécurité civile
 
 ::::colonnes
 ::: definition La sûreté
-Le droit d'être **protégé** et de vivre **en sécurité**. La Déclaration de 1789 le place parmi les droits de l'homme : « Ces droits sont la liberté, la propriété, la **sûreté**, et la résistance à l'oppression. » (DDHC, art. 2)
+Le droit d'être **protégé** et de vivre **en sécurité**, un droit de l'homme depuis 1789 : « Ces droits sont la liberté, la propriété, la **sûreté**, et la résistance à l'oppression. » (DDHC, art. 2)
 :::
 
 ::: explication
@@ -36,10 +36,10 @@ La force publique protège tout le monde, pas quelques-uns.
 
 ::::colonnes
 ::: definition Qui protège ?
-- **Police nationale** : des fonctionnaires **civils**, surtout **en ville**.
-- **Gendarmerie nationale** : des **militaires**, surtout **à la campagne** et dans les petites villes.
+- **Police** : des **civils**, surtout **en ville**.
+- **Gendarmerie** : des **militaires**, surtout **à la campagne**.
 - **Douane** : contrôle les **marchandises** aux frontières, lutte contre les **trafics** (drogue, armes, contrefaçons).
-- **Sapeurs-pompiers** : **secours** aux personnes, incendies, accidents ; près de **8 sur 10** sont des **volontaires** (78 % fin 2024, ministère de l'Intérieur).
+- **Sapeurs-pompiers** : **secours**, incendies ; près de **8 sur 10** sont des **volontaires**.
 :::
 
 ::: explication
@@ -53,7 +53,7 @@ Police en ville, gendarmerie à la campagne, douane aux frontières, pompiers po
 [colonne]
 
 ::: astuce Les numéros d'urgence
-**15** Samu (malaise) · **17** police ou gendarmerie (agression, vol) · **18** pompiers (incendie, accident) · **112** partout en Europe · **114** par SMS. Gratuits, 24 h sur 24.
+**15** Samu (malaise) · **17** police ou gendarmerie (agression, vol) · **18** pompiers (incendie, accident) · **112** partout en Europe · **114** par SMS.
 :::
 
 ::: explication
@@ -86,8 +86,8 @@ Chacun aide à la sécurité de tous par ce qu'il fait.
 
 ::: methode Feux de forêt : protéger sa maison
 1. **Prévenir** : pas de feu ni de barbecue près des bois en été.
-2. **Débroussailler** chaque année **50 m** autour de la maison en zone à risque : 9 maisons détruites sur 10 ne l'étaient pas, ou mal (ministère de la Transition écologique, 2026).
-3. **Alerter** le 18 ou le 112 dès qu'on voit de la fumée.
+2. **Débroussailler** chaque année **50 m** autour de la maison en zone à risque.
+3. **Alerter** (18 ou 112) dès qu'on voit une fumée.
 :::
 
 ::: explication
@@ -98,10 +98,8 @@ Un feu a besoin de quelque chose à brûler. Autour d'une maison débroussaillé
 Moins de broussailles, moins de feu.
 :::
 
-[colonne]
-
 ::: definition La police de l'environnement
-Les **inspecteurs de l'environnement** de l'**OFB** (Office français de la biodiversité) contrôlent et verbalisent : braconnage, pollution, débroussaillement. Ils protègent un droit : « Chacun a le droit de vivre dans un environnement équilibré et respectueux de la santé. » (Charte de l'environnement, art. 1)
+Les **inspecteurs de l'environnement** de l'**OFB** (Office français de la biodiversité) contrôlent et verbalisent : braconnage, pollution, débroussaillement. Ils protègent le droit à un **environnement sain** (Charte de l'environnement).
 :::
 
 ::: explication
@@ -112,8 +110,10 @@ L'environnement aussi a sa police. Les inspecteurs de l'OFB vérifient qu'on ne 
 Une police qui protège la nature, et donc notre santé.
 :::
 
+[colonne]
+
 ::: piege
-- Le **gendarme** est un **militaire**, le **policier** un **civil**.
+- Le **gendarme** est **militaire**, le **policier** **civil**.
 - **17** pour la police, **18** pour les pompiers.
 - La sécurité n'est pas que l'affaire des forces de l'ordre : **chacun** y contribue.
 :::

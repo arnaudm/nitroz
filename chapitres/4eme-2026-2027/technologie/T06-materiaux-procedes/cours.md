@@ -35,7 +35,7 @@ J'élimine, je compare, je donne les chiffres.
 
 [colonne]
 
-| Matériau | Masse volumique (g/cm³) | Conduction de la chaleur |
+| Matériau | g/cm³ | Conduction |
 |---|---|---|
 | Cuivre | 8,96 | 390 |
 | Aluminium | 2,7 | 237 |
@@ -64,9 +64,9 @@ Pour ne pas se brûler : le plus petit nombre de conduction.
 ::::colonnes
 ::: definition Quatre façons de faire une pièce
 - **Enlever** : découpe laser, fraisage (**centre d'usinage**), perçage.
-- **Ajouter** couche par couche : **impression 3D**.
-- **Mettre en forme** sans rien enlever : **pliage**, **thermoformage**.
-- **Assembler** : **fixe** (colle) ou **démontable** (vis).
+- **Ajouter** : **impression 3D** (par couches).
+- **Mettre en forme** : **pliage**, **thermoformage**.
+- **Assembler** : **fixe** (colle), **démontable** (vis).
 :::
 
 ::: explication
@@ -94,14 +94,16 @@ Chauffer, aspirer sur un moule, laisser refroidir.
 
 ## 3. La forme dit le procédé
 
-[figure formes 140mm]
-
 ::::colonnes
+[figure formes]
+
+[colonne]
+
 ::: methode Trouver le procédé d'une pièce
 - **Plate**, contour précis : **découpe laser**.
 - Plaque avec un **pli** : **pliage**.
-- **Coque** fine aux bords arrondis : **thermoformage**.
-- **Couches** visibles, forme compliquée : **impression 3D**.
+- **Coque** fine, arrondie : **thermoformage**.
+- **Couches** visibles : **impression 3D**.
 - Bloc creusé de **poches** : **fraisage**.
 :::
 
@@ -112,11 +114,11 @@ Une pièce garde la trace de sa fabrication. Une barquette de fraises, fine et a
 
 Je regarde la forme, je cherche la trace de la machine.
 :::
+::::
 
-[colonne]
-
+::::colonnes
 ::: piege
-- **Plier n'enlève rien** : c'est une mise en forme.
+- **Plier n'enlève rien** : mise en forme.
 - Le laser **découpe une plaque**, pas une pièce creuse.
 - Parfois **deux procédés** : découpée, puis pliée.
 :::
@@ -128,6 +130,8 @@ Un support de téléphone en plastique : la plaque est d'abord découpée au las
 
 Plier, ce n'est pas enlever. Parfois, il faut deux étapes.
 :::
+
+[colonne]
 
 ::: retenir
 - Choisir un matériau : **exigence**, **propriété**, **valeurs**

@@ -11,8 +11,6 @@ ex1-e = ville-centre | ville centre {article, presque}
 ex1-f = étalement urbain {article, presque}
 :::
 
-1. métropole · 2. mobilités pendulaires · 3. banlieue · 4. périurbain · 5. ville-centre · 6. étalement urbain
-
 ## Exercice 2
 
 ::: correction
@@ -22,8 +20,6 @@ ex2-c = couronne périurbaine {article, presque}
 ex2-d = espace rural {article, presque}
 ex2-e = mobilités pendulaires {article, presque}
 :::
-
-1. ville-centre (le centre) · 2. banlieue · 3. couronne périurbaine · 4. espace rural (hors de l'aire urbaine) · 5. mobilités pendulaires (navettes domicile-travail)
 
 ## Exercice 3
 

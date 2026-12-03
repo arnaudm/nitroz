@@ -6,7 +6,7 @@ titre: Arithmétique : nombres premiers et fractions
 
 ::::colonnes
 ::: definition
-$35 = 5 \times 7$ : $5$ est un **diviseur** de $35$, et $35$ est un **multiple** de $5$. La division $35 \div 5$ tombe juste.
+$35 = 5 \times 7$ : $5$ est un **diviseur** de $35$, $35$ un **multiple** de $5$ ; $35 \div 5$ tombe juste.
 
 Un nombre **premier** a exactement **deux** diviseurs : $1$ et lui-même. $13$ est premier ; $15$ ne l'est pas, car $15 = 3 \times 5$.
 :::
@@ -43,8 +43,8 @@ Pour 3, j'additionne les chiffres : 51 donne $5 + 1 = 6$, qui est dans la table 
 ::: methode Les nombres premiers jusqu'à 100
 2 ; 3 ; 5 ; 7 ; 11 ; 13 ; 17 ; 19 ; 23 ; 29 ; 31 ; 37 ; 41 ; 43 ; 47 ; 53 ; 59 ; 61 ; 67 ; 71 ; 73 ; 79 ; 83 ; 89 ; 97
 
-**Pour tester un nombre jusqu'à 100**, j'essaie de le diviser par $2$, $3$, $5$ et $7$. Aucune division ne tombe juste : il est premier.\
-$89$ : ni pair, ni dans la table de 3 ($8 + 9 = 17$), ni de 5, ni de 7 ($7 \times 12 = 84$, $7 \times 13 = 91$). $89$ est premier.
+**Pour tester un nombre jusqu'à 100**, je le divise par $2$, $3$, $5$ et $7$. Aucune ne tombe juste : il est premier.\
+$89$ : ni pair, ni dans la table de 3 ($8 + 9 = 17$), ni de 5, ni de 7 ($7 \times 12 = 84$, $7 \times 13 = 91$) : premier.
 :::
 
 ::: explication
@@ -59,7 +59,7 @@ Jusqu'à 100, je teste 2, 3, 5 et 7. Rien ne tombe juste : premier.
 
 ::::colonnes
 ::: methode
-Je divise par le plus petit nombre premier possible (2, puis 3, 5, 7…), encore et encore, jusqu'à 1.
+Je divise par le plus petit nombre premier possible (2, 3, 5, 7…), jusqu'à 1.
 
 $\begin{array}{r|l} 90 & 2 \\ 45 & 3 \\ 15 & 3 \\ 5 & 5 \\ 1 & \end{array} \qquad 90 = 2 \times 3^2 \times 5$
 :::
@@ -97,7 +97,7 @@ Je casse tant qu'un morceau n'est pas premier.
 
 ::::colonnes
 ::: methode
-1. Je décompose le numérateur et le dénominateur.
+1. Je décompose numérateur et dénominateur.
 2. Je barre les facteurs **communs**, en haut et en bas.
 3. Je multiplie ce qui reste.
 
@@ -153,7 +153,7 @@ Et un nombre impair qui ne finit pas par 5 peut quand même se diviser : essaie 
 ::: retenir
 - Premier : exactement deux diviseurs, $1$ et lui-même.
 - Jusqu'à 100, je teste $2$, $3$, $5$ et $7$.
-- Décomposer : diviser par 2, 3, 5, 7… jusqu'à 1 ; une puissance quand un facteur se répète.
+- Décomposer : diviser par 2, 3, 5, 7… jusqu'à 1 ; puissance si un facteur se répète.
 - Simplifier : barrer les facteurs communs en haut et en bas.
 :::
 ::::

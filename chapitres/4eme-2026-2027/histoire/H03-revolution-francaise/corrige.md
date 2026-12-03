@@ -22,8 +22,6 @@ ex2-d = République {article, presque}
 ex2-e = Terreur {article, presque}
 :::
 
-1. les **privilèges** · 2. le **tiers état** · 3. la **monarchie constitutionnelle** · 4. la **République** · 5. la **Terreur**
-
 ## Exercice 3
 
 ::: correction

@@ -3,15 +3,15 @@ titre: Programmer : variables, conditions, boucles
 ---
 
 ::::colonnes
-[figure veilleuse]
+[figure veilleuse 70mm]
 
 [colonne]
 
 ::: exemple La veilleuse du couloir
-Au démarrage, le programme **répète sans arrêt** :
-1. ranger la lumière mesurée dans la variable *lumière* ;
-2. ranger « quelqu'un est là » (vrai ou faux) dans *présence* ;
-3. **si** il fait sombre **ET** quelqu'un passe, allumer la LED ;
+Le programme **répète sans arrêt** :
+1. ranger la lumière mesurée dans *lumière* ;
+2. ranger « quelqu'un est là » dans *présence* ;
+3. **si** sombre **ET** présence, allumer la LED ;
 4. **sinon**, l'éteindre.
 :::
 
@@ -29,19 +29,19 @@ Je mesure, je teste les deux conditions, j'allume ou j'éteins, et je recommence
 | Brique | À quoi elle sert | Exemple |
 |---|---|---|
 | **Événement** | Déclencher une suite d'instructions | *quand le bouton A est appuyé* |
-| **Variable** | Garder une valeur : **nombre**, **mot** ou **booléen** (vrai ou faux) | *mettre score à 0* |
+| **Variable** | Garder un **nombre**, **mot** ou **booléen** (vrai/faux) | *mettre score à 0* |
 | **Condition** | Choisir selon un test | *si … alors … sinon …* |
-| **Boucle** | Répéter des instructions | *répéter 4 fois*, *répéter indéfiniment*, *répéter jusqu'à …* |
-| **Entrée**, **sortie** | Lire un capteur, un bouton ; agir sur une LED, un moteur | *valeur du capteur* ; *allumer la LED* |
+| **Boucle** | Répéter des instructions | *répéter 4 fois*, *jusqu'à …* |
+| **Entrée**/**sortie** | Lire un capteur ; agir sur une LED | *valeur du capteur* ; *allumer la LED* |
 
 ## 2. Les opérateurs
 
 ::::colonnes
 ::: definition Calculer, comparer
 - calculer : $+$, $-$, $\times$, $\div$
-- comparer : $<$, $>$, $=$ ; le résultat est **vrai** ou **faux**
+- comparer : $<$, $>$, $=$ → **vrai** ou **faux**
 
-*mettre score à score + 2* : on prend l'**ancienne** valeur, on ajoute 2, on range le résultat dans *score*.
+*mettre score à score + 2* : l'**ancienne** valeur + 2.
 :::
 
 ::: explication
@@ -74,11 +74,12 @@ ET : les deux. OU : un seul suffit. NON : le contraire.
 ::: methode À partir d'un tableau de fonctionnement
 1. Je repère la **variable testée** et ses **valeurs limites**.
 2. Une ligne du tableau devient un **si … alors** ; les autres cas vont dans le **sinon**.
-3. Je **teste** : une valeur par ligne du tableau, plus la valeur limite. Je compare ce que fait le programme à ce qui est demandé.
+3. Je **teste** une valeur par ligne et la valeur limite ; je compare à ce qui est demandé.
 
 *Exemple :* « En dessous de 10 %, la LED est rouge ; sinon, elle est verte. » → *si batterie* $< 10$ *alors LED rouge sinon LED verte*. Test : 4 % → rouge ✓ ; 60 % → verte ✓ ; 10 % → verte ✓ ($10 < 10$ est faux).
 :::
 
+::::colonnes
 ::: piege
 - À la limite : $19 < 19$ est **faux**. Je teste toujours la valeur limite.
 - Je recopie **exactement** le nom des variables : *temp* n'est pas *température*.
@@ -93,9 +94,12 @@ Le gardien d'une salle de concert laisse entrer « les plus de 12 ans ». Une fi
 Je teste la valeur limite. Je recopie les noms tels quels.
 :::
 
+[colonne]
+
 ::: retenir
-- **Événement** → instructions ; **variable** : nombre, mot ou booléen
-- **Si … alors … sinon** pour choisir ; **répéter** pour recommencer
-- **ET** : les deux ; **OU** : au moins un ; **NON** : le contraire
-- Compléter, puis **tester** chaque cas du tableau et la valeur limite
+- **Événement** : déclenche ; **variable** : nombre, mot, booléen
+- **Si … alors … sinon** : choisir ; **répéter** : boucle
+- **ET** : les deux ; **OU** : au moins un ; **NON** : contraire
+- **Tester** chaque cas et la valeur limite
 :::
+::::

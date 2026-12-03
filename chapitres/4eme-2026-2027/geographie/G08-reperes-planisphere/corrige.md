@@ -15,10 +15,6 @@ ex1-i = Pacifique | océan Pacifique {article, presque}
 ex1-j = Austral | océan Austral {article, presque}
 :::
 
-1. **Asie** : le plus grand continent · 2. **Afrique** : sous l'Europe, traversée par l'équateur · 3. **Amérique du Nord** · 4. **Océanie** : l'Australie et des milliers d'îles · 5. **Europe** : à l'ouest de l'Asie · 6. **Amérique du Sud**
-
-A. **Atlantique** : entre l'Amérique et l'Europe-Afrique · B. **Indien** : sous l'Inde · C. **Pacifique** : le plus grand, entre l'Asie et l'Amérique · D. **Austral** : autour de l'Antarctique
-
 ## Exercice 2
 
 ::: correction
@@ -33,8 +29,6 @@ ex2-h = Le Caire {presque}
 ex2-i = Mexico {article, presque}
 :::
 
-1. **Tokyo** : au Japon, au bord du Pacifique · 2. **Lagos** : au Nigeria, sur le golfe de Guinée · 3. **New York** : sur la côte est des États-Unis · 4. **Mumbai** (Bombay) : sur la côte ouest de l'Inde · 5. **Paris** : juste au sud-est de Londres · 6. **Londres** : au Royaume-Uni · 7. **Shanghai** : sur la côte de la Chine · 8. **Le Caire** : en Égypte, au bord du Nil · 9. **Mexico** : au Mexique
-
 ## Exercice 3
 
 ::: correction
@@ -45,8 +39,6 @@ ex3-d = Amérique du Nord
 ex3-e = Europe
 ex3-f = Afrique
 :::
-
-a) Mumbai : **Asie** (Inde) · b) Le Caire : **Afrique** (Égypte) · c) São Paulo : **Amérique du Sud** (Brésil) · d) New York : **Amérique du Nord** (États-Unis) · e) Londres : **Europe** (Royaume-Uni) · f) Lagos : **Afrique** (Nigeria)
 
 ::: erreurs-frequentes
 - Confondre l'océan **Indien** et l'océan **Pacifique** : l'Indien est sous l'Inde, le Pacifique entre l'Asie et l'Amérique.

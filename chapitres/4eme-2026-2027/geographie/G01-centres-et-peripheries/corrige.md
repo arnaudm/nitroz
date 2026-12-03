@@ -21,8 +21,6 @@ ex2-d = bidonville | bidonvilles {article, presque}
 ex2-e = quartier fermé | quartiers fermés {article, presque}
 :::
 
-1\. **centre** (les tours du CBD) · 2. **banlieues** · 3. **périurbain** (des maisons au milieu des champs) · 4. **bidonville** · 5. **quartier fermé** (un mur l'entoure)
-
 ## Exercice 3
 
 ::: correction

@@ -26,13 +26,13 @@ Une question, une idée, un test où une seule chose change, une réponse.
 [colonne]
 
 ::: exemple Les cloportes aiment-ils l'humidité ?
-*Hypothèse :* les cloportes recherchent les sols humides. Deux boîtes identiques, 10 cloportes chacune, seule l'humidité du sol change.
+*Hypothèse :* ils recherchent les sols humides. Deux boîtes, 10 cloportes chacune : seule l'humidité change.
 
-| Mesure | Sol humide | Sol sec |
+| Après 1 h | Humide | Sec |
 |---|---|---|
-| Cloportes restés au bout d'1 h | 9 | 2 |
+| Cloportes restés | 9 | 2 |
 
-*Conclusion :* 9 sur 10 contre 2 sur 10 : l'hypothèse est **validée**. *(Données écrites pour l'exemple.)*
+*Conclusion :* 9 sur 10 contre 2 sur 10 : hypothèse **validée**. *(Données d'exemple.)*
 :::
 
 ::: explication
@@ -49,8 +49,8 @@ Une seule différence entre les boîtes : l'humidité.
 ::::colonnes
 ::: methode Lire un document en 4 étapes
 1. **Le titre** : de quoi parle le document ?
-2. **Les axes** (ou les lignes et colonnes) : quelle grandeur, quelle **unité** ?
-3. **Relever une valeur** : je pars de l'axe du bas, je monte jusqu'à la courbe, puis je vais vers l'axe de gauche. J'écris l'unité.
+2. **Les axes** (ou lignes et colonnes) : quelle grandeur, quelle **unité** ?
+3. **Relever une valeur** : de l'axe du bas, je monte à la courbe, puis je vais à gauche. J'écris l'unité.
 4. **Décrire** : augmente, diminue, reste stable, **avec des valeurs**.
 :::
 
@@ -83,8 +83,8 @@ Comparer, c'est deux nombres et ce qui les sépare.
 
 ::::colonnes
 ::: methode Je constate, j'en déduis
-1. **Je constate** : une ou deux valeurs du document. *« D'après le tableau, 9 cloportes sur 10 restent sur le sol humide, contre 2 sur 10 sur le sol sec. »*
-2. **J'en déduis** : je réponds au problème, avec « **donc** ». *« Donc les cloportes recherchent les sols humides. »*
+1. **Je constate** : une ou deux valeurs. *« 9 cloportes sur 10 restent sur le sol humide, contre 2 sur 10 sur le sec. »*
+2. **J'en déduis** : je réponds au problème avec « **donc** ». *« Donc les cloportes recherchent les sols humides. »*
 :::
 
 ::: explication

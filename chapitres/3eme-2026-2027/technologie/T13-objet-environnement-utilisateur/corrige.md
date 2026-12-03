@@ -20,7 +20,7 @@ ex2-c = autre objet {article, presque}
 ex2-d = donnée {article, presque}
 :::
 
-a) **environnement** · b) **usager** · c) **autre objet** · d) **donnée** : l'heure est une information, pas un objet.
+d) **donnée** : l'heure est une information, pas un objet.
 
 ## Exercice 3
 

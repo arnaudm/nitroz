@@ -89,14 +89,6 @@ ex2-i = information {presque}
 ex2-j = communiquer {presque}
 :::
 
-| Constituant | Chaîne | Fonction |
-|---|---|---|
-| a) détecteur de présence | information | acquérir |
-| b) microcontrôleur | information | traiter |
-| c) relais | énergie | distribuer |
-| d) moteur du ventilateur | énergie | convertir |
-| e) voyant « en marche » | information | communiquer |
-
 Le voyant ne sert pas à éclairer : il prévient l'utilisateur, il **communique**.
 
 ## Exercice 3

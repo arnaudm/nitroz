@@ -67,7 +67,7 @@ ex1-c = ordre public {presque}
 ex1-d = dignité {presque}
 :::
 
-1. **autrui** (DDHC, art. 4) · 2. **loi** · 3. l'**ordre public** · 4. la **dignité**. Le mot *secte* ne servait pas : la loi ne définit justement pas la secte.
+Le mot *secte* ne servait pas : la loi ne définit justement pas la secte.
 
 ## Exercice 2
 

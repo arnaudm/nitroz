@@ -6,7 +6,7 @@ titre: Le récit fantastique : hésiter entre le réel et le surnaturel
 
 ::::colonnes
 ::: definition
-- Le récit commence dans un **cadre réaliste** : une vraie région, une maison, des gens ordinaires.
+- Le récit commence dans un **cadre réaliste** : des lieux et des gens ordinaires.
 - Un **événement étrange** arrive, qui semble **surnaturel**.
 - Le personnage, et le lecteur avec lui, **hésitent** : une explication **rationnelle** (un rêve, la folie, le hasard) ou **surnaturelle** ? Souvent, la fin ne tranche pas.
 :::
@@ -21,11 +21,11 @@ Un fait bizarre dans la vraie vie, et on ne sait pas l'expliquer.
 
 [colonne]
 
-| Genre | Le surnaturel y est… | Exemple |
+| Genre | Surnaturel | Exemple |
 |---|---|---|
-| **Réaliste** | absent | « Aux champs » (Maupassant) |
+| **Réaliste** | absent | « Aux champs » |
 | **Merveilleux** | **normal** : personne ne s'étonne | les contes de fées |
-| **Fantastique** | **inquiétant** : on **doute** | « Le Horla » (Maupassant, 1887), « La Cafetière » (Gautier, 1831) |
+| **Fantastique** | **inquiétant** : on **doute** | « Le Horla » (Maupassant), « La Cafetière » (Gautier) |
 
 ::::
 
@@ -50,12 +50,12 @@ Normal, bizarre, effrayant, et pas de réponse.
 [colonne]
 
 ::: exemple Mérimée, « La Vénus d'Ille » (1837)
-Le narrateur, un savant de Paris, passe quelques jours dans le Roussillon. Chez son hôte, on vient de déterrer une statue de Vénus en bronze. Après une mort mystérieuse, il la regarde :
+Dans le Roussillon, le narrateur voit une statue de Vénus qu'on vient de déterrer. Après une mort mystérieuse, il la regarde :
 
 « […] il me sembla voir une divinité infernale applaudissant au malheur qui frappait cette maison. »
 
 - *il me sembla* : il n'est **pas sûr** de ce qu'il voit.
-- La statue a-t-elle tué ? Mérimée ne le dit **jamais**.
+- A-t-elle tué ? Mérimée ne le dit **jamais**.
 :::
 
 ::: explication
@@ -72,9 +72,9 @@ Une statue ne bouge pas : c'est ce que dit la raison. Mais le narrateur croit la
 ::::colonnes
 ::: definition
 - Souvent un **narrateur à la 1re personne** : on ne sait que ce qu'il **croit** voir.
-- Les mots du **doute** : *il me sembla, je crus voir, peut-être, sans doute, comme si, on aurait dit*.
-- Le vocabulaire de la **peur** : *frisson, terreur, épouvante, trembler, angoisse*.
-- Un décor qui inquiète : la **nuit**, la solitude, une vieille demeure, des objets qui s'animent.
+- Les mots du **doute** : *il me sembla, je crus voir, peut-être, sans doute, on aurait dit*.
+- La **peur** : *frisson, terreur, épouvante, angoisse*.
+- Un décor qui inquiète : la **nuit**, une vieille demeure, des objets qui s'animent.
 :::
 
 ::: explication
@@ -103,8 +103,8 @@ Deux explications, pas une.
 ::::
 
 ::: retenir
-- **Fantastique** : un **cadre réaliste**, un **fait étrange**, et une **hésitation** entre explication rationnelle et surnaturelle.
+- **Fantastique** : un **cadre réaliste**, un **fait étrange**, une **hésitation** entre rationnel et surnaturel.
 - Les étapes : cadre réaliste, premiers signes, montée de la peur, **fin ouverte**.
-- Les indices : un narrateur à la **1re personne**, les mots du **doute** (*il me sembla, peut-être*), la **peur**, la **nuit**.
+- Les indices : narrateur à la **1re personne**, mots du **doute** (*il me sembla, peut-être*), **peur**, **nuit**.
 - À ne pas confondre avec le **merveilleux**, où le surnaturel est normal.
 :::

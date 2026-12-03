@@ -38,8 +38,6 @@ ex3-b = Eau
 ex3-c = Dihydrogène
 :::
 
-a) **Dioxyde de carbone** · b) **Eau** · c) **Dihydrogène**
-
 ## Exercice 4
 
 ::: correction

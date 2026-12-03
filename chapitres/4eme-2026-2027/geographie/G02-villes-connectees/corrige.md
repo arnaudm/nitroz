@@ -22,8 +22,6 @@ ex2-e = Sydney {article, presque}
 ex2-f = Detroit {article, presque}
 :::
 
-1\. **New York**, sur la côte est des États-Unis · 2. **Londres**, au Royaume-Uni · 3. **Dubaï**, aux Émirats arabes unis · 4. **Tokyo**, au Japon · 5. **Sydney**, en Australie · A. **Detroit**, la ville qui perd des habitants (le triangle)
-
 ## Exercice 3
 
 ::: correction
