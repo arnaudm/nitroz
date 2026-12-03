@@ -27,7 +27,7 @@ Coche la bonne case. *Exemple :* l'Indonésie (1949), après des combats contre 
 |---|---|---|
 | a) L'Inde, en 1947, après la lutte non violente de Gandhi | [choix ex2-a] ○ | ○ |
 | b) Le Viêt Nam, en 1954, après la défaite française de Diên Biên Phu | [choix ex2-b] ○ | ○ |
-| c) L'Algérie, en 1962, après les accords d'Évian | [choix ex2-c] ○ | ○ |
+| c) L'Algérie, en 1962 | [choix ex2-c] ○ | ○ |
 | d) La Côte d'Ivoire, en 1960, par un accord avec la France, sans combats | [choix ex2-d] ○ | ○ |
 | e) Le Ghana, en 1957, après des élections organisées par les Britanniques | [choix ex2-e] ○ | ○ |
 

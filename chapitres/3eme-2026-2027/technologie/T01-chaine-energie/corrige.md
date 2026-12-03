@@ -39,8 +39,8 @@ ex2-g = électrique {presque}
 ::: correction
 ex3-a = batterie {article, presque}
 ex3-b = variateur {article, presque}
-ex3-c = moteur électrique {article, presque}
-ex3-d = réducteur à engrenages {article, presque}
+ex3-c = moteur électrique | moteur {article, presque}
+ex3-d = réducteur à engrenages | réducteur {article, presque}
 ex3-e = électrique {presque}
 ex3-f = électrique {presque}
 ex3-g = mécanique {presque}

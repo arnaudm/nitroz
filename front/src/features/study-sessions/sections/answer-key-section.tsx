@@ -1,82 +1,96 @@
+import { useRef } from 'react';
 import { useNavigate } from 'react-router';
 
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Paper } from '@/components/ui/paper';
 import { ReportError } from '@/features/error-reports/sections/report-error';
+import type { Sheet } from '@/features/error-reports/types';
 
 import { useAnswerKey, useFinish } from '../api';
 import { CorrectedSheet } from '../components/corrected-sheet';
 import { sessionPath } from '../paths';
 import type { StudySession } from '../types';
 
-// Le corrigé : à comparer avec ses réponses, les questions à revoir d'abord
+// Sous chaque question à revoir : « Je pense que ma réponse est juste »
+const reportQuestion = (chapter: string, sheet: Sheet) =>
+  function ReportQuestion(ref: string) {
+    return <ReportError chapter={chapter} sheet={sheet} question={ref} />;
+  };
+
+// Le corrigé : la feuille corrigée (US-48), les réponses de l'élève à côté de la réponse
+// attendue, l'explication de chaque exercice sous lui ; à côté, les questions à revoir
 export function AnswerKeySection({ session }: { session: StudySession }) {
   const navigate = useNavigate();
   const key = useAnswerKey(session.id);
   const finish = useFinish();
+  const sheetRef = useRef<HTMLDivElement>(null);
   const toReview = key.data?.toReview ?? [];
+  const number = session.worksheet?.number === 2 ? 2 : 1;
+
+  // amène à la question dans la feuille, et y place le focus
+  const goTo = (ref: string) => {
+    const slot = sheetRef.current?.querySelector<HTMLElement>(`[data-q="${CSS.escape(ref)}"]`);
+    if (!slot) {
+      return;
+    }
+    const field =
+      slot.querySelector<HTMLElement>('input:not(:disabled), textarea, math-field') ?? slot;
+    if (field === slot) {
+      slot.tabIndex = -1;
+    }
+    field.scrollIntoView?.({ block: 'center' });
+    field.focus({ preventScroll: true });
+  };
 
   return (
     <div
       data-m={session.chapter.subject}
       className="grid items-start gap-6.5 min-[861px]:grid-cols-[minmax(0,1fr)_300px]"
     >
-      <div className="flex min-w-0 flex-col gap-5">
+      <div ref={sheetRef} className="flex min-w-0 flex-col gap-5">
         {key.isPending && <p className="text-muted">Chargement du corrigé…</p>}
         {key.isError && (
           <p role="alert" className="text-muted">
             Le corrigé n’a pas pu être chargé. Recharge la page pour réessayer.
           </p>
         )}
-        {key.data && (
-          <Paper
-            subject={session.chapter.subject}
-            subjectName={session.chapter.subjectName}
-            title={
-              <>
-                <span className="text-m tabular-nums">{session.chapter.code}</span> ·{' '}
-                {session.chapter.title}
-              </>
-            }
-            kind={`Corrigé de la feuille ${session.worksheet?.number ?? ''}`}
-            html={key.data.html}
+        {key.data && session.worksheet && session.result && (
+          <CorrectedSheet
+            session={session}
+            worksheet={session.worksheet}
+            result={session.result}
+            answerKey={key.data}
+            questionAction={reportQuestion(session.chapter.code, `feuille-${number}`)}
           />
         )}
-        {key.data && (
-          <ReportError
-            chapter={session.chapter.code}
-            sheet={session.worksheet?.number === 2 ? 'corrige-2' : 'corrige-1'}
-          />
-        )}
-        {session.worksheet && session.result && (
-          <details className="rounded-(--r-l) border border-line bg-card">
-            <summary className="flex min-h-(--hit) cursor-pointer items-center px-5.5 py-3.5 font-bold">
-              Revoir ma feuille corrigée
-            </summary>
-            <div className="px-3 pb-3">
-              <CorrectedSheet
-                session={session}
-                worksheet={session.worksheet}
-                result={session.result}
-              />
-            </div>
-          </details>
-        )}
+        {key.data && <ReportError chapter={session.chapter.code} sheet={`corrige-${number}`} />}
       </div>
 
       <aside className="flex flex-col gap-3.5 min-[861px]:sticky min-[861px]:top-23.5">
         <Card className="flex flex-col gap-3.5 sm:px-5.5 sm:py-5">
           <h2 className="font-bold">Compare avec tes réponses</h2>
-          <p className="text-muted">
-            {toReview.length > 0
-              ? `Regarde surtout ${toReview.length > 1 ? `les ${toReview.length} questions` : 'la question'} à revoir :`
-              : 'Tout est juste : jette un œil pour vérifier ta méthode.'}
-          </p>
+          {key.data && (
+            <p className="text-muted">
+              {toReview.length > 0
+                ? `Regarde surtout ${toReview.length > 1 ? `les ${toReview.length} questions` : 'la question'} à revoir :`
+                : 'Tout est juste : jette un œil pour vérifier ta méthode.'}
+            </p>
+          )}
           {toReview.length > 0 && (
             <ul className="flex list-disc flex-col gap-1 pl-5 text-muted">
               {toReview.slice(0, 4).map((q) => (
-                <li key={q.ref}>« {q.label} »</li>
+                <li key={q.ref}>
+                  <a
+                    href={`#${q.ref}`}
+                    className="underline underline-offset-4 hover:text-ink"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      goTo(q.ref);
+                    }}
+                  >
+                    « {q.label} »
+                  </a>
+                </li>
               ))}
               {toReview.length > 4 && <li>…</li>}
             </ul>

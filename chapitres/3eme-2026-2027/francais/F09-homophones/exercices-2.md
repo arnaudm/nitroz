@@ -43,6 +43,6 @@ Sans mentir, si votre ramage\
 [texte ex3-d court] rapporte [texte ex3-e court] votre plumage,\
 Vous êtes le phénix des hôtes de [texte ex3-f court] bois.
 
-2\. Explique pourquoi on écrit *ces* et non *ses* dans le dernier vers.
+2\. Dans le dernier vers, explique comment tu as choisi le mot qui manque.
 
 [rédaction ex3-g 2 lignes]

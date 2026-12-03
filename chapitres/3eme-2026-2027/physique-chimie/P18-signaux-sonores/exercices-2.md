@@ -52,7 +52,7 @@ d) Une classe calme, $40$ dB : [choix ex3-d] ○ oui ○ non
 
 > **Document.** Au départ d'un $100$ m, un pistolet donne le signal. Sur la ligne d'arrivée, à $100$ m, le chronométreur déclenche son chronomètre quand il **entend** le coup de feu.
 
-Calcule la durée mise par le son pour parcourir $100$ m, au centième (1). Le chronomètre affiche $12{,}50$ s : calcule la vraie durée de la course (2).
+Calcule la durée mise par le son pour parcourir $100$ m, au centième (1). Le chronomètre affiche $12{,}50$ s : calcule la vraie durée de la course, au centième (2).
 
 [calcul ex4-a 2 lignes]
 

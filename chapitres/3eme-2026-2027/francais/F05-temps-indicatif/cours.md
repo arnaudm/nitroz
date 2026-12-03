@@ -28,7 +28,7 @@ titre: Les temps de l'indicatif et leurs valeurs
 ::: definition Le présent
 - **d'énonciation** : ce qui se passe quand on parle. *En ce moment, je lis.*
 - **de vérité générale** : vrai tout le temps. *L'eau bout à 100 °C.*
-- **de narration** : un fait passé raconté au présent, pour le rendre vivant. *Hier, je marchais ; soudain, un chien surgit.*
+- **de narration** : un fait passé raconté au présent, pour le rendre vivant. *Hier, je marchais ; soudain, un chat saute sur le mur.*
 :::
 
 ::: explication

@@ -30,11 +30,11 @@ a) Nombre de secondes dans une année de $365$ jours : [nombre ex2-a moyen] s
 
 b) Distance parcourue par la lumière en un an, en m, en écriture scientifique avec deux chiffres après la virgule : [expression ex2-b moyen] m
 
-c) La même distance en km : [expression ex2-c moyen] km
+c) La même distance en km, avec deux chiffres après la virgule : [expression ex2-c moyen] km
 
 ## Exercice 3 : L'étoile la plus proche
 
-L'étoile la plus proche du Soleil, Proxima du Centaure, est à $4{,}2$ années-lumière. *Exemple :* Sirius est à $8{,}6$ al : sa lumière met $8{,}6$ ans à nous parvenir.
+Complète, sachant que l'étoile la plus proche du Soleil, Proxima du Centaure, est à $4{,}2$ années-lumière. *Exemple :* Sirius est à $8{,}6$ al : sa lumière met $8{,}6$ ans à nous parvenir.
 
 a) Sa lumière met [nombre ex3-a court] ans à nous parvenir.
 

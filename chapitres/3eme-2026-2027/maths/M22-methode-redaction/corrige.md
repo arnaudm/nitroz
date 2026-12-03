@@ -3,9 +3,9 @@
 ## Exercice 1
 
 ::: correction
-ex1-a = donnée {article, presque}
-ex1-b = propriété {article, presque}
-ex1-c = conclusion {article, presque}
+ex1-d = Donnée
+ex1-e = Propriété
+ex1-f = Conclusion
 :::
 
 - a) **donnée** : elle vient de l'énoncé (c'est le « On sait que »).
@@ -15,10 +15,10 @@ ex1-c = conclusion {article, presque}
 ## Exercice 2
 
 ::: correction
-ex2-a = réciproque de Pythagore | réciproque du théorème de Pythagore {article, presque}
-ex2-b = Thalès | théorème de Thalès {article, presque}
-ex2-c = réciproque de Thalès | réciproque du théorème de Thalès {article, presque}
-ex2-d = Pythagore | théorème de Pythagore {article, presque}
+ex2-e = Réciproque de Pythagore
+ex2-f = Thalès
+ex2-g = Réciproque de Thalès
+ex2-h = Pythagore
 :::
 
 - a) **réciproque de Pythagore** : on veut **prouver** que le triangle est rectangle, et on a ses trois longueurs.
@@ -81,7 +81,7 @@ ex2-a = la propriété
 ex2-b = l'unité
 :::
 
-- a) **la propriété** : Yanis calcule $DF^2$ sans écrire « d'après le théorème de Pythagore ».
+- a) **la propriété** : l'élève calcule $DF^2$ sans écrire « d'après le théorème de Pythagore ».
 - b) **l'unité** : il faut écrire $LM = 13$ **cm** (ou l'unité de l'énoncé).
 
 ## Exercice 3

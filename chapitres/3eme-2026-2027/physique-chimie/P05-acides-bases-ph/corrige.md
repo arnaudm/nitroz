@@ -102,11 +102,13 @@ ex2-d
 
 ::: correction
 ex3-a
-  Attendu : question 1, le pH (1) **comparé à 7** ; question 2, l'**eau de chaux** troublée reliée au dioxyde de carbone ; question 3, la conversion 1 L = 1 000 mL, puis l'addition des 50 mL de produit ; question 4, un pH **entre 1 et 7**, car la dilution rapproche le pH de 7 mais un acide dilué reste acide ; question 5, le produit est **corrosif** : les gants et les lunettes protègent la **peau** et les **yeux**.
+  Attendu : question 1, le pH (1) **comparé à 7** ; question 2, l'**eau de chaux** troublée reliée au dioxyde de carbone ; question 3, la conversion 1 L = 1 000 mL, puis l'addition des 50 mL de produit ; question 4, la dilution **rapproche le pH de 7** (il monte au-dessus de 1), mais un acide dilué **reste acide** ; question 5, le produit est **corrosif** : les gants et les lunettes protègent la **peau** et les **yeux**.
   Accepté : « 1 000 + 50 » en une ligne ; « CO2 » ou « CO₂ » pour le dioxyde de carbone ; « il brûle la peau » pour corrosif.
-  À revoir : une addition sans conversion (1 + 50) ; l'eau ou le produit oubliés ; un pH dilué qui deviendrait 7 ou plus.
+  À revoir : une addition sans conversion (1 + 50) ; l'eau ou le produit oubliés ; une dilution qui rendrait la solution neutre ou basique.
 ex3-b = dioxyde de carbone | CO₂ {article, presque}
 ex3-c = 1 050 {unité mL}
+ex3-d = acide
+ex3-e = compris entre 1 et 7
 :::
 
 1. Le détartrant est **acide** : son pH vaut 1, et $1 < 7$. Il est même très acide.

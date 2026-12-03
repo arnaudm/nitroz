@@ -7,7 +7,7 @@ duree: 20 min
 
 Écris la classe du mot en gras, en toutes lettres : *pronom personnel, déterminant, adverbe…*
 
-*Exemple :* « Il **la** regarde. » → pronom personnel
+*Exemple :* « Le **dîner** est prêt. » → nom
 
 ::::colonnes
 a) Je **le** vois souvent. [texte ex1-a long]

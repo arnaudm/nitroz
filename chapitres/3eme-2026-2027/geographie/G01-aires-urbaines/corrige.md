@@ -29,7 +29,7 @@ ex2-e = mobilités pendulaires {article, presque}
 
 ::: correction
 ex3-d = couronne périurbaine | périurbain | espace périurbain {article, presque}
-ex3-e = ville-centre | ville centre | centre-ville {article, presque}
+ex3-e = ville-centre | ville centre | centre-ville | centre | centre de Lyon | pôle | pôle urbain {article, presque}
 ex3-f = mobilités pendulaires | mobilité pendulaire | navettes domicile-travail {article, presque}
 ex3-c
   Attendu : **deux problèmes différents** posés par ce mode de vie.
@@ -37,7 +37,7 @@ ex3-c
   À revoir : un seul problème, ou deux fois le même (« bouchons » et « embouteillages ») ; un problème sans lien avec le texte.
 :::
 
-1. Elle habite dans la **couronne périurbaine** (lotissement, maison avec jardin, 30 km de Lyon) et travaille dans la **ville-centre** (quartier d'affaires de la Part-Dieu).
+1. Elle habite dans la **couronne périurbaine** (lotissement, maison avec jardin, 30 km de Lyon) et travaille dans la **ville-centre** (quartier d'affaires de la Part-Dieu), au cœur du pôle urbain.
 2. Des **mobilités pendulaires** (ou navettes domicile-travail).
 3. Réponse modèle : *Les embouteillages font perdre du temps, et la voiture pollue l'air.* D'autres problèmes sont justes : la dépendance à la voiture (le coût de l'essence), l'étalement urbain qui détruit des terres agricoles.
 

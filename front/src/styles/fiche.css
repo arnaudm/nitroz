@@ -574,6 +574,54 @@
   cursor: pointer;
 }
 
+/* La feuille corrigée (US-48) : la réponse attendue, la bonne option, le corrigé d'un exercice */
+.fiche .attendu {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 10px;
+  border-radius: var(--r-s);
+  background: var(--paper-ok-soft);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 30px;
+  vertical-align: middle;
+}
+.fiche .bonne {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 8px;
+  border-radius: var(--r-pill);
+  box-shadow: inset 0 0 0 2px var(--paper-ok);
+  color: var(--paper-ok);
+  font-size: var(--t-xs);
+  font-weight: 700;
+  line-height: 24px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+/* un champ sans saisie : la réponse attendue de l'adulte, ou le champ vierge du PDF */
+.fiche span.rep {
+  display: inline-block;
+  vertical-align: bottom;
+  line-height: 34px;
+}
+.fiche .rep.attendue {
+  font-weight: 700;
+}
+.fiche td span.rep {
+  display: block;
+}
+.fiche .redac.vide {
+  display: block;
+}
+.fiche .corrige-exercice > .box-title {
+  margin: 0 0 4px;
+  font-size: var(--t-xs);
+}
+.fiche .corrige-intro {
+  margin: 10px 0 4px;
+}
+
 /* « Explique-moi comme si j'avais 5 ans » (docs/02-maquettes/index.html) */
 /* l'emplacement flotte à droite de l'encadré : le bouton et son infobulle y tiennent */
 .fiche .eli-slot {

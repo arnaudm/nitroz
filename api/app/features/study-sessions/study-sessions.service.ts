@@ -16,12 +16,13 @@ import type { UserRow } from '../../models/User';
 import StudySchedule from '../../models/StudySchedule';
 import { addDays, parisToday, parisTodayYmd, toYmd } from '../../shared/dates';
 import {
-  getAnswerKeyHtml,
   getChapterContent,
+  getCorrectedSheet,
   getLessonHtml,
   getWorksheetForm,
   getZoneForAi,
 } from '../tracks/chapters.service';
+import type { ExpectedAnswer } from '../tracks/corrected-sheet';
 import { exerciseOf } from '../tracks/worksheet';
 import type { Question, WorksheetForm } from '../tracks/worksheet';
 import { streak, weekProgress, WORKSHEET_OF } from '../today/today.rules';
@@ -670,25 +671,30 @@ const answerKeyOpen = async (session: StudySessionRow) => {
 };
 
 export type AnswerKeyResult =
-  | { html: string; toReview: { ref: string; label: string }[] }
+  | {
+      html: string;
+      expected: Record<string, ExpectedAnswer>;
+      toReview: { ref: string; label: string }[];
+    }
   | { error: 'forbidden' | 'missing' };
 
-// Le corrigé de la feuille, avec un rappel des questions à revoir du dernier essai
+// La feuille corrigée : l'explication sous chaque exercice, la réponse attendue de chaque
+// question, et un rappel des questions à revoir du dernier essai
 export const answerKey = async (session: StudySessionRow): Promise<AnswerKeyResult> => {
   if (!(await answerKeyOpen(session))) {
     return { error: 'forbidden' };
   }
-  const html = getAnswerKeyHtml(session.track, session.chapter, session.worksheet, {
+  const sheet = getCorrectedSheet(session.track, session.chapter, session.worksheet as 1 | 2, {
     forStudent: true,
   });
-  if (!html) {
+  if (!sheet) {
     return { error: 'missing' };
   }
   const attempt = (await gradedAttempt(session))!;
   const toReview = (await Answer.where({ attempt_id: attempt.id, correct: false }).list()).map(
     (a) => ({ ref: a.question_ref, label: a.question_label }),
   );
-  return { html, toReview };
+  return { html: sheet.html, expected: sheet.expected, toReview };
 };
 
 export type FinishResult = { session: Instance<StudySessionRow> } | { error: 'not_allowed' };

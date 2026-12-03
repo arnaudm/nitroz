@@ -31,8 +31,18 @@ export interface Summary {
   sessionsToday: number;
 }
 
+// La réponse attendue d'une question : la première forme d'un champ, en HTML (une formule
+// rendue), ou les bonnes options d'un choix
+export interface ExpectedAnswer {
+  html?: string;
+  options?: number[];
+}
+
+// La feuille corrigée (US-48) : la feuille, l'explication sous chaque exercice, les erreurs
+// fréquentes en fin de feuille ; à part, la réponse attendue de chaque question
 export interface AnswerKey {
   html: string;
+  expected: Record<string, ExpectedAnswer>;
   toReview: { ref: string; label: string }[];
 }
 

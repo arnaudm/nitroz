@@ -76,6 +76,8 @@ date;heure;temperature;pluie
 2\. Lignes enregistrées en un jour : [nombre ex4-c court]\
 Taille de ces lignes : [nombre ex4-d moyen] octets, soit [nombre ex4-e moyen] ko
 
-3\. La carte mémoire suffit-elle pour **10 ans** de mesures ? **Justifie** par un calcul.
+3\. La carte mémoire suffit-elle pour **10 ans** de mesures ? [choix ex4-g] ○ oui ○ non
+
+**Justifie** par un calcul.
 
 [rédaction ex4-f 3 lignes]

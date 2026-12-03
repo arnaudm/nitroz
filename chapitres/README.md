@@ -420,7 +420,7 @@ Option B
    - le ton : tutoiement, rien de culpabilisant, pas de pression.
 4. Cocher le chapitre dans la liste de la matière.
 
-La maquette (`docs/02-maquettes/`) est archivée : on ne lance plus `pnpm maquette`.
+La maquette (`docs/02-maquettes/`) est archivée : `pnpm maquette` n'existe plus.
 
 ### Le test des fiches
 

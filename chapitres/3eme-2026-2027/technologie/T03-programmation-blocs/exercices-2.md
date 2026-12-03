@@ -20,7 +20,7 @@ répéter indéfiniment
 
 Ton algorithme :
 
-[rédaction ex1-a 4 lignes]
+[rédaction ex1-a 5 lignes]
 ::::
 
 ## Exercice 2 : Le ventilateur automatique — comme au brevet ⭐

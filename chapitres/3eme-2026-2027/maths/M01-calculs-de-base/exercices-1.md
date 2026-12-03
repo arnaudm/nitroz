@@ -6,7 +6,7 @@ calculatrice: non
 
 ## Exercice 1 : Échauffement : les priorités
 
-Écris seulement le résultat (pour e, les étapes). *Exemple :* $2 + 3 \times 5 = 17$
+Écris seulement le résultat (pour e, les étapes). *Exemple :* $2 + 4 \times 5 = 22$
 
 ::::colonnes
 
@@ -30,7 +30,7 @@ Résultat : [nombre ex1-f court]
 
 ## Exercice 2 : Additionner et soustraire des relatifs
 
-Calcule. Écris seulement le résultat. *Exemple :* $(-2) + 7 = 5$
+Calcule. Écris seulement le résultat. *Exemple :* $(-2) + 9 = 7$
 
 ::::colonnes
 

@@ -18,7 +18,7 @@ duree: 15 min
 
 ## Exercice 2 : Délimiter les propositions
 
-Recopie les deux propositions, avec leur mot de liaison s'il y en a un. La 1re commence la phrase.
+Recopie les deux propositions, avec leur mot de liaison s'il y en a un, sans la ponctuation. La 1re commence la phrase.
 
 *Exemple :* « Il rit, elle chante. » → *Il rit* · *elle chante*
 
@@ -42,6 +42,6 @@ Coche la façon dont les deux propositions sont reliées.
 | e) Je l'ai appelé ; il n'a pas répondu. | [choix ex3-l] ○ | ○ | ○ |
 | f) Nous partirons quand il arrivera. | [choix ex3-m] ○ | ○ | ○ |
 
-Quelle différence de sens vois-tu entre b) et c) ?
+Compare b) et c) : leur sens, puis leur construction.
 
 [rédaction ex3-g 2 lignes]

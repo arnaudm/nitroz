@@ -3,7 +3,7 @@
 ## Exercice 1
 
 ::: correction
-ex1-a = 1991
+ex1-a = 1991 | 1990
 ex1-b = 1994
 ex1-c = 1995
 ex1-d = 2001
@@ -11,7 +11,7 @@ ex1-e = 2003
 ex1-f = 2022
 :::
 
-1. 1991 (de janvier à février ; l'Irak avait envahi le Koweït en août 1990) · 2. 1994 (d'avril à juillet) · 3. 1995 (en juillet) · 4. 2001 · 5. 2003 (à partir du 20 mars) · 6. 2022 (le 24 février)
+1. 1991 (de janvier à février ; l'Irak avait envahi le Koweït en août 1990, donc 1990 est aussi accepté) · 2. 1994 (d'avril à juillet) · 3. 1995 (en juillet) · 4. 2001 · 5. 2003 (à partir du 20 mars) · 6. 2022 (le 24 février)
 
 ## Exercice 2
 

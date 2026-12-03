@@ -7,9 +7,9 @@ duree: 20 min
 
 Coche la bonne réponse. *Exemple :* la monnaie de 21 pays de l'UE est l'**euro**.
 
-a) Le 1er client de l'UE en 2025 : [choix ex1-a] ○ les États-Unis ○ la Chine ○ le Royaume-Uni
+a) Posséder l'arme nucléaire, c'est une puissance : [choix ex1-f] ○ géopolitique ○ économique ○ culturelle
 
-b) Le 1er fournisseur de l'UE en 2025 : [choix ex1-b] ○ les États-Unis ○ la Chine ○ la Suisse
+b) Grâce à ses territoires ultramarins, la France possède : [choix ex1-g] ○ la 2e ZEE du monde ○ la 1re armée du monde ○ la 1re population d'Europe
 
 c) Au Conseil de sécurité de l'ONU, la France est : [choix ex1-c] ○ membre permanent ○ observatrice ○ absente
 
@@ -48,7 +48,7 @@ f) 102 millions de touristes : [texte ex2-f court]
 >
 > Au total, l'UE a vendu **128 milliards d'euros** de plus qu'elle n'a acheté. *(Eurostat, mars 2026)*
 
-1\. Le 1er fournisseur de l'UE : [texte ex3-a moyen]
+1\. Le 3e client de l'UE : [texte ex3-h moyen]
 
 2\. Les deux pays présents dans les deux lignes, séparés par « ; » : [liste ex3-g long]
 

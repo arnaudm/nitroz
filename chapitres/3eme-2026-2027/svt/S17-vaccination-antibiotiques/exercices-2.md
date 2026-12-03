@@ -49,6 +49,6 @@ b) Pour bloquer la rougeole, il faut plus de 95 % de vaccinés. Est-ce atteint ?
 2\. Lettre de l'antibiotique sans effet : [texte ex4-b court] ; du plus efficace : [texte ex4-c court]
 ::::
 
-3\. Explique comment apparaissent des bactéries résistantes, comme ici à l'antibiotique B, et pourquoi il faut utiliser les antibiotiques seulement quand ils sont utiles.
+3\. Explique comment apparaissent des bactéries résistantes, comme ici pour l'antibiotique sans effet, et pourquoi il faut utiliser les antibiotiques seulement quand ils sont utiles.
 
 [rédaction ex4-d 3 lignes]

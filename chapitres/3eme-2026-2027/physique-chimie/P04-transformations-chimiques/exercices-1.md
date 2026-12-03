@@ -1,6 +1,7 @@
 ---
 titre: Les transformations chimiques
 duree: 15 min
+calculatrice: non
 ---
 
 ## Exercice 1 : Chimique ou physique ?
@@ -49,6 +50,6 @@ c) Détonation à l'approche d'une flamme : [texte ex3-c long formule]
 3. Calcule la masse de gaz qui s'est échappée du bécher.
 4. Un camarade dit que la masse ne s'est pas conservée. Explique pourquoi il a tort.
 
-[calcul ex4-a 3 lignes formule]
+[calcul ex4-a 4 lignes formule]
 
-Gaz formé : [texte ex4-b long formule] · masse de gaz : [nombre ex4-c court] g · dans un flacon fermé, la balance indiquerait [nombre ex4-d court] g
+Gaz formé : [texte ex4-b long formule] · masse de gaz : [nombre ex4-c court] g · dans un flacon fermé, la balance indiquerait [nombre ex4-d court] g · transformation chimique : [choix ex4-e] ○ oui ○ non

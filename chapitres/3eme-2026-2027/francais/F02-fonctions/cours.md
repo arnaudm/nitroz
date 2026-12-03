@@ -51,11 +51,11 @@ Ils donnent les **circonstances** de l'action. On peut **les supprimer** et **le
 1. Je trouve le **verbe conjugué**.
 2. Je cherche son **sujet** (*qui est-ce qui ?*).
 3. Je pose les questions *quoi ?* / *à qui ?* après le verbe.
-4. Je teste : est-ce que je peux **supprimer** ou **déplacer** le groupe ? Si oui, c'est un **CC**.
+4. Je teste : est-ce que je peux **supprimer** et **déplacer** le groupe ? Si oui, c'est un **CC**.
 :::
 
 ::: explication
-Mène l'enquête dans l'ordre. D'abord l'action (le verbe), puis qui la fait (le sujet), puis sur quoi ou sur qui elle porte (quoi ? à qui ?). Restent souvent les détails du décor : quand, où, comment. Tu peux les enlever ou les déplacer sans casser la phrase : ce sont les CC.
+Mène l'enquête dans l'ordre. D'abord l'action (le verbe), puis qui la fait (le sujet), puis sur quoi ou sur qui elle porte (quoi ? à qui ?). Restent souvent les détails du décor : quand, où, comment. Tu peux les enlever et les déplacer sans casser la phrase : ce sont les CC.
 
 [plus simple]
 

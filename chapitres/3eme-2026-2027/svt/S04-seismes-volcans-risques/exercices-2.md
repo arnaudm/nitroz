@@ -18,7 +18,7 @@ d) On peut prévoir le jour exact d'un séisme : [choix ex1-d] ○ oui ○ non
 
 ## Exercice 2 : Magnitude et énergie
 
-Un cran de magnitude = environ **30 fois** plus d'énergie. *Exemple :* magnitude 4 contre 3 : **30** fois.
+Un cran de magnitude = environ **30 fois** plus d'énergie. *Exemple :* magnitude 9 contre 5 : 4 crans, $30 \times 30 \times 30 \times 30$, soit **810 000** fois.
 
 | Magnitudes | a) 7 contre 6 | b) 6 contre 4 | c) 8 contre 5 |
 |---|---|---|---|

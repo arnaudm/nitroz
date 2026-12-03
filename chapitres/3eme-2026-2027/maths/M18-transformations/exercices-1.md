@@ -1,11 +1,12 @@
 ---
 titre: Symétries, translation, rotation, homothétie
 duree: 15 min
+calculatrice: non
 ---
 
 ## Exercice 1 : Reconnaître la transformation
 
-Coche la transformation qui envoie $F$ sur chaque figure bleue. *Exemple :* figure « Ex. » : **translation**.
+Coche le nom le plus précis de la transformation qui envoie $F$ sur chaque figure bleue. *Exemple :* figure « Ex. » : **translation**.
 
 [figure reconnaitre 124mm]
 

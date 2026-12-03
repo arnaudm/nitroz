@@ -68,8 +68,8 @@ describe('page design system', () => {
 
     const sheet = section('saisie');
     const rows = (name: RegExp) => sheet.getAllByRole('radio', { name });
-    // la feuille à remplir, puis la feuille corrigée
-    expect(rows(/^a\) La Première Guerre/)).toHaveLength(4);
+    // la feuille à remplir, la feuille corrigée, puis le corrigé de l'élève et de l'adulte
+    expect(rows(/^a\) La Première Guerre/)).toHaveLength(8);
     const [, , vrai, faux] = rows(/^c\) L’armistice/);
     expect(faux).toBeChecked();
     expect(faux).toBeEnabled();

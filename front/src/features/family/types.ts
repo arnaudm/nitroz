@@ -2,6 +2,7 @@
 import type { Access } from '@/features/invitations/types';
 
 export type { Access };
+import type { ExpectedAnswer, Question } from '@/features/study-sessions/types';
 import type { DayState, Kind, Session } from '@/features/today/types';
 
 type ChapterRef = Session['chapter'];
@@ -160,9 +161,17 @@ export interface AdultChapter {
   worksheets: {
     number: number;
     done: boolean;
-    answerKeyHtml: string | null;
+    // la feuille corrigée d'une feuille faite (US-48), sans réponse de l'élève
+    answerKey: AdultAnswerKey | null;
     answerKeyPdf: string | null;
   }[];
+}
+
+export interface AdultAnswerKey {
+  html: string;
+  questions: Question[];
+  calculator: boolean | null;
+  expected: Record<string, ExpectedAnswer>;
 }
 
 // Le détail des essais, pour le suivi complet : reflète StudentDetail dans family.dto.ts

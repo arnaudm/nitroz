@@ -3,7 +3,7 @@
 ## Exercice 1
 
 ::: correction
-ex1-a = tableau | peinture
+ex1-a = tableau | peinture {article, presque}
 ex1-b = Eugène Delacroix | Delacroix
 ex1-c = 1830
 :::
@@ -70,10 +70,11 @@ a) C : plongée, vu d'en haut, paraît petit · b) D : contre-plongée, vu d'en 
 ## Exercice 2
 
 ::: correction
+ex2-f = plan rapproché
 ex2-a
-  Attendu : le cadrage, **plan rapproché**, justifié : on voit la mère et les enfants jusqu'à la taille, presque sans décor.
-  Accepté : « plan serré » ; une justification par le visage de la mère au centre de l'image.
-  À revoir : un angle de vue (plongée, contre-plongée) à la place du cadrage ; « plan d'ensemble » ; un cadrage sans justification.
+  Attendu : ce que montre l'image : la mère et les enfants vus **jusqu'à la taille**, ou le buste, **presque sans décor**.
+  Accepté : une justification par les personnes qui remplissent l'image, ou le visage de la mère au centre.
+  À revoir : un angle de vue (plongée, contre-plongée) à la place de ce qu'on voit ; un détail qui n'est pas sur la photo ; « on voit tout le décor ».
 ex2-b
   Attendu : un regard **hors du cadre**, au loin, sans voir le photographe, et un sentiment (**inquiétude**, angoisse, épuisement, tristesse).
   Accepté : un sentiment justifié par un détail (le front plissé, la main au menton).

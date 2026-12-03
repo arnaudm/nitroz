@@ -104,7 +104,7 @@ ex1-d = -5
 ::: correction
 ex2-a = -9 ; 9 {sans ordre}
 ex2-b = -4 ; 4 {sans ordre}
-ex2-c = aucune | aucune solution
+ex2-c = aucune | aucune solution | pas de solution | il n'y a pas de solution | impossible
 ex2-d = -7 ; 7 {sans ordre}
 :::
 

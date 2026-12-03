@@ -9,7 +9,7 @@ import { readTrackContent, toReviewFile } from '../../../content/track';
 import type { TrackContent } from '../../../content/track';
 import { asMath, parseExpression, sameForm } from '../../../app/features/study-sessions/math';
 import {
-  getAnswerKeyHtml,
+  getCorrectedSheet,
   getLessonHtml,
   getWorksheetForm,
 } from '../../../app/features/tracks/chapters.service';
@@ -36,7 +36,7 @@ const worksheetProblems = (track: Track, code: string, worksheet: 1 | 2): string
     return [];
   }
   const problems: string[] = [];
-  if (!getAnswerKeyHtml(track.code, code, worksheet, { forStudent: true })) {
+  if (!getCorrectedSheet(track.code, code, worksheet, { forStudent: true })) {
     problems.push(
       `feuille ${worksheet} : pas de partie « # Feuille ${worksheet} » dans corrige.md`,
     );

@@ -34,7 +34,9 @@ d) Arrière-plan : [texte ex1-d court]
 
 <p class="legende" style="text-align:left">Dorothea Lange, <em>Migrant Mother</em> (Mère migrante), photographie, Californie, 1936.<br><br>Pendant la Grande Dépression, une crise qui ruine des millions d'Américains, la photographe rencontre cette mère dans un camp de cueilleurs.</p>
 
-1\. Quel est le cadrage de cette photographie ? Justifie.
+1\. Le cadrage de cette photographie : [choix ex2-f] ○ plan d'ensemble ○ plan moyen ○ plan rapproché ○ gros plan
+
+Justifie ce cadrage avec ce que l'on voit sur la photo.
 
 [rédaction ex2-a 1 ligne]
 

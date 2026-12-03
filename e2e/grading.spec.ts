@@ -94,7 +94,7 @@ test.describe('correction', () => {
     await expect(page.getByText('100 %')).toBeVisible();
     await page.getByRole('button', { name: 'Voir le corrigé' }).click();
     await expect(session.currentStep).toContainText('Corrigé');
-    await expect(page.getByText('Corrigé de la feuille 1', { exact: true })).toBeVisible();
+    await expect(page.getByText('Feuille d’exercices 1, corrigée')).toBeVisible();
 
     await page.getByRole('button', { name: 'Terminer la séance' }).click();
 
@@ -145,10 +145,17 @@ test.describe('correction', () => {
 
   test('le corrigé et le bilan ne portent aucune violation d’accessibilité', async ({ page }) => {
     const session = await toWorksheet(page);
-    await fill(session);
+    await fill(session, [0]);
     await session.submit.click();
     await page.getByRole('button', { name: 'Voir le corrigé' }).click();
-    await expect(page.getByText('Corrigé de la feuille 1', { exact: true })).toBeVisible();
+    // la feuille corrigée : sa réponse, puis la réponse attendue ; l'explication sous l'exercice
+    await expect(page.getByText('Feuille d’exercices 1, corrigée')).toBeVisible();
+    const sheet = session.lesson;
+    await expect(sheet.getByRole('textbox').first()).toHaveValue('999');
+    await expect(sheet.getByText('Réponse : 17')).toBeVisible();
+    await expect(sheet.getByText('Corrigé de l’exercice 1')).toBeVisible();
+    await page.getByRole('link', { name: /« a\)/ }).click();
+    await expect(sheet.getByRole('textbox').first()).toBeFocused();
     const audit = async () =>
       expect(
         (

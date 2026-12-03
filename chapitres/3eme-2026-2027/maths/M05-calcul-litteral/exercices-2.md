@@ -30,7 +30,7 @@ Résultat de d) : [expression ex1-f moyen]
 
 ## Exercice 2 : Factoriser
 
-Factorise au maximum. Écris seulement le résultat. *Exemple :* $10x + 15 = 5(2x + 3)$
+Factorise au maximum. Écris seulement le résultat. *Exemple :* $14x + 21 = 7(2x + 3)$
 
 ::::colonnes
 a) $12x + 8 =$ [expression ex2-a moyen]

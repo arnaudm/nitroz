@@ -12,9 +12,13 @@ duree: 20 min
 
 [colonne]
 
-1\. Nature du document ? Que montre-t-il ? *Exemple pour une affiche :* « Une affiche de propagande ; un soldat appelle à s'engager. »
+1\. Présente le document. *Exemple pour une affiche :* nature : affiche ; ce qu'elle montre : un soldat qui appelle à s'engager.
 
-[rédaction ex1-a 2 lignes]
+Nature : [texte ex1-f moyen]
+
+Que montre le document ?
+
+[rédaction ex1-g 2 lignes]
 
 2\. Le pays qui a lancé cette bombe : [texte ex1-d moyen]\
 La ville où tombe la seconde bombe, trois jours plus tard : [texte ex1-e moyen]

@@ -1,6 +1,7 @@
 ---
 titre: Formes, sources et conversions d'énergie
 duree: 15 min
+calculatrice: oui
 ---
 
 ## Exercice 1 : Reconnaître une forme d'énergie
@@ -37,7 +38,7 @@ Voici la chaîne énergétique d'une voiture à essence. Écris le mot de chaque
 
 ## Exercice 3 : Calculer une énergie cinétique
 
-*Exemple :* un chariot de $20$ kg roule à $2$ m/s : $E_c = 0{,}5 \times 20 \times 2^2 = 0{,}5 \times 20 \times 4 = 40$ J.
+Écris la formule, puis calcule $E_c$ en J. *Exemple :* un chariot de $20$ kg roule à $2$ m/s : $E_c = 0{,}5 \times 20 \times 2^2 = 0{,}5 \times 20 \times 4 = 40$ J.
 
 Formule : $E_c =$ [expression ex3-a moyen]. Calcule $E_c$ : a) ballon de $0{,}4$ kg à $10$ m/s ; b) coureuse de $60$ kg à $8$ m/s.
 
@@ -49,7 +50,7 @@ a) $E_c =$ [nombre ex3-c court] J · b) $E_c =$ [nombre ex3-d moyen] J
 
 > **Document.** Un panneau solaire photovoltaïque convertit environ **20 %** de l'énergie lumineuse qu'il reçoit en énergie électrique. Le reste chauffe le panneau.
 
-En une seconde, un panneau reçoit $5\,000$ J de lumière. Calcule, en J, l'énergie électrique produite (1) et l'énergie perdue (2). Calculatrice autorisée.
+En une seconde, un panneau reçoit $5\,000$ J de lumière. Calcule, en J, l'énergie électrique produite (1) et l'énergie perdue (2).
 
 [calcul ex4-a 2 lignes]
 

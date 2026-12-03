@@ -5,7 +5,7 @@ titre: Poids et masse
 ## 1. Deux grandeurs différentes
 
 ::: definition
-| | La masse | Le poids |
+| Critère | La masse | Le poids |
 |---|---|---|
 | **Ce que c'est** | la quantité de matière | la force d'attraction de la Terre (ou d'un astre) |
 | **Symbole et unité** | $m$, en kilogramme (**kg**) | $P$, en newton (**N**) |

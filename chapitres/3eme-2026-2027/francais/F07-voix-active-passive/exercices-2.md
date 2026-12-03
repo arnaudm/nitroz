@@ -38,6 +38,6 @@ Sujet : [texte ex3-c long] Verbe : [texte ex3-d long] Complément d'agent : [tex
 
 3\. Dernière phrase : quel groupe le passif met-il en valeur ? [choix ex3-f] ○ tout le quartier ○ le boulanger ○ son calme
 
-4\. Pourquoi l'auteur des deux premières phrases n'a-t-il pas écrit de complément d'agent ? Donne une raison.
+4\. Dans les deux premières phrases, on ne sait pas qui a fait l'action. Pourquoi l'auteur ne le dit-il pas ? Donne une raison.
 
 [rédaction ex3-g 2 lignes]

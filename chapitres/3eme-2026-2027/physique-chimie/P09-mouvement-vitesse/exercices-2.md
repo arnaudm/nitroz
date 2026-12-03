@@ -1,6 +1,7 @@
 ---
 titre: Mouvement et vitesse
 duree: 20 min
+calculatrice: oui
 ---
 
 ## Exercice 1 : Sur l'escalator
@@ -42,5 +43,7 @@ d) Écris cette durée en heures et minutes : [nombre ex2-d court] h [nombre ex2
 3. Que se passe-t-il après 8 s ? Justifie à l'aide du tableau.
 
 [calcul ex3-a 4 lignes]
+
+Mouvement entre 0 et 8 s : [choix ex3-d] ○ rectiligne uniforme ○ rectiligne accéléré ○ rectiligne ralenti
 
 Vitesse entre 0 et 8 s : $v =$ [nombre ex3-b court] m/s $=$ [nombre ex3-c moyen] km/h

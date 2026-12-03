@@ -31,7 +31,7 @@ e) Cercle de rayon 5 cm : longueur $\approx$ [nombre ex2-f court] cm
 
 ## Exercice 3 : Convertir des aires
 
-Complète. *Exemple :* $2\ \text{m}^2 = 20\,000\ \text{cm}^2$.
+Complète. *Exemple :* $5\ \text{m}^2 = 50\,000\ \text{cm}^2$.
 
 ::::colonnes
 a) $3\ \text{m}^2 =$ [nombre ex3-a moyen] cm²

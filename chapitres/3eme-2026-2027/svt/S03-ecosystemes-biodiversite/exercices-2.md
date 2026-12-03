@@ -27,9 +27,13 @@ Trois lots de 100 abeilles ont reçu du sirop : sans pesticide (lot témoin), av
 [figure abeilles 80mm]
 ::::
 
-1\. a) Définis le mot « population ». b) À quoi sert le lot témoin ?
+1\. a) Définis le mot « population ».
 
-[rédaction ex2-a 2 lignes]
+[rédaction ex2-a 1 ligne]
+
+b) À quoi sert le lot témoin ?
+
+[rédaction ex2-d 2 lignes]
 
 2\. Compare les résultats des trois lots. Que peux-tu en déduire ?
 

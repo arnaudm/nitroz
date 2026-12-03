@@ -1,6 +1,7 @@
 ---
 titre: Atomes, molécules et ions
 duree: 20 min
+calculatrice: non
 ---
 
 Données : numéros atomiques : O ($Z = 8$), Na ($Z = 11$), Mg ($Z = 12$), Cl ($Z = 17$), Fe ($Z = 26$), Cu ($Z = 29$).

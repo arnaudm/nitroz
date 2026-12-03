@@ -6,7 +6,7 @@ titre: Les états de la matière et les changements d'état
 
 [figure modele-etats 100mm]
 
-| | Solide | Liquide | Gaz |
+| Critère | Solide | Liquide | Gaz |
 |---|---|---|---|
 | **Forme** | Forme propre | Prend la forme du récipient | Occupe tout l'espace disponible |
 | **Volume** | Volume propre | Volume propre | Pas de volume propre (compressible) |

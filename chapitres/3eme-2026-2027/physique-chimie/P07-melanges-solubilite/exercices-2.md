@@ -1,6 +1,7 @@
 ---
 titre: Mélanges et solubilité
 duree: 20 min
+calculatrice: oui
 ---
 
 ## Exercice 1 : Deux liquides dans un tube
@@ -66,5 +67,7 @@ e) Une élève dit que le sel « disparaît » dans l'eau. Explique pourquoi ce 
 3. Yanis chauffe l'eau à 60 °C. Montre que tout le sucre peut alors se dissoudre.
 
 [calcul ex4-a 3 lignes]
+
+À 20 °C, tout le sucre se dissout-il ? [choix ex4-e] ○ oui ○ non
 
 À 20 °C : [nombre ex4-b moyen] g au plus · reste au fond : [nombre ex4-c moyen] g · à 60 °C : [nombre ex4-d moyen] g au plus

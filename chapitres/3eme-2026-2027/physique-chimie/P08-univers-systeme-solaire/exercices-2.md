@@ -29,7 +29,7 @@ Range de la plus petite à la plus grande distance, une lettre par case. *Exempl
 
 ## Exercice 3 : Le trajet de la lumière
 
-*Exemple :* Vénus est à $1{,}08 \times 10^8$ km du Soleil : $t = \frac{1{,}08 \times 10^8}{3 \times 10^5} = 0{,}36 \times 10^3 = 360$ s.
+Calcule la durée du trajet de la lumière, puis la distance qu'elle parcourt. Écris seulement le résultat. *Exemple :* Vénus est à $1{,}08 \times 10^8$ km du Soleil : $t = \frac{1{,}08 \times 10^8}{3 \times 10^5} = 0{,}36 \times 10^3 = 360$ s.
 
 a) Terre – Lune, $3{,}84 \times 10^5$ km : $t =$ [nombre ex3-a moyen] s
 

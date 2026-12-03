@@ -32,7 +32,7 @@ b) Réécris l'étape 3 pour qu'elle soit **précise**.
 
 1\. **Propose** un protocole pour vérifier la précision du capteur : des étapes numérotées, une par ligne.
 
-[rédaction ex3-a 4 lignes]
+[rédaction ex3-a 5 lignes]
 
 | Document 2 — référence (°C) | 5,0 | 20,0 | 35,0 |
 |---|---|---|---|

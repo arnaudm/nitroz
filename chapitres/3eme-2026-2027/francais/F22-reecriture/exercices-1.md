@@ -6,7 +6,7 @@ duree: 15 min
 ## Exercice 1 : De « je » à « nous »
 
 Remplace « je » par « nous ». Écris seulement les mots qui changent.
-*Exemple :* Je finis mon repas. → Nous **finissons notre** repas.
+*Exemple :* Je me lave les mains. → Nous **nous lavons** les mains.
 
 a) Je range mes affaires.\
 → Nous [texte ex1-h long] affaires.

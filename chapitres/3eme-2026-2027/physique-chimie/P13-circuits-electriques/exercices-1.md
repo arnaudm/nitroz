@@ -1,6 +1,7 @@
 ---
 titre: Circuits électriques : série et dérivation
 duree: 15 min
+calculatrice: non
 ---
 
 ## Exercice 1 : Série ou dérivation ?

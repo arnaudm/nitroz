@@ -91,7 +91,7 @@ ex5-d = 144 {unité °}
 ::: correction
 ex1-a = 7
 ex1-b = 25
-ex1-c = 40
+ex1-c = 40 {unité %}
 :::
 
 - a) **7 élèves** : la barre « 2 » monte jusqu'à 7.

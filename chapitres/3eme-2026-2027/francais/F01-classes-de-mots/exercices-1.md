@@ -21,7 +21,7 @@ Recopie chaque mot sous sa classe, un mot par case : *maison, joyeux, nous, cour
 
 Écris la classe en toutes lettres, sans abréviation : *nom, déterminant, adjectif, verbe, adverbe, préposition…*
 
-*Exemple :* « Le chat **dort**. » → *dort* : verbe
+*Exemple :* « **Il** dort. » → *Il* : pronom
 
 *« Hier, mon petit frère a mangé rapidement une énorme glace à la vanille. »*
 

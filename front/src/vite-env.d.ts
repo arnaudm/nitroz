@@ -11,3 +11,8 @@ declare namespace React {
     }
   }
 }
+
+interface ImportMetaEnv {
+  // le build de pnpm pdf : la page /impression (US-49), jamais déployée
+  readonly VITE_PRINT?: string;
+}

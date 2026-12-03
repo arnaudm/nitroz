@@ -32,7 +32,7 @@ ex3-b = « riaient très fort »
 :::
 
 - a) **« fixait ses chaussures »** : il baisse les yeux au lieu de regarder les autres, c'est un signe de timidité.
-- b) **« riaient très fort »** : le bruit et les rires montrent une cour animée. *Descendit le dernier* et *joues brûlantes* parlent de Malik, pas de la cour.
+- b) **« riaient très fort »** : le bruit et les rires montrent une cour animée. *Descendit le dernier* et *ses joues devenir brûlantes* parlent de Malik, pas de la cour.
 
 ## Exercice 4
 
@@ -88,7 +88,7 @@ Ordre : **b, a, c**. On affirme, on cite, puis on explique.
 ## Exercice 3
 
 ::: correction
-ex3-a = le quai désert | sur le quai désert
+ex3-a = le quai désert | sur le quai désert | le banc glacé | sur le banc glacé
 ex3-b = plus de batterie
 ex3-c = « le panneau rouillé »
 ex3-d
@@ -96,7 +96,7 @@ ex3-d
   À revoir : un sentiment sans citation ; une citation sans explication ; un sentiment joyeux.
 :::
 
-1. *le quai désert* : Théo est sur le quai d'une gare (on accepte aussi *sur le quai désert*).
+1. *le quai désert* : Théo est sur le quai d'une gare (on accepte aussi *sur le quai désert*, et *le banc glacé*, où il s'assoit à la fin).
 2. *plus de batterie* : son téléphone ne marche plus.
 3. **« le panneau rouillé »** : la rouille montre que personne ne l'entretient. La nuit, la valise et le départ du train ne disent rien de l'état de la gare.
 4. Réponse modèle : *À la fin du texte, Théo est triste et inquiet. Le narrateur écrit qu'il « serra les dents pour ne pas pleurer ». Cette expression montre qu'il a envie de pleurer mais qu'il essaie d'être courageux.*

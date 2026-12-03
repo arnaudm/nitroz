@@ -99,7 +99,7 @@ ex3-a = 4
 ex3-b = booléen {presque}
 ex3-c = Enfant {presque}
 ex3-d = 2
-ex3-e = =MOYENNE(D2:D5) | =SOMME(D2:D5)/4
+ex3-e = =MOYENNE(D2:D5) | =SOMME(D2:D5)/4 | =(D2+D3+D4+D5)/4
 ex3-f = 1 162,5
 :::
 
@@ -107,7 +107,7 @@ ex3-f = 1 162,5
 - b) **booléen** : il ne prend que deux valeurs, VRAI ou FAUX.
 - c) **Enfant** : c'est le plus léger (7 kg).
 - d) **2** : les vélos Ville et Cargo.
-- e) `=MOYENNE(D2:D5)` (ou `=SOMME(D2:D5)/4`) ; le tableur affiche **1 162,5** : $(1\,200 + 900 + 2\,400 + 150) \div 4 = 4\,650 \div 4 = 1\,162{,}5$.
+- e) `=MOYENNE(D2:D5)` (ou `=SOMME(D2:D5)/4`, ou `=(D2+D3+D4+D5)/4`) ; le tableur affiche **1 162,5** : $(1\,200 + 900 + 2\,400 + 150) \div 4 = 4\,650 \div 4 = 1\,162{,}5$.
 
 ## Exercice 4
 
@@ -117,15 +117,16 @@ ex4-b = booléen {presque}
 ex4-c = 144
 ex4-d = 4 320 {unité octets}
 ex4-e = 4,32 {unité ko}
+ex4-g = oui
 ex4-f
-  Attendu : la taille pour **10 ans** (environ 16 Mo), calculée à partir d'un jour ou d'un an ; la **comparaison** avec 1 Go = 1 000 Mo ; la **conclusion** : **oui**, la carte suffit.
+  Attendu : la taille pour **10 ans** (environ 16 Mo), calculée à partir d'un jour ou d'un an ; la **comparaison** avec 1 Go = 1 000 Mo.
   Accepté : un calcul en ko ou en octets (environ 15 768 ko, ou 15 768 000 octets) ; 3 650 jours pour 10 ans ; un arrondi (16 Mo).
   À revoir : des ko comparés à des Go sans conversion ; une conclusion sans calcul ; un calcul pour un an seulement.
 :::
 
 1. **nombre** pour la température (9,5 ; 9,7 : on peut calculer une moyenne) ; **booléen** pour la pluie (VRAI ou FAUX).
 2. **144** lignes : une heure compte 6 fois 10 minutes, et une journée 24 heures, $6 \times 24 = 144$. Taille : $144 \times 30 = $ **4 320** octets, soit **4,32** ko.
-3. Réponse modèle : *En un an, la station enregistre $4{,}32 \times 365 = 1\,576{,}8$ ko, soit environ 1,6 Mo. En 10 ans, environ $1{,}6 \times 10 = 16$ Mo. La carte fait 1 Go, soit 1 000 Mo : elle suffit largement.*
+3. **Oui**. Réponse modèle : *En un an, la station enregistre $4{,}32 \times 365 = 1\,576{,}8$ ko, soit environ 1,6 Mo. En 10 ans, environ $1{,}6 \times 10 = 16$ Mo. La carte fait 1 Go, soit 1 000 Mo : elle suffit largement.*
 
 ::: erreurs-frequentes
 - Oublier la nuit : la station mesure 24 heures sur 24, donc 144 lignes par jour, pas 72.

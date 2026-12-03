@@ -6,16 +6,16 @@ calculatrice: oui
 
 ## Exercice 1 : Calculer un côté de l'angle droit
 
-Le triangle $RST$ est rectangle en $S$, avec $RT = 13$ cm et $RS = 5$ cm. Calcule $ST$. *Exemple :* $ABC$ rectangle en $A$, $BC = 17$ cm, $AB = 8$ cm : $AC^2 = 17^2 - 8^2 = 225$, donc $AC = 15$ cm.
+Le triangle $RST$ est rectangle en $S$, avec $RT = 25$ cm et $RS = 7$ cm. Calcule $ST$. *Exemple :* $ABC$ rectangle en $A$, $BC = 17$ cm, $AB = 8$ cm : $AC^2 = 17^2 - 8^2 = 225$, donc $AC = 15$ cm.
 
 ::::colonnes
 Tes étapes :
 
-[calcul ex1-a 4 lignes formule]
+[calcul ex1-c 4 lignes formule]
 
 [colonne]
 
-$ST =$ [nombre ex1-b court] cm
+$ST =$ [nombre ex1-d court] cm
 ::::
 
 ## Exercice 2 : Rectangle ou pas ?

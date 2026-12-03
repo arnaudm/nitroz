@@ -65,6 +65,12 @@ Et le fond de l'océan est fabriqué à la dorsale, puis il s'en éloigne des de
 Les séismes et les volcans montrent les bords des plaques ; les GPS les voient bouger.
 :::
 
+::: piege
+- Lithosphère et croûte, ce n'est pas pareil : la lithosphère comprend aussi le haut du manteau.
+- Le manteau est **solide** : les plaques ne flottent pas sur de la lave.
+- Dorsale : les plaques **s'écartent** ; subduction et collision : elles se **rapprochent**.
+:::
+
 ::: retenir
 - Croûte, manteau (solide), noyau ; la **lithosphère rigide** est découpée en **plaques**
 - Les plaques bougent de quelques **cm par an**, grâce à la chaleur interne

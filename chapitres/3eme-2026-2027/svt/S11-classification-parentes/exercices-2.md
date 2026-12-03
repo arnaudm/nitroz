@@ -37,20 +37,20 @@ e) Écris le numéro de l'ancêtre chez qui l'attribut « quatre membres » est 
 
 ## Exercice 3 : Le dauphin, comme au brevet ⭐
 
-**Problème :** *le dauphin vit dans l'eau et a la forme d'un poisson. Est-il plus proche parent du requin ou de la vache ?* **Document :** les attributs de trois animaux (le dauphin naît avec quelques poils sur le museau).
+**Problème :** *le dauphin vit dans l'eau et a la forme d'un poisson. Est-il plus proche parent du requin ou de la vache ?* **Document :** les attributs de trois animaux (le dauphin naît avec quelques poils sur le museau ; ses nageoires avant sont des membres transformés, et il garde de petits os des membres arrière).
 
-| Animal | Vertèbres | Nageoires | Poumons | Poils | Mamelles | Branchies |
+| Animal | Vertèbres | Quatre membres (ou leurs restes) | Poumons | Poils | Mamelles | Branchies |
 |---|---|---|---|---|---|---|
 | Dauphin | oui | oui | oui | oui | oui | non |
-| Requin | oui | oui | non | non | non | oui |
-| Vache | oui | non | oui | oui | oui | non |
+| Requin | oui | non | non | non | non | oui |
+| Vache | oui | oui | oui | oui | oui | non |
 
 1\. Définis l'expression « ancêtre commun ».
 
 [rédaction ex3-a 2 lignes]
 
-2\. Compte les attributs partagés : dauphin et requin [nombre ex3-b court] ; dauphin et vache [nombre ex3-c court]
+2\. Compte les attributs partagés : dauphin et requin [nombre ex3-f court] ; dauphin et vache [nombre ex3-g court]
 
 3\. Réponds au problème : explique, à l'aide du tableau, de quel animal le dauphin est le plus proche parent, et dans quel groupe on le classe.
 
-[rédaction ex3-d 3 lignes]
+[rédaction ex3-h 3 lignes]

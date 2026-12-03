@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 129">
 <line x1="20" y1="78" x2="662" y2="78"/>
 <polyline points="656,73 664,78 656,83"/>
-<line class="acc" x1="30" y1="78" x2="363" y2="78" style="stroke-width:7"/>
-<text class="acc-t" x="197" y="71" text-anchor="middle">Trente Glorieuses</text>
+<line class="acc" x1="30" y1="78" x2="384" y2="78" style="stroke-width:7"/>
+<text class="acc-t" x="207" y="71" text-anchor="middle">Trente Glorieuses</text>
 <line class="fin" x1="30" y1="74" x2="30" y2="82"/>
 <text x="30" y="95" text-anchor="middle" style="font-size:11px">1955</text>
 <line class="fin" x1="119" y1="74" x2="119" y2="82"/>

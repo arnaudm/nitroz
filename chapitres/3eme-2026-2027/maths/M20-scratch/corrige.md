@@ -99,7 +99,7 @@ ex3-c = dire y | dire (y)
 :::
 
 - a) **5** : x vaut $2 + 3 = 5$, y vaut $5 \times 4 = 20$, mais la ligne 5 fait dire x.
-- b) Ligne **5**.
+- b) Ligne **5** : les calculs des lignes 3 et 4 sont justes, c'est la ligne qui annonce le résultat qui dérape.
 - c) **dire y** : le résultat attendu, 20, est rangé dans y.
 
 ## Exercice 4
@@ -120,6 +120,6 @@ ex4-e = 300
 
 ::: erreurs-frequentes
 - Ex. 1b : oublier que k augmente à chaque tour, et répondre 3.
-- Ex. 3 : corriger la ligne 4 alors que le calcul est juste ; il faut tester avec un nombre pour trouver la ligne qui dérape.
+- Ex. 3 : changer un calcul alors que les deux sont justes ; il faut tester avec un nombre pour trouver la ligne qui dérape : la ligne 5 fait dire x au lieu de y.
 - Ex. 4.4 : changer aussi l'angle. Pour l'hexagone, 60° était déjà le bon angle.
 :::

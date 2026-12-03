@@ -68,3 +68,5 @@ d) Durée du trajet de la lumière du Soleil jusqu'à Mars, à $2{,}28 \times 10
 [calcul ex4-a 4 lignes formule]
 
 Distance : [nombre ex4-b court] al $=$ [expression ex4-c moyen] km · durée du voyage : [expression ex4-d moyen] ans
+
+Un humain pourrait-il faire ce voyage ? [choix ex4-e] ○ oui ○ non

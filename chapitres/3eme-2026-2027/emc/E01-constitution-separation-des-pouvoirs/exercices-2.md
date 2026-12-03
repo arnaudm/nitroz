@@ -22,7 +22,9 @@ Coche la bonne réponse. *Exemple :* Le Premier ministre est nommé par → **le
 >
 > *(Situation écrite pour l'exercice.)*
 
-1\. Quelle institution va finalement examiner la question de l'avocate ? Relève le passage du document 1 qui le montre.
+1\. Quelle institution va finalement examiner la question de l'avocate ? [texte ex2-d long]
+
+Relève le passage du document 1 qui le montre.
 
 [rédaction ex2-a 1 ligne]
 

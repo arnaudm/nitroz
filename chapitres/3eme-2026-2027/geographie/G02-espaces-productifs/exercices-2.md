@@ -11,7 +11,9 @@ duree: 20 min
 
 1\. De quoi vivait la ville autrefois ? Recopie, dans l'ordre : [texte ex1-a long] et [texte ex1-b long]
 
-2\. Quel phénomène s'est produit dans les années 1980 ? Donne le mot du cours et ses conséquences.
+2\. Quel phénomène s'est produit dans les années 1980 ? Le mot du cours : [texte ex1-f long]
+
+Quelles en sont les conséquences ?
 
 [rédaction ex1-c 1 ligne]
 
@@ -19,7 +21,9 @@ duree: 20 min
 
 [rédaction ex1-d 2 lignes]
 
-4\. Comment s'appelle cette transformation ? Pourquoi la position de la ville est-elle un atout ?
+4\. Comment s'appelle cette transformation ? Le mot du cours : [texte ex1-g long]
+
+Pourquoi la position de la ville est-elle un atout ?
 
 [rédaction ex1-e 2 lignes]
 

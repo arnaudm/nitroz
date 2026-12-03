@@ -944,8 +944,13 @@ describe('api/study-sessions, le corrigé et le bilan', function () {
       session: { userId: student.id },
     });
     assert.strictEqual(res.statusCode, 200);
-    assert.match(res.data.html, /<h2>Exercice 1/);
-    assert.doesNotMatch(res.data.html, /Feuille 2|<h1/);
+    // la feuille elle-même, l'explication sous chaque exercice, jamais « Pour le parent »
+    assert.match(res.data.html, /<h2>Exercice 1[\s\S]*data-q="M01-f1-ex1-a"/);
+    assert.match(res.data.html, /Corrigé de l’exercice 1/);
+    assert.doesNotMatch(res.data.html, /Feuille 2|<h1|Pour le parent|Attendu/);
+    // la première forme de chaque champ, jamais les autres ni les options
+    assert.strictEqual(res.data.expected['M01-f1-ex1-a'].html, '17');
+    assert.doesNotMatch(JSON.stringify(res.data.expected), /unité|Attendu|cible|±/);
     assert.deepStrictEqual(res.data.toReview, [{ ref: 'M01-f1-ex1-a', label: 'a) 5+3×4=' }]);
   });
 

@@ -5,9 +5,9 @@ duree: 20 min
 
 ## Exercice 1 : Trouver le vrai sujet
 
-Écris le mot avec lequel le verbe s'accorde, puis le verbe au **présent**, bien accordé.
+Écris le mot dont le verbe prend la personne et le nombre, puis le verbe au **présent**, bien accordé.
 
-| Phrase | Le verbe s'accorde avec… | Verbe au présent |
+| Phrase | Le verbe prend la personne et le nombre de… | Verbe au présent |
 |---|---|---|
 | *Exemple : Le chant des oiseaux (réveiller) Sami.* | *chant* | *réveille* |
 | 1. Les chiens de mon voisin *(aboyer)* la nuit. | [texte ex1-a] | [texte ex1-b] |
@@ -37,6 +37,6 @@ duree: 20 min
 
 Les voyageuses [texte ex3-a long]. [texte ex3-b long] dans l'auberge et [texte ex3-c long] près du feu. [texte ex3-d long] la soupe que l'aubergiste [texte ex3-e long] avait [texte ex3-f long].
 
-2\. Pourquoi *servie* ne change-t-il pas ?
+2\. Dans ta réécriture, explique l'accord du participe passé qui suit *avait*.
 
 [rédaction ex3-g 2 lignes]

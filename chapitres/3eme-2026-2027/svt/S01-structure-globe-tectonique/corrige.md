@@ -49,7 +49,7 @@ Réponse modèle : *a) Le manteau terrestre est solide : il se déforme très le
 ## Exercice 4
 
 ::: correction
-ex4-a = plaques {article, presque}
+ex4-a = plaques | plaque {article, presque}
 ex4-b
   Attendu : ces lignes sont les **frontières des plaques**, et les plaques y **bougent les unes par rapport aux autres** (elles s'écartent, se rapprochent ou glissent).
   Accepté : « limites de plaques » ; « les roches se cassent là où deux plaques se frottent ».

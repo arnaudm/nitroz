@@ -57,7 +57,7 @@ Dans le neurone, de l'électricité. Entre deux neurones, une substance chimique
 
 ## 3. Prendre soin de son système nerveux
 
-| | Ce que disent les études | Source |
+| Facteur | Ce que disent les études | Source |
 |---|---|---|
 | **Sommeil** | À l'adolescence : au moins 8 h par nuit, idéalement jusqu'à 10 h. Il aide la **concentration** et la **mémorisation**. | Santé.fr, Inserm |
 | **Écrans** | Le soir, leur lumière bleue **retarde l'endormissement**. | Inserm |

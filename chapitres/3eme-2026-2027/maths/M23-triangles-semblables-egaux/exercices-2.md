@@ -18,7 +18,7 @@ d) Deux triangles qui ont leurs trois angles égaux sont égaux. [choix ex1-d] �
 
 ## Exercice 2 : Calculer avec le rapport
 
-Écris seulement le résultat. *Exemple :* $DEF$ agrandit $ABC$ avec $k = 3$ et $AB = 2$ cm, donc $DE = 6$ cm.
+Écris seulement le résultat. *Exemple :* $DEF$ agrandit $ABC$ avec $k = 3$ et $AB = 5$ cm, donc $DE = 15$ cm.
 
 a) Réduction de rapport $k = 0{,}4$ : le côté $UV = 15$ cm devient $RS =$ [nombre ex2-a court] cm
 

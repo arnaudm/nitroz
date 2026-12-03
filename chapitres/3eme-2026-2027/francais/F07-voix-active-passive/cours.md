@@ -22,14 +22,14 @@ Actif : le sujet fait. Passif : le sujet subit, et on peut demander « par qui ?
 
 ::: piege Être + participe ne veut pas toujours dire passif
 - *Elle **est partie**.* → voix active : c'est le passé composé de *partir*. On ne peut pas ajouter « par quelqu'un ».
-- *Il **est fatigué**.* → *fatigué* est un attribut du sujet, pas une action subie.
+- *Il **est malade**.* → *malade* est un attribut du sujet, pas une action subie.
 - **Le test** : si tu peux ajouter « par quelqu'un », la phrase est passive.
 :::
 
 ::: explication
 Certains verbes, comme *partir*, *arriver* ou *tomber*, utilisent *être* au passé composé. « Elle est partie » : c'est elle qui part, personne ne la fait partir.
 
-Le test « par quelqu'un » marche à tous les coups : « La porte est fermée par Hugo » a du sens, « Elle est partie par Hugo » n'en a pas.
+Le test « par quelqu'un » t'aide à trancher : « La porte est fermée par Hugo » a du sens, « Elle est partie par Hugo » n'en a pas.
 
 [plus simple]
 Ajoute « par quelqu'un » : si ça marche, c'est passif.

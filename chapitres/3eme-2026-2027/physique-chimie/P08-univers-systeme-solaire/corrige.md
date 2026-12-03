@@ -45,12 +45,13 @@ ex3-d = 760 {unité s}
 
 ::: correction
 ex4-a
-  Attendu : question 1, la définition : une année-lumière est la **distance** parcourue par la lumière en **un an** ; question 2, la conversion des al en km (4,2 × 9,46 × 10¹²), puis l'écriture scientifique ; question 3, la distance divisée par la distance parcourue en un an (4 × 10¹³ ÷ (5 × 10⁸)) ; question 4, 80 000 ans **comparés** à la durée d'une vie humaine, donc **non**.
+  Attendu : question 1, la définition : une année-lumière est la **distance** parcourue par la lumière en **un an** ; question 2, la conversion des al en km (4,2 × 9,46 × 10¹²), puis l'écriture scientifique ; question 3, la distance divisée par la distance parcourue en un an (4 × 10¹³ ÷ (5 × 10⁸)) ; question 4, 80 000 ans **comparés** à la durée d'une **vie humaine** (moins de 100 ans).
   Accepté : « 4 ÷ 5 = 0,8 et 10¹³ ÷ 10⁸ = 10⁵ » ; un calcul en une ligne à la calculatrice ; « 10^13 » pour 10¹³.
   À revoir : la division dans le mauvais sens (5 × 10⁸ ÷ (4 × 10¹³)) ; les exposants additionnés au lieu d'être soustraits (10²¹) ; 4,2 multiplié par la vitesse de la lumière sans conversion des années en secondes.
 ex4-b = 4,2 {unité al}
 ex4-c = $3{,}97 \times 10^{13}$ {unité km}
 ex4-d = $8 \times 10^4$ | 80 000 {unité ans}
+ex4-e = non
 :::
 
 1. **4,2 al** : la lumière met 4,2 ans pour nous parvenir, et une année-lumière est la distance parcourue par la lumière en un an.

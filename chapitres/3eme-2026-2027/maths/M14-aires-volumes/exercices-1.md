@@ -46,4 +46,4 @@ Une piscine a la forme d'un cylindre de 3 m de diamètre. On la remplit d'eau su
 
 Volume d'eau : $V \approx$ [nombre ex4-b moyen] m³
 
-2\. Combien de litres d'eau faut-il ? Arrondis au litre : [nombre ex4-c moyen] L
+2\. Combien de litres d'eau faut-il ? Arrondis à la dizaine de litres : [nombre ex4-d moyen] L

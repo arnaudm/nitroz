@@ -21,7 +21,7 @@ Recopie chaque CC en entier, dans l'ordre de la phrase, puis écris son sens, un
 
 Écris seulement la fonction, sans dire de quel mot elle dépend : *sujet, COD, COI, attribut du sujet, épithète, complément du nom, CC de temps (de lieu, de manière…)*.
 
-*Exemple :* « Le chat **noir** dort. » → *noir* : épithète
+*Exemple :* « Le chat semble **calme**. » → *calme* : attribut du sujet
 
 *« Chaque soir, la vieille dame donnait du pain aux oiseaux du parc. »*
 

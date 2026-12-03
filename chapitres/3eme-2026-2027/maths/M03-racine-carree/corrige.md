@@ -10,7 +10,7 @@ ex1-d = 0
 ex1-e = 1
 ex1-f = 10
 ex1-g = 20
-ex1-h = impossible
+ex1-h = impossible | n'existe pas | elle n'existe pas | pas de solution
 :::
 
 a) $7$ · b) $9$ · c) $12$ · d) $0$ · e) $1$ · f) $10$ · g) $20$ (car $20^2 = 400$) · h) **impossible** : la racine d'un nombre négatif n'existe pas

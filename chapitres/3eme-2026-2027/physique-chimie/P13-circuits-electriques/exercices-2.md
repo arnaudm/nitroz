@@ -1,6 +1,7 @@
 ---
 titre: Circuits électriques : série et dérivation
 duree: 20 min
+calculatrice: non
 ---
 
 ## Exercice 1 : Vrai ou faux ?
@@ -21,7 +22,7 @@ d) L'intensité se mesure en volts. [choix ex1-d] ○ vrai ○ faux
 
 ## Exercice 2 : La loi des tensions
 
-Circuit en série, tensions mesurées au voltmètre. *Exemple :* pile $6$ V, lampe $2$ V, moteur $4$ V : $2 + 4 = 6$.
+Lis les tensions mesurées au voltmètre sur ce circuit en série, puis complète. *Exemple :* pile $6$ V, lampe $2$ V, moteur $4$ V : $2 + 4 = 6$.
 
 ::::colonnes
 [figure tensions 58mm]

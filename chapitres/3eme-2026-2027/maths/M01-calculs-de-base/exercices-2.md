@@ -48,16 +48,17 @@ Léa dépense $\frac{1}{4}$ de son argent de poche pour un livre et $\frac{2}{5}
 
 *Exemple :* Tom dépense $\frac{1}{3}$ de ses 30 € : il lui reste $\frac{2}{3}$, soit $\frac{2}{3} \times 30 = 20$ €.
 
-::::colonnes
-1. Fraction dépensée en tout : [fraction ex4-b court]
-2. Fraction qui lui reste : [fraction ex4-c court]
-3. Léa avait 40 €. Il lui reste [nombre ex4-d court] €
-
-[colonne]
-
 Tes calculs :
 
 [calcul ex4-a 2 lignes]
+
+::::colonnes
+1. Fraction dépensée en tout : [fraction ex4-b court]
+2. Fraction qui lui reste : [fraction ex4-c court]
+
+[colonne]
+
+3. Léa avait 40 €. Il lui reste [nombre ex4-d court] €
 ::::
 
 ## Exercice 5 : Comme au brevet ⭐

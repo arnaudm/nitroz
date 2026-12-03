@@ -27,7 +27,7 @@ b) Ce jour-là, le bus (tomber) [texte ex2-b moyen] en panne.
 
 [colonne]
 
-c) Il (pleuvoir) [texte ex2-c moyen] sur la ville.
+c) Depuis le matin, il (pleuvoir) [texte ex2-c moyen] sur la ville.
 
 d) Soudain, une voiture (s'arrêter) [texte ex2-d moyen].
 ::::

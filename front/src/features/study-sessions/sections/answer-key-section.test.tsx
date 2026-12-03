@@ -29,8 +29,31 @@ const session: StudySession = {
     html: '<p>a) 5 + 3 × 4 = <span data-q="M01-f1-ex1-a"></span></p>',
     questions: [
       { ref: 'M01-f1-ex1-a', kind: 'text', required: true, math: false, label: 'a) 5 + 3 × 4 =' },
+      { ref: 'M01-f1-ex1-b', kind: 'text', required: true, math: false, label: 'b) 2 + 2 =' },
+      {
+        ref: 'M01-f1-ex1-c',
+        kind: 'check',
+        required: true,
+        math: false,
+        options: 2,
+        single: true,
+        label: 'c) 17 est-il pair ?',
+      },
+      {
+        ref: 'M01-f1-ex1-d',
+        kind: 'writing',
+        required: true,
+        math: false,
+        lines: 2,
+        label: 'd) Explique.',
+      },
     ],
-    answers: { 'M01-f1-ex1-a': '32' },
+    answers: {
+      'M01-f1-ex1-a': '32',
+      'M01-f1-ex1-b': '4',
+      'M01-f1-ex1-c': [0],
+      'M01-f1-ex1-d': 'On calcule de gauche à droite.',
+    },
     locked: [],
     calculator: null,
   },
@@ -38,10 +61,15 @@ const session: StudySession = {
     score: 0,
     passed: false,
     attempt: 3,
-    marks: { 'M01-f1-ex1-a': false },
-    hints: {},
-    feedback: {},
-    redoCount: 1,
+    marks: {
+      'M01-f1-ex1-a': false,
+      'M01-f1-ex1-b': true,
+      'M01-f1-ex1-c': false,
+      'M01-f1-ex1-d': null,
+    },
+    hints: { 'M01-f1-ex1-a': 'Commence par les ×.' },
+    feedback: { 'M01-f1-ex1-c': 'Un nombre pair se termine par 0, 2, 4, 6 ou 8.' },
+    redoCount: 2,
     improved: null,
     editable: [],
     pending: false,
@@ -54,22 +82,67 @@ const session: StudySession = {
 const answerKey = (toReview = [{ ref: 'M01-f1-ex1-a', label: 'a) 5 + 3 × 4 =' }]) =>
   http.get('/api/study-sessions/7/answer-key', () =>
     HttpResponse.json({
-      html: '<h2>Exercice 1 : Échauffement</h2><p>a) 5 + 12 = 17</p>',
+      html: [
+        '<h2>Exercice 1 : Échauffement</h2>',
+        '<p>a) 5 + 3 × 4 = <span data-q="M01-f1-ex1-a"></span></p>',
+        '<p>b) 2 + 2 = <span data-q="M01-f1-ex1-b"></span></p>',
+        '<p>c) 17 est-il pair ? <span data-q="M01-f1-ex1-c" data-option="0"></span> oui <span data-q="M01-f1-ex1-c" data-option="1"></span> non</p>',
+        '<p>d) Explique.</p><div data-q="M01-f1-ex1-d"></div>',
+        '<div class="box methode corrige-exercice"><h3 class="box-title">Corrigé de l’exercice 1</h3><p>a) 5 + 12 = 17</p></div>',
+        '<div class="box piege erreurs-frequentes"><div class="box-title">Erreurs fréquentes à surveiller</div><p>Calculer de gauche à droite.</p></div>',
+      ].join(''),
+      expected: {
+        'M01-f1-ex1-a': { html: '17' },
+        'M01-f1-ex1-b': { html: '4' },
+        'M01-f1-ex1-c': { options: [1] },
+      },
       toReview,
     }),
   );
 
 describe('AnswerKeySection', () => {
-  it('montre le corrigé et les questions à regarder d’abord', async () => {
+  it('montre la feuille corrigée : la réponse attendue sous ce qui n’est pas juste', async () => {
     server.use(answerKey());
 
     renderWithProviders(<AnswerKeySection session={session} />);
 
-    expect(await screen.findByText('a) 5 + 12 = 17')).toBeInTheDocument();
-    expect(screen.getByText('Corrigé de la feuille 1')).toBeInTheDocument();
+    expect(await screen.findByText('Feuille d’exercices 1, corrigée')).toBeInTheDocument();
+    // à revoir : sa réponse, puis la réponse attendue
+    expect(screen.getByRole('textbox', { name: 'a) 5 + 3 × 4 =' })).toHaveValue('32');
+    expect(screen.getByText('Réponse :', { exact: false, selector: '.attendu' })).toHaveTextContent(
+      'Réponse : 17',
+    );
+    // juste : pas de « Réponse : »
+    expect(screen.getByRole('textbox', { name: 'b) 2 + 2 =' })).toHaveValue('4');
+    expect(screen.getAllByText(/^Réponse :/)).toHaveLength(1);
+    // un choix à revoir : la bonne option marquée, le retour de la correction, sans indice
+    expect(screen.getByText('bonne réponse')).toBeInTheDocument();
+    expect(screen.getByText('Un nombre pair se termine par 0, 2, 4, 6 ou 8.')).toBeInTheDocument();
+    expect(screen.queryByText('Commence par les ×.')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Revoir le cours' })).not.toBeInTheDocument();
+    // hors note : la réponse, sans état
+    expect(screen.getByRole('textbox', { name: 'd) Explique.' })).toHaveValue(
+      'On calcule de gauche à droite.',
+    );
+    // l'explication sous l'exercice, les erreurs fréquentes en fin de feuille
+    expect(screen.getByText('Corrigé de l’exercice 1')).toBeInTheDocument();
+    expect(screen.getByText('Erreurs fréquentes à surveiller')).toBeInTheDocument();
+    expect(screen.queryByText('Revoir ma feuille corrigée')).not.toBeInTheDocument();
+    // sous chaque question à revoir : « Je pense que ma réponse est juste »
+    expect(
+      screen.getAllByRole('button', { name: /Je pense que ma réponse est juste/ }),
+    ).toHaveLength(2);
     expect(screen.getByText('Regarde surtout la question à revoir :')).toBeInTheDocument();
-    expect(screen.getByText('« a) 5 + 3 × 4 = »')).toBeInTheDocument();
-    expect(screen.getByText('Revoir ma feuille corrigée')).toBeInTheDocument();
+  });
+
+  it('amène à la question à revoir depuis la carte, focus compris', async () => {
+    server.use(answerKey());
+
+    renderWithProviders(<AnswerKeySection session={session} />);
+
+    await userEvent.click(await screen.findByRole('link', { name: '« a) 5 + 3 × 4 = »' }));
+
+    expect(screen.getByRole('textbox', { name: 'a) 5 + 3 × 4 =' })).toHaveFocus();
   });
 
   it('dit quand tout est juste', async () => {

@@ -39,7 +39,7 @@ a) $I =$ [nombre ex2-c court] A · b) $t =$ [nombre ex2-d court] h
 
 [colonne]
 
-Coût d'un an d'électricité, en euros ? *Exemple :* $150$ kWh par an coûtent $150 \times 0{,}20 = 30$ €.
+Calcule le coût d'un an d'électricité, en euros. *Exemple :* $150$ kWh par an coûtent $150 \times 0{,}20 = 30$ €.
 
 a) Réfrigérateur 1 : [nombre ex3-a court] €
 

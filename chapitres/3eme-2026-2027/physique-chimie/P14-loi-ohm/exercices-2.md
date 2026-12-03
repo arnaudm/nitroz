@@ -27,7 +27,7 @@ d) Même $R$ : si $I$ double, $U$ double. [choix ex1-d] ○ vrai ○ faux
 
 [colonne]
 
-Caractéristique d'un conducteur ohmique. *Exemple :* pour $I = 0{,}04$ A, on lit $U = 8$ V.
+Lis la caractéristique de ce conducteur ohmique, puis complète. *Exemple :* pour $I = 0{,}04$ A, on lit $U = 8$ V.
 
 a) Pour $I = 0{,}02$ A : $U =$ [nombre ex2-a court] V
 
@@ -38,7 +38,7 @@ c) Sa résistance : $R =$ [nombre ex2-c court] $\Omega$
 
 ## Exercice 3 : Protéger une DEL
 
-Une résistance en série protège une DEL. *Exemple :* $5$ V et $50$ mA : $R = 5 \div 0{,}05 = 100$ $\Omega$.
+Calcule avec la loi d'Ohm : ici, une résistance en série protège une DEL. *Exemple :* $5$ V et $50$ mA : $R = 5 \div 0{,}05 = 100$ $\Omega$.
 
 a) $3$ V aux bornes de la résistance et $20$ mA : $R =$ [nombre ex3-a court] $\Omega$
 

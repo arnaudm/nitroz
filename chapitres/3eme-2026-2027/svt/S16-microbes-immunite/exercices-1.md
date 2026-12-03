@@ -44,7 +44,7 @@ e) La molécule fabriquée par les lymphocytes B : [texte ex1-e moyen]
 | Bactéries (nombre relatif) | 100 | 1 600 | 3 000 | 800 | 50 |
 | Phagocytes (nombre relatif) | 10 | 200 | 900 | 1 200 | 400 |
 
-1\. Par où les bactéries sont-elles entrées ? Nomme cette étape.
+1\. Par où les bactéries sont-elles entrées dans le corps ?
 
 [rédaction ex3-a 1 ligne]
 
@@ -54,6 +54,8 @@ Décris comment évoluent les phagocytes.
 
 [rédaction ex3-d 2 lignes]
 
-3\. Explique comment les phagocytes font diminuer le nombre de bactéries, et nomme la réaction qui rend la plaie rouge et chaude.
+3\. Nomme la réaction qui rend la plaie rouge, chaude et gonflée : [texte ex3-g moyen]
+
+Explique comment les phagocytes font diminuer le nombre de bactéries.
 
 [rédaction ex3-e 3 lignes]

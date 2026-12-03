@@ -32,9 +32,9 @@ ex2-c = rejet des déchets | rejet {article, presque}
 
 ::: correction
 ex3-a
-  Attendu : par la **plaie** (la **peau**, barrière, est ouverte) ; le mot **contamination**.
+  Attendu : par la **plaie** (la **peau**, barrière, est ouverte).
   Accepté : « l'écorchure » ou « le genou blessé » pour la plaie.
-  À revoir : « infection » pour l'étape (c'est la multiplication) ; une entrée par la bouche ou le nez.
+  À revoir : une entrée par la bouche ou le nez.
 ex3-b = 3 000
 ex3-c = 50
 ex3-d
@@ -42,15 +42,17 @@ ex3-d
   Accepté : « ils atteignent un maximum à 24 h » ; d'autres valeurs du tableau, si elles sont justes.
   À revoir : une évolution sans valeur ; l'évolution des bactéries à la place de celle des phagocytes.
 ex3-e
-  Attendu : les phagocytes **englobent** et **digèrent** les bactéries (**phagocytose**) ; le lien avec le document (plus de phagocytes, **donc** moins de bactéries) ; le mot **inflammation**.
+  Attendu : les phagocytes **englobent** et **digèrent** les bactéries (**phagocytose**) ; le lien avec le document (plus de phagocytes, **donc** moins de bactéries).
   Accepté : « mangent » ou « avalent » pour englobent ; les étapes de la phagocytose (adhésion, ingestion, digestion).
-  À revoir : les anticorps à la place des phagocytes ; la réaction oubliée ; « infection » pour la rougeur.
+  À revoir : les anticorps à la place des phagocytes ; une réponse sans le lien avec le document.
+ex3-g = inflammation {article, presque}
 :::
 
-1. Réponse modèle : *Par la plaie, où la peau (une barrière) est abîmée : c'est la contamination.*
+1. Réponse modèle : *Par la plaie, où la peau (une barrière) est abîmée.*
 2. **3 000** bactéries à 12 h et **50** à 48 h.
    Réponse modèle : *Les phagocytes augmentent de 10 à 1 200 entre 0 h et 24 h, puis diminuent (400 à 48 h), quand il reste peu de bactéries.*
-3. Réponse modèle : *Les phagocytes sont des globules blancs qui arrivent dans la plaie. Ils englobent les bactéries, puis les digèrent : c'est la phagocytose. Comme les phagocytes deviennent très nombreux (1 200 à 24 h), le nombre de bactéries diminue (de 3 000 à 50). La rougeur, la chaleur, le gonflement et la douleur sont les signes de l'inflammation.*
+3. **Inflammation** : rougeur, chaleur, gonflement et douleur en sont les signes.
+   Réponse modèle : *Les phagocytes sont des globules blancs qui arrivent dans la plaie. Ils englobent les bactéries, puis les digèrent : c'est la phagocytose. Comme les phagocytes deviennent très nombreux (1 200 à 24 h), le nombre de bactéries diminue (de 3 000 à 50).*
 
 ::: erreurs-frequentes
 - Confondre contamination (le microbe entre) et infection (il se multiplie).

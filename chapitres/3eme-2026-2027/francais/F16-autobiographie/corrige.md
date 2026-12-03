@@ -15,10 +15,10 @@ a) Vrai · b) **Faux** (un roman peut avoir un narrateur « je » inventé) · c
 ## Exercice 2
 
 ::: correction
-ex2-a = journal intime
-ex2-b = autobiographie
-ex2-c = mémoires
-ex2-d = roman autobiographique
+ex2-a = journal intime {article, presque}
+ex2-b = autobiographie {article, presque}
+ex2-c = mémoires {article, presque}
+ex2-d = roman autobiographique {article, presque}
 :::
 
 1. **Journal intime** : date, écrit le jour même.

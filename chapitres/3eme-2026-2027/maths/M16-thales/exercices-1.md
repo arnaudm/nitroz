@@ -1,6 +1,7 @@
 ---
 titre: Le théorème de Thalès
 duree: 15 min
+calculatrice: non
 ---
 
 ## Exercice 1 : Écrire les rapports

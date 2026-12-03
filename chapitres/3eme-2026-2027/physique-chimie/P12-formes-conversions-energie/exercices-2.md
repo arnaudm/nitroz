@@ -1,6 +1,7 @@
 ---
 titre: Formes, sources et conversions d'énergie
 duree: 20 min
+calculatrice: oui
 ---
 
 ## Exercice 1 : Renouvelable ou non ?

@@ -14,7 +14,7 @@ ex1-g = Nouvelle-Calédonie | Nouvelle Calédonie {article, presque}
 
 1. **Guadeloupe** : l'île la plus au nord du zoom, aux Antilles · 2. **Martinique** : au sud de la Guadeloupe · 3. **Guyane** : sur le continent sud-américain, à côté du Brésil · 4. **Mayotte** : entre l'Afrique et Madagascar · 5. **La Réunion** : à l'est de Madagascar · 6. **Polynésie française** : au milieu de l'océan Pacifique · 7. **Nouvelle-Calédonie** : à l'est de l'Australie
 
-Les numéros 1 à 5 sont les 5 DROM ; 6 et 7 sont des collectivités d'outre-mer.
+Les numéros 1 à 5 sont les 5 DROM. La Polynésie française (6) est une collectivité d'outre-mer ; la Nouvelle-Calédonie (7) a un statut particulier, qui ne ressemble à aucun autre.
 
 ## Exercice 2
 

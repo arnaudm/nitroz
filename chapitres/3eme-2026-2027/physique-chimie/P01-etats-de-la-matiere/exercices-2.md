@@ -1,6 +1,7 @@
 ---
 titre: Les états de la matière et les changements d'état
 duree: 20 min
+calculatrice: non
 ---
 
 ## Exercice 1 : Une courbe de refroidissement

@@ -31,7 +31,7 @@ Coche la citation qui prouve l'idée. *Exemple :* « Malik arrive en car » → 
 
 a) Malik est timide. [choix ex3-a] ○ « Le car s'arrêta » ○ « riaient très fort » ○ « fixait ses chaussures »
 
-b) La cour est animée. [choix ex3-b] ○ « descendit le dernier » ○ « riaient très fort » ○ « joues brûlantes »
+b) La cour est animée. [choix ex3-b] ○ « descendit le dernier » ○ « riaient très fort » ○ « ses joues devenir brûlantes »
 
 ## Exercice 4 : Maupassant, « La Parure » ⭐
 

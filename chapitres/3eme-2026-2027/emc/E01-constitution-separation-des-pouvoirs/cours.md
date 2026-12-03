@@ -20,7 +20,7 @@ La Constitution est la règle du jeu du pays : toutes les lois doivent la respec
 
 Pour éviter qu'une seule personne ait tous les pouvoirs (idée de **Montesquieu**, XVIIIe siècle), on les sépare :
 
-| | Pouvoir **législatif** | Pouvoir **exécutif** | Pouvoir **judiciaire** |
+| Question | Pouvoir **législatif** | Pouvoir **exécutif** | Pouvoir **judiciaire** |
 |---|---|---|---|
 | **Qui ?** | Le **Parlement** : Assemblée nationale (577 députés) + Sénat (348 sénateurs) | Le **Président de la République** + le **Gouvernement** (dirigé par le Premier ministre) | Les **juges** et les tribunaux, indépendants |
 | **Rôle** | **Vote la loi**, contrôle le Gouvernement | **Applique la loi**, dirige la politique du pays | **Fait respecter la loi**, juge |
@@ -80,6 +80,12 @@ La Constitution n'est pas gravée dans la pierre : comme un jeu vidéo qui reço
 [plus simple]
 
 La Constitution peut changer, mais c'est plus difficile que de changer une loi.
+:::
+
+::: piege
+- Le Président ne **vote** pas les lois : il les **promulgue**.
+- Seule l'**Assemblée nationale** peut renverser le Gouvernement, pas le Sénat.
+- **1789**, c'est la Déclaration des droits ; notre Constitution date de **1958**.
 :::
 
 ::: retenir

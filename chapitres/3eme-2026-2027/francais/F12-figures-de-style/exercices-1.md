@@ -51,7 +51,7 @@ h) Clés, carnet, stylos, pomme, tickets… [texte ex2-h moyen]
 
 1\. « pèse comme un couvercle » : [choix ex3-a] ○ comparaison ○ métaphore ○ hyperbole
 
-2\. Recopie l'outil de comparaison : [texte ex3-b moyen]
+2\. Recopie le mot qui relie *le ciel* au *couvercle* : [texte ex3-b moyen]
 
 3\. Quel effet produit cette image ? Que ressent le poète ?
 

@@ -1,6 +1,7 @@
 ---
 titre: Choisir des constituants et valider
 duree: 15 min
+calculatrice: non
 ---
 
 ## Exercice 1 : L'exigence est-elle respectée ?

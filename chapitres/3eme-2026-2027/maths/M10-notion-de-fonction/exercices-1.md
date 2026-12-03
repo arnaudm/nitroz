@@ -40,7 +40,7 @@ e) $g(-2) =$ [nombre ex2-e court]
 
 ## Exercice 3 : Lire un tableau de valeurs
 
-Voici un tableau de valeurs d'une fonction $h$. Écris seulement le nombre. *Exemple :* l'image de $-1$ est 2.
+Voici un tableau de valeurs d'une fonction $h$. Écris seulement le nombre. *Exemple :* l'image de $0$ est 0.
 
 | $x$ | $-3$ | $-1$ | $0$ | $2$ | $4$ | $5$ |
 |---|---|---|---|---|---|---|

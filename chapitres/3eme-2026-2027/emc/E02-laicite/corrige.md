@@ -10,7 +10,7 @@ ex1-d = Vrai
 ex1-e = Faux
 :::
 
-a) **Faux** : chacun est libre de croire ou non · b) **Vrai** (loi de 1905, art. 2 ; seule exception : l'Alsace-Moselle, pour des raisons historiques) · c) **Vrai** (liberté de conscience) · d) **Vrai** · e) **Faux** : les agents publics doivent être neutres
+a) **Faux** : chacun est libre de croire ou non · b) **Vrai** (loi de 1905, art. 2 ; principale exception : l'Alsace-Moselle, pour des raisons historiques) · c) **Vrai** (liberté de conscience) · d) **Vrai** · e) **Faux** : les agents publics doivent être neutres
 
 ## Exercice 2
 

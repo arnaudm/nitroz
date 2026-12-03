@@ -29,7 +29,7 @@ Ordre : [liste ex1-a moyen]
 Chaque rédaction oublie **une** chose. Coche ce qui manque.
 *Exemple :* « D'après le théorème de Pythagore, $BC^2 = 25$, donc $BC = 5$ cm. » : il manque « $ABC$ est rectangle en $A$ ».
 
-a) Yanis : « Le triangle $DEF$ est rectangle en $E$. $DF^2 = 36 + 64 = 100$, donc $DF = 10$ cm. »\
+a) Un élève : « Le triangle $DEF$ est rectangle en $E$. $DF^2 = 36 + 64 = 100$, donc $DF = 10$ cm. »\
 [choix ex2-a] ○ « rectangle en … » ○ la propriété ○ l'unité ○ la phrase de conclusion
 
 b) Chloé : « $KLM$ est rectangle en $K$. D'après le théorème de Pythagore, $LM^2 = 25 + 144 = 169$, donc $LM = 13$. »\

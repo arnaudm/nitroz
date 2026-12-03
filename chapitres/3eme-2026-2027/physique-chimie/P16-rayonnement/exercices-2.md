@@ -1,6 +1,7 @@
 ---
 titre: Transferts d'énergie par rayonnement, effet de serre
 duree: 20 min
+calculatrice: oui
 ---
 
 ## Exercice 1 : Effet de serre ou couche d'ozone ?

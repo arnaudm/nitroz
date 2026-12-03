@@ -17,7 +17,7 @@ Coche vrai ou faux. *Exemple :* « Les êtres vivants sont formés de cellules. 
 
 Corrige les deux phrases fausses.
 
-[rédaction ex1-f 1 ligne]
+[rédaction ex1-f 2 lignes]
 
 ## Exercice 2 : Quand une cellule se divise
 

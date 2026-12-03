@@ -7,7 +7,8 @@ import type { Request, Response } from 'express';
 import User from '../../models/User';
 import { UNAUTHENTICATED } from '../../shared/authentication';
 import { answerKeyPdfPath, PRINTABLE, printablePath } from '../chapters/chapters.service';
-import { getAnswerKeyHtml, getChapterContent, getLessonHtml } from '../tracks/chapters.service';
+import { questionView } from '../study-sessions/study-sessions.dto';
+import { getChapterContent, getCorrectedSheet, getLessonHtml } from '../tracks/chapters.service';
 import * as dto from './family.dto';
 import * as service from './family.service';
 import { accessTo } from './family.service';
@@ -71,6 +72,19 @@ const followedStudent = async <P extends { id: number }>(req: Request<P>, res: R
   return student;
 };
 
+// La feuille corrigée, version adulte : sans réponse de l'élève
+const adultAnswerKey = (track: string, code: string, worksheet: 1 | 2) => {
+  const sheet = getCorrectedSheet(track, code, worksheet, { forStudent: false });
+  return (
+    sheet && {
+      html: sheet.html,
+      questions: sheet.form.questions.map(questionView),
+      calculator: sheet.form.calculator,
+      expected: sheet.expected,
+    }
+  );
+};
+
 export const chapter: ApiHandler<{ params: typeof dto.ChapterParams }> = async (
   req,
   res: Response<dto.AdultChapter>,
@@ -104,9 +118,7 @@ export const chapter: ApiHandler<{ params: typeof dto.ChapterParams }> = async (
       .map((n) => ({
         number: n,
         done: done.has(n),
-        answerKeyHtml: done.has(n)
-          ? getAnswerKeyHtml(started.track, code, n, { forStudent: false })
-          : null,
+        answerKey: done.has(n) ? adultAnswerKey(started.track, code, n) : null,
         answerKeyPdf:
           done.has(n) && answerKeyPdfPath(started.track, code, n)
             ? `/api/family/students/${student.id}/chapters/${code}/answer-keys/${n}`

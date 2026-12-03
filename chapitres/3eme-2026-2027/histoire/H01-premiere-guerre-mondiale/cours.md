@@ -6,7 +6,7 @@ titre: Civils et militaires dans la Première Guerre mondiale
 
 ## 1. Une guerre mondiale (1914-1918)
 
-La **Triple Entente** (France, Royaume-Uni, Russie, puis États-Unis) affronte les **Empires centraux** (Allemagne, Autriche-Hongrie, Empire ottoman). La guerre touche aussi les colonies et les océans : elle est **mondiale**.
+La **Triple Entente** (France, Royaume-Uni, Russie), rejointe par l'Italie (1915) puis les États-Unis (1917), affronte les **Empires centraux** (Allemagne, Autriche-Hongrie, Empire ottoman). La guerre touche aussi les colonies et les océans : elle est **mondiale**.
 
 ## 2. Les soldats : une violence de masse
 
@@ -71,6 +71,12 @@ Tout le pays travaille pour la guerre : soldats, usines, femmes, journaux, colon
 ## 4. La fin de la guerre
 
 **Armistice** le **11 novembre 1918**. Le **traité de Versailles** (1919) rend l'Allemagne responsable : elle perd l'Alsace-Moselle et doit payer des réparations. Bilan : environ **10 millions de soldats morts** (1,4 million de Français) et des millions de blessés.
+
+::: piege
+- **11 novembre 1918** : l'armistice arrête les combats ; **1919** : le traité de Versailles fixe la paix.
+- Le génocide des Arméniens est commis par l'**Empire ottoman**, pas par l'Allemagne.
+- Guerre **de position** : le front ne bouge plus ; guerre **totale** : tout le pays est mobilisé.
+:::
 
 ::: retenir Les repères à connaître
 - **1914-1918** : Première Guerre mondiale ; **1916** : Verdun ; **11 novembre 1918** : armistice

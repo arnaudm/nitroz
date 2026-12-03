@@ -33,13 +33,13 @@ d) Un repli de sa paroi : [texte ex2-d moyen]
 
 ## Exercice 3 : À quoi sert le microbiote ? ⭐
 
-**Document :** des souris avec ou sans microbiote reçoivent la même nourriture (salmonelles : bactéries dangereuses). *(Données écrites pour l'exercice, inspirées d'études réelles.)*
+**Document :** des souris avec ou sans microbiote reçoivent la même nourriture. *(Données écrites pour l'exercice, inspirées d'études réelles.)*
 
 | Mesure | Avec microbiote | Sans microbiote |
 |---|---|---|
 | Nourriture pour garder le même poids (g par jour) | 4,0 | 5,2 |
 | Fibres du repas digérées | 40 % | moins de 5 % |
-| Souris malades après avoir avalé des salmonelles | 2 sur 10 | 9 sur 10 |
+| Souris malades après avoir avalé des salmonelles (bactéries dangereuses) | 2 sur 10 | 9 sur 10 |
 
 1\. Définis le microbiote intestinal.
 

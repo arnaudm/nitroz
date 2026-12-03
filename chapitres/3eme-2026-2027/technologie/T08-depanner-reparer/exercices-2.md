@@ -33,7 +33,7 @@ b) Pour tester « la pile du bouton est vide » : [choix ex2-b] ○ je mesure sa
 
 2\. **Propose** un protocole pour vérifier que la carte envoie 6 V au moteur droit (étapes numérotées).
 
-[rédaction ex3-b 3 lignes]
+[rédaction ex3-b 5 lignes]
 
 | Document 2 — tests réalisés | Résultat |
 |---|---|

@@ -13,11 +13,11 @@ calculatrice: oui
 
 **Document.** Distance de freinage d'une voiture sur route sèche (valeurs simplifiées pour l'exercice). Lis le graphique.
 
-*Exemple :* à $30$ km/h, elle est de $5$ m.
+*Exemple :* à $60$ km/h, elle est d'environ $22$ m.
 
 a) À $90$ km/h : [nombre ex1-a court] m
 
-b) À $130$ km/h : [nombre ex1-b court] m
+b) À $130$ km/h : [nombre ex1-d court] m
 
 c) Vitesse pour $30$ m : [nombre ex1-c court] km/h
 ::::

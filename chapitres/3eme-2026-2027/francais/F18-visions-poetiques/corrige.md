@@ -19,7 +19,7 @@ d) **Métaphore** : le rire est une cascade, sans outil.
 ::: correction
 ex2-a = 12
 ex2-b = embrassées
-ex2-c = sonnet | un sonnet
+ex2-c = sonnet {article, presque}
 :::
 
 1. **12** : Je / m'en / al / lais / les / poings / dans / mes / po / ches / cre / vé(es). Le *e* de *poches* compte (devant une consonne), celui de *crevées* non (fin de vers). C'est un alexandrin.

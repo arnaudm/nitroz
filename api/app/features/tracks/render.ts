@@ -7,8 +7,7 @@ import container from 'markdown-it-container';
 import texmath from 'markdown-it-texmath';
 
 // Le rendu HTML d'une fiche : encadrés colorés, formules KaTeX, figures, et les marques
-// des questions. Une seule grammaire pour le site et pour les PDF (scripts/lib/fiches.mjs
-// l'importe, en mode impression).
+// des questions. Les PDF impriment les pages du site (US-49) : un seul rendu.
 
 const BOXES: Record<string, string> = {
   definition: 'Définition',
@@ -116,45 +115,26 @@ const DECLARED_CELL_ZONE = new RegExp(
   'g',
 );
 
-// une zone ; le PDF n'en imprime que le cadre ou les lignes
-const declaredZone = (format: string, id: string, n: string, formula: string, print: boolean) => {
-  const mark = print
-    ? ''
-    : ` data-mark="${format}" data-id="${id}"${formula ? ' data-formula=""' : ''}`;
+// une zone : son cadre de calcul ou ses lignes de rédaction
+const declaredZone = (format: string, id: string, n: string, formula: string) => {
+  const mark = ` data-mark="${format}" data-id="${id}"${formula ? ' data-formula=""' : ''}`;
   return format === 'calcul'
     ? `<div class="cadre" style="--n:${n}"${mark}></div>`
     : `<div class="lignes"${mark}>${'<div></div>'.repeat(Number(n))}</div>`;
 };
 
-// Le bloc de correction d'un corrigé : ce qui sert à corriger, jamais affiché ni imprimé
+// Le bloc de correction d'un corrigé : ce qui sert à corriger, jamais affiché
 export const CORRECTION_BLOCK = /^::: correction\n[\s\S]*?\n:::$/gm;
-
-export interface RenderOptions {
-  // pour les PDF : ni marque, ni indice, ni explication
-  print?: boolean;
-}
-
-// Ce que le PDF imprime d'une feuille : ○ de la largeur de ☐
-const forPrint = (body: string) =>
-  body
-    .replace(/^::: (?:explication|indice)(?: [^\n]*)?\n[\s\S]*?\n:::$/gm, '')
-    .replace(/○/g, '<span class="rond"><span>○</span></span>');
 
 // Une ligne de Markdown en HTML, formules comprises : le titre d'un exercice
 export const renderInline = (markdown: string) => md.renderInline(nonBreaking(markdown));
 
 // imageUrl(nom) : l'adresse d'une image du dossier figures/ du chapitre
-export const renderFiche = (
-  file: string,
-  imageUrl: (name: string) => string,
-  { print = false }: RenderOptions = {},
-) => {
+export const renderFiche = (file: string, imageUrl: (name: string) => string) => {
   const raw = fs.readFileSync(file, 'utf8');
   const source = raw.replace(/^---\n[\s\S]*?\n---\n/, '').replace(CORRECTION_BLOCK, '');
   const figures = path.join(path.dirname(file), 'figures');
-  // avant les figures : le texte d'un SVG peut porter un ○
-  const body = print ? forPrint(source) : source;
-  const html = body
+  const html = source
     // [figure nom largeur] : SVG du chapitre, inséré tel quel
     .replace(/^\[figure ([\w-]+)(?: (\S+))?\]$/gm, (_, name: string, width?: string) => {
       const svg = fs.readFileSync(path.join(figures, `${name}.svg`), 'utf8');
@@ -168,27 +148,28 @@ export const renderFiche = (
     .replace(/^\[plus simple\]$/gm, '\n</div><div class="niveau" data-niveau="2">\n')
     .replace(/^\[saut\]$/gm, '<div class="saut"></div>')
     .replace(DECLARED_ZONE, (_, format: string, id: string, n: string, formula = '') =>
-      declaredZone(format, id, n, formula, print),
+      declaredZone(format, id, n, formula),
     )
     .replace(/^\|.*$/gm, (row) =>
       row.replace(DECLARED_CELL_ZONE, (_, format: string, id: string, n: string, formula = '') =>
-        declaredZone(format, id, n, formula, print),
+        declaredZone(format, id, n, formula),
       ),
     )
-    // le PDF imprime un trait de la longueur de la taille, ou de sa colonne dans un tableau
-    .replace(DECLARED_FIELD, (_, format: string, id: string, size = '', formula = '') =>
-      print
-        ? `<span class="trou ${format}${size ? ` ${size}` : ''}"></span>`
-        : `<span class="trou" data-mark="${format}" data-id="${id}"${size ? ` data-size="${size}"` : ''}${formula ? ' data-formula=""' : ''}></span>`,
+    .replace(
+      DECLARED_FIELD,
+      (_, format: string, id: string, size = '', formula = '') =>
+        `<span class="trou" data-mark="${format}" data-id="${id}"${size ? ` data-size="${size}"` : ''}${formula ? ' data-formula=""' : ''}></span>`,
     )
-    // un groupe de choix : la marque ouvre le groupe, le PDF n'imprime que les ronds
-    .replace(DECLARED_CHOICE, (_, format: string, id: string) =>
-      print ? '' : `<span class="choix" data-mark="${format}" data-id="${id}"></span>`,
+    // un groupe de choix : la marque ouvre le groupe
+    .replace(
+      DECLARED_CHOICE,
+      (_, format: string, id: string) =>
+        `<span class="choix" data-mark="${format}" data-id="${id}"></span>`,
     )
-    .replace(EXAMPLE_MARK, (_, value: string) =>
-      print
-        ? `<span class="trou exemple">${value}</span>`
-        : `<span class="exemple"><span class="sr-only">Exemple : </span><span class="valeur">${value}</span></span>`,
+    .replace(
+      EXAMPLE_MARK,
+      (_, value: string) =>
+        `<span class="exemple"><span class="sr-only">Exemple : </span><span class="valeur">${value}</span></span>`,
     );
   return md.render(nonBreaking(html), {});
 };

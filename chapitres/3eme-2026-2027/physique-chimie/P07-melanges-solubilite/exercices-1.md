@@ -1,6 +1,7 @@
 ---
 titre: Mélanges et solubilité
 duree: 15 min
+calculatrice: oui
 ---
 
 ## Exercice 1 : Homogène ou hétérogène ?

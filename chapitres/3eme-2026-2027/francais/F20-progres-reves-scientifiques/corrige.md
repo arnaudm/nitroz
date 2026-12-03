@@ -19,12 +19,12 @@ d) **Jules Verne** : *De la Terre à la Lune* (1865), un voyage en obus géant.
 ::: correction
 ex2-a = électricité | l'électricité
 ex2-d = puissant ; obéissant ; rapide ; facile {dans l'ordre}
-ex2-c = âme | l'âme
+ex2-c = âme | l'âme | maître
 :::
 
 1. **électricité** : « Cet agent, c'est l'électricité ».
 2. **puissant, obéissant, rapide, facile** : quatre qualités à la suite, dans l'ordre du texte.
-3. **âme** : l'âme est ce qui fait vivre un être ; l'électricité fait « vivre » les machines du *Nautilus*.
+3. **âme** : l'âme est ce qui fait vivre un être ; l'électricité fait « vivre » les machines du *Nautilus*. *Maître* est juste aussi : l'électricité « règne en maître », comme une personne.
 
 ## Exercice 3
 

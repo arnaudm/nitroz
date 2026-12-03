@@ -71,15 +71,15 @@ Réponse modèle : « Je sais qu'une trottinette électrique ne doit pas dépass
 
 ::: correction
 ex1-a = 50 {±2, unité m}
-ex1-b = 100 {±2, unité m}
+ex1-d = 104 {±2, unité m}
 ex1-c = 70 {±2, unité km/h}
 :::
 
 - a) À $90$ km/h : **50 m**. On part de $90$ sur l'axe horizontal, on monte jusqu'à la courbe, on lit $50$ sur l'axe vertical.
-- b) À $130$ km/h : **100 m**.
+- b) À $130$ km/h : environ **104 m**, entre $100$ et $105$ m.
 - c) On part de $30$ m sur l'axe vertical, on va jusqu'à la courbe, puis on descend : **70 km/h**.
 
-Le graphique montre que la distance de freinage augmente **beaucoup plus vite** que la vitesse : de $30$ à $90$ km/h, la vitesse est multipliée par $3$, la distance par $10$.
+Le graphique montre que la distance de freinage augmente **beaucoup plus vite** que la vitesse : elle suit le carré de la vitesse. De $45$ à $90$ km/h, la vitesse double, et la distance est multipliée par $4$ (de $12{,}5$ m à $50$ m).
 
 ## Exercice 2
 

@@ -78,7 +78,7 @@ ex1-d = L'un profite, l'autre est affaibli ou tué
 
 ::: correction
 ex2-a = lapin | lapins {article, presque}
-ex2-g = herbe ; criquet ; lézard ; buse {dans l'ordre, article}
+ex2-g = herbe ; criquet | criquets ; lézard | lézards ; buse | buses {dans l'ordre, article}
 ex2-f = de diminuer, car le renard en mangera plus
 :::
 

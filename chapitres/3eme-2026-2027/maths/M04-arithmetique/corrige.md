@@ -120,25 +120,25 @@ ex4-h = non
 ex4-a
   Attendu : 10 ne divise pas **126** ($126 \div 10 = 12{,}6$) : il resterait des sucettes.
   Accepté : « 126 ne finit pas par 0 » ; « 126 n'est pas dans la table de 10 ».
-  À revoir : une justification qui ne parle que de 90 ; « 10 ne divise pas 90 ».
-ex4-b = $2 \times 3^2 \times 5$
+  À revoir : une justification qui ne parle que de 270 ; « 10 ne divise pas 270 ».
+ex4-i = $2 \times 3^3 \times 5$
 ex4-c = $2 \times 3^2 \times 7$
-ex4-d
-  Attendu : l'idée que le nombre de sachets **divise à la fois 90 et 126**, et la recherche du plus grand diviseur commun : les facteurs communs $2 \times 3^2 = 18$.
+ex4-j
+  Attendu : l'idée que le nombre de sachets **divise à la fois 270 et 126**, et la recherche du plus grand diviseur commun : les facteurs communs $2 \times 3^2 = 18$.
   Accepté : la liste des diviseurs communs, ou toute autre méthode juste ; le mot « PGCD » n'est pas obligatoire.
-  À revoir : multiplier tous les facteurs ($2 \times 3^2 \times 5 \times 7 = 630$) ; ne garder qu'un seul 3 ($2 \times 3 = 6$ n'est pas le plus grand).
+  À revoir : multiplier tous les facteurs ($2 \times 3^3 \times 5 \times 7 = 1\,890$) ; ne garder qu'un seul 3 ($2 \times 3 = 6$ n'est pas le plus grand) ; garder $3^3$, qui n'est pas dans 126 ($2 \times 3^3 = 54$ ne divise pas 126).
 ex4-e = 18
-ex4-f = 5
+ex4-k = 15
 ex4-g = 7
 :::
 
-1. **Non**. Réponse modèle : *$90 \div 10 = 9$, mais $126 \div 10 = 12{,}6$ : 10 n'est pas un diviseur de 126, il resterait des sucettes.*
-2. $90 = 2 \times 3^2 \times 5$ et $126 = 2 \times 3^2 \times 7$.
-3. **18 sachets**. Solution modèle : *Le nombre de sachets doit diviser 90 et 126. Facteurs communs : $2 \times 3 \times 3 = 18$, le plus grand diviseur commun.*
-4. **5 bonbons** ($90 \div 18 = 5$) et **7 sucettes** ($126 \div 18 = 7$) par sachet.
+1. **Non**. Réponse modèle : *$270 \div 10 = 27$, mais $126 \div 10 = 12{,}6$ : 10 n'est pas un diviseur de 126, il resterait des sucettes.*
+2. $270 = 2 \times 3^3 \times 5$ et $126 = 2 \times 3^2 \times 7$.
+3. **18 sachets**. Solution modèle : *Le nombre de sachets doit diviser 270 et 126. Facteurs communs : $2 \times 3 \times 3 = 18$, le plus grand diviseur commun.*
+4. **15 bonbons** ($270 \div 18 = 15$) et **7 sucettes** ($126 \div 18 = 7$) par sachet.
 
 ::: erreurs-frequentes
 - Ex. 1 : croire que 1 est premier, ou que 2 ne l'est pas parce qu'il est pair.
-- Ex. 4, question 3 : multiplier tous les facteurs ($2 \times 3^2 \times 5 \times 7$) au lieu de ne garder que ceux qui sont **communs**.
+- Ex. 4, question 3 : multiplier tous les facteurs ($2 \times 3^3 \times 5 \times 7$) au lieu de ne garder que ceux qui sont **communs**.
 - Ex. 4, question 4 : répondre 18 au lieu de donner le contenu d'un sachet.
 :::

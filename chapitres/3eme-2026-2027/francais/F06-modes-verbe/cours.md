@@ -6,14 +6,14 @@ titre: Les modes : subjonctif, conditionnel, impératif
 
 ::::colonnes
 ::: definition Le former
-Radical de *ils* au présent + **‑e, ‑es, ‑e, ‑ions, ‑iez, ‑ent**.
+Radical de *ils* au présent + **‑e, ‑es, ‑e, ‑ent**. Avec *nous* et *vous*, comme à l'imparfait : *que nous **prenions***, *que nous **voyions***.
 *ils finiss-ent* → *que je finisse*, *que nous finissions*.
 
 Irréguliers : *que je **sois**, que nous **soyons*** ; *que j'**aie**, qu'il **ait*** ; *que j'**aille*** ; *que je **fasse*** ; *que je **puisse*** ; *que je **sache***.
 :::
 
 ::: explication
-Pour trouver le subjonctif, pars de « ils » : *ils prennent*. Garde le début, *prenn-*, et ajoute les terminaisons : *que je prenne*. C'est comme une recette avec une seule base.
+Pour trouver le subjonctif, pars de « ils » : *ils prennent*. Garde le début, *prenn-*, et ajoute les terminaisons : *que je prenne*. C'est comme une recette avec une base. Pour *nous* et *vous*, copie l'imparfait : *nous prenions* → *que nous prenions*.
 
 [plus simple]
 Je pars de « ils … », j'enlève -ent, j'ajoute -e.

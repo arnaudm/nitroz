@@ -24,7 +24,7 @@ ex2-d = espace {article, presque}
 ex2-e = les infrarouges émis par le sol
 :::
 
-① **lumière** : le Soleil envoie de la lumière, que le sol absorbe · ② **infrarouges** : le sol réchauffé émet des infrarouges · ③ **gaz à effet de serre** : la couche de l'atmosphère qui absorbe une partie des infrarouges et en renvoie vers le sol (la flèche en pointillés) · ④ **espace** : le reste des infrarouges quitte la Terre.
+① **lumière** : le Soleil envoie de la lumière, que le sol absorbe · ② **infrarouges** : le sol réchauffé émet des infrarouges · ③ **gaz à effet de serre** : la couche de l'atmosphère qui absorbe une partie des infrarouges et en renvoie vers le sol (la flèche en pointillés) · ④ **espace** : la zone au-dessus de l'atmosphère, où part le reste des infrarouges.
 
 Les gaz à effet de serre absorbent surtout **les infrarouges émis par le sol**. La lumière du Soleil, elle, les traverse presque sans être absorbée.
 

@@ -24,7 +24,7 @@ Le vaccin entraîne le corps à reconnaître un microbe, sans tomber malade.
 [figure memoire 72mm]
 
 ::: astuce Une protection collective
-Plus il y a de vaccinés, moins le microbe circule : cela protège aussi ceux qui ne peuvent pas l'être (bébés, personnes très malades). Rougeole : plus de **95 %** de vaccinés à deux doses (Santé publique France).
+Plus il y a de vaccinés, moins le microbe circule : cela protège aussi ceux qui ne peuvent pas l'être (bébés, personnes très malades). Rougeole : il faut plus de **95 %** de vaccinés à deux doses pour bloquer sa circulation (Santé publique France).
 :::
 
 ::: explication

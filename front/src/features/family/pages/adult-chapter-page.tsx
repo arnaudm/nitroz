@@ -4,6 +4,7 @@ import { PageTitle } from '@/components/layout/page-title';
 import { Card } from '@/components/ui/card';
 import { Paper } from '@/components/ui/paper';
 import { ReportError } from '@/features/error-reports/sections/report-error';
+import { KeySheet } from '@/features/study-sessions/components/key-sheet';
 import { Stars } from '@/components/ui/stars';
 import { PageHeading } from '@/components/ui/typography';
 import { ApiError } from '@/lib/api-client';
@@ -77,18 +78,21 @@ export function AdultChapterPage() {
           )}
           {lessonHtml && <ReportError chapter={c.code} sheet="cours" formal />}
           {worksheets.map((w) =>
-            w.answerKeyHtml ? (
+            w.answerKey ? (
               <details key={w.number} className="rounded-(--r-l) border border-line bg-card">
                 <summary className="flex min-h-(--hit) cursor-pointer items-center px-5.5 py-3.5 font-bold">
                   Corrigé de la feuille {w.number}
                 </summary>
                 <div className="px-3 pb-3">
-                  <Paper
+                  <KeySheet
                     subject={c.subject}
                     subjectName={c.subjectName}
                     title={title}
-                    kind={`Corrigé de la feuille ${w.number}`}
-                    html={w.answerKeyHtml}
+                    kind={`Feuille d’exercices ${w.number}, corrigée`}
+                    html={w.answerKey.html}
+                    questions={w.answerKey.questions}
+                    calculator={w.answerKey.calculator}
+                    expected={w.answerKey.expected}
                   />
                   <ReportError
                     chapter={c.code}

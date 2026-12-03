@@ -315,14 +315,14 @@ L'explication d'un exercice s'adresse à l'élève : on le tutoie, on explique. 
 |---|---|---|---|---|
 | **quand** | après la réussite de la feuille (80 %) ou son 3e essai ; avant, l'API répond 403 | quand l'élève a fait la feuille ([US-36](us/US-36.md)) ; avant, « Le corrigé de la feuille 2 s'affichera quand Léo l'aura faite. » | à côté des fiches | à la validation |
 | texte avant le 1er exercice | en tête de la feuille | en tête | oui | non |
-| première forme, bonne option | dans le champ ([US-48](us/US-48.md)) | dans le champ (US-48) | avec [US-49](us/US-49.md) | non |
+| première forme, bonne option | sous la question à revoir ou hors note ([US-48](us/US-48.md)) | dans le champ (US-48) | dans le champ ([US-49](us/US-49.md)) | non |
 | autres formes, options, cible | jamais | jamais | jamais | la cible de sa zone |
 | critères « Attendu », « Accepté », « À revoir » | jamais (décidé par l'utilisateur le 02/12/2026) | jamais | non | ceux de sa zone |
 | explication de l'exercice | sous l'exercice | sous l'exercice | oui | celle de son exercice |
 | `::: erreurs-frequentes` | en fin de feuille | en fin de feuille | oui | oui |
 | `::: pour-le-parent` | jamais : il n'est pas envoyé au navigateur de l'élève | en fin de feuille | oui | jamais |
 
-Jusqu'à [US-48](us/US-48.md), l'étape corrigé de la séance et le corrigé côté adulte montrent la partie de la feuille comme un document : chaque explication sous le titre de son exercice, lu dans la feuille, sans les blocs de correction ; « Pour le parent » côté adulte seulement. Le PDF du corrigé (`8-corrige-1.pdf`, `9-corrige-2.pdf`) n'imprime pas les blocs de correction.
+Depuis [US-48](us/US-48.md), le corrigé est la feuille elle-même : l'élève y lit sa réponse à côté de la réponse attendue, l'adulte la réponse attendue dans chaque champ ; l'explication de chaque exercice suit l'exercice, dans un encadré « Corrigé de l'exercice N ». Depuis [US-49](us/US-49.md), le PDF du corrigé (`8-corrige-1.pdf`, `9-corrige-2.pdf`) imprime la feuille corrigée de l'adulte. Aucun n'affiche les blocs de correction.
 
 ## Le test des fiches
 

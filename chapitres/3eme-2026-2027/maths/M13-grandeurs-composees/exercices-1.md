@@ -6,7 +6,7 @@ calculatrice: oui
 
 ## Exercice 1 : Échauffement : convertir des durées
 
-Complète. *Exemple :* 1 h 30 min = 1,5 h.
+Complète. *Exemple :* 1 h 36 min = 1,6 h.
 
 ::::colonnes
 a) 2 h 15 min = [nombre ex1-a court] h

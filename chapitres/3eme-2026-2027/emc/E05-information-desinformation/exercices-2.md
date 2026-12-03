@@ -31,7 +31,7 @@ Coche la bonne réponse. *Exemple :* Une photo publiée sur un réseau social �
 > **Document 2 :** Clara, technicienne, découvre que son usine rejette en secret des produits toxiques dans une rivière. Sa direction ne fait rien : elle prévient alors l'autorité chargée de l'environnement. Son employeur veut ensuite la licencier. *(Situation écrite pour l'exercice.)*
 ::::
 
-1\. D'après le document 1, il agit « sans [texte ex3-a long] » et « de [texte ex3-b moyen] ».
+1\. D'après le document 1, il agit « sans [texte ex3-a long] » et « de [texte ex3-b long] ».
 
 2\. Clara révèle : [choix ex3-c] ○ un conflit personnel ○ une menace pour l'intérêt général ○ un petit secret
 

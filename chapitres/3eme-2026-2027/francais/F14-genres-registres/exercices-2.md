@@ -5,7 +5,7 @@ duree: 20 min
 
 ## Exercice 1 : Les marques du genre
 
-Écris le genre : **roman**, **poésie**, **théâtre**, **autobiographie** ou **argumentation**. *Exemple :* des répliques → théâtre
+Écris le genre : **roman**, **poésie**, **théâtre**, **autobiographie** ou **argumentation**. *Exemple :* un narrateur et des chapitres → roman
 
 ::::colonnes
 a) Des didascalies : [texte ex1-a moyen]

@@ -29,7 +29,7 @@ Recopie l'interacteur du diagramme. *Exemple :* « Ne pas dépasser 45 °C l'ét
 | c) Résister à un plongeon. | [texte ex2-c] |
 | d) Être portée d'une main. | [texte ex2-d] |
 
-e) Indice pour c), forme IPX… : [texte ex2-e moyen]
+e) Indice le plus bas qui convient pour c), forme IPX… : [texte ex2-e moyen]
 ::::
 
 ## Exercice 3 : Le thermostat le plus simple à régler — comme au brevet ⭐

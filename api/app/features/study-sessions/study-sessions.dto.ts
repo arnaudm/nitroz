@@ -8,6 +8,7 @@ import type {
 import type { AnswerValue } from '../../models/Answer';
 import type { ChapterContent } from '../tracks/chapters.service';
 import { getReminderHtml } from '../tracks/chapters.service';
+import type { ExpectedAnswer } from '../tracks/corrected-sheet';
 import type { FieldSize, Question } from '../tracks/worksheet';
 
 export const StartSession = z.object({
@@ -108,11 +109,29 @@ export interface StudySession {
   } | null;
 }
 
+// La feuille corrigée (US-48), après la réussite ou le 3e essai seulement
 export interface AnswerKey {
+  // la feuille, l'explication sous chaque exercice, les erreurs fréquentes en fin de feuille
   html: string;
+  // la première forme de chaque champ (HTML), les bonnes options de chaque choix
+  expected: Record<string, ExpectedAnswer>;
   // les questions à revoir du dernier essai, pour les regarder en premier
   toReview: { ref: string; label: string }[];
 }
+
+// Une question pour le navigateur : ni ses formes, ni ses bonnes options, ni son entrée
+export const questionView = (q: Question): QuestionView => ({
+  ref: q.ref,
+  kind: q.kind,
+  required: q.required,
+  label: q.label,
+  options: q.options,
+  ...(q.kind === 'check' ? { single: q.single ?? false } : {}),
+  lines: q.lines,
+  math: q.math ?? false,
+  ...(q.size ? { width: WIDTHS[q.size] } : {}),
+  ...(q.formula ? { formula: true } : {}),
+});
 
 type WorksheetData = Omit<NonNullable<StudySession['worksheet']>, 'questions'> & {
   questions: Question[];
@@ -149,18 +168,7 @@ export const serialize = (
       : null,
   worksheet: worksheet && {
     ...worksheet,
-    questions: worksheet.questions.map((q) => ({
-      ref: q.ref,
-      kind: q.kind,
-      required: q.required,
-      label: q.label,
-      options: q.options,
-      ...(q.kind === 'check' ? { single: q.single ?? false } : {}),
-      lines: q.lines,
-      math: q.math ?? false,
-      ...(q.size ? { width: WIDTHS[q.size] } : {}),
-      ...(q.formula ? { formula: true } : {}),
-    })),
+    questions: worksheet.questions.map(questionView),
   },
   result,
   summary,

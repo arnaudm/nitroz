@@ -5,7 +5,7 @@ duree: 20 min
 
 ## Exercice 1 : Analyser deux textes fondateurs
 
-*Exemple :* « Constitution du 4 octobre 1958 » → nature : une constitution ; année : 1958.
+*Exemple :* « Constitution du 4 octobre 1958 » → date : **4 octobre 1958**.
 
 > **Document 1 :** « La loi garantit à la femme, dans tous les domaines, des droits égaux à ceux de l'homme. […] Le droit de grève s'exerce dans le cadre des lois qui le réglementent. […] Elle [la Nation] garantit à tous […] la protection de la santé, la sécurité matérielle, le repos et les loisirs. »
 >
@@ -15,7 +15,7 @@ duree: 20 min
 >
 > *Ordonnance du 21 avril 1944, article 17.*
 
-1\. En quelle année le document 1 est-il adopté ? [nombre ex1-a moyen]
+1\. La date du document 1, telle que l'écrit sa source (jour, mois en lettres, année) : [texte ex1-e long]
 
 2\. Recopie le droit du document 1 qui permet aux salariés d'arrêter le travail : [texte ex1-b long]
 

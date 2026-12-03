@@ -5,7 +5,7 @@ duree: 20 min
 
 ## Exercice 1 : Deux positions opposées en 1954
 
-*Exemple :* pour « Charte de l'Organisation des Nations unies, 1945 », l'auteur, en sigle, est **ONU**.
+*Exemple :* pour « Charte de l'Organisation des Nations unies, 26 juin 1945 », l'auteur, en sigle, est **ONU** ; la date est **26 juin 1945**.
 
 > **Document 1 :** « BUT : L'Indépendance nationale par : — 1°) La restauration de l'Etat algérien souverain démocratique et social dans le cadre des principes islamiques. — 2°) Le respect de toutes les libertés fondamentales sans distinction de races et de confessions. […] MOYENS DE LUTTE : […] la continuation de la lutte par tous les moyens jusqu'à la réalisation de notre but. »
 >
@@ -23,7 +23,7 @@ duree: 20 min
 
 [rédaction ex1-d 2 lignes]
 
-5\. En quelle année l'Algérie devient-elle indépendante ? [nombre ex1-e moyen]
+5\. La date du document 1, telle que l'écrit sa source (jour, mois en lettres, année) : [texte ex1-f long]
 
 ## Exercice 2 : Développement construit — comme au brevet ⭐
 

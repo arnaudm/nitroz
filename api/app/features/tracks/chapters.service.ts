@@ -1,14 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { parseHTML } from 'linkedom';
-
 import { entriesOf, parseAnswerKey } from './answer-key';
+import { correctedSheetHtml, expectedAnswers } from './corrected-sheet';
+import type { ExpectedAnswer } from './corrected-sheet';
 import type { AnswerKeyDoc, KeySheet } from './answer-key';
 import { toDeclaredForm } from './declared-form';
 import type { DeclaredForm } from './declared-form';
 import { reminderOf } from './reminder';
-import { QUESTION_ID, renderFiche, renderInline } from './render';
+import { QUESTION_ID, renderFiche } from './render';
 import { exerciseOf } from './worksheet';
 import type { Question, WorksheetForm } from './worksheet';
 import { findChaptersDir, frontMatter, getTrack } from './tracks.service';
@@ -170,32 +170,40 @@ export const getWorksheetForm = (
   return form;
 };
 
-const answerKeys = new Map<string, string | null>();
+export interface CorrectedSheet {
+  form: WorksheetForm;
+  // la feuille, l'explication sous chaque exercice (corrected-sheet.ts)
+  html: string;
+  expected: Record<string, ExpectedAnswer>;
+}
 
-// Le corrigé d'une feuille, tel qu'il s'affiche ; forStudent : sans « Pour le parent »,
-// qui ne part jamais vers le navigateur de l'élève
-export const getAnswerKeyHtml = (
+const correctedSheets = new Map<string, CorrectedSheet | null>();
+
+// La feuille corrigée (US-48), préparée une fois puis gardée en mémoire ; forStudent : sans
+// « Pour le parent », qui ne part jamais vers le navigateur de l'élève
+export const getCorrectedSheet = (
   trackCode: string,
   code: string,
-  worksheet: number,
+  worksheet: 1 | 2,
   { forStudent }: { forStudent: boolean },
-) => {
+): CorrectedSheet | null => {
   const key = `${trackCode}/${code}/${worksheet}/${forStudent ? 'student' : 'adult'}`;
-  if (answerKeys.has(key)) {
-    return answerKeys.get(key)!;
+  if (correctedSheets.has(key)) {
+    return correctedSheets.get(key)!;
   }
   const dir = chapterDir(trackCode, code);
-  const html = dir
-    ? answerKeyHtmlOf(
-        path.join(dir, 'corrige.md'),
+  const sheet = dir
+    ? correctedSheetOfFiles(
         path.join(dir, `exercices-${worksheet}.md`),
+        path.join(dir, 'corrige.md'),
+        code,
         worksheet,
-        (name) => `/api/tracks/${trackCode}/chapters/${code}/figures/${name}`,
+        `/api/tracks/${trackCode}/chapters/${code}/figures/`,
         { forStudent },
       )
     : null;
-  answerKeys.set(key, html);
-  return html;
+  correctedSheets.set(key, sheet);
+  return sheet;
 };
 
 const reminders = new Map<string, string | null>();
@@ -263,45 +271,24 @@ export const formOfFiles = (
   return declared;
 };
 
-// Le corrigé d'une feuille, tel qu'il s'affiche : sans ses blocs de correction, chaque
-// explication sous le titre de son exercice lu dans la feuille ; forStudent : sans « Pour
-// le parent », qui ne part jamais vers le navigateur de l'élève
-export const answerKeyHtmlOf = (
-  keyFile: string,
+// La feuille corrigée, lue dans ses fichiers : la feuille en formulaire, son corrigé en
+// HTML, les réponses attendues à part ; null sans la partie « # Feuille N » du corrigé
+export const correctedSheetOfFiles = (
   file: string,
-  worksheet: number,
-  imageUrl: (name: string) => string,
-  { forStudent = false }: { forStudent?: boolean } = {},
-) => {
-  if (!fs.existsSync(keyFile)) {
+  keyFile: string,
+  code: string,
+  worksheet: 1 | 2,
+  figures: string,
+  { forStudent }: { forStudent: boolean },
+): CorrectedSheet | null => {
+  if (!fs.existsSync(file)) {
     return null;
   }
-  const part = renderFiche(keyFile, imageUrl)
-    .split(/(?=<h1[^>]*>)/)
-    .find((p) => new RegExp(`^<h1[^>]*>\\s*Feuille ${worksheet}\\b`).test(p));
-  if (!part) {
-    return null;
-  }
-  const titles = new Map(
-    [...fs.readFileSync(file, 'utf8').matchAll(/^## (Exercice (\d+)\b.*)$/gm)].map(
-      ([, heading, n]) => [n, heading.trim()],
-    ),
-  );
-  const { document } = parseHTML(
-    `<!doctype html><html><body><div id="k">${part.replace(/^<h1[^>]*>[\s\S]*?<\/h1>\s*/, '')}</div></body></html>`,
-  );
-  const root = document.getElementById('k')!;
-  for (const h2 of root.querySelectorAll('h2')) {
-    const n = /^Exercice (\d+)$/.exec(h2.textContent?.trim() ?? '')?.[1];
-    const title = n && titles.get(n);
-    if (title) {
-      h2.innerHTML = renderInline(title);
-    }
-  }
-  if (forStudent) {
-    root.querySelectorAll('.pour-le-parent').forEach((box) => box.remove());
-  }
-  return root.innerHTML;
+  const { form } = formOfFiles(file, keyFile, code, worksheet, figures);
+  const html = correctedSheetHtml(form.html, keyFile, worksheet, (name) => `${figures}${name}`, {
+    forStudent,
+  });
+  return html === null ? null : { form, html, expected: expectedAnswers(form.questions) };
 };
 
 // Une feuille telle que l'IA la lit : chaque champ en [...], les options des choix avec

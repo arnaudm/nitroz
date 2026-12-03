@@ -49,11 +49,11 @@ Cause : pourquoi. But : pour obtenir quoi. Concession : malgré quoi.
 1. Un **nom juste avant**, que le mot reprend ? → **relative**.
 2. Après *dire, penser, vouloir…* + *que* ? → **complétive**.
 3. Après *demander, savoir, ignorer…* + *si, où, pourquoi…* ? → **interrogative indirecte**.
-4. On peut la **déplacer** ou la **supprimer** ? → **circonstancielle**.
+4. On peut la **déplacer** et la **supprimer** ? → **circonstancielle**.
 :::
 
 ::: explication
-Pose-toi les questions dans l'ordre, comme un détective : d'abord « y a-t-il un nom juste avant ? », puis « quel verbe vient avant ? », puis « puis-je la déplacer ? ».
+Pose-toi les questions dans l'ordre, comme un détective : d'abord « y a-t-il un nom juste avant ? », puis « quel verbe vient avant ? », puis « puis-je la déplacer et la supprimer ? ».
 
 [plus simple]
 Je regarde ce qu'il y a juste avant le mot subordonnant.

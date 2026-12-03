@@ -72,8 +72,8 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 | [US-45](us/US-45.md) | Suivre les inscriptions et l'activité du site | ✅ Livrée le 30/11/2026 |
 | [US-46](us/US-46.md) | Dépanner un compte | ✅ Livrée le 30/11/2026 |
 | [US-47](us/US-47.md) | Recopier l'unité sans être compté à revoir | ✅ Livrée le 30/11/2026 |
-| [US-48](us/US-48.md) | Lire le corrigé sur ma feuille, avec la même mise en page | À faire |
-| [US-49](us/US-49.md) | Imprimer une fiche telle que je la vois sur le site | À faire |
+| [US-48](us/US-48.md) | Lire le corrigé sur ma feuille, avec la même mise en page | ✅ Livrée le 02/12/2026 |
+| [US-49](us/US-49.md) | Imprimer une fiche telle que je la vois sur le site | ✅ Livrée le 02/12/2026 (PDF à régénérer) |
 | [US-50](us/US-50.md) | Arriver dans mon espace quand je suis déjà connecté | ✅ Livrée le 30/11/2026 |
 | [US-51](us/US-51.md) | Savoir que ma réponse est presque juste, à l'orthographe près | ✅ Livrée le 01/12/2026 |
 | [US-52](us/US-52.md) | Écrire une feuille d'exercices qui déclare ce que l'élève saisit, et un corrigé qui déclare comment le vérifier | ✅ Livrée le 02/12/2026 |

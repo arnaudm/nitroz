@@ -25,7 +25,7 @@ ex2-b = comme A
 ## Exercice 3
 
 ::: correction
-ex3-a = 1/4 | 0,25
+ex3-a = 0,25 | 1/4
 ex3-b = 750 {unité tr/min}
 ex3-c = un réducteur
 ex3-d = 300 {unité tr/min}
@@ -90,7 +90,7 @@ ex2-c = moins vite
 ## Exercice 3
 
 ::: correction
-ex3-a = 1/4 | 0,25
+ex3-a = 0,25 | 1/4
 ex3-b = 48
 :::
 
@@ -100,11 +100,12 @@ ex3-b = 48
 ## Exercice 4
 
 ::: correction
+ex4-e = transmet le mouvement
 ex4-a
-  Attendu : **transmet** ; **rotation → rotation** ; le tambour tourne dans le **même sens** que la poulie du moteur.
-  Accepté : « le moteur tourne et le tambour tourne aussi » pour rotation → rotation.
-  À revoir : « transforme » ; le sens de rotation oublié, ou « sens inverse » (c'est le cas d'un engrenage).
-ex4-b = 1/4 | 0,25
+  Attendu : **rotation → rotation** (le moteur tourne, le tambour tourne aussi) ; le tambour tourne dans le **même sens** que la poulie du moteur.
+  Accepté : « le mouvement reste une rotation » pour rotation → rotation.
+  À revoir : « rotation → translation » ; le sens de rotation oublié, ou « sens inverse » (c'est le cas d'un engrenage).
+ex4-b = 0,25 | 1/4
 ex4-c = 16 {unité cm}
 ex4-d
   Attendu : le **rapport** avec les diamètres ($\dfrac{4}{16}$) ; le **calcul** $1\,400 \times \dfrac{1}{4} = 350$ tr/min ; la **conclusion** : c'est la vitesse demandée.
@@ -112,14 +113,14 @@ ex4-d
   À revoir : le rapport à l'envers ($\dfrac{16}{4}$) ; un calcul sans conclusion.
 :::
 
-1. Réponse modèle : *Le mécanisme transmet le mouvement : le moteur tourne et le tambour tourne aussi, c'est une rotation dans les deux cas. Avec une courroie, le tambour tourne dans le même sens que le moteur.*
+1. **Transmet le mouvement**. Réponse modèle : *Le moteur tourne et le tambour tourne aussi, c'est une rotation dans les deux cas. Avec une courroie, le tambour tourne dans le même sens que le moteur.*
 2. $r = \dfrac{350}{1\,400} = \dfrac{1}{4}$ (ou 0,25). La poulie du tambour doit être 4 fois plus grande que celle du moteur : $4 \times 4 = $ **16** cm.
 3. Réponse modèle : *Avec la poulie de 16 cm, $r = \dfrac{4}{16} = \dfrac{1}{4}$. Le tambour tourne à $1\,400 \times \dfrac{1}{4} = 350$ tr/min : c'est bien la vitesse demandée.*
 
 ::: erreurs-frequentes
 - Diviser dans le mauvais sens : $\dfrac{1\,400}{350} = 4$ n'est pas le rapport, c'est son inverse.
 - Choisir la plus petite poulie « pour aller vite » : ici, il faut ralentir le tambour, donc une grande poulie.
-- Dans la question 1, répondre seulement « transmet » : il faut dire pourquoi (rotation → rotation) et donner le sens.
+- Dans la question 1, cocher « transmet » sans dire pourquoi (rotation → rotation) ni donner le sens.
 :::
 
 ::: pour-le-parent

@@ -1,6 +1,7 @@
 ---
 titre: Ressources naturelles et développement durable
 duree: 20 min
+calculatrice: non
 ---
 
 ## Exercice 1 : Ce qu'il faut savoir

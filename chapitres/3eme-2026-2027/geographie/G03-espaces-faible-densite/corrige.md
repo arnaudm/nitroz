@@ -67,7 +67,7 @@ ex1-c
   Attendu : il faut **45 minutes** de voiture pour voir un **médecin**.
   Accepté : « le médecin est loin ».
   À revoir : un atout ; une difficulté qui n'est pas dans le texte.
-ex1-e = désert médical {article, presque}
+ex1-e = désert médical | déserts médicaux | éloignement des services {article, presque}
 ex1-f = néoruraux | néorural | néo-ruraux | néo-rural {article, presque}
 ex1-d
   Attendu : ils viennent de **grandes villes** (**Montpellier**, **Lyon**) ; la **fibre** leur permet de **travailler à distance**.

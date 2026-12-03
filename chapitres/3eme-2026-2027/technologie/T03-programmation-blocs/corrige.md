@@ -84,13 +84,13 @@ ex2-b = 50
 ex2-c = éteindre le voyant rouge {presque}
 ex2-d = 0
 ex2-e = éteindre le voyant rouge {presque}
-ex2-f = température {article, presque}
-ex2-g = vitesse {article, presque}
-ex2-h = voyant rouge {article, presque}
+ex2-f = température | capteur de température {article, presque}
+ex2-g = vitesse | moteur | ventilateur | vitesse du ventilateur {article, presque}
+ex2-h = voyant rouge | voyant {article, presque}
 :::
 
 1. a) **température** $> 25$ (on est déjà dans le « sinon » du premier test) · b) **50** · c) **éteindre le voyant rouge** · d) **0** · e) **éteindre le voyant rouge**
-2. Entrée : **température** (mesurée par le capteur). Sorties, dans l'ordre du programme : **vitesse** (du ventilateur) puis **voyant rouge**.
+2. Entrée : **température** (mesurée par le capteur de température). Sorties, dans l'ordre du programme : **vitesse** (du moteur du ventilateur) puis **voyant rouge**. Nommer le constituant (le capteur, le moteur, le voyant) est juste aussi.
 
 ::: erreurs-frequentes
 - Mettre le test **avant** la boucle : le détecteur n'est alors regardé qu'une fois, au démarrage.

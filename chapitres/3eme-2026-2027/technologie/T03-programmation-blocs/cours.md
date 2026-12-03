@@ -2,6 +2,8 @@
 titre: Programmer un objet par blocs
 ---
 
+## 1. Algorithme et programme
+
 ::: definition Algorithme et programme
 Un **algorithme** est une suite d'instructions écrites en français pour résoudre un problème. Un **programme**, c'est cet algorithme traduit dans un langage que la carte comprend, par exemple des **blocs** (Scratch, mBlock, MakeCode).
 :::
@@ -35,7 +37,7 @@ Mesurer, comparer à 20 cm, allumer ou éteindre, et recommencer sans arrêt.
 :::
 ::::
 
-## 1. Les briques d'un programme
+## 2. Les briques d'un programme
 
 | Notion | À quoi ça sert | Exemple |
 |---|---|---|
@@ -45,6 +47,8 @@ Mesurer, comparer à 20 cm, allumer ou éteindre, et recommencer sans arrêt.
 | **Boucle** | Répéter des instructions | *répéter 4 fois*, *répéter indéfiniment*, *répéter jusqu'à* |
 | **Opérateurs** | Calculer, comparer, combiner des tests | *+ − × ÷* ; *< > =* ; **ET**, **OU**, **NON** |
 | **Sous-programme** | Regrouper des instructions sous un nom | *définir « ouvrir la porte »* |
+
+## 3. Compléter un programme
 
 ::: methode Compléter un programme à partir d'un tableau (question du brevet)
 1. Je repère la **variable testée** et les **valeurs limites** (seuils).

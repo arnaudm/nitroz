@@ -58,7 +58,7 @@ ex3-d
 ## Exercice 1
 
 ::: correction
-ex1-a = 1967
+ex1-e = 28 décembre 1967 {article}
 ex1-b = en pharmacie {presque}
 ex1-c = l'exception
 ex1-d
@@ -67,7 +67,7 @@ ex1-d
   À revoir : les deux lois inversées (la contraception en 1975, l'IVG en 1967) ; une seule des deux lois expliquée.
 :::
 
-1. **1967** : la loi Neuwirth est datée du 28 décembre 1967.
+1. **28 décembre 1967** : la date de la loi Neuwirth (document 1) est écrite sous le texte.
 2. **en pharmacie** : « Elle est exclusivement effectuée en pharmacie ».
 3. **L'exception** : « l'avortement doit rester l'exception, l'ultime recours pour des situations sans issue ».
 4. Exemple : *Avec la loi Neuwirth de 1967, les femmes peuvent utiliser la pilule et choisir le moment d'avoir un enfant. Avec la loi Veil de 1975, une femme en situation de détresse peut demander une IVG à un médecin, ce qui était puni avant. Les femmes décident davantage de leur vie et peuvent mieux concilier études, travail et famille.*

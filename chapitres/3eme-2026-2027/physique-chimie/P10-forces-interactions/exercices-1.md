@@ -1,6 +1,7 @@
 ---
 titre: Actions mécaniques et forces
 duree: 15 min
+calculatrice: oui
 ---
 
 ## Exercice 1 : Contact ou à distance ?
@@ -59,11 +60,13 @@ d) Valeur : $F =$ [nombre ex3-d court] N
 
 > **Document.** Une lampe de 2,5 kg est suspendue au plafond par un fil. Elle est immobile.
 
-1. Quelles actions s'exercent sur la lampe ? Sont-elles de contact ou à distance ?
+1. Quel objet exerce sur la lampe une action de contact ? Lequel exerce une action à distance ?
 2. Calcule le poids de la lampe ($P = m \times g$, avec $g = 9{,}8$ N/kg).
 3. On représente le poids avec l'échelle 1 cm pour 5 N. Calcule la longueur de la flèche.
 4. Donne la direction, le sens et la valeur de la force exercée par le fil. Justifie.
 
 [calcul ex4-a 4 lignes]
+
+Action de contact : [texte ex4-e moyen] · action à distance : [texte ex4-f moyen]
 
 Poids : [nombre ex4-b moyen] N · longueur de la flèche : [nombre ex4-c court] cm · force du fil : [nombre ex4-d moyen] N

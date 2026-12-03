@@ -22,7 +22,7 @@ e) La mégalopole européenne va de : [choix ex1-e] ○ Londres à Milan ○ Mad
 Écris la lettre de la définition. *Exemple :* Erasmus+ → [exemple=E]
 
 ::::colonnes
-a) Frontalier : [texte ex2-a court]
+a) Mégalopole : [texte ex2-e court]
 
 b) Région transfrontalière : [texte ex2-b court]
 
@@ -33,7 +33,7 @@ d) Citoyenneté européenne : [texte ex2-d court]
 [colonne]
 
 **A.** Espace moins riche, loin du centre\
-**B.** Personne qui vit dans un pays, travaille dans le voisin\
+**B.** Espace le plus peuplé et le plus riche d'Europe, au cœur de l'UE\
 **C.** Droit de voter aux élections européennes\
 **D.** Espace qui coopère des deux côtés d'une frontière\
 **E.** Programme pour étudier dans un autre pays de l'UE *(exemple)*

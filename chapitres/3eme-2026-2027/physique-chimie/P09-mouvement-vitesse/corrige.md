@@ -98,11 +98,12 @@ ex2-e = 30 {unité min}
 
 ::: correction
 ex3-a
-  Attendu : question 1, un mouvement **rectiligne uniforme**, justifié par des **distances égales** (12 m) pendant des durées égales (2 s) ; question 2, une distance divisée par sa durée entre 0 et 8 s (48 ÷ 8), puis la conversion en km/h (× 3,6) ; question 3, des distances qui **diminuent** (8 m, puis 4 m toutes les 2 s) : le mouvement est **ralenti**.
+  Attendu : question 1, des **distances égales** (12 m) parcourues pendant des durées égales (2 s) ; question 2, une distance divisée par sa durée entre 0 et 8 s (48 ÷ 8), puis la conversion en km/h (× 3,6) ; question 3, des distances qui **diminuent** (8 m, puis 4 m toutes les 2 s) : le mouvement est **ralenti**.
   Accepté : « 12 ÷ 2 » ou « 24 ÷ 4 » pour la vitesse ; le calcul sans formule en lettres ; « elle freine » pour ralenti.
   À revoir : 60 ÷ 12 (la descente entière, qui n'est pas uniforme) ; la formule inversée (8 ÷ 48) ; une division par 3,6 pour passer en km/h.
 ex3-b = 6 {unité m/s}
 ex3-c = 21,6 {unité km/h}
+ex3-d = rectiligne uniforme
 :::
 
 1. Entre 0 et 8 s, la skieuse parcourt **12 m toutes les 2 s** : des distances égales pendant des durées égales. Sa trajectoire est une droite : son mouvement est **rectiligne uniforme**.

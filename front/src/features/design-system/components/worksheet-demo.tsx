@@ -9,8 +9,13 @@ import { isFilled } from '@/features/study-sessions/types';
 import type { AnswerValue } from '@/features/study-sessions/types';
 import { useFieldSlots } from '@/features/study-sessions/use-field-slots';
 
+import { KeySheet } from '@/features/study-sessions/components/key-sheet';
+
 import {
+  ADULT_KEY_HTML,
+  ANSWER_KEY,
   CORRECTED,
+  KEY_RESULT,
   FORMULA_HTML,
   FORMULA_QUESTIONS,
   QUESTIONS,
@@ -94,6 +99,46 @@ export function CorrectedDemo() {
       editable={new Set(CORRECTED.result.editable)}
       answers={answers}
       onChange={(ref, value) => setAnswers((a) => ({ ...a, [ref]: value }))}
+    />
+  );
+}
+
+// « Je pense que ma réponse est juste », sans envoi
+function reportDemo() {
+  return (
+    <button type="button" className="text-xs font-bold underline underline-offset-4">
+      Je pense que ma réponse est juste
+    </button>
+  );
+}
+
+// La feuille corrigée de l'élève (US-48) : la réponse attendue sous ce qui n'est pas juste,
+// l'explication sous chaque exercice
+export function AnswerKeyDemo() {
+  return (
+    <CorrectedSheet
+      session={{ ...STUDY_SESSION, step: 'answer_key', result: KEY_RESULT }}
+      worksheet={CORRECTED.worksheet}
+      result={KEY_RESULT}
+      answerKey={ANSWER_KEY}
+      questionAction={reportDemo}
+    />
+  );
+}
+
+// La feuille corrigée de l'adulte : les réponses attendues dans les champs, sans celles de
+// l'élève, « Pour le parent » en fin de feuille
+export function AdultKeyDemo() {
+  return (
+    <KeySheet
+      subject="maths"
+      subjectName="Mathématiques"
+      title={title}
+      kind="Feuille d’exercices 1, corrigée"
+      html={ADULT_KEY_HTML}
+      questions={QUESTIONS}
+      calculator={false}
+      expected={ANSWER_KEY.expected}
     />
   );
 }

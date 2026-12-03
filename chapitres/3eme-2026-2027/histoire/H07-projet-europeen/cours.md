@@ -29,7 +29,7 @@ Produire ensemble ce qui sert à faire la guerre, pour ne plus se faire la guerr
 
 ## 3. Élargir : de 6 à 27 pays
 
-De nouveaux pays entrent : **9** en 1973 (Royaume-Uni, Irlande, Danemark), **12** en 1986 (Grèce, Espagne, Portugal), **15** en 1995, **27** en 2007, dont 10 anciens pays communistes de l'Est, **28** en 2013. Mais les citoyens doutent parfois : en 2005, les Français rejettent par référendum un projet de Constitution européenne ; le **31 janvier 2020**, le Royaume-Uni quitte l'UE (**Brexit**).
+De nouveaux pays entrent : **9** en 1973 (Royaume-Uni, Irlande, Danemark), **10** en 1981 (Grèce), **12** en 1986 (Espagne, Portugal), **15** en 1995, **27** en 2007, dont 10 anciens pays communistes de l'Est, **28** en 2013. Mais les citoyens doutent parfois : en 2005, les Français rejettent par référendum un projet de Constitution européenne ; le **31 janvier 2020**, le Royaume-Uni quitte l'UE (**Brexit**).
 
 ::::colonnes
 ::: exemple Approfondir ou élargir ?

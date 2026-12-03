@@ -23,7 +23,7 @@ Dans un régime totalitaire, le pouvoir ne se contente pas d'interdire qu'on le 
 Un chef et un parti unique veulent tout contrôler, même les pensées, par la propagande et par la peur.
 :::
 
-| | URSS de **Staline** (1924-1953) | Allemagne nazie d'**Hitler** (1933-1945) |
+| Critère | URSS de **Staline** (1924-1953) | Allemagne nazie d'**Hitler** (1933-1945) |
 |---|---|---|
 | **Arrivée au pouvoir** | Après la mort de Lénine (1924) | Nommé chancelier le **30 janvier 1933**, légalement |
 | **Idéologie** | Communisme : une société sans classes sociales | Nazisme : **racisme**, **antisémitisme**, conquête d'un « espace vital » |

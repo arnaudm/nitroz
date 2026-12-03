@@ -49,7 +49,7 @@ En France, 3 emplois sur 4 sont dans les services.
 5. **Autoroute** et **voie ferrée** vers l'intérieur
 6. **Porte-conteneurs** venu du monde entier
 
-Ouvertes sur le monde, les ZIP importent et exportent : c'est la **littoralisation**.
+Ports, usines et habitants se concentrent sur les côtes : c'est la **littoralisation**.
 ::::
 
 ## 3. Des évolutions : gagnants et perdants

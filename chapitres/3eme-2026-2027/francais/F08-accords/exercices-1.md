@@ -53,6 +53,6 @@ f) Mes sœurs restent *(silencieux)* [texte ex2-f moyen].
 | e) Mes sœurs ont … le match. *(gagner)* | [texte ex3-e] |
 | f) Cette lettre a été … par Tom. *(écrire)* | [texte ex3-f] |
 
-g) Explique l'accord de *mangées* dans la phrase c).
+g) Explique l'accord du participe passé de la phrase c).
 
 [rédaction ex3-g 2 lignes]

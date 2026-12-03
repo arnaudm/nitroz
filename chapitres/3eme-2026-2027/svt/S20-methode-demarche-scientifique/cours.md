@@ -57,7 +57,7 @@ Tout pareil, sauf une seule chose.
 [colonne]
 
 ::: exemple
-| | Test | Témoin |
+| Critère | Test | Témoin |
 |---|---|---|
 | Coton | **sec** | **humide** |
 | Graines de radis | 20 | 20 |
@@ -79,7 +79,7 @@ Une seule différence entre les deux lots : l'eau.
 ::::colonnes
 ::: methode Comparer, puis conclure
 1. Je **compare** le test et le témoin, avec les valeurs : 0 graine germée sur 20, contre 18 sur 20.
-2. Résultats **différents** : le facteur a un effet, l'hypothèse est **validée**. Résultats **identiques** : elle est **invalidée**.
+2. Résultats **conformes à la conséquence prévue** : l'hypothèse est **validée**. Sinon (résultats identiques, ou écart dans l'autre sens) : elle est **invalidée**.
 3. Je **réponds au problème** : les graines de radis ont besoin d'eau pour germer.
 :::
 
@@ -112,5 +112,5 @@ Une seule chose à la fois, et je ne conclus que sur ce que j'ai testé.
 - **Problème** = une question ; **hypothèse** = une réponse possible, à tester
 - « **Si** l'hypothèse est juste, **alors**… » : la conséquence vérifiable
 - **Un seul facteur** change ; le **témoin** sert de point de comparaison
-- Résultats différents : hypothèse **validée** ; identiques : **invalidée**
+- Résultats conformes à la conséquence prévue : hypothèse **validée** ; sinon : **invalidée**
 :::

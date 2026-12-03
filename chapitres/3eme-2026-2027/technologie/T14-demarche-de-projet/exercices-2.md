@@ -1,6 +1,7 @@
 ---
 titre: La démarche de projet
 duree: 20 min
+calculatrice: non
 ---
 
 ## Exercice 1 : Vrai ou faux ?
@@ -47,7 +48,7 @@ Durée totale du projet : [nombre ex2-g court] séances
 **Document 3 — tâches décidées :** T1 choisir une batterie plus grosse (1 séance) ; T2 attendre la livraison (2 séances, après T1) ; T3 refaire le test d'autonomie (1 séance, après T2) ; T4 redessiner un boîtier vissé (2 séances, sans attendre).
 
 2\. Durée minimale pour tout finir : [nombre ex3-d court] séances\
-La présentation a lieu dans 4 séances. Le projet sera-t-il prêt à temps ? [choix ex3-e] ○ oui ○ non
+Il reste 4 séances de travail avant la présentation. Le projet sera-t-il prêt à temps ? [choix ex3-e] ○ oui ○ non
 
 3\. La nouvelle batterie pèse **150 g de plus**. L'exigence 1 sera-t-elle encore respectée ? [choix ex3-f] ○ oui ○ non
 

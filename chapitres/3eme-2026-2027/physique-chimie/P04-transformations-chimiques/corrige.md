@@ -54,6 +54,7 @@ ex4-a
 ex4-b = dioxyde de carbone | CO₂ {article, presque}
 ex4-c = 2,6 {unité g}
 ex4-d = 55 {unité g}
+ex4-e = oui
 :::
 
 1. C'est du **dioxyde de carbone** : le gaz trouble l'eau de chaux, et c'est le test du dioxyde de carbone.

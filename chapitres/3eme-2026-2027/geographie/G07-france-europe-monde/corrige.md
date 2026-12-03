@@ -60,14 +60,14 @@ ex3-e
 ## Exercice 1
 
 ::: correction
-ex1-a = les États-Unis
-ex1-b = la Chine
+ex1-f = géopolitique
+ex1-g = la 2e ZEE du monde
 ex1-c = membre permanent
 ex1-d = en Afrique
 ex1-e = l'OTAN
 :::
 
-a) **Les États-Unis** : 21,0 % des ventes de l'UE · b) **La Chine** : 22,3 % des achats de l'UE · c) **Membre permanent**, comme les États-Unis, la Chine, la Russie et le Royaume-Uni · d) **En Afrique** : le français y est parlé par la majorité des francophones · e) **L'OTAN**, une alliance militaire avec les États-Unis : l'UE n'a pas d'armée commune.
+a) **Géopolitique** : l'arme nucléaire fait partie de la puissance militaire · b) **La 2e ZEE du monde** : à 97 % grâce aux territoires ultramarins · c) **Membre permanent**, comme les États-Unis, la Chine, la Russie et le Royaume-Uni · d) **En Afrique** : le français y est parlé par la majorité des francophones · e) **L'OTAN**, une alliance militaire avec les États-Unis : l'UE n'a pas d'armée commune.
 
 ## Exercice 2
 
@@ -85,7 +85,7 @@ a) **L** : sans armée commune, l'UE pèse moins dans les conflits · b) **A** �
 ## Exercice 3
 
 ::: correction
-ex3-a = Chine {article, presque}
+ex3-h = Suisse {article, presque}
 ex3-g = États-Unis ; Royaume-Uni {sans ordre, article}
 ex3-d = 42,4 {unité %}
 ex3-e = oui
@@ -95,7 +95,7 @@ ex3-f
   À revoir : seulement la puissance, sans limite ; aucun chiffre du document ; clients et fournisseurs inversés.
 :::
 
-1. **La Chine** : 22,3 % de ce que l'UE achète.
+1. **La Suisse** : 8,3 % de ce que l'UE vend hors de l'UE, derrière les États-Unis et le Royaume-Uni.
 2. **États-Unis** et **Royaume-Uni** : ce sont à la fois des clients et des fournisseurs de l'UE.
 3. **42,4** % : $21{,}0 + 13{,}1 + 8{,}3 = 42{,}4$.
 4. **Oui** : elle a vendu 128 milliards d'euros de plus qu'elle n'a acheté.

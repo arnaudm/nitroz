@@ -40,4 +40,4 @@ d) L'adjectif non respecté : [texte ex2-d moyen]
 
 3\. En au moins quatre phrases et avec les documents, explique aux élèves pourquoi ce n'est pas la liberté d'expression.
 
-[rédaction ex3-c 4 lignes]
+[rédaction ex3-c 6 lignes]

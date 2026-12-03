@@ -80,5 +80,5 @@ Le meilleur sac : [choix ex4-b] ○ A ○ B
 
 [calcul ex4-c 2 lignes]
 
-Au minimum : [nombre ex4-d court] jeton rouge
+Au minimum : [nombre ex4-d court] jeton(s) rouge(s)
 ::::

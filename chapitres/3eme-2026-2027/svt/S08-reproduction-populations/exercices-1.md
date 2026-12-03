@@ -54,7 +54,7 @@ Au printemps, la femelle pond environ 1 500 œufs dans une mare ; le mâle libè
 [rédaction ex3-a 2 lignes]
 
 2\. Relève les adultes par ponte : [nombre ex3-b court]\
-Œufs perdus (calcule) : [nombre ex3-c moyen]
+Œufs qui ne deviennent pas des adultes (calcule) : [nombre ex3-c moyen]
 ::::
 
 3\. Une ponte donne 3 adultes, pour 2 parents. Explique pourquoi la population de la mare se maintient malgré ces pertes, puis cite une condition du milieu qui pourrait la faire diminuer.

@@ -5,7 +5,7 @@ duree: 20 min
 
 ## Exercice 1 : Deux lois sur la vie des femmes
 
-*Exemple :* « Ordonnance du 21 avril 1944 » → nature : un texte de loi ; année : 1944.
+*Exemple :* « Ordonnance du 21 avril 1944 » → date : **21 avril 1944**.
 
 > **Document 1 :** « La fabrication et l'importation des contraceptifs sont autorisées dans les conditions fixées par un règlement d'administration publique. […] La vente des produits, médicaments et objets contraceptifs est subordonnée à une autorisation de mise sur le marché, délivrée par le ministre des affaires sociales. Elle est exclusivement effectuée en pharmacie. »
 >
@@ -15,7 +15,7 @@ duree: 20 min
 >
 > *Simone Veil, ministre de la Santé, discours à l'Assemblée nationale, 26 novembre 1974.*
 
-1\. En quelle année la contraception est-elle autorisée ? [nombre ex1-a moyen]
+1\. La date de la loi qui autorise la contraception, telle que l'écrit la source (jour, mois en lettres, année) : [texte ex1-e long]
 
 2\. Où les contraceptifs sont-ils vendus ? Écris les deux mots du texte : [texte ex1-b moyen]
 

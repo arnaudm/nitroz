@@ -1,6 +1,7 @@
 ---
 titre: Combustions, corrosion et gaz à effet de serre
 duree: 20 min
+calculatrice: non
 ---
 
 ## Exercice 1 : Les mots du chapitre
@@ -44,6 +45,6 @@ b) Dans un garage fermé, le barbecue forme un gaz toxique : [choix ex3-b] ○ d
 3. Un élève pensait que la rouille « ronge » le clou. Explique pourquoi sa masse a augmenté.
 4. Propose un moyen de protéger un clou de la rouille.
 
-[calcul ex4-a 3 lignes formule]
+[calcul ex4-a 4 lignes formule]
 
 Masse fixée sur le clou : [nombre ex4-b moyen] g

@@ -9,7 +9,7 @@ calculatrice: oui
 ::::colonnes
 Le triangle $EFG$ est rectangle en $F$. Écris le nom du côté, ou le rapport, avec les lettres de chaque côté dans l'ordre alphabétique.
 
-*Exemples :* l'hypoténuse est $EG$ ; $\cos \widehat{G} = \dfrac{FG}{EG}$.
+*Exemples*, dans un triangle $ABC$ rectangle en $A$ : l'hypoténuse est $BC$ ; $\cos \widehat{B} = \dfrac{AB}{BC}$.
 
 [figure efg 36mm]
 

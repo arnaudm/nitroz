@@ -1,6 +1,7 @@
 ---
 titre: Modéliser et fabriquer
 duree: 20 min
+calculatrice: oui
 ---
 
 ## Exercice 1 : Les étapes en CAO

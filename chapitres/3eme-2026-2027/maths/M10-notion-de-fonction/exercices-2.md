@@ -34,7 +34,7 @@ d) L'antécédent de $-14$ est [nombre ex2-d court]
 
 ## Exercice 3 : Compléter un tableau de valeurs
 
-On donne $g(x) = x^2 - 4$. Complète le tableau. *Exemple :* $g(1) = 1^2 - 4 = -3$.
+On donne $g(x) = x^2 - 4$. Complète le tableau. *Exemple :* $g(4) = 4^2 - 4 = 12$.
 
 | $x$ | $-3$ | $-1$ | $0$ | $2$ | $5$ |
 |---|---|---|---|---|---|

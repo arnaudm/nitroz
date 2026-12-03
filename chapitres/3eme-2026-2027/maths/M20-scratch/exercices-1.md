@@ -1,6 +1,7 @@
 ---
 titre: Scratch : lire, compléter et corriger un programme
 duree: 15 min
+calculatrice: non
 ---
 
 ## Exercice 1 : Échauffement : que vaut x à la fin ?

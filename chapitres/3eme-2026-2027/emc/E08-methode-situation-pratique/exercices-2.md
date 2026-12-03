@@ -42,4 +42,4 @@ e) À qui ce texte s'adresse-t-il ? [choix ex2-e] ○ au ministre ○ aux élèv
 
 4\. En au moins quatre phrases, explique aux élèves du collège la proposition de la principale et son lien avec le document 1.
 
-[rédaction ex3-d 4 lignes]
+[rédaction ex3-d 6 lignes]

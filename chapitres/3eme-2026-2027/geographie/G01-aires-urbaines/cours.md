@@ -22,7 +22,7 @@ Aire urbaine = la ville + les communes autour d'où l'on vient y travailler.
 
 [colonne]
 
-::: retenir Le chiffre clé
+::: definition Le chiffre clé
 **93 %** des habitants vivent dans l'aire d'attraction d'une ville (INSEE, 2020, population de 2017) : presque tous sont **sous l'influence d'une ville**.
 :::
 
@@ -68,7 +68,14 @@ Les plus grandes villes attirent toujours plus d'habitants, d'emplois et de pouv
 
 **Étalement urbain** (la ville grignote les champs : **artificialisation des sols**) · **dépendance à la voiture**, bouchons, pollution · logements chers. *Réponses :* tramway, RER, vélo, construire plus dense.
 
+::: piege
+- Confondre **banlieue** (collée à la ville-centre) et **périurbain** (plus loin, au milieu des champs).
+- Confondre **métropole** (une très grande ville) et **métropolisation** (le phénomène).
+:::
+
 ::: retenir
 - Aire urbaine = **pôle** (ville-centre + banlieue) + **couronne périurbaine**, reliés par les **mobilités pendulaires**
+- **93 %** des habitants vivent dans l'aire d'attraction d'une ville
 - **Métropolisation** : tout se concentre dans les grandes villes, Paris en tête
+- Problèmes : **étalement urbain**, dépendance à la voiture ; réponses : transports en commun, construire plus dense
 :::

@@ -63,14 +63,14 @@ ex1-d
   Attendu : pour le gouvernement, l'Algérie **fait partie de la France** (elle est divisée en **départements**) ; près d'**un million d'Européens** y vivent.
   Accepté : « l'Algérie, c'est la France » cité du document ; une seule des deux raisons, si elle est expliquée.
   À revoir : une raison absente du document 2 (le pétrole, la guerre froide) donnée seule ; une réponse qui dit que l'Algérie est une colonie comme les autres.
-ex1-e = 1962
+ex1-f = 1er novembre 1954 | 1 novembre 1954 | premier novembre 1954 {article}
 :::
 
 1. **FLN** : le Front de libération nationale, qui signe la proclamation par son « Secrétariat national ».
 2. **L'indépendance de l'Algérie** : « BUT : L'Indépendance nationale ».
 3. **La lutte « par tous les moyens »** : le FLN annonce un combat armé, qui commence le 1er novembre 1954 par une série d'attentats.
 4. Exemple : *Pour le gouvernement français, l'Algérie fait partie de la France : elle est divisée en départements, et près d'un million d'Européens y vivent. Il refuse donc de la considérer comme une colonie qui pourrait devenir indépendante.*
-5. **1962** : les accords d'Évian sont signés le 18 mars 1962, et l'indépendance est proclamée le 5 juillet 1962.
+5. **1er novembre 1954** : la date est écrite sous le texte. Ce jour-là, le FLN déclenche la guerre d'Algérie, qui dure jusqu'à l'indépendance, en 1962.
 
 ## Exercice 2
 

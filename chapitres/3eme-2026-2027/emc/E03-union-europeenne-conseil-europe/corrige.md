@@ -62,10 +62,11 @@ ex2-a
   Attendu : les deux conditions : au moins **un million de signatures**, venues d'au moins **sept pays** de l'UE.
   Accepté : les chiffres écrits en lettres ou en chiffres ; « 1 000 000 de citoyens ».
   À revoir : une seule des deux conditions ; « sept signatures » ou « un million de pays ».
+ex2-e = Commission européenne | Commission {article, presque}
 ex2-b
-  Attendu : la **Commission européenne**, dont le rôle habituel est de **proposer les lois** européennes.
+  Attendu : le rôle habituel de la Commission : **proposer les lois** européennes.
   Accepté : « elle veille à l'application des traités et des lois » en plus.
-  À revoir : le Parlement européen ou le Conseil européen ; la Commission présentée comme celle qui vote les lois.
+  À revoir : un rôle qui n'est pas celui de la Commission (voter les lois, juger, fixer les grandes orientations).
 ex2-c
   Attendu : la pollution des océans **ne s'arrête pas aux frontières** : un seul pays ne peut pas régler le problème, des **règles communes** aux 27 pays ont plus d'effet.
   Accepté : « les océans sont partagés entre plusieurs pays » ; « ensemble, les pays sont plus forts ».
@@ -77,9 +78,9 @@ ex2-d
 :::
 
 1. Réunir au moins **un million de signatures**, venues d'au moins **sept pays** de l'UE.
-2. La **Commission européenne**. D'habitude, elle **propose** les lois européennes et veille à leur application.
+2. La **Commission européenne**. Réponse modèle : *D'habitude, elle propose les lois européennes et veille à leur application.*
 3. La pollution des océans ne s'arrête pas aux frontières : un seul pays ne peut pas régler le problème. Des règles communes à 27 pays ont plus d'effet.
-4. Exemple de réponse : *L'Europe ne se résume pas aux États. Les citoyens élisent eux-mêmes les 720 députés du Parlement européen, qui votent les lois européennes. Ils peuvent aussi demander une nouvelle loi grâce à l'initiative citoyenne européenne, comme veut le faire la classe de 3ème B : si un million de citoyens signent, la Commission doit répondre. La citoyenneté européenne apporte aussi des droits concrets : vivre, étudier et travailler dans n'importe quel pays de l'UE, et y voter aux élections municipales et européennes. Enfin, l'UE permet d'agir ensemble sur des problèmes trop grands pour un seul pays, comme la pollution des océans.*
+4. Exemple de réponse : *L'Europe ne se résume pas aux États. Les citoyens élisent eux-mêmes les 720 députés du Parlement européen, qui votent les lois européennes. Ils peuvent aussi demander une nouvelle loi grâce à l'initiative citoyenne européenne, que la classe de 3ème B fait connaître autour d'elle : si un million de citoyens signent, la Commission doit répondre. Il faut avoir 18 ans pour signer en France, mais on peut déjà faire connaître une initiative et convaincre des adultes. La citoyenneté européenne apporte aussi des droits concrets : vivre, étudier et travailler dans n'importe quel pays de l'UE, et y voter aux élections municipales et européennes. Enfin, l'UE permet d'agir ensemble sur des problèmes trop grands pour un seul pays, comme la pollution des océans.*
 
 ::: pour-le-parent
 La réponse développée doit **utiliser les documents** (un million de signatures, la Commission) **et** des **connaissances** du cours (Parlement élu, droits du citoyen européen). Deux ou trois arguments bien expliqués valent mieux qu'une longue liste.

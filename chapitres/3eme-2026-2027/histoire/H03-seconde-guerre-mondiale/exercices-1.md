@@ -23,7 +23,7 @@ Trouve le mot qui correspond à chaque définition. *Exemple :* Quartier fermé 
 1. Camp formé par l'Allemagne, l'Italie et le Japon : [texte ex2-a moyen]
 2. Génocide des Juifs d'Europe par les nazis : [texte ex2-b long]
 3. Guerre où l'on cherche à détruire totalement l'ennemi, civils compris : [texte ex2-c long]
-4. Lieu où les nazis assassinent les déportés dès leur arrivée : [texte ex2-d long]
+4. Camp où les nazis assassinent les déportés dès leur arrivée, comme Treblinka : [texte ex2-d long]
 5. Crime jugé pour la première fois à Nuremberg en 1945-1946 : [texte ex2-e long]
 
 ## Exercice 3 : Expliquer ⭐

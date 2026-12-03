@@ -1,6 +1,7 @@
 ---
 titre: Acides et bases : le pH
 duree: 15 min
+calculatrice: non
 ---
 
 ## Exercice 1 : Acide, neutre ou basique ?

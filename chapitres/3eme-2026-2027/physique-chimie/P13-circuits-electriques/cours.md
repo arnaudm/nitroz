@@ -60,7 +60,7 @@ Voltmètre : sur les deux bornes, en dérivation.
 ## 3. Les lois des intensités et des tensions
 
 ::: definition
-| | **En série** | **En dérivation** |
+| Grandeur | **En série** | **En dérivation** |
 |---|---|---|
 | Intensité | la **même partout** : $I = I_1 = I_2$ | elle **s'additionne** : $I = I_1 + I_2$ |
 | Tension | elle **s'additionne** : $U = U_1 + U_2$ | la **même** partout : $U = U_1 = U_2$ |

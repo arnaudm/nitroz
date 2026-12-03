@@ -33,13 +33,13 @@ ex2-d = Pas valide
 ::: correction
 ex3-a = même réseau
 ex3-b = autre réseau
-ex3-c = 192.168.1
+ex3-c = 192.168.1 | 192.168.1.0 | 192.168.1.x
 ex3-d = 42
 :::
 
 - a) **Même réseau** : les 3 premiers nombres sont les mêmes (192.168.1).
 - b) **Autre réseau** : le 3e nombre change (2 au lieu de 1).
-- c) Partie réseau : **192.168.1**, les trois premiers nombres.
+- c) Partie réseau : **192.168.1**, les trois premiers nombres (on écrit aussi 192.168.1.0 pour désigner le réseau).
 - d) Partie appareil : **42**, le dernier nombre.
 
 ## Exercice 4

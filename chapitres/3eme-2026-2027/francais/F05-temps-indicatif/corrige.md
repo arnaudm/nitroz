@@ -29,14 +29,14 @@ ex1-j = eurent pris | ils eurent pris
 ## Exercice 2
 
 ::: correction
-ex2-a = plus-que-parfait | plus que parfait
-ex2-b = futur | futur simple
-ex2-c = passé simple
-ex2-d = passé composé
-ex2-e = imparfait
-ex2-f = présent
-ex2-g = futur antérieur
-ex2-h = passé antérieur
+ex2-a = plus-que-parfait | plus que parfait | plus-que-parfait de l'indicatif | plus que parfait de l'indicatif {article, presque}
+ex2-b = futur | futur simple | futur de l'indicatif | futur simple de l'indicatif {article, presque}
+ex2-c = passé simple | passé simple de l'indicatif {article, presque}
+ex2-d = passé composé | passé composé de l'indicatif {article, presque}
+ex2-e = imparfait | imparfait de l'indicatif {article, presque}
+ex2-f = présent | présent de l'indicatif {article, presque}
+ex2-g = futur antérieur | futur antérieur de l'indicatif {article, presque}
+ex2-h = passé antérieur | passé antérieur de l'indicatif {article, presque}
 :::
 
 - a) **plus-que-parfait** : *avait* (auxiliaire à l'imparfait) + *plu*
@@ -48,6 +48,8 @@ ex2-h = passé antérieur
 - g) **futur antérieur** : *aurai* (auxiliaire au futur) + *fini* ; l'action sera finie avant une autre action future (*ton retour*)
 - h) **passé antérieur** : *eut* (auxiliaire au passé simple) + *dîné* ; elle a dîné juste avant de partir (*partit*, au passé simple)
 
+Le temps suffit ; avec le mode, *présent de l'indicatif* est juste aussi.
+
 ## Exercice 3
 
 ::: correction
@@ -55,14 +57,16 @@ ex3-a = Habitude
 ex3-b = Description (décor)
 ex3-c = Action de premier plan
 ex3-d = Action de premier plan
+ex3-f = passé simple | passé simple de l'indicatif {article, presque}
 ex3-e
-  Attendu : le **passé simple**, et sa raison : une action brève, soudaine, de premier plan, qui fait avancer le récit.
+  Attendu : une raison du choix de ce temps : une action **brève**, **soudaine**, de **premier plan**, qui fait avancer le récit.
   Accepté : l'opposition avec l'imparfait du décor ou de l'habitude ; le lien avec *Soudain*.
-  À revoir : *imparfait* ou *passé composé* ; le temps sans la raison de son choix.
+  À revoir : une valeur de l'imparfait (décor, habitude, action qui dure) ; le nom du temps seul, sans raison.
 :::
 
 1. a) *prenait* : **habitude** (*chaque matin*) · b) *était* : **description** (le décor) · c) *freina* : **action de premier plan** · d) *traversa* : **action de premier plan**
-2. *freina* est au **passé simple**. Ce temps présente une action brève et soudaine, de premier plan, qui fait avancer l'histoire (introduite par *Soudain*), alors que l'imparfait posait le décor.
+2. *freina* est au **passé simple**.
+3. Ce temps présente une action brève et soudaine, de premier plan, qui fait avancer l'histoire (introduite par *Soudain*), alors que l'imparfait posait le décor.
 
 ::: pour-le-parent
 Le passé simple est rare à l'oral : votre enfant l'entend peu. Le tableau des verbes irréguliers de la fiche (*fut, eut, fit, vint, prit…*) vaut la peine d'être relu à voix haute.

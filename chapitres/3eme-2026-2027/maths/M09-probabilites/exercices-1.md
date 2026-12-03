@@ -64,7 +64,7 @@ c) $P(\text{au moins un Pile}) =$ [fraction ex3-c court]
 
 2\. Probabilité de gagner quelque chose : [fraction ex4-b court]
 
-3\. Sami dit : « Il y a 3 couleurs, donc j'ai 1 chance sur 3 de gagner une peluche. » A-t-il raison ? [choix ex4-d] ○ oui ○ non
+3\. Un camarade de Sami lui dit : « Il y a 3 couleurs, donc tu as 1 chance sur 3 de gagner une peluche. » A-t-il raison ? [choix ex4-d] ○ oui ○ non
 
 Justifie.
 

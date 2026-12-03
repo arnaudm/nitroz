@@ -15,7 +15,7 @@ Complète avec : *Conseil européen*, *Conseil de l'Union européenne*, *Conseil
 
 > **Document 1 :** Grâce à l'**initiative citoyenne européenne**, les citoyens de l'UE peuvent demander à la Commission européenne de proposer une loi. Il faut réunir au moins **un million de signatures**, venues d'au moins sept pays de l'UE. La Commission doit alors répondre.
 >
-> **Document 2 :** Dans ton collège, la classe de 3ème B veut lancer une initiative citoyenne européenne pour mieux protéger les océans contre le plastique. Certains élèves pensent que « l'Europe ne sert à rien, ce sont les États qui décident de tout ».
+> **Document 2 :** Dans ton collège, la classe de 3ème B a découvert une initiative citoyenne européenne pour mieux protéger les océans contre le plastique. Les élèves ne peuvent pas la signer, car il faut avoir 18 ans en France : ils la font connaître et proposent aux adultes de leur entourage de la signer. Certains élèves pensent que « l'Europe ne sert à rien, ce sont les États qui décident de tout ».
 >
 > *(Documents écrits pour l'exercice.)*
 
@@ -23,7 +23,9 @@ Complète avec : *Conseil européen*, *Conseil de l'Union européenne*, *Conseil
 
 [rédaction ex2-a 1 ligne]
 
-2\. Quelle institution européenne doit répondre ? Quel est son rôle habituel ?
+2\. Quelle institution européenne doit répondre ? [texte ex2-e long]
+
+Quel est son rôle habituel ?
 
 [rédaction ex2-b 1 ligne]
 

@@ -121,6 +121,7 @@ ex4-a
 ex4-b = 1 020 {unité g}
 ex4-c = 180 {unité g}
 ex4-d = 1 435 {unité g}
+ex4-e = non
 :::
 
 1. À 20 °C, la solubilité est de 2 040 g/L. Dans 0,5 L : $2\,040 \times 0{,}5 =$ **1 020 g** au plus.

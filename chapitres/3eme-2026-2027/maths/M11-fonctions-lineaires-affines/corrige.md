@@ -42,13 +42,13 @@ ex2-d = 4
 ::: correction
 ex3-a = $2x-1$
 ex3-b = $-x+3$
-ex3-c = $0{,}5x$
+ex3-c = $0{,}5x$ | $\frac{1}{2}x$ | $\frac{x}{2}$
 ex3-d = $(d_3)$
 :::
 
 - a) $x \longmapsto 2x - 1$ : $(d_1)$ coupe l'axe vertical en $-1$, et monte de 2 quand on avance de 1.
 - b) $x \longmapsto -x + 3$ : $(d_2)$ coupe l'axe vertical en 3, et descend de 1 quand on avance de 1, donc $a = -1$.
-- c) $x \longmapsto 0{,}5x$ : $(d_3)$ passe par l'origine et par le point $(2 \,;\, 1)$, donc $a = 1 \div 2 = 0{,}5$.
+- c) $x \longmapsto 0{,}5x$ : $(d_3)$ passe par l'origine et par le point $(2 \,;\, 1)$, donc $a = 1 \div 2 = 0{,}5$. On accepte aussi $\dfrac{1}{2}x$ ou $\dfrac{x}{2}$.
 - d) $(d_3)$ : c'est la seule droite qui passe par l'origine.
 
 ## Exercice 4

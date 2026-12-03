@@ -52,9 +52,9 @@ L'arbre mesure [nombre ex2-b court] m.
 
 ## Exercice 3 : Agrandissement et réduction
 
-Le triangle $AMN$ est une réduction du triangle $ABC$, avec $AM = 3$ cm et $AB = 5$ cm.
+Le triangle $AMN$ est une réduction du triangle $ABC$, avec $AM = 4$ cm et $AB = 5$ cm.
 
 *Exemple :* si $AM = 2$ cm et $AB = 8$ cm, $k = \dfrac{2}{8} = 0{,}25$ ; avec $BC = 12$ cm, $MN = 0{,}25 \times 12 = 3$ cm.
 
-1. Calcule le coefficient de réduction $k = \dfrac{AM}{AB}$, en écriture décimale : $k =$ [nombre ex3-a court]
-2. Sachant que $BC = 8$ cm, calcule $MN$ : $MN =$ [nombre ex3-b court] cm
+1. Calcule le coefficient de réduction $k = \dfrac{AM}{AB}$, en écriture décimale : $k =$ [nombre ex3-c court]
+2. Sachant que $BC = 8$ cm, calcule $MN$ : $MN =$ [nombre ex3-d court] cm

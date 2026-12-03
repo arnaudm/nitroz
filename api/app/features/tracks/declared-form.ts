@@ -212,8 +212,12 @@ export const toDeclaredForm = (
       continue;
     }
     if (format === 'calcul' || format === 'rédaction') {
-      const lines = Math.max(2, zoneLines(el));
-      const formula = el.hasAttribute('data-formula') ? { formula: true } : {};
+      const declared = zoneLines(el);
+      const lines = Math.max(2, declared);
+      const formula = {
+        ...(el.hasAttribute('data-formula') ? { formula: true } : {}),
+        ...(declared < lines ? { declaredLines: declared } : {}),
+      };
       const cell = el.closest('td');
       const q = cell
         ? add({

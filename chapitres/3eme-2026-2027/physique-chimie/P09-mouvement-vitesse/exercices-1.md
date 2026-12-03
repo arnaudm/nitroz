@@ -1,11 +1,12 @@
 ---
 titre: Mouvement et vitesse
 duree: 15 min
+calculatrice: oui
 ---
 
 ## Exercice 1 : Nommer un mouvement
 
-Écris le numéro du repère. *Exemple :* des points alignés de plus en plus serrés, dessinés en repère 5, donnent un mouvement rectiligne ralenti : repère [exemple=5]
+Écris le numéro du repère. *Exemple :* imagine un repère 5, absent de la figure, avec des points alignés de plus en plus serrés. Pour « rectiligne ralenti », tu écrirais : repère [exemple=5]
 
 [figure quatre-mouvements 100mm]
 

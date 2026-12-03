@@ -4,7 +4,7 @@ titre: S'engager dans la démocratie
 
 ## 1. Partis, syndicats, associations
 
-| | **Partis politiques** | **Syndicats** | **Associations** |
+| Critère | **Partis politiques** | **Syndicats** | **Associations** |
 |---|---|---|---|
 | **But** | Présenter des **candidats** aux élections et un **programme** pour gouverner | **Défendre** les droits et les intérêts des **salariés** (ou des employeurs), **négocier** | **Agir ensemble** pour une cause, **sans partager de bénéfices** : sport, culture, solidarité, animaux… |
 | **Texte** | Constitution, art. 4 | Loi du **21 mars 1884** | Loi du **1er juillet 1901** |

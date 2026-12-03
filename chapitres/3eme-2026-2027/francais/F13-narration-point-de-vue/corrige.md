@@ -19,13 +19,13 @@ ex1-e = Externe
 ## Exercice 2
 
 ::: correction
-ex2-a = imparfait
+ex2-a = imparfait {article, presque}
 ex2-b = Arrière-plan
-ex2-c = imparfait
+ex2-c = imparfait {article, presque}
 ex2-d = Arrière-plan
-ex2-e = passé simple
+ex2-e = passé simple {article, presque}
 ex2-f = Premier plan
-ex2-g = passé simple
+ex2-g = passé simple {article, presque}
 ex2-h = Premier plan
 :::
 
@@ -39,7 +39,7 @@ ex2-h = Premier plan
 ::: correction
 ex3-a = interne
 ex3-b = Dix ans plus tôt
-ex3-c = plus-que-parfait | plus que parfait
+ex3-c = plus-que-parfait | plus que parfait {article, presque}
 ex3-d = Deux mois plus tard
 ex3-e
   Attendu : l'idée que le retour en arrière explique le **passé de Jeanne** (son départ, il y a dix ans) ; une information sur elle (elle était partie en courant, sa mère était triste, elle a des souvenirs ou des regrets).
@@ -89,7 +89,7 @@ ex2-d = s'arrêta
 
 - a) **prenait** : une habitude (*Chaque matin*), donc imparfait.
 - b) **tomba** : une action unique, ce jour-là, qui lance l'histoire : passé simple.
-- c) **pleuvait** : le décor, donc imparfait.
+- c) **pleuvait** : le décor, qui dure (*Depuis le matin*), donc imparfait.
 - d) **s'arrêta** : une action brève, annoncée par *Soudain* : passé simple.
 
 ## Exercice 3

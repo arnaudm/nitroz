@@ -1,11 +1,12 @@
 ---
 titre: Scratch : lire, compléter et corriger un programme
 duree: 20 min
+calculatrice: non
 ---
 
 ## Exercice 1 : Échauffement : que dit le lutin ?
 
-Écris le nombre que dit le lutin. *Exemple :* `mettre n à 0`, `répéter 3 fois` : `ajouter 2 à n`, `dire n` : il dit 6.
+Écris le nombre que dit le lutin. *Exemple :* `mettre n à 0`, `répéter 3 fois` : `ajouter 5 à n`, `dire n` : il dit 15.
 
 ::::colonnes
 ```
@@ -57,7 +58,7 @@ b) [choix ex2-b] ○ carré ○ triangle ○ rectangle ○ hexagone
 
 ## Exercice 3 : Corriger une ligne
 
-Tom veut ajouter 3 au nombre choisi, puis multiplier par 4. *Exemple :* s'il choisit 1, il doit obtenir 16.
+Tom veut ajouter 3 au nombre choisi, puis multiplier par 4. Les deux calculs du script sont justes, mais le lutin n'annonce pas le bon résultat. *Exemple :* s'il choisit 1, il doit obtenir 16.
 
 ::::colonnes
 ```
@@ -74,7 +75,7 @@ a) Avec 2, le lutin dit : [nombre ex3-a court]
 
 b) Ligne à corriger n° [nombre ex3-b court]
 
-c) Ligne corrigée : [texte ex3-c moyen]
+c) Ligne corrigée, sans ajouter de calcul : [texte ex3-c moyen]
 ::::
 
 ## Exercice 4 : Le triangle d'Emma ⭐

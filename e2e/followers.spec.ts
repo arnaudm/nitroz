@@ -61,6 +61,32 @@ test.describe('suivre un élève', () => {
     await audit(page);
   });
 
+  test('un adulte lit la feuille corrigée d’une feuille faite : les réponses dans les champs', async ({
+    page,
+  }) => {
+    const student = await createStudent({
+      onboarded: true,
+      progress: [{ chapter: 'M01', stars: 1, nextKind: 'worksheet2', dueInDays: 2, done: [1] }],
+    });
+    const { token } = await createFollower(student.id, 'encouragement');
+    await loginWith(page, token);
+
+    await page
+      .getByRole('link', { name: /M01 · Calculs de base/ })
+      .first()
+      .click();
+    await page.getByText('Corrigé de la feuille 1', { exact: true }).click();
+    const sheet = page.getByRole('article').filter({ hasText: 'Feuille d’exercices 1, corrigée' });
+    await expect(sheet.getByText('Corrigé de l’exercice 1')).toBeVisible();
+    // la réponse attendue dans le champ : « -24 » tel qu'écrit dans le corrigé
+    await expect(sheet.getByText('-24', { exact: true }).first()).toHaveClass(/attendue/);
+    await expect(sheet.getByText('Erreurs fréquentes à surveiller')).toBeVisible();
+    await expect(
+      page.getByText('Le corrigé de la feuille 2 s’affichera quand Léo l’aura faite.'),
+    ).toBeVisible();
+    await audit(page);
+  });
+
   test('un adulte en suivi complet prévoit une récompense et voit le détail', async ({ page }) => {
     const student = await createStudent({
       onboarded: true,

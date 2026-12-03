@@ -1,6 +1,7 @@
 ---
 titre: Programmer un objet par blocs
 duree: 15 min
+calculatrice: non
 ---
 
 ## Exercice 1 : Le vocabulaire

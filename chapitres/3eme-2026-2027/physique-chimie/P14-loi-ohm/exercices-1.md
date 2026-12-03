@@ -1,6 +1,7 @@
 ---
 titre: La loi d'Ohm
 duree: 15 min
+calculatrice: oui
 ---
 
 ## Exercice 1 : Convertir

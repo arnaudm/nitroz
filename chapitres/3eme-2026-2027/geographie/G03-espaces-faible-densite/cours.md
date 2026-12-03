@@ -21,7 +21,7 @@ Faible densité : moins de 30 habitants par km², donc peu de monde et beaucoup 
 
 [colonne]
 
-::: retenir La « diagonale des faibles densités »
+::: definition La « diagonale des faibles densités »
 Une large bande peu peuplée traverse la France, du **nord-est** (Ardennes, Meuse) au **sud-ouest** (Landes), en passant par le **Massif central**. S'y ajoutent les **montagnes** (Alpes, Pyrénées).
 :::
 ::::

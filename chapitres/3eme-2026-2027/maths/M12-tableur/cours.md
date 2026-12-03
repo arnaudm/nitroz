@@ -5,7 +5,7 @@ titre: Tableur : lire et écrire une formule
 ## 1. La feuille de calcul
 
 ::::colonnes
-|   | A | B | C | D |
+| Ligne | A | B | C | D |
 |---|---|---|---|---|
 | **1** | Article | Prix (€) | Quantité | Total (€) |
 | **2** | Cahier | 2,5 | 4 | 10 |

@@ -9,7 +9,7 @@ duree: 15 min
 
 ## Exercice 1 : La carte d'identité
 
-Nature en un mot, auteur, année. *Exemple :* *Guernica*, de Picasso (1937), huile sur toile → tableau · Picasso · 1937
+Nature en un mot, auteur, année. *Exemple :* *Le Baiser de l'Hôtel de Ville*, de Robert Doisneau (1950), photographie en noir et blanc → photographie · Doisneau · 1950
 
 Nature : [texte ex1-a moyen] $\qquad$ Auteur : [texte ex1-b long] $\qquad$ Date : [nombre ex1-c moyen]
 

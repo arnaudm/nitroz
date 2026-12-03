@@ -36,7 +36,7 @@ Je dessine à plat, je donne une épaisseur, je creuse les trous.
 
 ## 2. Deux machines pour fabriquer
 
-| | **Imprimante 3D** | **Découpe laser** |
+| Critère | **Imprimante 3D** | **Découpe laser** |
 |---|---|---|
 | Principe | **ajout** : du plastique fondu, **couche par couche** | **enlèvement** : le laser brûle un tracé |
 | Matériaux | fil de plastique, souvent du **PLA** | plaques : **contreplaqué**, **MDF**, carton, **PMMA** |

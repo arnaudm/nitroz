@@ -68,6 +68,6 @@ f) (prendre, *nous*) [texte ex3-f moyen] le bus.
 
 2\. Récris « Il faut que tu voies ça » avec *nous* à la place de *tu*. [texte ex4-e long]
 
-3\. Que montre le conditionnel *aurait préféré* sur ce que ressent Malo ?
+3\. Que montre le verbe *aurait préféré* sur ce que ressent Malo ?
 
 [rédaction ex4-f 2 lignes]

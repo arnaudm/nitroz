@@ -1,6 +1,7 @@
 ---
 titre: Actions mécaniques et forces
 duree: 20 min
+calculatrice: oui
 ---
 
 ## Exercice 1 : Les effets d'une action
@@ -50,10 +51,12 @@ Un carton est tiré par une corde. Complète. *Exemple :* 4 carreaux, à 20 N le
 
 > **Document.** Une haltérophile tient une barre de 120 kg, immobile, au-dessus de sa tête.
 
-1. Quelles actions s'exercent sur la barre ? Sont-elles de contact ou à distance ?
+1. Quel objet exerce sur la barre une action de contact ? Lequel exerce une action à distance ?
 2. Calcule le poids de la barre ($P = m \times g$, avec $g = 9{,}8$ N/kg).
 3. Donne la direction, le sens et la valeur de la force exercée par les mains sur la barre. Justifie.
 
 [calcul ex4-a 3 lignes]
+
+Action de contact : [texte ex4-d moyen] · action à distance : [texte ex4-e moyen]
 
 Poids : [nombre ex4-b moyen] N · valeur de la force des mains : [nombre ex4-c moyen] N

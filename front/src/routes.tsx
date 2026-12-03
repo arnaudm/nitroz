@@ -13,6 +13,16 @@ const routes = createBrowserRouter([
     // errorElement rencontré.
     errorElement: <RouteError />,
     children: [
+      // une fiche telle que pnpm pdf l'imprime (US-49) : seulement dans son build, jamais
+      // dans celui qui est déployé
+      ...(import.meta.env.VITE_PRINT === 'true'
+        ? [
+            {
+              path: 'impression/:code/:fiche',
+              lazy: () => import('@/features/print/pages/print-page'),
+            },
+          ]
+        : []),
       {
         element: <PublicLayout />,
         children: [

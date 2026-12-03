@@ -79,7 +79,7 @@ ex2-e = IPX7
 
 a) **chargeur USB-C** · b) **téléphone** : c'est lui qui envoie la musique, sans fil. · c) **piscine** · d) **utilisateur** : c'est sa main qui porte l'enceinte.
 
-e) **IPX7** : il protège d'une immersion jusqu'à 1 m pendant 30 min. IPX4 ne protège que de la pluie.
+e) **IPX7** : il protège d'une immersion jusqu'à 1 m pendant 30 min. IPX4 ne protège que de la pluie ; IPX8 convient aussi, mais ce n'est pas le plus bas.
 
 ## Exercice 3
 

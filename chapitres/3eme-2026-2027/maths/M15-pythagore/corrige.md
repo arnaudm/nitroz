@@ -58,15 +58,15 @@ $NP^2 = MN^2 + MP^2 = 25 + 49 = 74$, donc $NP = \sqrt{74}$ cm (valeur exacte) $\
 ## Exercice 1
 
 ::: correction
-ex1-a
-  Attendu : le triangle rectangle en $S$, donc l'**hypoténuse $RT$** ; l'égalité de Pythagore ; le calcul, qui **soustrait** : $169 - 25 = 144$.
-  Accepté : une introduction avec d'autres mots ; des étapes regroupées (« $ST^2 = 13^2 - 5^2 = 144$ », « $ST = \sqrt{169 - 25}$ »).
-  À revoir : additionner les carrés ($169 + 25 = 194$) ; prendre $ST$ pour l'hypoténuse.
-ex1-b = 12 {unité cm}
+ex1-c
+  Attendu : le triangle rectangle en $S$, donc l'**hypoténuse $RT$** ; l'égalité de Pythagore ; le calcul, qui **soustrait** : $625 - 49 = 576$.
+  Accepté : une introduction avec d'autres mots ; des étapes regroupées (« $ST^2 = 25^2 - 7^2 = 576$ », « $ST = \sqrt{625 - 49}$ »).
+  À revoir : additionner les carrés ($625 + 49 = 674$) ; prendre $ST$ pour l'hypoténuse.
+ex1-d = 24 {unité cm}
 :::
 
 $RST$ est rectangle en $S$, donc l'hypoténuse est $RT$. D'après le théorème de Pythagore :\
-$RT^2 = RS^2 + ST^2$, soit $169 = 25 + ST^2$, donc $ST^2 = 144$ et $ST = 12$ cm.
+$RT^2 = RS^2 + ST^2$, soit $625 = 49 + ST^2$, donc $ST^2 = 576$ et $ST = \sqrt{576} = 24$ cm.
 
 ## Exercice 2
 

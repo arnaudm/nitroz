@@ -41,6 +41,6 @@ Recopie le pronom relatif, puis son antécédent (le nom seul). *Exemple :* « l
 | c) *Même s'il avait un peu peur* | [texte ex3-e] | [texte ex3-f] |
 | d) *ce que cachait la vieille malle* | [texte ex3-g] | [texte ex3-h] |
 
-2\. Pourquoi *qu'il avait vu la veille* n'est-elle pas une complétive ? Explique.
+2\. Explique comment on sait si *qu'il avait vu la veille* est une relative ou une complétive.
 
 [rédaction ex3-i 2 lignes]

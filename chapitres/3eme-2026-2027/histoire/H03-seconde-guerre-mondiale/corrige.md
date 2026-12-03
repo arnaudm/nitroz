@@ -54,10 +54,11 @@ Plus de la moitié des 60 millions de morts sont des **civils**. Deux exemples p
 ## Exercice 1
 
 ::: correction
-ex1-a
-  Attendu : la nature (une **photographie**, prise d'un avion) et ce qu'elle montre : le **nuage** de la **bombe atomique** au-dessus d'Hiroshima.
-  Accepté : « le champignon atomique » ; la date (6 août 1945) en plus.
-  À revoir : la nature sans ce que montre la photo, ou l'inverse ; « une affiche » ou « un dessin ».
+ex1-f = photographie | photo {article, presque}
+ex1-g
+  Attendu : ce que montre le document : le **nuage** de la **bombe atomique** au-dessus d'**Hiroshima**.
+  Accepté : « le champignon atomique » ; la date (6 août 1945) ou « vu d'un avion » en plus.
+  À revoir : une explosion décrite sans dire que c'est la bombe atomique ; une autre ville (Nagasaki).
 ex1-d = États-Unis | USA | États-Unis d'Amérique {article, presque}
 ex1-e = Nagasaki {presque}
 ex1-c
@@ -66,7 +67,7 @@ ex1-c
   À revoir : la puissance de la bombe décrite sans parler des civils ; une définition de la guerre d'anéantissement sans lien avec la bombe.
 :::
 
-1. Réponse modèle : une **photographie** prise d'un avion le **6 août 1945** : elle montre l'énorme **nuage** causé par la bombe atomique au-dessus d'**Hiroshima**.
+1. Nature : **photographie**, prise d'un avion le 6 août 1945. Réponse modèle : *elle montre l'énorme **nuage** causé par la bombe atomique au-dessus d'**Hiroshima**.*
 2. **Les États-Unis** · **Nagasaki**, le 9 août 1945.
 3. Réponse modèle : une seule bombe détruit **toute une ville** et tue ses habitants sans distinction : environ 140 000 morts à Hiroshima à la fin de 1945. Les **civils** sont directement visés : c'est le signe d'une guerre d'anéantissement.
 
@@ -96,7 +97,7 @@ Sujet sensible : prenez le temps d'en parler. Pour le brevet, l'essentiel est d'
 :::
 
 ::: erreurs-frequentes
-- Question 1 : donner la nature sans dire ce que montre la photo (le **nuage** de la bombe atomique au-dessus d'**Hiroshima**).
+- Question 1 : décrire une explosion sans dire ce que c'est : le **nuage** de la bombe atomique au-dessus d'**Hiroshima**.
 - Question 2 : répondre « l'Amérique » ou oublier la seconde ville : ce sont les **États-Unis**, puis **Nagasaki**.
 - Question 3 : parler de la puissance de la bombe sans dire que les **civils** sont visés : c'est ce qui fait une guerre d'anéantissement.
 - Développement construit : oublier un des trois thèmes, ou écrire sans date ni chiffre (juin 1941, 6 millions de Juifs, août 1945).

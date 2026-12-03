@@ -49,12 +49,12 @@ ex4-a
   Accepté : des étapes regroupées (« π × 1,5² × 0,6 » seul, ou « 1,35π ») ; le calcul en cm ($\pi \times 150^2 \times 60 \approx 4\,241\,150$ cm³) puis la conversion en m³.
   À revoir : prendre le diamètre pour le rayon ($\pi \times 3^2 \times 0{,}6 \approx 17$) ; garder 60 sans convertir ($\approx 424$) ; oublier le carré ; diviser par 3 comme pour un cône.
 ex4-b = 4,24 {unité m³}
-ex4-c = 4241 {unité L}
+ex4-d = 4240 {unité L}
 :::
 
 1. Le rayon est la moitié du diamètre : $r = 1{,}5$ m. La hauteur d'eau est $h = 60$ cm $= 0{,}6$ m (même unité que le rayon).\
 $V = \pi \times 1{,}5^2 \times 0{,}6 = 1{,}35\pi \approx 4{,}24$ m³.
-2. **4 241 L** : $1$ m³ $= 1\,000$ L, et $1{,}35\pi \times 1\,000 \approx 4\,241{,}2$, arrondi au litre. On part de la valeur exacte, pas de 4,24 m³ (qui donnerait 4 240 L, un arrondi fait trop tôt).
+2. **4 240 L** : $1$ m³ $= 1\,000$ L, et $1{,}35\pi \times 1\,000 \approx 4\,241{,}2$, soit 4 240 L à la dizaine de litres près. Avec 4,24 m³, on trouve aussi $4{,}24 \times 1\,000 = 4\,240$ L.
 
 ::: erreurs-frequentes
 - Prendre le diamètre (3 m) pour le rayon : on trouve alors un volume 4 fois trop grand.

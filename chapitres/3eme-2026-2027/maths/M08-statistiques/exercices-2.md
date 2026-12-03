@@ -15,7 +15,7 @@ a) Combien d'élèves ont 2 frères et sœurs ? [nombre ex1-a court]
 
 b) Combien y a-t-il d'élèves dans la classe ? [nombre ex1-b court]
 
-c) Fréquence des élèves qui ont 1 frère ou sœur, en % : [nombre ex1-c court]
+c) Fréquence des élèves qui ont 1 frère ou sœur : [nombre ex1-c court] %
 
 [colonne]
 

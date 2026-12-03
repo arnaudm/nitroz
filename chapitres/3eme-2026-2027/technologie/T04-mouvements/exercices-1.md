@@ -33,7 +33,7 @@ b) C : [choix ex2-b] ○ comme A ○ en sens inverse de A
 *Exemple :* 1 200 tr/min, pignon de 15 dents, roue de 45 dents → $r = \frac{15}{45} = \frac{1}{3}$ et $1\,200 \times \frac{1}{3} = 400$ tr/min.
 
 a) Moteur à 3 000 tr/min, pignon de 10 dents, roue de 40 dents.\
-$r =$ [fraction ex3-a court] (fraction irréductible ou nombre décimal) · Vitesse de la roue : [nombre ex3-b court] tr/min
+$r =$ [nombre ex3-a court] (fraction irréductible ou nombre décimal) · Vitesse de la roue : [nombre ex3-b court] tr/min
 
 b) Ce montage est : [choix ex3-c] ○ un réducteur ○ un multiplicateur
 

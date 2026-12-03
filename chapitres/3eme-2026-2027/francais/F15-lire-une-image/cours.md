@@ -101,6 +101,12 @@ Où est l'essentiel, qu'est-ce qui attire l'œil, quel message.
 :::
 ::::
 
+::: piege
+- **Plongée** = vu d'en haut (petit) ; **contre-plongée** = vu d'en bas (grand).
+- Le **cadrage** (gros plan, plan rapproché) n'est pas la **profondeur** (premier plan, arrière-plan).
+- Nommer un procédé sans dire son **effet**.
+:::
+
 ::: retenir
 - **Identifier** (légende) → **décrire** (plans, cadrage, angle, couleurs) → **interpréter** (message)
 - Chaque remarque = un **procédé** + son **effet**

@@ -277,12 +277,16 @@ describe('api/family', function () {
       assert.match(res.data.lessonHtml, /class="box/);
       const [one, two] = res.data.worksheets;
       assert.strictEqual(one.done, true);
-      assert.match(one.answerKeyHtml, /Exercice 1/);
+      // la feuille corrigée : la feuille, ses réponses attendues, « Pour le parent »
+      assert.match(one.answerKey.html, /Exercice 1[\s\S]*Corrigé de l’exercice 1/);
+      assert.strictEqual(one.answerKey.expected['M01-f1-ex1-a'].html, '17');
+      assert.ok(one.answerKey.questions.some((q: { ref: string }) => q.ref === 'M01-f1-ex1-a'));
+      assert.doesNotMatch(JSON.stringify(one.answerKey.questions), /"(expected|correct|entry)"/);
       // la feuille 2 n'est pas faite : son corrigé ne part pas
       assert.deepStrictEqual(two, {
         number: 2,
         done: false,
-        answerKeyHtml: null,
+        answerKey: null,
         answerKeyPdf: null,
       });
       assert.strictEqual(

@@ -9,7 +9,6 @@ import {
   hintOf,
 } from '../../../app/features/study-sessions/grading';
 import { formOfFiles, statementForAi } from '../../../app/features/tracks/chapters.service';
-import { renderFiche } from '../../../app/features/tracks/render';
 import type { Question } from '../../../app/features/tracks/worksheet';
 
 // La syntaxe des feuilles (docs/03-specs/format-exercices.md), de la fiche à la correction :
@@ -170,33 +169,6 @@ describe('tracks : la syntaxe des feuilles', function () {
       form.questions.map((q) => q.formula),
       [undefined, true, undefined],
     );
-  });
-
-  describe('le PDF, depuis la même grammaire', function () {
-    const printed = renderFiche(
-      chapterFiles(
-        '## Exercice 1 : Essai\n\n*Exemple :* 1914 → [exemple=E]\n\n::: indice\nRegarde la date.\n:::\n\n1\\. Les deux : [liste ex1-a long]\n\n2\\. Paris est : [choix ex1-b] ○ un pays ○ une capitale\n\n3\\. Un nombre : [nombre ex1-c court] ; un mot : [texte ex1-d moyen formule]\n\n| Mot | Classe |\n|---|---|\n| vite | [texte ex1-e] |\n\nCalcule $3 \\times 4$.\n\n[calcul ex1-f 2 lignes]\n',
-        '',
-      ).file,
-      (name) => name,
-      { print: true },
-    );
-
-    it('n’imprime ni marque, ni indice', () => {
-      assert.doesNotMatch(printed, /ex1-|data-|Regarde|formule/);
-    });
-
-    it('imprime ○ de la largeur d’une case, l’exemple rempli, et chaque champ à sa taille', () => {
-      assert.strictEqual(
-        (printed.match(/<span class="rond"><span>○<\/span><\/span>/g) ?? []).length,
-        2,
-      );
-      assert.match(printed, /<span class="trou exemple">E<\/span>/);
-      assert.deepStrictEqual(
-        [...printed.matchAll(/<span class="trou ([^"]+)"><\/span>/g)].map(([, c]) => c),
-        ['liste long', 'nombre court', 'texte moyen', 'texte'],
-      );
-    });
   });
 
   it('l’IA lit l’énoncé sans marque, taille ni indice, et l’exemple rempli', () => {

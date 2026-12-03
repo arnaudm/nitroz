@@ -235,7 +235,7 @@ Justifie en comparant deux valeurs.
 
 **Deux choix dans un même paragraphe** sont deux groupes, chacun commencé par sa marque : `[choix ex1-a] ○ oui ○ non, et [choix ex1-b] ○ avant ○ après`. Un champ et un choix peuvent aussi partager un paragraphe : `$I =$ [nombre ex2-c court] A. Le fusible fond-il ? [choix ex2-d] ○ oui ○ non`.
 
-Le PDF imprime `○` pour un choix unique et `☐` pour un choix multiple, de la même largeur.
+Le PDF imprime un rond pour un choix unique et une case pour un choix multiple, de la largeur du caractère `☐` ([US-49](us/US-49.md)).
 
 ## Les tableaux
 

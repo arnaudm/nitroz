@@ -30,7 +30,7 @@ c) Avec un pignon arrière de 24 dents, la roue tourne : [choix ex2-c] ○ plus 
 Un moteur tourne à **2 400 tr/min** avec un pignon de **12 dents**. La roue menée doit tourner à **600 tr/min**.\
 *Exemple :* 1 000 tr/min, pignon de 10 dents, sortie à 500 tr/min → $r = \frac{500}{1\,000} = \frac{1}{2}$, roue de 20 dents.
 
-a) $r =$ [fraction ex3-a court] (fraction irréductible ou nombre décimal)
+a) $r =$ [nombre ex3-a court] (fraction irréductible ou nombre décimal)
 
 b) Nombre de dents de la roue menée : [nombre ex3-b court]
 
@@ -46,12 +46,14 @@ b) Nombre de dents de la roue menée : [nombre ex3-b court]
 **Document 2.** Le moteur tourne à **1 400 tr/min**. Le tambour doit tourner à **350 tr/min**.\
 Poulies disponibles pour le tambour : Ø **8 cm**, **12 cm**, **16 cm** ou **20 cm**.
 
-1\. Ce mécanisme transmet-il ou transforme-t-il le mouvement ? **Explique**, et donne le sens de rotation du tambour.
+1\. Ce mécanisme : [choix ex4-e] ○ transmet le mouvement ○ transforme le mouvement
+
+**Explique** ce choix, et donne le sens de rotation du tambour.
 
 [rédaction ex4-a 2 lignes]
 ::::
 
-2\. Rapport à obtenir, en fraction irréductible ou en nombre décimal : $r =$ [fraction ex4-b court]\
+2\. Rapport à obtenir, en fraction irréductible ou en nombre décimal : $r =$ [nombre ex4-b court]\
 Diamètre de la poulie du tambour : [nombre ex4-c court] cm
 
 3\. **Vérifie** par un calcul que le tambour tourne bien à 350 tr/min avec cette poulie.

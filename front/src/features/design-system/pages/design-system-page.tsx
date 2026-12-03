@@ -40,7 +40,13 @@ import { StreakCard } from '@/features/today/components/streak-card';
 
 import { DsBlock, DsSection, Specimen } from '../components/ds-section';
 import { SubjectSwatches, SwatchGrid } from '../components/swatch';
-import { CorrectedDemo, FormulaDemo, WorksheetDemo } from '../components/worksheet-demo';
+import {
+  AdultKeyDemo,
+  AnswerKeyDemo,
+  CorrectedDemo,
+  FormulaDemo,
+  WorksheetDemo,
+} from '../components/worksheet-demo';
 import {
   HISTORY_NEXT,
   HISTORY_TODO,
@@ -791,13 +797,13 @@ export function DesignSystemPage() {
               <p>
                 L’élève remplit toute la feuille, puis la valide. Le bouton reste gris tant qu’il
                 manque une réponse. Après validation, chaque question dit seulement « juste » ou « à
-                revoir », jamais la bonne réponse. Les champs se placent dans le HTML de la feuille,
-                à l’endroit de leur marque (<code>AnswerField</code>, <code>MathInput</code> pour
-                les maths). Un choix multiple se coche en cases carrées ; un choix unique (un
-                vrai/faux, <code>○</code> et <code>●</code> dans la fiche) en boutons ronds : cocher
-                une option décoche l’autre, et les flèches passent de l’une à l’autre. Les ronds ont
-                les états des cases : juste, à revoir, à revoir et modifiable (bordure en
-                pointillés), en lecture seule.
+                revoir », jamais la bonne réponse, qui n’arrive qu’au corrigé. Les champs se placent
+                dans le HTML de la feuille, à l’endroit de leur marque (<code>AnswerField</code>,{' '}
+                <code>MathInput</code> pour les maths). Un choix multiple se coche en cases carrées
+                ; un choix unique (un vrai/faux, <code>○</code> et <code>●</code> dans la fiche) en
+                boutons ronds : cocher une option décoche l’autre, et les flèches passent de l’une à
+                l’autre. Les ronds ont les états des cases : juste, à revoir, à revoir et modifiable
+                (bordure en pointillés), en lecture seule.
               </p>
             }
           >
@@ -805,6 +811,37 @@ export function DesignSystemPage() {
             <DsBlock title="Après validation">
               <div className="max-w-3xl">
                 <CorrectedDemo />
+              </div>
+            </DsBlock>
+            <DsBlock
+              title="Au corrigé"
+              lead={
+                <p>
+                  La feuille corrigée est la feuille elle-même (US-48). Sous une question à revoir
+                  ou hors note, la réponse attendue (« Réponse : … ») ; pour un choix, la bonne
+                  option marquée « bonne réponse ». Une question juste n’a rien de plus que son ✓.
+                  Sous une question à revoir, le retour de la correction, jamais un indice.
+                  L’explication de chaque exercice suit l’exercice ; « Erreurs fréquentes à
+                  surveiller » ferme la feuille.
+                </p>
+              }
+            >
+              <div className="max-w-3xl">
+                <AnswerKeyDemo />
+              </div>
+            </DsBlock>
+            <DsBlock
+              title="Au corrigé, pour l’adulte"
+              lead={
+                <p>
+                  Sans les réponses de l’élève : chaque champ porte la réponse attendue, la bonne
+                  option est cochée, les zones restent vides. « Pour le parent » suit les erreurs
+                  fréquentes.
+                </p>
+              }
+            >
+              <div className="max-w-3xl">
+                <AdultKeyDemo />
               </div>
             </DsBlock>
             <DsBlock

@@ -22,7 +22,17 @@ describe('AdultChapterPage', () => {
     expect(await screen.findByText('D’abord les parenthèses.')).toBeInTheDocument();
     expect(document.title).toBe('M01 · Calculs de base : priorités, relatifs, fractions · Nitroz');
     await userEvent.click(screen.getByText('Corrigé de la feuille 1', { selector: 'summary' }));
-    expect(screen.getByText('a) 17')).toBeVisible();
+    // la feuille corrigée : la réponse attendue dans le champ, la bonne option cochée
+    expect(screen.getByText('a) 5 + 12 = 17')).toBeVisible();
+    expect(screen.getByText('17')).toHaveClass('attendue');
+    expect(screen.getByRole('radio', { name: 'b) Le résultat est-il pair ? : non' })).toBeChecked();
+    expect(
+      screen.getByRole('radio', { name: 'b) Le résultat est-il pair ? : oui' }),
+    ).not.toBeChecked();
+    expect(screen.getByText('Corrigé de l’exercice 1')).toBeVisible();
+    expect(screen.getByText('Demandez-lui de recommencer.')).toBeVisible();
+    expect(screen.getByText('Feuille d’exercices 1, corrigée')).toBeVisible();
+    expect(screen.getByText(/Sans calculatrice/)).toBeVisible();
     expect(
       screen.getByText('Le corrigé de la feuille 2 s’affichera quand Léo l’aura faite.'),
     ).toBeInTheDocument();

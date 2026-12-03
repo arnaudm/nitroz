@@ -58,7 +58,7 @@ ex4-d = 25
 - $B = 5^2 = 25$ (les parenthèses d'abord)
 
 ::: erreurs-frequentes
-- 1c et 1e : confondre $(-5)^2$ et $-5^2$.
+- 1d et 1e : confondre $(-5)^2$ et $-5^2$.
 - 2e : $5 - (-2) = 7$, pas $3$.
 - $2^4 = 8$ : multiplier $2 \times 4$ au lieu de $2 \times 2 \times 2 \times 2$.
 :::

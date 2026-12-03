@@ -69,6 +69,6 @@ l) Je sais [texte ex2-l moyen] ment. *(quelle / qu'elle)*
 
 Ce matin, Lucas [texte ex3-a court] raté [texte ex3-b court] bus. Ses parents [texte ex3-c court] déjà partis [texte ex3-d court] la maison [texte ex3-e court] vide. Il ne sait pas [texte ex3-f court] aller. Ses voisins lui [texte ex3-g court] proposé de l'emmener [texte ex3-h court] l'école.
 
-2\. Explique pourquoi tu as écrit *sont* et non *son* dans la deuxième phrase.
+2\. Dans la deuxième phrase, explique comment tu as choisi le mot qui suit *Ses parents*.
 
 [rédaction ex3-i 2 lignes]

@@ -42,7 +42,7 @@ b) « Je leur parle doucement. », avec « ils » et à l'imparfait :\
 
 1\. Réécris ce passage en remplaçant « je » par « ils » et en mettant tous les verbes au passé simple. Écris les mots qui changent.
 
-Ils [texte ex3-h long] et ils [texte ex3-c long] sans bruit. Dehors, le vent se [texte ex3-d moyen].\
+Ils [texte ex3-h long] et ils [texte ex3-c long] sans bruit. Dehors, le vent se [texte ex3-d long].\
 Ils [texte ex3-e long] longtemps, puis ils [texte ex3-f long] devant la gare.
 
 2\. Réécris toute la phrase en remplaçant « il » par « elles ». Garde les mêmes temps.\

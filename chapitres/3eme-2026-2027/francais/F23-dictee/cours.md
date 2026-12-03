@@ -61,7 +61,7 @@ Ces mots se prononcent pareil mais ne veulent pas dire la même chose. Si *avait
 ::::
 
 ::: exemple Relire une phrase
-*Les enfant on jouer dans la cour.* → Passage 1 : *ont* (*avaient* marche). Passage 2 : *joué* (on dirait *vendu*). Passage 4 : *les enfant**s***.\
+*Les enfant on jouer dans la cour.* → Passage 2 : *joué* (on dirait *vendu*). Passage 4 : *les enfant**s***. Passage 5 : *ont* (*avaient* marche).\
 → *Les enfants ont joué dans la cour.*
 :::
 

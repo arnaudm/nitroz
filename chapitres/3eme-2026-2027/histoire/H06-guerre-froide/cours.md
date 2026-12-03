@@ -20,7 +20,7 @@ Les deux pays se détestent, mais ne se battent jamais directement. Chacun poss�
 Deux géants rivaux qui ne se battent jamais face à face, par peur de la bombe atomique.
 :::
 
-| | Bloc de l'Ouest | Bloc de l'Est |
+| Critère | Bloc de l'Ouest | Bloc de l'Est |
 |---|---|---|
 | **Chef** | États-Unis | URSS |
 | **Politique** | démocratie : élections libres, plusieurs partis | dictature communiste : parti unique |

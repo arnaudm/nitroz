@@ -68,13 +68,13 @@ a) **27** depuis la sortie du Royaume-Uni en 2020 · b) **Strasbourg** · c) **p
 ## Exercice 2
 
 ::: correction
-ex2-a = B
+ex2-e = B
 ex2-b = D
 ex2-c = A
 ex2-d = C
 :::
 
-a) **B** · b) **D** · c) **A** · d) **C**
+a) **B** : la mégalopole, le centre de l'UE · b) **D** · c) **A** · d) **C**
 
 ## Exercice 3
 

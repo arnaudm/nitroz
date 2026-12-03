@@ -10,15 +10,18 @@ import faroUploader from '@grafana/faro-rollup-plugin';
 // une police, un CDN ou une API tierce ajoutés au front s'ajoutent à cette
 // liste, et la console le dit dès `pnpm dev`. Ce qu'une balise <meta> ne peut
 // pas porter — frame-ancestors, HSTS — revient à Caddy.
-const contentSecurityPolicy = (dev: boolean, faroUrl?: string) => {
+const contentSecurityPolicy = (dev: boolean, faroUrl?: string, print = false) => {
   const faro = faroUrl ? ` ${new URL(faroUrl).origin}` : '';
   // en développement, Vite injecte le préambule React et les styles en ligne,
   // et HMR parle en WebSocket
   const inline = dev ? " 'unsafe-inline'" : '';
+  // le build de pnpm pdf (VITE_PRINT), jamais déployé : le pied des pages imprimées
+  // est une balise <style> propre à chaque fiche
+  const printStyles = print && !dev ? " 'unsafe-inline'" : '';
   return [
     "default-src 'self'",
     `script-src 'self'${inline}`,
-    `style-src 'self'${inline}`,
+    `style-src 'self'${inline}${printStyles}`,
     // Les fiches rendues par l'API portent des attributs style (formules
     // KaTeX, largeur des figures) ; les balises <style> restent interdites
     "style-src-attr 'unsafe-inline'",
@@ -31,14 +34,14 @@ const contentSecurityPolicy = (dev: boolean, faroUrl?: string) => {
   ].join('; ');
 };
 
-const csp = (dev: boolean, faroUrl?: string): Plugin => ({
+const csp = (dev: boolean, faroUrl?: string, print = false): Plugin => ({
   name: 'content-security-policy',
   transformIndexHtml: () => [
     {
       tag: 'meta',
       attrs: {
         'http-equiv': 'Content-Security-Policy',
-        content: contentSecurityPolicy(dev, faroUrl),
+        content: contentSecurityPolicy(dev, faroUrl, print),
       },
       injectTo: 'head-prepend',
     },
@@ -81,7 +84,7 @@ export default defineConfig(({ mode, command }) => {
     plugins: [
       react(),
       tailwindcss(),
-      csp(command === 'serve', env.VITE_FARO_URL),
+      csp(command === 'serve', env.VITE_FARO_URL, env.VITE_PRINT === 'true'),
       ...(faro ? [faro] : []),
     ],
 

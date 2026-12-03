@@ -47,7 +47,7 @@ c) On donne $525 = 3 \times 5^2 \times 7$ et $735 = 3 \times 5 \times 7^2$. $\qu
 
 ## Exercice 4 : Les sachets de la kermesse ⭐
 
-Samia prépare des sachets identiques avec 90 bonbons et 126 sucettes. Elle utilise tout, sans reste.
+Samia prépare des sachets identiques avec 270 bonbons et 126 sucettes. Elle utilise tout, sans reste.
 
 1\. Peut-elle faire 10 sachets ? [choix ex4-h] ○ oui ○ non
 
@@ -55,16 +55,16 @@ Justifie.
 
 [rédaction ex4-a 1 ligne]
 
-2\. Décompose 90 et 126 en produits de facteurs premiers, avec des puissances.
+2\. Décompose 270 et 126 en produits de facteurs premiers, avec des puissances.
 
-$90 =$ [expression ex4-b moyen] $\qquad 126 =$ [expression ex4-c moyen]
+$270 =$ [expression ex4-i moyen] $\qquad 126 =$ [expression ex4-c moyen]
 
 3\. Quel est le plus grand nombre de sachets qu'elle peut préparer ? Justifie.
 
-[calcul ex4-d 2 lignes formule]
+[calcul ex4-j 2 lignes formule]
 
 Elle peut préparer au plus [nombre ex4-e court] sachets.
 
 4\. Combien y a-t-il alors de bonbons et de sucettes dans chaque sachet ?
 
-Bonbons : [nombre ex4-f court] $\qquad$ Sucettes : [nombre ex4-g court]
+Bonbons : [nombre ex4-k court] $\qquad$ Sucettes : [nombre ex4-g court]

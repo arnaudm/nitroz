@@ -93,6 +93,12 @@ Les quotas fixent combien de poissons on a le droit de pêcher. On en laisse ass
 Protéger les milieux, les relier, et ne pas prendre plus que ce qui se renouvelle.
 :::
 
+::: piege
+- La flèche d'une chaîne alimentaire va vers celui qui **mange** : « est mangé par ».
+- Population et espèce, ce n'est pas pareil : une population, c'est une espèce dans **un même milieu**.
+- Le **producteur** est le végétal, pas l'animal qui le mange.
+:::
+
 ::: retenir
 - Écosystème = milieu + êtres vivants + relations ; population = même espèce, même milieu
 - Flèche d'une chaîne alimentaire = « **est mangé par** » ; décomposeurs = recyclage

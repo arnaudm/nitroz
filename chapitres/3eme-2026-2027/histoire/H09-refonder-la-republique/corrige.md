@@ -55,7 +55,7 @@ ex3-c
 ## Exercice 1
 
 ::: correction
-ex1-a = 1946
+ex1-e = 27 octobre 1946 {article}
 ex1-b = droit de grève {article, presque}
 ex1-c = l'égalité femmes-hommes
 ex1-d
@@ -64,7 +64,7 @@ ex1-d
   À revoir : un seul des deux documents expliqué ; le vote des femmes daté de 1946.
 :::
 
-1. **1946** : c'est le Préambule de la Constitution de la IVe République.
+1. **27 octobre 1946** : la date est écrite sous le texte. C'est le Préambule de la Constitution de la IVe République.
 2. **Le droit de grève** : « Le droit de grève s'exerce dans le cadre des lois qui le réglementent. »
 3. **L'égalité entre les femmes et les hommes** : « des droits égaux à ceux de l'homme » (document 1) ; « dans les mêmes conditions que les hommes » (document 2).
 4. Exemple : *Le document 2 élargit la démocratie politique : les femmes peuvent voter et être élues, comme les hommes. Le document 1 crée une démocratie sociale : il garantit des droits aux travailleurs (droit de grève) et la protection de la santé pour tous. La démocratie, ce n'est plus seulement voter : c'est aussi avoir des droits dans sa vie de tous les jours.*

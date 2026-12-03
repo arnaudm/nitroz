@@ -60,4 +60,4 @@ e) Je croyais que je fini[texte ex3-e moyen] à temps.
 f) Promis, je viend[texte ex3-f moyen] à ta fête.
 ::::
 
-g) En c), le conditionnel exprime : [choix ex3-g] ○ une hypothèse ○ la politesse ○ un futur dans le passé
+g) En c), le verbe exprime : [choix ex3-g] ○ une hypothèse ○ la politesse ○ un futur dans le passé

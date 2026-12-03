@@ -48,7 +48,7 @@ ex3-b
 ::: erreurs-frequentes
 - Confondre **Parlement** (qui vote la loi) et **Gouvernement** (qui l'applique).
 - Croire que le Président vote les lois : il les **promulgue** (il les signe pour qu'elles s'appliquent).
-- Mettre la promulgation avant le contrôle du Conseil constitutionnel : le Président ne promulgue qu'une loi déjà vérifiée, puis elle est publiée.
+- Mettre la promulgation avant le contrôle du Conseil constitutionnel : quand le Conseil est saisi, il se prononce avant que le Président promulgue la loi, puis elle est publiée.
 - Classer « interroger un ministre » dans l'exécutif : c'est le Parlement (législatif) qui contrôle le Gouvernement.
 - Exercice 3 : ne donner qu'une des deux conditions. Il faut les **droits garantis** **et** les **pouvoirs séparés**.
 :::
@@ -69,10 +69,11 @@ ex1-d = 1958
 ## Exercice 2
 
 ::: correction
+ex2-d = Conseil constitutionnel {article, presque}
 ex2-a
-  Attendu : le **Conseil constitutionnel**, avec le passage du document 1 qui le montre (« le Conseil constitutionnel peut être saisi de cette question »).
-  Accepté : la mention que la question passe d'abord par le Conseil d'État ou la Cour de cassation.
-  À revoir : le tribunal, le Conseil d'État ou la Cour de cassation donnés comme l'institution qui examine la question ; une réponse sans le passage relevé.
+  Attendu : le passage du document 1 qui montre que le Conseil constitutionnel examine la question (« **le Conseil constitutionnel peut être saisi de cette question** »).
+  Accepté : le passage recopié avec la suite (« sur renvoi du Conseil d'État ou de la Cour de cassation ») ; la mention que la question passe d'abord par l'une de ces deux juridictions.
+  À revoir : un passage qui ne parle pas de l'institution qui examine la question ; une réponse sans passage relevé.
 ex2-b
   Attendu : la disposition contraire à la Constitution est **abrogée** : elle **ne s'applique plus**.
   Accepté : « elle est supprimée » ; « elle est annulée ».
@@ -83,7 +84,7 @@ ex2-c
   À revoir : le cas de la commerçante raconté sans expliquer la séparation des pouvoirs, ou l'inverse ; une réponse sans aucun élément des documents.
 :::
 
-1. Le **Conseil constitutionnel** : « le Conseil constitutionnel peut être saisi de cette question ». La question passe d'abord par le Conseil d'État ou la Cour de cassation, qui la transmettent.
+1. Le **Conseil constitutionnel**. Passage : « le Conseil constitutionnel peut être saisi de cette question ». La question passe d'abord par le Conseil d'État ou la Cour de cassation, qui la transmettent.
 2. La disposition de loi contraire à la Constitution est **abrogée** : elle ne s'applique plus.
 3. Exemple de réponse : *La QPC permet à n'importe quelle personne partie à un procès, comme cette commerçante, de contester une loi qui porterait atteinte à ses droits. Le Conseil constitutionnel, indépendant du Parlement et du Gouvernement, vérifie alors si la loi respecte la Constitution, et peut l'abroger. Ainsi, même la loi votée par le Parlement est contrôlée. C'est le principe de la séparation des pouvoirs : aucun pouvoir n'est tout-puissant, chacun est contrôlé par un autre, ce qui empêche les abus. Comme le dit l'article 16 de la Déclaration de 1789, une société sans garantie des droits ni séparation des pouvoirs n'a pas de Constitution.*
 

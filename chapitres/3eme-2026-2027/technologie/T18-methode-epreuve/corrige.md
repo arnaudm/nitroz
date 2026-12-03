@@ -57,8 +57,8 @@ ex3-i
 ## Exercice 1
 
 ::: correction
-ex1-a = 30 {unité km}
-ex1-b = 40 {unité km}
+ex1-a = 30 {±2, unité km}
+ex1-b = 40 {±2, unité km}
 ex1-c = B ; C
 ex1-d = B
 ex1-e

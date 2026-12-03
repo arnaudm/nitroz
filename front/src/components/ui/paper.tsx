@@ -16,6 +16,9 @@ type PaperProps = {
   contentRef?: Ref<HTMLDivElement>;
   // une feuille d'exercices : la calculatrice autorisée ou non ; rien si la feuille ne le dit pas
   calculator?: boolean | null;
+  // l'en-tête imprimé (US-49) : la marque Nitroz, puis ce qui suit le type de fiche
+  brand?: ReactNode;
+  meta?: ReactNode;
   children?: ReactNode;
 };
 
@@ -28,11 +31,14 @@ export function Paper({
   html,
   contentRef,
   calculator = null,
+  brand,
+  meta,
   children,
 }: PaperProps) {
   return (
     <article className="paper" data-m={subject}>
       <div className="shead">
+        {brand}
         <span className="tag">{subjectName}</span>
         <h1>{title}</h1>
         <div className="meta">
@@ -40,6 +46,7 @@ export function Paper({
           {calculator !== null && (
             <span> · {calculator ? 'Calculatrice autorisée' : 'Sans calculatrice'}</span>
           )}
+          {meta}
         </div>
       </div>
       {/* Contenu de confiance : les fiches viennent du dépôt, pas des utilisateurs */}

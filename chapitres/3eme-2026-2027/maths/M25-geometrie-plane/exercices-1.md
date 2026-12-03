@@ -1,11 +1,12 @@
 ---
 titre: Angles, triangles et parallélogramme
 duree: 15 min
+calculatrice: non
 ---
 
 ## Exercice 1 : Échauffement : les angles du triangle
 
-Écris la mesure. *Exemple :* un triangle a deux angles de 80° et 30° ; le troisième mesure $180 - 110 = 70$°.
+Écris la mesure. *Exemple :* un triangle a deux angles de 100° et 30° ; le troisième mesure $180 - 130 = 50$°.
 
 a) Un triangle a deux angles de 50° et 75° ; le troisième mesure [nombre ex1-a court]°
 

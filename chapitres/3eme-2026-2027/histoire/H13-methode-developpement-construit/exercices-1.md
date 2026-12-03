@@ -39,7 +39,7 @@ Coche la place de chaque idée. *Exemple :* les bombes atomiques sur Hiroshima, 
 | a) De 1947 à 1991, les États-Unis et l'URSS s'opposent sans jamais se faire directement la guerre. | [choix ex3-a] ○ | ○ | ○ |
 | b) Nous verrons la naissance de ce conflit, puis ses crises, enfin sa fin. | [choix ex3-b] ○ | ○ | ○ |
 | c) En 1961, le mur de Berlin est construit pour empêcher les habitants de l'Est de fuir à l'Ouest. | [choix ex3-c] ○ | ○ | ○ |
-| d) En 1991, l'URSS disparaît : les États-Unis restent la seule superpuissance. | [choix ex3-d] ○ | ○ | ○ |
+| d) Ainsi, après plus de quarante ans d'affrontements indirects, le monde n'est plus divisé en deux blocs. | [choix ex3-g] ○ | ○ | ○ |
 | e) Comment cette guerre froide s'est-elle déroulée ? | [choix ex3-e] ○ | ○ | ○ |
 
 2\. Écris les lettres des trois phrases de l'introduction dans l'ordre où tu les rédiges (contexte, question, plan), séparées par des virgules. [liste ex3-f moyen]

@@ -78,6 +78,8 @@ h) Dès qu'elle **eut dîné**, elle partit. [texte ex2-h moyen]
 | c) freina | [choix ex3-c] ○ | ○ | ○ |
 | d) traversa | [choix ex3-d] ○ | ○ | ○ |
 
-2\. À quel temps est *freina* ? Pourquoi l'auteur a-t-il choisi ce temps ?
+2\. À quel temps est *freina* ? [texte ex3-f moyen]
+
+3\. Pourquoi l'auteur a-t-il choisi ce temps ?
 
 [rédaction ex3-e 2 lignes]

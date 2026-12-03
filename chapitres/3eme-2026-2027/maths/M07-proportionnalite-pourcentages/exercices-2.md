@@ -46,7 +46,7 @@ Un vélo coûte 500 €. En janvier, son prix augmente de 10 %. En février, le 
 
 2\. Quel est le prix du vélo fin février ? [nombre ex4-b court] €
 
-3\. Yanis affirme : « Le vélo est revenu à son prix de départ. » A-t-il raison ? [choix ex4-h] ○ oui ○ non
+3\. Un client affirme : « Le vélo est revenu à son prix de départ. » A-t-il raison ? [choix ex4-h] ○ oui ○ non
 
 Justifie.
 

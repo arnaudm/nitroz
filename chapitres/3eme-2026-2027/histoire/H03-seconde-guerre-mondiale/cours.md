@@ -57,6 +57,12 @@ Trois étapes : exclure et enfermer, fusiller, puis tuer dans des centres de mis
 
 Environ **60 millions de morts**, dont **plus de la moitié sont des civils**. Au **procès de Nuremberg** (1945-1946), des chefs nazis sont jugés pour **crime contre l'humanité**.
 
+::: piege
+- **8 mai 1945** : fin de la guerre en Europe ; le Japon ne capitule que le **2 septembre 1945**.
+- **Camp de concentration** : travail forcé, mort lente ; **centre de mise à mort** : assassinat dès l'arrivée.
+- **Stalingrad** (1943) vient avant le **débarquement en Normandie** (1944).
+:::
+
 ::: retenir Les repères à connaître
 - **1939-1945** : Seconde Guerre mondiale ; **8 mai 1945** : fin de la guerre en Europe
 - **6 et 9 août 1945** : bombes atomiques sur Hiroshima et Nagasaki

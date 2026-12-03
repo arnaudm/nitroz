@@ -23,9 +23,9 @@ a) **Test** : on mesure en vrai, sur le prototype. · b) **Simulation** : le log
 ## Exercice 3
 
 ::: correction
-ex3-a = 300
-ex3-b = 200
-ex3-c = 150
+ex3-a = 300 {±10}
+ex3-b = 200 {±10}
+ex3-c = 150 {±10}
 ex3-d = 3
 ex3-e = A | moteur A
 ex3-f

@@ -46,15 +46,17 @@ ex3-d = 100 {unité N}
 
 ::: correction
 ex4-a
-  Attendu : question 1, le **fil** (contact) et la **Terre** (à distance) ; question 2, le poids par P = m × g avec la masse en kg (2,5 × 9,8) ; question 3, le poids **divisé** par 5 N ; question 4, une force **verticale**, **vers le haut**, de même valeur que le poids, parce que la lampe est **immobile** : les forces **se compensent**.
-  Accepté : les calculs sans la formule, ou regroupés (« 2,5 × 9,8 ÷ 5 » pour la flèche) ; de courtes phrases pour les questions 1 et 4.
-  À revoir : le poids multiplié par 5 au lieu d'être divisé ; une force du fil dirigée vers le bas ; une des deux actions oubliée.
+  Attendu : question 2, le poids par P = m × g avec la masse en kg (2,5 × 9,8) ; question 3, le poids **divisé** par 5 N ; question 4, une force **verticale**, **vers le haut**, de même valeur que le poids, parce que la lampe est **immobile** : les forces **se compensent**.
+  Accepté : les calculs sans la formule, ou regroupés (« 2,5 × 9,8 ÷ 5 » pour la flèche) ; une courte phrase pour la question 4.
+  À revoir : le poids multiplié par 5 au lieu d'être divisé ; une force du fil dirigée vers le bas.
 ex4-b = 24,5 {unité N}
 ex4-c = 4,9 {unité cm}
 ex4-d = 24,5 {unité N}
+ex4-e = fil | action du fil {article, presque}
+ex4-f = Terre | action de la Terre | poids {article, presque}
 :::
 
-1. Réponse modèle : *Deux actions s'exercent sur la lampe : celle du fil, de contact, et celle de la Terre (son poids), à distance.*
+1. Action de contact : le **fil**, qui touche la lampe. Action à distance : la **Terre**, qui l'attire sans la toucher (c'est son poids).
 2. $P = m \times g = 2{,}5 \times 9{,}8 =$ **24,5 N**.
 3. 1 cm représente 5 N, donc $24{,}5 \div 5 =$ **4,9 cm**.
 4. Réponse modèle : *La lampe est immobile, donc les deux forces qui s'exercent sur elle se compensent. La force du fil a la même direction que le poids (verticale), le sens opposé (vers le haut) et la même valeur : 24,5 N.*
@@ -119,14 +121,16 @@ ex3-h = 40
 
 ::: correction
 ex4-a
-  Attendu : question 1, les **mains** (contact) et la **Terre** (à distance) ; question 2, le poids par P = m × g avec m = 120 kg (120 × 9,8) ; question 3, une force **verticale**, **vers le haut**, de même valeur que le poids, parce que la barre est **immobile** : les forces **se compensent**.
-  Accepté : le calcul sans la formule (« 120 × 9,8 ») ; de courtes phrases pour les questions 1 et 3.
-  À revoir : le poids confondu avec la masse (« le poids vaut 120 kg ») ; une force des mains dirigée vers le bas ; une des deux actions oubliée.
+  Attendu : question 2, le poids par P = m × g avec m = 120 kg (120 × 9,8) ; question 3, une force **verticale**, **vers le haut**, de même valeur que le poids, parce que la barre est **immobile** : les forces **se compensent**.
+  Accepté : le calcul sans la formule (« 120 × 9,8 ») ; une courte phrase pour la question 3.
+  À revoir : le poids confondu avec la masse (« le poids vaut 120 kg ») ; une force des mains dirigée vers le bas.
 ex4-b = 1 176 {unité N}
 ex4-c = 1 176 {unité N}
+ex4-d = mains | main | haltérophile | mains de l'haltérophile {article, presque}
+ex4-e = Terre | action de la Terre | poids {article, presque}
 :::
 
-1. Réponse modèle : *Deux actions s'exercent sur la barre : celle des mains de l'haltérophile, de contact, et celle de la Terre (le poids), à distance.*
+1. Action de contact : les **mains** de l'haltérophile, qui touchent la barre. Action à distance : la **Terre**, qui l'attire sans la toucher (c'est son poids).
 2. $P = m \times g = 120 \times 9{,}8 =$ **1 176 N**.
 3. Réponse modèle : *La barre est immobile, donc les forces qui s'exercent sur elle se compensent. La force des mains est verticale, vers le haut, et vaut 1 176 N, comme le poids.*
 

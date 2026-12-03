@@ -45,6 +45,6 @@ b) « Encore une journée perdue !… » : [choix ex3-b] ○ direct ○ indirect
 
 2\. Réécris les paroles du gardien au discours indirect : Le gardien lui dit qu'il [texte ex3-c long] la grille [texte ex3-d long] à six heures.
 
-3\. Quel effet produit le discours indirect libre à la fin du texte ?
+3\. Quel effet produit le discours employé dans les deux dernières phrases du texte ?
 
 [rédaction ex3-e 2 lignes]

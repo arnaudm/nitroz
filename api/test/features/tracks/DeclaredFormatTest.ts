@@ -17,14 +17,13 @@ import { splitList } from '../../../app/features/study-sessions/declared-grading
 import { serialize } from '../../../app/features/study-sessions/study-sessions.dto';
 import { hintsOf } from '../../../app/features/study-sessions/study-sessions.service';
 import {
-  answerKeyHtmlOf,
+  correctedSheetOfFiles,
   formOfFiles,
-  getAnswerKeyHtml,
+  getCorrectedSheet,
   zoneForAi,
   keySheetOf,
   readAnswerKey,
 } from '../../../app/features/tracks/chapters.service';
-import { renderFiche } from '../../../app/features/tracks/render';
 import type { Question } from '../../../app/features/tracks/worksheet';
 import type { StudySessionRow } from '../../../app/models/StudySession';
 
@@ -98,6 +97,19 @@ const formOf = (chapter: Chapter) => {
     chapter.worksheet,
     'figures/',
   ).form;
+};
+
+// La feuille corrigée d'un chapitre (US-48)
+const corrected = (chapter: Chapter, forStudent: boolean) => {
+  const dir = write(chapter);
+  return correctedSheetOfFiles(
+    path.join(dir, `exercices-${chapter.worksheet}.md`),
+    path.join(dir, 'corrige.md'),
+    chapter.code,
+    chapter.worksheet,
+    'figures/',
+    { forStudent },
+  )!;
 };
 
 const question = (chapter: Chapter, id: string) =>
@@ -339,37 +351,77 @@ describe('le format de US-52, sur des feuilles de test', function () {
       assert.strictEqual(s16.find((q) => q.ref === 'S16-f2-ex1-a')!.formula, undefined);
     });
 
-    it('imprime la fiche seule : ni indice, ni marque ; ○ pour un choix unique', () => {
-      const dir = write(example('M01'));
-      const html = renderFiche(path.join(dir, 'exercices-1.md'), (n) => n, { print: true });
-      assert.doesNotMatch(html, /droite graduée|Commence par|ex\d+-[a-z]|data-id/);
-      assert.strictEqual((html.match(/class="trou /g) ?? []).length, 8);
-      assert.strictEqual((html.match(/class="rond"/g) ?? []).length, 2);
+    it('la feuille corrigée : l’explication sous chaque exercice, sans bloc de correction', () => {
+      const { html } = corrected(example('H01'), false);
+      const shown = html.replace(/ data-q="[^"]*"/g, '');
+      assert.doesNotMatch(shown, /ex\d+-[a-z]|Attendu|hors note|::: correction/);
+      // la feuille elle-même : ses titres, ses champs
+      assert.match(html, /<h2>Exercice 2(&#160;| ): Vrai ou faux(&#160;| )\?<\/h2>/);
+      assert.match(html, /data-q="H01-f1-ex2-a"/);
+      // l'explication de l'exercice 1 avant le titre de l'exercice 2
+      const box = html.indexOf('Corrigé de l’exercice 1');
+      assert.ok(box > html.indexOf('data-q="H01-f1-ex1-b"'));
+      assert.ok(box < html.indexOf('<h2>Exercice 2'));
+      assert.match(html, /Corrigé de l’exercice 3<\/h3>[\s\S]*Réponse modèle/);
+      // en fin de feuille : les erreurs fréquentes, puis « Pour le parent »
+      const errors = html.indexOf('class="box piege erreurs-frequentes"');
+      const parent = html.indexOf('class="box astuce pour-le-parent"');
+      assert.ok(errors > html.indexOf('Corrigé de l’exercice 3'));
+      assert.ok(parent > errors);
     });
 
-    it('affiche le corrigé sans ses blocs de correction, sous le titre de chaque exercice', () => {
-      const dir = write(example('H01'));
-      const args = [
-        path.join(dir, 'corrige.md'),
-        path.join(dir, 'exercices-1.md'),
-        1,
-        (n: string) => n,
-      ] as const;
-      const adult = answerKeyHtmlOf(...args)!;
-      assert.doesNotMatch(adult, /ex\d+-[a-z]|Attendu|hors note|::: correction/);
-      assert.match(adult, /<h2>Exercice 2(&#160;| ): Vrai ou faux(&#160;| )\?<\/h2>/);
-      assert.match(adult, /class="box astuce pour-le-parent"/);
-      assert.match(adult, /class="box piege erreurs-frequentes"/);
-      const student = answerKeyHtmlOf(...args, { forStudent: true })!;
-      assert.doesNotMatch(student, /Pour le parent|décrire d’abord/);
-      assert.match(student, /Erreurs fréquentes à surveiller/);
+    it('la feuille corrigée de l’élève n’a pas « Pour le parent »', () => {
+      const { html } = corrected(example('H01'), true);
+      assert.doesNotMatch(html, /Pour le parent|décrire d’abord/);
+      assert.match(html, /Erreurs fréquentes à surveiller/);
     });
 
-    it('le PDF du corrigé n’imprime aucun bloc de correction', () => {
-      const dir = write(example('S16'));
-      const html = renderFiche(path.join(dir, 'corrige.md'), (n) => n, { print: true });
-      assert.doesNotMatch(html, /ex\d+-[a-z]|unité bpm|Attendu/);
-      assert.match(html, /120\sbpm/);
+    it('ce qui précède le premier exercice s’affiche en tête ; une explication vide, sans encadré', () => {
+      const chapter = edit(
+        edit(
+          example('M01'),
+          'corrige',
+          '# Feuille 1\n',
+          '# Feuille 1\n\nRelis bien les priorités.\n',
+        ),
+        'corrige',
+        'a) $30 - 2 \\times 10 \\div 5 = 30 - 4 = 26$\n',
+        '',
+      );
+      const { html } = corrected(chapter, true);
+      assert.match(html, /^<div class="corrige-intro"><p>Relis bien les priorités.<\/p>/);
+      assert.match(html, /Corrigé de l’exercice 1/);
+      assert.doesNotMatch(html, /Corrigé de l’exercice 2/);
+      assert.match(html, /Corrigé de l’exercice 3/);
+    });
+
+    it('la réponse attendue : la première forme, selon le format, et rien d’autre', () => {
+      const { expected } = corrected(example('M01'), true);
+      // nombre, sans l'unité ; fraction telle qu'écrite ; liste jointe par « ; »
+      assert.deepStrictEqual(expected['M01-f1-ex1-a'], { html: '17' });
+      assert.deepStrictEqual(expected['M01-f1-ex1-b'], { html: '5/6' });
+      assert.deepStrictEqual(expected['M01-f1-ex1-c'], { html: '-3 ; -1 ; 2' });
+      assert.deepStrictEqual(expected['M01-f1-ex3-c'], { html: '10' });
+      // expression : en formule, lisible au lecteur d'écran (MathML)
+      assert.match(expected['M01-f1-ex3-a'].html!, /class="katex"[\s\S]*<math/);
+      // choix : le rang de la bonne option (« non »)
+      assert.deepStrictEqual(expected['M01-f1-ex3-d'], { options: [1] });
+      // zones : rien
+      assert.strictEqual(expected['M01-f1-ex2-a'], undefined);
+      assert.strictEqual(expected['M01-f1-ex3-e'], undefined);
+      assert.doesNotMatch(JSON.stringify(expected), /dans l|toute écriture|unité|Attendu|cible/);
+    });
+
+    it('une forme de texte s’affiche telle qu’écrite, échappée', () => {
+      const chapter = {
+        code: 'H07',
+        worksheet: 1 as const,
+        fiche: `---\ntitre: Essai\nduree: 15 min\n---\n\n## Exercice 1 : Essai\n\na) Gaz : [texte ex1-a moyen formule]\n`,
+        corrige: `# Feuille 1\n\n## Exercice 1\n\n::: correction\nex1-a = CO₂ <b> | CO2\n:::\n\n::: erreurs-frequentes\n- Rien.\n:::\n`,
+      };
+      assert.deepStrictEqual(corrected(chapter, true).expected['H07-f1-ex1-a'], {
+        html: 'CO₂ &lt;b&gt;',
+      });
     });
 
     it('l’IA reçoit l’énoncé, l’entrée de sa zone, l’explication et les erreurs fréquentes', () => {
@@ -905,10 +957,11 @@ describe('le format de US-52, sur des feuilles de test', function () {
 
 describe('le corrigé d’un chapitre, tel que le site l’envoie', function () {
   it('ne porte ni bloc de correction, ni critère ; « Pour le parent » pour l’adulte seulement', () => {
-    const student = getAnswerKeyHtml('3eme-2026-2027', 'H01', 2, { forStudent: true })!;
-    const adult = getAnswerKeyHtml('3eme-2026-2027', 'H01', 2, { forStudent: false })!;
-    assert.doesNotMatch(student, /Pour le parent|ex\d+-[a-z]|Attendu|::: correction/);
-    assert.match(adult, /Pour le parent/);
-    assert.doesNotMatch(adult, /ex\d+-[a-z]|Attendu|::: correction/);
+    const student = getCorrectedSheet('3eme-2026-2027', 'H01', 2, { forStudent: true })!;
+    const adult = getCorrectedSheet('3eme-2026-2027', 'H01', 2, { forStudent: false })!;
+    const shown = student.html.replace(/ data-q="[^"]*"/g, '');
+    assert.doesNotMatch(shown, /Pour le parent|ex\d+-[a-z]|Attendu|::: correction/);
+    assert.match(adult.html, /Pour le parent/);
+    assert.doesNotMatch(adult.html, /Attendu|::: correction/);
   });
 });

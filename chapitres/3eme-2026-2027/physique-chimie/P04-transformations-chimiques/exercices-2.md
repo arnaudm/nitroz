@@ -1,6 +1,7 @@
 ---
 titre: Les transformations chimiques
 duree: 20 min
+calculatrice: non
 ---
 
 ## Exercice 1 : Les mots de la chimie

@@ -1,5 +1,5 @@
 {"debut": 1945, "fin": 2030, "pas": 10,
- "periodes": [[1958.0, 1993.83, "CEE"], [1993.83, 2030, "Union européenne"]],
+ "periodes": [[1958.0, 1992.1, "CEE"], [1992.1, 2030, "Union européenne"]],
  "evenements": [
   [1950.35, "haut", 0, "9 mai 1950", "déclaration Schuman"],
   [1957.23, "bas", 0, "25 mars 1957", "traité de Rome"],

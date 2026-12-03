@@ -38,12 +38,12 @@ ex2-f = Hors sujet
 ex3-a = Introduction
 ex3-b = Introduction
 ex3-c = Développement
-ex3-d = Conclusion
+ex3-g = Conclusion
 ex3-e = Introduction
 ex3-f = a ; e ; b {dans l'ordre}
 :::
 
-1. a) **Introduction** : le contexte, avec les dates et les acteurs. b) **Introduction** : l'annonce du plan. c) **Développement** : un fait daté et expliqué, il prend place dans une partie. d) **Conclusion** : le bilan, la fin de l'histoire. e) **Introduction** : le sujet reformulé en question.
+1. a) **Introduction** : le contexte, avec les dates et les acteurs. b) **Introduction** : l'annonce du plan. c) **Développement** : un fait daté et expliqué, il prend place dans une partie. d) **Conclusion** : « Ainsi » annonce le bilan, sans nouveau fait daté. e) **Introduction** : le sujet reformulé en question.
 2. **a, e, b** : d'abord le contexte, puis la question, enfin l'annonce du plan.
 
 ::: erreurs-frequentes

@@ -23,8 +23,10 @@ export interface Question {
   options?: number;
   // ○ : un choix unique, une seule option se coche ; ☐ : un choix multiple
   single?: boolean;
-  // zones de calcul et de rédaction : leur hauteur en lignes
+  // zones de calcul et de rédaction : leur hauteur en lignes, deux au moins à l'écran ; le
+  // PDF imprime le nombre déclaré dans la marque (US-49), quand il est plus petit
   lines?: number;
+  declaredLines?: number;
   // Les réponses attendues, lues dans le corrigé ; elles ne quittent jamais le serveur.
   // Un champ : ses formes acceptées. Des cases : les rangs des bonnes.
   expected?: string[];

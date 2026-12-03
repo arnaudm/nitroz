@@ -21,7 +21,7 @@ Relie ces deux phrases en une seule, de trois façons : *Il faisait froid. Nous 
 
 ## Exercice 2 : Principale et subordonnée
 
-Recopie chaque partie de la phrase. *Exemple :* « Je sais qu'il ment. » → *Je sais* · *qu'il ment* · *qu'*
+Recopie chaque partie de la phrase. *Exemple :* « Il dormait quand je suis rentré. » → *Il dormait* · *quand je suis rentré* · *quand*
 
 | Phrase | Principale | Subordonnée | Mot subordonnant |
 |---|---|---|---|
@@ -33,7 +33,9 @@ Recopie chaque partie de la phrase. *Exemple :* « Je sais qu'il ment. » → *J
 
 > Il ouvrit la porte, entra, traversa le couloir. Quand il atteignit l'escalier, une marche craqua.
 
-1\. La première phrase est-elle simple ou complexe ? Justifie.
+1\. La première phrase est : [choix ex3-d] ○ simple ○ complexe
+
+Justifie ta réponse.
 
 [rédaction ex3-a 1 ligne]
 
@@ -41,12 +43,15 @@ Recopie chaque partie de la phrase. *Exemple :* « Je sais qu'il ment. » → *J
 
 [rédaction ex3-b 1 ligne]
 
-3\. Dans la dernière phrase, relève la proposition subordonnée et le mot qui l'introduit. Qu'exprime-t-elle ?
+3\. Dans la dernière phrase, recopie la proposition subordonnée, sans virgule, puis le mot qui l'introduit.
 
-[rédaction ex3-c 1 ligne]
+- Subordonnée : [texte ex3-e long]
+- Mot qui l'introduit : [texte ex3-f moyen]
+
+Elle exprime : [choix ex3-g] ○ le temps ○ la cause ○ la condition
 
 ## Exercice 4 : À toi d'écrire
 
 Raconte ton réveil en 3 phrases : juxtaposition, coordination, subordination. *Ex. :* *Le bus partait, j'ai couru.*
 
-[rédaction ex4-a 2 lignes]
+[rédaction ex4-a 3 lignes]

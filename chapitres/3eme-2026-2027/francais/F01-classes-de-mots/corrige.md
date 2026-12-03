@@ -21,18 +21,18 @@ ex1-j = hélas
 ## Exercice 2
 
 ::: correction
-ex2-a = adverbe
-ex2-b = déterminant | déterminant possessif
-ex2-c = adjectif | adjectif qualificatif
-ex2-d = nom | nom commun
-ex2-e = verbe
-ex2-f = adverbe
-ex2-g = déterminant | article | article indéfini
-ex2-h = adjectif | adjectif qualificatif
-ex2-i = nom | nom commun
-ex2-j = préposition
-ex2-k = déterminant | article | article défini
-ex2-l = nom | nom commun
+ex2-a = adverbe {article, presque}
+ex2-b = déterminant | déterminant possessif {article, presque}
+ex2-c = adjectif | adjectif qualificatif {article, presque}
+ex2-d = nom | nom commun {article, presque}
+ex2-e = verbe {article, presque}
+ex2-f = adverbe {article, presque}
+ex2-g = déterminant | article | article indéfini {article, presque}
+ex2-h = adjectif | adjectif qualificatif {article, presque}
+ex2-i = nom | nom commun {article, presque}
+ex2-j = préposition {article, presque}
+ex2-k = déterminant | article | article défini {article, presque}
+ex2-l = nom | nom commun {article, presque}
 :::
 
 Hier : adverbe · mon : déterminant (possessif) · petit : adjectif · frère : nom · a mangé : verbe · rapidement : adverbe · une : déterminant (article indéfini) · énorme : adjectif · glace : nom · à : préposition · la : déterminant (article défini) · vanille : nom
@@ -68,14 +68,14 @@ ex3-h = pronom | pronom personnel
 ## Exercice 1
 
 ::: correction
-ex1-a = pronom personnel | pronom
-ex1-b = déterminant | article | article défini
-ex1-c = pronom personnel | pronom
-ex1-d = déterminant | déterminant possessif
-ex1-e = pronom relatif | pronom
-ex1-f = conjonction de subordination
-ex1-g = adverbe
-ex1-h = adjectif | adjectif qualificatif
+ex1-a = pronom personnel | pronom {article, presque}
+ex1-b = déterminant | article | article défini {article, presque}
+ex1-c = pronom personnel | pronom {article, presque}
+ex1-d = déterminant | déterminant possessif {article, presque}
+ex1-e = pronom relatif | pronom {article, presque}
+ex1-f = conjonction de subordination {article, presque}
+ex1-g = adverbe {article, presque}
+ex1-h = adjectif | adjectif qualificatif {article, presque}
 :::
 
 a) pronom personnel · b) déterminant (article défini) · c) pronom personnel · d) déterminant (possessif) · e) pronom relatif (il reprend *le film*) · f) conjonction de subordination · g) adverbe (invariable) · h) adjectif (on dirait *une femme forte*)
@@ -85,14 +85,14 @@ a) pronom personnel · b) déterminant (article défini) · c) pronom personnel 
 ## Exercice 2
 
 ::: correction
-ex2-a = adverbe
-ex2-b = conjonction de coordination
-ex2-c = pronom personnel | pronom
-ex2-d = adjectif | adjectif qualificatif
-ex2-e = préposition
-ex2-f = adverbe
-ex2-g = pronom interrogatif | pronom
-ex2-h = préposition
+ex2-a = adverbe {article, presque}
+ex2-b = conjonction de coordination {article, presque}
+ex2-c = pronom personnel | pronom {article, presque}
+ex2-d = adjectif | adjectif qualificatif {article, presque}
+ex2-e = préposition {article, presque}
+ex2-f = adverbe {article, presque}
+ex2-g = pronom interrogatif | pronom {article, presque}
+ex2-h = préposition {article, presque}
 ex2-i
   Attendu : deux déterminants recopiés du texte, dont **une** (article indéfini) et un article défini (*la*, *le* ou *les*).
   Accepté : les déterminants écrits avec leur nom (« une lumière, la nuit ») ; le type de chaque déterminant précisé ou non.

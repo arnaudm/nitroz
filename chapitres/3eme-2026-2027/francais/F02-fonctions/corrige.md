@@ -84,12 +84,12 @@ Le CC se recopie en entier, avec sa préposition : *à la montagne*, pas *la mon
 ## Exercice 2
 
 ::: correction
-ex2-a = CC de temps | complément circonstanciel de temps | CCT
-ex2-b = sujet
-ex2-c = COD | complément d'objet direct
-ex2-d = COI | complément d'objet indirect | COS | complément d'objet second
-ex2-e = épithète | adjectif épithète
-ex2-f = complément du nom | CDN
+ex2-a = CC de temps | complément circonstanciel de temps | CCT {article, presque}
+ex2-b = sujet {article, presque}
+ex2-c = COD | complément d'objet direct {article, presque}
+ex2-d = COI | complément d'objet indirect | COS | complément d'objet second {article, presque}
+ex2-e = épithète | adjectif épithète {article, presque}
+ex2-f = complément du nom | CDN {article, presque}
 :::
 
 - *Chaque soir* : CC de temps
@@ -104,12 +104,12 @@ On écrit seulement la fonction : *CC de temps*, *sujet*, *COD*… Les écriture
 ## Exercice 3
 
 ::: correction
-ex3-a = attribut du sujet | attribut
-ex3-b = CC de temps | complément circonstanciel de temps | CCT
-ex3-c = COD | complément d'objet direct
-ex3-d = COI | complément d'objet indirect | COS | complément d'objet second
-ex3-e = CC de temps | complément circonstanciel de temps | CCT
-ex3-f = attribut du sujet | attribut
+ex3-a = attribut du sujet | attribut {article, presque}
+ex3-b = CC de temps | complément circonstanciel de temps | CCT {article, presque}
+ex3-c = COD | complément d'objet direct {article, presque}
+ex3-d = COI | complément d'objet indirect | COS | complément d'objet second {article, presque}
+ex3-e = CC de temps | complément circonstanciel de temps | CCT {article, presque}
+ex3-f = attribut du sujet | attribut {article, presque}
 ex3-g
   Attendu : le verbe d'état (**semblait**) et le lien avec le sujet (*le vieux marin*), par exemple le test du « = » ou l'accord.
   Accepté : « sembler est un verbe d'état, fatigué dit comment est le marin ».

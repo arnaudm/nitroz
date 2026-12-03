@@ -37,7 +37,7 @@ Plusieurs personnes : le verbe et les adjectifs passent au pluriel.
 
 ::::colonnes
 ::: methode Les terminaisons
-| | Imparfait | Passé simple |
+| Personne | Imparfait | Passé simple |
 |---|---|---|
 | je | -ais | -ai, -is, -us |
 | tu | -ais | -as, -is, -us |

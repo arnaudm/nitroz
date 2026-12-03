@@ -1,6 +1,7 @@
 ---
 titre: Les signaux sonores
 duree: 15 min
+calculatrice: non
 ---
 
 ## Exercice 1 : Vrai ou faux ?

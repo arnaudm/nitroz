@@ -96,20 +96,20 @@ ex3-a
   Attendu : une espèce **disparue** (du passé) dont plusieurs espèces actuelles **descendent**.
   Accepté : « elles ont hérité de ses attributs » en plus ; « une espèce qui a vécu avant ».
   À revoir : une espèce actuelle dont une autre descend ; « le premier être vivant ».
-ex3-b = 2
-ex3-c = 4
-ex3-d
-  Attendu : les valeurs **4** et **2** ; les attributs partagés avec la vache (**poils**, **mamelles**, poumons) ; **donc** plus proche parent de la **vache** ; groupe des **mammifères** ; un connecteur (*donc*, *car*).
+ex3-f = 1
+ex3-g = 5
+ex3-h
+  Attendu : les valeurs **5** et **1** ; les attributs partagés avec la vache (**poils**, **mamelles**, poumons, quatre membres) ; **donc** plus proche parent de la **vache** ; groupe des **mammifères** ; un connecteur (*donc*, *car*).
   Accepté : « leur ancêtre commun est plus récent » en plus.
-  À revoir : « proche du requin car il vit dans l'eau » ; une conclusion sans les valeurs ; le groupe oublié.
+  À revoir : « proche du requin car il vit dans l'eau » ou « car ils ont des nageoires » ; une conclusion sans les valeurs ; le groupe oublié.
 :::
 
 1. Réponse modèle : un **ancêtre commun** est une **espèce disparue** dont **descendent** plusieurs espèces actuelles. Elles ont **hérité** de lui les attributs qu'elles partagent.
-2. Dauphin et requin : **2** (vertèbres, nageoires). Dauphin et vache : **4** (vertèbres, poumons, poils, mamelles).
-3. Réponse modèle : le dauphin ressemble au requin par sa forme et son milieu de vie, mais ce ne sont pas des attributs qui comptent pour la parenté. Il partage **4 attributs** avec la vache et seulement **2** avec le requin. Comme la vache, il a des **poumons**, des **poils** et des **mamelles**. **Donc** le dauphin est plus proche parent de la **vache** : leur ancêtre commun est plus **récent**. On le classe dans le groupe des **mammifères**.
+2. Dauphin et requin : **1** (vertèbres). Dauphin et vache : **5** (vertèbres, quatre membres, poumons, poils, mamelles). Les nageoires du dauphin sont des membres transformés : elles ne sont pas le même attribut que les nageoires du requin.
+3. Réponse modèle : le dauphin ressemble au requin par sa forme et son milieu de vie, mais ce ne sont pas des attributs qui comptent pour la parenté. Il partage **5 attributs** avec la vache et seulement **1** avec le requin. Comme la vache, il a des **poumons**, des **poils**, des **mamelles** et quatre membres (ses nageoires avant et les restes de ses membres arrière). **Donc** le dauphin est plus proche parent de la **vache** : leur ancêtre commun est plus **récent**. On le classe dans le groupe des **mammifères**.
 
 ::: erreurs-frequentes
 - Se fier à la forme du corps ou au milieu de vie : le dauphin vit dans l'eau, mais c'est un **mammifère**.
 - Lire l'arbre de bas en haut comme une échelle : le lézard n'est pas l'ancêtre du pigeon, c'est un **cousin**.
-- En question 3, donner la réponse sans les **valeurs** du tableau : 4 attributs contre 2.
+- En question 3, donner la réponse sans les **valeurs** du tableau : 5 attributs contre 1.
 :::

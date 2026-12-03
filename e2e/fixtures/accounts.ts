@@ -30,6 +30,8 @@ interface Progress {
   stars: number;
   nextKind: 'new' | 'retry' | 'worksheet2' | 'review' | null;
   dueInDays?: number;
+  // les feuilles faites : une séance terminée par feuille, son corrigé s'ouvre à l'adulte
+  done?: (1 | 2)[];
 }
 
 export async function createStudent({ onboarded = false, progress = [] as Progress[] } = {}) {
@@ -63,6 +65,14 @@ export async function createStudent({ onboarded = false, progress = [] as Progre
          VALUES (?, '3eme-2026-2027', ?, ?, ?, DATE_ADD(CURDATE(), INTERVAL ? DAY))`,
         [user.insertId, p.chapter, p.stars, p.nextKind, p.dueInDays ?? 0],
       );
+      for (const worksheet of p.done ?? []) {
+        await db.execute(
+          `INSERT INTO study_sessions
+             (student_id, track, chapter, worksheet, kind, origin, step, finished_at, day)
+           VALUES (?, '3eme-2026-2027', ?, ?, ?, 'suggested', 'summary', NOW(), CURDATE())`,
+          [user.insertId, p.chapter, worksheet, worksheet === 2 ? 'worksheet2' : 'new'],
+        );
+      }
     }
     studentId = user.insertId;
   } finally {

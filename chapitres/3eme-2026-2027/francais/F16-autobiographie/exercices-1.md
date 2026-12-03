@@ -17,8 +17,8 @@ duree: 15 min
 
 ## Exercice 2 : Quel genre ?
 
-Écris le genre de chaque extrait, tel qu'il est écrit dans la liste : **autobiographie**, **journal intime**, **mémoires** ou **roman autobiographique**.
-*(Extraits écrits pour l'exercice.)* *Exemple :* « Je raconte ici ce que j'ai vu de la guerre, pour que mon pays s'en souvienne. » → mémoires
+Écris le genre de chaque extrait, tel qu'il est écrit dans la liste : **biographie** (la vie d'un autre), **autobiographie**, **journal intime**, **mémoires** ou **roman autobiographique**.
+*(Extraits écrits pour l'exercice.)* *Exemple :* « Victor Hugo naquit à Besançon en 1802. Enfant, il suivit son père, officier, à travers l'Europe. » → biographie
 
 1. *« Lundi 12 mars. Encore raté le bus ce matin. Personne ne m'a parlé de la journée. »* → [texte ex2-a long]
 2. *« Je suis né en 1962, dans un appartement qui sentait la cire. Je cherche aujourd'hui à comprendre l'enfant que j'étais. »* → [texte ex2-b long]

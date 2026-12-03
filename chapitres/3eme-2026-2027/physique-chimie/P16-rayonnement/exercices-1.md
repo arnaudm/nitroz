@@ -1,6 +1,7 @@
 ---
 titre: Transferts d'énergie par rayonnement, effet de serre
 duree: 15 min
+calculatrice: non
 ---
 
 ## Exercice 1 : Vrai ou faux ?

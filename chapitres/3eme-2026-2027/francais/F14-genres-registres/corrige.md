@@ -3,10 +3,10 @@
 ## Exercice 1
 
 ::: correction
-ex1-a = poésie
-ex1-b = théâtre
-ex1-c = autobiographie
-ex1-d = argumentation
+ex1-a = poésie {article, presque}
+ex1-b = théâtre {article, presque}
+ex1-c = autobiographie {article, presque}
+ex1-d = argumentation {article, presque}
 :::
 
 - a) **poésie** : des vers (la barre / marque le retour à la ligne), avec une rime (Victor Hugo, « Demain, dès l'aube… », *Les Contemplations*, 1856).
@@ -57,10 +57,10 @@ ex3-d
 ## Exercice 1
 
 ::: correction
-ex1-a = théâtre
-ex1-b = poésie
-ex1-c = autobiographie
-ex1-d = argumentation
+ex1-a = théâtre {article, presque}
+ex1-b = poésie {article, presque}
+ex1-c = autobiographie {article, presque}
+ex1-d = argumentation {article, presque}
 :::
 
 - a) **théâtre** : les didascalies sont les indications de jeu pour les acteurs.
@@ -71,12 +71,12 @@ ex1-d = argumentation
 ## Exercice 2
 
 ::: correction
-ex2-a = comique
-ex2-b = pathétique
-ex2-c = épique
-ex2-d = fantastique
-ex2-e = lyrique
-ex2-f = satirique
+ex2-a = comique {article, presque}
+ex2-b = pathétique {article, presque}
+ex2-c = épique {article, presque}
+ex2-d = fantastique {article, presque}
+ex2-e = lyrique {article, presque}
+ex2-f = satirique {article, presque}
 :::
 
 - a) **comique** · b) **pathétique** · c) **épique**
@@ -85,7 +85,7 @@ ex2-f = satirique
 ## Exercice 3
 
 ::: correction
-ex3-a = théâtre
+ex3-a = théâtre | comédie {article, presque}
 ex3-f = À lui-même, se prenant par le bras. | (À lui-même, se prenant par le bras.)
 ex3-c = hyperbole
 ex3-d = comique
@@ -94,7 +94,7 @@ ex3-e
   À revoir : des indices sans explication du rire ; un registre tragique, justifié par le vol ou la mort.
 :::
 
-1. **théâtre** : le nom du personnage (HARPAGON) et des didascalies.
+1. **théâtre** : le nom du personnage (HARPAGON) et des didascalies. *Comédie* est juste aussi : *L'Avare* est une pièce comique.
 2. **À lui-même, se prenant par le bras.** C'est une indication de jeu, en italique et entre parenthèses.
 3. **Hyperbole** : Harpagon exagère, on lui a volé son argent mais il n'est ni assassiné ni égorgé.
 4. **Comique** : Harpagon est ridicule. Le thème (un vol, la peur de mourir) pourrait être tragique, mais sa réaction est démesurée.

@@ -109,20 +109,21 @@ En b), la principale est coupée par la relative : *La maison … a été vendue
 ## Exercice 3
 
 ::: correction
+ex3-d = complexe
 ex3-a
-  Attendu : **complexe**, justifié par les verbes conjugués (au moins deux cités, ou leur nombre).
-  À revoir : *simple* ; une justification par le nombre de virgules ou la longueur de la phrase.
+  Attendu : les verbes conjugués de la phrase, au moins deux cités (**ouvrit**, **entra**, **traversa**) ou leur nombre (**trois**).
+  À revoir : une justification par le nombre de virgules ou la longueur de la phrase ; un infinitif compté comme verbe conjugué.
 ex3-b
   Attendu : le procédé (**juxtaposition**, des virgules sans mot de liaison) et un effet sur le lecteur (**rapidité**, enchaînement des actions, tension, suspense).
   À revoir : *coordination* ; le procédé sans l'effet, ou l'effet sans le procédé.
-ex3-c
-  Attendu : la subordonnée recopiée (*Quand il atteignit l'escalier*), le mot qui l'introduit (**quand**) et ce qu'elle exprime (le **temps**).
-  À revoir : *une marche craqua* donnée comme subordonnée ; la cause ou la condition à la place du temps.
+ex3-e = Quand il atteignit l'escalier
+ex3-f = quand
+ex3-g = le temps
 :::
 
-1. Complexe : elle contient 3 verbes conjugués (*ouvrit, entra, traversa*), donc 3 propositions.
+1. **Complexe** : elle contient 3 verbes conjugués (*ouvrit, entra, traversa*), donc 3 propositions.
 2. Par **juxtaposition** (des virgules). Les actions s'enchaînent sans mot de liaison : impression de **rapidité** et de **tension**.
-3. *Quand il atteignit l'escalier*, introduite par *quand* (conjonction de subordination). Elle exprime le **temps** : c'est une subordonnée circonstancielle de temps.
+3. *Quand il atteignit l'escalier* · *quand* (conjonction de subordination) · le **temps** : c'est une subordonnée circonstancielle de temps.
 
 ## Exercice 4
 

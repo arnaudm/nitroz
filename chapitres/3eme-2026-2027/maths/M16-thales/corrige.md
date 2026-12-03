@@ -87,12 +87,12 @@ L'arbre mesure **9 m**.
 ## Exercice 3
 
 ::: correction
-ex3-a = 0,6
-ex3-b = 4,8 {unité cm}
+ex3-c = 0,8
+ex3-d = 6,4 {unité cm}
 :::
 
-1. $k = \dfrac{3}{5} = 0{,}6$
-2. $MN = k \times BC = 0{,}6 \times 8 = 4{,}8$ cm
+1. $k = \dfrac{4}{5} = 0{,}8$
+2. $MN = k \times BC = 0{,}8 \times 8 = 6{,}4$ cm
 
 C'est le même calcul que Thalès, vu autrement : toutes les longueurs du petit triangle sont celles du grand multipliées par $k$.
 

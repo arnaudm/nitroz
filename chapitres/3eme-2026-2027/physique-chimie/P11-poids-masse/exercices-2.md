@@ -1,6 +1,7 @@
 ---
 titre: Poids et masse
 duree: 20 min
+calculatrice: oui
 ---
 
 ## Exercice 1 : Les bonnes unités

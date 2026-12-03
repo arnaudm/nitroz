@@ -17,14 +17,14 @@ ex1-d = Métaphore
 ## Exercice 2
 
 ::: correction
-ex2-a = hyperbole
-ex2-b = oxymore
-ex2-c = litote
-ex2-d = euphémisme
-ex2-e = antithèse
-ex2-f = gradation
-ex2-g = anaphore
-ex2-h = énumération | accumulation
+ex2-a = hyperbole {article, presque}
+ex2-b = oxymore {article, presque}
+ex2-c = litote {article, presque}
+ex2-d = euphémisme {article, presque}
+ex2-e = antithèse {article, presque}
+ex2-f = gradation {article, presque}
+ex2-g = anaphore {article, presque}
+ex2-h = énumération | accumulation {article, presque}
 :::
 
 - a) **hyperbole** : on n'attend pas une éternité, on exagère la durée.
@@ -61,12 +61,12 @@ ex3-c
 ## Exercice 1
 
 ::: correction
-ex1-a = hyperbole
-ex1-b = anaphore
-ex1-c = oxymore
-ex1-d = euphémisme
-ex1-e = litote
-ex1-f = personnification
+ex1-a = hyperbole {article, presque}
+ex1-b = anaphore {article, presque}
+ex1-c = oxymore {article, presque}
+ex1-d = euphémisme {article, presque}
+ex1-e = litote {article, presque}
+ex1-f = personnification {article, presque}
 :::
 
 - a) **hyperbole** · b) **anaphore** · c) **oxymore** (deux contraires *collés* dans le même groupe ; l'antithèse les met dans deux groupes)

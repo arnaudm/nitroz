@@ -35,7 +35,6 @@ pnpm migrate       # migrations SQL
 pnpm seed          # données de dev
 pnpm reseed        # recrée la base, migre et resème (demande son nom)
 pnpm pdf           # PDF des fiches — voir « Fiches et PDF »
-pnpm maquette      # données de la maquette (archivée, ne plus lancer)
 pnpm eval:ai       # rejoue le jeu d'essai de la correction par l'IA (payant)
 ```
 
@@ -64,9 +63,7 @@ chapitres/         un dossier par parcours (programme et année), puis un dossie
     maths/M01-calculs-de-base/
       cours.md  exercices-1.md  exercices-2.md  corrige.md
       1-cours.pdf  2-exercices-1.pdf  3-exercices-2.pdf  8-corrige-1.pdf  9-corrige-2.pdf
-scripts/lib/       lecture et rendu HTML des fiches, communs aux PDF et à la maquette
-scripts/pdf/       génération des PDF (build.mjs) et mise en page (fiche.css)
-scripts/maquette/  génération des données de la maquette (docs/02-maquettes/fiches-data.js)
+scripts/pdf/       génération des PDF : imprime les pages du site (build.ts)
 scripts/figures/   générateurs de figures (frise.py : frise depuis figures/frise.json ; cartes de géographie)
 ```
 
@@ -230,7 +227,15 @@ PARCOURS=4eme-2026-2027 pnpm pdf M02   # un autre parcours (la 3ème par défaut
 FICHES_DIR=/tmp/essai pnpm pdf        # des feuilles de test : <dossier>/<matière>/<chapitre>/, PDF écrits à côté
 ```
 
-Nécessite Google Chrome (utilisé en mode headless pour l'impression).
+`pnpm pdf` imprime la page du site de chaque fiche (US-49) : il construit le front avec
+la page `/impression/:code/:fiche` (`VITE_PRINT=true`, jamais dans le build déployé), la
+sert depuis un serveur local qui lit les fiches comme l'API, sans base ni connexion, puis
+l'imprime avec le Chrome du poste, piloté par le Playwright des E2E. La mise en page est
+celle du site (`front/src/styles/fiche.css`) ; seule `front/src/styles/impression.css` fait
+la différence avec l'écran. Le PDF du corrigé est la feuille corrigée de l'adulte (US-48).
+Une fiche de cours ou une feuille qui déborde d'une page, ou dont le contenu est plus large
+que la page, est signalée par ⚠️ ; la fin de la sortie liste les PDF dont le nombre de pages
+a changé. Nécessite Google Chrome.
 
 Frise chronologique (histoire) : décrire les événements dans `figures/frise.json` du chapitre, puis
 
@@ -262,7 +267,7 @@ python3 scripts/figures/physique/p13.py      # circuits de P13 (et p14, p16, p17
 
 ### La maquette
 
-Archivée : elle ne se régénère plus après une modification des fiches. Pour la
+Archivée : elle ne se régénère plus, et son générateur a disparu avec US-49. Pour la
 consulter, ouvrir `docs/02-maquettes/index.html` : la maquette s’ouvre sur l’accueil du site, déconnecté ; le pied de page mène à la liste de toutes les pages (les formules utilisent KaTeX depuis `node_modules`).
 
 ### Écrire une fiche

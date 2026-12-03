@@ -14,8 +14,8 @@ Biodiversité · population · écosystème · espèce
 ## Exercice 2
 
 ::: correction
-ex2-j = chêne ; chenille | chenilles ; mésange | mésanges ; épervier | éperviers {dans l'ordre, article}
-ex2-e = chêne {article, presque}
+ex2-j = chêne | feuilles | feuilles du chêne | feuilles de chêne ; chenille | chenilles ; mésange | mésanges ; épervier | éperviers {dans l'ordre, article}
+ex2-e = chêne | feuilles | feuilles du chêne | feuilles de chêne {article, presque}
 ex2-k = 3
 ex2-i
   Attendu : les chenilles **augmentent** (elles n'ont plus de prédateur), **donc** le chêne perd plus de feuilles (il est **abîmé**).
@@ -65,9 +65,13 @@ a) écosystèmes · b) espèces · c) individus (diversité génétique)
 
 ::: correction
 ex2-a
-  Attendu : a) une population, ce sont les **individus** d'une **même espèce** dans un **même milieu** ; b) le lot témoin sert à **comparer** : seule la présence du pesticide change.
-  Accepté : « référence » pour le témoin ; « au même endroit » pour le même milieu.
-  À revoir : une définition sans le même milieu ; « le témoin ne sert à rien » ; une réponse à une seule des deux questions.
+  Attendu : une population, ce sont les **individus** d'une **même espèce** dans un **même milieu**.
+  Accepté : « au même endroit » pour le même milieu.
+  À revoir : une définition sans le même milieu ; la définition d'une espèce.
+ex2-d
+  Attendu : le lot témoin sert à **comparer** : seule la présence du pesticide change.
+  Accepté : « référence » ou « point de comparaison » pour le témoin.
+  À revoir : « le témoin ne sert à rien » ; une réponse sans l'idée de comparaison.
 ex2-b
   Attendu : les **trois valeurs** (92 %, 76 %, 55 %), la comparaison (**plus la dose est forte, moins d'abeilles reviennent**) et la déduction (le **pesticide** perturbe les abeilles).
   Accepté : « les abeilles se perdent » ou « ne retrouvent pas leur ruche » pour la déduction.
@@ -78,7 +82,8 @@ ex2-c
   À revoir : s'arrêter à « les abeilles meurent » ; une conséquence sans la pollinisation ; pas de solution.
 :::
 
-1. Réponse modèle : *a) Une population est l'ensemble des individus d'une même espèce qui vivent dans un même milieu. b) Le lot témoin, sans pesticide, sert de référence : on compare les autres lots à lui pour savoir si c'est bien le pesticide qui a un effet.*
+1. a) Réponse modèle : *Une population est l'ensemble des individus d'une même espèce qui vivent dans un même milieu.*
+   b) Réponse modèle : *Le lot témoin, sans pesticide, sert de référence : on compare les autres lots à lui pour savoir si c'est bien le pesticide qui a un effet.*
 2. Réponse modèle : *Sans pesticide, 92 % des abeilles reviennent ; avec une faible dose, 76 % ; avec une forte dose, seulement 55 %. Plus la dose de pesticide est forte, moins les abeilles retrouvent leur ruche. On en déduit que ce pesticide perturbe les abeilles.*
 3. Réponse modèle : *Si moins d'abeilles reviennent, la population de la ruche diminue. Donc il y a moins de pollinisation, ce qui entraîne moins de fruits et de graines : les plantes à fleurs se reproduisent moins bien. Les animaux qui se nourrissent de ces plantes sont touchés à leur tour : la biodiversité diminue. Pour l'éviter, on peut interdire ce pesticide et planter des haies fleuries.*
 

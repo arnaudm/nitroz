@@ -28,15 +28,15 @@ Explique ce qui se passe à chaque étape numérotée : une ligne par étape, de
 Pour chaque activité, écris le gaz à effet de serre rejeté (**CO₂** ou **méthane**).
 
 ::::colonnes
-a) Rouler en voiture à essence : [texte ex3-a court formule]
+a) Rouler en voiture à essence : [texte ex3-a moyen formule]
 
-b) Élever des vaches : [texte ex3-b moyen]
+b) Élever des vaches : [texte ex3-b moyen formule]
 
 [colonne]
 
-c) Une centrale au charbon : [texte ex3-c court formule]
+c) Une centrale au charbon : [texte ex3-c moyen formule]
 
-d) Se chauffer au fioul : [texte ex3-d court formule]
+d) Se chauffer au fioul : [texte ex3-d moyen formule]
 ::::
 
 Pourquoi la **déforestation** augmente-t-elle aussi la quantité de CO₂ dans l'air ?

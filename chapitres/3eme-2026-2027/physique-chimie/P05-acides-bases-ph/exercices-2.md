@@ -1,6 +1,7 @@
 ---
 titre: Acides et bases : le pH
 duree: 20 min
+calculatrice: non
 ---
 
 ## Exercice 1 : Classer des solutions
@@ -50,3 +51,7 @@ d) Explique pourquoi le pH du mélange change.
 [calcul ex3-a 5 lignes formule]
 
 Gaz : [texte ex3-b long formule] · volume de la solution diluée : [nombre ex3-c moyen] mL
+
+Le détartrant est : [choix ex3-d] ○ acide ○ neutre ○ basique
+
+Le pH de la solution diluée est : [choix ex3-e] ○ inférieur à 1 ○ compris entre 1 et 7 ○ supérieur à 7

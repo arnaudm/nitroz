@@ -44,12 +44,12 @@ ex2-f = Circonstancielle
 ## Exercice 3
 
 ::: correction
-ex3-a = CC de temps | complément circonstanciel de temps
-ex3-b = CC de but | complément circonstanciel de but
-ex3-c = CC de cause | complément circonstanciel de cause
-ex3-d = CC de concession | complément circonstanciel de concession | CC d'opposition | complément circonstanciel d'opposition
-ex3-e = CC de conséquence | complément circonstanciel de conséquence
-ex3-f = CC de condition | complément circonstanciel de condition
+ex3-a = CC de temps | complément circonstanciel de temps {article, presque}
+ex3-b = CC de but | complément circonstanciel de but {article, presque}
+ex3-c = CC de cause | complément circonstanciel de cause {article, presque}
+ex3-d = CC de concession | complément circonstanciel de concession | CC d'opposition | complément circonstanciel d'opposition {article, presque}
+ex3-e = CC de conséquence | complément circonstanciel de conséquence {article, presque}
+ex3-f = CC de condition | complément circonstanciel de condition {article, presque}
 :::
 
 - a) **CC de temps** : *dès que* dit quand les élèves sortent.
@@ -111,14 +111,14 @@ L'antécédent se recopie sans son déterminant : *roman*, pas *le roman*.
 ## Exercice 3
 
 ::: correction
-ex3-a = circonstancielle | subordonnée circonstancielle
-ex3-b = CC de temps | complément circonstanciel de temps
-ex3-c = relative | subordonnée relative
-ex3-d = complément de l'antécédent | complément de l'antécédent interrupteur | complément du nom | complément du nom interrupteur
-ex3-e = circonstancielle | subordonnée circonstancielle
-ex3-f = CC de concession | complément circonstanciel de concession | CC d'opposition | complément circonstanciel d'opposition
-ex3-g = interrogative indirecte | subordonnée interrogative indirecte
-ex3-h = COD | complément d'objet direct
+ex3-a = circonstancielle | subordonnée circonstancielle | circonstancielle de temps | subordonnée circonstancielle de temps | proposition subordonnée circonstancielle | proposition subordonnée circonstancielle de temps {article, presque}
+ex3-b = CC de temps | complément circonstanciel de temps {article, presque}
+ex3-c = relative | subordonnée relative | proposition subordonnée relative | proposition relative {article, presque}
+ex3-d = complément de l'antécédent | complément de l'antécédent interrupteur | complément du nom | complément du nom interrupteur {article, presque}
+ex3-e = circonstancielle | subordonnée circonstancielle | circonstancielle de concession | subordonnée circonstancielle de concession | circonstancielle d'opposition | subordonnée circonstancielle d'opposition | proposition subordonnée circonstancielle | proposition subordonnée circonstancielle de concession | proposition subordonnée circonstancielle d'opposition {article, presque}
+ex3-f = CC de concession | complément circonstanciel de concession | CC d'opposition | complément circonstanciel d'opposition {article, presque}
+ex3-g = interrogative indirecte | subordonnée interrogative indirecte | proposition subordonnée interrogative indirecte | interrogative | subordonnée interrogative {article, presque}
+ex3-h = COD | complément d'objet direct {article, presque}
 ex3-i
   Attendu : *qu'* reprend un nom, son antécédent (*interrupteur*) : c'est un **pronom relatif**, et la subordonnée est relative ; une complétive suit un verbe et ne reprend aucun nom.
   Accepté : « on peut remplacer par *l'interrupteur qu'il avait vu* = il avait vu l'interrupteur » ; une explication sans le mot *antécédent*, si le nom repris est cité.
@@ -130,6 +130,8 @@ ex3-i
    - b) **relative** · **complément de l'antécédent** *interrupteur* (*complément du nom* est accepté aussi)
    - c) **circonstancielle** · **CC de concession** (*même si* : la peur ne l'empêche pas d'avancer ; *CC d'opposition* est accepté)
    - d) **interrogative indirecte** · **COD** de *se demandait* (question directe : « Que cachait la vieille malle ? »)
+
+   La nature avec son sens est juste aussi : *circonstancielle de temps*, *subordonnée relative*…
 2. Le mot *qu'* reprend le nom *interrupteur*, juste avant lui : c'est un pronom relatif, et la proposition complète ce nom. Une complétive suit un verbe et ne reprend aucun nom.
 
 ::: erreurs-frequentes

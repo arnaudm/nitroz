@@ -2,6 +2,8 @@ import { z } from 'zod';
 
 import type { Access } from '../../models/Follower';
 import type { StudySessionKind } from '../../models/StudySession';
+import type { QuestionView } from '../study-sessions/study-sessions.dto';
+import type { ExpectedAnswer } from '../tracks/corrected-sheet';
 import type { ChapterRef } from '../today/today.dto';
 import type { DayState } from '../today/today.rules';
 import type { getFamily } from './family.service';
@@ -61,6 +63,13 @@ export const AnswerKeyParams = ChapterParams.extend({
   worksheet: z.coerce.number().pipe(z.union([z.literal(1), z.literal(2)])),
 });
 
+export interface AdultAnswerKey {
+  html: string;
+  questions: QuestionView[];
+  calculator: boolean | null;
+  expected: Record<string, ExpectedAnswer>;
+}
+
 // Un chapitre commencé, lu par un adulte : le cours, les feuilles, les corrigés des feuilles faites
 export interface AdultChapter {
   student: { id: number; firstName: string | null };
@@ -71,7 +80,9 @@ export interface AdultChapter {
   worksheets: {
     number: number;
     done: boolean;
-    answerKeyHtml: string | null;
+    // la feuille corrigée (US-48) d'une feuille faite : les réponses attendues dans les
+    // champs, l'explication sous chaque exercice, « Pour le parent » en fin de feuille
+    answerKey: AdultAnswerKey | null;
     answerKeyPdf: string | null;
   }[];
 }

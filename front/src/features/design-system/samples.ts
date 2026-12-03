@@ -1,4 +1,12 @@
-import type { Question, Result, StudySession, Worksheet } from '@/features/study-sessions/types';
+import { renderToString } from 'katex';
+
+import type {
+  ExpectedAnswer,
+  Question,
+  Result,
+  StudySession,
+  Worksheet,
+} from '@/features/study-sessions/types';
 import type { Session, Today } from '@/features/today/types';
 
 // Les données d'exemple de la page /ds : de quoi rendre les vrais composants, sans API
@@ -233,6 +241,54 @@ export const CORRECTED: { worksheet: Worksheet; result: Result } = {
     canRetry: true,
     aiUngraded: 0,
   },
+};
+
+// La feuille corrigée (US-48) : l'explication sous chaque exercice, les erreurs fréquentes
+// en fin de feuille, la réponse attendue de chaque question ; l'adulte a « Pour le parent »
+const explanation = (n: number, body: string) =>
+  `<div class="box methode corrige-exercice"><h3 class="box-title">Corrigé de l’exercice ${n}</h3>${body}</div>`;
+
+const KEY_HTML = WORKSHEET_HTML.replace(
+  '<h2>Exercice 2',
+  `${explanation(1, `<p>a) (−6) × 4 = −24 : deux signes différents, le produit est négatif.</p><p>b) On divise par 2 : ${renderToString('\\dfrac{4}{6} = \\dfrac{2}{3}')}.</p>`)}<h2>Exercice 2`,
+)
+  .replace('<h2>Exercice 3', `${explanation(2, '<p>La <strong>Shoah</strong>.</p>')}<h2>Exercice 3`)
+  .replace(
+    '<h2>Exercice 4',
+    `${explanation(3, '<p><em>fatigué</em> est <strong>attribut du sujet</strong> : « sembler » est un verbe d’état.</p>')}<h2>Exercice 4`,
+  )
+  .replace(
+    '<h2>Exercice 5',
+    `${explanation(4, '<p>Réponse modèle : <em>Les soldats vivent dans des tranchées boueuses, sous les obus, loin de leur famille.</em></p>')}<h2>Exercice 5`,
+  )
+  .concat(
+    explanation(5, '<p>a) Vrai · b) Faux : le traité est signé en 1919 · c) Faux : à Verdun.</p>'),
+    '<div class="box piege erreurs-frequentes"><div class="box-title">Erreurs fréquentes à surveiller</div><ul><li>Oublier de simplifier la fraction jusqu’au bout.</li><li>Confondre attribut et COD.</li></ul></div>',
+  );
+
+export const ANSWER_KEY: { html: string; expected: Record<string, ExpectedAnswer> } = {
+  html: KEY_HTML,
+  expected: {
+    'ds-ex1-a': { html: '-24' },
+    'ds-ex1-b': { html: renderToString('\\dfrac{2}{3}') },
+    'ds-ex2-a': { html: 'Shoah' },
+    'ds-ex3-a': { options: [1] },
+    'ds-ex5-a': { options: [0] },
+    'ds-ex5-b': { options: [1] },
+    'ds-ex5-c': { options: [1] },
+  },
+};
+
+export const ADULT_KEY_HTML = `${KEY_HTML}<div class="box astuce pour-le-parent"><div class="box-title">Pour le parent</div><p>Si votre enfant hésite sur l’exercice 3, demandez-lui de remplacer « semble » par « est ».</p></div>`;
+
+// Au corrigé, le dernier essai : les corrections commencées sont abandonnées, le retour de
+// l'IA reste sous la rédaction à revoir
+export const KEY_RESULT: Result = {
+  ...CORRECTED.result,
+  marks: { ...CORRECTED.result.marks, 'ds-ex4-a': false },
+  feedback: { 'ds-ex4-a': 'Ta réponse parle des soldats, mais pas de ce qu’ils vivent au front.' },
+  editable: [],
+  canRetry: false,
 };
 
 export const STUDY_SESSION: StudySession = {

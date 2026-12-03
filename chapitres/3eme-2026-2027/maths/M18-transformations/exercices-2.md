@@ -1,6 +1,7 @@
 ---
 titre: Symétries, translation, rotation, homothétie
 duree: 20 min
+calculatrice: non
 ---
 
 ## Exercice 1 : Vrai ou faux ?
