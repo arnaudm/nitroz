@@ -1,0 +1,12 @@
+{"debut": 1825, "fin": 1890, "pas": 5,
+ "periodes": [[1845.5, 1852.0, ""]],
+ "evenements": [
+  [1830.7, "haut", 0, "1830", "train Liverpool-Manchester"],
+  [1837.65, "bas", 1, "1837", "train Paris-Saint-Germain"],
+  [1841.22, "haut", 1, "1841", "loi sur le travail des enfants"],
+  [1846.0, "bas", 0, "1845-1852", "famine en Irlande"],
+  [1848.15, "haut", 0, "février 1848", "révolution en France"],
+  [1864.4, "haut", 0, "1864", "droit de grève"],
+  [1879.8, "bas", 0, "1879", "lampe électrique d'Edison"],
+  [1884.22, "haut", 0, "1884", "syndicats autorisés"]
+ ]}

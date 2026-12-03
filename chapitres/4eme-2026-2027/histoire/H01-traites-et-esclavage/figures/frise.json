@@ -1,0 +1,8 @@
+{"debut": 1680, "fin": 1860, "pas": 20,
+ "periodes": [[1700, 1790, "le siècle de la traite atlantique"]],
+ "evenements": [
+  [1685.2, "haut", 0, "mars 1685", "Code noir"],
+  [1791.64, "haut", 0, "août 1791", "révolte des esclaves de Saint-Domingue"],
+  [1794.09, "bas", 0, "4 février 1794", "1re abolition de l'esclavage"],
+  [1848.32, "haut", 0, "27 avril 1848", "abolition définitive"]
+ ]}

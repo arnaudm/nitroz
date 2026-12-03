@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 110">
+<rect x="122" y="28" width="96" height="54" rx="8" style="fill:#eef5fb;stroke:#1d2433;stroke-width:1.6"/>
+<text x="170" y="52" text-anchor="middle">population</text>
+<text x="170" y="70" text-anchor="middle" class="mesure">(effectif)</text>
+<line x1="98" y1="34" x2="117.3" y2="42.8" style="stroke:#2e7d32;stroke-width:2"/>
+<polygon points="120,44 112.2,44.3 115.1,37.9" style="fill:#2e7d32;stroke:#2e7d32;stroke-width:1"/>
+<line x1="98" y1="78" x2="117.4" y2="67.4" style="stroke:#2e7d32;stroke-width:2"/>
+<polygon points="120,66 115.5,72.4 112.2,66.3" style="fill:#2e7d32;stroke:#2e7d32;stroke-width:1"/>
+<line x1="220" y1="44" x2="239.3" y2="35.2" style="stroke:#c62828;stroke-width:2"/>
+<polygon points="242,34 237.1,40.1 234.2,33.7" style="fill:#c62828;stroke:#c62828;stroke-width:1"/>
+<line x1="220" y1="66" x2="239.4" y2="76.6" style="stroke:#c62828;stroke-width:2"/>
+<polygon points="242,78 234.2,77.7 237.5,71.6" style="fill:#c62828;stroke:#c62828;stroke-width:1"/>
+<text x="94" y="38" text-anchor="end" style="fill:#2e7d32">+ naissances</text>
+<text x="94" y="84" text-anchor="end" style="fill:#2e7d32">+ arrivées</text>
+<text x="246" y="38" style="fill:#c62828">− morts</text>
+<text x="246" y="84" style="fill:#c62828">− départs</text>
+</svg>

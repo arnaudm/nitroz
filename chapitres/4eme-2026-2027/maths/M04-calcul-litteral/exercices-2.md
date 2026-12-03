@@ -22,7 +22,7 @@ d) Pour $x = -2$ : $B =$ [nombre ex1-d court]
 
 ## Exercice 2 : Développer et réduire
 
-Écris seulement le résultat (pour c et e, les étapes). *Exemple :* $3(x + 2) - x = 3x + 6 - x = 2x + 6$
+Écris seulement le résultat réduit (pour c et e, les étapes). *Exemple :* $3(x + 2) - x = 3x + 6 - x = 2x + 6$
 
 ::::colonnes
 a) $5(x - 2) + 7 =$ [expression ex2-a moyen]
@@ -63,7 +63,7 @@ c) $x^2 - 6x =$ [expression ex3-c moyen]
 d) Quelle est la forme factorisée de $12x + 18$, avec le plus grand facteur commun ? [choix ex3-d]\
 ○ $2(6x + 18)$ $\qquad$ ○ $3(4x + 6)$ $\qquad$ ○ $6(2x + 3)$ $\qquad$ ○ $6(2x + 18)$
 
-## Exercice 4 : Trois nombres qui se suivent ⭐
+## Exercice 4 : Trois nombres qui se suivent 🎓
 
 Samir affirme : « La somme de trois nombres entiers qui se suivent est toujours un multiple de 3. »
 

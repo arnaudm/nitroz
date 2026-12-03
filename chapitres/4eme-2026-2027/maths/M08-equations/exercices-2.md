@@ -58,7 +58,7 @@ b) $3(x - 2) = x + 8$
 Solution du b) : $x =$ [nombre ex3-d court]
 ::::
 
-## Exercice 4 : Le triangle ⭐
+## Exercice 4 : Le triangle 🎓
 
 Un triangle a trois côtés qui mesurent $x$ cm, $(x + 3)$ cm et $2x$ cm. Son périmètre est 31 cm.
 

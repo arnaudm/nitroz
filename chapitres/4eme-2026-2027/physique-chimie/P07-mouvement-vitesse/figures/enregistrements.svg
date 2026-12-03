@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 106">
+<line class="pointille" x1="35" y1="18" x2="245" y2="18"/>
+<circle cx="40.0" cy="18" r="4" style="fill:#ffffff;stroke:#2459c9;stroke-width:1.6"/>
+<circle cx="100.0" cy="18" r="4" style="fill:#2459c9"/>
+<circle cx="148.0" cy="18" r="4" style="fill:#2459c9"/>
+<circle cx="184.0" cy="18" r="4" style="fill:#2459c9"/>
+<circle cx="210.0" cy="18" r="4" style="fill:#2459c9"/>
+<circle cx="228.0" cy="18" r="4" style="fill:#2459c9"/>
+<circle cx="240.0" cy="18" r="4" style="fill:#2459c9"/>
+<text x="0" y="22">Ex.</text>
+<line class="pointille" x1="35" y1="48" x2="255" y2="48"/>
+<circle cx="40.0" cy="48" r="4" style="fill:#ffffff;stroke:#2459c9;stroke-width:1.6"/>
+<circle cx="52.0" cy="48" r="4" style="fill:#2459c9"/>
+<circle cx="72.0" cy="48" r="4" style="fill:#2459c9"/>
+<circle cx="102.0" cy="48" r="4" style="fill:#2459c9"/>
+<circle cx="142.0" cy="48" r="4" style="fill:#2459c9"/>
+<circle cx="192.0" cy="48" r="4" style="fill:#2459c9"/>
+<circle cx="250.0" cy="48" r="4" style="fill:#2459c9"/>
+<text x="0" y="52">A</text>
+<line class="pointille" x1="35" y1="78" x2="297" y2="78"/>
+<circle cx="40.0" cy="78" r="4" style="fill:#ffffff;stroke:#2459c9;stroke-width:1.6"/>
+<circle cx="82.0" cy="78" r="4" style="fill:#2459c9"/>
+<circle cx="124.0" cy="78" r="4" style="fill:#2459c9"/>
+<circle cx="166.0" cy="78" r="4" style="fill:#2459c9"/>
+<circle cx="208.0" cy="78" r="4" style="fill:#2459c9"/>
+<circle cx="250.0" cy="78" r="4" style="fill:#2459c9"/>
+<circle cx="292.0" cy="78" r="4" style="fill:#2459c9"/>
+<text x="0" y="82">B</text>
+<text class="mesure" x="298" y="100" text-anchor="end">○ : première position</text>
+</svg>

@@ -11,24 +11,24 @@ Priorité : ★★★ essentiel pour la suite (3ème, brevet 2028) et très pré
 ## Organisation et transformations de la matière
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| P01 | Corps purs et mélanges : composition de l'air, changements d'état, conservation de la masse | ★★ | ☐ |
-| P02 | Atomes et molécules : modèle particulaire, formules chimiques, tableau périodique | ★★★ | ☐ |
-| P03 | Masse volumique : $\rho = m / V$ | ★★★ | ☐ |
-| P04 | Transformations chimiques : réactifs, produits, conservation de la masse et des atomes | ★★★ | ☐ |
-| P05 | Équation de réaction : écrire et ajuster dans des cas simples | ★★ | ☐ |
-| P06 | Combustions : carbone, méthane, produits et dangers | ★★ | ☐ |
+| P01 | Corps purs et mélanges : composition de l'air, changements d'état, conservation de la masse | ★★ | ☑ |
+| P02 | Atomes et molécules : modèle particulaire, formules chimiques, tableau périodique | ★★★ | ☑ |
+| P03 | Masse volumique : $\rho = m / V$ | ★★★ | ☑ |
+| P04 | Transformations chimiques : réactifs, produits, conservation de la masse et des atomes | ★★★ | ☑ |
+| P05 | Équation de réaction : écrire et ajuster dans des cas simples | ★★ | ☑ |
+| P06 | Combustions : carbone, méthane, produits et dangers | ★★ | ☑ |
 
 ## Mouvement et interactions
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| P07 | Mouvement et vitesse : trajectoire, $v = d / t$, mouvement uniforme, accéléré ou ralenti | ★★★ | ☐ |
-| P08 | Actions mécaniques et forces : modéliser une action par une force | ★★ | ☐ |
+| P07 | Mouvement et vitesse : trajectoire, $v = d / t$, mouvement uniforme, accéléré ou ralenti | ★★★ | ☑ |
+| P08 | Actions mécaniques et forces : modéliser une action par une force | ★★ | ☑ |
 
 ## L'énergie et ses conversions
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| P09 | Intensité et tension : mesurer, lois des circuits en série et en dérivation | ★★★ | ☐ |
-| P10 | Résistance et loi d'Ohm : $U = R \times I$ | ★★ | ☐ |
+| P09 | Intensité et tension : mesurer, lois des circuits en série et en dérivation | ★★★ | ☑ |
+| P10 | Résistance et loi d'Ohm : $U = R \times I$ | ★★ | ☑ |
 
 ## Des signaux pour observer et communiquer
 | Code | Chapitre | Priorité | État |

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 110">
+<rect class="acc" x="5" y="10" width="118" height="44" rx="6"/><text x="64" y="29" text-anchor="middle">1. Extraction</text><text class="mesure" x="64" y="46" text-anchor="middle">matières premières</text>
+<rect class="acc" x="147" y="10" width="118" height="44" rx="6"/><text x="206" y="29" text-anchor="middle">2. Fabrication</text><text class="mesure" x="206" y="46" text-anchor="middle">pièces, assemblage</text>
+<rect class="acc" x="289" y="10" width="118" height="44" rx="6"/><text x="348" y="29" text-anchor="middle">3. Transport</text><text class="mesure" x="348" y="46" text-anchor="middle">usine → magasin</text>
+<rect class="acc" x="431" y="10" width="118" height="44" rx="6"/><text x="490" y="29" text-anchor="middle">4. Utilisation</text><text class="mesure" x="490" y="46" text-anchor="middle">énergie, entretien</text>
+<rect class="acc" x="573" y="10" width="112" height="44" rx="6"/><text x="629" y="29" text-anchor="middle">5. Fin de vie</text><text class="mesure" x="629" y="46" text-anchor="middle">réemploi, déchet</text>
+<line x1="125" y1="32" x2="137" y2="32"/><polygon points="137,27 137,37 145,32" style="fill:var(--ink);stroke:none"/>
+<line x1="267" y1="32" x2="279" y2="32"/><polygon points="279,27 279,37 287,32" style="fill:var(--ink);stroke:none"/>
+<line x1="409" y1="32" x2="421" y2="32"/><polygon points="421,27 421,37 429,32" style="fill:var(--ink);stroke:none"/>
+<line x1="551" y1="32" x2="563" y2="32"/><polygon points="563,27 563,37 571,32" style="fill:var(--ink);stroke:none"/>
+<polyline class="acc" points="629,56 629,78 64,78 64,66"/><polygon points="59,66 69,66 64,58" style="fill:var(--accent);stroke:none"/>
+<text class="acc-t" x="346" y="73" text-anchor="middle">recyclage : les matières repartent au début</text>
+<text class="mesure" x="346" y="102" text-anchor="middle">À chaque étape : énergie, matières, rejets dans l'air, l'eau, le sol.</text>
+</svg>

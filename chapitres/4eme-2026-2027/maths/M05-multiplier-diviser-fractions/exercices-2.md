@@ -43,11 +43,11 @@ d) $\left(-\dfrac{2}{5}\right) \div \left(-\dfrac{6}{25}\right) =$ [fraction ex2
 Calcule $A = \dfrac{1}{3} + \left(\dfrac{3}{4} - \dfrac{1}{4}\right) \div \left(\dfrac{3}{2}\right)$. Écris les étapes, une par ligne.\
 *Exemple :* $\dfrac{1}{2} + \left(1 - \dfrac{1}{3}\right) \div 2 = \dfrac{1}{2} + \dfrac{2}{3} \times \dfrac{1}{2} = \dfrac{1}{2} + \dfrac{1}{3} = \dfrac{5}{6}$
 
-[calcul ex3-a 2 lignes]
+[calcul ex3-a 3 lignes]
 
 $A =$ [fraction ex3-b court]
 
-## Exercice 4 : La randonnée ⭐
+## Exercice 4 : La randonnée 🎓
 
 Un sentier fait 18 km. Une famille en parcourt les $\frac{2}{3}$ le matin, puis les $\frac{3}{4}$ de ce qui reste l'après-midi.
 

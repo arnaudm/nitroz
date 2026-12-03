@@ -43,7 +43,7 @@ e) Dès qu'elle **fut arrivée**, elle appela. [texte ex2-e long]
 f) Je t'appellerai quand j'**aurai fini**. [texte ex2-f long]
 ::::
 
-## Exercice 3 : Zola, *L'Assommoir* ⭐
+## Exercice 3 : Zola, *L'Assommoir* 🎓
 
 *La nuit, Gervaise a attendu Lantier, son compagnon, puis s'est endormie.*
 
@@ -60,7 +60,7 @@ f) Je t'appellerai quand j'**aurai fini**. [texte ex2-f long]
 | c) n'était pas rentré | [texte ex3-e] | [choix ex3-f] ○ | ○ | ○ |
 | d) découchait | [texte ex3-g] | [choix ex3-h] ○ | ○ | ○ |
 
-2\. Pourquoi Zola écrit-il « Lantier n'était pas rentré » au plus-que-parfait, et non « Lantier ne rentra pas » ?
+2\. Pourquoi Zola écrit-il « Lantier n'était pas rentré », et non « Lantier ne rentra pas » ?
 
 [rédaction ex3-i 2 lignes]
 

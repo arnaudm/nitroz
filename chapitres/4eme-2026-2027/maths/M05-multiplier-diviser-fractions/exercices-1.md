@@ -52,7 +52,7 @@ c) $6 \div \dfrac{2}{5} =$ [nombre ex3-c court]
 d) $\dfrac{4}{9} \div 2 =$ [fraction ex3-d court]
 ::::
 
-## Exercice 4 : Le jardin du collège ⭐
+## Exercice 4 : Le jardin du collège 🎓
 
 Le jardin du collège mesure 600 m². Les $\frac{2}{5}$ du jardin sont un potager, et les $\frac{3}{4}$ du potager sont plantés de tomates.
 

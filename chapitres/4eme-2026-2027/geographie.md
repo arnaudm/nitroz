@@ -9,27 +9,27 @@ Priorité : ★★★ essentiel pour la suite (3ème, brevet 2028) et très pré
 ## Thème 1 : L'urbanisation du monde
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| G01 | Espaces et paysages de l'urbanisation : géographie des centres et des périphéries | ★★★ | ☐ |
-| G02 | Des villes inégalement connectées aux réseaux de la mondialisation | ★★ | ☐ |
+| G01 | Espaces et paysages de l'urbanisation : géographie des centres et des périphéries | ★★★ | ☑ |
+| G02 | Des villes inégalement connectées aux réseaux de la mondialisation | ★★ | ☑ |
 
 ## Thème 2 : Les mobilités humaines transnationales
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| G03 | Un monde de migrants | ★★★ | ☐ |
-| G04 | Le tourisme et ses espaces | ★★ | ☐ |
+| G03 | Un monde de migrants | ★★★ | ☑ |
+| G04 | Le tourisme et ses espaces | ★★ | ☑ |
 
 ## Thème 3 : Des espaces transformés par la mondialisation
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| G05 | Mers et océans : un monde maritimisé | ★★★ | ☐ |
-| G06 | L'adaptation du territoire des États-Unis aux nouvelles conditions de la mondialisation | ★★ | ☐ |
-| G07 | Les dynamiques d'un grand ensemble géographique africain (Afrique de l'Ouest, orientale ou australe) | ★★ | ☐ |
+| G05 | Mers et océans : un monde maritimisé | ★★★ | ☑ |
+| G06 | L'adaptation du territoire des États-Unis aux nouvelles conditions de la mondialisation | ★★ | ☑ |
+| G07 | Les dynamiques d'un grand ensemble géographique africain (Afrique de l'Ouest, orientale ou australe) | ★★ | ☑ |
 
 ## Méthodes et repères
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| G08 | Repères spatiaux : le planisphère (continents, océans, grandes villes, grands flux) | ★★ | ☐ |
-| G09 | Méthode : lire une carte et compléter un croquis (légende, figurés) | ★★ | ☐ |
+| G08 | Repères spatiaux : le planisphère (continents, océans, grandes villes, grands flux) | ★★ | ☑ |
+| G09 | Méthode : lire une carte et compléter un croquis (légende, figurés) | ★★ | ☑ |
 
 ## Sources
 - Programme 2020 : https://www.education.gouv.fr/bo/20/Hebdo31/MENE2018714A.htm

@@ -25,7 +25,7 @@ Coche le point de vue. *Exemple :* « Une jeune femme traversa la place. Elle po
 | d) Je sentis l'eau glacée me mordre les chevilles. | [choix ex2-d] ○ | ○ | ○ |
 | e) Elle sourit. Elle ne savait pas qu'elle ne reverrait jamais cette ville. | [choix ex2-e] ○ | ○ | ○ |
 
-## Exercice 3 : Flaubert, *L'Éducation sentimentale* ⭐
+## Exercice 3 : Flaubert, *L'Éducation sentimentale* 🎓
 
 *Frédéric, dix-huit ans, voyage en bateau. Il passe près d'une passagère qu'il ne connaît pas.*
 

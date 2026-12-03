@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 192">
+<path d="M122,56 C100,40 70,40 58,62" style="stroke:#7d5a50;stroke-width:9;fill:none"/>
+<path d="M122,56 C100,40 70,40 58,62" style="stroke:#f3c9c4;stroke-width:6;fill:none"/>
+<line class="fin" x1="58" y1="62" x2="55" y2="74" style="stroke:#7d5a50"/>
+<line class="fin" x1="58" y1="62" x2="52" y2="73" style="stroke:#7d5a50"/>
+<line class="fin" x1="58" y1="62" x2="49" y2="72" style="stroke:#7d5a50"/>
+<line class="fin" x1="58" y1="62" x2="46" y2="73" style="stroke:#7d5a50"/>
+<ellipse cx="66" cy="84" rx="16" ry="10" style="fill:#f6dcb8;stroke:#333;stroke-width:1.2"/>
+<circle cx="72" cy="82" r="3" style="fill:#fff;stroke:#7d5a50;stroke-width:0.8"/>
+<circle cx="60" cy="87" r="2.2" style="fill:#fff;stroke:#7d5a50;stroke-width:0.8"/>
+<path d="M178,56 C200,40 230,40 242,62" style="stroke:#7d5a50;stroke-width:9;fill:none"/>
+<path d="M178,56 C200,40 230,40 242,62" style="stroke:#f3c9c4;stroke-width:6;fill:none"/>
+<line class="fin" x1="242" y1="62" x2="245" y2="74" style="stroke:#7d5a50"/>
+<line class="fin" x1="242" y1="62" x2="248" y2="73" style="stroke:#7d5a50"/>
+<line class="fin" x1="242" y1="62" x2="251" y2="72" style="stroke:#7d5a50"/>
+<line class="fin" x1="242" y1="62" x2="254" y2="73" style="stroke:#7d5a50"/>
+<ellipse cx="234" cy="84" rx="16" ry="10" style="fill:#f6dcb8;stroke:#333;stroke-width:1.2"/>
+<circle cx="228" cy="82" r="3" style="fill:#fff;stroke:#7d5a50;stroke-width:0.8"/>
+<circle cx="240" cy="87" r="2.2" style="fill:#fff;stroke:#7d5a50;stroke-width:0.8"/>
+<path d="M120,60 C120,38 180,38 180,60 C182,85 170,105 162,118 L162,128 L138,128 L138,118 C130,105 118,85 120,60 Z" style="fill:#f7c6c0;stroke:#333;stroke-width:1.2"/>
+<path d="M131,62 C137,53 163,53 169,62 C167,80 159,98 153,112 L147,112 C141,98 133,80 131,62 Z" style="fill:#e58e8e;stroke:none"/>
+<path d="M139,64 C144,59 156,59 161,64 C158,80 154,94 151,106 L149,106 C146,94 142,80 139,64 Z" style="fill:#fff;stroke:none"/>
+<rect x="148.4" y="106" width="3.2" height="23" style="fill:#fff;stroke:none"/>
+<path d="M138,128 L134,186 L166,186 L162,128 Z" style="fill:#f7c6c0;stroke:none"/>
+<path d="M145,128 L143,186 L157,186 L155,128 Z" style="fill:#fff;stroke:none"/>
+<path d="M138,128 L134,186 M162,128 L166,186 M145,128 L143,186 M155,128 L157,186" style="stroke:#333;stroke-width:1.2"/>
+<line class="fin" x1="98" y1="45" x2="92" y2="22"/><text x="92" y="16" text-anchor="middle">trompe</text>
+<line class="fin" x1="56" y1="92" x2="34" y2="112"/><text x="30" y="128" text-anchor="middle">ovaire</text>
+<line class="fin" x1="177" y1="92" x2="258" y2="114"/><text x="262" y="118">utérus</text>
+<line class="fin" x1="157" y1="88" x2="258" y2="140"/><text x="262" y="144">muqueuse utérine</text>
+<line class="fin" x1="161" y1="166" x2="258" y2="172"/><text x="262" y="176">vagin</text>
+</svg>

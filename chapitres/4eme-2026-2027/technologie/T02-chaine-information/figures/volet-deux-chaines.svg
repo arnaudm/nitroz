@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 300">
+<text class="acc-t" x="370" y="22" text-anchor="middle">CHAÎNE D'INFORMATION</text>
+<polygon class="acc" points="130,40 250,40 250,90 130,90"/>
+<polygon class="acc" points="310,40 430,40 430,90 310,90"/>
+<polygon class="acc" points="490,40 610,40 610,90 490,90"/>
+<text x="190" y="70" text-anchor="middle">ACQUÉRIR</text>
+<text x="370" y="70" text-anchor="middle">TRAITER</text>
+<text x="550" y="70" text-anchor="middle">COMMUNIQUER</text>
+<line x1="20" y1="65" x2="121" y2="65"/><polygon points="120,60 130,65 120,70" style="fill:var(--ink)"/>
+<line x1="250" y1="65" x2="301" y2="65"/><polygon points="300,60 310,65 300,70" style="fill:var(--ink)"/>
+<line x1="430" y1="65" x2="481" y2="65"/><polygon points="480,60 490,65 480,70" style="fill:var(--ink)"/>
+<line x1="610" y1="65" x2="711" y2="65"/><polygon points="710,60 720,65 710,70" style="fill:var(--ink)"/>
+<text class="mesure" x="70" y="55" text-anchor="middle">lumière, appui</text>
+<text class="mesure" x="665" y="55" text-anchor="middle">message</text>
+<text class="mesure" x="665" y="85" text-anchor="middle">(voyant)</text>
+<text class="mesure" x="190" y="108" text-anchor="middle">capteur de luminosité,</text>
+<text class="mesure" x="190" y="124" text-anchor="middle">bouton mural</text>
+<text class="mesure" x="370" y="108" text-anchor="middle">microcontrôleur</text>
+<text class="mesure" x="550" y="108" text-anchor="middle">voyant,</text>
+<text class="mesure" x="550" y="124" text-anchor="middle">sortie vers le relais</text>
+<polyline points="550,132 550,160 245,160 245,192"/>
+<polygon points="239,190 251,190 245,200" style="fill:var(--ink)"/>
+<text class="acc-t" x="400" y="153" text-anchor="middle">ordre</text>
+<polygon class="acc" points="10,200 120,200 120,250 10,250"/>
+<polygon class="acc" points="190,200 300,200 300,250 190,250"/>
+<polygon class="acc" points="370,200 480,200 480,250 370,250"/>
+<polygon class="acc" points="550,200 660,200 660,250 550,250"/>
+<text x="65" y="230" text-anchor="middle">ALIMENTER</text>
+<text x="245" y="230" text-anchor="middle">DISTRIBUER</text>
+<text x="425" y="230" text-anchor="middle">CONVERTIR</text>
+<text x="605" y="230" text-anchor="middle">TRANSMETTRE</text>
+<line x1="120" y1="225" x2="181" y2="225"/><polygon points="180,220 190,225 180,230" style="fill:var(--ink)"/>
+<line x1="300" y1="225" x2="361" y2="225"/><polygon points="360,220 370,225 360,230" style="fill:var(--ink)"/>
+<line x1="480" y1="225" x2="541" y2="225"/><polygon points="540,220 550,225 540,230" style="fill:var(--ink)"/>
+<line x1="660" y1="225" x2="721" y2="225"/><polygon points="720,220 730,225 720,230" style="fill:var(--ink)"/>
+<text class="mesure" x="65" y="268" text-anchor="middle">secteur</text>
+<text class="mesure" x="245" y="268" text-anchor="middle">relais</text>
+<text class="mesure" x="425" y="268" text-anchor="middle">moteur (actionneur)</text>
+<text class="mesure" x="605" y="268" text-anchor="middle">réducteur</text>
+<text class="mesure" x="700" y="215" text-anchor="middle">action</text>
+<text class="acc-t" x="370" y="292" text-anchor="middle">CHAÎNE D'ÉNERGIE</text>
+</svg>

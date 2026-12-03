@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 70">
+<line class="pointille" x1="15" y1="18" x2="275" y2="18"/>
+<circle cx="20" cy="18" r="4" style="fill:#ffffff;stroke:#2459c9;stroke-width:1.6"/>
+<circle cx="70" cy="18" r="4" style="fill:#2459c9"/>
+<circle cx="120" cy="18" r="4" style="fill:#2459c9"/>
+<circle cx="170" cy="18" r="4" style="fill:#2459c9"/>
+<circle cx="220" cy="18" r="4" style="fill:#2459c9"/>
+<circle cx="270" cy="18" r="4" style="fill:#2459c9"/>
+<line x1="20" y1="38" x2="270" y2="38"/>
+<line class="fin" x1="20" y1="38" x2="20" y2="46"/>
+<text class="mesure" x="20" y="60" text-anchor="middle">0</text>
+<line class="fin" x1="45" y1="38" x2="45" y2="43"/>
+<line class="fin" x1="70" y1="38" x2="70" y2="46"/>
+<text class="mesure" x="70" y="60" text-anchor="middle">2</text>
+<line class="fin" x1="95" y1="38" x2="95" y2="43"/>
+<line class="fin" x1="120" y1="38" x2="120" y2="46"/>
+<text class="mesure" x="120" y="60" text-anchor="middle">4</text>
+<line class="fin" x1="145" y1="38" x2="145" y2="43"/>
+<line class="fin" x1="170" y1="38" x2="170" y2="46"/>
+<text class="mesure" x="170" y="60" text-anchor="middle">6</text>
+<line class="fin" x1="195" y1="38" x2="195" y2="43"/>
+<line class="fin" x1="220" y1="38" x2="220" y2="46"/>
+<text class="mesure" x="220" y="60" text-anchor="middle">8</text>
+<line class="fin" x1="245" y1="38" x2="245" y2="43"/>
+<line class="fin" x1="270" y1="38" x2="270" y2="46"/>
+<text class="mesure" x="270" y="60" text-anchor="middle">10</text>
+<text class="mesure" x="282" y="60" text-anchor="start">m</text>
+</svg>

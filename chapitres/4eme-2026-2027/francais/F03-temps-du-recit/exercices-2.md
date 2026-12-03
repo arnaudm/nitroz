@@ -35,7 +35,7 @@ e) Les oiseaux (s'envoler · plus-que-parfait) [texte ex2-e long] avant l'orage.
 f) Nous (finir · futur antérieur) [texte ex2-f long] avant midi.
 ::::
 
-## Exercice 3 : Maupassant, « La Ficelle » ⭐
+## Exercice 3 : Maupassant, « La Ficelle » 🎓
 
 > Les plats passaient, se vidaient comme les brocs de cidre jaune. Chacun racontait ses affaires, ses achats et ses ventes. […]
 >
@@ -61,7 +61,7 @@ d) eut terminé : [texte ex3-d long]
 
 2\. Dans « Chacun racontait », l'imparfait montre : [choix ex3-e] ○ une action brève ○ l'arrière-plan ○ une action finie avant
 
-3\. Pourquoi Maupassant écrit-il « Après qu'il eut terminé son roulement » au passé antérieur ?
+3\. Pourquoi Maupassant écrit-il « Après qu'il eut terminé son roulement », et non « Après qu'il termina » ?
 
 [rédaction ex3-f 2 lignes]
 

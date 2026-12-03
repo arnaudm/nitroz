@@ -9,28 +9,28 @@ Priorité : ★★★ essentiel pour la suite (3ème, brevet 2028) et très pré
 ## Thème 1 : Le XVIIIe siècle. Expansions, Lumières et révolutions
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| H01 | Bourgeoisies marchandes, négoces internationaux, traites négrières et esclavage au XVIIIe siècle | ★★★ | ☐ |
-| H02 | L'Europe des Lumières : circulation des idées, despotisme éclairé et contestation de l'absolutisme | ★★ | ☐ |
-| H03 | La Révolution française : la fin de la monarchie absolue, la Ire République, un nouvel ordre politique (1789-1799) | ★★★ | ☐ |
-| H04 | Napoléon et l'Empire : une société révolutionnée en France et en Europe (1799-1815) | ★★ | ☐ |
+| H01 | Bourgeoisies marchandes, négoces internationaux, traites négrières et esclavage au XVIIIe siècle | ★★★ | ☑ |
+| H02 | L'Europe des Lumières : circulation des idées, despotisme éclairé et contestation de l'absolutisme | ★★ | ☑ |
+| H03 | La Révolution française : la fin de la monarchie absolue, la Ire République, un nouvel ordre politique (1789-1799) | ★★★ | ☑ |
+| H04 | Napoléon et l'Empire : une société révolutionnée en France et en Europe (1799-1815) | ★★ | ☑ |
 
 ## Thème 2 : L'Europe et le monde au XIXe siècle
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| H05 | L'Europe de la « révolution industrielle » : industrialisation, ouvriers, question sociale, émigration | ★★★ | ☐ |
-| H06 | Conquêtes et sociétés coloniales : l'empire colonial français, l'abolition de l'esclavage (1848) | ★★★ | ☐ |
+| H05 | L'Europe de la « révolution industrielle » : industrialisation, ouvriers, question sociale, émigration | ★★★ | ☑ |
+| H06 | Conquêtes et sociétés coloniales : l'empire colonial français, l'abolition de l'esclavage (1848) | ★★★ | ☑ |
 
 ## Thème 3 : Société, culture et politique dans la France du XIXe siècle
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| H07 | Une difficile conquête : voter de 1815 à 1870 | ★★ | ☐ |
-| H08 | La Troisième République : s'installer, enraciner la République (école, laïcité, loi de 1905) | ★★★ | ☐ |
-| H09 | Conditions féminines dans une société en mutation | ★★ | ☐ |
+| H07 | Une difficile conquête : voter de 1815 à 1870 | ★★ | ☑ |
+| H08 | La Troisième République : s'installer, enraciner la République (école, laïcité, loi de 1905) | ★★★ | ☑ |
+| H09 | Conditions féminines dans une société en mutation | ★★ | ☑ |
 
 ## Méthodes et repères
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| H10 | Méthode : analyser un document (nature, auteur, date, idée principale) | ★★★ | ☐ |
+| H10 | Méthode : analyser un document (nature, auteur, date, idée principale) | ★★★ | ☑ |
 | H11 | Les repères chronologiques de 4ème (fiche récapitulative) | ★★ | ☐ |
 
 ## Sources

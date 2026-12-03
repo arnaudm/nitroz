@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 140">
+<line x1="40" y1="30" x2="40" y2="70"/>
+<line x1="26" y1="71" x2="54" y2="71"/>
+<line x1="33" y1="79" x2="47" y2="79" style="stroke-width:4;stroke-linecap:butt"/>
+<text x="49" y="65" text-anchor="start" style="font-size:13px">+</text>
+<line x1="40" y1="80" x2="40" y2="120"/>
+<line x1="40" y1="30" x2="119" y2="30"/>
+<circle cx="130" cy="30" r="11" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.6"/>
+<line x1="122.223" y1="22.223" x2="137.777" y2="37.777"/>
+<line x1="122.223" y1="37.777" x2="137.777" y2="22.223"/>
+<line x1="141" y1="30" x2="220" y2="30"/>
+<line x1="220" y1="30" x2="220" y2="64"/>
+<circle cx="220" cy="75" r="11" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.6"/>
+<line x1="212.223" y1="67.223" x2="227.777" y2="82.777"/>
+<line x1="212.223" y1="82.777" x2="227.777" y2="67.223"/>
+<line x1="220" y1="86" x2="220" y2="120"/>
+<line x1="40" y1="120" x2="119" y2="120"/>
+<circle cx="130" cy="120" r="11" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.6"/>
+<text x="130" y="124.5" text-anchor="middle">A</text>
+<line x1="141" y1="120" x2="220" y2="120"/>
+<text x="58" y="98" text-anchor="start" class="mesure">9 V</text>
+<text x="130" y="14" text-anchor="middle" class="mesure">L₁ : 4 V</text>
+<text x="232" y="79" text-anchor="start" class="mesure">L₂</text>
+<text x="130" y="138" text-anchor="middle" class="mesure">0,25 A</text>
+</svg>

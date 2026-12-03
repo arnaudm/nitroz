@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 136">
+<rect x="4" y="24" width="108" height="38" rx="8" style="fill:#fde4dc;stroke:#5b6472;stroke-width:1.2"/>
+<text x="58.0" y="47.5" text-anchor="middle">sang de la mère</text>
+<rect x="148" y="24" width="82" height="38" rx="8" style="fill:#f7c6c0;stroke:#5b6472;stroke-width:1.2"/>
+<text x="189.0" y="47.5" text-anchor="middle">placenta</text>
+<rect x="290" y="24" width="86" height="38" rx="8" style="fill:#fff4cc;stroke:#5b6472;stroke-width:1.2"/>
+<text x="333.0" y="47.5" text-anchor="middle">fœtus</text>
+<line x1="112" y1="43" x2="148" y2="43" style="stroke:#b23a48;stroke-width:5"/>
+<path d="M230,43 C238,33 246,53 254,43 C262,33 270,53 278,43 L290,43" style="stroke:#7d5a50;stroke-width:3;fill:none"/>
+<text x="260.0" y="16.0" text-anchor="middle">cordon ombilical</text>
+<line x1="20.0" y1="80.0" x2="356.0" y2="80.0" style="stroke:#2459c9;stroke-width:2.4"/>
+<polygon points="362.0,80.0 355.0,83.8 355.0,76.2" style="fill:#2459c9;stroke:#2459c9;stroke-width:1"/>
+<text class="mesure" x="191.0" y="98.0" text-anchor="middle">dioxygène, nutriments (sucres, eau…)</text>
+<line x1="362.0" y1="112.0" x2="26.0" y2="112.0" style="stroke:#b23a48;stroke-width:2.4"/>
+<polygon points="20.0,112.0 27.0,108.2 27.0,115.8" style="fill:#b23a48;stroke:#b23a48;stroke-width:1"/>
+<text class="mesure" x="191.0" y="130.0" text-anchor="middle">dioxyde de carbone, déchets</text>
+</svg>

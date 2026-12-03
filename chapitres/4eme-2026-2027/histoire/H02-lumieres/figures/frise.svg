@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 155">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="acc" x1="69" y1="78" x2="574" y2="78" style="stroke-width:7"/>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">1710</text>
+<line class="fin" x1="99" y1="74" x2="99" y2="82"/>
+<text x="99" y="95" text-anchor="middle" style="font-size:11px">1720</text>
+<line class="fin" x1="168" y1="74" x2="168" y2="82"/>
+<text x="168" y="95" text-anchor="middle" style="font-size:11px">1730</text>
+<line class="fin" x1="237" y1="74" x2="237" y2="82"/>
+<text x="237" y="95" text-anchor="middle" style="font-size:11px">1740</text>
+<line class="fin" x1="306" y1="74" x2="306" y2="82"/>
+<text x="306" y="95" text-anchor="middle" style="font-size:11px">1750</text>
+<line class="fin" x1="374" y1="74" x2="374" y2="82"/>
+<text x="374" y="95" text-anchor="middle" style="font-size:11px">1760</text>
+<line class="fin" x1="443" y1="74" x2="443" y2="82"/>
+<text x="443" y="95" text-anchor="middle" style="font-size:11px">1770</text>
+<line class="fin" x1="512" y1="74" x2="512" y2="82"/>
+<text x="512" y="95" text-anchor="middle" style="font-size:11px">1780</text>
+<line class="fin" x1="581" y1="74" x2="581" y2="82"/>
+<text x="581" y="95" text-anchor="middle" style="font-size:11px">1790</text>
+<line class="fin" x1="650" y1="74" x2="650" y2="82"/>
+<text x="650" y="95" text-anchor="middle" style="font-size:11px">1800</text>
+<line class="pointille" x1="69" y1="75" x2="69" y2="60"/>
+<circle cx="69" cy="78" r="3"/>
+<text x="69" y="44" text-anchor="middle" style="font-size:11px">1715</text>
+<text class="mesure" x="69" y="56" text-anchor="middle" style="font-size:11px">mort de Louis XIV</text>
+<line class="pointille" x1="292" y1="75" x2="292" y2="60"/>
+<circle cx="292" cy="78" r="3"/>
+<text x="292" y="44" text-anchor="middle" style="font-size:11px">1748</text>
+<text class="mesure" x="292" y="56" text-anchor="middle" style="font-size:11px">De l'esprit des lois</text>
+<line class="pointille" x1="312" y1="100" x2="312" y2="101"/>
+<circle cx="312" cy="78" r="3"/>
+<text x="312" y="112" text-anchor="middle" style="font-size:11px">1751-1772</text>
+<text class="mesure" x="312" y="124" text-anchor="middle" style="font-size:11px">l'Encyclopédie</text>
+<line class="pointille" x1="388" y1="75" x2="388" y2="34"/>
+<circle cx="388" cy="78" r="3"/>
+<text x="388" y="18" text-anchor="middle" style="font-size:11px">1762</text>
+<text class="mesure" x="388" y="30" text-anchor="middle" style="font-size:11px">Du contrat social</text>
+<line class="pointille" x1="390" y1="100" x2="390" y2="127"/>
+<circle cx="390" cy="78" r="3"/>
+<text x="390" y="138" text-anchor="middle" style="font-size:11px">1762-1765</text>
+<text class="mesure" x="390" y="150" text-anchor="middle" style="font-size:11px">affaire Calas</text>
+<line class="pointille" x1="488" y1="100" x2="488" y2="101"/>
+<circle cx="488" cy="78" r="3"/>
+<text x="488" y="112" text-anchor="middle" style="font-size:11px">1776</text>
+<text class="mesure" x="488" y="124" text-anchor="middle" style="font-size:11px">indépendance des États-Unis</text>
+<line class="pointille" x1="578" y1="75" x2="578" y2="60"/>
+<circle cx="578" cy="78" r="3"/>
+<text x="578" y="44" text-anchor="middle" style="font-size:11px">1789</text>
+<text class="mesure" x="578" y="56" text-anchor="middle" style="font-size:11px">Révolution française</text>
+</svg>

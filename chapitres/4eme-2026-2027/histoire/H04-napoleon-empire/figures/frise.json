@@ -1,0 +1,13 @@
+{"debut": 1798, "fin": 1816, "pas": 2,
+ "periodes": [[1799.86, 1804.92, "Consulat"], [1804.92, 1815.5, "Empire"]],
+ "evenements": [
+  [1799.86, "haut", 0, "9 novembre 1799", "coup d'État de Bonaparte"],
+  [1802.38, "bas", 0, "1802", "esclavage rétabli"],
+  [1804.22, "bas", 1, "21 mars 1804", "Code civil"],
+  [1804.92, "haut", 0, "2 décembre 1804", "sacre de Napoléon"],
+  [1805.92, "bas", 0, "1805", "Austerlitz"],
+  [1811.0, "haut", 1, "1811", "l'Empire à son apogée"],
+  [1812.5, "bas", 0, "1812", "campagne de Russie"],
+  [1814.26, "haut", 0, "avril 1814", "abdication"],
+  [1815.46, "bas", 1, "18 juin 1815", "Waterloo"]
+ ]}

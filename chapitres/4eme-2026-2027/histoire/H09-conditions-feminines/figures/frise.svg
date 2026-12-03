@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 155">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">1800</text>
+<line class="fin" x1="82" y1="74" x2="82" y2="82"/>
+<text x="82" y="95" text-anchor="middle" style="font-size:11px">1810</text>
+<line class="fin" x1="133" y1="74" x2="133" y2="82"/>
+<text x="133" y="95" text-anchor="middle" style="font-size:11px">1820</text>
+<line class="fin" x1="185" y1="74" x2="185" y2="82"/>
+<text x="185" y="95" text-anchor="middle" style="font-size:11px">1830</text>
+<line class="fin" x1="237" y1="74" x2="237" y2="82"/>
+<text x="237" y="95" text-anchor="middle" style="font-size:11px">1840</text>
+<line class="fin" x1="288" y1="74" x2="288" y2="82"/>
+<text x="288" y="95" text-anchor="middle" style="font-size:11px">1850</text>
+<line class="fin" x1="340" y1="74" x2="340" y2="82"/>
+<text x="340" y="95" text-anchor="middle" style="font-size:11px">1860</text>
+<line class="fin" x1="392" y1="74" x2="392" y2="82"/>
+<text x="392" y="95" text-anchor="middle" style="font-size:11px">1870</text>
+<line class="fin" x1="443" y1="74" x2="443" y2="82"/>
+<text x="443" y="95" text-anchor="middle" style="font-size:11px">1880</text>
+<line class="fin" x1="495" y1="74" x2="495" y2="82"/>
+<text x="495" y="95" text-anchor="middle" style="font-size:11px">1890</text>
+<line class="fin" x1="547" y1="74" x2="547" y2="82"/>
+<text x="547" y="95" text-anchor="middle" style="font-size:11px">1900</text>
+<line class="fin" x1="598" y1="74" x2="598" y2="82"/>
+<text x="598" y="95" text-anchor="middle" style="font-size:11px">1910</text>
+<line class="fin" x1="650" y1="74" x2="650" y2="82"/>
+<text x="650" y="95" text-anchor="middle" style="font-size:11px">1920</text>
+<line class="pointille" x1="52" y1="75" x2="52" y2="60"/>
+<circle cx="52" cy="78" r="3"/>
+<text x="52" y="44" text-anchor="middle" style="font-size:11px">1804</text>
+<text class="mesure" x="52" y="56" text-anchor="middle" style="font-size:11px">Code civil</text>
+<line class="pointille" x1="279" y1="100" x2="279" y2="101"/>
+<circle cx="279" cy="78" r="3"/>
+<text x="279" y="112" text-anchor="middle" style="font-size:11px">1848</text>
+<text class="mesure" x="279" y="124" text-anchor="middle" style="font-size:11px">vote des hommes seuls</text>
+<line class="pointille" x1="285" y1="75" x2="285" y2="60"/>
+<circle cx="285" cy="78" r="3"/>
+<text x="285" y="44" text-anchor="middle" style="font-size:11px">1849</text>
+<text class="mesure" x="285" y="56" text-anchor="middle" style="font-size:11px">Jeanne Deroin candidate</text>
+<line class="pointille" x1="348" y1="100" x2="348" y2="127"/>
+<circle cx="348" cy="78" r="3"/>
+<text x="348" y="138" text-anchor="middle" style="font-size:11px">1861</text>
+<text class="mesure" x="348" y="150" text-anchor="middle" style="font-size:11px">1re bachelière</text>
+<line class="pointille" x1="444" y1="75" x2="444" y2="60"/>
+<circle cx="444" cy="78" r="3"/>
+<text x="444" y="44" text-anchor="middle" style="font-size:11px">1880</text>
+<text class="mesure" x="444" y="56" text-anchor="middle" style="font-size:11px">Auclert refuse l'impôt</text>
+<line class="pointille" x1="455" y1="100" x2="455" y2="101"/>
+<circle cx="455" cy="78" r="3"/>
+<text x="455" y="112" text-anchor="middle" style="font-size:11px">1880-1882</text>
+<text class="mesure" x="455" y="124" text-anchor="middle" style="font-size:11px">école des filles</text>
+<line class="pointille" x1="467" y1="100" x2="467" y2="127"/>
+<circle cx="467" cy="78" r="3"/>
+<text x="467" y="138" text-anchor="middle" style="font-size:11px">1884</text>
+<text class="mesure" x="467" y="150" text-anchor="middle" style="font-size:11px">divorce rétabli</text>
+<line class="pointille" x1="536" y1="75" x2="536" y2="34"/>
+<circle cx="536" cy="78" r="3"/>
+<text x="536" y="18" text-anchor="middle" style="font-size:11px">1897</text>
+<text class="mesure" x="536" y="30" text-anchor="middle" style="font-size:11px">La Fronde, journal de femmes</text>
+<line class="pointille" x1="585" y1="100" x2="585" y2="101"/>
+<circle cx="585" cy="78" r="3"/>
+<text x="585" y="112" text-anchor="middle" style="font-size:11px">1907</text>
+<text class="mesure" x="585" y="124" text-anchor="middle" style="font-size:11px">salaire libre des épouses</text>
+</svg>

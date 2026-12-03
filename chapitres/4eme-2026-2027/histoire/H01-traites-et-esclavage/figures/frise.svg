@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 129">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="acc" x1="99" y1="78" x2="409" y2="78" style="stroke-width:7"/>
+<text class="acc-t" x="254" y="71" text-anchor="middle">le siècle de la traite atlantique</text>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">1680</text>
+<line class="fin" x1="99" y1="74" x2="99" y2="82"/>
+<text x="99" y="95" text-anchor="middle" style="font-size:11px">1700</text>
+<line class="fin" x1="168" y1="74" x2="168" y2="82"/>
+<text x="168" y="95" text-anchor="middle" style="font-size:11px">1720</text>
+<line class="fin" x1="237" y1="74" x2="237" y2="82"/>
+<text x="237" y="95" text-anchor="middle" style="font-size:11px">1740</text>
+<line class="fin" x1="306" y1="74" x2="306" y2="82"/>
+<text x="306" y="95" text-anchor="middle" style="font-size:11px">1760</text>
+<line class="fin" x1="374" y1="74" x2="374" y2="82"/>
+<text x="374" y="95" text-anchor="middle" style="font-size:11px">1780</text>
+<line class="fin" x1="443" y1="74" x2="443" y2="82"/>
+<text x="443" y="95" text-anchor="middle" style="font-size:11px">1800</text>
+<line class="fin" x1="512" y1="74" x2="512" y2="82"/>
+<text x="512" y="95" text-anchor="middle" style="font-size:11px">1820</text>
+<line class="fin" x1="581" y1="74" x2="581" y2="82"/>
+<text x="581" y="95" text-anchor="middle" style="font-size:11px">1840</text>
+<line class="fin" x1="650" y1="74" x2="650" y2="82"/>
+<text x="650" y="95" text-anchor="middle" style="font-size:11px">1860</text>
+<line class="pointille" x1="48" y1="75" x2="48" y2="60"/>
+<circle cx="48" cy="78" r="3"/>
+<text x="48" y="44" text-anchor="middle" style="font-size:11px">mars 1685</text>
+<text class="mesure" x="48" y="56" text-anchor="middle" style="font-size:11px">Code noir</text>
+<line class="pointille" x1="415" y1="75" x2="415" y2="60"/>
+<circle cx="415" cy="78" r="3"/>
+<text x="415" y="44" text-anchor="middle" style="font-size:11px">août 1791</text>
+<text class="mesure" x="415" y="56" text-anchor="middle" style="font-size:11px">révolte des esclaves de Saint-Domingue</text>
+<line class="pointille" x1="423" y1="100" x2="423" y2="101"/>
+<circle cx="423" cy="78" r="3"/>
+<text x="423" y="112" text-anchor="middle" style="font-size:11px">4 février 1794</text>
+<text class="mesure" x="423" y="124" text-anchor="middle" style="font-size:11px">1re abolition de l'esclavage</text>
+<line class="pointille" x1="610" y1="75" x2="610" y2="60"/>
+<circle cx="610" cy="78" r="3"/>
+<text x="610" y="44" text-anchor="middle" style="font-size:11px">27 avril 1848</text>
+<text class="mesure" x="610" y="56" text-anchor="middle" style="font-size:11px">abolition définitive</text>
+</svg>

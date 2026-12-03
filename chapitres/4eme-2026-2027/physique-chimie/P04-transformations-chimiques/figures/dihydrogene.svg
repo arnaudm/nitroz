@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 114">
+<circle cx="24.0" cy="18.0" r="8" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="36.0" cy="18.0" r="8" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="24.0" cy="48.0" r="8" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="36.0" cy="48.0" r="8" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.2"/>
+<text x="62" y="38" text-anchor="middle">+</text>
+<circle cx="90.0" cy="33.0" r="10.0" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="106.0" cy="33.0" r="10.0" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<line x1="130" y1="33" x2="172" y2="33" style="stroke:#1d2433;stroke-width:1.6"/>
+<path d="M 164 28 L 172 33 L 164 38" style="fill:none;stroke:#1d2433;stroke-width:1.6"/>
+<circle cx="201.0" cy="24.0" r="7.0" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="223.0" cy="24.0" r="7.0" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="212.0" cy="16.0" r="10.0" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="201.0" cy="58.0" r="7.0" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="223.0" cy="58.0" r="7.0" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="212.0" cy="50.0" r="10.0" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<text class="mesure" x="30" y="82" text-anchor="middle">dihydrogène</text>
+<text class="mesure" x="98" y="82" text-anchor="middle">dioxygène</text>
+<text class="mesure" x="212" y="82" text-anchor="middle">eau</text>
+<circle cx="70" cy="104" r="6" style="fill:#ffffff;stroke:#1d2433;stroke-width:1"/>
+<text class="mesure" x="80" y="108">hydrogène</text>
+<circle cx="160" cy="104" r="6" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1"/>
+<text class="mesure" x="170" y="108">oxygène</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 128">
+<line x1="6" y1="62" x2="672" y2="62"/><polygon points="672,57 672,67 682,62" style="fill:var(--ink);stroke:none"/>
+<text x="75" y="14" text-anchor="middle">1876</text>
+<text class="mesure" x="75" y="30" text-anchor="middle">téléphone fixe,</text>
+<text class="mesure" x="75" y="44" text-anchor="middle">brevet de Bell</text>
+<circle cx="75" cy="62" r="4"/>
+<text class="acc-t" x="75" y="82" text-anchor="middle">la voix par un fil</text>
+<text x="235" y="14" text-anchor="middle">1973</text>
+<text class="mesure" x="235" y="30" text-anchor="middle">1er appel avec</text>
+<text class="mesure" x="235" y="44" text-anchor="middle">un portable</text>
+<circle cx="235" cy="62" r="4"/>
+<text class="acc-t" x="235" y="82" text-anchor="middle">la voix par ondes radio</text>
+<text x="375" y="14" text-anchor="middle">1979</text>
+<text class="mesure" x="375" y="30" text-anchor="middle">1er réseau mobile</text>
+<text class="mesure" x="375" y="44" text-anchor="middle">vendu (Japon)</text>
+<circle cx="375" cy="62" r="4"/>
+<text class="acc-t" x="375" y="82" text-anchor="middle">une innovation</text>
+<text x="500" y="14" text-anchor="middle">1991</text>
+<text class="mesure" x="500" y="30" text-anchor="middle">mobile numérique</text>
+<text class="mesure" x="500" y="44" text-anchor="middle">2G (Finlande)</text>
+<circle cx="500" cy="62" r="4"/>
+<text x="625" y="14" text-anchor="middle">2001</text>
+<text class="mesure" x="625" y="30" text-anchor="middle">3G (Japon) :</text>
+<text class="mesure" x="625" y="44" text-anchor="middle">Internet mobile</text>
+<circle cx="625" cy="62" r="4"/>
+<text class="acc-t" x="625" y="82" text-anchor="middle">vers le smartphone</text>
+<line class="pointille" x1="150" y1="70" x2="150" y2="112"/>
+<text class="acc-t" x="150" y="124" text-anchor="middle">nouveau principe</text>
+</svg>

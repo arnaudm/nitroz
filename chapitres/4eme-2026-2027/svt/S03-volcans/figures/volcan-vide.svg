@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 228">
+<rect x="0" y="0" width="430" height="150" style="fill:#eef5fb;stroke:none"/>
+<rect x="0" y="150" width="430" height="80" style="fill:#e6d3b3;stroke:none"/>
+<path d="M168,58 C150,50 140,34 152,24 C150,10 172,4 182,14 C194,4 214,10 210,24 C222,32 214,50 196,52 C190,58 178,60 168,58 Z" style="fill:#9aa1ad;stroke:#5b6475;stroke-width:1"/>
+<polygon points="40,150 160,66 196,66 320,150" style="fill:#8d6e63;stroke:#5b6475;stroke-width:1.2"/>
+<polyline points="70,144 165,78 191,78 290,144" style="fill:none;stroke:#a1887f;stroke-width:1.2"/>
+<polyline points="100,146 170,92 186,92 262,146" style="fill:none;stroke:#a1887f;stroke-width:1.2"/>
+<ellipse cx="178" cy="200" rx="58" ry="20" style="fill:#e8590c;stroke:#7a2e0e;stroke-width:1.2"/>
+<polygon points="172,182 184,182 184,70 172,70" style="fill:#e8590c;stroke:none"/>
+<line x1="172" y1="182" x2="172" y2="70" style="stroke:#7a2e0e;stroke-width:1.2"/>
+<line x1="184" y1="182" x2="184" y2="70" style="stroke:#7a2e0e;stroke-width:1.2"/>
+<path d="M160,66 Q178,76 196,66" style="fill:#e8590c;stroke:#7a2e0e;stroke-width:1.2"/>
+<path d="M196,67 C214,78 222,84 240,98 C258,112 272,126 292,148 L280,148 C264,132 250,118 234,106 C218,94 206,84 192,73 Z" style="fill:#f08c00;stroke:#7a2e0e;stroke-width:1"/>
+<line x1="0" y1="150" x2="430" y2="150" style="stroke:#5b6475;stroke-width:1.4"/>
+<line x1="236" y1="198" x2="262" y2="206" style="stroke:#1d2433;stroke-width:0.9"/>
+<text x="266" y="211" style="font-size:16px">1</text>
+<line x1="172" y1="130" x2="120" y2="130" style="stroke:#1d2433;stroke-width:0.9"/>
+<text x="116" y="135" text-anchor="end" style="font-size:16px">2</text>
+<line x1="166" y1="70" x2="118" y2="52" style="stroke:#1d2433;stroke-width:0.9"/>
+<text x="114" y="50" text-anchor="end" style="font-size:16px">3</text>
+<line x1="262" y1="120" x2="292" y2="104" style="stroke:#1d2433;stroke-width:0.9"/>
+<text x="296" y="104" style="font-size:16px">4</text>
+<line x1="212" y1="30" x2="240" y2="22" style="stroke:#1d2433;stroke-width:0.9"/>
+<text class="mesure" x="244" y="20" style="font-style:italic">panache de gaz</text>
+<text class="mesure" x="244" y="34" style="font-style:italic">et de cendres</text>
+</svg>

@@ -19,10 +19,12 @@ ex1-f = 10
 ::: correction
 ex2-a = $RT^2 = RS^2 + ST^2$
 ex2-b = $LM^2 = KL^2 + KM^2$
+ex2-c = rectangle en $E$
 :::
 
 - a) $RT^2 = RS^2 + ST^2$ : l'angle droit est en $S$, l'hypoténuse est le côté formé des deux autres lettres, $RT$.
 - b) $LM^2 = KL^2 + KM^2$ : l'angle droit est en $K$, l'hypoténuse est $LM$.
+- c) **rectangle en $E$** : $DF^2 = 100$ et $DE^2 + EF^2 = 36 + 64 = 100$. L'égalité est vraie, donc, d'après la réciproque du théorème de Pythagore, $DEF$ est rectangle en $E$, le sommet en face du plus grand côté $DF$.
 
 Astuce : l'hypoténuse est le seul côté qui ne contient **pas** la lettre de l'angle droit.
 
@@ -71,8 +73,8 @@ $HI = \sqrt{45}$ cm (valeur exacte), et $HI \approx 6{,}7$ cm (arrondi au dixiè
 
 ::: correction
 ex1-a
-  Attendu : l'égalité $PR^2 = PQ^2 + QR^2$ et une addition des carrés.
-  Accepté : des étapes exactes regroupées, comme « $PR^2 = 4{,}5^2 + 6^2 = 56{,}25$ ».
+  Attendu : $PR^2$ obtenu en additionnant les carrés de $PQ$ et de $QR$ ($4{,}5^2 + 6^2$, ou $56{,}25$).
+  Accepté : des étapes exactes regroupées, comme « $PR^2 = 4{,}5^2 + 6^2 = 56{,}25$ » ; l'égalité en lettres $PR^2 = PQ^2 + QR^2$, écrite ou non.
   À revoir : $4{,}5^2 = 9$ (calcul de $4{,}5 \times 2$) ; additionner les longueurs.
 ex1-b = 7,5 {unité cm}
 ex1-c
@@ -109,7 +111,7 @@ ex2-d = non
 ex3-a
   Attendu : l'égalité de Pythagore dans $ABC$ et l'addition des carrés.
   Accepté : des étapes regroupées, comme « $AC^2 = 6^2 + 8^2 = 100$ ».
-  À revoir : $AC = 6 + 8$ ; oublier de prendre la racine carrée de $100$.
+  À revoir : $AC = 6 + 8$, qui additionne les longueurs ; $6^2 = 12$ (calcul de $6 \times 2$).
 ex3-b = 10 {unité cm}
 ex3-c
   Attendu : la longueur $AC$ trouvée à la question 1, réutilisée ici ; les deux calculs séparés ($676$ des deux côtés) ; la réciproque du théorème citée.

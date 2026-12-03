@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 114">
+<rect x="10" y="10" width="90" height="80" rx="4" style="fill:none;stroke:#1d2433;stroke-width:1.4"/>
+<text x="55" y="108" text-anchor="middle">Solide</text>
+<circle cx="25" cy="45" r="6" style="fill:#2459c9"/>
+<circle cx="40" cy="45" r="6" style="fill:#2459c9"/>
+<circle cx="55" cy="45" r="6" style="fill:#2459c9"/>
+<circle cx="70" cy="45" r="6" style="fill:#2459c9"/>
+<circle cx="85" cy="45" r="6" style="fill:#2459c9"/>
+<circle cx="25" cy="58" r="6" style="fill:#2459c9"/>
+<circle cx="40" cy="58" r="6" style="fill:#2459c9"/>
+<circle cx="55" cy="58" r="6" style="fill:#2459c9"/>
+<circle cx="70" cy="58" r="6" style="fill:#2459c9"/>
+<circle cx="85" cy="58" r="6" style="fill:#2459c9"/>
+<circle cx="25" cy="71" r="6" style="fill:#2459c9"/>
+<circle cx="40" cy="71" r="6" style="fill:#2459c9"/>
+<circle cx="55" cy="71" r="6" style="fill:#2459c9"/>
+<circle cx="70" cy="71" r="6" style="fill:#2459c9"/>
+<circle cx="85" cy="71" r="6" style="fill:#2459c9"/>
+<circle cx="25" cy="84" r="6" style="fill:#2459c9"/>
+<circle cx="40" cy="84" r="6" style="fill:#2459c9"/>
+<circle cx="55" cy="84" r="6" style="fill:#2459c9"/>
+<circle cx="70" cy="84" r="6" style="fill:#2459c9"/>
+<circle cx="85" cy="84" r="6" style="fill:#2459c9"/>
+<rect x="120" y="10" width="90" height="80" rx="4" style="fill:none;stroke:#1d2433;stroke-width:1.4"/>
+<text x="165" y="108" text-anchor="middle">Liquide</text>
+<circle cx="131" cy="47" r="6" style="fill:#2459c9"/>
+<circle cx="146" cy="49" r="6" style="fill:#2459c9"/>
+<circle cx="161" cy="45" r="6" style="fill:#2459c9"/>
+<circle cx="177" cy="48" r="6" style="fill:#2459c9"/>
+<circle cx="194" cy="46" r="6" style="fill:#2459c9"/>
+<circle cx="138" cy="60" r="6" style="fill:#2459c9"/>
+<circle cx="153" cy="62" r="6" style="fill:#2459c9"/>
+<circle cx="170" cy="59" r="6" style="fill:#2459c9"/>
+<circle cx="186" cy="61" r="6" style="fill:#2459c9"/>
+<circle cx="201" cy="63" r="6" style="fill:#2459c9"/>
+<circle cx="130" cy="74" r="6" style="fill:#2459c9"/>
+<circle cx="146" cy="76" r="6" style="fill:#2459c9"/>
+<circle cx="162" cy="73" r="6" style="fill:#2459c9"/>
+<circle cx="179" cy="75" r="6" style="fill:#2459c9"/>
+<circle cx="195" cy="77" r="6" style="fill:#2459c9"/>
+<circle cx="137" cy="84" r="6" style="fill:#2459c9"/>
+<circle cx="169" cy="85" r="6" style="fill:#2459c9"/>
+<circle cx="186" cy="86" r="6" style="fill:#2459c9"/>
+<rect x="230" y="10" width="90" height="80" rx="4" style="fill:none;stroke:#1d2433;stroke-width:1.4"/>
+<text x="275" y="108" text-anchor="middle">Gaz</text>
+<circle cx="246" cy="22" r="6" style="fill:#2459c9"/>
+<circle cx="290" cy="28" r="6" style="fill:#2459c9"/>
+<circle cx="266" cy="52" r="6" style="fill:#2459c9"/>
+<circle cx="305" cy="66" r="6" style="fill:#2459c9"/>
+<circle cx="244" cy="78" r="6" style="fill:#2459c9"/>
+<circle cx="284" cy="82" r="6" style="fill:#2459c9"/>
+</svg>

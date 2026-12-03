@@ -1,0 +1,10 @@
+{"debut": 1810, "fin": 1875, "pas": 10,
+ "periodes": [[1815.5, 1830.55, "Restauration"], [1830.55, 1848.15, "monarchie de Juillet"], [1848.15, 1852.92, ""], [1852.92, 1870.68, "Second Empire"]],
+ "evenements": [
+  [1830.55, "bas", 0, "juillet 1830", "Trois Glorieuses"],
+  [1848.18, "bas", 0, "5 mars 1848", "suffrage universel masculin"],
+  [1848.94, "bas", 1, "10 décembre 1848", "Louis-Napoléon Bonaparte élu président"],
+  [1850.5, "haut", 0, "1848-1852", "IIe République"],
+  [1851.92, "bas", 2, "2 décembre 1851", "coup d'État"],
+  [1870.68, "bas", 0, "4 septembre 1870", "République proclamée"]
+ ]}

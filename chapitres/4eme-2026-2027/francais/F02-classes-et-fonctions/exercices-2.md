@@ -34,7 +34,7 @@ f) **Nous** partons demain. [texte ex1-f long]
 | c) Il appelle **ses amis**. | [texte ex2-e] | [texte ex2-f] |
 | d) Tu écris **à tes cousins**. | [texte ex2-g] | [texte ex2-h] |
 
-## Exercice 3 : Maupassant, « La Ficelle » ⭐
+## Exercice 3 : Maupassant, « La Ficelle » 🎓
 
 > Maître Hauchecorne, de Bréauté, venait d'arriver à Goderville, et il se dirigeait vers la place, quand il aperçut par terre un petit bout de ficelle. […] Il prit par terre le morceau de corde mince, et il se disposait à le rouler avec soin […].
 >

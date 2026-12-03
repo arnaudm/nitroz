@@ -1,0 +1,11 @@
+{"debut": 1710, "fin": 1800, "pas": 10,
+ "periodes": [[1715.67, 1789, ""]],
+ "evenements": [
+  [1715.67, "haut", 0, "1715", "mort de Louis XIV"],
+  [1748, "haut", 0, "1748", "De l'esprit des lois"],
+  [1751, "bas", 0, "1751-1772", "l'Encyclopédie"],
+  [1762, "haut", 1, "1762", "Du contrat social"],
+  [1762.2, "bas", 1, "1762-1765", "affaire Calas"],
+  [1776.5, "bas", 0, "1776", "indépendance des États-Unis"],
+  [1789.5, "haut", 0, "1789", "Révolution française"]
+ ]}

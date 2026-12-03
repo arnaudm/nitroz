@@ -56,7 +56,7 @@ e) $\dfrac{2}{3} + \dfrac{1}{4} =$ [fraction ex3-e court]
 f) $1 + \dfrac{3}{5} =$ [fraction ex3-f court]
 ::::
 
-## Exercice 4 : Le budget de la fête ⭐
+## Exercice 4 : Le budget de la fête 🎓
 
 Pour la fête du club de théâtre, le budget est partagé ainsi : $\dfrac{1}{2}$ pour les costumes, $\dfrac{1}{5}$ pour les décors, et le reste pour le goûter.
 

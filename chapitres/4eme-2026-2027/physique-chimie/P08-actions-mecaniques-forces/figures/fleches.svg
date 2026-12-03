@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 0 290 265">
+<line x1="25" y1="0" x2="25" y2="250" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="50" y1="0" x2="50" y2="250" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="75" y1="0" x2="75" y2="250" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="100" y1="0" x2="100" y2="250" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="125" y1="0" x2="125" y2="250" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="150" y1="0" x2="150" y2="250" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="175" y1="0" x2="175" y2="250" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="200" y1="0" x2="200" y2="250" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="225" y1="0" x2="225" y2="250" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="250" y1="0" x2="250" y2="250" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="275" y1="0" x2="275" y2="250" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="300" y1="0" x2="300" y2="250" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="25" y1="0" x2="300" y2="0" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="25" y1="25" x2="300" y2="25" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="25" y1="50" x2="300" y2="50" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="25" y1="75" x2="300" y2="75" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="25" y1="100" x2="300" y2="100" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="25" y1="125" x2="300" y2="125" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="25" y1="150" x2="300" y2="150" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="25" y1="175" x2="300" y2="175" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="25" y1="200" x2="300" y2="200" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="25" y1="225" x2="300" y2="225" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="25" y1="250" x2="300" y2="250" style="stroke:#d9dee8;stroke-width:0.7"/>
+<line x1="25" y1="175" x2="300" y2="175" style="stroke:#1d2433;stroke-width:1.4"/>
+<rect x="100" y="100" width="100" height="75" style="fill:#fdf1d8;stroke:#1d2433;stroke-width:1.4"/>
+<line x1="150" y1="137.5" x2="150" y2="223.5" style="stroke:#d63a2f;stroke-width:2.6"/>
+<polygon points="150,237.5 143.0,223.5 157.0,223.5" style="fill:#d63a2f;stroke:none"/>
+<line x1="150" y1="100" x2="150" y2="39" style="stroke:#d63a2f;stroke-width:2.6"/>
+<polygon points="150,25 157.0,39.0 143.0,39.0" style="fill:#d63a2f;stroke:none"/>
+<line x1="100" y1="137.5" x2="64" y2="137.5" style="stroke:#d63a2f;stroke-width:2.6"/>
+<polygon points="50,137.5 64.0,130.5 64.0,144.5" style="fill:#d63a2f;stroke:none"/>
+<line x1="200" y1="137.5" x2="261" y2="137.5" style="stroke:#d63a2f;stroke-width:2.6"/>
+<polygon points="275,137.5 261.0,144.5 261.0,130.5" style="fill:#d63a2f;stroke:none"/>
+<circle cx="150" cy="137.5" r="3"/>
+<circle cx="150" cy="100" r="3"/>
+<circle cx="100" cy="137.5" r="3"/>
+<circle cx="200" cy="137.5" r="3"/>
+<text x="162" y="236" text-anchor="start" style="fill:#d63a2f">1</text>
+<text x="162" y="34" text-anchor="start" style="fill:#d63a2f">2</text>
+<text x="54" y="126" text-anchor="middle" style="fill:#d63a2f">3</text>
+<text x="270" y="126" text-anchor="middle" style="fill:#d63a2f">4</text>
+<text x="162.5" y="262" text-anchor="middle" class="mesure">1 carreau = 20 N</text>
+</svg>

@@ -27,7 +27,7 @@ Coche le point de vue. *Exemple :* « Il marchait vite. Il avait peur d'arriver 
 | d) Il était grand, portait un chapeau noir et ne disait rien. | [choix ex2-d] ○ | ○ | ○ |
 | e) Ce soir-là, Ilyes rentra chez lui. Il ignorait que sa vie allait changer. | [choix ex2-e] ○ | ○ | ○ |
 
-## Exercice 3 : Hugo, *Les Misérables* ⭐
+## Exercice 3 : Hugo, *Les Misérables* 🎓
 
 > Dans les premiers jours du mois d'octobre 1815, une heure environ avant le coucher du soleil, un homme qui voyageait à pied entrait dans la petite ville de Digne. Les rares habitants qui se trouvaient en ce moment à leurs fenêtres ou sur le seuil de leurs maisons regardaient ce voyageur avec une sorte d'inquiétude. […] C'était un homme de moyenne taille, trapu et robuste, dans la force de l'âge. Il pouvait avoir quarante-six ou quarante-huit ans. […]
 >
@@ -37,7 +37,7 @@ Coche le point de vue. *Exemple :* « Il marchait vite. Il avait peur d'arriver 
 
 1\. Le narrateur est : [choix ex3-a] ○ un personnage de l'histoire ○ extérieur à l'histoire
 
-2\. Le point de vue est : [choix ex3-b] ○ interne ○ externe ○ omniscient
+2\. Sur l'homme, le point de vue est : [choix ex3-b] ○ interne ○ externe ○ omniscient
 
 3\. Le personnage est désigné par : [choix ex3-c] ○ son nom ○ « un homme », « ce voyageur » ○ « je »
 

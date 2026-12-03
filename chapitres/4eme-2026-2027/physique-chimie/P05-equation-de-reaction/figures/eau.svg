@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 108">
+<circle cx="15.0" cy="24.0" r="7" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="29.0" cy="24.0" r="7" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="15.0" cy="50.0" r="7" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="29.0" cy="50.0" r="7" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.2"/>
+<text x="51" y="42" text-anchor="middle" style="font-size:16px">+</text>
+<circle cx="72.0" cy="37.0" r="10" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="90.0" cy="37.0" r="10" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<line x1="112" y1="37" x2="138" y2="37"/>
+<polygon points="144,37 136,33 136,41" style="fill:#1d2433;stroke:none"/>
+<circle cx="163.0" cy="44.0" r="7" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="187.0" cy="44.0" r="7" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="175.0" cy="34.0" r="10" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="213.0" cy="44.0" r="7" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="237.0" cy="44.0" r="7" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="225.0" cy="34.0" r="10" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<text x="22" y="80" text-anchor="middle">2 H₂</text>
+<text x="81" y="80" text-anchor="middle">O₂</text>
+<text x="200" y="80" text-anchor="middle">2 H₂O</text>
+<circle cx="60.0" cy="99.0" r="5" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.2"/>
+<text class="mesure" x="69" y="103">atome H</text>
+<circle cx="140.0" cy="99.0" r="5" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<text class="mesure" x="149" y="103">atome O</text>
+</svg>

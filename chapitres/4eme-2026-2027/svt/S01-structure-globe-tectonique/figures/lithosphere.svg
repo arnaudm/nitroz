@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 545 168">
+<rect x="0" y="22" width="172" height="4" style="fill:#9cc3e6;stroke:none"/>
+<polygon points="0,26 172,26 186,16 400,16 400,122 0,122" style="fill:#f0d9a8;stroke:none"/>
+<rect x="0" y="26" width="174" height="6" style="fill:#5e4b3c;stroke:none"/>
+<polygon points="174,26 186,16 400,16 400,54 210,54 174,32" style="fill:#a1887f;stroke:none"/>
+<rect x="0" y="122" width="400" height="46" style="fill:#f6b98a;stroke:none"/>
+<line x1="0" y1="122" x2="400" y2="122" style="stroke:#1d2433;stroke-width:1.6;stroke-dasharray:6 4"/>
+<text class="mesure" x="8" y="16">océan</text>
+<line x1="60" y1="31" x2="60" y2="44" style="stroke:#1d2433;stroke-width:1"/>
+<text class="mesure" x="8" y="57">croûte océanique (environ 6 km)</text>
+<text class="mesure" x="218" y="38" style="fill:#fff">croûte continentale (25 à 70 km)</text>
+<text class="mesure" x="150" y="92">haut du manteau, rigide</text>
+<text x="120" y="142">asthénosphère</text>
+<text class="mesure" x="120" y="158">manteau solide qui se déforme lentement</text>
+<polyline points="404,16 410,20 410,65 416,69 410,73 410,118 404,122" style="fill:none;stroke:#1d2433;stroke-width:1.4"/>
+<text x="420" y="62">Lithosphère</text>
+<text class="mesure" x="420" y="77">rigide, environ</text>
+<text class="mesure" x="420" y="91">100 km d'épaisseur,</text>
+<text class="mesure" x="420" y="105">découpée en plaques</text>
+</svg>

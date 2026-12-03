@@ -1,0 +1,11 @@
+{"debut": 1868, "fin": 1908, "pas": 5,
+ "periodes": [[1870.68, 1907, ""]],
+ "evenements": [
+  [1870.68, "bas", 0, "4 septembre 1870", "République proclamée"],
+  [1871.3, "haut", 0, "mars-mai 1871", "Commune de Paris"],
+  [1875.15, "bas", 1, "1875", "lois constitutionnelles"],
+  [1880.0, "haut", 0, "1879-1880", "Marseillaise, 14 Juillet"],
+  [1882.0, "bas", 0, "1881-1882", "lois Ferry : l'école"],
+  [1894.95, "haut", 0, "1894-1906", "affaire Dreyfus"],
+  [1905.94, "bas", 0, "9 décembre 1905", "loi de séparation"]
+ ]}

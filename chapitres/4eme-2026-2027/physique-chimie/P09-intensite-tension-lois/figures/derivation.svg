@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160">
+<line x1="30" y1="25" x2="30" y2="75"/>
+<line x1="16" y1="76" x2="44" y2="76"/>
+<line x1="23" y1="84" x2="37" y2="84" style="stroke-width:4;stroke-linecap:butt"/>
+<text x="39" y="70" text-anchor="start" style="font-size:13px">+</text>
+<line x1="30" y1="85" x2="30" y2="135"/>
+<line x1="30" y1="25" x2="64" y2="25"/>
+<circle cx="75" cy="25" r="11" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.6"/>
+<text x="75" y="29.5" text-anchor="middle">A</text>
+<line x1="86" y1="25" x2="230" y2="25"/>
+<line x1="30" y1="135" x2="230" y2="135"/>
+<line x1="140" y1="25" x2="140" y2="51"/>
+<circle cx="140" cy="62" r="11" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.6"/>
+<line x1="132.223" y1="54.223" x2="147.777" y2="69.777"/>
+<line x1="132.223" y1="69.777" x2="147.777" y2="54.223"/>
+<line x1="140" y1="73" x2="140" y2="94"/>
+<circle cx="140" cy="105" r="11" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.6"/>
+<text x="140" y="109.5" text-anchor="middle">A</text>
+<line x1="140" y1="116" x2="140" y2="135"/>
+<line x1="230" y1="25" x2="230" y2="51"/>
+<circle cx="230" cy="62" r="11" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.6"/>
+<text x="230" y="66.5" text-anchor="middle">M</text>
+<line x1="230" y1="73" x2="230" y2="94"/>
+<circle cx="230" cy="105" r="11" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.6"/>
+<text x="230" y="109.5" text-anchor="middle">A</text>
+<line x1="230" y1="116" x2="230" y2="135"/>
+<circle cx="140" cy="25" r="3"/>
+<circle cx="140" cy="135" r="3"/>
+<text x="48" y="84" text-anchor="start" class="mesure">6 V</text>
+<text x="91" y="17" text-anchor="start" class="mesure">0,75 A</text>
+<text x="156" y="66" text-anchor="start" class="mesure">lampe</text>
+<text x="156" y="109" text-anchor="start" class="mesure">0,3 A</text>
+<text x="246" y="66" text-anchor="start" class="mesure">moteur</text>
+<text x="246" y="109" text-anchor="start" class="mesure">?</text>
+</svg>

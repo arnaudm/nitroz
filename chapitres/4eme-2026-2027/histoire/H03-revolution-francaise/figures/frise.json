@@ -1,0 +1,11 @@
+{"debut": 1788, "fin": 1801,
+ "periodes": [[1793.7, 1794.57, "Terreur"]],
+ "evenements": [
+  [1789.54, "haut", 0, "14 juillet 1789", "prise de la Bastille"],
+  [1789.65, "bas", 0, "26 août 1789", "droits de l'homme"],
+  [1791.67, "bas", 0, "1791", "1re Constitution"],
+  [1792.72, "haut", 0, "21 septembre 1792", "fin de la monarchie"],
+  [1793.06, "bas", 1, "21 janvier 1793", "exécution de Louis XVI"],
+  [1795.82, "haut", 0, "octobre 1795", "le Directoire"],
+  [1799.85, "haut", 0, "9 novembre 1799", "coup d'État de Bonaparte"]
+ ]}

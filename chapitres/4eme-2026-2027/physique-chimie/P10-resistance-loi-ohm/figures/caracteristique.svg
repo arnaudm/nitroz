@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 180">
+<line x1="80.6667" y1="144" x2="80.6667" y2="22" class="pointille"/>
+<line x1="117.333" y1="144" x2="117.333" y2="22" class="pointille"/>
+<text x="117.333" y="159" text-anchor="middle" class="mesure" style="font-size:11px">0,04</text>
+<line x1="154" y1="144" x2="154" y2="22" class="pointille"/>
+<line x1="190.667" y1="144" x2="190.667" y2="22" class="pointille"/>
+<text x="190.667" y="159" text-anchor="middle" class="mesure" style="font-size:11px">0,08</text>
+<line x1="227.333" y1="144" x2="227.333" y2="22" class="pointille"/>
+<line x1="264" y1="144" x2="264" y2="22" class="pointille"/>
+<text x="264" y="159" text-anchor="middle" class="mesure" style="font-size:11px">0,12</text>
+<line x1="44" y1="123.667" x2="264" y2="123.667" class="pointille"/>
+<line x1="44" y1="103.333" x2="264" y2="103.333" class="pointille"/>
+<text x="39" y="107.333" text-anchor="end" class="mesure" style="font-size:11px">2</text>
+<line x1="44" y1="83" x2="264" y2="83" class="pointille"/>
+<line x1="44" y1="62.6667" x2="264" y2="62.6667" class="pointille"/>
+<text x="39" y="66.6667" text-anchor="end" class="mesure" style="font-size:11px">4</text>
+<line x1="44" y1="42.3333" x2="264" y2="42.3333" class="pointille"/>
+<line x1="44" y1="22" x2="264" y2="22" class="pointille"/>
+<text x="39" y="26" text-anchor="end" class="mesure" style="font-size:11px">6</text>
+<text x="39" y="148" text-anchor="end" class="mesure" style="font-size:11px">0</text>
+<line x1="44" y1="144" x2="270" y2="144"/>
+<line x1="44" y1="144" x2="44" y2="16"/>
+<polygon points="276,144 268,140 268,148" style="fill:#1d2433;stroke:none"/>
+<polygon points="44,10 40,18 48,18" style="fill:#1d2433;stroke:none"/>
+<line x1="44" y1="144" x2="264" y2="22" class="acc"/>
+<text x="276" y="172" text-anchor="end" class="mesure">intensité I (A)</text>
+<text x="50" y="16" text-anchor="start" class="mesure">tension U (V)</text>
+</svg>

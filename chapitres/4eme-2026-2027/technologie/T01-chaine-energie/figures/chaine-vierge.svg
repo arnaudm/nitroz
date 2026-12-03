@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 150">
+<polygon class="acc" points="10,40 120,40 120,90 10,90"/>
+<polygon class="acc" points="190,40 300,40 300,90 190,90"/>
+<polygon class="acc" points="370,40 480,40 480,90 370,90"/>
+<polygon class="acc" points="550,40 660,40 660,90 550,90"/>
+<text x="65" y="70" text-anchor="middle">ALIMENTER</text>
+<text x="245" y="70" text-anchor="middle">DISTRIBUER</text>
+<text x="425" y="70" text-anchor="middle">CONVERTIR</text>
+<text x="605" y="70" text-anchor="middle">TRANSMETTRE</text>
+<line x1="120" y1="65" x2="181" y2="65"/><polygon points="180,60 190,65 180,70" style="fill:var(--ink)"/>
+<line x1="300" y1="65" x2="361" y2="65"/><polygon points="360,60 370,65 360,70" style="fill:var(--ink)"/>
+<line x1="480" y1="65" x2="541" y2="65"/><polygon points="540,60 550,65 540,70" style="fill:var(--ink)"/>
+<line x1="660" y1="65" x2="721" y2="65"/><polygon points="720,60 730,65 720,70" style="fill:var(--ink)"/>
+<text class="acc-t" x="155" y="55" text-anchor="middle">flèche 1</text>
+<text class="acc-t" x="335" y="55" text-anchor="middle">flèche 2</text>
+<text class="acc-t" x="515" y="55" text-anchor="middle">flèche 3</text>
+<text class="acc-t" x="695" y="55" text-anchor="middle">flèche 4</text>
+<text class="mesure" x="700" y="90" text-anchor="middle">lisse</text>
+<line class="pointille" x1="10" y1="120" x2="120" y2="120"/>
+<line class="pointille" x1="190" y1="120" x2="300" y2="120"/>
+<line class="pointille" x1="370" y1="120" x2="480" y2="120"/>
+<line class="pointille" x1="550" y1="120" x2="660" y2="120"/>
+<text class="mesure" x="65" y="140" text-anchor="middle">constituant ?</text>
+<text class="mesure" x="245" y="140" text-anchor="middle">constituant ?</text>
+<text class="mesure" x="425" y="140" text-anchor="middle">constituant ?</text>
+<text class="mesure" x="605" y="140" text-anchor="middle">constituant ?</text>
+</svg>

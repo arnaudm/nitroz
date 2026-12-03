@@ -45,7 +45,7 @@ d) $-\dfrac{2}{3} + \dfrac{1}{2} =$ [fraction ex3-d court]
 e) $2 - \dfrac{7}{3} =$ [fraction ex3-e court]
 ::::
 
-## Exercice 4 : La randonnée, comme en contrôle ⭐
+## Exercice 4 : La randonnée, comme en contrôle 🎓
 
 Maëlys fait une randonnée de 3 jours. Le 1er jour, elle parcourt $\dfrac{2}{5}$ du trajet. Le 2e jour, elle en parcourt $\dfrac{1}{3}$.
 

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 122">
+<ellipse cx="40" cy="22" rx="36" ry="17" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.4"/>
+<text x="40" y="27" text-anchor="middle">fil</text>
+<ellipse cx="150" cy="22" rx="52" ry="17" style="fill:#fde3d6;stroke:#d63a2f;stroke-width:2"/>
+<text x="150" y="27" text-anchor="middle">cerf-volant</text>
+<ellipse cx="260" cy="22" rx="36" ry="17" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.4"/>
+<text x="260" y="27" text-anchor="middle">air</text>
+<ellipse cx="150" cy="100" rx="40" ry="17" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.4"/>
+<text x="150" y="105" text-anchor="middle">Terre</text>
+<line x1="76" y1="22" x2="98" y2="22"/>
+<line x1="202" y1="22" x2="224" y2="22"/>
+<line x1="150" y1="39" x2="150" y2="83" style="stroke-dasharray:4 3"/>
+</svg>

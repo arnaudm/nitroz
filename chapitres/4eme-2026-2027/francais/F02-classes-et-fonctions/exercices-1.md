@@ -44,7 +44,7 @@ e) Le chat avance **lentement**. [texte ex3-e moyen]
 f) On joue **dans la cour**. [texte ex3-f moyen]
 ::::
 
-## Exercice 4 : Zola, *L'Assommoir* ⭐
+## Exercice 4 : Zola, *L'Assommoir* 🎓
 
 > Gervaise avait attendu Lantier jusqu'à deux heures du matin. […]
 >
@@ -65,6 +65,6 @@ f) On joue **dans la cour**. [texte ex3-f moyen]
 
 2\. Recopie le sujet de « dormaient » : [texte ex4-d long]
 
-3\. Explique pourquoi « Lantier » est un COD, et pas un COI.
+3\. Explique comment tu as trouvé la fonction de « Lantier ».
 
 [rédaction ex4-e 2 lignes]

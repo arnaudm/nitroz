@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 125">
+<line x1="30" y1="40" x2="30" y2="70"/>
+<line x1="16" y1="71" x2="44" y2="71"/>
+<line x1="23" y1="79" x2="37" y2="79" style="stroke-width:4;stroke-linecap:butt"/>
+<text x="39" y="65" text-anchor="start" style="font-size:13px">+</text>
+<line x1="30" y1="80" x2="30" y2="110"/>
+<line x1="30" y1="40" x2="64" y2="40"/>
+<rect x="64" y="34" width="32" height="12" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.6"/>
+<line x1="96" y1="40" x2="120" y2="40"/>
+<line x1="120" y1="40" x2="156" y2="40"/>
+<polygon points="157,31 157,49 172,40" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.6"/>
+<line x1="173" y1="31" x2="173" y2="49"/>
+<line x1="163" y1="29" x2="167.877" y2="22.9043" style="stroke:#1d2433;stroke-width:1.2"/>
+<polygon points="171,19 169.8,24.5 165.9,21.3" style="fill:#1d2433;stroke:none"/>
+<line x1="170" y1="29" x2="174.877" y2="22.9043" style="stroke:#1d2433;stroke-width:1.2"/>
+<polygon points="178,19 176.8,24.5 172.9,21.3" style="fill:#1d2433;stroke:none"/>
+<line x1="174" y1="40" x2="210" y2="40"/>
+<line x1="210" y1="40" x2="210" y2="110"/>
+<line x1="30" y1="110" x2="210" y2="110"/>
+<text x="48" y="79" text-anchor="start" class="mesure">9 V</text>
+<text x="80" y="66" text-anchor="middle" class="mesure">R</text>
+<text x="165" y="66" text-anchor="middle" class="mesure">DEL</text>
+</svg>

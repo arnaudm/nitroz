@@ -6,7 +6,7 @@ calculatrice: oui
 
 ## Exercice 1 : Calculer une longueur
 
-Écris les étapes, puis la longueur. *Exemple :* $ABC$ rectangle en $A$, $AB = 1{,}5$ cm, $AC = 2$ cm : $BC^2 = 6{,}25$, $BC = 2{,}5$ cm.
+Écris les étapes, puis la longueur. *Exemple :* $ABC$ rectangle en $A$, $AB = 1{,}5$ cm, $AC = 2$ cm : $BC^2 = 1{,}5^2 + 2^2 = 6{,}25$, $BC = 2{,}5$ cm.
 
 ::::colonnes
 a) $PQR$ est rectangle en $Q$, avec $PQ = 4{,}5$ cm et $QR = 6$ cm. Calcule $PR$.
@@ -44,7 +44,7 @@ b) $XYZ$ : $XY = 6$ cm, $YZ = 9$ cm, $XZ = 11$ cm.
 $XYZ$ est rectangle : [choix ex2-d] ○ oui ○ non
 ::::
 
-## Exercice 3 : Deux triangles, comme en contrôle ⭐
+## Exercice 3 : Deux triangles, comme en contrôle 🎓
 
 ::::colonnes
 Le triangle $ABC$ est rectangle en $B$. $AB = 6$ cm, $BC = 8$ cm, $CD = 24$ cm et $AD = 26$ cm. *La figure n'est pas à l'échelle.*

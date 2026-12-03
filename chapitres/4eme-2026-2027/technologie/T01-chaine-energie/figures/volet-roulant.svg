@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 180">
+<text class="mesure" x="245" y="20" text-anchor="middle">ordre de la carte (information)</text>
+<line x1="245" y1="28" x2="245" y2="70"/>
+<polygon points="239,70 251,70 245,80" style="fill:var(--ink)"/>
+<text class="mesure" x="425" y="30" text-anchor="middle">pertes (chaleur)</text>
+<line class="pointille" x1="425" y1="78" x2="425" y2="46"/>
+<polygon points="419,46 431,46 425,36" style="fill:var(--ink)"/>
+<polygon class="acc" points="10,80 120,80 120,130 10,130"/>
+<polygon class="acc" points="190,80 300,80 300,130 190,130"/>
+<polygon class="acc" points="370,80 480,80 480,130 370,130"/>
+<polygon class="acc" points="550,80 660,80 660,130 550,130"/>
+<text x="65" y="110" text-anchor="middle">ALIMENTER</text>
+<text x="245" y="110" text-anchor="middle">DISTRIBUER</text>
+<text x="425" y="110" text-anchor="middle">CONVERTIR</text>
+<text x="605" y="110" text-anchor="middle">TRANSMETTRE</text>
+<line x1="120" y1="105" x2="181" y2="105"/><polygon points="180,100 190,105 180,110" style="fill:var(--ink)"/>
+<line x1="300" y1="105" x2="361" y2="105"/><polygon points="360,100 370,105 360,110" style="fill:var(--ink)"/>
+<line x1="480" y1="105" x2="541" y2="105"/><polygon points="540,100 550,105 540,110" style="fill:var(--ink)"/>
+<line x1="660" y1="105" x2="721" y2="105"/><polygon points="720,100 730,105 720,110" style="fill:var(--ink)"/>
+<text class="acc-t" x="155" y="97" text-anchor="middle">électrique</text>
+<text class="acc-t" x="335" y="97" text-anchor="middle">électrique</text>
+<text class="acc-t" x="515" y="97" text-anchor="middle">mécanique</text>
+<text class="acc-t" x="695" y="97" text-anchor="middle">mécanique</text>
+<text class="mesure" x="65" y="152" text-anchor="middle">prise secteur</text>
+<text class="mesure" x="245" y="152" text-anchor="middle">relais</text>
+<text class="mesure" x="425" y="152" text-anchor="middle">moteur électrique</text>
+<text class="mesure" x="605" y="152" text-anchor="middle">réducteur</text>
+<text class="mesure" x="605" y="168" text-anchor="middle">à engrenages</text>
+<text class="mesure" x="705" y="130" text-anchor="middle">le volet</text>
+<text class="mesure" x="705" y="146" text-anchor="middle">monte</text>
+</svg>

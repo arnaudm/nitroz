@@ -64,7 +64,7 @@ $A = 4{,}2 \times 10^{-3}$ $\qquad B = 9 \times 10^{-4}$ $\qquad C = 1{,}5 \time
 
 Dans l'ordre croissant : [texte ex3-e moyen]
 
-## Exercice 4 : La clé USB ⭐
+## Exercice 4 : La clé USB 🎓
 
 Calculatrice autorisée pour cet exercice. Inès a une clé USB de 64 Go. Une photo de son téléphone occupe 4 Mo.
 
@@ -76,6 +76,6 @@ Calculatrice autorisée pour cet exercice. Inès a une clé USB de 64 Go. Une ph
 
 [calcul ex4-c 2 lignes formule]
 
-Elle peut ranger [nombre ex4-d moyen] photos.
+Elle peut ranger [nombre ex4-d moyen] photos (écris ce nombre sans puissance de 10).
 
 4\. Une vidéo occupe 1,5 Go. Combien de vidéos entières peut-elle ranger sur la clé vide ? [nombre ex4-e court]

@@ -23,7 +23,7 @@ Coche ce que montre chaque détail. *Exemple :* « autour de Goderville » → u
 | b) « Ah ben non, pour sûr. » | [choix ex2-b] ○ | ○ | ○ |
 | c) « un navire marchand allant du Havre à New-York » | [choix ex2-c] ○ | ○ | ○ |
 
-## Exercice 3 : La chute d'« Aux champs » ⭐
+## Exercice 3 : La chute d'« Aux champs » 🎓
 
 *Avant :* les Tuvache et les Vallin, paysans pauvres, sont voisins. Une dame riche veut adopter un de leurs fils. Les Tuvache refusent de donner Charlot ; les Vallin confient Jean contre une rente. Des années plus tard, Jean revient, riche. Charlot, resté pauvre, le voit passer. *(Résumé écrit pour l'exercice.)*
 
@@ -40,7 +40,7 @@ Coche ce que montre chaque détail. *Exemple :* « autour de Goderville » → u
 
 1\. Charlot reproche à ses parents : [choix ex3-a] ○ de l'avoir vendu ○ de l'avoir gardé ○ d'aimer Jean
 
-2\. Recopie l'insulte que Charlot lance à ses parents (un mot) : [texte ex3-b moyen]
+2\. Recopie l'insulte que Charlot crie à ses parents en partant (un mot) : [texte ex3-b moyen]
 
 3\. Selon toi, qui avait raison : les Tuvache ou les Vallin ? Quelle question pose cette chute ?
 

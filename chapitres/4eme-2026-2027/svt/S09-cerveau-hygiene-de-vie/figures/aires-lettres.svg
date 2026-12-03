@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 214">
+<g transform="translate(40,34) scale(0.8)">
+<rect x="216" y="150" width="20" height="64" rx="4" style="fill:#f3e1d6;stroke:#333;stroke-width:1.2"/>
+<ellipse cx="268" cy="166" rx="36" ry="18" style="fill:#f3e1d6;stroke:#333;stroke-width:1.2"/>
+<path d="M242,160 C258,154 280,156 296,164 M244,170 C262,164 282,166 298,174" style="stroke:#a07a6a;stroke-width:1;fill:none"/>
+<path d="M58,118 C44,78 74,32 144,24 C214,16 296,34 318,84 C332,118 318,146 290,150 C268,154 250,146 232,150 C214,156 196,170 168,168 C138,166 120,150 102,150 C80,150 64,138 58,118 Z" style="fill:#f8ece6;stroke:#333;stroke-width:1.4"/>
+<path d="M176,22 L196,20 C188,50 180,80 174,108 L156,112 C162,82 170,52 176,22 Z" style="fill:#f7c6c0;stroke:none"/>
+<path d="M196,20 L216,22 C208,52 200,82 192,110 L174,108 C180,80 188,50 196,20 Z" style="fill:#fde68a;stroke:none"/>
+<ellipse cx="300" cy="110" rx="17" ry="27" style="fill:#bfdbfe;stroke:none"/>
+<ellipse cx="180" cy="134" rx="28" ry="10" style="fill:#bbf7d0;stroke:none"/>
+<path d="M112,128 C146,112 190,106 230,118" style="stroke:#7d5a50;stroke-width:1.6;fill:none"/>
+<path d="M196,20 C188,50 180,80 174,108" style="stroke:#7d5a50;stroke-width:1.6;fill:none"/>
+<path d="M58,118 C44,78 74,32 144,24 C214,16 296,34 318,84 C332,118 318,146 290,150 C268,154 250,146 232,150 C214,156 196,170 168,168 C138,166 120,150 102,150 C80,150 64,138 58,118 Z" style="fill:none;stroke:#333;stroke-width:1.4"/>
+</g>
+<line class="fin" x1="172.0" y1="74.0" x2="150.0" y2="22.0"/>
+<text x="146.0" y="16.0" text-anchor="end">A</text>
+<line class="fin" x1="203.0" y1="71.0" x2="232.0" y2="22.0"/>
+<text x="236.0" y="16.0" text-anchor="start">B</text>
+<line class="fin" x1="290.0" y1="112.0" x2="312.0" y2="104.0"/>
+<text x="316.0" y="100.0" text-anchor="start">C</text>
+<line class="fin" x1="182.0" y1="141.0" x2="124.0" y2="186.0"/>
+<text x="120.0" y="194.0" text-anchor="end">D</text>
+<line class="fin" x1="276.0" y1="172.0" x2="310.0" y2="178.0"/>
+<text class="mesure" x="314.0" y="182.0" text-anchor="start">cervelet</text>
+<line class="fin" x1="222.0" y1="196.0" x2="252.0" y2="204.0"/>
+<text class="mesure" x="256.0" y="208.0" text-anchor="start">moelle épinière</text>
+<text class="acc-t" x="60.0" y="70.0" text-anchor="middle">avant</text>
+<text class="acc-t" x="330.0" y="60.0" text-anchor="middle">arrière</text>
+</svg>

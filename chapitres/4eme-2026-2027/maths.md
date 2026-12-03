@@ -23,8 +23,8 @@ Priorité : ★★★ essentiel pour la suite (3ème, brevet 2028) et très pré
 |---|---|---|---|
 | M07 | Proportionnalité : quatrième proportionnelle, représentation graphique, pourcentages | ★★★ | ☑ |
 | M08 | Équations du premier degré : tester une égalité, résoudre, mettre un problème en équation | ★★★ | ☑ |
-| M09 | Arithmétique : nombres premiers jusqu'à 100, décomposition en facteurs premiers, simplifier une fraction | ★★ | ☐ |
-| M10 | Théorème de Thalès et sa réciproque : triangles emboîtés | ★★★ | ☐ |
+| M09 | Arithmétique : nombres premiers jusqu'à 100, décomposition en facteurs premiers, simplifier une fraction | ★★ | ☑ |
+| M10 | Théorème de Thalès et sa réciproque : triangles emboîtés | ★★★ | ☑ |
 | M11 | Statistiques : effectifs, fréquences, moyenne, médiane | ★★★ | ☐ |
 | M12 | Dépendance entre deux grandeurs : tableau, formule, graphique, image et antécédent | ★★ | ☐ |
 | M13 | Cosinus d'un angle aigu : calculer une longueur ou un angle dans un triangle rectangle | ★★ | ☐ |

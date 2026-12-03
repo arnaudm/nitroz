@@ -55,7 +55,7 @@ ex3-j = se fut éveillée {accents}
 :::
 
 1. a) *s'éveilla* : **passé simple**, action de premier plan · b) *éclata* : **passé simple**, action de premier plan · c) *n'était pas rentré* : **plus-que-parfait**, action passée avant (pendant la nuit, avant le réveil) · d) *découchait* : **imparfait**, arrière-plan (la situation, ce qui est en train de se passer).
-2. Réponse modèle : *Le plus-que-parfait montre que Lantier ne rentre pas pendant la nuit, avant le réveil de Gervaise. Quand elle s'éveille, c'est déjà fait : elle découvre qu'il n'est pas là. « Ne rentra pas » ferait de ce fait une action qui suit son réveil.*\
+2. Réponse modèle : *Le plus-que-parfait montre que Lantier ne rentre pas pendant la nuit, avant le réveil de Gervaise. Quand elle s'éveille, c'est déjà fait : elle découvre qu'il n'est pas là. « Ne rentra pas » ferait de ce fait une action qui suit son réveil.*
 3. **se fut éveillée** : l'auxiliaire *être* au passé simple (*fut*), puis le participe passé *éveillée*, accordé avec *Gervaise* (féminin singulier). Pas d'accent circonflexe sur *fut*.
 
 ::: erreurs-frequentes
@@ -118,7 +118,7 @@ ex3-h = lancera
 
 1. a) *passaient* : **imparfait** (terminaison -aient) · b) *roula* : **passé simple** · c) *courut* : **passé simple** (*courir* : -ut) · d) *eut terminé* : **passé antérieur** (*avoir* au passé simple + participe passé).
 2. **L'arrière-plan** : le repas et les conversations sont le décor, ce qui se passait quand le tambour roula. Le tambour vient l'interrompre, au passé simple.
-3. Réponse modèle : *Le passé antérieur montre que le roulement de tambour est fini juste avant que le crieur parle. Les deux actions se suivent : d'abord le tambour, ensuite l'annonce, au passé simple (« lança »).*\
+3. Réponse modèle : *Le passé antérieur montre que le roulement de tambour est fini juste avant que le crieur parle. Les deux actions se suivent : d'abord le tambour, ensuite l'annonce, au passé simple (« lança »).*
 4. **aura terminé**, **lancera** : le passé simple devient futur (*lança* → *lancera*), et le passé antérieur devient futur antérieur (*eut terminé* → *aura terminé*).
 
 ::: erreurs-frequentes

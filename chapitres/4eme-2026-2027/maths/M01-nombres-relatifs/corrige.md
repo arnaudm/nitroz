@@ -98,7 +98,7 @@ ex1-f = 0
 - c) $9$ (même signe : $81 \div 9 = 9$)
 - d) $-7$ (le quotient $\dfrac{35}{-5}$ a des signes différents)
 - e) $24$ (quatre « − », pair ; $1 \times 2 \times 3 \times 4 = 24$)
-- f) $0$ (zéro fois n'importe quel nombre donne zéro ; $0$ n'a pas de signe)
+- f) $0$ (zéro fois n'importe quel nombre donne zéro)
 
 ## Exercice 2
 
@@ -149,8 +149,8 @@ ex4-e = 8 {unité h}
 3. **À 8 h.** Au relevé de 8 h, il fait $2 + (-3) = -1$ °C : c'est déjà négatif. À 7 h, il faisait $2$ °C, positif.
 
 ::: erreurs-frequentes
-- Ex. 1 f : penser que $0 \times (-15)$ est négatif. Zéro n'est ni positif ni négatif.
+- Ex. 1 f : écrire $-15$ pour $0 \times (-15)$. Zéro fois n'importe quel nombre donne $0$.
 - Ex. 2 : oublier le signe du nombre qui manque. On vérifie en refaisant le calcul.
-- Ex. 3 b et c : faire l'addition ou la soustraction avant le × ou le ÷ quand il n'y a pas de parenthèses.
+- Ex. 3 a, c et d : faire l'addition ou la soustraction avant le × ou le ÷ quand il n'y a pas de parenthèses.
 - Ex. 4.1 : oublier un « − » dans la somme. On peut regrouper les négatifs ($-6 - 2 - 7 - 3 = -18$), puis ajouter $3$.
 :::

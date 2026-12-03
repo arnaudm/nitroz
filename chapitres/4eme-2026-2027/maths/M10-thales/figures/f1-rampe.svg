@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 205">
+<line class="fin" x1="5" y1="150" x2="290" y2="150"/>
+<line x1="20" y1="150" x2="260" y2="60"/>
+<line class="acc" x1="260" y1="150" x2="260" y2="60"/>
+<line class="acc" x1="110" y1="150" x2="110" y2="116.2"/>
+<polyline class="fin" points="248,150 248,138 260,138"/>
+<polyline class="fin" points="100,150 100,140 110,140"/>
+<circle cx="20" cy="150" r="2.5"/><circle cx="260" cy="150" r="2.5"/><circle cx="260" cy="60" r="2.5"/><circle cx="110" cy="150" r="2.5"/><circle cx="110" cy="116.2" r="2.5"/>
+<text x="20" y="168" text-anchor="middle">A</text>
+<text x="110" y="168" text-anchor="middle">M</text>
+<text x="260" y="168" text-anchor="middle">B</text>
+<text x="106" y="108.2" text-anchor="end">N</text>
+<text x="267" y="62">C</text>
+<text class="mesure" x="65" y="166" text-anchor="middle">1,5 m</text>
+<text class="mesure" x="265" y="110">1,2 m</text>
+<text class="mesure" x="150" y="88" text-anchor="middle">rampe</text>
+<line class="fin" x1="20" y1="182" x2="260" y2="182"/>
+<line class="fin" x1="20" y1="177" x2="20" y2="187"/><line class="fin" x1="260" y1="177" x2="260" y2="187"/>
+<text class="mesure" x="140" y="200" text-anchor="middle">4 m</text>
+</svg>

@@ -47,7 +47,7 @@ c) 18 sur 30, en % : [nombre ex3-c court] %
 d) 50 € réduits de 30 % : [nombre ex3-d court] €
 ::::
 
-## Exercice 4 : Les cerises ⭐
+## Exercice 4 : Les cerises 🎓
 
 Cerises au marché : 4 € le kg, droite $(d_1)$. Sur un site : 6 € de livraison, plus 2 € par kg, droite $(d_2)$.
 

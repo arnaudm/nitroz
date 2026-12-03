@@ -55,7 +55,7 @@ e) $\dfrac{-48}{-6} =$ [nombre ex3-e court]
 f) $(-4) \times (-5) \times (-1) =$ [nombre ex3-f court]
 ::::
 
-## Exercice 4 : Enchaîner les opérations ⭐
+## Exercice 4 : Enchaîner les opérations 🎓
 
 Calcule. Écris les étapes, une par ligne.
 

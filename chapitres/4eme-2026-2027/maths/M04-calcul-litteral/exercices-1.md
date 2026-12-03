@@ -60,7 +60,7 @@ c) $8x + 12 =$ [expression ex3-c moyen]
 d) $x^2 + 9x =$ [expression ex3-d moyen]
 ::::
 
-## Exercice 4 : Le programme de calcul ⭐
+## Exercice 4 : Le programme de calcul 🎓
 
 **Programme :** choisir un nombre ; ajouter 3 ; multiplier par 4 ; soustraire 12.
 

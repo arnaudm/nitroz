@@ -13,20 +13,20 @@ Priorité : ★★★ essentiel pour la suite (3ème, brevet 2028) et très pré
 ## Structure, fonctionnement, comportement (l'intérieur des objets)
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| T01 | Chaîne d'énergie : constituants, transformations d'énergie, transmission du mouvement | ★★★ | ☐ |
-| T02 | Chaîne d'information : capteurs, traitement, actionneurs | ★★★ | ☐ |
-| T03 | Programmer : variables, conditions, boucles, opérateurs ET, OU, NON ; compléter et tester un programme | ★★★ | ☐ |
-| T04 | Les données : bit, octet, types de fichiers, taille d'un fichier, table de données | ★★ | ☐ |
-| T05 | Les réseaux : réseau local, adresse IP, faire communiquer des terminaux | ★★ | ☐ |
-| T06 | Matériaux et procédés : la forme d'une pièce et son procédé de réalisation | ★★ | ☐ |
-| T07 | Dépanner et réparer : trouver l'origine d'une panne, remplacer une pièce | ★ | ☐ |
+| T01 | Chaîne d'énergie : constituants, transformations d'énergie, transmission du mouvement | ★★★ | ☑ |
+| T02 | Chaîne d'information : capteurs, traitement, actionneurs | ★★★ | ☑ |
+| T03 | Programmer : variables, conditions, boucles, opérateurs ET, OU, NON ; compléter et tester un programme | ★★★ | ☑ |
+| T04 | Les données : décrire un objet, coder en binaire (bit, octet), analyser une table de données | ★★ | ☑ |
+| T05 | Les réseaux : réseau local, adresse IP, faire communiquer des terminaux | ★★ | ☑ |
+| T06 | Matériaux et procédés : la forme d'une pièce et son procédé de réalisation | ★★ | ☑ |
+| T07 | Dépanner et réparer : trouver l'origine d'une panne, remplacer une pièce | ★ | ☑ |
 
 ## Usages et interactions (l'objet dans son environnement)
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| T08 | L'évolution des objets : besoins, invention, innovation, intelligence artificielle | ★★ | ☐ |
-| T09 | Usage raisonné du numérique : identité numérique, témoins de connexion, géolocalisation, propriété intellectuelle | ★★ | ☐ |
-| T10 | Choisir un objet : cycle de vie, bilan carbone, efficacité énergétique | ★★★ | ☐ |
+| T08 | L'évolution des objets : besoins, invention, innovation, intelligence artificielle | ★★ | ☑ |
+| T09 | Usage raisonné du numérique : identité numérique, témoins de connexion, géolocalisation, propriété intellectuelle | ★★ | ☑ |
+| T10 | Choisir un objet : cycle de vie, bilan carbone, efficacité énergétique, sources d'énergie | ★★★ | ☑ |
 | T11 | Mesurer une performance : choisir l'appareil de mesure, suivre un protocole | ★★ | ☐ |
 | T12 | L'objet et son utilisateur : contraintes, exigences, ergonomie | ★ | ☐ |
 

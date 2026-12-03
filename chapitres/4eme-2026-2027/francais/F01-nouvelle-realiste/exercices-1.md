@@ -27,7 +27,7 @@ a) La ville : [texte ex2-a moyen] b) Depuis combien d'années (en chiffres) ? [n
 
 c) Que fait Mme Vauquer ? [choix ex2-c] ○ Elle est servante. ○ Elle loue des chambres. ○ Elle vend des légumes.
 
-## Exercice 3 : Maupassant, « Aux champs » ⭐
+## Exercice 3 : Maupassant, « Aux champs » 🎓
 
 > Les deux chaumières étaient côte à côte, au pied d'une colline, proches d'une petite ville de bains. Les deux paysans besognaient dur sur la terre inféconde pour élever tous leurs petits. […]
 >

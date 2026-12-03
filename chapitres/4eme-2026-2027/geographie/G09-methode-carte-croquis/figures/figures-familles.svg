@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340.0 70.0">
+<defs><pattern id="hach-0" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" style="stroke:#b8860b;stroke-width:1.4"/></pattern></defs>
+<rect x="2.0" y="2" width="81.0" height="66" rx="4" style="fill:#f7f7f4;stroke:#9aa1ad;stroke-width:0.6"/>
+<text x="42.5" y="14.0" text-anchor="middle" style="font-size:8.5px;fill:#1d2433;font-weight:700">Ponctuel</text>
+<text x="42.5" y="24.0" text-anchor="middle" style="font-size:7px;fill:#5b6475;font-weight:400">un lieu</text>
+<rect x="87.0" y="2" width="81.0" height="66" rx="4" style="fill:#f7f7f4;stroke:#9aa1ad;stroke-width:0.6"/>
+<text x="127.5" y="14.0" text-anchor="middle" style="font-size:8.5px;fill:#1d2433;font-weight:700">Linéaire</text>
+<text x="127.5" y="24.0" text-anchor="middle" style="font-size:7px;fill:#5b6475;font-weight:400">un axe, une limite</text>
+<rect x="172.0" y="2" width="81.0" height="66" rx="4" style="fill:#f7f7f4;stroke:#9aa1ad;stroke-width:0.6"/>
+<text x="212.5" y="14.0" text-anchor="middle" style="font-size:8.5px;fill:#1d2433;font-weight:700">Flèche</text>
+<text x="212.5" y="24.0" text-anchor="middle" style="font-size:7px;fill:#5b6475;font-weight:400">un mouvement</text>
+<rect x="257.0" y="2" width="81.0" height="66" rx="4" style="fill:#f7f7f4;stroke:#9aa1ad;stroke-width:0.6"/>
+<text x="297.5" y="14.0" text-anchor="middle" style="font-size:8.5px;fill:#1d2433;font-weight:700">Surfacique</text>
+<text x="297.5" y="24.0" text-anchor="middle" style="font-size:7px;fill:#5b6475;font-weight:400">un espace</text>
+<circle cx="25" cy="42" r="5" style="fill:#1d2433"/>
+<rect x="52" y="37" width="10" height="10" style="fill:#2f6db5"/>
+<line x1="95.0" y1="38" x2="160.0" y2="38" style="stroke:#c8322f;stroke-width:2.6"/>
+<line x1="95.0" y1="50" x2="160.0" y2="50" style="stroke:#1d2433;stroke-width:1.2;stroke-dasharray:4 2"/>
+<line x1="182.0" y1="44" x2="239.0" y2="44" style="stroke:#e8892b;stroke-width:1.8"/><polygon points="243.0,44 238.0,41 238.0,47" style="fill:#e8892b;stroke:none"/>
+<rect x="265.0" y="35" width="26" height="18" style="fill:#e8892b;fill-opacity:0.6"/>
+<rect x="302.0" y="35" width="26" height="18" style="fill:url(#hach-0);stroke:#9aa1ad;stroke-width:0.5"/>
+<text x="25.0" y="60.0" text-anchor="middle" style="font-size:6.5px;fill:#5b6475;font-weight:400">ville</text>
+<text x="57.0" y="60.0" text-anchor="middle" style="font-size:6.5px;fill:#5b6475;font-weight:400">port</text>
+<text x="127.5" y="46.0" text-anchor="middle" style="font-size:6.5px;fill:#5b6475;font-weight:400">route</text>
+<text x="127.5" y="60.0" text-anchor="middle" style="font-size:6.5px;fill:#5b6475;font-weight:400">frontière</text>
+<text x="212.5" y="60.0" text-anchor="middle" style="font-size:6.5px;fill:#5b6475;font-weight:400">migration, échange</text>
+<text x="278.0" y="62.0" text-anchor="middle" style="font-size:6.5px;fill:#5b6475;font-weight:400">région</text>
+<text x="315.0" y="62.0" text-anchor="middle" style="font-size:6.5px;fill:#5b6475;font-weight:400">zone à risque</text>
+</svg>

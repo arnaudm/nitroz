@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 181">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="acc" x1="82" y1="78" x2="226" y2="78" style="stroke-width:7"/>
+<text class="acc-t" x="154" y="71" text-anchor="middle">Restauration</text>
+<line class="acc" x1="226" y1="78" x2="394" y2="78" style="stroke-width:7"/>
+<text class="acc-t" x="310" y="71" text-anchor="middle">monarchie de Juillet</text>
+<line class="acc" x1="394" y1="78" x2="439" y2="78" style="stroke-width:7"/>
+<line class="acc" x1="439" y1="78" x2="609" y2="78" style="stroke-width:7"/>
+<text class="acc-t" x="524" y="71" text-anchor="middle">Second Empire</text>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">1810</text>
+<line class="fin" x1="125" y1="74" x2="125" y2="82"/>
+<text x="125" y="95" text-anchor="middle" style="font-size:11px">1820</text>
+<line class="fin" x1="221" y1="74" x2="221" y2="82"/>
+<text x="221" y="95" text-anchor="middle" style="font-size:11px">1830</text>
+<line class="fin" x1="316" y1="74" x2="316" y2="82"/>
+<text x="316" y="95" text-anchor="middle" style="font-size:11px">1840</text>
+<line class="fin" x1="412" y1="74" x2="412" y2="82"/>
+<text x="412" y="95" text-anchor="middle" style="font-size:11px">1850</text>
+<line class="fin" x1="507" y1="74" x2="507" y2="82"/>
+<text x="507" y="95" text-anchor="middle" style="font-size:11px">1860</text>
+<line class="fin" x1="602" y1="74" x2="602" y2="82"/>
+<text x="602" y="95" text-anchor="middle" style="font-size:11px">1870</text>
+<line class="pointille" x1="226" y1="100" x2="226" y2="101"/>
+<circle cx="226" cy="78" r="3"/>
+<text x="226" y="112" text-anchor="middle" style="font-size:11px">juillet 1830</text>
+<text class="mesure" x="226" y="124" text-anchor="middle" style="font-size:11px">Trois Glorieuses</text>
+<line class="pointille" x1="394" y1="100" x2="394" y2="101"/>
+<circle cx="394" cy="78" r="3"/>
+<text x="394" y="112" text-anchor="middle" style="font-size:11px">5 mars 1848</text>
+<text class="mesure" x="394" y="124" text-anchor="middle" style="font-size:11px">suffrage universel masculin</text>
+<line class="pointille" x1="401" y1="100" x2="401" y2="127"/>
+<circle cx="401" cy="78" r="3"/>
+<text x="401" y="138" text-anchor="middle" style="font-size:11px">10 décembre 1848</text>
+<text class="mesure" x="401" y="150" text-anchor="middle" style="font-size:11px">Louis-Napoléon Bonaparte élu président</text>
+<line class="pointille" x1="416" y1="75" x2="416" y2="60"/>
+<circle cx="416" cy="78" r="3"/>
+<text x="416" y="44" text-anchor="middle" style="font-size:11px">1848-1852</text>
+<text class="mesure" x="416" y="56" text-anchor="middle" style="font-size:11px">IIe République</text>
+<line class="pointille" x1="430" y1="100" x2="430" y2="153"/>
+<circle cx="430" cy="78" r="3"/>
+<text x="430" y="164" text-anchor="middle" style="font-size:11px">2 décembre 1851</text>
+<text class="mesure" x="430" y="176" text-anchor="middle" style="font-size:11px">coup d'État</text>
+<line class="pointille" x1="609" y1="100" x2="609" y2="101"/>
+<circle cx="609" cy="78" r="3"/>
+<text x="609" y="112" text-anchor="middle" style="font-size:11px">4 septembre 1870</text>
+<text class="mesure" x="609" y="124" text-anchor="middle" style="font-size:11px">République proclamée</text>
+</svg>

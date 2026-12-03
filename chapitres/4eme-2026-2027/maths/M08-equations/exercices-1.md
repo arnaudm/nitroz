@@ -55,7 +55,7 @@ b) $6x - 5 = 2x + 7$
 Solution du b) : $x =$ [nombre ex3-d court]
 ::::
 
-## Exercice 4 : Le club d'escalade ⭐
+## Exercice 4 : Le club d'escalade 🎓
 
 Nour s'inscrit à un club d'escalade. Elle paie 20 € d'inscription, puis le même prix pour chacune de ses 8 séances. En tout, elle paie 84 €. On note $x$ le prix d'une séance, en euros.
 
@@ -74,5 +74,5 @@ Donc $x =$ [nombre ex4-c court]
 
 [rédaction ex4-d 2 lignes]
 
-4\. Prix pour 12 séances : [nombre ex4-e court] €
+4\. Prix total pour 12 séances, inscription comprise : [nombre ex4-e court] €
 ::::

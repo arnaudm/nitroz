@@ -11,28 +11,28 @@ Priorité : ★★★ essentiel pour la suite (3ème, brevet 2028) et très pré
 ## La planète Terre, l'environnement et l'action humaine
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| S01 | Structure du globe et tectonique des plaques | ★★★ | ☐ |
-| S02 | Séismes : origine, ondes sismiques, risques et prévention | ★★★ | ☐ |
-| S03 | Volcans : éruptions effusives et explosives, risques et prévention | ★★ | ☐ |
+| S01 | Structure du globe et tectonique des plaques | ★★★ | ☑ |
+| S02 | Séismes : origine, ondes sismiques, risques et prévention | ★★★ | ☑ |
+| S03 | Volcans : éruptions effusives et explosives, risques et prévention | ★★ | ☑ |
 
 ## Le vivant et son évolution
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| S04 | Reproduction sexuée et asexuée des êtres vivants : fécondation, cellule-œuf | ★★ | ☐ |
-| S05 | Peuplement des milieux : conditions du milieu, reproduction et populations | ★ | ☐ |
+| S04 | Reproduction sexuée et asexuée des êtres vivants : fécondation, cellule-œuf | ★★ | ☑ |
+| S05 | Peuplement des milieux : conditions du milieu, reproduction et populations | ★ | ☑ |
 
 ## Le corps humain et la santé
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| S06 | Puberté : caractères sexuels, appareils reproducteurs, hormones | ★★★ | ☐ |
-| S07 | Reproduction humaine : fécondation, grossesse, contraception, IST | ★★★ | ☐ |
-| S08 | Système nerveux : organes des sens, nerfs, cerveau, muscles | ★★★ | ☐ |
-| S09 | Cerveau et hygiène de vie : sommeil, écrans, alcool, drogues | ★★ | ☐ |
+| S06 | Puberté : caractères sexuels, appareils reproducteurs, hormones | ★★★ | ☑ |
+| S07 | Reproduction humaine : fécondation, grossesse, contraception, IST | ★★★ | ☑ |
+| S08 | Système nerveux : organes des sens, nerfs, cerveau, muscles | ★★★ | ☑ |
+| S09 | Cerveau et hygiène de vie : sommeil, écrans, alcool, drogues | ★★ | ☑ |
 
 ## Méthodes
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| S10 | Méthode : démarche scientifique et exploitation d'un document (graphique, tableau) | ★★★ | ☐ |
+| S10 | Méthode : démarche scientifique et exploitation d'un document (graphique, tableau) | ★★★ | ☑ |
 
 ## Sources
 - Programme du cycle 4 : https://www.vivelessvt.com/wp-content/uploads/2016/01/BO-cycle-4-Version-2020.pdf

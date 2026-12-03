@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 155">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="acc" x1="94" y1="78" x2="268" y2="78" style="stroke-width:7"/>
+<text class="acc-t" x="181" y="71" text-anchor="middle">Consulat</text>
+<line class="acc" x1="268" y1="78" x2="633" y2="78" style="stroke-width:7"/>
+<text class="acc-t" x="451" y="71" text-anchor="middle">Empire</text>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">1798</text>
+<line class="fin" x1="99" y1="74" x2="99" y2="82"/>
+<text x="99" y="95" text-anchor="middle" style="font-size:11px">1800</text>
+<line class="fin" x1="168" y1="74" x2="168" y2="82"/>
+<text x="168" y="95" text-anchor="middle" style="font-size:11px">1802</text>
+<line class="fin" x1="237" y1="74" x2="237" y2="82"/>
+<text x="237" y="95" text-anchor="middle" style="font-size:11px">1804</text>
+<line class="fin" x1="306" y1="74" x2="306" y2="82"/>
+<text x="306" y="95" text-anchor="middle" style="font-size:11px">1806</text>
+<line class="fin" x1="374" y1="74" x2="374" y2="82"/>
+<text x="374" y="95" text-anchor="middle" style="font-size:11px">1808</text>
+<line class="fin" x1="443" y1="74" x2="443" y2="82"/>
+<text x="443" y="95" text-anchor="middle" style="font-size:11px">1810</text>
+<line class="fin" x1="512" y1="74" x2="512" y2="82"/>
+<text x="512" y="95" text-anchor="middle" style="font-size:11px">1812</text>
+<line class="fin" x1="581" y1="74" x2="581" y2="82"/>
+<text x="581" y="95" text-anchor="middle" style="font-size:11px">1814</text>
+<line class="fin" x1="650" y1="74" x2="650" y2="82"/>
+<text x="650" y="95" text-anchor="middle" style="font-size:11px">1816</text>
+<line class="pointille" x1="94" y1="75" x2="94" y2="60"/>
+<circle cx="94" cy="78" r="3"/>
+<text x="94" y="44" text-anchor="middle" style="font-size:11px">9 novembre 1799</text>
+<text class="mesure" x="94" y="56" text-anchor="middle" style="font-size:11px">coup d'État de Bonaparte</text>
+<line class="pointille" x1="181" y1="100" x2="181" y2="101"/>
+<circle cx="181" cy="78" r="3"/>
+<text x="181" y="112" text-anchor="middle" style="font-size:11px">1802</text>
+<text class="mesure" x="181" y="124" text-anchor="middle" style="font-size:11px">esclavage rétabli</text>
+<line class="pointille" x1="244" y1="100" x2="244" y2="127"/>
+<circle cx="244" cy="78" r="3"/>
+<text x="244" y="138" text-anchor="middle" style="font-size:11px">21 mars 1804</text>
+<text class="mesure" x="244" y="150" text-anchor="middle" style="font-size:11px">Code civil</text>
+<line class="pointille" x1="268" y1="75" x2="268" y2="60"/>
+<circle cx="268" cy="78" r="3"/>
+<text x="268" y="44" text-anchor="middle" style="font-size:11px">2 décembre 1804</text>
+<text class="mesure" x="268" y="56" text-anchor="middle" style="font-size:11px">sacre de Napoléon</text>
+<line class="pointille" x1="303" y1="100" x2="303" y2="101"/>
+<circle cx="303" cy="78" r="3"/>
+<text x="303" y="112" text-anchor="middle" style="font-size:11px">1805</text>
+<text class="mesure" x="303" y="124" text-anchor="middle" style="font-size:11px">Austerlitz</text>
+<line class="pointille" x1="478" y1="75" x2="478" y2="34"/>
+<circle cx="478" cy="78" r="3"/>
+<text x="478" y="18" text-anchor="middle" style="font-size:11px">1811</text>
+<text class="mesure" x="478" y="30" text-anchor="middle" style="font-size:11px">l'Empire à son apogée</text>
+<line class="pointille" x1="529" y1="100" x2="529" y2="101"/>
+<circle cx="529" cy="78" r="3"/>
+<text x="529" y="112" text-anchor="middle" style="font-size:11px">1812</text>
+<text class="mesure" x="529" y="124" text-anchor="middle" style="font-size:11px">campagne de Russie</text>
+<line class="pointille" x1="590" y1="75" x2="590" y2="60"/>
+<circle cx="590" cy="78" r="3"/>
+<text x="590" y="44" text-anchor="middle" style="font-size:11px">avril 1814</text>
+<text class="mesure" x="590" y="56" text-anchor="middle" style="font-size:11px">abdication</text>
+<line class="pointille" x1="631" y1="100" x2="631" y2="127"/>
+<circle cx="631" cy="78" r="3"/>
+<text x="631" y="138" text-anchor="middle" style="font-size:11px">18 juin 1815</text>
+<text class="mesure" x="631" y="150" text-anchor="middle" style="font-size:11px">Waterloo</text>
+</svg>

@@ -265,6 +265,21 @@ python3 scripts/figures/figures_svt_s04_s05.py <figures de S04> <figures de S05>
 python3 scripts/figures/physique/p13.py      # circuits de P13 (et p14, p16, p17), écrits dans leur chapitre
 ```
 
+Figures de 4ème (`Q=chapitres/4eme-2026-2027`) :
+
+```sh
+python3 scripts/figures/villes_mondiales.py $Q/geographie/G02-villes-connectees/figures
+python3 scripts/figures/migrations_monde.py $Q/geographie/G03-monde-de-migrants/figures
+python3 scripts/figures/planisphere_tourisme.py $Q/geographie/G04-tourisme-espaces/figures
+python3 scripts/figures/planisphere_maritime.py $Q/geographie/G05-mers-oceans/figures
+python3 scripts/figures/carte_etats_unis.py $Q/geographie/G06-etats-unis-mondialisation/figures
+python3 scripts/figures/cartes_4eme_geo.py g07 $Q/geographie/G07-afrique-de-l-ouest/figures   # aussi g08, g09
+python3 scripts/figures/carte_plaques.py <figures de S01> <figures de S02> <figures de S03>  # données en cache dans ~/.cache/nitroz-figures
+python3 scripts/figures/svt_4eme_reproduction.py <figures de S04> <figures de S05> <figures de S06>
+python3 scripts/figures/figures_svt_4eme_s07_s10.py            # S07 à S10, écrites dans leur chapitre
+python3 scripts/figures/physique/p08_p10_4eme.py               # P08 à P10, écrites dans leur chapitre
+```
+
 ### La maquette
 
 Archivée : elle ne se régénère plus, et son générateur a disparu avec US-49. Pour la

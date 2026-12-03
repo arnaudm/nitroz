@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 155">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="acc" x1="72" y1="78" x2="634" y2="78" style="stroke-width:7"/>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">1868</text>
+<line class="fin" x1="108" y1="74" x2="108" y2="82"/>
+<text x="108" y="95" text-anchor="middle" style="font-size:11px">1873</text>
+<line class="fin" x1="185" y1="74" x2="185" y2="82"/>
+<text x="185" y="95" text-anchor="middle" style="font-size:11px">1878</text>
+<line class="fin" x1="262" y1="74" x2="262" y2="82"/>
+<text x="262" y="95" text-anchor="middle" style="font-size:11px">1883</text>
+<line class="fin" x1="340" y1="74" x2="340" y2="82"/>
+<text x="340" y="95" text-anchor="middle" style="font-size:11px">1888</text>
+<line class="fin" x1="418" y1="74" x2="418" y2="82"/>
+<text x="418" y="95" text-anchor="middle" style="font-size:11px">1893</text>
+<line class="fin" x1="495" y1="74" x2="495" y2="82"/>
+<text x="495" y="95" text-anchor="middle" style="font-size:11px">1898</text>
+<line class="fin" x1="572" y1="74" x2="572" y2="82"/>
+<text x="572" y="95" text-anchor="middle" style="font-size:11px">1903</text>
+<line class="fin" x1="650" y1="74" x2="650" y2="82"/>
+<text x="650" y="95" text-anchor="middle" style="font-size:11px">1908</text>
+<line class="pointille" x1="72" y1="100" x2="72" y2="101"/>
+<circle cx="72" cy="78" r="3"/>
+<text x="72" y="112" text-anchor="middle" style="font-size:11px">4 septembre 1870</text>
+<text class="mesure" x="72" y="124" text-anchor="middle" style="font-size:11px">République proclamée</text>
+<line class="pointille" x1="81" y1="75" x2="81" y2="60"/>
+<circle cx="81" cy="78" r="3"/>
+<text x="81" y="44" text-anchor="middle" style="font-size:11px">mars-mai 1871</text>
+<text class="mesure" x="81" y="56" text-anchor="middle" style="font-size:11px">Commune de Paris</text>
+<line class="pointille" x1="141" y1="100" x2="141" y2="127"/>
+<circle cx="141" cy="78" r="3"/>
+<text x="141" y="138" text-anchor="middle" style="font-size:11px">1875</text>
+<text class="mesure" x="141" y="150" text-anchor="middle" style="font-size:11px">lois constitutionnelles</text>
+<line class="pointille" x1="216" y1="75" x2="216" y2="60"/>
+<circle cx="216" cy="78" r="3"/>
+<text x="216" y="44" text-anchor="middle" style="font-size:11px">1879-1880</text>
+<text class="mesure" x="216" y="56" text-anchor="middle" style="font-size:11px">Marseillaise, 14 Juillet</text>
+<line class="pointille" x1="247" y1="100" x2="247" y2="101"/>
+<circle cx="247" cy="78" r="3"/>
+<text x="247" y="112" text-anchor="middle" style="font-size:11px">1881-1882</text>
+<text class="mesure" x="247" y="124" text-anchor="middle" style="font-size:11px">lois Ferry : l'école</text>
+<line class="pointille" x1="448" y1="75" x2="448" y2="60"/>
+<circle cx="448" cy="78" r="3"/>
+<text x="448" y="44" text-anchor="middle" style="font-size:11px">1894-1906</text>
+<text class="mesure" x="448" y="56" text-anchor="middle" style="font-size:11px">affaire Dreyfus</text>
+<line class="pointille" x1="618" y1="100" x2="618" y2="101"/>
+<circle cx="618" cy="78" r="3"/>
+<text x="618" y="112" text-anchor="middle" style="font-size:11px">9 décembre 1905</text>
+<text class="mesure" x="618" y="124" text-anchor="middle" style="font-size:11px">loi de séparation</text>
+</svg>

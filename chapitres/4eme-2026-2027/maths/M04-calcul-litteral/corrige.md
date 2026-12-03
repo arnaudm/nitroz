@@ -62,9 +62,9 @@ ex4-d
   À revoir : $4(x + 3) = 4x + 3$, qui oublie de multiplier le 3 ; $4(x + 3) = x + 12$.
 ex4-e = $4x$
 ex4-f
-  Attendu : l'idée que le résultat est **le quadruple** (4 fois) du nombre choisi, pour tous les nombres, justifiée par le calcul avec $x$ (et non par les seuls essais).
-  Accepté : « on obtient toujours $4x$ » ; « le résultat est 4 fois le nombre de départ ».
-  À revoir : une remarque tirée des deux essais seulement ; « le résultat est toujours positif » ou « toujours pair ».
+  Attendu : l'idée que le résultat est **le quadruple** (4 fois) du nombre choisi, quel que soit ce nombre.
+  Accepté : « on obtient toujours $4x$ » ; « le résultat est 4 fois le nombre de départ », avec ou sans justification par le calcul.
+  À revoir : une remarque qui ne vaut que pour les deux essais (« on obtient 20 et −8 ») ; « le résultat est toujours positif » ou « toujours pair ».
 :::
 
 1. $5 + 3 = 8$ ; $8 \times 4 = 32$ ; $32 - 12 = 20$. On obtient **20**.

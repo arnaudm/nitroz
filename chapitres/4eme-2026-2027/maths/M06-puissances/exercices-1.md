@@ -6,7 +6,7 @@ calculatrice: non
 
 ## Exercice 1 : Échauffement : calculer une puissance
 
-Écris le résultat en nombre entier ou décimal. *Exemples :* $4^2 = 16$ ; $(-1)^3 = -1$
+Écris le résultat en nombre entier ou décimal. *Exemples :* $6^2 = 36$ ; $(-1)^3 = -1$
 
 ::::colonnes
 a) $3^4 =$ [nombre ex1-a court]
@@ -64,7 +64,7 @@ g) $10^5 \times 10^{-2} =$ [expression ex3-g moyen]
 h) $10 \times 10^{-4} =$ [expression ex3-h moyen]
 ::::
 
-## Exercice 4 : Puissances et priorités ⭐
+## Exercice 4 : Puissances et priorités 🎓
 
 Calcule en écrivant les étapes, une par ligne.
 

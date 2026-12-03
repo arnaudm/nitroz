@@ -109,7 +109,7 @@ ex2-d = 5/3
 ## Exercice 3
 
 ::: correction
-ex3-a cible $\dfrac{1}{3} + \left(\dfrac{3}{4} - \dfrac{1}{4}\right) \div \left(\dfrac{3}{2}\right)$
+ex3-a
   Attendu : des étapes exactes qui calculent la parenthèse ($\dfrac{2}{4}$ ou $\dfrac{1}{2}$), puis la division en multipliant par l'inverse $\dfrac{2}{3}$, et l'addition en dernier.
   Accepté : des étapes regroupées ou sautées, comme « $\dfrac{1}{3} + \dfrac{1}{3}$ ».
   À revoir : additionner $\dfrac{1}{3}$ avant de diviser ; multiplier par $\dfrac{3}{2}$ au lieu de son inverse ($\dfrac{1}{3} + \dfrac{3}{4}$).
@@ -134,7 +134,7 @@ ex4-e
   Attendu : la distance de l'après-midi (4,5 km) retirée avec celle du matin, ou la fraction restante $\dfrac{1}{12}$ appliquée à 18 km.
   Accepté : l'un ou l'autre chemin ; des étapes regroupées.
   À revoir : retirer seulement les 12 km du matin ; calculer les $\dfrac{3}{4}$ des 18 km.
-ex4-f = 1,5 {unité km}
+ex4-f = 1,5 | 3/2 {unité km}
 ex4-g = 24
 :::
 

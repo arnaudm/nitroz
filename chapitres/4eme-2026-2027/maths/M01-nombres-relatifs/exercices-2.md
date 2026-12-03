@@ -56,7 +56,7 @@ c) $-20 \div (-4) - 9 =$ [nombre ex3-c court]
 d) $(-3) \times (-4) - 5 \times 3 =$ [nombre ex3-d court]
 ::::
 
-## Exercice 4 : Le relevé de températures ⭐
+## Exercice 4 : Le relevé de températures 🎓
 
 Un capteur relève la température à 7 h, 5 matins de suite. En °C : $-6$ ; $-2$ ; $3$ ; $-7$ ; $-3$.
 

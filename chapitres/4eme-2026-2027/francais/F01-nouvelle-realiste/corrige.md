@@ -44,8 +44,8 @@ ex3-e = oui
 
 1. **Des paysans pauvres** : *chaumières*, *paysans*, *terre inféconde*, *soupe* et *pommes de terre*.
 2. **péniblement** : ils vivent avec peine, presque sans rien. (*dur* dit comment ils travaillent, pas comment ils vivent.)
-3. Réponse modèle : *Ce détail montre que les familles sont très pauvres. Elles ne mangent presque jamais de viande : un peu de pot-au-feu le dimanche suffit à faire une fête.*\
-4. **Oui**. Réponse modèle : *Oui, ce début est réaliste. Maupassant montre des gens ordinaires, des paysans qui « besognaient dur sur la terre inféconde ». Il donne des détails concrets sur leurs repas : ils vivent « de soupe, de pommes de terre et de grand air ».*\
+3. Réponse modèle : *Ce détail montre que les familles sont très pauvres. Elles ne mangent presque jamais de viande : un peu de pot-au-feu le dimanche suffit à faire une fête.*
+4. **Oui**. Réponse modèle : *Oui, ce début est réaliste. Maupassant montre des gens ordinaires, des paysans qui « besognaient dur sur la terre inféconde ». Il donne des détails concrets sur leurs repas : ils vivent « de soupe, de pommes de terre et de grand air ».*
 
 ::: erreurs-frequentes
 - Croire que « réaliste » veut dire « vrai » : l'histoire est inventée, mais elle aurait pu arriver.
@@ -85,14 +85,14 @@ ex2-c = Un lieu réel
 ex3-a = de l'avoir gardé
 ex3-b = Manants
 ex3-c
-  Attendu : un avis clair (les Tuvache ou les Vallin), justifié par une raison ; la surprise de la chute (Charlot reproche à ses parents de l'avoir gardé) ; une question posée au lecteur sur l'argent, la pauvreté, l'amour des parents ou la valeur d'un enfant.
-  Accepté : les deux avis, s'ils sont justifiés ; la question posée sous forme de phrase (« Maupassant nous fait réfléchir à… »).
+  Attendu : un avis clair (les Tuvache ou les Vallin), justifié par une raison ; une question posée au lecteur sur l'argent, la pauvreté, l'amour des parents ou la valeur d'un enfant.
+  Accepté : les deux avis, s'ils sont justifiés ; la surprise de la chute (Charlot reproche à ses parents de l'avoir gardé), dite ou non ; la question posée sous forme de phrase (« Maupassant nous fait réfléchir à… »).
   À revoir : un avis sans raison ; aucune question posée par la chute ; penser que c'est Charlot qui a été vendu.
 :::
 
 1. **De l'avoir gardé** : il pense qu'il serait riche, comme Jean, si ses parents avaient accepté de le confier à la dame.
 2. **Manants** : il traite ses parents de paysans grossiers, alors qu'ils ont refusé de le vendre par amour.
-3. Réponse modèle : *Je pense que les Tuvache avaient raison : on ne vend pas un enfant, même pour de l'argent. Mais la chute surprend, car Charlot leur en veut au lieu de les remercier. Maupassant pose une question au lecteur : quand on est très pauvre, l'argent compte-t-il plus que l'amour d'une famille ? Il ne donne pas la réponse.*\
+3. Réponse modèle : *Je pense que les Tuvache avaient raison : on ne vend pas un enfant, même pour de l'argent. Mais la chute surprend, car Charlot leur en veut au lieu de les remercier. Maupassant pose une question au lecteur : quand on est très pauvre, l'argent compte-t-il plus que l'amour d'une famille ? Il ne donne pas la réponse.*
 
 ::: erreurs-frequentes
 - Penser que Charlot a été vendu : c'est Jean Vallin qui est parti, Charlot est resté.

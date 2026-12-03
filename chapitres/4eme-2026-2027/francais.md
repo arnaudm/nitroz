@@ -5,7 +5,7 @@ Référence : programme de français du cycle 4, classe de 4ème (arrêté du 9 
 Les questionnements de 4ème, un par grande entrée du cycle 4 :
 - Se chercher, se construire : **Dire l'amour** (poèmes lyriques ; une pièce ou un roman possibles) ;
 - Vivre en société, participer à la société : **Individu et société : confrontations de valeurs ?** (une tragédie ou une tragicomédie du XVIIe siècle, ou une comédie du XVIIIe siècle) ;
-- Regarder le monde, inventer des mondes : **La fiction pour interroger le réel** (roman ou nouvelles réalistes ou naturalistes du XIXe siècle) ;
+- Regarder le monde, inventer des mondes : **La fiction pour interroger le réel** (roman ou nouvelles réalistes ou naturalistes du XIXe siècle, et une nouvelle fantastique lue en entier) ;
 - Agir sur le monde : **Informer, s'informer, déformer ?** (presse et médias) ;
 - et au moins un questionnement complémentaire, souvent **La ville, lieu de tous les possibles ?**
 
@@ -22,16 +22,16 @@ Priorité : ★★★ essentiel pour la suite (3ème, brevet 2028) et très pré
 | F02 | Classes de mots et fonctions : sujet, COD, COI, attribut, compléments circonstanciels (révisions) | ★★★ | ☑ |
 | F03 | Les temps du récit : passé simple, imparfait, plus-que-parfait et leurs valeurs | ★★★ | ☑ |
 | F04 | Le narrateur et le point de vue : interne, externe, omniscient | ★★ | ☑ |
-| F05 | Enrichir le nom : épithète, complément du nom, apposition, proposition subordonnée relative | ★★★ | ☐ |
-| F06 | Le récit fantastique : hésiter entre le réel et le surnaturel | ★ | ☐ |
-| F07 | Dire l'amour : la poésie lyrique, de l'Antiquité à nos jours | ★★ | ☐ |
-| F08 | Lire un poème : vers, rimes, strophes, sonnet | ★★ | ☐ |
-| F09 | Figures de style : comparaison, métaphore, personnification, hyperbole, anaphore | ★★★ | ☐ |
+| F05 | Enrichir le nom : épithète, complément du nom, apposition, proposition subordonnée relative | ★★★ | ☑ |
+| F06 | Le récit fantastique : hésiter entre le réel et le surnaturel | ★★ | ☑ |
+| F07 | Dire l'amour : la poésie lyrique, de l'Antiquité à nos jours | ★★ | ☑ |
+| F08 | Lire un poème : vers, rimes, strophes, sonnet | ★★ | ☑ |
+| F09 | Figures de style : comparaison, métaphore, personnification, hyperbole, anaphore | ★★★ | ☑ |
 
 ## Janvier à mars
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|
-| F10 | Individu et société : confrontations de valeurs au théâtre (tragédie, tragicomédie, comédie) | ★★ | ☐ |
+| F10 | Individu et société : confrontations de valeurs au théâtre (tragédie, tragicomédie, comédie) | ★★ | ☑ |
 | F11 | Le texte de théâtre : réplique, tirade, monologue, aparté, didascalie | ★★ | ☐ |
 | F12 | Les modes : subjonctif et conditionnel (présent et passé), impératif | ★★★ | ☐ |
 | F13 | Phrase simple et phrase complexe : juxtaposition, coordination, subordination | ★★★ | ☐ |

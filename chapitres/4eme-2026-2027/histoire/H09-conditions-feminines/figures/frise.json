@@ -1,0 +1,13 @@
+{"debut": 1800, "fin": 1920, "pas": 10,
+ "periodes": [],
+ "evenements": [
+  [1804.2, "haut", 0, "1804", "Code civil"],
+  [1848.2, "bas", 0, "1848", "vote des hommes seuls"],
+  [1849.3, "haut", 0, "1849", "Jeanne Deroin candidate"],
+  [1861.6, "bas", 1, "1861", "1re bachelière"],
+  [1880.1, "haut", 0, "1880", "Auclert refuse l'impôt"],
+  [1882.2, "bas", 0, "1880-1882", "école des filles"],
+  [1884.6, "bas", 1, "1884", "divorce rétabli"],
+  [1897.9, "haut", 1, "1897", "La Fronde, journal de femmes"],
+  [1907.5, "bas", 0, "1907", "salaire libre des épouses"]
+ ]}

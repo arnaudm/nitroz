@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 190">
+<line x1="240" y1="95" x2="25" y2="20"/>
+<line x1="240" y1="95" x2="45" y2="175"/>
+<line class="acc" x1="25" y1="20" x2="45" y2="175"/>
+<line class="acc" x1="96.7" y1="45" x2="110" y2="148.3"/>
+<circle cx="240" cy="95" r="2.5"/><circle cx="25" cy="20" r="2.5"/><circle cx="45" cy="175" r="2.5"/><circle cx="96.7" cy="45" r="2.5"/><circle cx="110" cy="148.3" r="2.5"/>
+<text x="249" y="100">E</text>
+<text x="96.7" y="36" text-anchor="middle">S</text>
+<text x="17" y="20" text-anchor="end">F</text>
+<text x="110" y="167.3" text-anchor="middle">T</text>
+<text x="37" y="185" text-anchor="end">G</text>
+</svg>

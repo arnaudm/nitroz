@@ -63,7 +63,7 @@ ex4-e = 28 {unité €}
 ex4-f = 3 {unité kg}
 :::
 
-1\. **$(d_1)$** : c'est une droite qui passe par l'origine, donc le prix est proportionnel à la masse. $(d_2)$ est une droite, mais elle ne passe pas par l'origine : pour 0 kg, on paie déjà 6 € de livraison.
+1\. **$(d_1)$**. Réponse modèle : « C'est une droite qui passe par l'origine, donc le prix est proportionnel à la masse. » $(d_2)$ est une droite, mais elle ne passe pas par l'origine : pour 0 kg, on paie déjà 6 € de livraison.
 
 2\. **8 €** : on part de 2 kg sur l'axe horizontal, on monte jusqu'à $(d_1)$, on lit 8 € sur l'axe vertical.
 
@@ -154,7 +154,7 @@ ex4-n = 24 {unité €}
 | Prix offre A (€) | **8** | **16** | **32** |
 | Prix offre B (€) | **15** | **20** | **30** |
 
-2\. **A** : on multiplie toujours la durée par 8 ($8 \div 1 = 16 \div 2 = 32 \div 4 = 8$). Pour B, $15 \div 1 = 15$ mais $20 \div 2 = 10$ : ce n'est pas le même nombre, à cause des 10 € du gilet.
+2\. **A**. Réponse modèle : « Pour A, on multiplie toujours la durée par 8. » En effet, $8 \div 1 = 16 \div 2 = 32 \div 4 = 8$. Pour B, $15 \div 1 = 15$ mais $20 \div 2 = 10$ : ce n'est pas le même nombre, à cause des 10 € du gilet.
 
 3\. **Alignés, mais pas avec l'origine** : pour 0 h, l'offre B coûte déjà 10 €.
 

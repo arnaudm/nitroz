@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 82">
+<circle cx="30.0" cy="30.0" r="12" style="fill:#2d2d2d;stroke:#1d2433;stroke-width:1.2"/>
+<text x="62" y="35" text-anchor="middle">+</text>
+<circle cx="90.4" cy="30.0" r="12.0" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="109.6" cy="30.0" r="12.0" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<line x1="140" y1="30" x2="185" y2="30" style="stroke:#1d2433;stroke-width:1.6"/>
+<path d="M 177 25 L 185 30 L 177 35" style="fill:none;stroke:#1d2433;stroke-width:1.6"/>
+<circle cx="221.2" cy="30.0" r="11.25" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="258.8" cy="30.0" r="11.25" style="fill:#d63a2f;stroke:#1d2433;stroke-width:1.2"/>
+<circle cx="240.0" cy="30.0" r="11.25" style="fill:#2d2d2d;stroke:#1d2433;stroke-width:1.2"/>
+<text class="mesure" x="30" y="72" text-anchor="middle">carbone</text>
+<text class="mesure" x="100" y="72" text-anchor="middle">dioxygène</text>
+<text class="mesure" x="240" y="72" text-anchor="middle">dioxyde de carbone</text>
+</svg>

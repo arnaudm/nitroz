@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 200">
+<line x1="150" y1="22" x2="25" y2="172"/>
+<line x1="150" y1="22" x2="285" y2="172"/>
+<line class="acc" x1="25" y1="172" x2="285" y2="172"/>
+<line class="acc" x1="100" y1="82" x2="204" y2="82"/>
+<circle cx="150" cy="22" r="2.5"/><circle cx="25" cy="172" r="2.5"/><circle cx="285" cy="172" r="2.5"/><circle cx="100" cy="82" r="2.5"/><circle cx="204" cy="82" r="2.5"/>
+<text x="150" y="14" text-anchor="middle">A</text>
+<text x="91" y="86" text-anchor="end">D</text>
+<text x="213" y="86">E</text>
+<text x="19" y="189" text-anchor="middle">B</text>
+<text x="291" y="189" text-anchor="middle">C</text>
+<text class="mesure" x="117" y="52" text-anchor="end">1,2 m</text>
+<text class="mesure" x="185" y="52">1,4 m</text>
+<text class="mesure" x="54.5" y="131" text-anchor="end">1,8 m</text>
+<text class="mesure" x="252.5" y="131">2,1 m</text>
+<text class="mesure" x="155" y="190" text-anchor="middle">5 m</text>
+<text class="mesure" x="152" y="77" text-anchor="middle">poutre</text>
+</svg>

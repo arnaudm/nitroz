@@ -3,7 +3,7 @@
 ## Exercice 1
 
 ::: correction
-ex1-a = adverbe
+ex1-a = adverbe | adverbe de temps
 ex1-b = verbe
 ex1-c = nom | nom commun
 ex1-d = adjectif | adjectif qualificatif
@@ -58,14 +58,14 @@ ex4-b = COD | complément d'objet direct
 ex4-c = CC de temps | complément circonstanciel de temps | CCT
 ex4-d = les deux enfants
 ex4-e
-  Attendu : la question *attendu qui ?* (ou *quoi ?*) ; l'absence de **préposition** (*à*, *de*) entre le verbe et *Lantier*.
-  Accepté : « il est directement après le verbe » pour dire qu'il n'y a pas de préposition ; la question posée sous une autre forme (« Gervaise attendait qui ? »).
+  Attendu : l'absence de **préposition** (*à*, *de*) entre le verbe et *Lantier*.
+  Accepté : « il est directement après le verbe » pour dire qu'il n'y a pas de préposition ; la question *attendu qui ?*, posée ou non, sous n'importe quelle forme (« Gervaise attendait qui ? »).
   À revoir : seulement « il répond à la question qui ? », sans parler de la préposition ; une confusion avec le sujet.
 :::
 
 1. *Gervaise* : **sujet** (qui est-ce qui avait attendu ?) · *Lantier* : **COD** · *jusqu'à deux heures du matin* : **CC de temps** (jusqu'à quand ?).
 2. **les deux enfants** : qui est-ce qui dormaient ? Le sujet est placé à la fin de la phrase, après le CC.
-3. Réponse modèle : *« Lantier » est un COD car il répond à la question « Gervaise avait attendu qui ? » et il est placé directement après le verbe, sans préposition. Un COI serait introduit par « à » ou « de ».*\
+3. Réponse modèle : *« Lantier » est un COD car il répond à la question « Gervaise avait attendu qui ? » et il est placé directement après le verbe, sans préposition. Un COI serait introduit par « à » ou « de ».*
 
 ::: erreurs-frequentes
 - Chercher le sujet seulement avant le verbe : *Sur la table traînait **un vieux journal***.
@@ -80,10 +80,10 @@ ex4-e
 ::: correction
 ex1-a = interjection
 ex1-b = conjonction de coordination
-ex1-c = adverbe
+ex1-c = adverbe | adverbe de manière
 ex1-d = conjonction de subordination
 ex1-e = préposition
-ex1-f = pronom | pronom personnel
+ex1-f = pronom | pronom personnel | pronom personnel sujet
 :::
 
 - a) *Aïe* : **interjection** (une émotion, ici la douleur).
@@ -130,7 +130,7 @@ ex3-g
 2. **Un pronom** : il est placé devant un verbe (*rouler*) et remplace un groupe nominal.
 3. **le morceau de corde mince** : c'est ce que Maître Hauchecorne veut rouler.
 4. **COD** : il se disposait à rouler quoi ? Le morceau de corde, sans préposition.
-5. Réponse modèle : *Dans « le morceau », « le » est un déterminant : il est placé devant un nom. Dans « à le rouler », « le » est un pronom : il est placé devant un verbe et remplace « le morceau de corde mince ».*\
+5. Réponse modèle : *Dans « le morceau », « le » est un déterminant : il est placé devant un nom. Dans « à le rouler », « le » est un pronom : il est placé devant un verbe et remplace « le morceau de corde mince ».*
 
 ::: erreurs-frequentes
 - Confondre *le* déterminant (devant un nom) et *le* pronom (devant un verbe).

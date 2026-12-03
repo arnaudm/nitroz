@@ -38,7 +38,7 @@ c) Un jean à 60 € augmente de 15 %. Nouveau prix : [nombre ex3-c court] €
 
 d) Un casque à 80 € est vendu 68 €. Pourcentage de réduction : [nombre ex3-d court] %
 
-## Exercice 4 : Louer un kayak ⭐
+## Exercice 4 : Louer un kayak 🎓
 
 1\. Offre A : 8 € par heure. Offre B : 10 € pour le gilet, plus 5 € par heure. Complète le tableau.
 

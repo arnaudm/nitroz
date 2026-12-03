@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 150">
+<line x1="20" y1="22" x2="20" y2="66"/>
+<line x1="6" y1="67" x2="34" y2="67"/>
+<line x1="13" y1="75" x2="27" y2="75" style="stroke-width:4;stroke-linecap:butt"/>
+<text x="29" y="61" text-anchor="start" style="font-size:13px">+</text>
+<line x1="20" y1="76" x2="20" y2="120"/>
+<line x1="20" y1="22" x2="69" y2="22"/>
+<circle cx="80" cy="22" r="11" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.6"/>
+<line x1="72.223" y1="14.223" x2="87.777" y2="29.777"/>
+<line x1="72.223" y1="29.777" x2="87.777" y2="14.223"/>
+<line x1="91" y1="22" x2="140" y2="22"/>
+<line x1="140" y1="22" x2="140" y2="60"/>
+<circle cx="140" cy="71" r="11" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.6"/>
+<text x="140" y="75.5" text-anchor="middle">M</text>
+<line x1="140" y1="82" x2="140" y2="120"/>
+<line x1="20" y1="120" x2="140" y2="120"/>
+<text x="80" y="48" text-anchor="middle" class="mesure" style="font-size:11px">lampe</text>
+<text x="124" y="75" text-anchor="end" class="mesure" style="font-size:11px">moteur</text>
+<text x="80" y="148" text-anchor="middle" class="mesure">en série</text>
+<line x1="200" y1="22" x2="200" y2="66"/>
+<line x1="186" y1="67" x2="214" y2="67"/>
+<line x1="193" y1="75" x2="207" y2="75" style="stroke-width:4;stroke-linecap:butt"/>
+<text x="209" y="61" text-anchor="start" style="font-size:13px">+</text>
+<line x1="200" y1="76" x2="200" y2="120"/>
+<line x1="200" y1="22" x2="320" y2="22"/>
+<line x1="200" y1="120" x2="320" y2="120"/>
+<line x1="260" y1="22" x2="260" y2="60"/>
+<circle cx="260" cy="71" r="11" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.6"/>
+<line x1="252.223" y1="63.223" x2="267.777" y2="78.777"/>
+<line x1="252.223" y1="78.777" x2="267.777" y2="63.223"/>
+<line x1="260" y1="82" x2="260" y2="120"/>
+<line x1="320" y1="22" x2="320" y2="60"/>
+<circle cx="320" cy="71" r="11" style="fill:#ffffff;stroke:#1d2433;stroke-width:1.6"/>
+<text x="320" y="75.5" text-anchor="middle">M</text>
+<line x1="320" y1="82" x2="320" y2="120"/>
+<circle cx="260" cy="22" r="3"/>
+<circle cx="260" cy="120" r="3"/>
+<text x="260" y="13" text-anchor="middle" class="mesure" style="font-size:11px">nœud</text>
+<text x="260" y="133" text-anchor="middle" class="mesure" style="font-size:11px">nœud</text>
+<text x="260" y="148" text-anchor="middle" class="mesure">en dérivation</text>
+</svg>

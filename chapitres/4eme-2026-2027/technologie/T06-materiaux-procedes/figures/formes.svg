@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 116">
+<polygon points="10,74 62,74 62,78 10,78" style="fill:#cbd5e1;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round"/>
+<polygon points="62,74 80,58 80,62 62,78" style="fill:#cbd5e1;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round"/>
+<path d="M10,74 L62,74 L80,58 L52,58 Q46,50 40,58 L28,58 Z" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round"/>
+<ellipse cx="44" cy="67" rx="7" ry="3" style="fill:#fff;stroke:var(--ink);stroke-width:1.4"/>
+<polygon points="108,36 152,36 152,74 108,74" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round"/>
+<polygon points="152,36 156,33 156,71 152,74" style="fill:#cbd5e1;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round"/>
+<polygon points="94,84 138,84 152,74 108,74" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round"/>
+<polygon points="94,84 138,84 138,87 94,87" style="fill:#cbd5e1;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round"/>
+<polygon points="138,84 152,74 152,77 138,87" style="fill:#cbd5e1;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round"/>
+<path d="M180,62 Q182,86 196,86 L224,86 Q238,86 240,62 Z" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round"/>
+<polygon points="172,64 240,64 254,52 186,52" style="fill:#fff;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round"/>
+<path d="M182,62 L234,62 L244,54 L192,54 Z" style="fill:#cbd5e1;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round"/>
+<path d="M276,40 L276,84 Q294,92 312,84 L312,40 Z" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round"/>
+<ellipse cx="294" cy="40" rx="18" ry="5" style="fill:#fff;stroke:var(--ink);stroke-width:1.4"/>
+<path d="M276,48 Q294,56 312,48" style="stroke:var(--ink);stroke-width:0.7;fill:none"/>
+<path d="M276,53 Q294,61 312,53" style="stroke:var(--ink);stroke-width:0.7;fill:none"/>
+<path d="M276,58 Q294,66 312,58" style="stroke:var(--ink);stroke-width:0.7;fill:none"/>
+<path d="M276,63 Q294,71 312,63" style="stroke:var(--ink);stroke-width:0.7;fill:none"/>
+<path d="M276,68 Q294,76 312,68" style="stroke:var(--ink);stroke-width:0.7;fill:none"/>
+<path d="M276,73 Q294,81 312,73" style="stroke:var(--ink);stroke-width:0.7;fill:none"/>
+<path d="M276,78 Q294,86 312,78" style="stroke:var(--ink);stroke-width:0.7;fill:none"/>
+<path d="M276,83 Q294,91 312,83" style="stroke:var(--ink);stroke-width:0.7;fill:none"/>
+<polygon points="342,58 398,58 398,86 342,86" style="fill:#e2e8f0;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round"/>
+<polygon points="398,58 412,47 412,75 398,86" style="fill:#cbd5e1;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round"/>
+<polygon points="342,58 398,58 412,47 356,47" style="fill:#fff;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round"/>
+<polygon points="358,55 386,55 394,49 366,49" style="fill:#cbd5e1;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round"/>
+<text x="45" y="108" text-anchor="middle" style="font-size:11px">découpe laser</text>
+<text x="126" y="108" text-anchor="middle" style="font-size:11px">pliage</text>
+<text x="212" y="108" text-anchor="middle" style="font-size:11px">thermoformage</text>
+<text x="294" y="108" text-anchor="middle" style="font-size:11px">impression 3D</text>
+<text x="377" y="108" text-anchor="middle" style="font-size:11px">fraisage</text>
+</svg>
