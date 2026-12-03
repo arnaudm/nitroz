@@ -12,3 +12,4 @@ test-results
 deploy/.env.production
 backups
 *.tsbuildinfo
+__pycache__
