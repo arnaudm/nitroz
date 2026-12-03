@@ -77,7 +77,7 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 | [US-50](us/US-50.md) | Arriver dans mon espace quand je suis déjà connecté | ✅ Livrée le 30/11/2026 |
 | [US-51](us/US-51.md) | Savoir que ma réponse est presque juste, à l'orthographe près | ✅ Livrée le 01/12/2026 |
 | [US-52](us/US-52.md) | Écrire une feuille d'exercices qui déclare ce que l'élève saisit, et un corrigé qui déclare comment le vérifier | ✅ Livrée le 02/12/2026 |
-| [US-53](us/US-53.md) | Inviter mes amis sur Nitroz | À faire |
+| [US-53](us/US-53.md) | Inviter mes amis sur Nitroz | ✅ Livrée le 03/12/2026 |
 | [US-54](us/US-54.md) | Voir la semaine de mes amis | À faire |
 
 ## Tâches techniques

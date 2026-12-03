@@ -13,6 +13,7 @@ import User from '../../models/User';
 import type { UserRow } from '../../models/User';
 import { mondayOf, parisTodayYmd, toYmd } from '../../shared/dates';
 import type { Ymd } from '../../shared/dates';
+import { friendsOf } from '../friends/friends.service';
 import { MAX_ATTEMPTS } from '../study-sessions/grading';
 import { getChapterContent } from '../tracks/chapters.service';
 import { getTrack } from '../tracks/tracks.service';
@@ -153,6 +154,7 @@ export const overview = async (student: UserRow, access: Access, now = new Date(
       .filter((r) => r.reached_at && !r.given_at)
       .map((r) => ({ label: r.label })),
     blocked,
+    friends: (await friendsOf(student.id)).map((f) => f.firstName),
     confusions: confusions.map((c) => ({
       id: c.id,
       chapter: chapterRef(c.track, c.chapter),

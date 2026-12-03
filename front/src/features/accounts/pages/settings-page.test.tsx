@@ -81,6 +81,15 @@ describe('SettingsPage', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('n’ont pas pu être chargés');
   });
 
+  it('mène à « Mes amis »', async () => {
+    renderPage();
+
+    expect(await screen.findByRole('link', { name: /Mes amis/ })).toHaveAttribute(
+      'href',
+      '/reglages/amis',
+    );
+  });
+
   it('mène à « Mon compte »', async () => {
     renderPage();
 

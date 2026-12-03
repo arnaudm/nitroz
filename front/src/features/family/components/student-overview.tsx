@@ -212,6 +212,19 @@ export function StudentOverview({ student, onSeen, seeing }: Props) {
               )}
             </section>
           )}
+          {full && (
+            <section className={panel}>
+              <p>
+                {full.friends.length > 0 ? (
+                  <>
+                    <b>Ses amis sur Nitroz :</b> {full.friends.join(', ')}
+                  </>
+                ) : (
+                  <span className="text-muted">Pas encore d’amis sur Nitroz.</span>
+                )}
+              </p>
+            </section>
+          )}
         </div>
 
         {full && (

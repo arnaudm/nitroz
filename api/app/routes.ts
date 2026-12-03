@@ -8,6 +8,7 @@ import confusions from './features/confusions/confusions.routes';
 import errorReports from './features/error-reports/error-reports.routes';
 import followers from './features/followers/followers.routes';
 import family from './features/family/family.routes';
+import friends, { links as friendLinks } from './features/friends/friends.routes';
 import invitations from './features/invitations/invitations.routes';
 import rewards from './features/rewards/rewards.routes';
 import studySessions from './features/study-sessions/study-sessions.routes';
@@ -24,6 +25,8 @@ export const init = (app: Express) => {
   app.api('/error-reports', errorReports);
   app.api('/family', family);
   app.api('/followers', followers);
+  app.api('/friends', friends);
+  app.api('/friend-links', friendLinks);
   app.api('/invitations', invitations);
   app.api('/rewards', rewards);
   app.api('/study-sessions', studySessions);

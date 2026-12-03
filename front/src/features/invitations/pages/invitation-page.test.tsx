@@ -24,6 +24,11 @@ describe('InvitationPage', () => {
     ).toBeInTheDocument();
     expect(screen.getByText('ses réponses et les corrections')).toBeInTheDocument();
     expect(screen.getByText(/prévoir une récompense/)).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Léo pourra ajouter des amis sur Nitroz. Ils ne verront que son prénom et son avatar.',
+      ),
+    ).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Je suis d’accord' }));
 
     await expect.poll(() => screen.getByTestId('location').textContent).toBe('/famille');

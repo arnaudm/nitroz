@@ -60,7 +60,7 @@ Public                        connecté : /, /inscription, /connexion mènent à
 │   ├── /corrige-1, /corrige-2  La feuille corrigée, après réussite ou après le 3e essai (US-48)
 │   └── /bilan                L'étoile, la semaine, la récompense des parents si elle est atteinte
 ├── /team                     Ma semaine et celle de mes amis : séances faites, jours remplis, série (US-54)
-├── /team/amis                Mon lien d'ami à partager, ajouter un ami par son code, mes amis (US-53)
+├── /team/amis                Mon lien d'ami à partager, ajouter un ami par son code, mes amis (US-53 ; à `/reglages/amis` jusqu'à US-54)
 ├── /reglages                 Prénom, avatar, jours de séance
 └── /reglages/famille         Inviter un adulte et choisir son niveau d'accès, voir les invitations
 

@@ -149,6 +149,11 @@ export function InvitationPage() {
             .
           </p>
         )}
+        {consent && (
+          <p className="text-muted">
+            {name} pourra ajouter des amis sur Nitroz. Ils ne verront que son prénom et son avatar.
+          </p>
+        )}
         {!consent && (
           <p className="text-muted">
             Votre niveau d’accès : <b className="text-ink">{ACCESS_NAMES[access]}</b>.

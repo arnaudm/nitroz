@@ -52,6 +52,10 @@ const routes = createBrowserRouter([
             lazy: () => import('@/features/invitations/pages/invitation-page'),
           },
           {
+            path: 'ami/:code',
+            lazy: () => import('@/features/friends/pages/friend-link-page'),
+          },
+          {
             path: 'mentions-legales',
             lazy: () => import('@/features/legal/pages/legal-notice-page'),
           },
@@ -103,6 +107,10 @@ const routes = createBrowserRouter([
               {
                 path: 'reglages/famille',
                 lazy: () => import('@/features/family/pages/my-family-page'),
+              },
+              {
+                path: 'reglages/amis',
+                lazy: () => import('@/features/friends/pages/friends-page'),
               },
             ],
           },

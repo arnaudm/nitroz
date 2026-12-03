@@ -97,7 +97,7 @@ Une personne : un élève ou un adulte qui suit des élèves, selon `role`. Les 
 | `avatar` | VARCHAR(20) | `fox`, `cat`… |
 | `parent_consent_at` | DATETIME | NULL tant que le parent prévenu à l'inscription n'a pas confirmé. Le compte fonctionne quand même : l'élève n'est jamais bloqué |
 | `onboarded_at` | DATETIME | NULL tant que la bienvenue n'est pas faite |
-| `friend_code` | CHAR(6) | unique. Le code du lien d'ami (US-53) : 6 caractères parmi 32, sans 0, O, 1 ni I, en majuscules. Créé à l'inscription ; « Changer mon lien » le remplace |
+| `friend_code` | CHAR(6) | unique. Le code du lien d'ami (US-53) : 6 caractères parmi 32, sans 0, O, 1 ni I, en majuscules. Créé à l'inscription, ou à la première visite de « Mes amis » pour un élève inscrit avant US-53 ; « Changer mon lien » le remplace |
 
 Les colonnes `student_id` des autres tables désignent un compte de rôle `student`.
 

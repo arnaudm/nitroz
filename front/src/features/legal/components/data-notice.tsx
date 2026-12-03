@@ -20,6 +20,7 @@ export function DataNotice({ titleId, titled = true }: { titleId?: string; title
         <li>Ton prénom et ton adresse e-mail.</li>
         <li>Tes séances : dates, réponses aux feuilles, notes, étoiles.</li>
         <li>Les adresses des personnes que tu invites.</li>
+        <li>Tes amis sur Nitroz, que tu ajoutes par ton lien d’ami ou son code.</li>
         <li>Les erreurs que tu signales dans une fiche, avec ton message.</li>
       </ul>
       <h2 className={h2}>Qui les voit</h2>
@@ -32,6 +33,10 @@ export function DataNotice({ titleId, titled = true }: { titleId?: string; title
         <li>
           Un adulte en encouragement : ta semaine, ta série, tes chapitres et leurs étoiles, pas tes
           réponses.
+        </li>
+        <li>
+          Tes amis sur Nitroz : ton prénom et ton avatar, rien d’autre. Un adulte en suivi complet
+          voit le prénom de tes amis.
         </li>
         <li>
           L’éditeur de Nitroz peut consulter les informations de ton compte (adresse, prénom,

@@ -20,6 +20,8 @@ export interface SignUp {
   // absente tant que la classe n'est pas choisie : le serveur la demande
   track?: string;
   dataNoticeRead: boolean;
+  // le code du lien d'ami qui a mené ici (US-53)
+  friendCode?: string;
 }
 
 export const AVATARS = [

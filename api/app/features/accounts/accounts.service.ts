@@ -11,6 +11,7 @@ import type { UserRow } from '../../models/User';
 import { parisToday } from '../../shared/dates';
 import { appUrl, sendMail } from '../../shared/mail';
 import { randomCode, randomToken, sameHash, sha256 } from '../../shared/tokens';
+import { addFriend, findByCode, renewCode } from '../friends/friends.service';
 import { getTrack } from '../tracks/tracks.service';
 
 const LOGIN_LINK_TTL = 15 * 60 * 1000;
@@ -65,6 +66,7 @@ export const signUpStudent = async (input: {
   email: string;
   parentEmail: string;
   track: string;
+  friendCode?: string;
 }): Promise<SignUpResult> => {
   // Une personne, un rôle
   const existing = await findUserByEmail(input.email);
@@ -88,6 +90,11 @@ export const signUpStudent = async (input: {
     first_name: input.firstName,
     track: input.track,
   });
+  await renewCode(student);
+  // inscrit depuis un lien d'ami : amis dès la création du compte ; un code faux ne bloque rien
+  if (input.friendCode) {
+    await addFriend(student, await findByCode(input.friendCode));
+  }
 
   // Le parent est prévenu ; son accord n'est pas attendu pour commencer
   const token = randomToken();

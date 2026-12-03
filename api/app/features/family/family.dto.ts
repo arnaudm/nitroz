@@ -109,6 +109,8 @@ export interface FullView {
   reward: { label: string; sessionsLeft: number } | null;
   rewardsToGive: { label: string }[];
   blocked: { chapter: ChapterRef; kind: StudySessionKind; score: number | null }[];
+  // le prénom de ses amis sur Nitroz (US-53)
+  friends: string[];
   confusions: {
     id: number;
     chapter: ChapterRef;
@@ -175,6 +177,7 @@ export const serialize = (family: Awaited<ReturnType<typeof getFamily>>): Family
       reward: o.full.reward,
       rewardsToGive: o.full.rewardsToGive,
       blocked: o.full.blocked,
+      friends: o.full.friends,
       confusions: o.full.confusions.map((c) => ({ ...c, date: c.date.toISOString() })),
       recent: o.full.recent.map(({ day, ...s }) => ({ ...s, date: day })),
     },

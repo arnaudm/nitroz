@@ -28,6 +28,8 @@ export interface FullView {
   reward: { label: string; sessionsLeft: number } | null;
   rewardsToGive: { label: string }[];
   blocked: { chapter: ChapterRef; kind: Kind; score: number | null }[];
+  // le prénom de ses amis sur Nitroz (US-53)
+  friends: string[];
   confusions: {
     id: number;
     chapter: ChapterRef;

@@ -28,6 +28,9 @@ describe('FamilyPage', () => {
     expect(within(leo).getByText(/Dans quel ordre calculer \?/)).toBeInTheDocument();
     expect(within(leo).getByText('90 %')).toBeInTheDocument();
     expect(within(leo).getByText('12 chapitres de retard sur la cible')).toBeInTheDocument();
+    expect(within(leo).getByText('Ses amis sur Nitroz :').parentElement).toHaveTextContent(
+      'Ses amis sur Nitroz : Malik, Zoé',
+    );
   });
 
   it('marque un point pas compris comme vu', async () => {
@@ -104,6 +107,7 @@ describe('FamilyPage', () => {
     expect(within(leo).queryByText('Où ça bloque')).not.toBeInTheDocument();
     expect(within(leo).queryByText(/sur la cible/)).not.toBeInTheDocument();
     expect(within(leo).queryByText('Dernières séances')).not.toBeInTheDocument();
+    expect(within(leo).queryByText(/amis sur Nitroz/)).not.toBeInTheDocument();
   });
 
   it('dit quand le suivi n’a pas pu être chargé', async () => {

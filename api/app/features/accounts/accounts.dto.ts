@@ -28,6 +28,8 @@ export const SignUp = z
     parentEmail: email('Cette adresse e-mail n’a pas l’air complète.'),
     track: z.string({ error: 'Choisis ta classe.' }).min(1, 'Choisis ta classe.'),
     dataNoticeRead: z.literal(true, { error: 'Coche la case pour continuer.' }),
+    // le code du lien d'ami qui a mené à l'inscription (US-53)
+    friendCode: z.string().max(20).optional(),
   })
   .refine((body) => body.email !== body.parentEmail, {
     path: ['parentEmail'],

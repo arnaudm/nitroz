@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router';
 
 import { PageTitle } from '@/components/layout/page-title';
 import { Button } from '@/components/ui/button';
@@ -8,6 +9,8 @@ import { ChoiceCard } from '@/components/ui/choice';
 import { CheckboxField, TextField } from '@/components/ui/field';
 import { Pill } from '@/components/ui/pill';
 import { PageHeading, TextLink } from '@/components/ui/typography';
+import { useFriendLink } from '@/features/friends/api';
+import { avatarOf } from '@/features/friends/types';
 import { DataNotice } from '@/features/legal/components/data-notice';
 import { useOpenTracks } from '@/features/tracks/api';
 import { ApiError } from '@/lib/api-client';
@@ -22,6 +25,9 @@ const looksLikeEmail = (value: string) => /\S+@\S+\.\S+/.test(value.trim());
 export function SignUpPage() {
   const tracks = useOpenTracks();
   const signUp = useSignUp();
+  // venu d'un lien d'ami (US-53) : amis dès la création du compte
+  const friendCode = useSearchParams()[0].get('ami');
+  const friend = useFriendLink(friendCode).data;
   const [form, setForm] = useState({ firstName: '', email: '', parentEmail: '' });
   const [read, setRead] = useState(false);
   const [noticeOpen, setNoticeOpen] = useState(false);
@@ -52,7 +58,12 @@ export function SignUpPage() {
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
     // sans classe choisie, le serveur répond « Choisis ta classe. »
-    signUp.mutate({ ...form, track: track?.code, dataNoticeRead: read });
+    signUp.mutate({
+      ...form,
+      track: track?.code,
+      dataNoticeRead: read,
+      ...(friend && !friend.full ? { friendCode: friend.code } : {}),
+    });
   };
 
   if (signUp.isSuccess) {
@@ -68,6 +79,14 @@ export function SignUpPage() {
       <PageTitle>Créer mon compte</PageTitle>
       <MascotBehindCard pose="elan" heading={<PageHeading>Créer mon compte</PageHeading>}>
         <Card className="flex flex-col gap-5">
+          {friend && !friend.full && (
+            <p className="flex items-center gap-3 font-bold">
+              <span aria-hidden="true" className="text-[32px] leading-none">
+                {avatarOf(friend.avatar)}
+              </span>
+              Tu rejoins {friend.firstName}
+            </p>
+          )}
           <p className="text-muted">Pas de mot de passe : on t’envoie un lien par e-mail.</p>
           <form onSubmit={submit} className="flex flex-col gap-5" noValidate>
             <TextField

@@ -23,6 +23,33 @@ const fill = async () => {
 };
 
 describe('SignUpPage', () => {
+  it('venu d’un lien d’ami, dit qui l’on rejoint et envoie son code', async () => {
+    let body: unknown;
+    server.use(
+      http.get('/api/friend-links/:code', () =>
+        HttpResponse.json({
+          code: 'K7P3QX',
+          firstName: 'Zoé',
+          avatar: 'cat',
+          relation: 'visitor',
+          full: false,
+        }),
+      ),
+      http.post('/api/accounts/signup', async ({ request }) => {
+        body = await request.json();
+        return new Response(null, { status: 204 });
+      }),
+    );
+    renderWithProviders(<SignUpPage />, { route: '/inscription?ami=K7P3QX' });
+
+    expect(await screen.findByText('Tu rejoins Zoé')).toBeInTheDocument();
+    await screen.findByText('3ème, 2026-2027');
+    await fill();
+    await userEvent.click(screen.getByRole('button', { name: 'Recevoir mon lien' }));
+
+    await waitFor(() => expect(body).toMatchObject({ friendCode: 'K7P3QX' }));
+  });
+
   it('affiche le programme du parcours ouvert', async () => {
     renderWithProviders(<SignUpPage />);
 

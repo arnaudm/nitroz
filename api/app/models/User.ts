@@ -43,6 +43,7 @@ export interface UserRow {
   deletion_reminded_at: Date | null;
   track: string | null;
   avatar: string | null;
+  friend_code: string | null;
   parent_consent_at: Date | null;
   onboarded_at: Date | null;
 }
@@ -61,6 +62,7 @@ class User extends Model<UserRow>({
     'deletion_reminded_at',
     'track',
     'avatar',
+    'friend_code',
     'parent_consent_at',
     'onboarded_at',
   ],
