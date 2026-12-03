@@ -148,10 +148,13 @@ test.describe('feuille', () => {
       'aria-pressed',
       'true',
     );
+    // la barre n'est qu'un arrêt : Tab en sort vers le champ suivant, « formule » lui aussi,
+    // et seule sa barre à lui reste ouverte
     await page.keyboard.press('Escape');
     await page.keyboard.press('Tab');
     await page.keyboard.press('Tab');
-    await expect(toolbar).toBeHidden();
+    await expect(session.field('b) Élever des vaches :')).toBeFocused();
+    await expect(toolbar).toHaveCount(1);
   });
 
   test('ne défile pas horizontalement sur téléphone', async ({ page }) => {
