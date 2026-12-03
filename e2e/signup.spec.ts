@@ -24,7 +24,8 @@ test.describe('inscription', () => {
   test('crée le compte et attend le lien du mail', async ({ page }) => {
     const signUp = new SignUpPage(page);
     await signUp.goto();
-    await expect(page.getByText('3ème, 2026-2027')).toBeVisible();
+    await expect(signUp.track('4ème')).toBeVisible();
+    await expect(signUp.track('3ème')).toBeVisible();
     await expect(signUp.submit).toBeDisabled();
 
     const person = someone();
@@ -73,7 +74,8 @@ test.describe('accessibilité', () => {
   test('l’inscription, la boîte mail et le lien ne portent aucune violation', async ({ page }) => {
     const signUp = new SignUpPage(page);
     await signUp.goto();
-    await expect(page.getByText('3ème, 2026-2027')).toBeVisible();
+    await expect(signUp.track('4ème')).toBeVisible();
+    await expect(signUp.track('3ème')).toBeVisible();
     await audit(page);
 
     await signUp.dataNoticeLink.click();

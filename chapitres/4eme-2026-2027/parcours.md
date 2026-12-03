@@ -2,14 +2,14 @@
 nom: 4ème, 2026-2027
 programme: 4ème
 date-fin: 2027-07-03
-ouvert: non
+ouvert: oui
 ---
 
 # 4ème, 2026-2027
 
 Deuxième parcours, à côté de celui de 3ème (voir US-42). Il n'y a pas d'examen en fin de 4ème : le parcours suit l'année scolaire, jusqu'aux vacances d'été. Ce que l'élève revoit cette année prépare la 3ème et le brevet 2028, qui porte sur le programme du cycle 4 (5ème, 4ème et 3ème).
 
-Il reste fermé (`ouvert: non`) tant qu'il n'a pas de quoi tenir les premières semaines : la liste complète des chapitres, plus 8 chapitres écrits en maths et 4 en français, les premiers de leur liste (seuil tranché le 30/11/2026). C'est l'utilisateur qui l'ouvre. S'il n'est pas prêt pour le 3e trimestre, on attend la rentrée 2027.
+Ouvert à l'inscription le 03/12/2026 (`ouvert: oui`), avec les 10 premiers chapitres de chaque matière (7 en EMC, 9 en géographie). Le seuil d'ouverture, tranché le 30/11/2026, était la liste complète des chapitres, plus 8 chapitres écrits en maths et 4 en français.
 
 Un parcours, c'est un programme et une année. Les codes des chapitres sont propres au parcours : le M01 de 4ème n'est pas celui de 3ème, et les réponses des élèves ne se mélangent pas. Le dossier d'une saison terminée ne bouge plus, pour que l'historique des élèves garde son sens.
 

@@ -31,6 +31,11 @@ export class SignUpPage {
     this.errors = page.getByRole('alert');
   }
 
+  // une carte par classe ouverte, nommée par sa classe (« 3ème Brevet 2027 »)
+  track(programme: string) {
+    return this.page.getByRole('radio', { name: new RegExp(`^${programme}`) });
+  }
+
   async goto() {
     await this.page.goto('/inscription');
   }
@@ -42,6 +47,7 @@ export class SignUpPage {
   }: Record<'firstName' | 'email' | 'parentEmail', string>) {
     await this.firstName.fill(firstName);
     await this.email.fill(email);
+    await this.track('3ème').check();
     await this.parentEmail.fill(parentEmail);
     await this.dataNoticeRead.check();
   }

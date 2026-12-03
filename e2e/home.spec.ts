@@ -8,8 +8,8 @@ test.describe('accueil', () => {
     const home = new HomePage(page);
     await home.goto();
 
-    await expect(home.heading).toHaveText('Tout le programme de 3ème, par petites séances.');
-    await expect(page).toHaveTitle('Tout le programme de 3ème, par petites séances · Nitroz');
+    await expect(home.heading).toHaveText('Révise ta 4ème ou ta 3ème, par petites séances.');
+    await expect(page).toHaveTitle('Révise ta 4ème ou ta 3ème, par petites séances · Nitroz');
     await expect(home.signUp).toHaveAttribute('href', '/inscription');
     await expect(home.signIn).toHaveAttribute('href', '/connexion');
   });

@@ -130,7 +130,10 @@ describe('api/admin', function () {
       assert.strictEqual(res.statusCode, 200);
       const { signups, activity, success } = res.data;
       assert.strictEqual(signups.total, 2);
-      assert.deepStrictEqual(signups.classes, [{ label: '3ème', count: 2 }]);
+      assert.deepStrictEqual(signups.classes, [
+        { label: '4ème', count: 0 },
+        { label: '3ème', count: 2 },
+      ]);
       assert.strictEqual(signups.consent, 1);
       assert.strictEqual(signups.adults, 1);
       assert.strictEqual(signups.invitedAdults, 1);
