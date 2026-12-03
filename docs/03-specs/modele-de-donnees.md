@@ -190,7 +190,7 @@ Le lien entre deux élèves amis (US-53). Une ligne par paire, créée quand l'u
 
 Unique : (`student_id`, `friend_id`). Les deux sont des comptes `student`, différents.
 
-**En attente** : calculé, pas stocké. Une amitié ne s'affiche avec prénom et avatar qu'une fois les deux `users.parent_consent_at` renseignés ; avant, elle compte dans la limite de 30 amis.
+Une amitié s'affiche dès sa création, sans attendre l'accord d'un parent (décision du 03/12/2026).
 
 ## Contenu
 
@@ -380,9 +380,9 @@ Une erreur signalée dans une fiche (US-38), par un élève ou un adulte qui le 
 | Série et jours qu'on peut manquer | calculés | à partir de `study_sessions.day`, de `study_schedules` et de la constante de 2 jours par semaine. Un an de séances, c'est 365 lignes au plus |
 | Semaine (séances faites et prévues) | calculée | les séances terminées depuis lundi, et deux séances par jour de révision de la semaine (`study_schedules`) |
 | Récompenses des parents | stockées dans `rewards` | choisies par un parent, elles ne se déduisent de rien |
-| Trajectoire (réel, cible, projection) | calculée | le réel : la date de la première séance de chaque chapitre (lancée, aujourd'hui ; terminée, si la décision D2 du [backlog](backlog.md#à-trancher) est retenue). La cible : le nombre de chapitres du parcours en ligne droite sur le calendrier jusqu'à l'examen (`parcours.md`). La projection : le rythme des quatre dernières semaines |
+| Trajectoire (réel, cible, projection) | calculée | le réel : la date de la première séance de chaque chapitre (lancée, même abandonnée : décision du 03/12/2026). La cible : le nombre de chapitres du parcours en ligne droite sur le calendrier jusqu'à l'examen (`parcours.md`). La projection : le rythme des quatre dernières semaines |
 | Score d'un essai | stocké dans `attempts` | figé à la validation |
-| Chapitres « où ça bloque » (parent) | calculés | dernière séance terminée du chapitre, avec 3 essais et sans étoile (précisé le 30/11/2026, [règles métier](regles-metier.md), R6) |
+| Chapitres « où ça bloque » (parent) | calculés | dernière séance terminée du chapitre, avec 3 essais et sans étoile (précisé le 30/11/2026, appliqué le 03/12/2026, [règles métier](regles-metier.md)) |
 | Activité de l'élève (cours lu, feuille validée, séance finie) | déjà dans `study_sessions` et `attempts` | chaque étape est datée : pas de journal à part |
 
 Les règles elles-mêmes (étoiles, séances du jour, semaine, récompenses, série, trajectoire, essais) sont dans [les règles métier](regles-metier.md), avec des exemples qui deviennent des tests.

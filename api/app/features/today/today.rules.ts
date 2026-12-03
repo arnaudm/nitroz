@@ -73,20 +73,27 @@ export const pickNewChapter = (
   return best;
 };
 
-// La prochaine séance : ce qui est dû le plus tôt, sinon un nouveau chapitre
+// La prochaine séance : ce qui est dû le plus tôt (à date égale, dans l'ordre des
+// matières puis des chapitres), sinon un nouveau chapitre
 export const proposeSession = (
   today: Ymd,
   progress: Progress[],
   subjects: CatalogSubject[],
   exclude: Set<string>,
 ): Proposal | null => {
+  const rank = new Map(subjects.flatMap((s) => s.chapters).map((c, i) => [c.code, i]));
+  const rankOf = (chapter: string) => rank.get(chapter) ?? rank.size;
   const due = progress
     .filter((p) => p.nextKind && p.dueOn && p.dueOn <= today && !exclude.has(p.chapter))
-    .toSorted((a, b) => a.dueOn!.localeCompare(b.dueOn!))[0];
+    .toSorted(
+      (a, b) => a.dueOn!.localeCompare(b.dueOn!) || rankOf(a.chapter) - rankOf(b.chapter),
+    )[0];
   if (due) {
     return { chapter: due.chapter, kind: due.nextKind! };
   }
-  const started = new Set(progress.map((p) => p.chapter));
+  // les chapitres déjà pris aujourd'hui comptent comme commencés : la 2e carte ne change pas
+  // quand la 1re est faite
+  const started = new Set([...progress.map((p) => p.chapter), ...exclude]);
   const chapter = pickNewChapter(subjects, started, exclude);
   return chapter ? { chapter, kind: 'new' } : null;
 };

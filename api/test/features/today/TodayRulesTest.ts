@@ -59,6 +59,38 @@ describe('today.rules', function () {
       });
     });
 
+    it('à date égale, suit l’ordre des matières puis celui des chapitres', () => {
+      const progress = [
+        { chapter: 'H01', nextKind: 'worksheet2' as const, dueOn: '2026-11-24' },
+        { chapter: 'F02', nextKind: 'worksheet2' as const, dueOn: '2026-11-24' },
+        { chapter: 'F01', nextKind: 'retry' as const, dueOn: '2026-11-24' },
+        { chapter: 'M02', nextKind: 'worksheet2' as const, dueOn: '2026-11-24' },
+      ];
+
+      const order = [];
+      const taken = new Set<string>();
+      for (let i = 0; i < progress.length; i++) {
+        const next = proposeSession('2026-11-24', progress, SUBJECTS, taken)!;
+        order.push(next.chapter);
+        taken.add(next.chapter);
+      }
+      assert.deepStrictEqual(order, ['M02', 'F01', 'F02', 'H01']);
+    });
+
+    it('ne change pas la 2e séance du jour quand la 1re est faite', () => {
+      // le matin : M01 en 1re carte ; le soir : M01 terminé, sa feuille 2 due plus tard
+      const morning = proposeSession('2026-11-24', [], SUBJECTS, new Set(['M01']));
+      const evening = proposeSession(
+        '2026-11-24',
+        [{ chapter: 'M01', nextKind: 'worksheet2' as const, dueOn: '2026-11-26' }],
+        SUBJECTS,
+        new Set(['M01']),
+      );
+
+      assert.deepStrictEqual(morning, { chapter: 'F01', kind: 'new' });
+      assert.deepStrictEqual(evening, morning);
+    });
+
     it('propose un nouveau chapitre quand rien n’est dû', () => {
       // M01 commencé : les maths ont leur part, le français est en retard
       const progress = [{ chapter: 'M01', nextKind: 'review' as const, dueOn: '2026-12-01' }];

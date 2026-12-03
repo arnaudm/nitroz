@@ -42,7 +42,10 @@ test.describe('mes chapitres', () => {
     await page.getByRole('link', { name: /M01.+Calculs de base/ }).click();
 
     await expect(page).toHaveURL(/\/chapitre\/M01$/);
-    await expect(page.getByText('Prochaine étape : feuille 2, dans 2 jours.')).toBeVisible();
+    await expect(
+      page.getByText('Prochaine étape : feuille 2, dans 2 jours. Elle marche mieux en attendant.'),
+    ).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Travailler ce chapitre' })).toHaveCount(0);
     const menu = page.getByRole('navigation', { name: 'Menu' });
     await expect(menu.getByRole('link', { name: 'Mes chapitres' })).toHaveAttribute(
       'aria-current',
@@ -62,7 +65,8 @@ test.describe('mes chapitres', () => {
     ).toHaveCount(5);
     await audit(page);
 
-    await page.getByRole('button', { name: 'Travailler ce chapitre' }).click();
+    // avant sa date, la feuille 2 se fait quand même, en second
+    await page.getByRole('button', { name: 'Faire la feuille 2 maintenant' }).click();
 
     // la feuille 2 vient sans le cours
     const session = new SessionPage(page);

@@ -15,6 +15,7 @@ import { ApiError } from '@/lib/api-client';
 import { MascotBehindCard } from '@/components/ui/mascot';
 
 import { useChapter, useLesson, useReportConfusion } from '../api';
+import { earlyStep } from '../types';
 
 // Relire la fiche de cours hors séance
 export function LessonPage() {
@@ -45,6 +46,7 @@ export function LessonPage() {
   }
   const c = chapter.data;
   const pdf = c.pdfs.find((p) => p.label === 'Fiche de cours');
+  const early = earlyStep(c);
 
   return (
     <>
@@ -94,6 +96,18 @@ export function LessonPage() {
               )}
               {c.ongoing ? (
                 <ButtonLink to={resume.to}>{resume.label}</ButtonLink>
+              ) : early ? (
+                <>
+                  <p className="text-muted">{early.text}</p>
+                  <Button
+                    variant="text"
+                    className="self-start"
+                    disabled={starting}
+                    onClick={() => launch({ chapter: c.code, origin: 'chosen' })}
+                  >
+                    {early.action}
+                  </Button>
+                </>
               ) : (
                 !c.mastered && (
                   <Button

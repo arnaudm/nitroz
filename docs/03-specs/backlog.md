@@ -84,21 +84,12 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 
 Ce qui ne relève d'aucune US.
 
-- **R1 · La 2e séance du jour ne change pas en cours de journée** : le chapitre de la 1re carte compte comme commencé dans le calcul de la 2e. Aujourd'hui, après M01, la 2e carte passe de M02 à F01.
-- **R2 · Deux étapes dues le même jour** : à date égale, l'ordre des matières (maths, français…), puis celui des chapitres. Aujourd'hui, l'ordre de lecture en base.
-- **R6 · « Où ça bloque »** selon l'étoile de la séance : bloque la dernière séance terminée sans étoile après 3 essais. Aujourd'hui, le dernier essai : une feuille réussie puis reprise (US-40) avec un 3e essai moins bon apparaît à tort.
 - Ajouter aux tests des règles les exemples des [règles métier](regles-metier.md) qui n'y sont pas : la semaine type, G01, la série à cheval sur deux semaines, le jour de repos travaillé, la trajectoire de Léo.
 - Après un déploiement, un onglet resté ouvert demande un fichier de `/assets/` qui n'existe plus, et Caddy répond `index.html` en 200 : un 404 pour `/assets/` absent, et un rechargement sur `vite:preloadError` côté front.
 
 ## À trancher
 
-Les décisions qui attendent l'utilisateur, avec la recommandation.
-
-- **D2 · Ce qu'est un chapitre commencé.** Le code en a trois définitions : la trajectoire compte le lancement de la première séance, même abandonnée ; le compteur de la famille, une séance terminée ; la liste des chapitres de la famille ajoute la séance en cours. Recommandation : **la première séance terminée**, partout. Un élève qui ouvre un cours et quitte n'a pas commencé le chapitre.
-- **D3 · Travailler une étape avant sa date.** « Travailler ce chapitre » lance la feuille 2 le jour même du cours, et la révision le lendemain de la feuille 2. Options : garder tel quel ; avant la date, proposer « Relire le cours » en action principale, avec « Feuille 2, dans 2 jours : elle marche mieux en attendant » et un lien « Faire la feuille 2 maintenant » ; bloquer l'étape jusqu'à sa date. Recommandation : **la deuxième**, qui garde « rien n'est verrouillé » et l'effet de la révision espacée.
-- **D4 · Un retour à J+21.** Une 4e séance par chapitre ferait 548 séances pour 137 chapitres, quand une année à 2 séances par jour de semaine en permet environ 300. Recommandation : **pas de J+21 pour l'instant** ; y revenir avec le sujet de fin de matière.
-- **D5 · Une feuille dont rien n'est noté** compte comme réussie (26/11/2026). Cela n'arrive plus que si l'IA ne répond pas sur une feuille corrigée seulement par elle. Recommandation : **garder** : l'élève a fait le travail, et le parent voit dans le détail (US-31) que ses réponses n'ont pas été corrigées.
-- **D8 · L'accord du parent avant de voir un ami** ([US-53](us/US-53.md)). L'élève révise sans attendre l'accord (US-25), mais une amitié montre son prénom à un autre élève, souvent mineur lui aussi. Options : l'amitié s'affiche tout de suite et le parent en est informé ; elle attend l'accord du parent de l'élève qui ajoute ; elle attend l'accord des deux parents. Recommandation : **l'accord des deux parents**, l'amitié restant « en attente » jusque-là sans rien à refaire. C'est ce que dit la piste team, d'abord appelée « squad » (« avec l'accord du parent ») et ce qui sera le plus simple à défendre quand les amis verront l'effort l'un de l'autre. À faire valider juridiquement avec le fonctionnement d'US-25.
+Les décisions qui attendent l'utilisateur, avec la recommandation. Aucune au 03/12/2026.
 
 ## À lire avec les US
 

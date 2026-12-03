@@ -49,6 +49,34 @@ describe('LessonPage', () => {
     );
   });
 
+  it('avant la date de l’étape, laisse la faire quand même, en second', async () => {
+    server.use(
+      http.get('/api/chapters/M01', () =>
+        HttpResponse.json({
+          ...chapter,
+          started: true,
+          stars: 1,
+          next: { kind: 'review', dueOn: '2026-12-04' },
+        }),
+      ),
+      http.get('/api/chapters/M01/lesson', () => HttpResponse.json({ html: '<h2>Cours</h2>' })),
+    );
+
+    renderLesson();
+
+    expect(
+      await screen.findByText(
+        'Prochaine étape : révision, dans 7 jours. Elle marche mieux en attendant.',
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Faire la révision maintenant' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Travailler ce chapitre' }),
+    ).not.toBeInTheDocument();
+  });
+
   it('signale une erreur serveur', async () => {
     server.use(
       http.get('/api/chapters/M01', () => HttpResponse.json(chapter)),

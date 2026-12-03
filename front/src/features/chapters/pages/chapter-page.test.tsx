@@ -42,7 +42,9 @@ describe('ChapterPage', () => {
     renderChapter(aChapter());
 
     expect(
-      await screen.findByText('Prochaine étape : feuille 2, dans 2 jours.'),
+      await screen.findByText(
+        'Prochaine étape : feuille 2, dans 2 jours. Elle marche mieux en attendant.',
+      ),
     ).toBeInTheDocument();
     expect(screen.getByText('85 %, 25 nov.')).toBeInTheDocument();
     expect(screen.getByText('prévue dans 2 jours')).toBeInTheDocument();
@@ -66,9 +68,34 @@ describe('ChapterPage', () => {
         return HttpResponse.json(aStudySession(), { status: 201 });
       }),
     );
-    renderChapter(aChapter());
+    renderChapter(aChapter({ next: { kind: 'worksheet2', dueOn: '2026-11-27' } }));
 
     await userEvent.click(await screen.findByRole('button', { name: 'Travailler ce chapitre' }));
+
+    await expect
+      .poll(() => screen.getByTestId('location').textContent)
+      .toBe('/chapitre/M01/seance/cours');
+    expect(body).toEqual({ chapter: 'M01', origin: 'chosen' });
+  });
+
+  it('avant la date de l’étape, propose de relire le cours, et la feuille quand même', async () => {
+    let body: unknown;
+    server.use(
+      http.post('/api/study-sessions', async ({ request }) => {
+        body = await request.json();
+        return HttpResponse.json(aStudySession(), { status: 201 });
+      }),
+    );
+    renderChapter(aChapter());
+
+    expect(await screen.findByRole('link', { name: 'Relire le cours' })).toHaveAttribute(
+      'href',
+      '/chapitre/M01/cours',
+    );
+    expect(
+      screen.queryByRole('button', { name: 'Travailler ce chapitre' }),
+    ).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Faire la feuille 2 maintenant' }));
 
     await expect
       .poll(() => screen.getByTestId('location').textContent)

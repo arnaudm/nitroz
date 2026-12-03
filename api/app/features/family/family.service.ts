@@ -89,13 +89,15 @@ export const overview = async (student: UserRow, access: Access, now = new Date(
   const attempts = await lastAttempts(finished);
   const last = (s: StudySessionRow) => attempts.get(s.id)?.at(-1) ?? null;
 
-  // Où ça bloque : la dernière séance du chapitre a épuisé ses essais sans réussir
+  // Où ça bloque : la dernière séance du chapitre a épuisé ses essais sans étoile
   const latest = new Map<string, StudySessionRow>();
   for (const s of finished) {
     latest.set(s.chapter, s);
   }
+  const noStar = (s: StudySessionRow) =>
+    last(s)?.passed === false && !attempts.get(s.id)?.some((a) => a.passed);
   const blocked = [...latest.values()]
-    .filter((s) => (attempts.get(s.id)?.length ?? 0) >= MAX_ATTEMPTS && last(s)?.passed === false)
+    .filter((s) => (attempts.get(s.id)?.length ?? 0) >= MAX_ATTEMPTS && noStar(s))
     .map((s) => ({
       chapter: chapterRef(track, s.chapter),
       kind: s.kind,
@@ -106,11 +108,14 @@ export const overview = async (student: UserRow, access: Access, now = new Date(
   const trackInfo = getTrack(track);
 
   const monday = mondayOf(today);
-  const ongoing = sessions.find((s) => !s.finished_at && !s.abandoned_at && s.track === track);
-  const startedCodes = new Set(progress.map((p) => p.chapter));
-  if (ongoing) {
-    startedCodes.add(ongoing.chapter);
+  // un chapitre est commencé dès qu'une séance y est lancée, même abandonnée
+  const firstStarts = new Map<string, Ymd>();
+  for (const s of sessions) {
+    if (s.track === track && !firstStarts.has(s.chapter)) {
+      firstStarts.set(s.chapter, toYmd(s.started_at));
+    }
   }
+  const startedCodes = new Set([...progress.map((p) => p.chapter), ...firstStarts.keys()]);
   const base = {
     student,
     access,
@@ -125,18 +130,11 @@ export const overview = async (student: UserRow, access: Access, now = new Date(
     track: trackInfo ? { name: trackInfo.name, exam: trackInfo.exam } : null,
     week: rules.weekProgress(today, schedule, finishedDays),
     streak: rules.streak(today, schedule, finishedDays),
-    chaptersStarted: progress.length,
+    chaptersStarted: startedCodes.size,
     stars: progress.reduce((sum, p) => sum + p.stars, 0),
   };
   if (access !== 'full') {
     return { ...base, full: null };
-  }
-  // le premier jour de chaque chapitre commencé
-  const firstStarts = new Map<string, Ymd>();
-  for (const s of sessions) {
-    if (s.track === track && !firstStarts.has(s.chapter)) {
-      firstStarts.set(s.chapter, toYmd(s.started_at));
-    }
   }
   const total = trackInfo?.subjects.reduce((sum, sub) => sum + sub.chapters.length, 0) ?? 0;
   // jusqu'à l'examen ; une classe sans examen va jusqu'à la fin de l'année
@@ -285,7 +283,7 @@ export const detailOf = async (student: UserRow) => {
       return {
         chapter: chapterRef(track, c.code),
         available: c.available,
-        started: !!p || own.length > 0,
+        started: !!p || sessions.some((s) => s.chapter === c.code),
         stars: p?.stars ?? 0,
         sessions: own.toReversed().map(sessionView),
       };

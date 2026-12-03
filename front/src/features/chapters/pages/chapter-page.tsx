@@ -16,7 +16,7 @@ import { ApiError } from '@/lib/api-client';
 import { MascotBehindCard } from '@/components/ui/mascot';
 
 import { useChapter } from '../api';
-import { shortDate, when } from '../types';
+import { earlyStep, shortDate, when } from '../types';
 import type { Chapter } from '../types';
 
 const STARS = [
@@ -43,6 +43,10 @@ const stateOf = (chapter: Chapter, session: StudySession | undefined) => {
   if (chapter.mastered) {
     return 'Chapitre terminé.';
   }
+  const early = earlyStep(chapter);
+  if (early) {
+    return early.text;
+  }
   return chapter.next
     ? `Prochaine étape : ${KINDS[chapter.next.kind].label.toLowerCase()}, ${when(chapter.today, chapter.next.dueOn)}.`
     : '';
@@ -57,6 +61,7 @@ export function ChapterPage() {
   const { data: chapter, isPending, error } = useChapter(code);
   const { launch, starting, failed, dialog } = useLaunchSession();
   const resume = useResume(!!chapter?.ongoing);
+  const early = chapter ? earlyStep(chapter) : null;
 
   if (isPending) {
     return <p className="text-muted">Chargement du chapitre…</p>;
@@ -149,6 +154,19 @@ export function ChapterPage() {
                 <ButtonLink to={resume.to} size="big">
                   {resume.label}
                 </ButtonLink>
+              ) : early ? (
+                <>
+                  <ButtonLink to={`/chapitre/${chapter.code}/cours`} size="big">
+                    Relire le cours
+                  </ButtonLink>
+                  <Button
+                    variant="text"
+                    disabled={starting}
+                    onClick={() => launch({ chapter: chapter.code, origin: 'chosen' })}
+                  >
+                    {early.action}
+                  </Button>
+                </>
               ) : (
                 !chapter.mastered && (
                   <Button
@@ -165,7 +183,9 @@ export function ChapterPage() {
                   Relire le cours
                 </ButtonLink>
               ) : (
-                <TextLink to={`/chapitre/${chapter.code}/cours`}>Relire le cours</TextLink>
+                !early && (
+                  <TextLink to={`/chapitre/${chapter.code}/cours`}>Relire le cours</TextLink>
+                )
               )}
             </div>
           </Card>

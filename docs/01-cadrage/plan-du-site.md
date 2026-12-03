@@ -108,11 +108,11 @@ Administration                réservée aux adresses de ADMIN_EMAILS ; « Page 
 | Séance, corrigé | La feuille corrigée (US-48), avec la mise en page de la saisie. Chaque question montre la réponse de l'élève, juste ou à revoir, et, à revoir ou hors note, la réponse attendue (« Réponse : 8 », la bonne option marquée « bonne réponse ») ; le corrigé de chaque exercice suit l'exercice ; « Erreurs fréquentes à surveiller » en fin de feuille. La carte « Compare avec tes réponses » mène à chaque question à revoir | Terminer la séance |
 | Séance, bilan | L'étoile qui s'allume (« Feuille réussie : 2e étoile ») ou celle qui attend (« Séance terminée »), la récompense des parents si cette séance l'atteint, la semaine, la série, la prochaine étape du chapitre | Voir ma deuxième séance, ou Retour à l'accueil |
 | Mes chapitres | Les chapitres en cours, triés par prochaine séance : code, titre, étoiles, prochaine étape (« Feuille 2, dans 2 jours »). Dessous, « Terminés (N) », replié : les chapitres à 3 étoiles, par matière (US-43). Rien sur les chapitres pas encore commencés | Ouvrir un chapitre |
-| Chapitre | Les 3 étoiles et leurs dates, les essais, les PDF à imprimer | Travailler ce chapitre |
+| Chapitre | Les 3 étoiles et leurs dates, les essais, les PDF à imprimer | Travailler ce chapitre ; avant la date de l'étape, Relire le cours |
 | Réglages | Prénom, avatar, jours de séance. La classe s'affiche sans se changer (US-42). Pas de réglage des animations : seul celui de l'appareil les coupe | Enregistrer |
 | Ma famille | Les adultes qui me suivent et leur niveau d'accès, les invitations en attente | Inviter, Changer le niveau |
 | Ma team | « Cette semaine », ma carte (« Toi ») puis celle de chaque ami par ordre alphabétique : avatar, prénom, « 6 séances cette semaine », les 7 jours (rempli si au moins une séance), « Série : 12 jours » à partir de 2. Jamais « sur 10 », ni jour manqué, ni étoile, ni note (US-54) | Inviter un ami (sans ami) |
-| Mes amis | Mon lien d'ami et son code, « Un ami t'a donné son code ? », mes amis (prénom, avatar, « En attente de l'accord d'un parent »), « Changer mon lien » (US-53) | Partager mon lien |
+| Mes amis | Mon lien d'ami et son code, « Un ami t'a donné son code ? », mes amis (prénom, avatar), « Changer mon lien » (US-53) | Partager mon lien |
 
 ### Parent
 
@@ -177,11 +177,10 @@ Aujourd'hui ── Lancer la séance          (séance du jour, autre matière o
 
 ## La trajectoire, côté parent
 
-- **Le graphe** va de l'inscription de l'élève au brevet, ou à la fin de l'année scolaire pour une classe sans examen (4ème, US-42). En abscisse, les semaines ; en ordonnée, les chapitres commencés (cours lu et feuille 1 faite).
+- **Le graphe** va de l'inscription de l'élève au brevet, ou à la fin de l'année scolaire pour une classe sans examen (4ème, US-42). En abscisse, les semaines ; en ordonnée, les chapitres commencés : une séance lancée, même abandonnée (décision du 03/12/2026).
 - **La cible** répartit les chapitres du parcours en ligne droite sur le calendrier, de l'inscription au brevet.
 - **Le réel** est le nombre de chapitres commencés à chaque date. **La projection** prolonge le rythme des quatre dernières semaines jusqu'au brevet.
 - Le graphe dit les choses sans juger : « En avance de 3 chapitres », « 5 chapitres de retard sur la cible ».
-- Le code compte un chapitre commencé au lancement de sa première séance : à trancher, voir la décision D2 du [backlog](../03-specs/backlog.md#à-trancher).
 
 ## La mascotte
 
@@ -205,7 +204,7 @@ C'est un renard violet en sweat gris marqué d'un éclair, la queue en flamme, v
 - **Le parent donné à l'inscription** est le seul à donner l'accord légal. Il est toujours en suivi complet, et l'élève ne peut ni le retirer ni changer son niveau.
 - **Qui invite** : l'élève, ou un adulte en suivi complet. Les mêmes peuvent changer un niveau.
 - Un même adulte peut suivre plusieurs élèves, avec un niveau différent pour chacun.
-- **Les amis** (03/12/2026, US-53) : un élève ajoute un autre élève par son lien d'ami ou son code, qu'il envoie lui-même ; Nitroz ne garde l'adresse d'aucun ami. Un ami voit le prénom, l'avatar et, dans « Ma team » (US-54), ce que l'élève a fait de sa semaine et sa série ; seulement quand les parents des deux ont donné leur accord. Le parent en suivi complet voit la liste. 30 amis au plus.
+- **Les amis** (03/12/2026, US-53) : un élève ajoute un autre élève par son lien d'ami ou son code, qu'il envoie lui-même ; Nitroz ne garde l'adresse d'aucun ami. Un ami voit le prénom, l'avatar et, dans « Ma team » (US-54), ce que l'élève a fait de sa semaine et sa série, sans attendre l'accord d'un parent (décision du 03/12/2026). Le parent en suivi complet voit la liste. 30 amis au plus.
 
 ## Correspondance avec le code
 
@@ -228,7 +227,7 @@ Les fiches restent écrites en Markdown dans `chapitres/<parcours>/`. Il n'y a p
 
 ## À trancher avant de valider la maquette
 
-- **Règle des 3 étoiles** : la maquette reprend feuille 1 juste après le cours, feuille 2 à J+2, révision à J+7. Faut-il un retour à J+21 ? Voir la décision D4 du [backlog](../03-specs/backlog.md#à-trancher).
+- **Règle des 3 étoiles** : la maquette reprend feuille 1 juste après le cours, feuille 2 à J+2, révision à J+7. Pas de retour à J+21 pour l'instant (décision du 03/12/2026) : y revenir avec le sujet de fin de matière.
 - **Nombre d'exercices par feuille** : il varie aujourd'hui (feuille 1 : 3 ou 4, feuille 2 : 2 à 5). Faut-il le fixer ?
 
 ## Plus tard

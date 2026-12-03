@@ -1,3 +1,4 @@
+import { KINDS } from '@/features/today/types';
 import type { Kind } from '@/features/today/types';
 
 // Reflète api/app/features/chapters/chapters.dto.ts
@@ -41,6 +42,24 @@ const daysBetween = (from: string, to: string) =>
 export const when = (today: string, day: string | null) => {
   const n = day ? daysBetween(today, day) : 0;
   return n <= 0 ? 'aujourd’hui' : n === 1 ? 'demain' : `dans ${n} jours`;
+};
+
+const EARLY_ACTIONS: Record<Exclude<Kind, 'new'>, string> = {
+  retry: 'Refaire la feuille 1 maintenant',
+  worksheet2: 'Faire la feuille 2 maintenant',
+  review: 'Faire la révision maintenant',
+};
+
+// L'étape d'un chapitre commencé, pas encore due : elle se fait quand même, mais en second (D3)
+export const earlyStep = (c: Pick<Chapter, 'today' | 'next' | 'ongoing' | 'mastered'>) => {
+  const next = c.next;
+  if (c.ongoing || c.mastered || !next?.dueOn || next.kind === 'new' || next.dueOn <= c.today) {
+    return null;
+  }
+  return {
+    text: `Prochaine étape : ${KINDS[next.kind].label.toLowerCase()}, ${when(c.today, next.dueOn)}. Elle marche mieux en attendant.`,
+    action: EARLY_ACTIONS[next.kind],
+  };
 };
 
 // « 24 nov. »

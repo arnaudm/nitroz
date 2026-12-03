@@ -145,6 +145,59 @@ describe('api/family', function () {
       );
     });
 
+    it('ne compte pas comme blocage une feuille réussie puis reprise moins bien', async () => {
+      const student = await createStudent();
+      const parent = await follow(student.id);
+      await finishSession(student.id, 'M01', [90, 50, 60]);
+
+      const res = await getFamily(parent.id);
+
+      assert.deepStrictEqual(res.data.students[0].full.blocked, []);
+    });
+
+    it('compte un chapitre commencé dès qu’une séance y est lancée, même abandonnée', async () => {
+      const student = await createStudent();
+      const parent = await follow(student.id);
+      await finishSession(student.id, 'M01', [100]);
+      await ChapterProgress.create({
+        student_id: student.id,
+        track: '3eme-2026-2027',
+        chapter: 'M01',
+        stars: 1,
+      });
+      const launch = (chapter: string, abandoned_at: Date | null) =>
+        StudySession.create({
+          student_id: student.id,
+          track: '3eme-2026-2027',
+          chapter,
+          worksheet: 1,
+          kind: 'new',
+          origin: 'suggested',
+          step: 'lesson',
+          abandoned_at,
+        });
+      await launch('F01', new Date());
+      await launch('H01', null);
+
+      const res = await getFamily(parent.id);
+      const detail = await agent.get(`/api/family/students/${student.id}`, {
+        session: { userId: parent.id },
+      });
+
+      const [leo] = res.data.students;
+      assert.strictEqual(leo.chaptersStarted, 3);
+      assert.deepStrictEqual(
+        leo.chapters.map((c: { chapter: { code: string } }) => c.chapter.code),
+        ['F01', 'H01', 'M01'],
+      );
+      assert.strictEqual(leo.full.trajectory.started, 3);
+      const started = detail.data.subjects
+        .flatMap((s: { chapters: { chapter: { code: string }; started: boolean }[] }) => s.chapters)
+        .filter((c: { started: boolean }) => c.started)
+        .map((c: { chapter: { code: string } }) => c.chapter.code);
+      assert.deepStrictEqual(started, ['M01', 'F01', 'H01']);
+    });
+
     it('ne donne à l’encouragement que la semaine, la série et les étoiles', async () => {
       const student = await createStudent();
       const mamie = await follow(student.id, 'encouragement');

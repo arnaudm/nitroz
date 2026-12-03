@@ -2,7 +2,7 @@
 
 Les règles des étoiles, des essais, des séances du jour, de la semaine, de la série, des récompenses et de la trajectoire, **telles que le code les applique**, avec des exemples chiffrés. Les critères de US-13 et US-15 (« les exemples chiffrés de la spec des règles métier passent tous ») renvoient ici.
 
-Chaque section dit la règle, puis un exemple. Les écarts encore à corriger (R1, R2, R6) et les décisions ouvertes (D2 à D5) sont dans le [backlog](backlog.md#tâches-techniques).
+Chaque section dit la règle, puis un exemple. Les écarts encore à corriger et les décisions ouvertes sont dans le [backlog](backlog.md#tâches-techniques).
 
 Le code de référence :
 
@@ -43,8 +43,8 @@ Un chapitre a trois étoiles, une par étape. L'étape d'une séance vient de la
 
 - Les jours se comptent **à partir du jour où la séance se termine** (le bilan), pas du jour où l'étape était due.
 - **L'étoile est gagnée au premier essai réussi** de la séance. Un essai suivant moins bon ne la retire pas (US-40). Une étoile gagnée reste gagnée : le chapitre garde le plus grand nombre d'étoiles atteint, même quand une révision n'est pas réussie.
-- **Une feuille dont rien n'est noté** (toutes ses questions hors note) compte comme réussie (décision du 26/11/2026). Depuis que toutes les feuilles portent leurs réponses attendues, cela n'arrive plus que lorsque l'IA ne répond pas sur une feuille corrigée seulement par l'IA : 7 feuilles sur 132 sont dans ce cas (F16, H01, H02, H03, G01, G03 et S02, feuille 2). Voir la décision D5 ([backlog](backlog.md#à-trancher)).
-- **Un chapitre maîtrisé** ne propose plus de séance : sa page offre « Relire le cours ». Il n'y a pas de retour à J+21 (décision D4, [backlog](backlog.md#à-trancher)).
+- **Une feuille dont rien n'est noté** (toutes ses questions hors note) compte comme réussie (décision du 26/11/2026). Depuis que toutes les feuilles portent leurs réponses attendues, cela n'arrive plus que lorsque l'IA ne répond pas sur une feuille corrigée seulement par l'IA : 7 feuilles sur 132 sont dans ce cas (F16, H01, H02, H03, G01, G03 et S02, feuille 2). Décision confirmée le 03/12/2026.
+- **Un chapitre maîtrisé** ne propose plus de séance : sa page offre « Relire le cours ». Il n'y a pas de retour à J+21 (décision du 03/12/2026 ; y revenir avec le sujet de fin de matière).
 - Une séance abandonnée (US-12) ne change rien au chapitre.
 
 **Exemple : F01, trois étoiles en trois séances.** Léo révise du lundi au vendredi.
@@ -86,23 +86,23 @@ Chaque jour, « Aujourd'hui » montre deux séances, sur deux chapitres différe
 
 1. les séances **terminées aujourd'hui**, dans l'ordre où elles ont été faites ;
 2. la séance **en cours**, s'il y en a une ;
-3. puis, jusqu'à en avoir deux, la **prochaine séance proposée** : la plus ancienne étape due (`due_on` passé ou aujourd'hui) parmi les chapitres pas encore pris ce jour-là ; s'il n'y en a pas, un **nouveau chapitre**.
+3. puis, jusqu'à en avoir deux, la **prochaine séance proposée** : la plus ancienne étape due (`due_on` passé ou aujourd'hui) parmi les chapitres pas encore pris ce jour-là, et à date égale dans l'ordre des matières puis des chapitres ; s'il n'y en a pas, un **nouveau chapitre**.
 
 **Le nouveau chapitre** vient de la matière la plus en retard sur sa part. Chaque matière qui a encore un chapitre écrit et pas commencé a un poids (maths 4, français 4, les autres 1) ; sa part est son poids sur la somme des poids. Son retard vaut `part × (chapitres commencés + 1) − chapitres commencés dans la matière`. À égalité, la première dans l'ordre des matières (maths, français, histoire, géographie, EMC, physique-chimie, SVT, technologie). Dans la matière, le premier chapitre écrit et pas commencé, dans l'ordre de la liste (`maths.md`…).
 
 Avec les 8 matières ouvertes, la somme des poids est 14 : les maths et le français visent chacun 4/14 (29 %) des chapitres commencés, chaque autre matière 1/14 (7 %). Sur les 14 premiers chapitres : 4 de maths, 4 de français, 1 de chaque autre matière. Une matière dont tous les chapitres écrits sont commencés sort du calcul, et les autres se partagent sa part.
 
-Un chapitre compte ici comme commencé dès qu'il a une progression, c'est-à-dire **une séance terminée**.
+Un chapitre compte ici comme commencé dès qu'il a une progression, c'est-à-dire **une séance terminée**, ou qu'il est déjà pris ce jour-là (séance faite ou en cours, ou 1re carte) : la 2e carte ne change pas quand la 1re est faite.
 
 **Exemple : la première semaine de Léo.** Inscrit le lundi 30/11/2026, jours de révision du lundi au vendredi. Résultats de la simulation des fonctions du code, avec les 66 chapitres écrits.
 
 | Jour | Proposées au matin | Ce que Léo fait | Semaine le soir | Série le soir |
 |---|---|---|---|---|
-| lun. 30/11 | M01 nouveau, M02 nouveau | M01 réussi ; la 2e carte devient alors F01 (écart R1) ; F01 réussi | 2 sur 10 | 1 |
-| mar. 01/12 | H01 nouveau, H02 nouveau | H01 réussi ; la 2e carte devient G01 ; G01 pas réussi après 3 essais | 4 sur 10 | 2 |
-| mer. 02/12 | F01 feuille 2, G01 refaire | les deux réussies. M01 feuille 2 était due aussi : elle attend (écart R2) | 6 sur 10 | 3 |
-| jeu. 03/12 | M01 feuille 2, H01 feuille 2 | une seule séance : M01 feuille 2 réussie | 7 sur 10 | 4 |
-| ven. 04/12 | H01 feuille 2, G01 feuille 2 | rien : 1er jour manqué de la semaine | 7 sur 10 | 4 |
+| lun. 30/11 | M01 nouveau, F01 nouveau | les deux réussis | 2 sur 10 | 1 |
+| mar. 01/12 | H01 nouveau, G01 nouveau | H01 réussi ; G01 pas réussi après 3 essais | 4 sur 10 | 2 |
+| mer. 02/12 | M01 feuille 2, F01 feuille 2 | les deux réussies. G01 refaire, due aussi, vient après les maths et le français | 6 sur 10 | 3 |
+| jeu. 03/12 | G01 refaire, H01 feuille 2 | une seule séance : G01 refaire réussie | 7 sur 10 | 4 |
+| ven. 04/12 | H01 feuille 2, M02 nouveau | rien : 1er jour manqué de la semaine | 7 sur 10 | 4 |
 | sam. 05/12 | H01 feuille 2, G01 feuille 2 | jour de repos, il fait quand même H01 feuille 2 | 8 sur 10 | 5 |
 | dim. 06/12 | | repos | 8 sur 10 | 5 |
 | lun. 07/12 | G01 feuille 2, M02 nouveau | les deux réussies | 2 sur 10 | 6 |
@@ -112,7 +112,7 @@ Le samedi matin, « Aujourd'hui » dit : « Pas de séance hier : ta série cont
 ## 4. Choisir une autre matière, ou un chapitre
 
 - **« Plutôt une autre matière ? »** (US-19) : pour chaque matière qui a un chapitre écrit, le chapitre proposé est celui dont l'étape vient le plus tôt, **qu'elle soit due ou non** ; sinon le premier chapitre pas commencé. Les autres chapitres de la matière sont repliés.
-- **« Travailler ce chapitre »** (US-17) lance l'étape du chapitre, **même avant sa date** : la feuille 2 peut se faire le jour même du cours, et la révision le lendemain de la feuille 2 (décision D3). Un chapitre maîtrisé ne se relance pas.
+- **« Travailler ce chapitre »** (US-17) lance l'étape du chapitre quand elle est due. **Avant sa date**, l'action principale devient « Relire le cours », avec « Prochaine étape : feuille 2, dans 2 jours. Elle marche mieux en attendant. » et un lien « Faire la feuille 2 maintenant » (ou « Refaire la feuille 1 », « Faire la révision ») qui la lance quand même ; la page du cours n'a que ce lien (décision du 03/12/2026). Un chapitre maîtrisé ne se relance pas.
 - Une seule séance en cours ; en lancer une autre arrête la première (US-12).
 
 ## 5. La semaine
@@ -162,14 +162,14 @@ Deux conséquences de la règle, gardées telles quelles :
 
 ## 8. « Où ça bloque », côté parent
 
-- Un chapitre bloque quand **sa dernière séance terminée** a eu 3 essais et que le dernier n'est pas réussi.
-- Le code teste la réussite du **dernier essai**, pas l'étoile de la séance : une feuille réussie à l'essai 1, puis reprise deux fois (US-40) avec un essai 3 moins bon, apparaîtrait à tort (écart R6).
+- Un chapitre bloque quand **sa dernière séance terminée** a eu 3 essais **sans étoile** : aucun essai réussi.
+- Une feuille réussie à l'essai 1, puis reprise deux fois (US-40) avec un essai 3 moins bon, ne bloque pas : l'étoile est gagnée.
 
 ## 9. La trajectoire, côté parent
 
 - **L'axe** : de l'inscription de l'élève (`users.created_at`) à la première épreuve (`date-examen` de `parcours.md`, 24/06/2027), en jours du calendrier.
 - **Le total** : tous les chapitres listés dans le parcours, écrits ou non. **137** au 30/11/2026 (maths 23, français 25, histoire 14, géographie 10, EMC 8, physique-chimie 19, SVT 20, technologie 18) ; le plan du site disait 136 avant l'ajout d'un chapitre de maths.
-- **Le réel** : le nombre de chapitres dont la première séance a été **lancée** à cette date, même abandonnée (décision D2).
+- **Le réel** : le nombre de chapitres dont la première séance a été **lancée** à cette date, même abandonnée. C'est la définition d'un chapitre commencé côté parent (décision du 03/12/2026), comme pour le compteur et la liste des chapitres de l'espace famille.
 - **La cible** : `total × jours écoulés ÷ jours de l'inscription à l'examen`, en ligne droite, **en jours du calendrier** : elle ne dépend pas des jours de révision choisis.
 - **La projection** : le réel, plus le rythme des 28 derniers jours (chapitres commencés ÷ 28) prolongé jusqu'à l'examen, plafonné au total.
 - **Le titre** : l'écart arrondi entre le réel et la cible, « En avance de 3 chapitres sur la cible » ou « 6 chapitres de retard sur la cible ».
