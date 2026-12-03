@@ -77,6 +77,20 @@ describe('TodayPage', () => {
     expect(screen.getByText('1 séance sur 10')).toBeInTheDocument();
   });
 
+  it('compte les séances quand l’élève en fait plus que deux', async () => {
+    const base = aToday();
+    const done = { ...base.sessions[0], status: 'done' as const };
+    server.use(
+      http.get('/api/today', () => HttpResponse.json(aToday({ sessions: [done, done, done] }))),
+    );
+
+    renderWithProviders(<TodayPage />);
+
+    expect(
+      await screen.findByText('Bravo, Léo : 3 séances aujourd’hui, plus que prévu'),
+    ).toBeInTheDocument();
+  });
+
   it('propose de reprendre une séance en cours, là où elle en était', async () => {
     const base = aToday();
     server.use(

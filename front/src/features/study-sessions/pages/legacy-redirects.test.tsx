@@ -20,7 +20,7 @@ describe('anciennes adresses de séance', () => {
 
     renderWithProviders(<CurrentSessionRedirect />, { path: '/seance', route: '/seance' });
 
-    await expect.poll(location).toBe('/chapitre/M01/seance/corrige');
+    await expect.poll(location).toBe('/chapitre/M01/seance/corrige-1');
   });
 
   it('/seance sans séance en cours mène aux séances du jour', async () => {

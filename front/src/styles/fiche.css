@@ -6,7 +6,7 @@
   background: var(--paper);
   color: var(--ink);
   border-radius: var(--r-l);
-  overflow: hidden;
+  /* pas d'overflow: hidden, il couperait les infobulles des questions */
   padding-bottom: 30px;
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
 }
@@ -16,6 +16,7 @@
 .shead {
   background: var(--m-soft);
   border-left: 7px solid var(--m);
+  border-radius: var(--r-l) var(--r-l) 0 0;
   padding: 22px 30px;
 }
 .shead .tag {
@@ -490,11 +491,12 @@
 }
 
 /* Après correction : juste ou à revoir, sans jamais montrer la bonne réponse */
-.fiche [data-etat='ok'] {
+/* une case non cochée reste blanche : seule l'option choisie prend la couleur */
+.fiche [data-etat='ok']:not(.coche) {
   border-color: var(--paper-ok) !important;
   background-color: var(--paper-ok-soft) !important;
 }
-.fiche [data-etat='redo'] {
+.fiche [data-etat='redo']:not(.coche) {
   border-color: var(--paper-redo) !important;
   background-color: var(--paper-redo-soft) !important;
 }
@@ -526,6 +528,10 @@
 }
 .fiche .coche[data-etat='redo']:checked {
   background-color: var(--paper-redo) !important;
+}
+/* au corrigé, la bonne option que l'élève n'a pas cochée */
+.fiche .coche:not(:checked):has(+ .bonne) {
+  box-shadow: inset 0 0 0 3px var(--paper-ok);
 }
 .fiche .coche:disabled,
 .fiche .rep:read-only,
@@ -575,6 +581,11 @@
 }
 
 /* La feuille corrigée (US-48) : la réponse attendue, la bonne option, le corrigé d'un exercice */
+/* plus d'essai : ce qui n'est pas juste passe de l'orange « à revoir » au rouge */
+.corrige-final {
+  --paper-redo: var(--paper-wrong);
+  --paper-redo-soft: var(--paper-wrong-soft);
+}
 .fiche .attendu {
   display: inline-block;
   margin-left: 6px;
@@ -613,6 +624,16 @@
 }
 .fiche .redac.vide {
   display: block;
+}
+/* une zone de la feuille corrigée de l'adulte : son « Attendu », sur les lignes */
+.fiche .redac.attendue {
+  display: block;
+  /* les lignes suivent le texte, qui commence après la marge intérieure */
+  background-position: 0 8px;
+}
+.fiche .redac.attendue .attendu-label {
+  color: var(--paper-muted);
+  font-weight: 700;
 }
 .fiche .corrige-exercice > .box-title {
   margin: 0 0 4px;
@@ -705,4 +726,37 @@
   margin: 10px 0 0;
   font-size: var(--t-xs);
   color: var(--muted);
+}
+
+/* « Télécharger en PDF » d'une feuille relue : seule la feuille s'imprime, en couleurs */
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm 12mm;
+  }
+  html:has([data-imprimable]),
+  body:has([data-imprimable]) {
+    background: var(--paper);
+  }
+  body:has([data-imprimable]) * {
+    visibility: hidden;
+  }
+  [data-imprimable],
+  [data-imprimable] * {
+    visibility: visible;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  [data-imprimable] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+  [data-imprimable] .paper {
+    border-radius: 0;
+  }
+  [data-imprimable] button {
+    display: none;
+  }
 }

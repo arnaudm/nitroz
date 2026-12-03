@@ -263,12 +263,12 @@ ex3-d
   À revoir : un élément qui n'est pas sur la photo ; une définition de la guerre totale.
 ```
 
-- **« Attendu : »** : ce sans quoi la réponse est à revoir, que l'on peut vérifier dans la réponse (une idée, un mot du cours, un élément du document, une étape de méthode). **Une rédaction est juste si elle contient tous les éléments « Attendu »**, avec ses mots, même plus courte, avec d'autres mots, des fautes d'orthographe ou une autre présentation (décision D6 du 01/12/2026). Pour une zone de calcul : ce qui rend les étapes justes ; le résultat final n'y est jamais exigé.
+- **« Attendu : »** : ce sans quoi la réponse est à revoir, que l'on peut vérifier dans la réponse (une idée, un mot du cours, un élément du document, une étape de méthode). **Une rédaction est juste si elle contient tous les éléments « Attendu »**, avec ses mots, même plus courte, avec d'autres mots, des fautes d'orthographe ou une autre présentation (décision D6 du 01/12/2026). Pour une zone de calcul : ce qui rend les étapes justes ; le résultat final n'y est jamais exigé. L'adulte le lit dans la zone de sa feuille corrigée : il s'écrit pour être compris d'un parent, sans abréviation ni identifiant.
 - **« Accepté : »** : ce qui est juste sans être dans la réponse modèle (une autre formulation, une date moins précise, une autre méthode).
 - **« À revoir : »** : les erreurs qui rendent la réponse à revoir (la notion voisine confondue, l'élément absent du document, la priorité, le signe, la formule inversée). Une erreur que l'IA doit reconnaître s'écrit ici, pas seulement dans « Erreurs fréquentes ».
 - **Les termes en gras** de « Attendu » (`**tranchée**`) sont les éléments que le retour de l'IA ne doit jamais citer à l'élève qui ne les a pas écrits (« Ce que l'IA doit taire »). On met en gras les réponses, pas les mots de liaison.
 - Chaque critère tient sur une ligne, et chacun figure une fois au plus par entrée.
-- L'orthographe et la longueur d'une rédaction ne comptent que si « Attendu » les cite (« au moins 4 lignes », « sans faute d'accord ») : décision D7, recommandée et pas encore tranchée ([backlog](backlog.md#à-trancher)). Compter l'orthographe dans chaque rédaction ferait échouer l'élève sur ce qu'on ne lui demande pas ; elle se travaille par règle dans les champs courts (F08, F09, F22, F23).
+- L'orthographe et la longueur d'une rédaction ne comptent que si « Attendu » les cite (« au moins 4 lignes », « sans faute d'orthographe ») : décision D7 du 03/12/2026. Quand l'orthographe est l'objet de la question (un mot à écrire ou à accorder en français), « Attendu » le dit : sans cela, l'IA accepte « suprenante » pour *surprenante* (F01, feuille 2). Compter l'orthographe dans chaque rédaction ferait échouer l'élève sur ce qu'on ne lui demande pas ; elle se travaille par règle dans les champs courts (F08, F09, F22, F23).
 
 **La réponse modèle** n'est pas un critère : elle s'écrit dans l'explication de l'exercice, sous le numéro imprimé de la question (« 3. Réponse modèle : … »), où l'élève la lit, et l'IA la reçoit avec l'explication.
 
@@ -305,6 +305,8 @@ Le retour reste enregistré tel quel : le parent le lit sans ce filtre dans le d
 
 L'explication d'un exercice s'adresse à l'élève : on le tutoie, on explique. Elle reprend chaque question sous sa lettre ou son numéro imprimés (`a)`, `2.`) : la réponse, puis la raison qui y mène, en une ligne. Pour une zone, la réponse modèle (une solution modèle pour un calcul). Plusieurs réponses courtes peuvent partager une ligne (« 1. poilus · 2. tranchée · 3. armistice »).
 
+Une explication qui ne ferait que redire les réponses ne s'écrit pas : sur la feuille corrigée, chaque champ porte déjà sa réponse attendue et chaque choix sa bonne option. Un exercice sans explication n'a pas d'encadré « Corrigé de l'exercice N ».
+
 - Elle est écrite en Markdown, avec les blocs de mise en page des fiches (formules, encadrés, tableaux, figures).
 - **Un modèle de rédaction en plusieurs paragraphes** (développement construit, rédaction de français, réponse argumentée en EMC) sépare ses paragraphes par une ligne vide (vérification 6) : sans elle, le Markdown les fusionne en un seul bloc, et l'élève ne voit plus le plan qu'on lui demande.
 - Elle ne dit rien que l'élève ne doive pas lire : ce qui s'adresse au parent va dans `::: pour-le-parent`.
@@ -317,12 +319,13 @@ L'explication d'un exercice s'adresse à l'élève : on le tutoie, on explique. 
 | texte avant le 1er exercice | en tête de la feuille | en tête | oui | non |
 | première forme, bonne option | sous la question à revoir ou hors note ([US-48](us/US-48.md)) | dans le champ (US-48) | dans le champ ([US-49](us/US-49.md)) | non |
 | autres formes, options, cible | jamais | jamais | jamais | la cible de sa zone |
-| critères « Attendu », « Accepté », « À revoir » | jamais (décidé par l'utilisateur le 02/12/2026) | jamais | non | ceux de sa zone |
+| « Attendu » d'une zone | jamais (décidé par l'utilisateur le 02/12/2026) | dans la zone (décidé par l'utilisateur le 03/12/2026) | dans la zone | ceux de sa zone |
+| « Accepté », « À revoir » | jamais | jamais | non | ceux de sa zone |
 | explication de l'exercice | sous l'exercice | sous l'exercice | oui | celle de son exercice |
 | `::: erreurs-frequentes` | en fin de feuille | en fin de feuille | oui | oui |
 | `::: pour-le-parent` | jamais : il n'est pas envoyé au navigateur de l'élève | en fin de feuille | oui | jamais |
 
-Depuis [US-48](us/US-48.md), le corrigé est la feuille elle-même : l'élève y lit sa réponse à côté de la réponse attendue, l'adulte la réponse attendue dans chaque champ ; l'explication de chaque exercice suit l'exercice, dans un encadré « Corrigé de l'exercice N ». Depuis [US-49](us/US-49.md), le PDF du corrigé (`8-corrige-1.pdf`, `9-corrige-2.pdf`) imprime la feuille corrigée de l'adulte. Aucun n'affiche les blocs de correction.
+Depuis [US-48](us/US-48.md), le corrigé est la feuille elle-même : l'élève y lit sa réponse à côté de la réponse attendue, l'adulte la réponse attendue dans chaque champ et l'« Attendu » dans chaque zone ; l'explication de chaque exercice suit l'exercice, dans un encadré « Corrigé de l'exercice N ». Depuis [US-49](us/US-49.md), le PDF du corrigé (`3-corrige-1.pdf`, `5-corrige-2.pdf`) imprime la feuille corrigée de l'adulte. Aucun n'affiche les blocs de correction.
 
 ## Le test des fiches
 

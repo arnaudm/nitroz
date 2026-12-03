@@ -119,8 +119,12 @@ export function WorksheetSection({
               La feuille n’a pas pu être validée. Réessaie dans un instant.
             </p>
           )}
-          <Button disabled={!complete || submit.isPending} onClick={() => void flushAndSubmit()}>
-            Valider ma feuille
+          <Button
+            disabled={!complete}
+            busy={submit.isPending}
+            onClick={() => void flushAndSubmit()}
+          >
+            {submit.isPending ? 'Correction en cours…' : 'Valider ma feuille'}
           </Button>
           <p className="text-muted">Tu peux changer tes réponses tant que tu n’as pas validé.</p>
           <div className="flex items-center gap-3.5 rounded-m bg-fill-1 px-4.5 py-3.5">

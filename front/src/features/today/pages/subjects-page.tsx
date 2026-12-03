@@ -78,8 +78,8 @@ export function SubjectsPage() {
                 <Card className="flex flex-col gap-2 sm:px-5.5 sm:py-5">
                   <h2 className="font-head text-(length:--t-m) font-bold">Choisis une matière</h2>
                   <p className="text-muted">
-                    On te propose le prochain chapitre de cette matière : celui qui revient en
-                    premier s’il y en a un, sinon un nouveau.
+                    On te propose le prochain chapitre de cette matière : celui à reprendre
+                    aujourd’hui s’il y en a un, sinon un nouveau.
                   </p>
                 </Card>
               )}

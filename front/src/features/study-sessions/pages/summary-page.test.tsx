@@ -115,6 +115,14 @@ describe('SummaryPage', () => {
     expect(screen.getByText(/tu peux t’arrêter là/)).toBeInTheDocument();
   });
 
+  it('après une 3e séance, dit le nombre plutôt que « deux »', async () => {
+    renderSummary(finished(aSummary({ sessionsToday: 3 })));
+
+    expect(
+      await screen.findByText('3 séances aujourd’hui, plus que prévu : tu peux t’arrêter là.'),
+    ).toBeInTheDocument();
+  });
+
   it('salue un chapitre maîtrisé', async () => {
     renderSummary(finished(aSummary({ star: 3, next: null }), 3));
 

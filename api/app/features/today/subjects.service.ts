@@ -3,6 +3,7 @@ import type { Instance } from '@igojs/db';
 import ChapterProgress from '../../models/ChapterProgress';
 import type { StudySessionKind } from '../../models/StudySession';
 import type { UserRow } from '../../models/User';
+import { toYmd } from '../../shared/dates';
 import { getChapterContent } from '../tracks/chapters.service';
 import { getTrack } from '../tracks/tracks.service';
 import * as rules from './today.rules';
@@ -10,8 +11,8 @@ import { getToday } from './today.service';
 import type { TodaySession } from './today.service';
 
 // « Plutôt une autre matière ? » : pour chaque matière, le prochain chapitre à
-// travailler (règle de la maquette, proposition()) : celui dont l'étape vient le
-// plus tôt, sinon le premier pas encore commencé, dans l'ordre de la matière.
+// travailler, comme « Aujourd'hui » : l'étape due la plus ancienne, sinon le premier
+// chapitre pas encore commencé, sinon l'étape qui revient en premier.
 
 export const subjectsFor = async (student: Instance<UserRow>) => {
   const track = student.track ?? '';
@@ -47,16 +48,20 @@ export const subjectsFor = async (student: Instance<UserRow>) => {
       if (available.length === 0) {
         return null;
       }
-      const due = available
+      const steps = available
         .map((c) => byChapter.get(c.code))
         .filter((p) => p && p.next_kind)
-        .toSorted((a, b) => (a!.due_on?.getTime() ?? 0) - (b!.due_on?.getTime() ?? 0))[0];
+        .toSorted((a, b) => (a!.due_on?.getTime() ?? 0) - (b!.due_on?.getTime() ?? 0));
+      const due = steps.find((p) => !p!.due_on || toYmd(p!.due_on) <= today.today);
       const fresh = available.find((c) => !byChapter.has(c.code));
+      // plus de chapitre neuf : l'étape qui revient en premier, même à venir
       const proposal = due
         ? card(due.chapter, due.next_kind!)
         : fresh
           ? card(fresh.code, 'new')
-          : null;
+          : steps[0]
+            ? card(steps[0].chapter, steps[0].next_kind!)
+            : null;
       return {
         code: subject.code,
         name: subject.name,

@@ -12,36 +12,13 @@ import { ApiError } from '@/lib/api-client';
 
 import { useOpenAnswerKey, useSubmitWorksheet } from '../api';
 import { CorrectedSheet } from '../components/corrected-sheet';
+import { ScoreGauge } from '../components/score-gauge';
 import { canView, sessionPath } from '../paths';
 import { MAX_ATTEMPTS, PASS_SCORE } from '../types';
 import type { Result, StudySession, Worksheet } from '../types';
 import { useAnswerDraft } from '../use-answer-draft';
 
 const ORDINALS = ['', '1re', '2e', '3e'];
-
-// La note sur une jauge, avec le seuil qui allume l'étoile
-function Gauge({ score }: { score: number }) {
-  return (
-    <div className="flex flex-col gap-1.5">
-      <div className="relative h-3 rounded-pill bg-fill-2" aria-hidden="true">
-        <i
-          className={`block h-full rounded-pill ${score >= PASS_SCORE ? 'bg-ok' : 'bg-redo'}`}
-          style={{ width: `${score}%` }}
-        />
-        <span
-          className="absolute -top-1 h-5 w-0.5 rounded-pill bg-ink"
-          style={{ left: `${PASS_SCORE}%` }}
-        />
-      </div>
-      <span
-        className="self-end text-xs text-muted"
-        style={{ marginRight: `${100 - PASS_SCORE - 6}%` }}
-      >
-        {PASS_SCORE} %
-      </span>
-    </div>
-  );
-}
 
 // Ce qui a changé depuis l'essai d'avant
 function Changed({ improved }: { improved: number | null }) {
@@ -68,6 +45,7 @@ function Verdict({
   onValidate,
   onAnswerKey,
   pending,
+  validating,
 }: {
   session: StudySession;
   result: Result;
@@ -75,6 +53,7 @@ function Verdict({
   onValidate: () => void;
   onAnswerKey: () => void;
   pending: boolean;
+  validating: boolean;
 }) {
   const star = KINDS[session.kind].star;
   if (result.score === null) {
@@ -100,15 +79,15 @@ function Verdict({
   // sur téléphone, la validation reste à portée en bas de l'écran pendant qu'on corrige
   const validate = correcting && (
     <div className="max-[860px]:fixed max-[860px]:inset-x-0 max-[860px]:bottom-0 max-[860px]:z-20 max-[860px]:border-t max-[860px]:border-line max-[860px]:bg-night max-[860px]:px-4 max-[860px]:py-3 flex flex-col">
-      <Button disabled={pending} onClick={onValidate}>
-        Valider mes corrections
+      <Button disabled={pending} busy={validating} onClick={onValidate}>
+        {validating ? 'Correction en cours…' : 'Valider mes corrections'}
       </Button>
     </div>
   );
   const score = (
     <>
       <p className="font-head text-xxl leading-none font-extrabold">{result.score} %</p>
-      <Gauge score={result.score} />
+      <ScoreGauge score={result.score} />
     </>
   );
   if (result.passed) {
@@ -207,19 +186,22 @@ export function ResultSection({
       }`}
     >
       <div className="flex min-w-0 flex-col gap-5">
-        <CorrectedSheet
-          session={session}
-          worksheet={worksheet}
-          result={result}
-          onShowLesson={lesson ? () => navigate(lesson) : undefined}
-          questionAction={reportQuestion(session.chapter.code, sheet)}
-          editable={editable}
-          answers={back ? worksheet.answers : answers}
-          onChange={(ref, value) => {
-            setTouched(true);
-            change(ref, value);
-          }}
-        />
+        {/* relue depuis le corrigé, la feuille s'imprime seule : « Télécharger en PDF » */}
+        <div data-imprimable={back ? '' : undefined}>
+          <CorrectedSheet
+            session={session}
+            worksheet={worksheet}
+            result={result}
+            onShowLesson={lesson ? () => navigate(lesson) : undefined}
+            questionAction={reportQuestion(session.chapter.code, sheet)}
+            editable={editable}
+            answers={back ? worksheet.answers : answers}
+            onChange={(ref, value) => {
+              setTouched(true);
+              change(ref, value);
+            }}
+          />
+        </div>
         <ReportError chapter={session.chapter.code} sheet={sheet} />
       </div>
 
@@ -232,6 +214,9 @@ export function ResultSection({
                 <p className="font-head text-xxl leading-none font-extrabold">{result.score} %</p>
               )}
               <ButtonLink to={back.to}>{back.label}</ButtonLink>
+              <Button variant="ghost" onClick={() => window.print()}>
+                Télécharger en PDF
+              </Button>
             </>
           ) : (
             <Verdict
@@ -239,6 +224,7 @@ export function ResultSection({
               result={result}
               dirty={dirty}
               pending={submit.isPending || answerKey.isPending}
+              validating={submit.isPending}
               onValidate={() => void validate()}
               onAnswerKey={() => answerKey.mutate(session.id)}
             />

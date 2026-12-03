@@ -77,6 +77,8 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 | [US-50](us/US-50.md) | Arriver dans mon espace quand je suis déjà connecté | ✅ Livrée le 30/11/2026 |
 | [US-51](us/US-51.md) | Savoir que ma réponse est presque juste, à l'orthographe près | ✅ Livrée le 01/12/2026 |
 | [US-52](us/US-52.md) | Écrire une feuille d'exercices qui déclare ce que l'élève saisit, et un corrigé qui déclare comment le vérifier | ✅ Livrée le 02/12/2026 |
+| [US-53](us/US-53.md) | Inviter mes amis sur Nitroz | À faire |
+| [US-54](us/US-54.md) | Voir la semaine de mes amis | À faire |
 
 ## Tâches techniques
 
@@ -96,11 +98,11 @@ Les décisions qui attendent l'utilisateur, avec la recommandation.
 - **D3 · Travailler une étape avant sa date.** « Travailler ce chapitre » lance la feuille 2 le jour même du cours, et la révision le lendemain de la feuille 2. Options : garder tel quel ; avant la date, proposer « Relire le cours » en action principale, avec « Feuille 2, dans 2 jours : elle marche mieux en attendant » et un lien « Faire la feuille 2 maintenant » ; bloquer l'étape jusqu'à sa date. Recommandation : **la deuxième**, qui garde « rien n'est verrouillé » et l'effet de la révision espacée.
 - **D4 · Un retour à J+21.** Une 4e séance par chapitre ferait 548 séances pour 137 chapitres, quand une année à 2 séances par jour de semaine en permet environ 300. Recommandation : **pas de J+21 pour l'instant** ; y revenir avec le sujet de fin de matière.
 - **D5 · Une feuille dont rien n'est noté** compte comme réussie (26/11/2026). Cela n'arrive plus que si l'IA ne répond pas sur une feuille corrigée seulement par elle. Recommandation : **garder** : l'élève a fait le travail, et le parent voit dans le détail (US-31) que ses réponses n'ont pas été corrigées.
-- **D7 · L'orthographe et la longueur dans une rédaction.** Recommandation : **ne les compter que si « Attendu » les cite** ([format du corrigé](format-corrige.md#les-critères-pour-lia)).
+- **D8 · L'accord du parent avant de voir un ami** ([US-53](us/US-53.md)). L'élève révise sans attendre l'accord (US-25), mais une amitié montre son prénom à un autre élève, souvent mineur lui aussi. Options : l'amitié s'affiche tout de suite et le parent en est informé ; elle attend l'accord du parent de l'élève qui ajoute ; elle attend l'accord des deux parents. Recommandation : **l'accord des deux parents**, l'amitié restant « en attente » jusque-là sans rien à refaire. C'est ce que dit la piste team, d'abord appelée « squad » (« avec l'accord du parent ») et ce qui sera le plus simple à défendre quand les amis verront l'effort l'un de l'autre. À faire valider juridiquement avec le fonctionnement d'US-25.
 
 ## À lire avec les US
 
 - [Règles métier](regles-metier.md) : étoiles, essais, séances du jour, semaine, série, récompenses, trajectoire, avec des exemples chiffrés.
 - [Format des exercices](format-exercices.md) et [format du corrigé](format-corrige.md) : ce que déclare une feuille d'exercices, et comment son corrigé dit de vérifier chaque réponse et ce qu'il affiche.
 - [Chantiers de contenu](chantiers-de-contenu.md) : ce qui reste à faire sur les fiches.
-- [Plus tard](plus-tard.md) : mascotte, badges, squad, et ce qui est hors backlog pour l'instant.
+- [Plus tard](plus-tard.md) : mascotte, badges, team, et ce qui est hors backlog pour l'instant.

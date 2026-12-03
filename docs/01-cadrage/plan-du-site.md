@@ -40,11 +40,12 @@ Public                        connecté : /, /inscription, /connexion mènent à
 ├── /connexion                Tout le monde : e-mail, puis lien ou code reçu par e-mail
 ├── /connexion/lien/:jeton    Arrivée par le lien (valide, expiré ou déjà utilisé)
 ├── /invitation/:jeton        Un adulte accepte l'invitation d'un élève (suivi complet ou encouragement), ou invitation expirée
+├── /ami/:code                Le lien d'ami d'un élève : créer son compte, ou ajouter l'élève à ses amis (US-53)
 ├── /mentions-legales
 ├── /confidentialite          Données collectées, données d'un mineur, suppression
 └── *                         Page introuvable
 
-Élève                         onglets : Aujourd'hui · Mes chapitres
+Élève                         onglets : Aujourd'hui · Mes chapitres · Ma team (US-54)
 ├── /bienvenue                Première connexion : avatar, jours de séance
 ├── /aujourdhui               La semaine, les deux séances du jour, la série, la récompense des parents
 ├── /aujourdhui/matieres      Choisir une autre matière, puis un autre chapitre
@@ -55,15 +56,17 @@ Public                        connecté : /, /inscription, /connexion mènent à
 │   ├── /cours                Fiche de cours (nouveau chapitre)
 │   ├── /rappel               Encadrés « À retenir » (refaire, révision)
 │   ├── /feuille-1, /feuille-2  Feuille à l'écran, saisie des réponses, « Valider ma feuille »
-│   ├── /resultat             Note en %, questions à revoir corrigées sur place (3 essais au plus, US-41)
-│   ├── /corrige              La feuille corrigée, après réussite ou après le 3e essai (US-48)
+│   ├── /resultat-1, /resultat-2  Note en %, questions à revoir corrigées sur place (3 essais au plus, US-41)
+│   ├── /corrige-1, /corrige-2  La feuille corrigée, après réussite ou après le 3e essai (US-48)
 │   └── /bilan                L'étoile, la semaine, la récompense des parents si elle est atteinte
+├── /team                     Ma semaine et celle de mes amis : séances faites, jours remplis, série (US-54)
+├── /team/amis                Mon lien d'ami à partager, ajouter un ami par son code, mes amis (US-53)
 ├── /reglages                 Prénom, avatar, jours de séance
 └── /reglages/famille         Inviter un adulte et choisir son niveau d'accès, voir les invitations
 
 Adulte qui suit un élève      un seul espace famille ; il montre, pour chaque élève, ce que le niveau d'accès permet
 ├── /famille                  Les deux niveaux : semaine, série, séances de la semaine, chapitres commencés et leurs étoiles
-│                             Suivi complet en plus : trajectoire, où ça bloque, « pas compris », récompense, dernières séances
+│                             Suivi complet en plus : trajectoire, où ça bloque, « pas compris », récompense, dernières séances, ses amis (US-53)
 ├── /famille/eleve/:id/chapitre/:code   Les deux niveaux : cours, feuilles et corrigés d'un chapitre commencé
 ├── /famille/eleve/:id        Suivi complet : le programme complet par matière, chaque essai et ses réponses
 ├── /famille/recompenses      Suivi complet : prévoir une récompense, marquer une récompense donnée
@@ -90,6 +93,7 @@ Administration                réservée aux adresses de ADMIN_EMAILS ; « Page 
 | Connexion | E-mail. Après envoi : « regarde ta boîte mail », champ pour le code à 6 chiffres, renvoyer le lien | Recevoir mon lien, puis Me connecter |
 | Arrivée par le lien | « C'est bon, tu es connecté », ou lien expiré, ou lien déjà utilisé (avec « Recevoir un nouveau lien ») | Continuer |
 | Invitation | « Léo t'invite à suivre ses révisions », le niveau d'accès et ce qu'il permet de voir | Accepter l'invitation |
+| Lien d'ami | « Léo t'invite à réviser sur Nitroz », son avatar. Au visiteur, « Tu as déjà un compte ? » et le code à taper dans Mes amis (US-53) | Créer mon compte, ou Ajouter Léo à mes amis |
 
 ### Élève
 
@@ -107,12 +111,14 @@ Administration                réservée aux adresses de ADMIN_EMAILS ; « Page 
 | Chapitre | Les 3 étoiles et leurs dates, les essais, les PDF à imprimer | Travailler ce chapitre |
 | Réglages | Prénom, avatar, jours de séance. La classe s'affiche sans se changer (US-42). Pas de réglage des animations : seul celui de l'appareil les coupe | Enregistrer |
 | Ma famille | Les adultes qui me suivent et leur niveau d'accès, les invitations en attente | Inviter, Changer le niveau |
+| Ma team | « Cette semaine », ma carte (« Toi ») puis celle de chaque ami par ordre alphabétique : avatar, prénom, « 6 séances cette semaine », les 7 jours (rempli si au moins une séance), « Série : 12 jours » à partir de 2. Jamais « sur 10 », ni jour manqué, ni étoile, ni note (US-54) | Inviter un ami (sans ami) |
+| Mes amis | Mon lien d'ami et son code, « Un ami t'a donné son code ? », mes amis (prénom, avatar, « En attente de l'accord d'un parent »), « Changer mon lien » (US-53) | Partager mon lien |
 
 ### Parent
 
 | Page | Ce qu'on y voit | Action principale |
 |---|---|---|
-| Famille | La **trajectoire** : chapitres commencés depuis l'inscription, réel et cible jusqu'au brevet, et la projection au rythme actuel. La semaine (séances faites et prévues), les séances depuis l'inscription, les étoiles, la série, la récompense à venir ou à donner, les chapitres où ça bloque (3 essais sans réussir), les points « pas compris » signalés, les dernières séances | Voir le détail |
+| Famille | La **trajectoire** : chapitres commencés depuis l'inscription, réel et cible jusqu'au brevet, et la projection au rythme actuel. La semaine (séances faites et prévues), les séances depuis l'inscription, les étoiles, la série, la récompense à venir ou à donner, les chapitres où ça bloque (3 essais sans réussir), les points « pas compris » signalés, les dernières séances, « Ses amis sur Nitroz » (prénoms, US-53) | Voir le détail |
 | Récompenses | Les récompenses à venir (libellé, dans combien de séances) et celles atteintes, à donner | Prévoir une récompense, Marquer comme donnée |
 | Élève | Le programme complet, matière par matière : chaque chapitre (pas commencé, en cours, 1 à 3 étoiles), chaque essai, les réponses données et la correction (règle ou IA) | aucune |
 | Invités | Les adultes qui suivent l'élève et leur niveau, les invitations en attente (suivi complet seulement) | Inviter, Changer le niveau |
@@ -199,6 +205,7 @@ C'est un renard violet en sweat gris marqué d'un éclair, la queue en flamme, v
 - **Le parent donné à l'inscription** est le seul à donner l'accord légal. Il est toujours en suivi complet, et l'élève ne peut ni le retirer ni changer son niveau.
 - **Qui invite** : l'élève, ou un adulte en suivi complet. Les mêmes peuvent changer un niveau.
 - Un même adulte peut suivre plusieurs élèves, avec un niveau différent pour chacun.
+- **Les amis** (03/12/2026, US-53) : un élève ajoute un autre élève par son lien d'ami ou son code, qu'il envoie lui-même ; Nitroz ne garde l'adresse d'aucun ami. Un ami voit le prénom, l'avatar et, dans « Ma team » (US-54), ce que l'élève a fait de sa semaine et sa série ; seulement quand les parents des deux ont donné leur accord. Le parent en suivi complet voit la liste. 30 amis au plus.
 
 ## Correspondance avec le code
 
@@ -212,6 +219,7 @@ Le projet suit le squelette igo `fullstack` à la racine du dépôt ([api/](../.
 | `essais` | feuille, résultat, corrigé | `POST /api/essais` (valider une feuille), `GET /api/essais/:id`, `GET /api/essais/:id/corrige` |
 | `progression` | semaine, mes chapitres, chapitre, série | `GET /api/semaine`, `GET /api/chapitres`, `GET /api/chapitres/:code/progression`, `GET /api/serie` |
 | `signalements` | lien « Signaler une erreur » au pied des fiches (US-38) | `POST /api/signalements` (chapitre, fiche, question facultative, message) : un e-mail à contact@nitroz.fr, gardé dans `error_reports` pour l'administration (30/11/2026) |
+| `amis` | ma team, mes amis, lien d'ami (US-53, US-54) | `GET /api/team`, `GET /api/friends`, `POST /api/friends` (un code), `DELETE /api/friends/:id`, `POST /api/friends/code` (changer mon lien), `GET /api/friend-links/:code` (public) |
 | `famille` | espace famille, récompenses, chapitres côté adulte | `GET /api/famille`, `GET /api/eleves/:id/trajectoire`, `GET /api/eleves/:id/recompenses`, `POST /api/eleves/:id/recompenses`, `PATCH /api/recompenses/:id`, `DELETE /api/recompenses/:id`, `GET /api/eleves/:id/chapitres/:code`, `PATCH /api/suivis/:id` (changer un niveau) |
 
 Les chemins seront traduits en anglais au début du développement, avec le reste du code (voir le [modèle de données](../03-specs/modele-de-donnees.md)).
@@ -228,7 +236,7 @@ Les fiches restent écrites en Markdown dans `chapitres/<parcours>/`. Il n'y a p
 - **Rythme réglé par le parent** (jours de révision, jours qu'on peut manquer) : retiré de la première version.
 - **Contestations** : « Je ne suis pas d'accord » sur une correction, tranché par le parent. Retiré de la première version.
 - **Sujet de fin de matière** : un sujet type brevet quand une matière est maîtrisée.
-- **Badges et succès, squad** : validés le 27/11 pour une prochaine version, décrits dans [Plus tard](../03-specs/plus-tard.md). La squad montre l'effort des amis sans notes, sans texte libre ni classement. La mascotte, validée le même jour, entre dans le site avec US-44 (voir « La mascotte » plus haut) ; ses accessoires et son nom restent pour plus tard.
+- **Badges et succès, team** (d'abord appelée « squad ») : validés le 27/11 pour une prochaine version, décrits dans [Plus tard](../03-specs/plus-tard.md). La team montre l'effort des amis sans notes, sans texte libre ni classement ; sa première marche, le lien entre amis, est US-53. La mascotte, validée le même jour, entre dans le site avec US-44 (voir « La mascotte » plus haut) ; ses accessoires et son nom restent pour plus tard.
 - **Échauffement** (2 ou 3 questions faciles en début de séance) et **homophones express** : aimés, à placer dans la séance ou dans une page « Entraînement ».
 
 ## Écarté

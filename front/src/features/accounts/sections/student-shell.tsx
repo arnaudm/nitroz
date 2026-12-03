@@ -2,6 +2,7 @@ import { Link, NavLink, useLocation } from 'react-router';
 
 import { SiteShell } from '@/components/layout/site-shell';
 import { CheckIcon } from '@/components/ui/icons';
+import { OngoingSessionBanner } from '@/features/study-sessions/sections/ongoing-session-banner';
 import { useToday } from '@/features/today/api';
 
 import { AVATARS } from '../types';
@@ -20,6 +21,7 @@ export function StudentShell({ me }: { me: Me }) {
   return (
     <SiteShell
       brandTo="/aujourdhui"
+      banner={<OngoingSessionBanner />}
       nav={
         <nav aria-label="Menu" className="flex gap-1">
           <NavLink to="/aujourdhui" className={tab}>

@@ -31,7 +31,8 @@ const aResult = (overrides: Partial<Result> = {}): Result => ({
   passed: false,
   attempt: 1,
   marks: { 'M01-f1-ex1-a': true, 'M01-f1-ex1-b': false, 'M01-f1-ex1-c': null },
-  hints: { 'M01-f1-ex1-b': 'Relis la partie de la fiche de cours qui en parle, puis réessaie.' },
+  hints: {},
+  exerciseHints: { 0: 'Relis la partie de la fiche de cours qui en parle, puis réessaie.' },
   feedback: {},
   redoCount: 1,
   improved: null,
@@ -125,6 +126,7 @@ describe('ResultSection', () => {
       aResult({
         marks: { 'M01-f1-ex1-a': true, 'M01-f1-ex1-b': true, 'M01-f1-ex1-c': false },
         hints: { 'M01-f1-ex1-c': 'Écris chaque étape sur une ligne : l’erreur se voit mieux.' },
+        exerciseHints: {},
         feedback: { 'M01-f1-ex1-c': 'Tu as fait la soustraction avant la division.' },
       }),
     );
@@ -134,12 +136,12 @@ describe('ResultSection', () => {
     expect(screen.getByRole('button', { name: 'Revoir le cours' })).toBeInTheDocument();
   });
 
-  it('dit qu’une réponse est presque juste, et passe l’indice à la question suivante', () => {
+  it('dit qu’une réponse est presque juste, et garde l’indice de l’exercice', () => {
     const generic = 'Relis la partie de la fiche de cours qui en parle, puis réessaie.';
     renderResult(
       aResult({
         marks: { 'M01-f1-ex1-a': false, 'M01-f1-ex1-b': false, 'M01-f1-ex1-c': null },
-        hints: { 'M01-f1-ex1-b': generic },
+        exerciseHints: { 0: generic },
         feedback: { 'M01-f1-ex1-a': 'Presque ! Vérifie les accents.' },
         redoCount: 2,
         editable: ['M01-f1-ex1-a', 'M01-f1-ex1-b', 'M01-f1-ex1-c'],
@@ -149,6 +151,28 @@ describe('ResultSection', () => {
     expect(screen.getByText('Presque ! Vérifie les accents.')).toBeInTheDocument();
     expect(screen.getAllByText(generic)).toHaveLength(1);
     expect(screen.getAllByRole('button', { name: 'Revoir le cours' })).toHaveLength(2);
+  });
+
+  it('place l’indice d’un exercice sous tout l’exercice, pas sous une de ses questions', () => {
+    const hint = 'Relis la consigne et l’exemple de l’exercice, puis réessaie.';
+    const result = aResult({ exerciseHints: { 1: hint } });
+    const html = `<h2>Exercice 1</h2>
+      <div class="colonnes"><div>
+        <p>a) <span data-q="M01-f1-ex1-a"></span></p>
+        <p>b) <span data-q="M01-f1-ex1-b"></span></p>
+      </div><div><div data-q="M01-f1-ex1-c"></div></div></div>
+      <h2>Exercice 2</h2>`;
+    renderWithProviders(
+      <ResultSection
+        session={session(result)}
+        worksheet={{ ...worksheet, html }}
+        result={result}
+      />,
+    );
+
+    const block = screen.getByText(hint).closest('.fin-exercice');
+    expect(block?.nextElementSibling).toHaveTextContent('Exercice 2');
+    expect(block?.closest('.colonnes')).toBeNull();
   });
 
   it('fait corriger sur place, enregistre la correction, puis la valide', async () => {
@@ -186,6 +210,30 @@ describe('ResultSection', () => {
     renderResult(aResult({ pending: true }));
 
     expect(screen.getByRole('button', { name: 'Valider mes corrections' })).toBeInTheDocument();
+  });
+
+  it('montre que les corrections sont en cours de correction tant que le serveur corrige', async () => {
+    let release!: () => void;
+    const corrected = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    server.use(
+      http.post('/api/study-sessions/7/submit', async () => {
+        await corrected;
+        return problem(500, 'about:blank');
+      }),
+    );
+    renderResult(aResult({ pending: true }));
+
+    await userEvent.click(screen.getByRole('button', { name: 'Valider mes corrections' }));
+
+    const busy = await screen.findByRole('button', { name: 'Correction en cours…' });
+    expect(busy).toBeDisabled();
+    expect(busy).toHaveAttribute('aria-busy', 'true');
+
+    release();
+
+    expect(await screen.findByRole('button', { name: 'Valider mes corrections' })).toBeEnabled();
   });
 
   it('dit qu’une réponse vide empêche de valider', async () => {
@@ -234,7 +282,7 @@ describe('ResultSection', () => {
   });
 
   it('relu depuis le corrigé, ne propose plus que le retour', () => {
-    renderResult(aResult(), { to: '/chapitre/M01/seance/corrige', label: 'Retour au corrigé' });
+    renderResult(aResult(), { to: '/chapitre/M01/seance/corrige-1', label: 'Retour au corrigé' });
 
     expect(screen.getByRole('link', { name: 'Retour au corrigé' })).toBeInTheDocument();
     expect(screen.getByRole('textbox', { name: 'b) (5 + 3) × 4 =' })).toHaveAttribute('readonly');
@@ -279,7 +327,15 @@ describe('ResultSection', () => {
 
   it('dit quand la feuille n’est pas encore corrigée automatiquement', () => {
     renderResult(
-      aResult({ score: null, passed: null, canRetry: false, marks: {}, hints: {}, feedback: {} }),
+      aResult({
+        score: null,
+        passed: null,
+        canRetry: false,
+        marks: {},
+        hints: {},
+        exerciseHints: {},
+        feedback: {},
+      }),
     );
 
     expect(screen.getByText(/pas encore corrigée automatiquement/)).toBeInTheDocument();

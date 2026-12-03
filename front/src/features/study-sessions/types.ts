@@ -32,10 +32,11 @@ export interface Summary {
 }
 
 // La réponse attendue d'une question : la première forme d'un champ, en HTML (une formule
-// rendue), ou les bonnes options d'un choix
+// rendue), les bonnes options d'un choix, ou l'« Attendu » d'une zone (adulte seulement)
 export interface ExpectedAnswer {
   html?: string;
   options?: number[];
+  attendu?: string;
 }
 
 // La feuille corrigée (US-48) : la feuille, l'explication sous chaque exercice, les erreurs
@@ -54,6 +55,8 @@ export interface Result {
   marks: Record<string, boolean | null>;
   // l'aide à montrer sous une question à revoir sans retour : le serveur choisit lesquelles
   hints: Record<string, string>;
+  // l'indice d'un exercice (le n-ième ##), sous tout l'exercice
+  exerciseHints: Record<number, string>;
   // ce que l'IA a relevé, question par question
   feedback: Record<string, string>;
   redoCount: number;

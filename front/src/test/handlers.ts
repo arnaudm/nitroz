@@ -264,6 +264,7 @@ export const handlers = [
   http.post('/api/accounts/login/code', () => HttpResponse.json(aStudent())),
   http.get('/api/accounts/me', () => HttpResponse.json(aStudent())),
   http.get('/api/today', () => HttpResponse.json(aToday())),
+  http.get('/api/study-sessions/current', () => problem(404, '/problems/no-ongoing-session')),
   http.post('/api/accounts/onboarding', () =>
     HttpResponse.json(aStudent({ avatar: 'fox', onboarded: true })),
   ),
@@ -392,7 +393,11 @@ export const handlers = [
               },
             ],
             calculator: false,
-            expected: { 'M01-f1-ex1-a': { html: '17' }, 'M01-f1-ex1-b': { options: [1] } },
+            expected: {
+              'M01-f1-ex1-a': { html: '17' },
+              'M01-f1-ex1-b': { options: [1] },
+              'M01-f1-ex1-c': { attendu: 'la <strong>multiplication</strong> d’abord.' },
+            },
           },
           answerKeyPdf: '/api/family/students/1/chapters/M01/answer-keys/1',
         },

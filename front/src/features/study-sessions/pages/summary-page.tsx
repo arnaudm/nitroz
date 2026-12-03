@@ -145,7 +145,11 @@ export function SummaryPage() {
             {another ? 'Voir ma deuxième séance' : 'Retour à l’accueil'}
           </ButtonLink>
           {!another && (
-            <p className="text-muted">Tes deux séances sont faites : tu peux t’arrêter là.</p>
+            <p className="text-muted">
+              {summary.sessionsToday > 2
+                ? `${summary.sessionsToday} séances aujourd’hui, plus que prévu : tu peux t’arrêter là.`
+                : 'Tes deux séances sont faites : tu peux t’arrêter là.'}
+            </p>
           )}
         </section>
       </MascotBehindCard>

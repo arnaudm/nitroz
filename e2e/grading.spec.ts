@@ -70,7 +70,7 @@ test.describe('correction', () => {
     await expect(page.getByText('999').first()).toBeHidden();
 
     // les questions à revoir se corrigent sur le résultat, sans changer de page
-    await expect(page).toHaveURL(/\/seance\/resultat$/);
+    await expect(page).toHaveURL(/\/seance\/resultat-1$/);
     await expect(page.getByText('Essai 1 sur 3')).toBeVisible();
     const boxes = session.lesson.getByRole('textbox');
     await expect(boxes.nth(5)).toHaveValue('26');
@@ -88,7 +88,7 @@ test.describe('correction', () => {
     }
     await page.getByRole('button', { name: 'Valider mes corrections' }).click();
 
-    await expect(page).toHaveURL(/\/seance\/resultat$/);
+    await expect(page).toHaveURL(/\/seance\/resultat-1$/);
     await expect(page.getByText('4 questions de plus sont justes.')).toBeVisible();
     await expect(page.getByText('Feuille réussie !')).toBeVisible();
     await expect(page.getByText('100 %')).toBeVisible();

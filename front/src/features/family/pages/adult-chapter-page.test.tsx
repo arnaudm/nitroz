@@ -29,6 +29,9 @@ describe('AdultChapterPage', () => {
     expect(
       screen.getByRole('radio', { name: 'b) Le résultat est-il pair ? : oui' }),
     ).not.toBeChecked();
+    // une zone : son « Attendu », sur ses lignes
+    expect(screen.getByText('Attendu :')).toBeVisible();
+    expect(screen.getByText('multiplication').closest('.redac')).toHaveClass('attendue');
     expect(screen.getByText('Corrigé de l’exercice 1')).toBeVisible();
     expect(screen.getByText('Demandez-lui de recommencer.')).toBeVisible();
     expect(screen.getByText('Feuille d’exercices 1, corrigée')).toBeVisible();

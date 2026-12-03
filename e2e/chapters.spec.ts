@@ -67,7 +67,7 @@ test.describe('mes chapitres', () => {
     // la feuille 2 vient sans le cours
     const session = new SessionPage(page);
     await expect(page).toHaveURL(/\/seance\/feuille-2$/);
-    await expect(session.currentStep).toContainText('Feuille');
+    await expect(session.currentStep).toContainText('Exercices');
     await expect(page.getByText('Feuille d’exercices 2')).toBeVisible();
   });
 });

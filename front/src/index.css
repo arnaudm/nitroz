@@ -125,6 +125,17 @@ body {
   }
 }
 
+/* Le renard qui corrige (Button busy) : il hoche la tête tant que le site travaille */
+@keyframes mascot-busy {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(10deg);
+  }
+}
+
 /* Le renard qui sort de derrière une carte (MascotBehindCard) */
 @keyframes mascot-peek {
   from {

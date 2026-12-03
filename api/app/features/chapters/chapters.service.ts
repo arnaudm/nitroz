@@ -17,8 +17,8 @@ import { findChaptersDir, getTrack } from '../tracks/tracks.service';
 // Les PDF à imprimer : la fiche et les feuilles, jamais le corrigé
 export const PRINTABLE: Record<string, string> = {
   '1-cours.pdf': 'Fiche de cours',
-  '2-exercices-1.pdf': 'Feuille d’exercices 1',
-  '3-exercices-2.pdf': 'Feuille d’exercices 2',
+  '2-feuille-1.pdf': 'Feuille d’exercices 1',
+  '4-feuille-2.pdf': 'Feuille d’exercices 2',
 };
 
 export const printablePath = (track: string, code: string, name: string) => {
@@ -36,7 +36,7 @@ export const printablePath = (track: string, code: string, name: string) => {
 };
 
 // Le corrigé imprimé d'une feuille : réservé aux adultes, une fois la feuille faite (US-36)
-export const ANSWER_KEY_PDF: Record<1 | 2, string> = { 1: '8-corrige-1.pdf', 2: '9-corrige-2.pdf' };
+export const ANSWER_KEY_PDF: Record<1 | 2, string> = { 1: '3-corrige-1.pdf', 2: '5-corrige-2.pdf' };
 
 export const answerKeyPdfPath = (track: string, code: string, worksheet: 1 | 2) => {
   const chapter = getTrack(track)

@@ -132,7 +132,7 @@ describe('les expressions', function () {
         const full = path.join(dir, entry.name);
         if (entry.isDirectory()) {
           walk(full);
-        } else if (/^exercices-\d\.md$/.test(entry.name)) {
+        } else if (/^feuille-\d\.md$/.test(entry.name)) {
           files.push(full);
         }
       }

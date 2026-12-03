@@ -57,6 +57,9 @@
   --paper-ok-soft: #e8f6ee;
   --paper-redo: #a65000;
   --paper-redo-soft: #fff3e6;
+  /* au corrigé, plus d'essai : le stylo rouge du professeur */
+  --paper-wrong: #c0262d;
+  --paper-wrong-soft: #fdecec;
 
   /* Matières : --x sur le papier, --x-soft en fond clair, --x-night sur le fond sombre */
   --maths: #2459c9;

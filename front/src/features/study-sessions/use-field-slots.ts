@@ -53,3 +53,35 @@ export function useFieldSlots(contentRef: RefObject<HTMLDivElement | null>, html
 
   return slots;
 }
+
+// La fin de chaque exercice : un emplacement avant le ## suivant, ou en fin de feuille.
+// Le n-ième est celui de l'exercice n ; le 0, ce qui précède le premier ##
+export function useExerciseEnds(contentRef: RefObject<HTMLDivElement | null>, html: string) {
+  const [ends, setEnds] = useState<HTMLElement[]>([]);
+
+  useLayoutEffect(() => {
+    const content = contentRef.current;
+    if (!content || !html) {
+      return;
+    }
+    const titles = [...content.querySelectorAll('h2')];
+    const created = [...titles, null].map((title) => {
+      const end = document.createElement('div');
+      end.className = 'fin-exercice';
+      if (title) {
+        title.before(end);
+      } else {
+        content.append(end);
+      }
+      return end;
+    });
+    setEnds(created);
+    return () => {
+      for (const end of created) {
+        end.remove();
+      }
+    };
+  }, [contentRef, html]);
+
+  return ends;
+}

@@ -80,6 +80,8 @@ test.describe('suivre un élève', () => {
     await expect(sheet.getByText('Corrigé de l’exercice 1')).toBeVisible();
     // la réponse attendue dans le champ : « -24 » tel qu'écrit dans le corrigé
     await expect(sheet.getByText('-24', { exact: true }).first()).toHaveClass(/attendue/);
+    // une zone : son « Attendu », sur ses lignes
+    await expect(sheet.getByText('Attendu :').first()).toBeVisible();
     await expect(sheet.getByText('Erreurs fréquentes à surveiller')).toBeVisible();
     await expect(
       page.getByText('Le corrigé de la feuille 2 s’affichera quand Léo l’aura faite.'),

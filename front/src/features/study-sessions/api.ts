@@ -3,7 +3,7 @@ import type { QueryClient } from '@tanstack/react-query';
 
 import { ApiError, apiClient } from '@/lib/api-client';
 
-import { currentPath } from './paths';
+import { currentPath, resumeLabel } from './paths';
 import type { AnswerKey, AnswerValue, StudySession } from './types';
 
 // La séance en cours, en cache : la feuille y laisse ce qu'elle a saisi en partant
@@ -40,14 +40,18 @@ export function useCurrentSession() {
   });
 }
 
-// « Reprendre ma séance » mène droit à l'étape en cours
-export function useResumePath(enabled: boolean) {
+// Le bouton de reprise mène droit à l'étape en cours, et la nomme
+export function useResume(enabled: boolean) {
   const { data } = useQuery({
     queryKey: keys.current,
     queryFn: () => apiClient.get<StudySession>('/api/study-sessions/current'),
     enabled,
   });
-  return data ? currentPath(data) : '/seance';
+  return {
+    session: data,
+    to: data ? currentPath(data) : '/seance',
+    label: data ? resumeLabel(data) : 'Reprendre ma séance',
+  };
 }
 
 // Lancer une séance, ou reprendre celle en cours sur le même chapitre

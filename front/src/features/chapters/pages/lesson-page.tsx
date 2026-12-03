@@ -9,7 +9,7 @@ import { ExplainBoxes } from '@/components/ui/explain-boxes';
 import { Paper } from '@/components/ui/paper';
 import { TextLink } from '@/components/ui/typography';
 import { ReportError } from '@/features/error-reports/sections/report-error';
-import { useResumePath } from '@/features/study-sessions/api';
+import { useResume } from '@/features/study-sessions/api';
 import { useLaunchSession } from '@/features/study-sessions/use-launch-session';
 import { ApiError } from '@/lib/api-client';
 import { MascotBehindCard } from '@/components/ui/mascot';
@@ -22,7 +22,7 @@ export function LessonPage() {
   const chapter = useChapter(code);
   const lesson = useLesson(code);
   const { launch, starting, failed, dialog } = useLaunchSession();
-  const resume = useResumePath(!!chapter.data?.ongoing);
+  const resume = useResume(!!chapter.data?.ongoing);
   const contentRef = useRef<HTMLDivElement>(null);
   const confusion = useReportConfusion(code);
 
@@ -93,7 +93,7 @@ export function LessonPage() {
                 </p>
               )}
               {c.ongoing ? (
-                <ButtonLink to={resume}>Reprendre ma séance</ButtonLink>
+                <ButtonLink to={resume.to}>{resume.label}</ButtonLink>
               ) : (
                 !c.mastered && (
                   <Button

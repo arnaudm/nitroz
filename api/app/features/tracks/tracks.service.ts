@@ -101,7 +101,7 @@ const readChapters = (trackDir: string, subject: string): Chapter[] => {
         available:
           !!full &&
           fs.existsSync(path.join(full, 'cours.md')) &&
-          fs.existsSync(path.join(full, 'exercices-1.md')),
+          fs.existsSync(path.join(full, 'feuille-1.md')),
       };
     },
   );

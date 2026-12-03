@@ -228,10 +228,8 @@ export const CORRECTED: { worksheet: Worksheet; result: Result } = {
       'ds-ex5-b': false,
       'ds-ex5-c': false,
     },
-    hints: {
-      'ds-ex1-b': 'Divise le haut et le bas par le même nombre.',
-      'ds-ex5-b': 'Relis chaque proposition jusqu’au bout avant de choisir.',
-    },
+    hints: { 'ds-ex1-b': 'Divise le haut et le bas par le même nombre.' },
+    exerciseHints: { 5: 'Relis chaque proposition jusqu’au bout avant de choisir.' },
     feedback: {},
     redoCount: 3,
     // à revoir et modifiable : la ligne c) ; à revoir et en lecture seule : la ligne b)

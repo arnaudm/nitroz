@@ -30,6 +30,7 @@ export type MascotPose = keyof typeof POSES;
 // une grande 120 px puis 180 px ; derrière une carte 224 px puis 320 px, ou 160 puis 192 ; celle de
 // l'accueil, en fond, 320 px puis 460 px
 const SIZES = {
+  inline: 'h-[1.6em]',
   logo: 'h-10',
   head: 'h-12',
   medium: 'h-24 sm:h-30',
@@ -43,6 +44,8 @@ const SIZES = {
 const ENTRANCES = {
   in: 'motion-safe:animate-[mascot-in_.4s_cubic-bezier(.2,.9,.3,1)_both]',
   peek: 'motion-safe:animate-[mascot-peek_.55s_cubic-bezier(.2,.9,.3,1.15)_.15s_both]',
+  // il hoche la tête tant que le site travaille : la seule animation qui boucle
+  busy: 'origin-bottom motion-safe:animate-[mascot-busy_.9s_ease-in-out_infinite]',
 } as const;
 
 type MascotProps = {

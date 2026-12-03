@@ -199,14 +199,21 @@ describe('api/chapters', function () {
     it('sert la fiche et les feuilles, jamais le corrigé', async () => {
       const student = await createStudent();
 
-      const lesson = await agent.get(url('1-cours.pdf'), { session: { userId: student.id } });
+      const sheets = await Promise.all(
+        ['1-cours.pdf', '2-feuille-1.pdf', '4-feuille-2.pdf'].map((name) =>
+          agent.get(url(name), { session: { userId: student.id } }),
+        ),
+      );
       const keys = await Promise.all(
-        ['8-corrige-1.pdf', '9-corrige-2.pdf'].map((name) =>
+        ['3-corrige-1.pdf', '5-corrige-2.pdf'].map((name) =>
           agent.get(url(name), { session: { userId: student.id } }),
         ),
       );
 
-      assert.strictEqual(lesson.statusCode, 200);
+      assert.deepStrictEqual(
+        sheets.map((s) => s.statusCode),
+        [200, 200, 200],
+      );
       assert.deepStrictEqual(
         keys.map((k) => k.statusCode),
         [404, 404],

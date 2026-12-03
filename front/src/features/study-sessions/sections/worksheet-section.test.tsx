@@ -242,6 +242,36 @@ describe('WorksheetSection', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(/n’a pas pu être enregistrée/);
   });
 
+  it('montre que la correction est en cours tant que le serveur corrige', async () => {
+    let release!: () => void;
+    const corrected = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    server.use(
+      http.post('/api/study-sessions/7/submit', async () => {
+        await corrected;
+        return problem(500, 'about:blank');
+      }),
+    );
+    renderSection(
+      aWorksheet({
+        answers: { 'M01-f1-ex1-a': '8', 'M01-f1-ex1-b': '8', 'M01-f1-ex2-a': [0] },
+      }),
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Valider ma feuille' }));
+
+    const busy = await screen.findByRole('button', { name: 'Correction en cours…' });
+    expect(busy).toBeDisabled();
+    expect(busy).toHaveAttribute('aria-busy', 'true');
+    // le renard hoche la tête pendant la correction
+    expect(busy.querySelector('[data-mascot="tete"]')).not.toBeNull();
+
+    release();
+
+    expect(await screen.findByRole('button', { name: 'Valider ma feuille' })).toBeEnabled();
+  });
+
   it('prévient quand la feuille n’a pas pu être validée', async () => {
     server.use(http.post('/api/study-sessions/7/submit', () => problem(500, 'about:blank')));
     renderSection(

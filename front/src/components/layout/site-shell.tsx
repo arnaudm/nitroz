@@ -41,10 +41,19 @@ type SiteShellProps = {
   footer?: boolean;
   // le renard du logo parle à l'élève : pas dans l'espace des adultes
   mascot?: boolean;
+  // une bande sous l'en-tête, qui reste visible avec lui
+  banner?: ReactNode;
 };
 
 // La coquille commune : en-tête, contenu, pied de page
-export function SiteShell({ brandTo, nav, actions, footer = true, mascot = true }: SiteShellProps) {
+export function SiteShell({
+  brandTo,
+  nav,
+  actions,
+  footer = true,
+  mascot = true,
+  banner,
+}: SiteShellProps) {
   return (
     <>
       <header className="sticky top-0 z-10 border-b border-line bg-night/90 backdrop-blur-md">
@@ -60,10 +69,12 @@ export function SiteShell({ brandTo, nav, actions, footer = true, mascot = true 
               <Brand mascot={mascot} />
             </span>
           )}
-          {nav}
+          {/* sur téléphone, les onglets passent sous la marque et les actions : deux lignes, pas trois */}
+          {nav && <div className="max-sm:order-last max-sm:basis-full">{nav}</div>}
           <span className="flex-1" />
           {actions}
         </div>
+        {banner}
       </header>
 
       <main className={`${wrap} pt-6 pb-20 sm:pt-9`}>

@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import { Paper } from '@/components/ui/paper';
 
 import type { AnswerValue, ExpectedAnswer, Result, StudySession, Worksheet } from '../types';
-import { useFieldSlots } from '../use-field-slots';
+import { useExerciseEnds, useFieldSlots } from '../use-field-slots';
 import { AnswerField } from './answer-field';
 
 type CorrectedSheetProps = {
@@ -35,6 +35,20 @@ function ExpectedText({ html }: { html: string }) {
   );
 }
 
+// Un indice, avec « Revoir le cours » quand la séance a une fiche de cours
+function Hint({ text, onShowLesson }: { text: string; onShowLesson?: () => void }) {
+  return (
+    <span className="indice">
+      {text}
+      {onShowLesson && (
+        <button type="button" onClick={onShowLesson}>
+          Revoir le cours
+        </button>
+      )}
+    </span>
+  );
+}
+
 // La feuille corrigée : les réponses de l'élève, justes ou à revoir. Au résultat, jamais la
 // bonne réponse ; au corrigé (answerKey), la réponse attendue sous chaque question qui n'est
 // pas juste, et l'explication de chaque exercice sous lui
@@ -54,6 +68,10 @@ export function CorrectedSheet({
   // les boutons ronds d'un choix unique se groupent par feuille
   const sheet = useId();
   const slots = useFieldSlots(contentRef, html);
+  const exerciseEnds = useExerciseEnds(contentRef, html);
+  // l'indice d'un exercice, sous tout l'exercice ; au corrigé, plus d'indice
+  const showHints = !answerKey && onShowLesson;
+  const showLesson = session.lessonHtml ? onShowLesson : undefined;
   const byRef = new Map(worksheet.questions.map((q) => [q.ref, q]));
   return (
     <Paper
@@ -80,16 +98,26 @@ export function CorrectedSheet({
         // au corrigé, une question qui n'est pas juste montre ce qui était attendu
         const expected = answerKey && mark !== true ? answerKey.expected[slot.ref] : undefined;
         const feedback = result.feedback[slot.ref];
+        // au corrigé, une option cochée est juste ou fausse pour elle-même
+        const answer = answers[slot.ref];
+        const option = slot.option;
+        const checked = option !== undefined && Array.isArray(answer) && answer.includes(option);
+        const optionState =
+          checked && expected?.options
+            ? expected.options.includes(option)
+              ? 'ok'
+              : 'redo'
+            : state;
         return createPortal(
           <>
             <AnswerField
               question={question}
               group={`${sheet}${slot.ref}`}
-              value={answers[slot.ref]}
+              value={answer}
               option={slot.option}
               optionLabel={slot.optionLabel}
               readOnly={!editable?.has(slot.ref)}
-              state={state}
+              state={optionState}
               onChange={(value) => onChange?.(slot.ref, value)}
             />
             {slot.option !== undefined && expected?.options?.includes(slot.option) && (
@@ -110,14 +138,7 @@ export function CorrectedSheet({
                   ? feedback && <span className="indice">{feedback}</span>
                   : onShowLesson &&
                     (feedback || result.hints[slot.ref]) && (
-                      <span className="indice">
-                        {feedback ?? result.hints[slot.ref]}
-                        {session.lessonHtml && (
-                          <button type="button" onClick={onShowLesson}>
-                            Revoir le cours
-                          </button>
-                        )}
-                      </span>
+                      <Hint text={feedback ?? result.hints[slot.ref]} onShowLesson={showLesson} />
                     )}
               </>
             )}
@@ -126,6 +147,16 @@ export function CorrectedSheet({
           `${slot.ref}-${slot.option ?? ''}`,
         );
       })}
+      {showHints &&
+        exerciseEnds.map(
+          (end, exercise) =>
+            result.exerciseHints[exercise] &&
+            createPortal(
+              <Hint text={result.exerciseHints[exercise]} onShowLesson={showLesson} />,
+              end,
+              `exercice-${exercise}`,
+            ),
+        )}
     </Paper>
   );
 }

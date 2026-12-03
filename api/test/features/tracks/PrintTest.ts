@@ -46,7 +46,7 @@ describe('tracks : la fiche imprimée', function () {
     assert.doesNotMatch(sent, /Corrigé de l’exercice|Erreurs fréquentes|Attendu/);
   });
 
-  it('le corrigé : la réponse attendue de chaque question, et rien d’autre du bloc de correction', () => {
+  it('le corrigé : la réponse attendue de chaque question, l’« Attendu » de chaque zone, et rien d’autre du bloc de correction', () => {
     const key = print('corrige-1');
     assert.strictEqual(key.kind, 'corrige');
     assert.strictEqual(key.reference, 'M01-f1-corrige');
@@ -57,7 +57,14 @@ describe('tracks : la fiche imprimée', function () {
     const sent = JSON.stringify(key);
     for (const entry of entries) {
       for (const c of entry.criteria) {
-        assert.ok(!sent.includes(c.text.slice(0, 30)), `${entry.id} : critère imprimé`);
+        if (c.kind === 'Attendu') {
+          assert.ok(
+            key.expected![`M01-f1-${entry.id}`]?.attendu,
+            `${entry.id} : « Attendu » absent`,
+          );
+        } else {
+          assert.ok(!sent.includes(c.text.slice(0, 30)), `${entry.id} : critère imprimé`);
+        }
       }
       if (entry.value !== null) {
         assert.ok(key.expected![`M01-f1-${entry.id}`], `${entry.id} : réponse attendue absente`);

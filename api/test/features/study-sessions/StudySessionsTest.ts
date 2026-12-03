@@ -449,10 +449,6 @@ const fillWorksheet = async (
 const submit = (userId: number, id: number) =>
   agent.post(`/api/study-sessions/${id}/submit`, { session: { userId } });
 
-// L'indice que le résultat place sous la première question à revoir d'un exercice
-const exerciseHint = (hints: Record<string, string>, prefix: string) =>
-  Object.entries(hints).find(([ref]) => ref.startsWith(prefix))?.[1] ?? '';
-
 // La feuille 1 de H01, gardée en mémoire : un test peut en changer une question
 const h01Form = () => getWorksheetForm(TRACK, 'H01', 1)!;
 
@@ -496,10 +492,10 @@ describe('api/study-sessions, la correction', function () {
     assert.strictEqual(res.data.result.canRetry, true);
     assert.strictEqual(res.data.result.redoCount, 4);
     assert.strictEqual(res.data.result.marks['M01-f1-ex1-a'], false);
-    assert.match(res.data.result.hints['M01-f1-ex1-a'], /Relis/);
+    assert.match(res.data.result.exerciseHints[1], /Relis/);
     const body = JSON.stringify(res.data);
     assert.doesNotMatch(body, /expected|"correct"/);
-    assert.doesNotMatch(res.data.result.hints['M01-f1-ex1-a'], /17/);
+    assert.doesNotMatch(res.data.result.exerciseHints[1], /17/);
 
     const key = await agent.post(`/api/study-sessions/${session.id}/answer-key`, {
       session: { userId: student.id },
@@ -522,7 +518,7 @@ describe('api/study-sessions, la correction', function () {
 
     assert.strictEqual(res.data.result.marks['H01-f1-ex2-b'], true);
     assert.strictEqual(res.data.result.marks['H01-f1-ex2-c'], false);
-    const hint = exerciseHint(res.data.result.hints, 'H01-f1-ex2-');
+    const hint = res.data.result.exerciseHints[2];
     assert.match(hint, /fiche de cours/);
     assert.doesNotMatch(hint, /Méthode|pas à pas/);
   });
@@ -540,12 +536,12 @@ describe('api/study-sessions, la correction', function () {
 
     const res = await submit(student.id, session.id);
 
-    const { marks, feedback, hints } = res.data.result;
+    const { marks, feedback, exerciseHints } = res.data.result;
     assert.strictEqual(marks['H01-f1-ex2-b'], false);
     assert.strictEqual(feedback['H01-f1-ex2-b'], 'Presque ! Vérifie les accents.');
     assert.strictEqual(feedback['H01-f1-ex2-c'], 'Presque ! Vérifie l’orthographe.');
     assert.strictEqual(feedback['H01-f1-ex2-d'], undefined);
-    assert.match(exerciseHint(hints, 'H01-f1-ex2-'), /fiche de cours/);
+    assert.match(exerciseHints[2], /fiche de cours/);
     const first = await Attempt.where({ study_session_id: session.id, number: 1 }).first();
     const row = await Answer.where({ attempt_id: first!.id, question_ref: 'H01-f1-ex2-b' }).first();
     assert.strictEqual(row?.graded_by, 'rule');
@@ -1378,7 +1374,7 @@ describe('api/study-sessions, les rédactions corrigées par l’IA', function (
     // un message qui donne une réponse attendue de l'exercice n'est pas montré
     assert.strictEqual(res.data.result.marks['M01-f1-ex4-c'], false);
     assert.strictEqual(res.data.result.feedback['M01-f1-ex4-c'], undefined);
-    assert.match(res.data.result.hints['M01-f1-ex4-c'], /chaque étape/);
+    assert.match(res.data.result.exerciseHints[4], /chaque étape/);
     // l'IA reçoit l'énoncé, le corrigé, la question et la réponse ; jamais le nom ni l'adresse
     const prompts = JSON.stringify(sent);
     assert.match(prompts, /Corrigé/);
@@ -1403,11 +1399,11 @@ describe('api/study-sessions, les rédactions corrigées par l’IA', function (
 
     assert.strictEqual(res.data.result.marks['H01-f1-ex3-f'], false);
     assert.strictEqual(res.data.result.feedback['H01-f1-ex3-f'], undefined);
-    // le retour caché, l'aide de l'exercice s'affiche : son indice générique, sous sa
-    // première question à revoir
-    assert.deepStrictEqual(
-      Object.entries(res.data.result.hints).filter(([ref]) => ref.startsWith('H01-f1-ex3-')),
-      [['H01-f1-ex3-a', 'Relis les définitions de la fiche de cours.']],
+    // le retour caché, l'aide de l'exercice s'affiche : l'indice générique de sa première
+    // question à revoir, sous l'exercice
+    assert.strictEqual(
+      res.data.result.exerciseHints[3],
+      'Relis les définitions de la fiche de cours.',
     );
     // gardée en base telle que l'IA l'a donnée
     const row = await Answer.where({ question_ref: 'H01-f1-ex3-f' }).first();

@@ -68,6 +68,7 @@ const session: StudySession = {
       'M01-f1-ex1-d': null,
     },
     hints: { 'M01-f1-ex1-a': 'Commence par les ×.' },
+    exerciseHints: { 1: 'Relis la consigne.' },
     feedback: { 'M01-f1-ex1-c': 'Un nombre pair se termine par 0, 2, 4, 6 ou 8.' },
     redoCount: 2,
     improved: null,
@@ -119,6 +120,7 @@ describe('AnswerKeySection', () => {
     expect(screen.getByText('bonne réponse')).toBeInTheDocument();
     expect(screen.getByText('Un nombre pair se termine par 0, 2, 4, 6 ou 8.')).toBeInTheDocument();
     expect(screen.queryByText('Commence par les ×.')).not.toBeInTheDocument();
+    expect(screen.queryByText('Relis la consigne.')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Revoir le cours' })).not.toBeInTheDocument();
     // hors note : la réponse, sans état
     expect(screen.getByRole('textbox', { name: 'd) Explique.' })).toHaveValue(
@@ -133,6 +135,30 @@ describe('AnswerKeySection', () => {
       screen.getAllByRole('button', { name: /Je pense que ma réponse est juste/ }),
     ).toHaveLength(2);
     expect(screen.getByText('Regarde surtout la question à revoir :')).toBeInTheDocument();
+  });
+
+  it('rappelle la note obtenue', async () => {
+    server.use(answerKey());
+
+    renderWithProviders(
+      <AnswerKeySection session={{ ...session, result: { ...session.result!, score: 75 } }} />,
+    );
+
+    expect(await screen.findByRole('heading', { name: 'Ta note, essai 3' })).toBeInTheDocument();
+    expect(screen.getByText('75 %')).toBeInTheDocument();
+  });
+
+  it('colore l’option cochée selon qu’elle est juste, la bonne option non cochée à côté', async () => {
+    server.use(answerKey());
+
+    renderWithProviders(<AnswerKeySection session={session} />);
+
+    await screen.findByText('Feuille d’exercices 1, corrigée');
+    const [chosen, right] = screen.getAllByRole('radio', { name: /17 est-il pair/ });
+    expect(chosen).toBeChecked();
+    expect(chosen).toHaveAttribute('data-etat', 'redo');
+    expect(right).not.toBeChecked();
+    expect(right.nextElementSibling).toHaveTextContent('bonne réponse');
   });
 
   it('amène à la question à revoir depuis la carte, focus compris', async () => {

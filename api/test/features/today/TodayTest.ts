@@ -9,7 +9,7 @@ import Reward from '../../../app/models/Reward';
 import StudySchedule from '../../../app/models/StudySchedule';
 import StudySession from '../../../app/models/StudySession';
 import User from '../../../app/models/User';
-import { mondayOf, parisToday, parisTodayYmd } from '../../../app/shared/dates';
+import { addDays, mondayOf, parisToday, parisTodayYmd } from '../../../app/shared/dates';
 
 dev.test();
 
@@ -255,6 +255,50 @@ describe('api/today/subjects', function () {
     assert.strictEqual(francais.started, 1);
     assert.strictEqual(francais.proposal.chapter.code, 'F01');
     assert.strictEqual(francais.proposal.kind, 'worksheet2');
+  });
+
+  it('propose le chapitre suivant quand l’étape du chapitre en cours n’est pas encore due', async () => {
+    const student = await createStudent();
+    await ChapterProgress.create({
+      student_id: student.id,
+      track: TRACK,
+      chapter: 'M01',
+      stars: 2,
+      next_kind: 'review',
+      due_on: new Date(`${addDays(parisTodayYmd(), 7)}T00:00:00`),
+    });
+
+    const res = await agent.get('/api/today/subjects', { session: { userId: student.id } });
+
+    const maths = res.data.subjects.find((s: { code: string }) => s.code === 'maths');
+    assert.strictEqual(maths.proposal.chapter.code, 'M02');
+    assert.strictEqual(maths.proposal.kind, 'new');
+    assert.ok(maths.others.some((c: { code: string }) => c.code === 'M01'));
+  });
+
+  it('propose l’étape à venir quand tous les chapitres de la matière sont commencés', async () => {
+    const student = await createStudent();
+    const res0 = await agent.get('/api/today/subjects', { session: { userId: student.id } });
+    const emc = res0.data.subjects.find((s: { code: string }) => s.code === 'emc');
+    const codes: string[] = [emc.proposal.chapter, ...emc.others].map(
+      (c: { code: string }) => c.code,
+    );
+    for (const [i, code] of codes.entries()) {
+      await ChapterProgress.create({
+        student_id: student.id,
+        track: TRACK,
+        chapter: code,
+        stars: 2,
+        next_kind: 'review',
+        due_on: new Date(`${addDays(parisTodayYmd(), 7 - (i === 1 ? 3 : 0))}T00:00:00`),
+      });
+    }
+
+    const res = await agent.get('/api/today/subjects', { session: { userId: student.id } });
+
+    const started = res.data.subjects.find((s: { code: string }) => s.code === 'emc');
+    assert.strictEqual(started.proposal.chapter.code, codes[1]);
+    assert.strictEqual(started.proposal.kind, 'review');
   });
 
   it('ne propose rien dans une matière où tout est acquis', async () => {

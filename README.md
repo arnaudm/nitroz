@@ -61,8 +61,8 @@ chapitres/         un dossier par parcours (programme et année), puis un dossie
     brevet-2027.md     épreuves, dates et programmes de référence
     maths.md …         liste des chapitres prévus, par matière
     maths/M01-calculs-de-base/
-      cours.md  exercices-1.md  exercices-2.md  corrige.md
-      1-cours.pdf  2-exercices-1.pdf  3-exercices-2.pdf  8-corrige-1.pdf  9-corrige-2.pdf
+      cours.md  feuille-1.md  feuille-2.md  corrige.md
+      1-cours.pdf  2-feuille-1.pdf  3-corrige-1.pdf  4-feuille-2.pdf  5-corrige-2.pdf
 scripts/pdf/       génération des PDF : imprime les pages du site (build.ts)
 scripts/figures/   générateurs de figures (frise.py : frise depuis figures/frise.json ; cartes de géographie)
 ```

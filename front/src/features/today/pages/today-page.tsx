@@ -27,6 +27,9 @@ const titleOf = (today: Today) => {
   const name = today.firstName ?? '';
   const done = today.sessions.filter((s) => s.status === 'done').length;
   const left = today.sessions.some((s) => s.status !== 'done');
+  if (done > 2) {
+    return `Bravo, ${name} : ${done} séances aujourd’hui, plus que prévu`;
+  }
   if (done > 0 && !left) {
     return `Bien joué, ${name} : tes deux séances sont faites`;
   }

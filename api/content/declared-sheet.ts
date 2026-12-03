@@ -20,7 +20,7 @@ export interface DeclaredQuestion {
   question: Question;
   // l'identifiant écrit dans la marque : ex1-a
   id: string;
-  // la ligne de sa marque dans exercices-N.md (1 = première ligne du fichier)
+  // la ligne de sa marque dans feuille-N.md (1 = première ligne du fichier)
   line: number;
   // le texte qui suit la marque sur sa ligne (jusqu'au bout de sa cellule dans un tableau)
   after: string;
@@ -59,7 +59,7 @@ const loadSheet = (
   worksheet: 1 | 2,
   key: AnswerKeyDoc | null,
 ): DeclaredSheet | null => {
-  const file = path.join(dir, `exercices-${worksheet}.md`);
+  const file = path.join(dir, `feuille-${worksheet}.md`);
   if (!fs.existsSync(file)) {
     return null;
   }

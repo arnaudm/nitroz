@@ -37,7 +37,7 @@ Pour chaque chapitre :
 ## Organisation des fichiers
 Voir le [README](../../README.md) pour l'arborescence et la syntaxe des fiches.
 - Un dossier par parcours (programme et année), puis un dossier par chapitre : `chapitres/<parcours>/<matiere>/<CODE>-<nom>/` (ex. `chapitres/3eme-2026-2027/maths/M01-calculs-de-base/`). Voir [parcours.md](../../chapitres/3eme-2026-2027/parcours.md).
-- Dans chaque dossier : `cours.md`, `exercices-1.md`, `exercices-2.md`, `corrige.md`. Le type de fiche et le numéro viennent du nom du fichier, le code vient du dossier.
+- Dans chaque dossier : `cours.md`, `feuille-1.md`, `feuille-2.md`, `corrige.md`. Le type de fiche et le numéro viennent du nom du fichier, le code vient du dossier.
 - Frontmatter : seulement `titre` (et `duree` pour les exercices).
 - Une fiche de cours ou d'exercices doit tenir sur **1 page** : `npm run pdf` affiche ⚠️ sinon.
 

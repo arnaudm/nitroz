@@ -29,7 +29,7 @@ test.describe('séance', () => {
 
     await session.read.click();
 
-    await expect(session.currentStep).toContainText('Feuille');
+    await expect(session.currentStep).toContainText('Exercices');
     await expect(page).toHaveURL(/\/chapitre\/M01\/seance\/feuille-1$/);
     const first = session.lesson.getByRole('textbox').first();
     await first.fill('17');
@@ -100,7 +100,7 @@ test.describe('séance', () => {
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
       .analyze();
     expect(results.violations).toEqual([]);
-    await page.getByRole('link', { name: 'Reprendre ma séance' }).click();
+    await page.getByRole('link', { name: 'Continuer le cours' }).click();
     await expect(page).toHaveURL(/\/chapitre\/M01\/seance\/cours$/);
   });
 

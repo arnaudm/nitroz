@@ -40,7 +40,7 @@ export const KINDS: Record<Kind, { label: string; star: number }> = {
 export const STEPS: Record<Step, string> = {
   lesson: 'Fiche de cours',
   reminder: 'À retenir',
-  worksheet: 'Feuille',
+  worksheet: 'Exercices',
   result: 'Résultat',
   answer_key: 'Corrigé',
   summary: 'Bilan',

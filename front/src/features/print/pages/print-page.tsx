@@ -111,15 +111,6 @@ export function PrintPage() {
       ) : (
         <KeySheet {...common} questions={f.questions} expected={f.expected ?? undefined} />
       )}
-      {f.kind === 'feuille' && (
-        <footer className="bilan">
-          <strong>Mon bilan :</strong>
-          <span>☐ 😀 facile</span>
-          <span>☐ 🙂 moyen</span>
-          <span>☐ 😕 difficile</span>
-          <span className="revoir">À revoir : ……………………………………</span>
-        </footer>
-      )}
     </div>
   );
 }

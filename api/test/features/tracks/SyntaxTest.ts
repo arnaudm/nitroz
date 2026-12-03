@@ -20,7 +20,7 @@ const dirs: string[] = [];
 const chapterFiles = (body: string, key: string, header = '') => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'syntaxe-'));
   dirs.push(dir);
-  const file = path.join(dir, 'exercices-1.md');
+  const file = path.join(dir, 'feuille-1.md');
   fs.writeFileSync(file, `---\ntitre: Essai\nduree: 15 min\n${header}---\n\n${body}`);
   fs.writeFileSync(
     path.join(dir, 'corrige.md'),

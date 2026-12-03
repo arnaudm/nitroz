@@ -26,6 +26,10 @@ import {
   canView,
   currentPath,
   currentView,
+  isAnswerKeyView,
+  isResultView,
+  legacyResultPath,
+  resumeLabel,
   sessionPath,
   viewOfStep,
 } from '../paths';
@@ -59,13 +63,9 @@ function LessonStep({ session, view }: { session: StudySession; view: 'cours' | 
   return (
     <div
       data-m={session.chapter.subject}
-      // la fiche garde une longueur de ligne lisible, la largeur en plus va au plan et aux consignes
-      className="grid items-start gap-6.5 min-[861px]:grid-cols-[minmax(0,52rem)_300px] xl:grid-cols-[minmax(0,52rem)_22rem] 2xl:grid-cols-[minmax(13rem,1fr)_minmax(0,52rem)_minmax(18rem,1fr)]"
+      // même grille que la feuille, le résultat et le corrigé
+      className="grid items-start gap-6.5 min-[861px]:grid-cols-[minmax(0,1fr)_300px]"
     >
-      <FicheOutline
-        entries={fiche.entries}
-        className="hidden 2xl:sticky 2xl:top-23.5 2xl:block 2xl:w-full 2xl:max-w-72 2xl:justify-self-end"
-      />
       <div className="flex min-w-0 flex-col gap-5">
         <Paper
           subject={session.chapter.subject}
@@ -99,7 +99,7 @@ function LessonStep({ session, view }: { session: StudySession; view: 'cours' | 
           </details>
         )}
       </div>
-      <aside className="flex flex-col gap-3.5 min-[861px]:sticky min-[861px]:top-23.5 2xl:max-w-96">
+      <aside className="flex flex-col gap-3.5 min-[861px]:sticky min-[861px]:top-23.5 min-[861px]:max-h-[calc(100dvh-6.875rem)]">
         <Card className="flex flex-col gap-3.5 sm:px-5.5 sm:py-5">
           {reread ? (
             <>
@@ -126,6 +126,11 @@ function LessonStep({ session, view }: { session: StudySession; view: 'cours' | 
             </>
           )}
         </Card>
+        {/* sous la carte, le plan défile seul s'il dépasse l'écran */}
+        <FicheOutline
+          entries={fiche.entries}
+          className="hidden min-h-0 overflow-y-auto 2xl:block"
+        />
       </aside>
     </div>
   );
@@ -185,7 +190,7 @@ function NoSessionHere({
               Ta séance en cours porte sur {session.chapter.code} · {session.chapter.title}.
             </p>
             <div className="flex flex-wrap items-center gap-3">
-              <ButtonLink to={currentPath(session)}>Reprendre ma séance</ButtonLink>
+              <ButtonLink to={currentPath(session)}>{resumeLabel(session)}</ButtonLink>
               {!chapter.mastered && (
                 <Button variant="ghost" disabled={starting} onClick={work}>
                   {`Travailler ${code} à la place`}
@@ -298,13 +303,18 @@ export function SessionPage() {
   }
   // une étape pas accessible de cette séance : l'étape en cours, en remplaçant l'entrée
   if (!view || !canView(session, view)) {
-    return <Navigate to={currentPath(session)} replace state={location.state} />;
+    const to = etape === 'resultat' ? legacyResultPath(session) : currentPath(session);
+    return <Navigate to={to} replace state={location.state} />;
   }
 
   const steps = STEPS_OF[session.kind];
   const worksheetNumber = session.worksheet?.number ?? (session.kind === 'worksheet2' ? 2 : 1);
   const links = steps.map((step) => {
-    const target = viewOfStep(step, worksheetNumber);
+    // la feuille validée se relit au résultat, en lecture seule
+    const target = viewOfStep(
+      step === 'worksheet' && session.step !== 'worksheet' ? 'result' : step,
+      worksheetNumber,
+    );
     return target !== view && canView(session, target) ? sessionPath(code, target) : null;
   });
 
@@ -335,9 +345,9 @@ export function SessionPage() {
           session={session}
           worksheet={session.worksheet}
         />
-      ) : view === 'corrige' ? (
+      ) : isAnswerKeyView(view) ? (
         <AnswerKeySection session={session} />
-      ) : view === 'resultat' && session.worksheet && session.result ? (
+      ) : isResultView(view) && session.worksheet && session.result ? (
         <ResultSection
           // un nouvel essai validé repart des réponses notées
           key={`${session.result.attempt}-${session.step}`}

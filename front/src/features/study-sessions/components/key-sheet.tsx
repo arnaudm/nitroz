@@ -24,8 +24,8 @@ type KeySheetProps = {
 };
 
 // Une feuille sans réponse d'élève : la feuille corrigée de l'adulte (US-48), la réponse
-// attendue dans chaque champ et la bonne option cochée, les zones vides ; ou la feuille
-// vierge imprimée (US-49)
+// attendue dans chaque champ, la bonne option cochée, l'« Attendu » dans chaque zone ; ou
+// la feuille vierge imprimée (US-49)
 export function KeySheet({
   subject,
   subjectName,
@@ -87,11 +87,16 @@ export function KeySheet({
             <span className="rep vide" style={width} data-w={question.width} />
           );
         } else {
-          field = (
-            <span
-              className={`redac vide${question.kind === 'calc' ? ' calc' : ''}`}
-              style={{ ['--l' as string]: question.lines ?? 3 }}
-            />
+          const zone = question.kind === 'calc' ? ' calc' : '';
+          const lines = { ['--l' as string]: question.lines ?? 3 };
+          field = answer?.attendu ? (
+            <span className={`redac attendue${zone}`} style={lines}>
+              <span className="attendu-label">Attendu : </span>
+              {/* Contenu de confiance : le critère « Attendu » de la zone, rendu par l'API */}
+              <span dangerouslySetInnerHTML={{ __html: answer.attendu }} />
+            </span>
+          ) : (
+            <span className={`redac vide${zone}`} style={lines} />
           );
         }
         return createPortal(field, slot.element, `${slot.ref}-${slot.option ?? ''}`);

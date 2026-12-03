@@ -39,10 +39,10 @@ export interface PrintFiche {
 // Le nom du PDF de chaque fiche, à côté des sources
 export const PDF_NAMES: Record<Printed, string> = {
   cours: '1-cours.pdf',
-  'feuille-1': '2-exercices-1.pdf',
-  'feuille-2': '3-exercices-2.pdf',
-  'corrige-1': '8-corrige-1.pdf',
-  'corrige-2': '9-corrige-2.pdf',
+  'feuille-1': '2-feuille-1.pdf',
+  'feuille-2': '4-feuille-2.pdf',
+  'corrige-1': '3-corrige-1.pdf',
+  'corrige-2': '5-corrige-2.pdf',
 };
 
 // Une question imprimée : une zone a le nombre de lignes déclaré dans sa marque
@@ -64,7 +64,7 @@ export const printedOf = (dir: string): Printed[] =>
       return fs.existsSync(path.join(dir, 'cours.md'));
     }
     const n = fiche.slice(-1);
-    const sheet = path.join(dir, `exercices-${n}.md`);
+    const sheet = path.join(dir, `feuille-${n}.md`);
     if (!fs.existsSync(sheet)) {
       return false;
     }
@@ -111,7 +111,7 @@ export const printFiche = (
     };
   }
   const number = Number(fiche.slice(-1)) as 1 | 2;
-  const file = path.join(dir, `exercices-${number}.md`);
+  const file = path.join(dir, `feuille-${number}.md`);
   const keyFile = path.join(dir, 'corrige.md');
   if (!fs.existsSync(file)) {
     return null;

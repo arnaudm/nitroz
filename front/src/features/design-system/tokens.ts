@@ -48,6 +48,8 @@ export const COLORS: Record<string, SwatchSpec[]> = {
     ['--paper-ok-soft', 'Juste, fond papier', 'champ juste sur la fiche'],
     ['--paper-redo', 'À revoir, papier', 'sur la fiche'],
     ['--paper-redo-soft', 'À revoir, fond papier', 'champ à revoir sur la fiche'],
+    ['--paper-wrong', 'Faux, papier', 'au corrigé, à la place d’« à revoir »'],
+    ['--paper-wrong-soft', 'Faux, fond papier', 'champ faux au corrigé'],
   ],
   paper: [
     ['--paper', 'Papier', 'fond des fiches'],

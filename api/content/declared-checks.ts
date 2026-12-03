@@ -131,7 +131,7 @@ const syntax = (sheet: DeclaredSheet): Problem[] => {
     const number = i + 1;
     const isRow = line.trim().startsWith('|');
     if (line.startsWith('## ')) {
-      const m = /^## Exercice (\d+)(?: ⭐)?(?: : .+)?$/.exec(line);
+      const m = /^## Exercice (\d+)(?: 🎓)?(?: : .+)?$/.exec(line);
       if (!m) {
         at(number, `titre d'exercice mal écrit ${quote(line, 40)}`);
       } else if (Number(m[1]) !== expected) {
@@ -874,6 +874,6 @@ export const problemsOf = (chapter: DeclaredChapter): Problem[] => [
   }).map((d) => ({ ...d, error: false })),
 ];
 
-// « …/exercices-1.md:48 H01-f1-ex3-f : zone sous un tableau (vérification 2) »
+// « …/feuille-1.md:48 H01-f1-ex3-f : zone sous un tableau (vérification 2) »
 export const describeProblem = (p: Problem, root: string) =>
   `${path.relative(root, p.file)}:${p.line} ${p.ref} : ${p.detail} (vérification ${p.check}${p.error ? ', erreur' : ''})`;

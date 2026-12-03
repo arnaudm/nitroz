@@ -51,7 +51,7 @@ const plain = (heading: string) =>
 const headings = (text: string) =>
   [...text.matchAll(/^## (.+)$/gm)].map(([, heading]) => plain(heading));
 
-const readWorksheet = (file: string): Worksheet | undefined => {
+export const readWorksheet = (file: string): Worksheet | undefined => {
   if (!fs.existsSync(file)) {
     return undefined;
   }
@@ -59,8 +59,12 @@ const readWorksheet = (file: string): Worksheet | undefined => {
   return {
     minutes: Number.parseInt(frontMatter(text).duree ?? '', 10) || 15,
     exercises: headings(text).map((heading) => {
-      const m = heading.match(/^(Exercice \d+)\s*:\s*(.*)$/);
-      return m ? { label: m[1], title: m[2] } : { label: heading, title: '' };
+      // « Exercice 3 🎓 : Titre » : le 🎓 passe en fin de titre, comme dans les fiches actuelles
+      const m = heading.match(/^(Exercice \d+)( 🎓)?\s*(?::\s*(.*))?$/);
+      if (!m) {
+        return { label: heading, title: '' };
+      }
+      return { label: m[1], title: [m[3], m[2]?.trim()].filter(Boolean).join(' ') };
     }),
   };
 };
@@ -86,8 +90,8 @@ export const getChapterContent = (trackCode: string, code: string): ChapterConte
       title: frontMatter(lesson).titre || chapter.name,
       program: headings(lesson).map((h) => h.replace(/^\d+\.\s*/, '')),
       worksheets: {
-        1: readWorksheet(path.join(dir, 'exercices-1.md')),
-        2: readWorksheet(path.join(dir, 'exercices-2.md')),
+        1: readWorksheet(path.join(dir, 'feuille-1.md')),
+        2: readWorksheet(path.join(dir, 'feuille-2.md')),
       },
     };
   }
@@ -155,7 +159,7 @@ export const getWorksheetForm = (
     return forms.get(key)!;
   }
   const dir = chapterDir(trackCode, code);
-  const file = dir ? path.join(dir, `exercices-${worksheet}.md`) : null;
+  const file = dir ? path.join(dir, `feuille-${worksheet}.md`) : null;
   const form =
     dir && file && fs.existsSync(file)
       ? formOfFiles(
@@ -194,7 +198,7 @@ export const getCorrectedSheet = (
   const dir = chapterDir(trackCode, code);
   const sheet = dir
     ? correctedSheetOfFiles(
-        path.join(dir, `exercices-${worksheet}.md`),
+        path.join(dir, `feuille-${worksheet}.md`),
         path.join(dir, 'corrige.md'),
         code,
         worksheet,
@@ -288,7 +292,9 @@ export const correctedSheetOfFiles = (
   const html = correctedSheetHtml(form.html, keyFile, worksheet, (name) => `${figures}${name}`, {
     forStudent,
   });
-  return html === null ? null : { form, html, expected: expectedAnswers(form.questions) };
+  return html === null
+    ? null
+    : { form, html, expected: expectedAnswers(form.questions, { forStudent }) };
 };
 
 // Une feuille telle que l'IA la lit : chaque champ en [...], les options des choix avec
@@ -358,7 +364,7 @@ export const getZoneForAi = (
   if (!dir) {
     return null;
   }
-  const fiche = path.join(dir, `exercices-${worksheet}.md`);
+  const fiche = path.join(dir, `feuille-${worksheet}.md`);
   const key = keySheetOf(readAnswerKey(path.join(dir, 'corrige.md')), worksheet);
   return key && fs.existsSync(fiche)
     ? zoneForAi(fs.readFileSync(fiche, 'utf8'), key, question)

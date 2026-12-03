@@ -477,7 +477,10 @@ def afrique_ouest(lab):
             b.append(f'<polygon points="{apts(r)}"/>')
     b.append('</clipPath>')
     b.append(f'<pattern id="ao-sahel-{lab["id"]}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
-             f'<line x1="0" y1="0" x2="0" y2="5" style="stroke:#b8860b;stroke-width:1.6"/></pattern></defs>')
+             f'<line x1="0" y1="0" x2="0" y2="5" style="stroke:#b8860b;stroke-width:1.6"/></pattern>'
+             f'<clipPath id="ao-cadre-{lab["id"]}"><rect x="0" y="0" width="{AW:.1f}" height="{AH:.1f}"/></clipPath></defs>')
+    # les pays voisins sont tracés en entier : la carte les coupe à son cadre
+    b.append(f'<g clip-path="url(#ao-cadre-{lab["id"]})">')
     b.append(f'<rect x="0" y="0" width="{AW:.1f}" height="{AH:.1f}" style="fill:{SEA};stroke:none"/>')
     for a3, r in PAYS:
         fill = LAND if a3 in OUEST else '#e4e2dc'
@@ -527,6 +530,7 @@ def afrique_ouest(lab):
     b.append(txt(x, y, 'Niger', 7, 'middle', BLUE, True, halo=False))
     x, y = A(24.5, 4)
     b.append(txt(x, y, 'Sahara', 8, 'middle', GREY, True))
+    b.append('</g>')
     # légende
     LEG = 70
     y0 = AH + 4

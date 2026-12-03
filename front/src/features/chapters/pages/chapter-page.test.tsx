@@ -84,11 +84,30 @@ describe('ChapterPage', () => {
     );
     renderChapter(aChapter({ ongoing: true }));
 
-    const resume = await screen.findByRole('link', { name: 'Reprendre ma séance' });
-    await expect.poll(() => resume.getAttribute('href')).toBe('/chapitre/M01/seance/resultat');
+    const resume = await screen.findByRole('link', { name: 'Voir mon résultat' });
+    expect(resume).toHaveAttribute('href', '/chapitre/M01/seance/resultat-1');
+    expect(screen.getByText('Séance en cours : résultat 1.')).toBeInTheDocument();
     expect(
       screen.queryByRole('button', { name: 'Travailler ce chapitre' }),
     ).not.toBeInTheDocument();
+  });
+
+  it('nomme la feuille qu’on reprend, et l’étoile en jeu', async () => {
+    server.use(
+      http.get('/api/study-sessions/current', () =>
+        HttpResponse.json(aStudySession({ kind: 'worksheet2', step: 'worksheet', stars: 1 })),
+      ),
+    );
+    const { container } = renderChapter(aChapter({ ongoing: true }));
+
+    const resume = await screen.findByRole('link', { name: 'Continuer la feuille 2' });
+    expect(resume).toHaveAttribute('href', '/chapitre/M01/seance/feuille-2');
+    expect(
+      screen.getByText('Feuille 2 commencée : tes réponses sont gardées.'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('en cours')).toBeInTheDocument();
+    expect(screen.queryByText(/prévue/)).not.toBeInTheDocument();
+    expect(container.querySelectorAll('ol li svg')[1]).toHaveClass('stroke-gold');
   });
 
   it('propose de relire le cours d’un chapitre terminé', async () => {

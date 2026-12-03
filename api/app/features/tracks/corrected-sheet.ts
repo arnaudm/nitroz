@@ -7,12 +7,15 @@ import type { Question } from './worksheet';
 
 // La feuille corrigée (US-48) : la feuille elle-même, avec sous chaque exercice son
 // explication, lue dans le corrigé, et à part la réponse attendue de chaque question.
-// Jamais les autres formes, les options, une cible, les critères ni le bloc de correction.
+// Jamais les autres formes, les options, une cible, « Accepté », « À revoir » ni le bloc
+// de correction ; « Attendu » d'une zone, pour l'adulte seulement.
 
 // Un champ : sa première forme, en HTML (une formule rendue). Un choix : ses bonnes options.
+// Une zone, pour l'adulte : son « Attendu », en HTML.
 export interface ExpectedAnswer {
   html?: string;
   options?: number[];
+  attendu?: string;
 }
 
 const escapeHtml = (s: string) =>
@@ -22,8 +25,11 @@ const escapeHtml = (s: string) =>
 const shownForm = (form: string) => (form.includes('$') ? renderInline(form) : escapeHtml(form));
 
 // La réponse attendue d'une question, telle que la feuille corrigée la montre ; null pour
-// une zone, ou une question sans entrée dans le corrigé
-export const expectedOf = (q: Question): ExpectedAnswer | null => {
+// une question sans entrée dans le corrigé, ou pour une zone sur la feuille de l'élève
+export const expectedOf = (
+  q: Question,
+  { forStudent }: { forStudent: boolean },
+): ExpectedAnswer | null => {
   if (!q.entry) {
     return null;
   }
@@ -31,7 +37,11 @@ export const expectedOf = (q: Question): ExpectedAnswer | null => {
     return q.correct?.length ? { options: q.correct } : null;
   }
   if (q.kind !== 'text') {
-    return null;
+    const attendu = q.entry.criteria
+      .filter((c) => c.kind === 'Attendu')
+      .map((c) => c.text)
+      .join(' ');
+    return !forStudent && attendu ? { attendu: renderInline(attendu) } : null;
   }
   const shown =
     q.format === 'liste'
@@ -40,10 +50,10 @@ export const expectedOf = (q: Question): ExpectedAnswer | null => {
   return shown ? { html: shownForm(shown) } : null;
 };
 
-export const expectedAnswers = (questions: Question[]) =>
+export const expectedAnswers = (questions: Question[], options: { forStudent: boolean }) =>
   Object.fromEntries(
     questions.flatMap((q) => {
-      const expected = expectedOf(q);
+      const expected = expectedOf(q, options);
       return expected ? [[q.ref, expected]] : [];
     }),
   ) as Record<string, ExpectedAnswer>;

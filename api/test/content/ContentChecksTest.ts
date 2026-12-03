@@ -35,13 +35,13 @@ describe('content : H01 avant et après sa reprise', () => {
     const found = old.map((d) => [d.check, d.ref, path.basename(d.file), d.line]);
     for (const expected of [
       // le tableau vrai/faux suivi directement de sa zone de rédaction
-      [2, 'H01-f1-ex3-f', 'exercices-1.md', 49],
+      [2, 'H01-f1-ex3-f', 'feuille-1.md', 49],
       // « août 1914 → début de la guerre »
-      [7, 'H01-f1-ex1', 'exercices-1.md', 8],
+      [7, 'H01-f1-ex1', 'feuille-1.md', 8],
       // le modèle de développement construit sans lignes vides
       [6, 'H01-f2-ex2', 'corrige.md', 78],
       // [rédaction … 8 lignes] pour « 8 à 10 lignes »
-      [5, 'H01-f2-ex2-a', 'exercices-2.md', 39],
+      [5, 'H01-f2-ex2-a', 'feuille-2.md', 39],
     ]) {
       assert.ok(
         found.some((f) => JSON.stringify(f) === JSON.stringify(expected)),
@@ -67,7 +67,7 @@ describe('content/a-reprendre : la liste des défauts connus', () => {
   const defect: Defect = {
     check: 2,
     ref: 'H01-f1-ex3-f',
-    file: 'exercices-1.md',
+    file: 'feuille-1.md',
     line: 49,
     detail: 'zone sous un tableau',
   };

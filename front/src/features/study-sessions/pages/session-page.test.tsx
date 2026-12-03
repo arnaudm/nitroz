@@ -67,6 +67,22 @@ const aWorksheet = (attempt = 1) => ({
   calculator: null,
 });
 
+const aResult = (): NonNullable<StudySession['result']> => ({
+  score: 50,
+  passed: false,
+  attempt: 1,
+  improved: null,
+  marks: { 'M01-f1-ex1-a': false },
+  hints: {},
+  exerciseHints: {},
+  feedback: {},
+  redoCount: 1,
+  editable: ['M01-f1-ex1-a'],
+  pending: false,
+  canRetry: true,
+  aiUngraded: 0,
+});
+
 describe('SessionPage', () => {
   it('montre la fiche de cours sur papier, à la première étape', async () => {
     server.use(current(aSession()));
@@ -108,7 +124,7 @@ describe('SessionPage', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'J’ai lu, à la feuille' }));
 
     expect(read).toBe(true);
-    expect(await screen.findByRole('listitem', { current: 'step' })).toHaveTextContent('Feuille');
+    expect(await screen.findByRole('listitem', { current: 'step' })).toHaveTextContent('Exercices');
     await expect.poll(location).toBe('/chapitre/M01/seance/feuille-1');
     expect(document.title).toBe('Feuille 1 · M01 · Nitroz');
     // la fiche déjà lue se rouvre depuis les étapes
@@ -192,7 +208,7 @@ describe('SessionPage', () => {
       await screen.findByRole('heading', { name: 'Pas de séance sur ce chapitre' }),
     ).toBeInTheDocument();
     expect(screen.getByText(/porte sur M01 · Calculs de base/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Reprendre ma séance' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Continuer la feuille 1' })).toHaveAttribute(
       'href',
       '/chapitre/M01/seance/feuille-1',
     );
@@ -203,7 +219,7 @@ describe('SessionPage', () => {
   it('une étape pas encore ouverte ramène à l’étape en cours', async () => {
     server.use(current(aSession()));
 
-    renderAt('corrige');
+    renderAt('corrige-1');
 
     await expect.poll(location).toBe('/chapitre/M01/seance/cours');
     expect(
@@ -221,7 +237,7 @@ describe('SessionPage', () => {
       '/chapitre/M01/seance/feuille-1',
     );
     // l'étape en cours, dans le fil, ramène aussi à la feuille
-    expect(screen.getByRole('link', { name: 'Feuille' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Exercices' })).toHaveAttribute(
       'href',
       '/chapitre/M01/seance/feuille-1',
     );
@@ -234,7 +250,7 @@ describe('SessionPage', () => {
         aSession({
           kind: 'worksheet2',
           step: 'result',
-          worksheet: aWorksheet(),
+          worksheet: { ...aWorksheet(), number: 2 },
           result: {
             score: 50,
             passed: false,
@@ -242,6 +258,7 @@ describe('SessionPage', () => {
             improved: null,
             marks: { 'M01-f1-ex1-a': false },
             hints: {},
+            exerciseHints: {},
             feedback: {},
             redoCount: 1,
             editable: ['M01-f1-ex1-a'],
@@ -253,12 +270,82 @@ describe('SessionPage', () => {
       ),
     );
 
-    renderAt('resultat');
+    renderAt('resultat-2');
 
     expect(await screen.findByRole('link', { name: 'Relire la fiche' })).toHaveAttribute(
       'href',
       '/chapitre/M01/seance/cours',
     );
+  });
+
+  it('le résultat porte le numéro de sa feuille : l’autre numéro y ramène', async () => {
+    server.use(current(aSession({ step: 'result', worksheet: aWorksheet(), result: aResult() })));
+
+    renderAt('resultat-2');
+
+    await expect.poll(location).toBe('/chapitre/M01/seance/resultat-1');
+    expect(await screen.findByText('Essai 1 sur 3')).toBeInTheDocument();
+  });
+
+  it('l’ancienne adresse du résultat mène au résultat de la feuille, rouvert depuis le corrigé', async () => {
+    server.use(
+      current(
+        aSession({
+          kind: 'worksheet2',
+          step: 'answer_key',
+          worksheet: { ...aWorksheet(), number: 2 },
+          result: aResult(),
+        }),
+      ),
+    );
+
+    renderAt('resultat');
+
+    await expect.poll(location).toBe('/chapitre/M01/seance/resultat-2');
+    expect(await screen.findByRole('link', { name: 'Retour au corrigé' })).toHaveAttribute(
+      'href',
+      '/chapitre/M01/seance/corrige-2',
+    );
+  });
+
+  it('l’ancienne adresse du corrigé mène au corrigé de la feuille', async () => {
+    server.use(
+      current(
+        aSession({
+          kind: 'worksheet2',
+          step: 'answer_key',
+          worksheet: { ...aWorksheet(), number: 2 },
+          result: aResult(),
+        }),
+      ),
+    );
+
+    renderAt('corrige');
+
+    await expect.poll(location).toBe('/chapitre/M01/seance/corrige-2');
+    expect(document.title).toBe('Corrigé 2 · M01 · Nitroz');
+  });
+
+  it('au corrigé, rouvre la fiche même sans question à revoir, et la feuille au résultat', async () => {
+    server.use(
+      current(
+        aSession({
+          step: 'answer_key',
+          worksheet: aWorksheet(),
+          result: { ...aResult(), score: 100, passed: true, redoCount: 0 },
+        }),
+      ),
+    );
+
+    renderAt('resultat-1');
+
+    expect(await screen.findByRole('link', { name: /Fiche de cours/ })).toHaveAttribute(
+      'href',
+      '/chapitre/M01/seance/cours',
+    );
+    // relue depuis le corrigé, la feuille ne se modifie plus et se télécharge
+    expect(screen.getByRole('textbox', { name: 'a) 5 + 3 =' })).toHaveAttribute('readonly');
+    expect(screen.getByRole('button', { name: 'Télécharger en PDF' })).toBeInTheDocument();
   });
 
   it('dit qu’une séance a été arrêtée pour une autre, sur un autre chapitre', async () => {

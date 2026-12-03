@@ -62,14 +62,16 @@ Retirés de la première version le 24/11/2026, à réintégrer.
 - chaque feuille réussie, donc chaque étoile (`attempts.passed`) ;
 - les jours de série, qui se déduisent des séances et des jours de révision (`study_schedules`).
 
-## Squad : voir l'avancement de ses amis
+## Team : voir l'avancement de ses amis
 
-Elle correspond aux écrans « squad » et « salle d'étude » que l'élève a aimés dans les maquettes.
+Elle correspond aux écrans « squad » et « salle d'étude » que l'élève a aimés dans les maquettes. Appelée « squad » jusqu'au 03/12/2026, puis « team » dans le site, au choix de l'utilisateur.
 
-- On rejoint une squad d'amis par un code d'invitation, avec l'accord du parent : beaucoup d'élèves ont moins de 15 ans (RGPD).
+**Première marche le 03/12/2026** : [US-53](us/US-53.md) crée le lien entre deux élèves, par un lien d'ami avec un code, et l'accord des deux parents. Les amis ne s'y voient que par le prénom et l'avatar ; [US-54](us/US-54.md) leur montre la semaine l'un de l'autre, dans l'onglet « Ma team ». Restent les encouragements et l'objectif commun.
+
+- On rejoint une team d'amis par un code d'invitation, avec l'accord du parent : beaucoup d'élèves ont moins de 15 ans (RGPD).
 - On voit l'effort, jamais les notes : séances de la semaine, série, étoiles. Ni réponses, ni pourcentages.
 - Des encouragements prédéfinis (un emoji, « Bien joué ! »), pas de texte libre : ni modération ni harcèlement possibles. Ça reste cohérent avec « pas de chat ».
-- Un objectif commun plutôt qu'une compétition : « La squad a fait 38 séances cette semaine, objectif 50 ».
+- Un objectif commun plutôt qu'une compétition : « La team a fait 38 séances cette semaine, objectif 50 ».
 - Aucun classement.
 
 

@@ -23,6 +23,7 @@ import {
   zoneForAi,
   keySheetOf,
   readAnswerKey,
+  readWorksheet,
 } from '../../../app/features/tracks/chapters.service';
 import type { Question } from '../../../app/features/tracks/worksheet';
 import type { StudySessionRow } from '../../../app/models/StudySession';
@@ -80,7 +81,7 @@ const write = ({ code, worksheet, fiche, corrige }: Chapter) => {
     path.join(dir, 'figures', 'frequence-cardiaque.svg'),
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"></svg>',
   );
-  fs.writeFileSync(path.join(dir, `exercices-${worksheet}.md`), fiche);
+  fs.writeFileSync(path.join(dir, `feuille-${worksheet}.md`), fiche);
   fs.writeFileSync(path.join(dir, 'corrige.md'), corrige);
   return dir;
 };
@@ -91,7 +92,7 @@ const problems = (chapter: Chapter) =>
 const formOf = (chapter: Chapter) => {
   const dir = write(chapter);
   return formOfFiles(
-    path.join(dir, `exercices-${chapter.worksheet}.md`),
+    path.join(dir, `feuille-${chapter.worksheet}.md`),
     path.join(dir, 'corrige.md'),
     chapter.code,
     chapter.worksheet,
@@ -103,7 +104,7 @@ const formOf = (chapter: Chapter) => {
 const corrected = (chapter: Chapter, forStudent: boolean) => {
   const dir = write(chapter);
   return correctedSheetOfFiles(
-    path.join(dir, `exercices-${chapter.worksheet}.md`),
+    path.join(dir, `feuille-${chapter.worksheet}.md`),
     path.join(dir, 'corrige.md'),
     chapter.code,
     chapter.worksheet,
@@ -185,6 +186,28 @@ describe('le format de US-52, sur des feuilles de test', function () {
         ],
       );
       assert.strictEqual(form.calculator, false);
+    });
+
+    it('lit le titre de chaque exercice, le 🎓 en fin de titre', () => {
+      const m01 = example('M01');
+      const dir = write(m01);
+      assert.deepStrictEqual(readWorksheet(path.join(dir, 'feuille-1.md'))?.exercises, [
+        { label: 'Exercice 1', title: 'Échauffement' },
+        { label: 'Exercice 2', title: 'Détailler un calcul' },
+        { label: 'Exercice 3', title: 'Développer et raisonner 🎓' },
+      ]);
+      const old = write(
+        edit(
+          m01,
+          'fiche',
+          '## Exercice 3 🎓 : Développer et raisonner',
+          '## Exercice 3 : Développer et raisonner 🎓',
+        ),
+      );
+      assert.strictEqual(
+        readWorksheet(path.join(old, 'feuille-1.md'))?.exercises[2].title,
+        'Développer et raisonner 🎓',
+      );
     });
 
     it('nomme les options : le texte qui suit le rond, ou l’en-tête de la colonne', () => {
@@ -406,10 +429,30 @@ describe('le format de US-52, sur des feuilles de test', function () {
       assert.match(expected['M01-f1-ex3-a'].html!, /class="katex"[\s\S]*<math/);
       // choix : le rang de la bonne option (« non »)
       assert.deepStrictEqual(expected['M01-f1-ex3-d'], { options: [1] });
-      // zones : rien
+      // zones : rien pour l'élève
       assert.strictEqual(expected['M01-f1-ex2-a'], undefined);
       assert.strictEqual(expected['M01-f1-ex3-e'], undefined);
-      assert.doesNotMatch(JSON.stringify(expected), /dans l|toute écriture|unité|Attendu|cible/);
+      assert.doesNotMatch(
+        JSON.stringify(expected),
+        /dans l|toute écriture|unité|Attendu|attendu|cible|négatif|parenthèse/,
+      );
+    });
+
+    it('l’adulte lit l’« Attendu » de chaque zone, sans « Accepté » ni « À revoir »', () => {
+      const { expected } = corrected(example('M01'), false);
+      assert.deepStrictEqual(expected['M01-f1-ex3-e'], {
+        attendu:
+          "le carré d'un nombre n'est jamais <strong>négatif</strong>, donc aucun nombre n'a pour carré −9.",
+      });
+      // un calcul : ses critères, jamais sa cible
+      assert.match(expected['M01-f1-ex2-a'].attendu!, /^des étapes exactes qui calculent/);
+      assert.doesNotMatch(
+        JSON.stringify(expected),
+        /Accepté|À revoir|regroupées|racine d|cible|\\div/,
+      );
+      // les champs et les choix ne changent pas
+      assert.deepStrictEqual(expected['M01-f1-ex1-a'], { html: '17' });
+      assert.deepStrictEqual(expected['M01-f1-ex3-d'], { options: [1] });
     });
 
     it('une forme de texte s’affiche telle qu’écrite, échappée', () => {
@@ -635,19 +678,25 @@ describe('le format de US-52, sur des feuilles de test', function () {
       const q = (id: string) => form.questions.find((x) => x.ref === `M01-f1-${id}`)!;
       const hints = hintsOf(form, [q('ex1-a'), q('ex1-b'), q('ex1-c')], {}, 1);
       assert.deepStrictEqual(hints, {
-        'M01-f1-ex1-a': 'Commence par les × et les ÷, puis les + et les −.',
-        'M01-f1-ex1-c':
-          'Place les nombres sur une droite graduée : le plus petit est le plus à gauche.',
+        questions: {
+          'M01-f1-ex1-c':
+            'Place les nombres sur une droite graduée : le plus petit est le plus à gauche.',
+        },
+        exercises: { 1: 'Commence par les × et les ÷, puis les + et les −.' },
       });
       const second = hintsOf(form, [q('ex1-a')], {}, 2);
-      assert.deepStrictEqual(second, { 'M01-f1-ex1-a': "Dans a), calcule d'abord 3×4." });
+      assert.deepStrictEqual(second, {
+        questions: {},
+        exercises: { 1: "Dans a), calcule d'abord 3×4." },
+      });
     });
 
     it('un retour de la correction passe avant l’indice', () => {
       const form = formOf(example('M01'));
       const [a, b] = form.questions;
       assert.deepStrictEqual(hintsOf(form, [a, b], { [a.ref]: 'Presque !' }, 1), {
-        [b.ref]: 'Commence par les × et les ÷, puis les + et les −.',
+        questions: {},
+        exercises: { 1: 'Commence par les × et les ÷, puis les + et les −.' },
       });
       assert.match(hintOf(form.questions[3]), /Écris chaque étape/);
     });
@@ -800,6 +849,8 @@ describe('le format de US-52, sur des feuilles de test', function () {
         ['duree: 15 min', 'duree: 15 min\nniveau: 3ème', 'M01-f1'],
         ['calculatrice: non', 'calculatrice: peut-être', 'M01-f1'],
         ['## Exercice 2 :', '## Exercice 4 :', 'M01-f1'],
+        // le ⭐ est réservé aux étoiles gagnées, le type brevet se marque 🎓
+        ['## Exercice 3 🎓 :', '## Exercice 3 ⭐ :', 'M01-f1'],
         [
           'Explique pourquoi.\n\n[rédaction ex3-e 2 lignes]',
           'Explique pourquoi. [rédaction ex3-e 2 lignes]',
@@ -963,5 +1014,8 @@ describe('le corrigé d’un chapitre, tel que le site l’envoie', function () 
     assert.doesNotMatch(shown, /Pour le parent|ex\d+-[a-z]|Attendu|::: correction/);
     assert.match(adult.html, /Pour le parent/);
     assert.doesNotMatch(adult.html, /Attendu|::: correction/);
+    // l'« Attendu » des zones part à part, vers l'adulte seulement
+    assert.doesNotMatch(JSON.stringify(student.expected), /attendu/);
+    assert.ok(Object.values(adult.expected).some((e) => e.attendu));
   });
 });

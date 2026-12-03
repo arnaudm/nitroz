@@ -19,6 +19,8 @@ Un terme métier a toujours la même traduction :
 | adulte qui suit un élève | `follower` |
 | niveau d'accès : suivi complet, encouragement | `access` : `full`, `encouragement` |
 | accord du parent | `parent_consent` |
+| ami, amitié, lien d'ami (son code) | `friend`, `friendship`, `friend_code` |
+| team (l'élève et ses amis) | `team` |
 | lien de connexion (lien magique) | `login_link` |
 | jours de séance | `study_schedule` |
 | parcours (programme et année) | `track` |
@@ -50,6 +52,7 @@ erDiagram
   users ||--o{ login_links : "reçoit"
   users ||--o{ followers : "élève suivi par"
   users ||--o{ followers : "adulte qui suit"
+  users ||--o{ friendships : "élève : est ami"
   users ||--o{ study_schedules : "élève : a choisi"
   users ||--o{ study_sessions : "élève : fait"
   study_sessions ||--o{ attempts : "jusqu'à 3"
@@ -66,6 +69,7 @@ Les domaines correspondent aux dossiers `features/` prévus :
 |---|---|
 | `accounts` | tables `users`, `study_schedules`, `login_links` |
 | `family` | table `followers` |
+| `friends` | table `friendships` (US-53) |
 | `content` | pas de table : les fiches Markdown de `chapitres/<parcours>/` |
 | `study-sessions` | tables `study_sessions`, `attempts`, `answers` |
 | `progress` | tables `chapter_progress` (recalculable, voir plus bas) et `confusions` |
@@ -93,6 +97,7 @@ Une personne : un élève ou un adulte qui suit des élèves, selon `role`. Les 
 | `avatar` | VARCHAR(20) | `fox`, `cat`… |
 | `parent_consent_at` | DATETIME | NULL tant que le parent prévenu à l'inscription n'a pas confirmé. Le compte fonctionne quand même : l'élève n'est jamais bloqué |
 | `onboarded_at` | DATETIME | NULL tant que la bienvenue n'est pas faite |
+| `friend_code` | CHAR(6) | unique. Le code du lien d'ami (US-53) : 6 caractères parmi 32, sans 0, O, 1 ni I, en majuscules. Créé à l'inscription ; « Changer mon lien » le remplace |
 
 Les colonnes `student_id` des autres tables désignent un compte de rôle `student`.
 
@@ -170,6 +175,23 @@ Unique : (`student_id`, `email`). Le parent donné à l'inscription n'est pas un
 
 **Le corrigé, côté adulte.** Le corrigé d'une feuille n'est envoyé à un adulte qu'une fois que l'élève a terminé une séance sur cette feuille (`study_sessions.finished_at` renseigné, même `chapter` et même `worksheet`). Rien à stocker.
 
+## Amis
+
+### `friendships`
+
+Le lien entre deux élèves amis (US-53). Une ligne par paire, créée quand l'un ajoute l'autre par son lien ou son code, effacée quand l'un des deux retire l'autre.
+
+| Colonne | Type | Note |
+|---|---|---|
+| `id` | INT | |
+| `student_id` | INT | le plus petit des deux identifiants |
+| `friend_id` | INT | le plus grand : une paire n'a qu'un ordre, que Léo ajoute Zoé ou l'inverse |
+| `created_at` | DATETIME | |
+
+Unique : (`student_id`, `friend_id`). Les deux sont des comptes `student`, différents.
+
+**En attente** : calculé, pas stocké. Une amitié ne s'affiche avec prénom et avatar qu'une fois les deux `users.parent_consent_at` renseignés ; avant, elle compte dans la limite de 30 amis.
+
 ## Contenu
 
 Pas de table. Le contenu est écrit en Markdown, versionné dans git, et le serveur le lit directement, **à la demande**. Les consignes de rédaction sont dans [chapitres/README.md](../../chapitres/README.md).
@@ -181,8 +203,8 @@ chapitres/3eme-2026-2027/
   parcours.md            nom, programme, examen, ouvert ou non
   maths.md               liste des chapitres prévus en maths : code, nom, ordre, thème
   maths/M01-calculs-de-base/
-    cours.md  exercices-1.md  exercices-2.md  corrige.md
-    figures/  1-cours.pdf  2-exercices-1.pdf  …
+    cours.md  feuille-1.md  feuille-2.md  corrige.md
+    figures/  1-cours.pdf  2-feuille-1.pdf  …
 chapitres/3eme-2027-2028/  …   la saison suivante, le moment venu
 ```
 
@@ -367,7 +389,7 @@ Les règles elles-mêmes (étoiles, séances du jour, semaine, récompenses, sé
 
 ## Suppression et conservation
 
-- **Supprimer un compte élève** efface tout ce qui le concerne : `study_schedules`, `followers`, `study_sessions`, `attempts`, `answers`, `chapter_progress`, `confusions`, `rewards`, `login_links`, `error_reports`, puis sa ligne `users`. Les clés étrangères sont en `ON DELETE CASCADE` depuis `users`.
+- **Supprimer un compte élève** efface tout ce qui le concerne : `study_schedules`, `followers`, `friendships` (des deux côtés), `study_sessions`, `attempts`, `answers`, `chapter_progress`, `confusions`, `rewards`, `login_links`, `error_reports`, puis sa ligne `users`. Les clés étrangères sont en `ON DELETE CASCADE` depuis `users`.
 - **Supprimer un compte adulte** efface ses `followers` et ses `error_reports` : l'élève garde tout, récompenses comprises (`rewards.created_by` passe à NULL).
 - **Parent qui ne répond pas** : le compte de l'élève reste ouvert. Le parent est relancé par e-mail au bout de 3 et 10 jours (`followers.reminders`), par une tâche qui tourne toutes les heures dans le processus de l'API ; `parent_consent_at` reste vide, ce qui se voit dans les statistiques.
 - **Comptes inactifs** (US-37) : un élève est supprimé après 6 mois sans visite (`users.last_seen_at`), averti 30 jours puis 7 jours avant. Un élève jamais activé l'est au bout de 30 jours. Un adulte l'est quand le dernier élève qu'il suit est supprimé. La durée est annoncée dans la page « Tes données ».

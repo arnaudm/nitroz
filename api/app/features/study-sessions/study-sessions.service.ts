@@ -260,6 +260,7 @@ export const describe = async (session: StudySessionRow) => {
       }),
     );
     const canRetry = session.step === 'result' && toRedo.length > 0 && graded.number < MAX_ATTEMPTS;
+    const hints = hintsOf(form, toRedo, feedback, graded.number);
     result = {
       score: graded.score,
       passed: await passedOf(session, graded),
@@ -267,7 +268,8 @@ export const describe = async (session: StudySessionRow) => {
       // les questions à revoir de l'essai d'avant, justes à celui-ci
       improved: previous ? wasWrong.filter((ref) => marks[ref] === true).length : null,
       marks,
-      hints: hintsOf(form, toRedo, feedback, graded.number),
+      hints: hints.questions,
+      exerciseHints: hints.exercises,
       feedback,
       redoCount: toRedo.length,
       // réussie ou non, une feuille qui a des questions à revoir se corrige, 3 essais au plus
@@ -302,30 +304,29 @@ export const describe = async (session: StudySessionRow) => {
   };
 };
 
-// L'aide sous chaque question à revoir sans retour de la correction : son propre indice
-// (::: indice ex1-c), sinon, sous la première de son exercice qui n'en a pas, l'indice de
-// l'exercice ou l'indice générique
+// L'aide des questions à revoir sans retour de la correction : sous une question, son
+// propre indice (::: indice ex1-c) ; sous l'exercice, s'il lui reste une question sans
+// indice, celui de l'exercice ou l'indice générique de la première
 export const hintsOf = (
   form: WorksheetForm,
   toRedo: Question[],
   feedback: Record<string, string>,
   attempt: number,
 ) => {
-  const hints: Record<string, string> = {};
-  const seen = new Set<number>();
+  const questions: Record<string, string> = {};
+  const exercises: Record<number, string> = {};
   for (const q of toRedo) {
     if (feedback[q.ref]) {
       continue;
     }
     const own = form.questionHints?.[q.ref];
     if (own?.length) {
-      hints[q.ref] = hintOf(q, own, attempt);
-    } else if (!seen.has(exerciseOf(q))) {
-      seen.add(exerciseOf(q));
-      hints[q.ref] = hintOf(q, form.hints[exerciseOf(q)], attempt);
+      questions[q.ref] = hintOf(q, own, attempt);
+    } else {
+      exercises[exerciseOf(q)] ??= hintOf(q, form.hints[exerciseOf(q)], attempt);
     }
   }
-  return hints;
+  return { questions, exercises };
 };
 
 const filled = (question: Question, value: AnswerValue | null | undefined) =>

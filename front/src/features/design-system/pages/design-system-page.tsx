@@ -495,6 +495,11 @@ export function DesignSystemPage() {
                   Valider ma feuille
                 </Button>
               </Specimen>
+              <Specimen label="Le site travaille : busy, le renard hoche la tête et le libellé dit ce qui se passe">
+                <Button busy className="self-start">
+                  Correction en cours…
+                </Button>
+              </Specimen>
               <Specimen label="Un lien qui a l’air d’un bouton : ButtonLink">
                 <ButtonLink to="#boutons" variant="ghost" className="self-start">
                   Voir mes chapitres
@@ -775,7 +780,7 @@ export function DesignSystemPage() {
             }
           >
             <Stepper
-              steps={['Fiche de cours', 'Feuille', 'Résultat', 'Corrigé', 'Bilan']}
+              steps={['Fiche de cours', 'Exercices', 'Résultat', 'Corrigé', 'Bilan']}
               current={1}
               links={['#seance']}
             />

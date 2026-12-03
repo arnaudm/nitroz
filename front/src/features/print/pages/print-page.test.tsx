@@ -51,7 +51,7 @@ const renderPage = (fiche: PrintFiche, name = 'feuille-1') => {
 };
 
 describe('PrintPage', () => {
-  it('imprime la feuille vierge : l’en-tête, des champs vides, le bilan', async () => {
+  it('imprime la feuille vierge : l’en-tête, des champs vides, sans bilan', async () => {
     renderPage(SHEET);
 
     expect(await screen.findByRole('heading', { name: 'Calculs de base' })).toBeInTheDocument();
@@ -60,7 +60,7 @@ describe('PrintPage', () => {
     expect(screen.getByText(/Feuille 1/)).toHaveTextContent(
       'Feuille 1 · ⏱ 15 min · Sans calculatrice · Date : ………………',
     );
-    expect(screen.getByText('Mon bilan :')).toBeInTheDocument();
+    expect(screen.queryByText('Mon bilan :')).not.toBeInTheDocument();
     for (const radio of screen.getAllByRole('radio')) {
       expect(radio).not.toBeChecked();
     }

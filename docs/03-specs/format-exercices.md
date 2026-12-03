@@ -1,6 +1,6 @@
 # Le format d'une feuille d'exercices
 
-Ce que doit contenir un fichier `exercices-N.md` : ce que l'élève voit, et comment il répond. C'est la référence du format, avec [le format du corrigé](format-corrige.md) qui dit comment chaque réponse se vérifie.
+Ce que doit contenir un fichier `feuille-N.md` : ce que l'élève voit, et comment il répond. C'est la référence du format, avec [le format du corrigé](format-corrige.md) qui dit comment chaque réponse se vérifie.
 
 - **Comment bien écrire une feuille** (ton, progression, exemples, consignes faisables à l'écran) : les [consignes de rédaction](../../chapitres/README.md).
 - **Les décisions** qui ont fixé ce format : [US-52](us/US-52.md).
@@ -23,7 +23,7 @@ Un chapitre a deux feuilles et un corrigé commun, dans `chapitres/<parcours>/<m
 
 | Fichier | Contenu |
 |---|---|
-| `exercices-1.md`, `exercices-2.md` | une feuille chacun : ce document |
+| `feuille-1.md`, `feuille-2.md` | une feuille chacun : ce document |
 | `corrige.md` | `# Feuille 1`, puis `# Feuille 2` : [le format du corrigé](format-corrige.md) |
 | `figures/` | les SVG et images citées par `[figure …]` et `[image …]` |
 
@@ -181,7 +181,7 @@ b) Le gaz que les muscles rejettent (sa formule chimique) : [texte ex1-b court f
 ```
 M21-f1-ex4-b          la référence complète, en base (answers.question_ref)
 │   │  └──┴── ex4-b    l'identifiant, écrit dans la marque et dans le corrigé
-│   └──────── f1       la feuille (exercices-1.md)
+│   └──────── f1       la feuille (feuille-1.md)
 └──────────── M21      le chapitre
 ```
 

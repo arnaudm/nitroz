@@ -14,7 +14,7 @@ const toWorksheet = async (page: Page) => {
   await today.loginWith(token);
   await today.start.click();
   await session.read.click();
-  await expect(session.currentStep).toContainText('Feuille');
+  await expect(session.currentStep).toContainText('Exercices');
   return session;
 };
 

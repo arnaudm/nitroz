@@ -1,5 +1,7 @@
 import type { ComponentProps } from 'react';
 
+import { Mascot } from './mascot';
+
 export type ButtonVariant = 'primary' | 'ghost' | 'text' | 'danger';
 export type ButtonSize = 'normal' | 'big';
 
@@ -29,6 +31,8 @@ export const buttonClass = (variant: ButtonVariant, size: ButtonSize = 'normal')
 type ButtonProps = ComponentProps<'button'> & {
   variant?: ButtonVariant;
   size?: ButtonSize;
+  // le site travaille : désactivé mais net, le renard hoche la tête devant le libellé
+  busy?: boolean;
 };
 
 export function Button({
@@ -36,7 +40,21 @@ export function Button({
   size = 'normal',
   type = 'button',
   className = '',
+  busy = false,
+  disabled,
+  children,
   ...props
 }: ButtonProps) {
-  return <button type={type} className={`${buttonClass(variant, size)} ${className}`} {...props} />;
+  return (
+    <button
+      type={type}
+      className={`${buttonClass(variant, size)} ${busy ? 'cursor-wait! opacity-100!' : ''} ${className}`}
+      disabled={disabled || busy}
+      aria-busy={busy || undefined}
+      {...props}
+    >
+      {busy && <Mascot pose="tete" size="inline" entrance="busy" className="-my-1" />}
+      {children}
+    </button>
+  );
 }

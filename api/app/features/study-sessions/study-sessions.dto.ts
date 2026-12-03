@@ -82,7 +82,10 @@ export interface StudySession {
     passed: boolean | null;
     attempt: number;
     marks: Record<string, boolean | null>;
+    // l'indice propre à une question, sous elle
     hints: Record<string, string>;
+    // l'indice d'un exercice, par numéro (le n-ième ##), sous tout l'exercice
+    exerciseHints: Record<number, string>;
     // ce que l'IA a relevé, question par question, quand il ne donne pas la réponse
     feedback: Record<string, string>;
     redoCount: number;

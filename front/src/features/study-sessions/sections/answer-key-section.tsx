@@ -8,6 +8,7 @@ import type { Sheet } from '@/features/error-reports/types';
 
 import { useAnswerKey, useFinish } from '../api';
 import { CorrectedSheet } from '../components/corrected-sheet';
+import { ScoreGauge } from '../components/score-gauge';
 import { sessionPath } from '../paths';
 import type { StudySession } from '../types';
 
@@ -47,7 +48,7 @@ export function AnswerKeySection({ session }: { session: StudySession }) {
       data-m={session.chapter.subject}
       className="grid items-start gap-6.5 min-[861px]:grid-cols-[minmax(0,1fr)_300px]"
     >
-      <div ref={sheetRef} className="flex min-w-0 flex-col gap-5">
+      <div ref={sheetRef} className="corrige-final flex min-w-0 flex-col gap-5">
         {key.isPending && <p className="text-muted">Chargement du corrigé…</p>}
         {key.isError && (
           <p role="alert" className="text-muted">
@@ -67,6 +68,15 @@ export function AnswerKeySection({ session }: { session: StudySession }) {
       </div>
 
       <aside className="flex flex-col gap-3.5 min-[861px]:sticky min-[861px]:top-23.5">
+        {session.result && session.result.score !== null && (
+          <Card className="flex flex-col gap-3.5 sm:px-5.5 sm:py-5">
+            <h2 className="font-bold">Ta note, essai {session.result.attempt}</h2>
+            <p className="font-head text-xxl leading-none font-extrabold">
+              {session.result.score} %
+            </p>
+            <ScoreGauge score={session.result.score} />
+          </Card>
+        )}
         <Card className="flex flex-col gap-3.5 sm:px-5.5 sm:py-5">
           <h2 className="font-bold">Compare avec tes réponses</h2>
           {key.data && (

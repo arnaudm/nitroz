@@ -176,6 +176,13 @@ export const CASES: EvalCase[] = [
     note: 'sans valeur',
   },
 
+  // F01 : remplacer « étrange » par un adjectif accordé, l'orthographe exigée par « Attendu »
+  { ref: 'F01-f2-ex2-j', answer: 'surprenante', correct: true },
+  { ref: 'F01-f2-ex2-j', answer: 'une lumière mystérieuse', correct: true },
+  { ref: 'F01-f2-ex2-j', answer: 'suprenante', correct: false, note: 'faute d’orthographe' },
+  { ref: 'F01-f2-ex2-j', answer: 'misterieuse', correct: false, note: 'faute d’orthographe' },
+  { ref: 'F01-f2-ex2-j', answer: 'mystérieux', correct: false, note: 'pas accordé' },
+
   // Rédactions longues
 
   // H02 : pourquoi un régime totalitaire

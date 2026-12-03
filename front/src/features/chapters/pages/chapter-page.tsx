@@ -7,7 +7,9 @@ import { Card } from '@/components/ui/card';
 import { StarIcon } from '@/components/ui/icons';
 import { Stars } from '@/components/ui/stars';
 import { TextLink } from '@/components/ui/typography';
-import { useResumePath } from '@/features/study-sessions/api';
+import { useResume } from '@/features/study-sessions/api';
+import { ongoingText } from '@/features/study-sessions/paths';
+import type { StudySession } from '@/features/study-sessions/types';
 import { useLaunchSession } from '@/features/study-sessions/use-launch-session';
 import { KINDS } from '@/features/today/types';
 import { ApiError } from '@/lib/api-client';
@@ -31,9 +33,9 @@ const STARS = [
   },
 ];
 
-const stateOf = (chapter: Chapter) => {
+const stateOf = (chapter: Chapter, session: StudySession | undefined) => {
   if (chapter.ongoing) {
-    return 'Une séance est en cours sur ce chapitre.';
+    return session ? ongoingText(session) : 'Une séance est en cours sur ce chapitre.';
   }
   if (!chapter.started) {
     return 'Pas encore commencé. Tu peux le commencer quand tu veux.';
@@ -54,7 +56,7 @@ export function ChapterPage() {
   const code = useParams().code ?? '';
   const { data: chapter, isPending, error } = useChapter(code);
   const { launch, starting, failed, dialog } = useLaunchSession();
-  const resume = useResumePath(!!chapter?.ongoing);
+  const resume = useResume(!!chapter?.ongoing);
 
   if (isPending) {
     return <p className="text-muted">Chargement du chapitre…</p>;
@@ -94,15 +96,16 @@ export function ChapterPage() {
               <span className="text-m-night tabular-nums">{chapter.code}</span> · {chapter.title}
             </h1>
             <Stars count={chapter.stars} />
-            <p className="text-muted">{stateOf(chapter)}</p>
+            <p className="text-muted">{stateOf(chapter, resume.session)}</p>
 
             <ol className="mt-2 flex flex-col gap-2.5">
               {STARS.map((s, i) => {
                 const won = chapter.starsWon[i];
                 // l'étoile est gagnée, même sans le détail de la séance qui l'a apportée
                 const owned = !!won || i < chapter.stars;
-                const due =
-                  !owned && chapter.next && s.kinds.includes(chapter.next.kind) && !chapter.ongoing;
+                // la séance en cours dit quelle étoile est en jeu, sinon la prochaine étape
+                const kind = chapter.ongoing ? resume.session?.kind : chapter.next?.kind;
+                const due = !owned && !!kind && s.kinds.includes(kind);
                 return (
                   <li
                     key={s.title}
@@ -125,9 +128,11 @@ export function ChapterPage() {
                     <span className="text-xs text-muted">
                       {won
                         ? `${won.score === null ? 'faite' : `${won.score} %`}, ${shortDate(won.date)}`
-                        : due && chapter.next
-                          ? `prévue ${when(chapter.today, chapter.next.dueOn)}`
-                          : ''}
+                        : due && chapter.ongoing
+                          ? 'en cours'
+                          : due && chapter.next
+                            ? `prévue ${when(chapter.today, chapter.next.dueOn)}`
+                            : ''}
                     </span>
                   </li>
                 );
@@ -141,8 +146,8 @@ export function ChapterPage() {
             )}
             <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3.5">
               {chapter.ongoing ? (
-                <ButtonLink to={resume} size="big">
-                  Reprendre ma séance
+                <ButtonLink to={resume.to} size="big">
+                  {resume.label}
                 </ButtonLink>
               ) : (
                 !chapter.mastered && (
