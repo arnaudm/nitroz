@@ -53,7 +53,7 @@ chapitres/3eme-2026-2027/                le parcours : un programme et une anné
 - **Le code** vient de la liste de la matière (`maths.md`) : M pour maths, F français, H histoire, G géographie, E EMC, P physique-chimie, S SVT, T technologie. On ne renumérote jamais un chapitre existant, car les réponses des élèves y sont rattachées.
 - **Le nom du dossier** : le code, puis quelques mots en minuscules, sans accents, reliés par des tirets.
 - **La liste de la matière** donne l'ordre conseillé et la priorité. Quand un chapitre est écrit, on coche sa colonne « État ».
-- **Le programme de référence** de chaque matière et les épreuves sont dans [`brevet-2027.md`](3eme-2026-2027/brevet-2027.md). Le programme change d'une année à l'autre : on écrit pour le parcours du dossier.
+- **Le programme de référence** de chaque matière et les épreuves sont dans [`brevet-2027.md`](3eme-2026-2027/brevet-2027.md) pour la 3ème, dans [`parcours.md`](4eme-2026-2027/parcours.md) pour la 4ème. Le programme change d'une année à l'autre : on écrit pour le parcours du dossier.
 
 ## Le ton
 

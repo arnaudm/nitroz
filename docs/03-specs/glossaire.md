@@ -28,6 +28,10 @@ Un terme métier a toujours la même traduction :
 | réponse de l'élève | `answer` |
 | note | `score` |
 | étoile, progression | `star`, `progress` |
+| progression d'un chapitre (étoiles, prochaine étape) | `chapter_progress` |
+| « pas compris » (signalé depuis une explication) | `confusion` |
+| signalement d'une erreur dans une fiche | `error_report` |
+| changement d'adresse e-mail | `email_change` |
 | série, jours qu'on peut manquer | `streak`, `misses` |
 | séances du jour | `today` (`TodaySession`) |
 | semaine (séances faites sur prévues) | `week` |

@@ -24,7 +24,7 @@ Trois chantiers validés par l'utilisateur le 27/11/2026 pour une prochaine vers
 - **Validé le 30/11/2026** : l'élève préfère ce renard. Une seule couleur de pull et de baskets pour toutes les expressions : on reconnaît une mascotte à sa silhouette et à ses couleurs fixes. La ressemblance avec le logo de Firefox ne gêne pas.
 - **À garder** : les couleurs du site, l'éclair et l'élan, un personnage identique d'une expression à l'autre, aucune expression triste. L'expression « à revoir » encourage, poing levé.
 - **Version retenue le 30/11/2026** ([planche](../01-cadrage/mascotte/planche-renard-2026-11-30.png), rangée du haut) : pull gris clair chiné avec l'éclair doré, pantalon violet, baskets blanches à lacets violets, queue en flamme. Elle a 8 poses et une tête seule pour les petites tailles. Le pull gris se détache du fond du site, ce que le bleu nuit (rangée du bas) ne fait pas.
-- **SVG provisoires** dans [mascotte/svg/v2/](../01-cadrage/mascotte/svg/v2/) : `renard-presente`, `-bravo`, `-etoile`, `-a-revoir`, `-reflechit`, `-elan`, `-emerveille`, `-serein`, `-tete`. Retenus le 30/11/2026 parmi quatre essais ([comparaison](../01-cadrage/mascotte/svg/comparaison.html)) : tracés depuis la planche, ramenés à 13 couleurs en aplats et une soixantaine de formes, environ 40 Ko chacun. Ils suffisent pour la maquette et un premier composant, mais restent des tracés automatiques, sans calques séparés pour l'animation. Le premier tracé, granuleux et à 250 Ko, est gardé dans `v0/`.
+- **SVG provisoires** dans [mascotte/svg/v2/](../01-cadrage/mascotte/svg/v2/) : `renard-presente`, `-bravo`, `-etoile`, `-a-revoir`, `-reflechit`, `-elan`, `-emerveille`, `-serein`, `-tete`. Retenus le 30/11/2026 parmi quatre essais : tracés depuis la planche, ramenés à 13 couleurs en aplats et une soixantaine de formes, environ 40 Ko chacun. Ils suffisent pour la maquette et un premier composant, mais restent des tracés automatiques, sans calques séparés pour l'animation.
 - **À reprendre pour la version finale** :
   - un vrai dessin vectoriel, léger, avec la queue, les bras et les yeux sur des calques séparés pour l'animer ;
   - le « ? » et les « ! » en blanc ou en violet clair, pas en or : l'or reste à l'éclair et à l'étoile, ce qui est gagné ;
@@ -55,10 +55,10 @@ Retirés de la première version le 24/11/2026, à réintégrer. **Deviennent [U
 - Récompenser l'effort et la régularité, pas la note.
 - Quelques badges cachés, pour la surprise.
 - Ne jamais rien retirer.
-- Renouveler les badges régulièrement. À trancher : le plan a écarté les saisons, parce qu'une date de fin fait compte à rebours. Un renouvellement sans date affichée reste possible.
+- Renouveler les badges régulièrement, sans saison ni date affichée (tranché dans US-56).
 - Réintégrer les badges « boss » : un sujet type brevet réussi en fin de matière.
 
-**Ce qui est déjà prêt** : les badges pourront être calculés après coup, y compris pour ce qui a été fait avant leur arrivée, sans rien enregistrer de plus. Le modèle garde déjà tous les événements utiles :
+**Ce qui est déjà prêt** : les badges pourront être calculés après coup, y compris pour ce qui a été fait avant leur arrivée (US-56 garde ensuite chaque badge gagné dans une table `badges`). Le modèle garde déjà tous les événements utiles :
 - chaque séance terminée (`study_sessions.finished_at`, `day`) ;
 - chaque feuille réussie, donc chaque étoile (`attempts.passed`) ;
 - les jours de série, qui se déduisent des séances et des jours de révision (`study_schedules`).
@@ -69,7 +69,7 @@ Elle correspond aux écrans « squad » et « salle d'étude » que l'élève a 
 
 **Première marche le 03/12/2026** : [US-53](us/US-53.md) crée le lien entre deux élèves, par un lien d'ami avec un code. Pas d'accord du parent à attendre (décision du 03/12/2026) : il est informé sur sa page d'accord (US-25). Les amis ne s'y voient que par le prénom et l'avatar ; [US-54](us/US-54.md) leur montre la semaine l'un de l'autre, dans l'onglet « Ma team ». Restent les encouragements et l'objectif commun : le 04/12/2026, l'utilisateur demande d'abord à l'élève ce qu'il imaginerait.
 
-- On rejoint une team d'amis par un code d'invitation, avec l'accord du parent : beaucoup d'élèves ont moins de 15 ans (RGPD).
+- On rejoint une team d'amis par un lien ou un code d'ami (US-53), sans attendre l'accord du parent : il en est informé sur sa page d'accord (décision du 03/12/2026).
 - On voit l'effort, jamais les notes : séances de la semaine, série, étoiles. Ni réponses, ni pourcentages.
 - Des encouragements prédéfinis (un emoji, « Bien joué ! »), pas de texte libre : ni modération ni harcèlement possibles. Ça reste cohérent avec « pas de chat ».
 - Un objectif commun plutôt qu'une compétition : « La team a fait 38 séances cette semaine, objectif 50 ».

@@ -46,7 +46,7 @@ versionnent ; les jetons vont dans le gestionnaire de secrets du projet.
    par l'API :
 
    ```bash
-   jq '{dashboard: ., folderUid: "<projet>", overwrite: true}' grafana-dashboard.json \
+   jq '{dashboard: ., folderUid: "<projet>", overwrite: true}' grafana-dashboard.example.json \
      | curl -s -H "Authorization: Bearer $(cat ~/.grafana_<projet>)" -H 'Content-Type: application/json' \
             -X POST https://<stack>.grafana.net/api/dashboards/db -d @-
    ```
@@ -77,8 +77,8 @@ versionnent ; les jetons vont dans le gestionnaire de secrets du projet.
 
 **Le gestionnaire de processus doit attendre l'arrêt ordonné** d'igo, qui peut
 durer `shutdownDelay` + `shutdownTimeout` (10 s par défaut), sans quoi la
-télémétrie en tampon est perdue à chaque déploiement. pm2 n'attend que 1,6 s :
-`--kill-timeout 15000`.
+télémétrie en tampon est perdue à chaque déploiement. Docker n'attend que 10 s :
+`stop_grace_period: 15s` dans `docker-compose.yml`.
 
 **Le quota compte un point par minute et par série**, au-delà facturé comme une
 série de plus : scruter et exporter toutes les 60 s, pas plus souvent.

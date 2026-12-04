@@ -2,8 +2,8 @@
 
 ## Avant de livrer
 
-`pnpm test` exige MySQL et Valkey (`docker compose up -d` à la racine) ; la base
-de test est recréée à chaque exécution.
+`pnpm test` exige MySQL et Valkey, déjà lancés en local (pas de `docker
+compose`) ; la base de test est recréée à chaque exécution.
 
 ## À vérifier sur toute feature
 

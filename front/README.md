@@ -24,7 +24,7 @@ src/
   observability.ts          initialisation, importée en premier
   routes.tsx                arbre de routes, lazy par feature
   components/
-    ui/                     composants d'interface bas niveau — purs, à créer
+    ui/                     composants d'interface bas niveau — purs
     layout/                 coquille de page, frontières d'erreur
   features/<domaine>/
     pages/                  composants de route — PEUVENT fetch
@@ -80,8 +80,8 @@ dans le texte fait autant de groupes que d'appels, et aucune alerte ne peut plus
 rien compter. Les détails passent en contexte.
 
 ```ts
-throw new Error(`Animal ${id} introuvable`);                     // un groupe par animal
-reportError(new Error('Animal introuvable'), { animalId: id });  // un seul groupe
+throw new Error(`Chapitre ${code} introuvable`);                   // un groupe par chapitre
+reportError(new Error('Chapitre introuvable'), { chapter: code });  // un seul groupe
 ```
 
 ## Tests

@@ -13,8 +13,10 @@ pnpm --filter ./e2e exec playwright test --debug   # pas à pas
 `playwright.config.ts` démarre l'API et le front lui-même, et les arrête après.
 Rien à lancer à la main. L'API des E2E écoute sur le port 3100, à côté de celle de
 `pnpm dev`, et sans IA : les rédactions restent hors note, et aucune note ne dépend
-d'un service externe. En CI c'est le build qui est testé — ce qui est
-déployé ; en local, `tsx watch` évite de rebuilder à chaque exécution.
+d'un service externe. Le front servi est toujours le build (`vite preview` de
+`front/dist`) : **construire le front avant** (`pnpm --filter ./front build`),
+sinon le test tourne sur un build périmé, sans avertissement. L'API, elle, est
+son build en CI (ce qui est déployé) et `tsx watch` en local.
 
 ## Ce qui a sa place ici
 
@@ -30,7 +32,7 @@ Tout ce qui peut être couvert plus bas doit l'être plus bas :
 | ce composant affiche-t-il l'erreur ? | `front/src/**/*.test.tsx` |
 | l'ensemble tient-il debout ? | ici |
 
-Un chemin critique — le parcours qui fait perdre de l'argent s'il casse —
+Un chemin critique — le parcours qui empêche un élève de réviser s'il casse —
 mérite un E2E. Une variante d'affichage, non.
 
 ## Page Objects
@@ -40,17 +42,16 @@ assertion** : ce qui est correct appartient au test, et le même locator est
 attendu présent dans un test, absent dans un autre.
 
 ```ts
-// pages/books.page.ts
-export class BooksPage {
-  readonly heading: Locator;
+// pages/today.page.ts
+export class TodayPage {
+  readonly start: Locator;
   constructor(private readonly page: Page) {
-    this.heading = page.getByRole('heading', { name: 'Livres' });
+    this.start = page.getByRole('button', { name: 'Lancer la séance' });
   }
-  async goto() { await this.page.goto('/'); }
 }
 
-// books.spec.ts
-await expect(books.heading).toBeVisible();
+// today.spec.ts
+await expect(today.start).toBeVisible();
 ```
 
 Un POM par page ou par écran, dans `pages/`.
@@ -82,11 +83,11 @@ La base est partagée entre les tests, et ils tournent en parallèle. **Un test
 utilise un jeu de données qui lui appartient** — qu'il le crée ou qu'il le
 modifie.
 
-À la création, un nom qui n'appartient qu'à lui (`Dune ${Date.now()}`) plutôt
-qu'un état de départ supposé. À la modification, une donnée qu'il a créée
-lui-même : trancher une entrée des seeds fait passer le test la première fois,
-puis échouer — un test vert qui devient rouge sans qu'aucun code n'ait changé,
-et qui reverdit après un reseed. On cherche alors la régression dans le code.
+À la création, une valeur qui n'appartient qu'à lui (une adresse avec
+`Date.now()`) plutôt qu'un état de départ supposé. À la modification, une
+donnée qu'il a créée lui-même : modifier une donnée partagée fait passer le test
+la première fois, puis échouer — un test vert qui devient rouge sans qu'aucun
+code n'ait changé. On cherche alors la régression dans le code.
 
 Un projet qui a besoin d'un jeu de données dédié le pose lui-même — il n'y a
 pas de seed E2E ici.

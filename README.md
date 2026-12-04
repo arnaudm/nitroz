@@ -13,7 +13,7 @@ dans un seul dépôt. TypeScript, Node 24, pnpm.
 pnpm install
 docker compose up -d   # MySQL + Valkey
 pnpm migrate           # crée les tables
-pnpm seed              # données de dev
+pnpm seed              # sans effet : pas de données de dev, un compte se crée par l'inscription
 pnpm dev               # api sur :3000, front sur :5173
 ```
 
@@ -32,8 +32,8 @@ pnpm typecheck     # tsc sur les trois paquets
 pnpm test          # api et front — rapide, pas les E2E
 pnpm test:e2e      # Playwright contre le build
 pnpm migrate       # migrations SQL
-pnpm seed          # données de dev
-pnpm reseed        # recrée la base, migre et resème (demande son nom)
+pnpm seed          # joue api/seeds/, vide pour l'instant
+pnpm reseed        # recrée la base vide et la migre (demande son nom)
 pnpm pdf           # PDF des fiches — voir « Fiches et PDF »
 pnpm eval:ai       # rejoue le jeu d'essai de la correction par l'IA (payant)
 ```
@@ -52,8 +52,8 @@ docs/01-cadrage/   cadrage : projet, plan du site
   presentation.html    présentation du projet à l’élève, à ouvrir en premier
   styles.html          galerie des styles proposés, avec votes
   features.html        écrans de fonctionnalités proposés, avec votes
-docs/02-maquettes/ maquettes du site, à ouvrir dans un navigateur
-  index.html           maquette du site : prépare les écrans d’une US ; pour ce qui est livré, le site fait référence
+docs/02-maquettes/ maquette du site, archivée : le site fait référence
+  index.html           la maquette, à ouvrir dans un navigateur (voir « La maquette »)
   ds.css               styles de la maquette ; le design system est la page /ds du front, en développement
 chapitres/         un dossier par parcours (programme et année), puis un dossier par chapitre
   3eme-2026-2027/
@@ -128,7 +128,8 @@ alertes.
 
 **Rien n'est envoyé par défaut** : sans `OTEL_EXPORTER_OTLP_ENDPOINT` côté API
 ni `VITE_FARO_URL` côté front, rien ne part — ni d'un poste de développement,
-ni des E2E.
+ni des E2E. **En production, ce n'est pas encore branché** : ce qui suit décrit
+la cible ([`deploy/hetzner.md`](deploy/hetzner.md), « Observabilité »).
 
 **L'API ne parle qu'à un collecteur local**,
 [Grafana Alloy](https://grafana.com/docs/alloy/), en OTLP. Il relaie, filtre et
@@ -151,7 +152,7 @@ panneau et toute alerte filtre d'abord sur le projet, puis sur l'environnement.
 
 | Étiquette | Valeur | Posée par |
 |---|---|---|
-| `service_namespace` | le projet (`ladom`, `matchanimo`) | l'API (`revisions` par défaut, `OTEL_RESOURCE_ATTRIBUTES` sinon), Faro, et Alloy sur les logs et sur les métriques machines, services et sondes (`SERVICE_NAMESPACE`) |
+| `service_namespace` | le projet (`revisions` ici) | l'API (`revisions` par défaut, `OTEL_RESOURCE_ATTRIBUTES` sinon), Faro, et Alloy sur les logs et sur les métriques machines, services et sondes (`SERVICE_NAMESPACE`) |
 | `service_name` | l'unité déployée : `<projet>-api`, `<projet>-web`, `<projet>-front` pour le navigateur | l'API (`OTEL_SERVICE_NAME`), la config Faro |
 | `deployment_environment_name` | `qualif`, `preprod`, `production`… | l'API (`ENVIRONMENT`) ; `environment` sur les logs, par Alloy |
 | `instance` | la machine | l'API (`OTEL_RESOURCE_ATTRIBUTES=service.instance.id=…`) et Alloy (`INSTANCE_NAME`) |
@@ -180,13 +181,20 @@ derrière lui sur la même origine ([`deploy/hetzner.md`](deploy/hetzner.md)). L
   politique de sécurité de contenu du front est dans son `index.html`, mais une
   `<meta>` ne peut pas porter ces deux-là ;
 - l'API parle OTLP à un collecteur local (Alloy, port 4318), jamais à une
-  plateforme directement.
+  plateforme directement (pas encore branché, voir « Observabilité »).
 
 `deploy/` en porte un exemple de chaque : voir [`deploy/README.md`](deploy/README.md).
 
 ## Langue du code
 
-**Le français porte le métier, l'anglais porte la technique.**
+**Dans ce projet, tout le code est en anglais**, métier compris : c'est l'écart
+choisi à la règle ci-dessous, et le [glossaire](docs/03-specs/glossaire.md) donne
+la traduction de chaque terme métier. Le français reste pour ce que les gens
+lisent : interface et adresses, commentaires, documentation, commits, libellés
+de test, contenu des fiches.
+
+La règle générale, dont ce projet s'écarte :
+**le français porte le métier, l'anglais porte la technique.**
 
 | En français | En anglais |
 | --- | --- |
@@ -213,9 +221,9 @@ mais reste uniforme sur le projet.
 ## Commits
 
 [Conventional Commits](https://www.conventionalcommits.org), vérifiés par un
-hook ; le pre-commit passe oxlint sur les fichiers indexés. Quand le travail est
-rattaché à un ticket, son identifiant ouvre le sujet :
-`feat(books): [PROJ-123] ajouter la pagination`. Un commit qui touche les deux
+hook ; le pre-commit passe oxfmt et oxlint sur les fichiers indexés. Quand le
+travail est rattaché à une US, son numéro ouvre le sujet :
+`feat(front): [US-55] choisir un affichage clair ou sombre`. Un commit qui touche les deux
 côtés est normal, c'est l'intérêt du dépôt unique.
 
 ## Fiches et PDF

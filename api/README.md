@@ -7,8 +7,8 @@ API JSON sur [igo](https://github.com/igocreate/igo). TypeScript, Node 24.
 ```bash
 pnpm start        # tsx watch
 pnpm migrate      # migrations SQL
-pnpm seed         # données de dev
-pnpm reseed       # recrée la base, migre, vide Valkey et resème
+pnpm seed         # joue seeds/, vide pour l'instant
+pnpm reseed       # recrée la base, migre, vide Valkey et rejoue seeds/
 pnpm test         # mocha — vraie base, isolée par transaction
 pnpm lint         # oxlint
 pnpm format       # oxfmt
@@ -32,20 +32,20 @@ app/
     <domaine>.service.ts    logique métier, dès qu'elle branche
   models/                   les modèles ORM, un par table (noms : docs/03-specs/glossaire.md)
   shared/                   ce qui est transversal — authentication, services
-  config.ts                 surcharge de la config igo — optionnel, absent au départ
+  config.ts                 surcharge de la config igo
   routes.ts                 montage
 sql/                        migrations, une par fichier daté
-seeds/                      données de dev, jouées à la demande
-content/                    le test des fiches : les vérifications 1 à 17 (declared-checks.ts) et
-                            a-reprendre.tsv, la liste des défauts connus (US-52)
+seeds/                      données de dev, jouées à la demande (aucune : un compte se crée par l'inscription)
+content/                    le test des fiches : les vérifications 1 à 17 (declared-checks.ts) et la
+                            lecture des défauts connus (a-reprendre.ts, depuis chapitres/<parcours>/a-reprendre.tsv, US-52)
 test/                       miroir de app/
 ```
 
 Les modèles sont tous dans `models/` : le modèle de données est pensé d'un bloc,
 et la plupart des tables servent plusieurs features.
 
-Une feature peut importer chez une autre (`../dossiers/Dossier`) : l'organisation
-porte la propriété, pas l'isolation.
+Une feature peut importer chez une autre (`../accounts/accounts.service`) :
+l'organisation porte la propriété, pas l'isolation.
 
 ## Configuration
 
@@ -82,7 +82,7 @@ interface dans le DTO, en type de retour du sérialiseur et en `res: Response<T>
 dans le handler : `res.json` vérifie le contrat.
 
 **Les erreurs sont des documents RFC 9457**, via `sendProblem(res, status, …)`.
-Un cas métier mérite son propre `type` (`/problems/out-of-stock`) — c'est ce que
+Un cas métier mérite son propre `type` (`/problems/role-conflict`) — c'est ce que
 le client teste, jamais le libellé.
 
 **La logique métier vit dans les services**, pas dans les contrôleurs, dès
@@ -108,33 +108,6 @@ route est protégée.
 
 Les tests passent par `dev.agent` contre la vraie base. Les mocks ne servent que
 pour les dépendances externes — API tierces, SMTP.
-
-## Dans un projet igo existant
-
-Cette couche API se dépose telle quelle dans un projet igo en JavaScript, à
-côté de ses pages dust. Six gestes, vérifiés :
-
-1. `@igojs/server` et `@igojs/db` en dépendances directes, en plus de
-   `@igojs/igo` — sans quoi ni `tsc` ni Node ne les résolvent depuis le projet.
-2. `zod` et `tsx` en dépendances, `typescript` et les `@types/*` en dev ; un
-   `tsconfig.json` avec `allowJs` et `noEmit` qui couvre `app/` et `test/`.
-3. Copier `app/features/<domaine>/` — contrôleur, DTO, routes, test.
-4. Le modèle reste en JavaScript. Le décrire pour TypeScript par un `.d.ts` à
-   côté, sans le modifier :
-   ```ts
-   // app/models/Book.d.ts
-   import type { ModelClass } from '@igojs/db';
-   import type { BookRow } from '../features/books/books.dto';
-   declare const Book: ModelClass<BookRow>;
-   export = Book;
-   ```
-5. Monter depuis `app/routes.js` avec **`.default`** : un `require` d'un module
-   TypeScript à `export default` rend `{ default }`, et igo refuse le handler.
-   ```js
-   app.api('/books', require('./features/books/books.routes').default);
-   ```
-6. Démarrer par `node --import tsx app.js` (`nodemon --import tsx` en
-   développement), tester par `mocha --require tsx --extension ts,js`.
 
 ## Documentation
 

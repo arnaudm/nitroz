@@ -32,7 +32,7 @@ export default defineConfig({
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
 
   // Deux serveurs : l'API, et le front construit qui lui proxifie /api — comme
-  // nginx le fait en production. Playwright démarre les deux et les arrête
+  // Caddy le fait en production. Playwright démarre les deux et les arrête
   // ensuite.
   webServer: process.env.E2E_BASE_URL
     ? undefined

@@ -1,8 +1,8 @@
 # Plan du site
 
-Version du 24/11/2026. Le site s'appelle **Nitroz** (nitroz.fr). Il ne porte pas que sur le brevet. Un **parcours**, c'est un programme et une année : le premier est la **3ème, 2026-2027** (brevet 2027). Le site est gratuit, sans date de fin annoncée (30/11/2026). D'autres programmes suivront.
+Version du 24/11/2026, tenue à jour depuis. Le site s'appelle **Nitroz** (nitroz.fr). Il ne porte pas que sur le brevet. Un **parcours**, c'est un programme et une année : le premier est la **3ème, 2026-2027** (brevet 2027). Le site est gratuit, sans date de fin annoncée (30/11/2026). D'autres programmes suivront.
 
-**La maquette d'abord.** Chaque page de ce plan existe dans [docs/02-maquettes/index.html](../02-maquettes/index.html), à l'adresse `index.html#/<chemin>` (par exemple `index.html#/aujourdhui`). Elle suit le design system (la page `/ds` du front, en développement) : le style « Passe de saison » choisi par l'élève le 17/11, en version sobre depuis le 24/11. Le développement ne commence qu'une fois la maquette complète et validée. Depuis le 30/11/2026, la maquette sert à préparer les US : un écran nouveau ou modifié s'y dessine avant d'être développé. Une fois l'écran livré, c'est le site qui fait référence : la maquette n'est pas mise à jour après coup et peut en différer.
+**Le site fait référence.** La [maquette](../02-maquettes/index.html) a dessiné les premières pages (à l'adresse `index.html#/<chemin>`, par exemple `index.html#/aujourdhui`), dans le style « Passe de saison » choisi par l'élève le 17/11, en version sobre depuis le 24/11. Elle est archivée depuis le 02/12/2026 : elle n'est plus mise à jour et diffère du site, qui n'y figure pas en entier (ni la team, ni les badges, ni l'administration). Le design system est la page `/ds` du front, en développement.
 
 ## Vocabulaire
 
@@ -17,7 +17,7 @@ Version du 24/11/2026. Le site s'appelle **Nitroz** (nitroz.fr). Il ne porte pas
 
 ## Principes de navigation
 
-- **Élève : deux onglets seulement**, « Aujourd'hui » et « Mes chapitres ». Le reste s'ouvre depuis ces deux pages.
+- **Élève : trois onglets seulement**, « Aujourd'hui », « Mes chapitres » et « Ma team » (US-54). Le reste s'ouvre depuis ces pages.
 - **Montrer la prochaine marche, pas tout l'escalier.** L'élève voit sa semaine, ses deux séances du jour, sa série. Il ne voit jamais le programme de l'année ni ce qui lui reste à faire : c'est décourageant. **La vue d'ensemble est pour les parents.**
 - **Sobre, sans habillage de jeu.** On compte en séances et en étoiles, ce que tout le monde comprend. Pas de palier, de badge, de cadre, de coffre ni de niveau. Une barre classique pour la semaine, une série, et la récompense des parents s'il y en a une.
 - **Une seule action principale par écran** (le bouton violet), voir le design system (`/ds`). L'or est réservé à ce qui est gagné : les étoiles, la récompense des parents quand elle est atteinte.
@@ -75,7 +75,8 @@ Adulte qui suit un élève      un seul espace famille ; il montre, pour chaque 
 └── /famille/invites          Suivi complet : inviter un adulte, changer un niveau d'accès
 
 Tous les comptes
-└── /compte                   E-mail, déconnexion, suppression du compte
+├── /compte                   E-mail, déconnexion, suppression du compte
+└── /compte/adresse/:jeton    Confirmer une nouvelle adresse e-mail
 
 Administration                réservée aux adresses de ADMIN_EMAILS ; « Page introuvable » pour tout autre visiteur
 ├── /admin                    Tableau de bord : inscriptions, activité, réussite, contenu à vérifier (US-45)
@@ -210,28 +211,27 @@ C'est un renard violet en sweat gris marqué d'un éclair, la queue en flamme, v
 
 ## Correspondance avec le code
 
-Le projet suit le squelette igo `fullstack` à la racine du dépôt ([api/](../../api/), [front/](../../front/)) : une API JSON sous `/api`, une SPA React. Un domaine métier = un dossier `features/<domaine>/` des deux côtés.
+Le projet suit le squelette igo `fullstack` à la racine du dépôt ([api/](../../api/), [front/](../../front/)) : une API JSON sous `/api`, une SPA React. Un domaine métier = un dossier `features/<domaine>/` des deux côtés, en anglais comme tout le code (voir le [glossaire](../03-specs/glossaire.md)). Les routes sont montées dans [api/app/routes.ts](../../api/app/routes.ts).
 
-| Domaine | Pages | API |
+| Domaine | Pages | Préfixe de l'API |
 |---|---|---|
-| `comptes` | inscription, connexion, invitation, bienvenue, réglages, compte | `POST /api/inscriptions`, `POST /api/session/lien` (envoyer un lien), `POST /api/session` (jeton ou code), `DELETE /api/session`, `GET /api/moi`, `POST /api/invitations` |
-| `contenus` | cours, chapitre | `GET /api/parcours/:id/matieres`, `GET /api/chapitres/:code` |
-| `seances` | aujourd'hui, choisir une matière, séance | `GET /api/aujourdhui`, `POST /api/seances` (chapitre facultatif), `PATCH /api/seances/:id` |
-| `essais` | feuille, résultat, corrigé | `POST /api/essais` (valider une feuille), `GET /api/essais/:id`, `GET /api/essais/:id/corrige` |
-| `progression` | semaine, mes chapitres, chapitre, série | `GET /api/semaine`, `GET /api/chapitres`, `GET /api/chapitres/:code/progression`, `GET /api/serie` |
-| `signalements` | lien « Signaler une erreur » au pied des fiches (US-38) | `POST /api/signalements` (chapitre, fiche, question facultative, message) : un e-mail à contact@nitroz.fr, gardé dans `error_reports` pour l'administration (30/11/2026) |
-| `amis` | ma team, mes amis, lien d'ami (US-53, US-54) | `GET /api/team`, `GET /api/friends`, `POST /api/friends` (un code), `DELETE /api/friends/:id`, `POST /api/friends/code` (changer mon lien), `GET /api/friend-links/:code` (public) |
+| `accounts` | inscription, connexion, bienvenue, réglages, compte | `/api/accounts` |
+| `tracks`, `chapters` | mes chapitres, chapitre, cours, figures et PDF | `/api/tracks`, `/api/chapters` |
+| `today` | aujourd'hui, choisir une matière | `/api/today` |
+| `study-sessions` | séance : cours, rappel, feuille, résultat, corrigé, bilan | `/api/study-sessions` |
+| `confusions` | « Toujours pas compris » (US-21) | `/api/confusions` |
+| `error-reports` | « Signaler une erreur » au pied des fiches (US-38) : un e-mail à contact@nitroz.fr, gardé dans `error_reports` pour l'administration | `/api/error-reports` |
+| `friends`, `team` | ma team, mes amis, lien d'ami (US-53, US-54) | `/api/friends`, `/api/friend-links` (public), `/api/team` |
+| `invitations`, `followers` | invitation, ma famille, invités | `/api/invitations`, `/api/followers` |
+| `family`, `rewards` | espace famille, élève, chapitre côté adulte, récompenses | `/api/family`, `/api/rewards` |
+| `admin` | administration (US-45, US-46) | `/api/admin` |
 | `badges` | mes badges, badges du bilan (US-56, à faire) | `GET /api/badges` ; les badges gagnés par une séance arrivent avec son bilan |
-| `famille` | espace famille, récompenses, chapitres côté adulte | `GET /api/famille`, `GET /api/eleves/:id/trajectoire`, `GET /api/eleves/:id/recompenses`, `POST /api/eleves/:id/recompenses`, `PATCH /api/recompenses/:id`, `DELETE /api/recompenses/:id`, `GET /api/eleves/:id/chapitres/:code`, `PATCH /api/suivis/:id` (changer un niveau) |
-
-Les chemins seront traduits en anglais au début du développement, avec le reste du code (voir le [glossaire](../03-specs/glossaire.md)).
 
 Les fiches restent écrites en Markdown dans `chapitres/<parcours>/`. Il n'y a pas de contenu en base : le serveur lit les fiches à la demande et garde le résultat en cache. Les réponses attendues ne quittent jamais le serveur.
 
-## À trancher avant de valider la maquette
+## Les trois étoiles
 
-- **Règle des 3 étoiles** : la maquette reprend feuille 1 juste après le cours, feuille 2 à J+2, révision à J+7. Pas de retour à J+21 pour l'instant (décision du 03/12/2026) : y revenir avec le sujet de fin de matière.
-- **Nombre d'exercices par feuille** : il varie aujourd'hui (feuille 1 : 3 ou 4, feuille 2 : 2 à 5). Faut-il le fixer ?
+Feuille 1 juste après le cours (1re étoile), feuille 2 à J+2 (2e), révision par la feuille 1 à J+7 (3e). Pas de retour à J+21 pour l'instant (décision du 03/12/2026) : y revenir avec le sujet de fin de matière. Le détail est dans [chapitres/README.md](../../chapitres/README.md), « Ce qu'est un chapitre ».
 
 ## Plus tard
 
@@ -244,7 +244,7 @@ Les fiches restent écrites en Markdown dans `chapitres/<parcours>/`. Il n'y a p
 ## Écarté
 
 - **Le ciel** (style Observatoire) : l'élève ne veut pas que tout tourne autour de l'astronomie, et la vue de toute l'année le décourage.
-- **Les paliers, badges, cadres d'avatar, couleurs à gagner, médailles et la collection** : retirés le 24/11. Ces récompenses ne voulaient rien dire (« Prochaine récompense : Cadre flamme »). La seule barre est celle de la semaine, la seule récompense celle des parents.
+- **Les paliers, badges, cadres d'avatar, couleurs à gagner, médailles et la collection** : retirés le 24/11 ; les badges reviennent avec US-56 (04/12), chacun nommant un fait réel. Ces récompenses ne voulaient rien dire (« Prochaine récompense : Cadre flamme »). La seule barre est celle de la semaine, la seule récompense celle des parents.
 - **Les coffres** (récompense cachée jusqu'au palier) et **les nitros** (le nom des jours qu'on peut manquer) : retirés le 24/11, avec la couche de jeu.
 - **La piste de paliers** (une carte par palier, comme un passe de jeu) : remplacée le 24/11 par une barre, elle-même remplacée par la barre de la semaine.
 - **Le défi du jour sur la page d'accueil** : mis de côté le 24/11.
