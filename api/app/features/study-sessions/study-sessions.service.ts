@@ -14,7 +14,7 @@ import type {
 } from '../../models/StudySession';
 import type { UserRow } from '../../models/User';
 import StudySchedule from '../../models/StudySchedule';
-import { addDays, parisToday, parisTodayYmd, toYmd } from '../../shared/dates';
+import { parisToday, parisTodayYmd, toYmd } from '../../shared/dates';
 import {
   getChapterContent,
   getCorrectedSheet,
@@ -26,7 +26,7 @@ import type { ExpectedAnswer } from '../tracks/corrected-sheet';
 import { exerciseOf } from '../tracks/worksheet';
 import type { Question, WorksheetForm } from '../tracks/worksheet';
 import { streak, weekProgress, WORKSHEET_OF } from '../today/today.rules';
-import { outcomeOf } from './progress.rules';
+import { nextProgress, outcomeOf } from './progress.rules';
 import { gradeExpressionWithAi, gradeWithAi } from './ai-grading';
 import { reachRewards } from '../rewards/rewards.service';
 import {
@@ -708,23 +708,18 @@ export const finish = async (session: Instance<StudySessionRow>): Promise<Finish
   }
   const attempt = (await gradedAttempt(session))!;
   const passed = await passedOf(session, attempt);
-  const outcome = outcomeOf(session.kind, passed);
-  const today = parisTodayYmd();
-  const values = {
-    next_kind: outcome.nextKind,
-    due_on: outcome.inDays === null ? null : new Date(`${addDays(today, outcome.inDays)}T00:00:00`),
-  };
   const where = { student_id: session.student_id, track: session.track, chapter: session.chapter };
   const progress = await ChapterProgress.where(where).first();
+  const next = nextProgress(progress?.stars ?? 0, session.kind, passed, parisTodayYmd());
+  const values = {
+    stars: next.stars,
+    next_kind: next.nextKind,
+    due_on: next.dueOn === null ? null : new Date(`${next.dueOn}T00:00:00`),
+  };
   if (progress) {
-    await progress.update({ ...values, stars: Math.max(progress.stars, outcome.star ?? 0) });
+    await progress.update(values);
   } else {
-    await ChapterProgress.create({
-      ...where,
-      ...values,
-      stars: outcome.star ?? 0,
-      started_at: session.started_at,
-    });
+    await ChapterProgress.create({ ...where, ...values, started_at: session.started_at });
   }
   const finished = await session.update({
     step: 'summary',

@@ -1,4 +1,6 @@
 import type { StudySessionKind } from '../../models/StudySession';
+import { addDays } from '../../shared/dates';
+import type { Ymd } from '../../shared/dates';
 
 // Ce qu'une séance terminée change au chapitre (règles de la maquette,
 // docs/02-maquettes, etape()). Une feuille non notée, faute de réponses
@@ -32,4 +34,20 @@ export const outcomeOf = (kind: StudySessionKind, passed: boolean | null): Outco
     return { star: 2, nextKind: 'review', inDays: 7 };
   }
   return { star: STAR_OF[kind], nextKind: 'worksheet2', inDays: 2 };
+};
+
+// Le chapitre après une séance terminée le jour `day` : les jours se comptent depuis ce jour,
+// et une étoile gagnée reste gagnée
+export const nextProgress = (
+  stars: number,
+  kind: StudySessionKind,
+  passed: boolean | null,
+  day: Ymd,
+) => {
+  const outcome = outcomeOf(kind, passed);
+  return {
+    stars: Math.max(stars, outcome.star ?? 0),
+    nextKind: outcome.nextKind,
+    dueOn: outcome.inDays === null ? null : addDays(day, outcome.inDays),
+  };
 };

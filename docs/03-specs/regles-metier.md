@@ -2,7 +2,7 @@
 
 Les règles des étoiles, des essais, des séances du jour, de la semaine, de la série, des récompenses et de la trajectoire, **telles que le code les applique**, avec des exemples chiffrés. Les critères de US-13 et US-15 (« les exemples chiffrés de la spec des règles métier passent tous ») renvoient ici.
 
-Chaque section dit la règle, puis un exemple. Les écarts encore à corriger et les décisions ouvertes sont dans le [backlog](backlog.md#tâches-techniques).
+Chaque section dit la règle, puis un exemple. Les exemples des étoiles (F01, G01), de la première semaine de Léo, de la série et de la trajectoire sont rejoués par les tests des règles (`ProgressRulesTest`, `TodayRulesTest`, `TrajectoryRulesTest`, avec le simulateur de `api/test/support/simulation.ts`) : un exemple modifié ici se modifie là. Les écarts encore à corriger et les décisions ouvertes sont dans le [backlog](backlog.md#tâches-techniques).
 
 Le code de référence :
 
@@ -94,7 +94,7 @@ Avec les 8 matières ouvertes, la somme des poids est 14 : les maths et le fran�
 
 Un chapitre compte ici comme commencé dès qu'il a une progression, c'est-à-dire **une séance terminée**, ou qu'il est déjà pris ce jour-là (séance faite ou en cours, ou 1re carte) : la 2e carte ne change pas quand la 1re est faite.
 
-**Exemple : la première semaine de Léo.** Inscrit le lundi 30/11/2026, jours de révision du lundi au vendredi. Résultats de la simulation des fonctions du code, avec les 66 chapitres écrits.
+**Exemple : la première semaine de Léo.** Inscrit le lundi 30/11/2026, jours de révision du lundi au vendredi. Résultats de la simulation des fonctions du code, tous les chapitres supposés écrits.
 
 | Jour | Proposées au matin | Ce que Léo fait | Semaine le soir | Série le soir |
 |---|---|---|---|---|
@@ -179,8 +179,10 @@ Deux conséquences de la règle, gardées telles quelles :
 | Date | Séances faites | Chapitres commencés | Cible | Titre vu par le parent | Projection |
 |---|---|---|---|---|---|
 | lun. 28/12/2026 | 42 | 16 | 19 | 3 chapitres de retard | 105 |
-| lun. 25/01/2027 | 82 | 30 | 37 | 7 chapitres de retard | 105 |
-| lun. 01/03/2027 | 132 | 46 | 61 | 15 chapitres de retard | 95 |
-| mer. 23/06/2027 | 296 | 100 | 136 | 36 chapitres de retard | 101 |
+| lun. 25/01/2027 | 82 | 29 | 37 | 8 chapitres de retard | 99 |
+| lun. 01/03/2027 | 132 | 46 | 61 | 15 chapitres de retard | 99 |
+| mer. 23/06/2027 | 296 | 100 | 136 | 36 chapitres de retard | 100 |
+
+Recalculé le 03/12/2026 après R1 et R2 (la 2e séance du jour ne change plus en cours de journée ; à date égale, l'ordre des matières) : avant, 30 chapitres et 105 de projection le 25/01, 95 le 01/03, 101 le 23/06.
 
 Un élève qui fait exactement ce que le site lui propose est donc montré « en retard » dès le premier mois, et de plus en plus : à deux séances par jour de semaine, le programme entier ne tient pas dans l'année.

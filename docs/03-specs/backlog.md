@@ -84,7 +84,6 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 
 Ce qui ne relève d'aucune US.
 
-- Ajouter aux tests des règles les exemples des [règles métier](regles-metier.md) qui n'y sont pas : la semaine type, G01, la série à cheval sur deux semaines, le jour de repos travaillé, la trajectoire de Léo.
 - Après un déploiement, un onglet resté ouvert demande un fichier de `/assets/` qui n'existe plus, et Caddy répond `index.html` en 200 : un 404 pour `/assets/` absent, et un rechargement sur `vite:preloadError` côté front.
 
 ## À trancher

@@ -8,6 +8,7 @@ import {
   weekProgress,
 } from '../../../app/features/today/today.rules';
 import type { Schedule } from '../../../app/features/today/today.rules';
+import { SimulatedStudent, THIRD_GRADE } from '../../support/simulation';
 
 const ch = (code: string, available = true) => ({ code, available });
 
@@ -19,6 +20,11 @@ const SUBJECTS = [
 
 // Lundi 23 novembre 2026 : du lundi au vendredi
 const WEEKDAYS: Schedule[] = [{ since: '2026-11-23', days: ['mon', 'tue', 'wed', 'thu', 'fri'] }];
+
+// Du lundi au vendredi, à partir d'un jour donné
+const WEEKDAYS_FROM = (since: string): Schedule[] => [
+  { since, days: ['mon', 'tue', 'wed', 'thu', 'fri'] },
+];
 
 describe('today.rules', function () {
   describe('nouveau chapitre', function () {
@@ -189,6 +195,117 @@ describe('today.rules', function () {
       assert.strictEqual(s.days, 0);
       assert.strictEqual(s.week[1].state, 'upcoming');
       assert.strictEqual(s.week[0].state, 'rest');
+    });
+  });
+
+  // Les exemples des règles métier (docs/03-specs/regles-metier.md, sections 3 et 6)
+  describe('les exemples des règles métier', function () {
+    const CASES: [string, string, string[], string, number, number][] = [
+      [
+        'trois jours faits',
+        '2026-11-30',
+        ['2026-11-30', '2026-12-01', '2026-12-02'],
+        '2026-12-03',
+        3,
+        2,
+      ],
+      ['deux jours manqués', '2026-11-30', ['2026-11-30', '2026-12-03'], '2026-12-04', 2, 0],
+      ['série cassée', '2026-11-30', ['2026-11-30'], '2026-12-04', 0, 0],
+      ['le jour d’après', '2026-11-30', ['2026-11-30', '2026-12-04'], '2026-12-05', 1, 0],
+      ['le week-end', '2026-12-04', ['2026-12-04', '2026-12-07'], '2026-12-07', 2, 2],
+      [
+        'à cheval sur deux semaines',
+        '2026-11-30',
+        ['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-09'],
+        '2026-12-09',
+        4,
+        0,
+      ],
+      [
+        'un jour de repos travaillé',
+        '2026-12-04',
+        ['2026-12-04', '2026-12-05', '2026-12-07'],
+        '2026-12-07',
+        3,
+        2,
+      ],
+    ];
+    for (const [name, since, done, today, days, missesLeft] of CASES) {
+      it(`la série : ${name}`, () => {
+        const s = streak(today, WEEKDAYS_FROM(since), done);
+
+        assert.deepStrictEqual([s.days, s.missesLeft], [days, missesLeft]);
+      });
+    }
+
+    it('la première semaine de Léo', () => {
+      const leo = new SimulatedStudent(THIRD_GRADE, WEEKDAYS_FROM('2026-11-30'));
+      // [jour, proposées au matin, ce qu'il fait (chapitre, réussie), semaine le soir, série le soir]
+      const WEEK: [string, string[], [string, boolean][], string, number][] = [
+        [
+          '2026-11-30',
+          ['M01 new', 'F01 new'],
+          [
+            ['M01', true],
+            ['F01', true],
+          ],
+          '2/10',
+          1,
+        ],
+        [
+          '2026-12-01',
+          ['H01 new', 'G01 new'],
+          [
+            ['H01', true],
+            ['G01', false],
+          ],
+          '4/10',
+          2,
+        ],
+        [
+          '2026-12-02',
+          ['M01 worksheet2', 'F01 worksheet2'],
+          [
+            ['M01', true],
+            ['F01', true],
+          ],
+          '6/10',
+          3,
+        ],
+        ['2026-12-03', ['G01 retry', 'H01 worksheet2'], [['G01', true]], '7/10', 4],
+        ['2026-12-04', ['H01 worksheet2', 'M02 new'], [], '7/10', 4],
+        ['2026-12-05', ['H01 worksheet2', 'G01 worksheet2'], [['H01', true]], '8/10', 5],
+        ['2026-12-06', ['G01 worksheet2', 'M02 new'], [], '8/10', 5],
+        [
+          '2026-12-07',
+          ['G01 worksheet2', 'M02 new'],
+          [
+            ['G01', true],
+            ['M02', true],
+          ],
+          '2/10',
+          6,
+        ],
+      ];
+
+      for (const [day, proposed, done, week, days] of WEEK) {
+        const morning = leo.proposals(day);
+        assert.deepStrictEqual(
+          morning.map((p) => `${p.chapter} ${p.kind}`),
+          proposed,
+          `proposées le ${day}`,
+        );
+        for (const [chapter, passed] of done) {
+          leo.finish(day, chapter, passed);
+        }
+        // la 2e carte ne change pas quand la 1re est faite
+        if (done.length === 1) {
+          assert.deepStrictEqual(leo.proposals(day, new Set([done[0][0]])), [morning[1]]);
+        }
+        const w = leo.week(day);
+        assert.strictEqual(`${w.done}/${w.planned}`, week, `semaine le ${day}`);
+        assert.strictEqual(leo.streak(day), days, `série le ${day}`);
+      }
     });
   });
 });
