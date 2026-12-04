@@ -111,7 +111,7 @@ export function CurrentSessionCard({
   return (
     <article
       data-m={session.chapter.subject}
-      className="flex flex-col rounded-(--r-l) bg-quest px-5.5 py-5 text-quest-ink"
+      className="flex flex-col rounded-(--r-l) border-[1.5px] border-quest-edge bg-quest px-5.5 py-5 text-quest-ink"
     >
       <span className={`${tag} text-action`}>
         {label ?? `Séance ${number}`}

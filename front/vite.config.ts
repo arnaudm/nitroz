@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { fileURLToPath, URL } from 'node:url';
 
 import { defineConfig, loadEnv } from 'vite';
@@ -5,6 +6,11 @@ import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import faroUploader from '@grafana/faro-rollup-plugin';
+
+import { themeBootScript } from './src/lib/theme-boot.ts';
+
+// le script qui pose le thème avant le premier affichage, autorisé par son empreinte
+const themeBootHash = `'sha256-${createHash('sha256').update(themeBootScript).digest('base64')}'`;
 
 // La politique de sécurité de contenu vit ici, avec le code dont elle dépend :
 // une police, un CDN ou une API tierce ajoutés au front s'ajoutent à cette
@@ -20,7 +26,8 @@ const contentSecurityPolicy = (dev: boolean, faroUrl?: string, print = false) =>
   const printStyles = print && !dev ? " 'unsafe-inline'" : '';
   return [
     "default-src 'self'",
-    `script-src 'self'${inline}`,
+    // une empreinte annulerait 'unsafe-inline', dont Vite a besoin en développement
+    `script-src 'self'${dev ? inline : ` ${themeBootHash}`}`,
     `style-src 'self'${inline}${printStyles}`,
     // Les fiches rendues par l'API portent des attributs style (formules
     // KaTeX, largeur des figures) ; les balises <style> restent interdites
@@ -45,6 +52,7 @@ const csp = (dev: boolean, faroUrl?: string, print = false): Plugin => ({
       },
       injectTo: 'head-prepend',
     },
+    { tag: 'script', children: themeBootScript, injectTo: 'head-prepend' },
   ],
 });
 

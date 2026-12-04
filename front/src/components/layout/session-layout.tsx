@@ -11,6 +11,7 @@ export function SessionLayout() {
   return (
     <SiteShell
       footer={false}
+      themeToggle={false}
       actions={
         !summary && (
           <ButtonLink to="/aujourdhui" variant="ghost">

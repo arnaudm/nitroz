@@ -26,6 +26,7 @@ export const COLORS: Record<string, SwatchSpec[]> = {
     ['--reward-bg', 'Fond récompense', 'récompense des parents atteinte, au bilan'],
     ['--reward-ink', 'Texte récompense', 'nom de la récompense'],
     ['--gold-edge', 'Contour récompense', 'bord de la récompense atteinte'],
+    ['--gold-line', 'Trait or', '★ à gagner, en pointillé'],
   ],
   quest: [
     ['--quest', 'Carte', 'fond de la séance'],
@@ -33,6 +34,7 @@ export const COLORS: Record<string, SwatchSpec[]> = {
     ['--quest-muted', 'Texte', 'consigne'],
     ['--quest-soft', 'Fond doux', 'zone claire dans la carte'],
     ['--quest-accent', 'Lien', 'lien sur la carte'],
+    ['--quest-edge', 'Contour', 'bord de la carte, visible en clair seulement'],
   ],
   veils: [
     ['--fill-1', 'Voile 1', 'fond d’un bloc, survol'],

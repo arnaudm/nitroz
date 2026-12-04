@@ -22,7 +22,7 @@ export function Stars({ count, goal = 0, size = 20, onLight = false, pop = 0 }: 
         const won = i <= count;
         const isGoal = !won && i === goal;
         const off = onLight ? 'fill-[#d9d4f7]' : 'fill-star-off';
-        const goalClass = `fill-none stroke-[1.6] [stroke-dasharray:3_2.5] ${onLight ? 'stroke-[#c99a12]' : 'stroke-gold'}`;
+        const goalClass = `fill-none stroke-[1.6] [stroke-dasharray:3_2.5] ${onLight ? 'stroke-[#c99a12]' : 'stroke-gold-line'}`;
         return (
           <StarIcon
             key={i}

@@ -31,6 +31,7 @@
   /* Or : ce qui est gagné et les vraies récompenses, rien d'autre */
   --gold: #ffc83d;
   --gold-edge: #b8913a; /* contour d’une carte or (récompense des parents) */
+  --gold-line: #ffc83d; /* trait or : l'étoile à gagner, en pointillé */
   --gold-ink: #2a2100;
   --gold-glow: rgba(255, 200, 61, 0.45);
   --reward-bg: #2a2618;
@@ -47,6 +48,7 @@
   --quest-muted: #3f3a66;
   --quest-soft: #f0eefc;
   --quest-accent: #4c40c9;
+  --quest-edge: transparent; /* invisible sur le fond sombre, nécessaire sur le clair */
 
   /* Papier */
   --paper: #fbfaf6;
@@ -106,6 +108,51 @@
 
   /* Cible tactile minimale */
   --hit: 44px;
+}
+
+/* Affichage clair, choisi sur l'appareil (US-55) : mêmes jetons, autres valeurs. Le papier ne change pas */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --night: #f4f2fb;
+  --night-2: #e9e5fb;
+  --card: #ffffff;
+  --card-2: #eeebfb;
+
+  /* Voiles violets posés sur le fond */
+  --fill-1: rgba(35, 25, 100, 0.05);
+  --fill-2: rgba(35, 25, 100, 0.09);
+  --line: rgba(35, 25, 100, 0.13);
+  --line-2: rgba(35, 25, 100, 0.28);
+  --star-off: rgba(35, 25, 100, 0.16);
+
+  --ink: #171a36;
+  --muted: #464b6e;
+  --dim: #595e82;
+
+  --accent: #6253ea;
+  --accent-text: #4a3dcf;
+
+  --gold-line: #a87a00;
+  --gold-glow: rgba(255, 200, 61, 0.3);
+  --reward-bg: #fff3cf;
+  --reward-ink: #6b4a00;
+
+  --ok: #08704a;
+  --redo: #a14d00;
+  --required: #c0262d;
+
+  --quest-edge: #cdc8ef;
+
+  /* Sur le fond clair, la matière s'écrit dans sa couleur du papier */
+  --maths-night: var(--maths);
+  --francais-night: var(--francais);
+  --histoire-night: var(--histoire);
+  --geographie-night: var(--geographie);
+  --emc-night: var(--emc);
+  --physique-chimie-night: var(--physique-chimie);
+  --svt-night: var(--svt);
+  --technologie-night: var(--technologie);
 }
 
 [data-m='maths'] {

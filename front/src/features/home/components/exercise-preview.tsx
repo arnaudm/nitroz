@@ -8,7 +8,7 @@ export function ExercisePreview() {
       <figcaption className="mb-2.5 text-xs text-dim">Exemple d’exercice</figcaption>
       <div
         data-m="maths"
-        className="rounded-(--r-l) bg-quest px-5.5 py-6 text-quest-ink shadow-[0_24px_60px_-24px_rgba(0,0,0,.75)] sm:px-7"
+        className="rounded-(--r-l) border-[1.5px] border-quest-edge bg-quest px-5.5 py-6 text-quest-ink shadow-[0_24px_60px_-24px_rgba(0,0,0,.75)] sm:px-7"
       >
         <p className="flex flex-wrap items-center gap-2 text-xs font-bold text-quest-muted">
           <span className="rounded-pill bg-m-soft px-2.5 py-1 text-m">Maths</span>

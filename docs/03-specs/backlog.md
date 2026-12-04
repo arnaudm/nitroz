@@ -79,6 +79,7 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 | [US-52](us/US-52.md) | Écrire une feuille d'exercices qui déclare ce que l'élève saisit, et un corrigé qui déclare comment le vérifier | ✅ Livrée le 02/12/2026 |
 | [US-53](us/US-53.md) | Inviter mes amis sur Nitroz | ✅ Livrée le 03/12/2026 |
 | [US-54](us/US-54.md) | Voir la semaine de mes amis | ✅ Livrée le 03/12/2026 |
+| [US-55](us/US-55.md) | Choisir un affichage clair ou sombre | ✅ Livrée le 04/12/2026 |
 
 ## Tâches techniques
 

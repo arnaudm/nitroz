@@ -1,9 +1,11 @@
 import { useLayoutEffect, useRef } from 'react';
 
+import { useTheme } from '@/lib/theme';
+
 import { SUBJECTS } from '../samples';
 
 // La valeur d'un jeton, lue dans la page : elle suit tokens.css sans être recopiée
-function TokenValue({ token }: { token: string }) {
+function ReadToken({ token }: { token: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
     if (ref.current) {
@@ -11,6 +13,11 @@ function TokenValue({ token }: { token: string }) {
     }
   }, [token]);
   return <span ref={ref} className="break-all text-dim tabular-nums" />;
+}
+
+// relue quand l'affichage passe du sombre au clair
+function TokenValue({ token }: { token: string }) {
+  return <ReadToken key={useTheme()} token={token} />;
 }
 
 export type SwatchSpec = [token: string, name: string, use: string];
@@ -63,7 +70,7 @@ export function SubjectSwatches() {
             <code className="font-mono text-ink">--m-soft</code>
           </th>
           <th scope="col" className={`${cell} font-normal`}>
-            <code className="font-mono text-ink">--mc</code>, fond sombre
+            <code className="font-mono text-ink">--mc</code>, sur le fond
           </th>
         </tr>
       </thead>

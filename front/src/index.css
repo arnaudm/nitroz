@@ -29,6 +29,7 @@
   --color-quest-muted: var(--quest-muted);
   --color-quest-soft: var(--quest-soft);
   --color-quest-accent: var(--quest-accent);
+  --color-quest-edge: var(--quest-edge);
   --color-star-off: var(--star-off);
   --color-reward-bg: var(--reward-bg);
   --color-reward-ink: var(--reward-ink);
@@ -37,6 +38,7 @@
   --color-dim: var(--dim);
   --color-gold: var(--gold);
   --color-gold-edge: var(--gold-edge);
+  --color-gold-line: var(--gold-line);
   --color-gold-ink: var(--gold-ink);
   --color-ok: var(--ok);
   --color-redo: var(--redo);

@@ -254,6 +254,11 @@ export function DesignSystemPage() {
             <code>front/src/index.css</code> en fait les classes Tailwind (<code>bg-night</code>,{' '}
             <code>text-gold</code>, <code>text-m-night</code>, <code>rounded-(--r-l)</code>…).
           </p>
+          <p>
+            Le site est sombre par défaut ; l’icône en haut à droite passe en clair (US-55). Le
+            clair redéfinit les mêmes jetons, sous <code>:root[data-theme='light']</code> : chaque
+            exemple de cette page se regarde dans les deux.
+          </p>
         </div>
       </header>
 
@@ -450,7 +455,7 @@ export function DesignSystemPage() {
                     information à côté des séances : la série, une séance faite ou à venir.
                   </p>
                 </div>
-                <div className="flex flex-col gap-2 rounded-(--r-l) bg-quest px-5.5 py-5 text-quest-ink">
+                <div className="flex flex-col gap-2 rounded-(--r-l) border-[1.5px] border-quest-edge bg-quest px-5.5 py-5 text-quest-ink">
                   <b className="font-head text-(length:--t-m) font-bold">Carte de la séance</b>
                   <p className="text-quest-muted">
                     Blanche, une seule par écran : la séance à faire maintenant. Voir la section{' '}

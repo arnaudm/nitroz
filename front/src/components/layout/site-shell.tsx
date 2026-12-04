@@ -3,6 +3,8 @@ import { Link, Outlet, ScrollRestoration } from 'react-router';
 
 import { Mascot } from '@/components/ui/mascot';
 
+import { ThemeToggle } from './theme-toggle';
+
 // une colonne centrée, la même pour l'en-tête, le contenu et le pied de page ; chaque page borne ses textes
 const wrap = 'mx-auto w-full max-w-360 px-4 sm:px-6 lg:px-10';
 
@@ -34,10 +36,19 @@ type SiteShellProps = {
   footer?: boolean;
   // une bande sous l'en-tête, qui reste visible avec lui
   banner?: ReactNode;
+  // l'icône clair / sombre, absente du tunnel d'une séance
+  themeToggle?: boolean;
 };
 
 // La coquille commune : en-tête, contenu, pied de page
-export function SiteShell({ brandTo, nav, actions, footer = true, banner }: SiteShellProps) {
+export function SiteShell({
+  brandTo,
+  nav,
+  actions,
+  footer = true,
+  banner,
+  themeToggle = true,
+}: SiteShellProps) {
   return (
     <>
       <header className="sticky top-0 z-10 border-b border-line bg-night/90 backdrop-blur-md">
@@ -57,6 +68,7 @@ export function SiteShell({ brandTo, nav, actions, footer = true, banner }: Site
           {nav && <div className="max-sm:order-last max-sm:basis-full">{nav}</div>}
           <span className="flex-1" />
           {actions}
+          {themeToggle && <ThemeToggle />}
         </div>
         {banner}
       </header>

@@ -22,6 +22,7 @@ Version du 24/11/2026. Le site s'appelle **Nitroz** (nitroz.fr). Il ne porte pas
 - **Sobre, sans habillage de jeu.** On compte en séances et en étoiles, ce que tout le monde comprend. Pas de palier, de badge, de cadre, de coffre ni de niveau. Une barre classique pour la semaine, une série, et la récompense des parents s'il y en a une.
 - **Une seule action principale par écran** (le bouton violet), voir le design system (`/ds`). L'or est réservé à ce qui est gagné : les étoiles, la récompense des parents quand elle est atteinte.
 - **La séance est un tunnel** : pas d'onglets pendant la séance, seulement les étapes et un bouton « Quitter, je reprendrai plus tard ».
+- **Sombre par défaut, clair au choix.** Une icône en haut à droite de l'en-tête bascule l'affichage, partout sauf dans la séance ; l'appareil s'en souvient (US-55).
 - **Tout se fait à l'écran.** Les PDF restent téléchargeables et imprimables depuis la page d'un chapitre, mais le site ne s'en sert pas : pas de « fais corriger par tes parents », pas de « combien d'erreurs as-tu faites ? ».
 - **L'application propose, l'élève peut choisir.** Elle propose les séances du jour, mais l'élève peut prendre une autre matière, puis un autre chapitre de cette matière.
 - **Rien n'est verrouillé.** Les chapitres suivent un ordre conseillé, mais on peut ouvrir n'importe lequel, lire le cours et faire la feuille, pour ne pas bloquer un élève qui veut rattraper une matière.
