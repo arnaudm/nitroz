@@ -1,6 +1,6 @@
 # Backlog
 
-Il découle du [plan du site](../01-cadrage/plan-du-site.md), de la [maquette](../02-maquettes/index.html), du [modèle de données](modele-de-donnees.md) et des [consignes de rédaction](../../chapitres/README.md).
+Il découle du [plan du site](../01-cadrage/plan-du-site.md), de la [maquette](../02-maquettes/index.html), du [glossaire](glossaire.md) et des [consignes de rédaction](../../chapitres/README.md).
 
 Le backlog suit l'histoire d'un élève. Il découvre Nitroz, s'inscrit, fait sa première séance et gagne sa première étoile : c'est le **scénario nominal** (US-01 à US-11), à livrer en premier, de bout en bout. Puis il revient, deux séances par jour, garde sa série, se fait aider (US-12 à US-24). Sa famille le suit, chacun selon son niveau d'accès : elle prévoit une récompense, voit sa trajectoire (US-25 à US-34). Enfin, ce qui inspire confiance avant l'ouverture (US-35). Les US ajoutées ensuite (US-36 et suivantes) suivent, dans l'ordre de leurs numéros.
 
@@ -80,6 +80,7 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 | [US-53](us/US-53.md) | Inviter mes amis sur Nitroz | ✅ Livrée le 03/12/2026 |
 | [US-54](us/US-54.md) | Voir la semaine de mes amis | ✅ Livrée le 03/12/2026 |
 | [US-55](us/US-55.md) | Choisir un affichage clair ou sombre | ✅ Livrée le 04/12/2026 |
+| [US-56](us/US-56.md) | Gagner des badges pour mes efforts | À faire |
 
 ## Tâches techniques
 
@@ -87,11 +88,9 @@ Ce qui ne relève d'aucune US. Aucune au 04/12/2026.
 
 ## À trancher
 
-Les décisions qui attendent l'utilisateur, avec la recommandation. Aucune au 03/12/2026.
+Les décisions qui attendent l'utilisateur, avec la recommandation. Aucune au 04/12/2026 : celles d'US-56 sont tranchées dans l'US.
 
 ## À lire avec les US
 
-- [Règles métier](regles-metier.md) : étoiles, essais, séances du jour, semaine, série, récompenses, trajectoire, avec des exemples chiffrés.
 - [Format des exercices](format-exercices.md) et [format du corrigé](format-corrige.md) : ce que déclare une feuille d'exercices, et comment son corrigé dit de vérifier chaque réponse et ce qu'il affiche.
-- [Chantiers de contenu](chantiers-de-contenu.md) : ce qui reste à faire sur les fiches.
 - [Plus tard](plus-tard.md) : mascotte, badges, team, et ce qui est hors backlog pour l'instant.

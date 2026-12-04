@@ -30,7 +30,7 @@ app/
     <domaine>.controller.ts thin : service ou modèle -> DTO
     <domaine>.dto.ts        schémas entrants + serialize sortant
     <domaine>.service.ts    logique métier, dès qu'elle branche
-  models/                   les modèles ORM, un par table (docs/03-specs/modele-de-donnees.md)
+  models/                   les modèles ORM, un par table (noms : docs/03-specs/glossaire.md)
   shared/                   ce qui est transversal — authentication, services
   config.ts                 surcharge de la config igo — optionnel, absent au départ
   routes.ts                 montage

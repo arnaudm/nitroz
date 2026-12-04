@@ -60,6 +60,7 @@ Public                        connecté : /, /inscription, /connexion mènent à
 │   ├── /resultat-1, /resultat-2  Note en %, questions à revoir corrigées sur place (3 essais au plus, US-41)
 │   ├── /corrige-1, /corrige-2  La feuille corrigée, après réussite ou après le 3e essai (US-48)
 │   └── /bilan                L'étoile, la semaine, la récompense des parents si elle est atteinte
+├── /badges                   Mes badges : une carte par famille et sa marche suivante, les badges cachés gagnés (US-56, à faire)
 ├── /team                     Ma semaine et celle de mes amis : séances faites, jours remplis, série (US-54)
 ├── /team/amis                Mon lien d'ami à partager, ajouter un ami par son code, mes amis (US-53 ; `/reglages/amis` y mène)
 ├── /reglages                 Prénom, avatar, jours de séance
@@ -220,9 +221,10 @@ Le projet suit le squelette igo `fullstack` à la racine du dépôt ([api/](../.
 | `progression` | semaine, mes chapitres, chapitre, série | `GET /api/semaine`, `GET /api/chapitres`, `GET /api/chapitres/:code/progression`, `GET /api/serie` |
 | `signalements` | lien « Signaler une erreur » au pied des fiches (US-38) | `POST /api/signalements` (chapitre, fiche, question facultative, message) : un e-mail à contact@nitroz.fr, gardé dans `error_reports` pour l'administration (30/11/2026) |
 | `amis` | ma team, mes amis, lien d'ami (US-53, US-54) | `GET /api/team`, `GET /api/friends`, `POST /api/friends` (un code), `DELETE /api/friends/:id`, `POST /api/friends/code` (changer mon lien), `GET /api/friend-links/:code` (public) |
+| `badges` | mes badges, badges du bilan (US-56, à faire) | `GET /api/badges` ; les badges gagnés par une séance arrivent avec son bilan |
 | `famille` | espace famille, récompenses, chapitres côté adulte | `GET /api/famille`, `GET /api/eleves/:id/trajectoire`, `GET /api/eleves/:id/recompenses`, `POST /api/eleves/:id/recompenses`, `PATCH /api/recompenses/:id`, `DELETE /api/recompenses/:id`, `GET /api/eleves/:id/chapitres/:code`, `PATCH /api/suivis/:id` (changer un niveau) |
 
-Les chemins seront traduits en anglais au début du développement, avec le reste du code (voir le [modèle de données](../03-specs/modele-de-donnees.md)).
+Les chemins seront traduits en anglais au début du développement, avec le reste du code (voir le [glossaire](../03-specs/glossaire.md)).
 
 Les fiches restent écrites en Markdown dans `chapitres/<parcours>/`. Il n'y a pas de contenu en base : le serveur lit les fiches à la demande et garde le résultat en cache. Les réponses attendues ne quittent jamais le serveur.
 
@@ -236,7 +238,7 @@ Les fiches restent écrites en Markdown dans `chapitres/<parcours>/`. Il n'y a p
 - **Rythme réglé par le parent** (jours de révision, jours qu'on peut manquer) : retiré de la première version.
 - **Contestations** : « Je ne suis pas d'accord » sur une correction, tranché par le parent. Retiré de la première version.
 - **Sujet de fin de matière** : un sujet type brevet quand une matière est maîtrisée.
-- **Badges et succès, team** (d'abord appelée « squad ») : validés le 27/11 pour une prochaine version, décrits dans [Plus tard](../03-specs/plus-tard.md). La team montre l'effort des amis sans notes, sans texte libre ni classement ; sa première marche, le lien entre amis, est US-53. La mascotte, validée le même jour, entre dans le site avec US-44 (voir « La mascotte » plus haut) ; ses accessoires et son nom restent pour plus tard.
+- **Badges et succès, team** (d'abord appelée « squad ») : validés le 27/11 pour une prochaine version, décrits dans [Plus tard](../03-specs/plus-tard.md). Les badges deviennent US-56 le 04/12 : chacun nomme un fait réel, jamais une note. La team montre l'effort des amis sans notes, sans texte libre ni classement ; sa première marche, le lien entre amis, est US-53. La mascotte, validée le même jour, entre dans le site avec US-44 (voir « La mascotte » plus haut) ; ses accessoires et son nom restent pour plus tard.
 - **Échauffement** (2 ou 3 questions faciles en début de séance) et **homophones express** : aimés, à placer dans la séance ou dans une page « Entraînement ».
 
 ## Écarté

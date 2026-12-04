@@ -60,6 +60,6 @@ $ABC$ est rectangle en $B$, et $(BH) \perp (AC)$.
 
 4\. Calcule $AH$, puis $BH$.
 
-[calcul ex4-d 2 lignes]
+[calcul ex4-d 2 lignes formule]
 
 Donc $AH =$ [nombre ex4-e court] cm et $BH =$ [nombre ex4-f court] cm

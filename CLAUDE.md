@@ -45,8 +45,8 @@ et `e2e/` arrivent avec le `CLAUDE.md` de leur paquet.
    est livré, le site fait référence.
 2. L'API d'abord, puis le front, selon « Ajouter un domaine » et les
    `CLAUDE.md` de paquet. Un changement de schéma : nouveau fichier daté dans
-   `api/sql/`, jamais une migration déjà jouée modifiée, et
-   `docs/03-specs/modele-de-donnees.md`.
+   `api/sql/`, jamais une migration déjà jouée modifiée ; un terme métier
+   nouveau, dans `docs/03-specs/glossaire.md`.
 3. Les tests au plus bas (README, « Les tests »).
 4. Marquer l'US livrée : « ✅ Livrée le JJ/MM/AAAA » dans `backlog.md`, et une
    ligne « Livrée le … » sous le titre de l'US avec les choix faits. Ce que l'US
@@ -112,7 +112,7 @@ et un scénario concret. Un doute se dit comme tel.
 `docs/03-specs/` et `docs/01-cadrage/plan-du-site.md`, pas de code. Le format
 d'une US, ses règles et sa numérotation sont en tête de `backlog.md` ; les
 décisions ouvertes dans sa section « À trancher ». Le plan
-du site et le modèle de données suivent dans le même geste.
+du site et le glossaire suivent dans le même geste.
 
 ## Technique transverse
 

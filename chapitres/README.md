@@ -244,6 +244,7 @@ Un indice s'affiche sous une question à revoir, sur le résultat et à l'essai 
 - **L'indice d'une question** : `::: indice ex1-c`, juste après le bloc de cette question. Il remplace celui de l'exercice pour elle seule : une question qui bute sur autre chose que le reste de l'exercice.
 - **Une ou deux phrases, une action** (« Commence par… », « Cherche dans le texte le mot qui… »). **Jamais la réponse**, ni une partie de la réponse, ni le nom de la bonne option : le test le refuse. En feuille 2, jamais un renvoi au cours.
 - Une aide visible dès le départ (« *Aide :* », « Rappel : ») n'est pas un indice : elle fait partie de la consigne et s'imprime.
+- **Presque aucun exercice n'en a encore** (17 sur environ 1 430 au 04/12/2026) : on en ajoute à chaque relecture, d'abord dans les chapitres dont le cours n'a pas d'encadré `methode`, puis aux exercices les plus souvent à revoir.
 
 ```markdown
 c) Range dans l'ordre croissant, séparés par « ; » : $2$ ; $-3$ ; $-1$. [liste ex1-c moyen]
@@ -401,9 +402,7 @@ Option B
 
 ## Avant de dire qu'un chapitre est fini
 
-1. **La page** : aucun ⚠️, chaque fiche de cours et d'exercices tient sur une page et pas plus large qu'elle.
-   - **Pendant le chantier [« Mettre les feuilles au format de US-52 »](../docs/03-specs/chantiers-de-contenu.md#mettre-les-feuilles-au-format-de-us-52), jamais de PDF dans `chapitres/`** : on copie le parcours dans un dossier temporaire (à refaire après chaque modification), puis `FICHES_DIR=<copie> pnpm pdf <CODE>` lit la copie et y écrit les PDF. Les PDF de `chapitres/` restent ceux d'avant la migration, même s'ils ne reflètent plus les fiches : ils sont tous régénérés une seule fois, à la fin du chantier.
-   - **Ensuite**, `pnpm pdf <CODE>` (par exemple `pnpm pdf M05` ; `PARCOURS=4eme-2026-2027 pnpm pdf M05` pour un autre parcours).
+1. **La page** : aucun ⚠️, chaque fiche de cours et d'exercices tient sur une page et pas plus large qu'elle. `pnpm pdf <CODE>` (par exemple `pnpm pdf M05` ; `PARCOURS=4eme-2026-2027 pnpm pdf M05` pour un autre parcours).
 2. `cd api && npx mocha --require tsx --reporter spec test/features/tracks/ContentTest.ts` (quelques secondes, sans base ; `pnpm test` le lance aussi) : voir « Le test des fiches ».
 3. Relire les quatre fiches avec cette liste :
    - le cours a 2 à 4 parties titrées, un exemple corrigé, un piège, un « À retenir » de 3 à 5 points ;
@@ -430,5 +429,5 @@ Il lit chaque feuille avec son corrigé, comme le site, et signale chaque probl�
 - **Une erreur** fait toujours échouer le test : la fiche n'est pas lisible, ou une question ne peut pas être corrigée.
 - **Un défaut** (une zone sans « Attendu », un libellé en double, une variante en trop…) le fait échouer, sauf s'il figure dans `a-reprendre.tsv`.
 
-**`a-reprendre.tsv`**, un par parcours : les défauts déjà présents dans les fiches, une ligne par défaut (vérification, identifiant, détail). Une fiche nouvelle ou reprise doit être juste : un défaut absent de la liste fait échouer le test. Quand une reprise corrige un défaut, le test demande de retirer sa ligne (« H01-f1-ex3-f : corrigé, retire la ligne de a-reprendre.tsv. ») : la liste ne peut que se vider, **on n'y ajoute jamais de ligne**. Les lignes « à vérifier » viennent des scripts de migration : ce qu'un script n'a pas su trancher ; on les retire une fois vues, en reprenant la question ou en la laissant telle quelle. Le chantier [« Mettre les feuilles au format de US-52 »](../docs/03-specs/chantiers-de-contenu.md#mettre-les-feuilles-au-format-de-us-52) dit quoi reprendre, et comment.
+**`a-reprendre.tsv`**, un par parcours : les défauts déjà présents dans les fiches, une ligne par défaut (vérification, identifiant, détail). Une fiche nouvelle ou reprise doit être juste : un défaut absent de la liste fait échouer le test. Quand une reprise corrige un défaut, le test demande de retirer sa ligne (« H01-f1-ex3-f : corrigé, retire la ligne de a-reprendre.tsv. ») : la liste ne peut que se vider, **on n'y ajoute jamais de ligne**. Les lignes « à vérifier » viennent des scripts de migration : ce qu'un script n'a pas su trancher ; on les retire une fois vues, en reprenant la question ou en la laissant telle quelle.
 

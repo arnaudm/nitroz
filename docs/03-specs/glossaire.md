@@ -1,0 +1,40 @@
+# Glossaire
+
+**Tout le code est en anglais** : tables, colonnes, valeurs, variables, API. C'est l'écart choisi pour ce projet à la règle « le métier en français » du README racine. Le français reste pour ce que les gens lisent : l'interface et ses adresses (`/aujourdhui`, `/chapitre/M05`), les commentaires, la documentation, les commits, et le contenu (`chapitres/`, `cours.md`).
+
+Un terme métier a toujours la même traduction :
+
+| Français | Code |
+|---|---|
+| compte | `user` |
+| élève | `student` |
+| adulte qui suit un élève | `follower` |
+| niveau d'accès : suivi complet, encouragement | `access` : `full`, `encouragement` |
+| accord du parent | `parent_consent` |
+| ami, amitié, lien d'ami (son code) | `friend`, `friendship`, `friend_code` |
+| team (l'élève et ses amis) | `team` |
+| lien de connexion (lien magique) | `login_link` |
+| jours de séance | `study_schedule` |
+| parcours (programme et année) | `track` |
+| matière | `subject` |
+| chapitre | `chapter` |
+| fiche de cours | `lesson` |
+| feuille d'exercices | `worksheet` |
+| corrigé | `answer_key` |
+| encadré de la fiche | `box` |
+| question, réponse attendue, indice | `question`, `expected`, `hint` |
+| séance | `study_session` (pas `session`, déjà pris par la session de connexion) |
+| essai | `attempt` |
+| réponse de l'élève | `answer` |
+| note | `score` |
+| étoile, progression | `star`, `progress` |
+| série, jours qu'on peut manquer | `streak`, `misses` |
+| séances du jour | `today` (`TodaySession`) |
+| semaine (séances faites sur prévues) | `week` |
+| récompense des parents | `reward` |
+| badge, métal (bronze, argent, or), badge caché | `badge`, `tier` (`bronze`, `silver`, `gold`), `hidden` |
+| trajectoire, cible, projection | `trajectory`, `target`, `projection` |
+| rappel (encadré « À retenir » avant la feuille) | `reminder` |
+| bilan | `summary` |
+
+La base ne contient que ce qui concerne les personnes. Le contenu (chapitres, fiches, questions, réponses attendues) est lu dans les fiches Markdown : la base désigne un chapitre par son code (`M05`) et une question par son identifiant (`M05-f1-ex2-c`).

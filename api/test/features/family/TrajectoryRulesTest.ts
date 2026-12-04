@@ -31,8 +31,7 @@ describe('trajectory.rules', function () {
     assert.strictEqual(trajectory('2027-07-01', '2027-06-24', '2027-07-02', 136, []), null);
   });
 
-  // L'exemple des règles métier (docs/03-specs/regles-metier.md, section 9) : Léo fait tout ce
-  // qui lui est proposé, 2 séances par jour du lundi au vendredi, tous les chapitres écrits
+  // Léo fait tout ce qui lui est proposé, 2 séances par jour du lundi au vendredi, tous les chapitres écrits
   it('la trajectoire de Léo', function () {
     const ROWS: [
       date: string,

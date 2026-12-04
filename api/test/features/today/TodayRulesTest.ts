@@ -198,7 +198,7 @@ describe('today.rules', function () {
     });
   });
 
-  // Les exemples des règles métier (docs/03-specs/regles-metier.md, sections 3 et 6)
+  // Séances du jour, semaine et série : la première semaine de Léo, puis les cas de la série
   describe('les exemples des règles métier', function () {
     const CASES: [string, string, string[], string, number, number][] = [
       [

@@ -57,7 +57,7 @@ describe('study-sessions/progress.rules', function () {
     assert.deepStrictEqual(outcomeOf('new', null), outcomeOf('new', true));
   });
 
-  // Les exemples des règles métier (docs/03-specs/regles-metier.md, section 1)
+  // Étoiles et prochaine étape, chapitre par chapitre
   it('F01 : trois étoiles en trois séances', () => {
     assert.deepStrictEqual(
       replay([
