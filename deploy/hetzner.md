@@ -120,9 +120,10 @@ dc() { docker --context nitroz compose -f deploy/docker-compose.yml --env-file d
   première, la connexion SMTP bloque : tester le port depuis le serveur
   (`timeout 6 bash -c "</dev/tcp/smtp.mandrillapp.com/587"`). Hetzner bloque
   les ports 25 et 465 en sortie, d'où le 587 en STARTTLS.
-- **« Une erreur est survenue » juste après un déploiement**, qui disparaît en
-  rechargeant : un onglet resté ouvert demande un fichier JS du build
-  précédent (voir les tâches techniques).
+- **Un onglet resté ouvert pendant un déploiement** demande des fichiers du
+  build précédent : Caddy répond 404 et le front recharge la page, une fois
+  (`front/src/lib/reload-on-new-build.ts`). Un « Une erreur est survenue » qui
+  persiste après ce rechargement a une autre cause.
 - **Une erreur dans le navigateur** ne laisse aucune trace serveur tant que
   Faro n'est pas branché, quoi qu'en dise l'écran « L'incident a été
   signalé » : la reproduire avec Playwright.

@@ -12,14 +12,6 @@ export function StarIcon({ className, size }: IconProps & { size?: number }) {
   );
 }
 
-export function LogoMark({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-      <path d="M2 5h5.5l6 7-6 7H2l6-7zM10.5 5H16l6 7-6 7h-5.5l6-7z" />
-    </svg>
-  );
-}
-
 type StrokeIconProps = IconProps & { children: React.ReactNode };
 
 function StrokeIcon({ className, children }: StrokeIconProps) {

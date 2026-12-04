@@ -16,7 +16,6 @@ export function FamilyShell() {
 
   return (
     <SiteShell
-      mascot={false}
       brandTo="/famille"
       nav={
         <nav aria-label="Menu" className="flex flex-wrap gap-1">

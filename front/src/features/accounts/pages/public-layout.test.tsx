@@ -60,7 +60,7 @@ describe('PublicLayout', () => {
     );
   });
 
-  it('mène l’adulte à l’espace famille, sans le renard', async () => {
+  it('mène l’adulte à l’espace famille, avec le renard en logo', async () => {
     server.use(http.get('/api/accounts/me', () => HttpResponse.json(aParent())));
 
     renderWithProviders(<PublicLayout />, { route: '/une-page-inconnue' });
@@ -69,7 +69,7 @@ describe('PublicLayout', () => {
       'href',
       '/famille',
     );
-    expect(document.querySelector('[data-mascot]')).toBeNull();
+    expect(header().querySelector('[data-mascot="tete"]')).not.toBeNull();
   });
 
   it('traite une session illisible comme un visiteur, sans message d’erreur', async () => {

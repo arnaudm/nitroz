@@ -12,7 +12,6 @@ import {
   CheckIcon,
   FlagIcon,
   GiftIcon,
-  LogoMark,
   NoClockIcon,
   ShortTextIcon,
   StairsIcon,
@@ -160,7 +159,6 @@ const RADII = [
 
 const ICONS = [
   [StarIcon, 'StarIcon', 'étoile, pleine', true],
-  [LogoMark, 'LogoMark', 'logo, plein', true],
   [CalendarIcon, 'CalendarIcon', 'la semaine', false],
   [CheckIcon, 'CheckIcon', 'séance faite, série', false],
   [GiftIcon, 'GiftIcon', 'récompense des parents', false],
@@ -965,9 +963,9 @@ export function DesignSystemPage() {
               <p>
                 Le renard encourage l’élève : une pose par écran, debout derrière la carte qui suit
                 le titre, jamais sur une ligne à lui. En séance, il se fait petit (la tête seule) ;
-                sa tête est le logo de l’en-tête (le carré aux chevrons chez les adultes). Il
-                n’apparaît pas dans l’espace des adultes ni dans l’administration. Image décorative
-                (<code>alt=""</code>), il arrive une fois en montant (400 ms) et reste immobile ;
+                sa tête est le logo de l’en-tête et le favicon, pour tous. Ailleurs, il n’apparaît
+                pas dans l’espace des adultes ni dans l’administration. Image décorative (
+                <code>alt=""</code>), il arrive une fois en montant (400 ms) et reste immobile ;
                 rien quand l’appareil demande moins d’animations. Composant <code>Mascot</code>, et{' '}
                 <code>MascotBehindCard</code> pour un titre et sa carte.
               </p>

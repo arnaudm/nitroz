@@ -16,7 +16,6 @@ export function PublicLayout() {
     return (
       <SiteShell
         brandTo={homeOf(me)}
-        mascot={me.role === 'student'}
         actions={
           <ButtonLink to={homeOf(me)} variant="ghost">
             Mon espace
@@ -29,8 +28,6 @@ export function PublicLayout() {
   return (
     <SiteShell
       brandTo="/"
-      // l'invitation s'adresse à un adulte
-      mascot={!pathname.startsWith('/invitation/')}
       // rien tant que la session n'est pas connue : ni « Se connecter » ni « Mon espace »
       actions={
         known && (
