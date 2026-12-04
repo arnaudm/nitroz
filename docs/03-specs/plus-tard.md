@@ -33,6 +33,7 @@ Trois chantiers validés par l'utilisateur le 27/11/2026 pour une prochaine vers
 - **L'avatar par défaut** reste le renard (🦊) : il rejoint la mascotte, c'est voulu (30/11/2026).
 - **À faire** : faire choisir le nom à l'élève.
 - **Elle entre dans le site avec [US-44](us/US-44.md)** (30/11/2026), avec les SVG de `v2/` : les endroits où elle apparaît, sa pose, sa taille et sa bulle. Les accessoires, son nom et ses animations par calques restent pour plus tard.
+- **04/12/2026 : on la garde en l'état.** Sa tête est le logo de tous et le favicon. Le reste de cette section attend.
 
 ### Poses qui manquent
 
@@ -48,7 +49,7 @@ Les situations du parcours qu'aucune des 9 poses ne couvre bien (30/11/2026). Le
 
 ## Badges et succès
 
-Retirés de la première version le 24/11/2026, à réintégrer.
+Retirés de la première version le 24/11/2026, à réintégrer. **Deviennent [US-56](us/US-56.md) le 04/12/2026** : six familles en bronze, argent et or, et quatre badges cachés. Les badges « boss » attendent les sujets de fin de matière.
 
 **Principes** :
 - Récompenser l'effort et la régularité, pas la note.
@@ -66,7 +67,7 @@ Retirés de la première version le 24/11/2026, à réintégrer.
 
 Elle correspond aux écrans « squad » et « salle d'étude » que l'élève a aimés dans les maquettes. Appelée « squad » jusqu'au 03/12/2026, puis « team » dans le site, au choix de l'utilisateur.
 
-**Première marche le 03/12/2026** : [US-53](us/US-53.md) crée le lien entre deux élèves, par un lien d'ami avec un code. Pas d'accord du parent à attendre (décision du 03/12/2026) : il est informé sur sa page d'accord (US-25). Les amis ne s'y voient que par le prénom et l'avatar ; [US-54](us/US-54.md) leur montre la semaine l'un de l'autre, dans l'onglet « Ma team ». Restent les encouragements et l'objectif commun.
+**Première marche le 03/12/2026** : [US-53](us/US-53.md) crée le lien entre deux élèves, par un lien d'ami avec un code. Pas d'accord du parent à attendre (décision du 03/12/2026) : il est informé sur sa page d'accord (US-25). Les amis ne s'y voient que par le prénom et l'avatar ; [US-54](us/US-54.md) leur montre la semaine l'un de l'autre, dans l'onglet « Ma team ». Restent les encouragements et l'objectif commun : le 04/12/2026, l'utilisateur demande d'abord à l'élève ce qu'il imaginerait.
 
 - On rejoint une team d'amis par un code d'invitation, avec l'accord du parent : beaucoup d'élèves ont moins de 15 ans (RGPD).
 - On voit l'effort, jamais les notes : séances de la semaine, série, étoiles. Ni réponses, ni pourcentages.
