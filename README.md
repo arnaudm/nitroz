@@ -172,7 +172,9 @@ derrière lui sur la même origine ([`deploy/hetzner.md`](deploy/hetzner.md)). L
 
 - `index.html` n'est **jamais** mis en cache : il référence les assets du build
   courant. Les fichiers de `assets/`, hashés, se cachent sans limite ;
-- tout chemin inconnu du front retombe sur `index.html` (`try_files`) ;
+- tout chemin inconnu du front retombe sur `index.html` (`try_files`), sauf sous
+  `assets/` : un fichier absent y répond 404. Un onglet resté ouvert sur l'ancien
+  build se recharge alors (`front/src/lib/reload-on-new-build.ts`) ;
 - `/api` est proxifié vers igo, avec `X-Forwarded-Proto` pour que HSTS soit posé ;
 - `frame-ancestors` (ou `X-Frame-Options`) et HSTS sont posés par Caddy : la
   politique de sécurité de contenu du front est dans son `index.html`, mais une

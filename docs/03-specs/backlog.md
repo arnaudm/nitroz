@@ -82,9 +82,7 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 
 ## Tâches techniques
 
-Ce qui ne relève d'aucune US.
-
-- Après un déploiement, un onglet resté ouvert demande un fichier de `/assets/` qui n'existe plus, et Caddy répond `index.html` en 200 : un 404 pour `/assets/` absent, et un rechargement sur `vite:preloadError` côté front.
+Ce qui ne relève d'aucune US. Aucune au 04/12/2026.
 
 ## À trancher
 

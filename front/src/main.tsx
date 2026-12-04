@@ -7,9 +7,15 @@ import { RouterProvider } from 'react-router';
 
 import { ErrorBoundary } from '@/components/layout/error-boundary';
 import { queryClient } from '@/lib/query-client';
+import { reloadOnNewBuild } from '@/lib/reload-on-new-build';
 import { router } from '@/routes';
 
 import './index.css';
+
+reloadOnNewBuild(() => {
+  const next = router.state.navigation.location;
+  return next ? `${next.pathname}${next.search}${next.hash}` : null;
+});
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
