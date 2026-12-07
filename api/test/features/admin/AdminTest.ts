@@ -9,6 +9,7 @@ import StudySession from '../../../app/models/StudySession';
 import User from '../../../app/models/User';
 import { parisToday } from '../../../app/shared/dates';
 import { outbox } from '../../../app/shared/mail';
+import { sendConsentReminders } from '../../../app/features/invitations/invitations.service';
 
 dev.test();
 
@@ -298,6 +299,20 @@ describe('api/admin', function () {
       );
     });
 
+    it('disent qu’aucun lien n’est parti quand le compte a déjà ses 5 liens du jour', async () => {
+      const leo = await createStudent('leo@example.com');
+      for (let i = 0; i < 5; i++) {
+        await agent.post(`/api/admin/accounts/${leo.id}/login-link`, as());
+      }
+      outbox.length = 0;
+
+      const res = await agent.post(`/api/admin/accounts/${leo.id}/login-link`, as());
+
+      assert.strictEqual(res.statusCode, 429);
+      assert.strictEqual(res.data.type, '/problems/login-links-quota');
+      assert.deepStrictEqual(outbox, []);
+    });
+
     it('corrigent l’adresse du parent prévenu, avec un lien neuf et les relances à zéro', async () => {
       const leo = await createStudent('leo@example.com');
       const notice = await Follower.create({
@@ -305,8 +320,10 @@ describe('api/admin', function () {
         email: 'parent@exmaple.com',
         consent: true,
         status: 'invited',
-        reminders: 2,
+        reminders: 0,
         token_hash: 'a'.repeat(64),
+        // inscrit il y a 12 jours : les deux relances seraient dues à l'ancienne adresse
+        created_at: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000),
       });
       outbox.length = 0;
 
@@ -324,6 +341,11 @@ describe('api/admin', function () {
         outbox.map((m) => [m.template, m.to]),
         [['parent-notice', 'parent@example.com']],
       );
+      // les relances repartent de zéro : rien dans l'heure, ni le lendemain
+      outbox.length = 0;
+      await sendConsentReminders();
+      await sendConsentReminders(new Date(Date.now() + 24 * 60 * 60 * 1000));
+      assert.deepStrictEqual(outbox, []);
       await User.where({ id: leo.id }).update({ parent_consent_at: new Date() });
       const given = await agent.put(`/api/admin/accounts/${leo.id}/parent-email`, {
         ...as(),

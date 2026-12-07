@@ -44,6 +44,8 @@ export interface UserRow {
   track: string | null;
   avatar: string | null;
   friend_code: string | null;
+  // l'élève du lien d'ami de l'inscription, en attente du premier lien de connexion
+  signup_friend_id: number | null;
   parent_consent_at: Date | null;
   onboarded_at: Date | null;
 }
@@ -63,6 +65,7 @@ class User extends Model<UserRow>({
     'track',
     'avatar',
     'friend_code',
+    'signup_friend_id',
     'parent_consent_at',
     'onboarded_at',
   ],

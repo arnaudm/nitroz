@@ -631,8 +631,10 @@ export const start = async (
     if (!replace) {
       return { error: 'other_ongoing' };
     }
-    // l'autre s'arrête : rien n'est perdu, son chapitre garde sa progression et reviendra
-    await ongoing.update({ abandoned_at: new Date() });
+    // l'autre s'arrête sans rien perdre : terminée si son issue est acquise, sinon abandonnée
+    if (!(await settle(ongoing))) {
+      await ongoing.update({ abandoned_at: new Date() });
+    }
   }
   const session = await StudySession.create({
     student_id: student.id,
@@ -728,6 +730,15 @@ export const finish = async (session: Instance<StudySessionRow>): Promise<Finish
   });
   await reachRewards(finished);
   return { session: finished };
+};
+
+// Une feuille réussie, ou validée au 3e essai, se termine comme au bilan : l'étoile reste gagnée
+const settle = async (session: Instance<StudySessionRow>) => {
+  const opened = session.step === 'answer_key' ? { session } : await openAnswerKey(session);
+  if ('error' in opened) {
+    return false;
+  }
+  return 'session' in (await finish(opened.session));
 };
 
 // Le bilan : l'étoile, la semaine, la série, la prochaine étape, la suite de la journée

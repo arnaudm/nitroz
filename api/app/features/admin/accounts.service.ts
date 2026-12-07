@@ -116,7 +116,13 @@ export const changeEmail = async (user: UserRow, email: string): Promise<ActionR
 };
 
 export const loginLink = async (user: UserRow): Promise<ActionResult> => {
-  await sendLoginLink(user);
+  if (!(await sendLoginLink(user))) {
+    return {
+      error: '/problems/login-links-quota',
+      status: 429,
+      detail: 'Déjà 5 liens envoyés à ce compte en 24 heures : aucun n’est parti.',
+    };
+  }
   return { ok: true };
 };
 
@@ -155,9 +161,11 @@ export const correctParentEmail = async (
     };
   }
   const token = randomToken();
+  // les relances comptent leurs jours depuis `created_at` : elles repartent d'aujourd'hui
   await consent.update({
     email,
     reminders: 0,
+    created_at: new Date(),
     token_hash: sha256(token),
     expires_at: new Date(Date.now() + INVITATION_TTL),
   });

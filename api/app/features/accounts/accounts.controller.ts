@@ -16,6 +16,7 @@ const LOGIN_LINK_NOT_FOUND = '/problems/login-link-not-found';
 const LOGIN_LINK_EXPIRED = '/problems/login-link-expired';
 const LOGIN_LINK_USED = '/problems/login-link-used';
 const LOGIN_CODE_WRONG = '/problems/login-code-wrong';
+const LOGIN_LINKS_QUOTA = '/problems/login-links-quota';
 const STUDENTS_ONLY = '/problems/students-only';
 const SAME_EMAIL = '/problems/same-email';
 const EMAIL_TAKEN = '/problems/email-taken';
@@ -77,8 +78,21 @@ signUp.body = dto.SignUp;
 // Même réponse pour une adresse inconnue : on ne révèle pas qui a un compte
 export const sendLoginLink: ApiHandler<{ body: typeof dto.SendLoginLink }> = async (req, res) => {
   const user = await service.findUserByEmail(req.body.email);
-  if (user) {
-    await service.sendLoginLink(user);
+  const sent = user
+    ? await service.sendLoginLink(user)
+    : await service.countUnknownRequest(req.body.email);
+  if (!sent) {
+    return void sendProblem(res, 429, {
+      type: LOGIN_LINKS_QUOTA,
+      errors: [
+        {
+          path: 'email',
+          code: 'login_links_quota',
+          message:
+            'Déjà 5 liens envoyés en 24 heures. Le dernier est peut-être dans les indésirables ; un nouveau pourra partir demain.',
+        },
+      ],
+    });
   }
   res.status(204).end();
 };

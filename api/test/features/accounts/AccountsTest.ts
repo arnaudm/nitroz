@@ -28,6 +28,8 @@ const signUp = (values = {}) =>
     },
   });
 
+const requestLink = (email: string) => agent.post('/api/accounts/login-links', { body: { email } });
+
 // Le jeton et le code du dernier lien envoyé, lus dans le mail
 const lastLoginMail = () => {
   const mail = outbox.filter((m) => m.template === 'login-link').at(-1);
@@ -187,16 +189,30 @@ describe('api/accounts', function () {
       assert.strictEqual(outbox.at(-1)?.data.formal, false);
     });
 
-    it('n’envoie pas plus de 5 liens par jour au même compte, sans le dire', async () => {
+    it('n’envoie pas plus de 5 liens par jour au même compte, et le dit au 6e', async () => {
       await createStudent();
-      for (let i = 0; i < 6; i++) {
-        const res = await agent.post('/api/accounts/login-links', {
-          body: { email: 'leo@example.com' },
-        });
-        assert.strictEqual(res.statusCode, 204);
+      for (let i = 0; i < 5; i++) {
+        assert.strictEqual((await requestLink('leo@example.com')).statusCode, 204);
       }
 
+      const res = await requestLink('leo@example.com');
+
+      assert.strictEqual(res.statusCode, 429);
+      assert.strictEqual(res.data.type, '/problems/login-links-quota');
+      assert.strictEqual(res.data.errors[0].path, 'email');
       assert.strictEqual(outbox.filter((m) => m.template === 'login-link').length, 5);
+    });
+
+    it('répond pareil pour une adresse sans compte : le quota ne dit pas qui a un compte', async () => {
+      for (let i = 0; i < 5; i++) {
+        assert.strictEqual((await requestLink('personne@example.com')).statusCode, 204);
+      }
+
+      const res = await requestLink('personne@example.com');
+
+      assert.strictEqual(res.statusCode, 429);
+      assert.strictEqual(res.data.type, '/problems/login-links-quota');
+      assert.deepStrictEqual(outbox, []);
     });
 
     it('vouvoie un adulte', async () => {

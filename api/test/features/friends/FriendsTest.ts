@@ -4,6 +4,8 @@ import assert from 'assert';
 import Follower from '../../../app/models/Follower';
 import Friendship from '../../../app/models/Friendship';
 import User from '../../../app/models/User';
+import type { UserRow } from '../../../app/models/User';
+import { outbox } from '../../../app/shared/mail';
 
 dev.test();
 
@@ -24,6 +26,28 @@ const befriend = (a: number, b: number) =>
   Friendship.create({ student_id: Math.min(a, b), friend_id: Math.max(a, b) });
 
 const as = (userId: number) => ({ session: { userId } });
+
+// S'inscrire depuis le lien d'ami de Léo (K7P3QX)
+const signUpFromLink = (email: string) =>
+  agent.post('/api/accounts/signup', {
+    body: {
+      firstName: 'Zoé',
+      email,
+      parentEmail: 'parent@example.com',
+      track: '3eme-2026-2027',
+      dataNoticeRead: true,
+      friendCode: 'K7P3QX',
+    },
+  });
+
+// Se connecter par le dernier lien reçu, comme depuis le mail
+const loginAs = (user: UserRow) => {
+  const mail = outbox.filter((m) => m.to === user.email && m.template === 'login-link').at(-1);
+  const link = String(mail?.data.link);
+  return agent.post('/api/accounts/login/token', {
+    body: { token: link.slice(link.lastIndexOf('/') + 1) },
+  });
+};
 
 const relation = async (userId: number) =>
   (await agent.get('/api/friend-links/K7P3QX', as(userId))).data.relation;
@@ -310,6 +334,21 @@ describe('api/friends', function () {
   });
 
   describe('les amis ailleurs', function () {
+    it('rend amis au premier lien de connexion, pas avant : une adresse inventée ne fait pas d’ami', async () => {
+      const leo = await createStudent('Léo', 'K7P3QX');
+      const friendsOfLeo = async () =>
+        (await agent.get('/api/friends', as(leo.id))).data.friends.map(
+          (f: { firstName: string }) => f.firstName,
+        );
+
+      await signUpFromLink('zoe@example.com');
+      assert.deepStrictEqual(await friendsOfLeo(), []);
+
+      const zoe = (await User.where({ email: 'zoe@example.com' }).first())!;
+      assert.strictEqual((await loginAs(zoe)).statusCode, 200);
+      assert.deepStrictEqual(await friendsOfLeo(), ['Zoé']);
+    });
+
     it('rend amis à l’inscription depuis un lien, sans bloquer sur un code faux', async () => {
       const leo = await createStudent('Léo', 'K7P3QX');
       const signUp = (email: string, friendCode: string) =>
@@ -330,6 +369,8 @@ describe('api/friends', function () {
       const zoe = (await User.where({ email: 'zoe@example.com' }).first())!;
       const malik = (await User.where({ email: 'malik@example.com' }).first())!;
       assert.match(zoe.friend_code ?? '', /^[A-HJ-NP-Z2-9]{6}$/);
+      await loginAs(zoe);
+      await loginAs(malik);
       const list = await agent.get('/api/friends', as(leo.id));
       assert.deepStrictEqual(
         list.data.friends.map((f: { firstName: string }) => f.firstName),

@@ -1169,6 +1169,43 @@ describe('api/study-sessions, une séance arrêtée ailleurs', function () {
     const answers = await Answer.where({ question_ref: 'M01-f1-ex1-a' }).list();
     assert.deepStrictEqual(answers, []);
   });
+
+  it('termine une feuille déjà réussie au lieu de l’abandonner : l’étoile est gagnée', async () => {
+    const { student, session } = await passedWithOneWrong();
+
+    await agent.post('/api/study-sessions', {
+      session: { userId: student.id },
+      body: { chapter: 'F01', origin: 'chosen', replace: true },
+    });
+
+    const stopped = await StudySession.find(session.id);
+    assert.strictEqual(stopped?.abandoned_at, null);
+    assert.ok(stopped?.finished_at);
+    const progress = await ChapterProgress.where({
+      student_id: student.id,
+      chapter: 'M01',
+    }).first();
+    assert.strictEqual(progress?.stars, 1);
+    assert.strictEqual(progress?.next_kind, 'worksheet2');
+    const today = await agent.get('/api/today', { session: { userId: student.id } });
+    assert.strictEqual(today.data.week.done, 1);
+  });
+
+  it('abandonne une feuille à revoir tant qu’il reste un essai', async () => {
+    const { student, session } = await atWorksheet();
+    await fillWorksheet(student.id, session, {});
+    await submit(student.id, session.id);
+
+    await agent.post('/api/study-sessions', {
+      session: { userId: student.id },
+      body: { chapter: 'F01', origin: 'chosen', replace: true },
+    });
+
+    const stopped = await StudySession.find(session.id);
+    assert.ok(stopped?.abandoned_at);
+    assert.strictEqual(stopped?.finished_at, null);
+    assert.strictEqual(await ChapterProgress.where({ student_id: student.id }).count(), 0);
+  });
 });
 
 const lastFinished = (userId: number | null, chapter: string) =>

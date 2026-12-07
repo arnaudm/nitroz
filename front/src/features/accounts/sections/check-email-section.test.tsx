@@ -66,4 +66,24 @@ describe('CheckEmailSection', () => {
 
     expect(await screen.findByText(/n’a pas pu être renvoyé/)).toBeInTheDocument();
   });
+
+  it('dit qu’aucun lien n’est parti quand le quota du jour est atteint', async () => {
+    server.use(
+      http.post('/api/accounts/login-links', () =>
+        problem(429, '/problems/login-links-quota', [
+          {
+            path: 'email',
+            code: 'login_links_quota',
+            message: 'Déjà 5 liens envoyés en 24 heures.',
+          },
+        ]),
+      ),
+    );
+    renderWithProviders(<CheckEmailSection email="leo@example.com" />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Renvoyer le lien' }));
+
+    expect(await screen.findByText('Déjà 5 liens envoyés en 24 heures.')).toBeInTheDocument();
+    expect(screen.queryByText(/nouveau lien envoyé/i)).not.toBeInTheDocument();
+  });
 });

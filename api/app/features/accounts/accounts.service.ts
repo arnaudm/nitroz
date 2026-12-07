@@ -1,5 +1,5 @@
 import type { Instance } from '@igojs/db';
-import { logger } from '@igojs/server';
+import { cache, logger } from '@igojs/server';
 
 import EmailChange from '../../models/EmailChange';
 import Follower from '../../models/Follower';
@@ -24,15 +24,16 @@ const DAY = 24 * 60 * 60 * 1000;
 
 export const findUserByEmail = (email: string) => User.where({ email }).first();
 
-// Un lien et son code, envoyés ensemble ; seules leurs empreintes sont gardées
-export const sendLoginLink = async (user: UserRow) => {
+// Un lien et son code, envoyés ensemble ; seules leurs empreintes sont gardées.
+// Faux si le quota du jour est atteint : rien n'est parti
+export const sendLoginLink = async (user: UserRow): Promise<boolean> => {
   const sent = await LoginLink.where('user_id = ? AND created_at > ?', [
     user.id,
     new Date(Date.now() - DAY),
   ]).count();
   if (sent >= MAX_LOGIN_LINKS_PER_DAY) {
     logger.warn('login links quota reached', { user_id: user.id });
-    return;
+    return false;
   }
   const token = randomToken();
   const code = randomCode();
@@ -57,6 +58,20 @@ export const sendLoginLink = async (user: UserRow) => {
       code,
     },
   });
+  return true;
+};
+
+const UNKNOWN_REQUESTS = 'login-links-unknown';
+
+// Une adresse sans compte a le même quota qu'un compte : la réponse ne dit pas qui en a un
+export const countUnknownRequest = async (email: string): Promise<boolean> => {
+  const key = email.toLowerCase();
+  const n = ((await cache.get(UNKNOWN_REQUESTS, key)) as number | null) ?? 0;
+  if (n >= MAX_LOGIN_LINKS_PER_DAY) {
+    return false;
+  }
+  await cache.put(UNKNOWN_REQUESTS, key, n + 1, DAY / 1000);
+  return true;
 };
 
 export type SignUpResult = { ok: true } | { conflict: 'email' | 'parentEmail' };
@@ -84,17 +99,16 @@ export const signUpStudent = async (input: {
     return { ok: true };
   }
 
+  // inscrit depuis un lien d'ami : amis au premier lien de connexion ; un code faux ne bloque rien
+  const friend = input.friendCode ? await findByCode(input.friendCode) : null;
   const student = await User.create({
     role: 'student',
     email: input.email,
     first_name: input.firstName,
     track: input.track,
+    signup_friend_id: friend?.id ?? null,
   });
   await renewCode(student);
-  // inscrit depuis un lien d'ami : amis dès la création du compte ; un code faux ne bloque rien
-  if (input.friendCode) {
-    await addFriend(student, await findByCode(input.friendCode));
-  }
 
   // Le parent est prévenu ; son accord n'est pas attendu pour commencer
   const token = randomToken();
@@ -154,8 +168,13 @@ const useLink = async (link: Awaited<ReturnType<typeof LoginLink.find>>): Promis
     return { error: 'not_found' };
   }
   const now = new Date();
+  const friendId = user.signup_friend_id;
   await link.update({ used_at: now });
-  await user.update({ last_login_at: now });
+  await user.update({ last_login_at: now, signup_friend_id: null });
+  // l'adresse est prouvée : l'ami du lien d'inscription le devient
+  if (friendId !== null) {
+    await addFriend(user, await User.find(friendId));
+  }
   return { user };
 };
 

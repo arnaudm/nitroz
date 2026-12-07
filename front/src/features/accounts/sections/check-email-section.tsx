@@ -32,6 +32,11 @@ export function CheckEmailSection({ email, parentEmail }: CheckEmailSectionProps
         ? 'La connexion n’a pas marché. Réessaie dans un instant.'
         : undefined;
 
+  // le quota du jour atteint se dit : aucun lien n'est parti
+  const resendError =
+    (resend.error instanceof ApiError && resend.error.fieldError('email')) ||
+    'Le lien n’a pas pu être renvoyé. Réessaie dans un instant.';
+
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
     login.mutate({ email, code }, { onSuccess: (me) => navigate(homeOf(me)) });
@@ -81,8 +86,8 @@ export function CheckEmailSection({ email, parentEmail }: CheckEmailSectionProps
             </Button>
           </div>
           <p aria-live="polite" className="text-xs text-muted">
-            {resend.isSuccess && 'Nouveau lien envoyé. Seul le dernier reçu marche.'}
-            {resend.isError && 'Le lien n’a pas pu être renvoyé. Réessaie dans un instant.'}
+            {resend.isSuccess && 'Nouveau lien envoyé. Pour le code, seul le dernier reçu marche.'}
+            {resend.isError && resendError}
           </p>
         </form>
       </Card>
