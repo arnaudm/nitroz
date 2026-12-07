@@ -55,6 +55,22 @@ export const studentUser = async <P>(req: Request<P>, res: Response) => {
   return found && found.acting;
 };
 
+const STUDENTS_ONLY = '/problems/students-only';
+
+// Pour une route réservée à l'élève lui-même : le compte qui agit, à condition qu'il soit
+// un élève. Un adulte qui suit sans être passé dans l'espace d'un enfant répond 403.
+export const studentOnly = async <P>(req: Request<P>, res: Response) => {
+  const user = await studentUser(req, res);
+  if (!user) {
+    return null;
+  }
+  if (user.role !== 'student') {
+    sendProblem(res, 403, { type: STUDENTS_ONLY });
+    return null;
+  }
+  return user;
+};
+
 // Pour une route d'adulte : le compte authentifié, et jamais en session basculée.
 // L'espace famille, les invitations, le compte et l'admin appartiennent à l'adulte ;
 // depuis l'espace d'un enfant, ils répondent non.

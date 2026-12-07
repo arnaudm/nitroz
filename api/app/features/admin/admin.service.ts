@@ -2,6 +2,7 @@ import Follower from '../../models/Follower';
 import StudySession from '../../models/StudySession';
 import User from '../../models/User';
 import { adminEmails } from '../../shared/admin';
+import { QUESTION_REF_PARTS } from '../../shared/chapter-codes';
 import { addDays, mondayOf, parisTodayYmd, toYmd } from '../../shared/dates';
 import { sql } from '../../shared/sql';
 import { AI_GRADED } from '../study-sessions/grading';
@@ -39,7 +40,7 @@ const chapterTitle = (track: string, code: string) =>
 
 // « M05-f1-ex2-b » : « M05 · feuille 1 · ex. 2 b »
 const questionPlace = (ref: string) => {
-  const m = /^([A-Z]\d{2})-f(\d)-ex(\d+)-([a-z]+)$/.exec(ref);
+  const m = QUESTION_REF_PARTS.exec(ref);
   return m ? `${m[1]} · feuille ${m[2]} · ex. ${m[3]} ${m[4]}` : ref;
 };
 

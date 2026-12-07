@@ -51,6 +51,7 @@ Public                        connecté : /, /inscription, /connexion mènent à
 Élève                         onglets : Aujourd'hui · Mes chapitres · Ma team (US-54)
 ├── /bienvenue                Première connexion : avatar, jours de séance
 ├── /aujourdhui               La semaine, les deux séances du jour, la série, la récompense des parents
+├── /le-point                 Le bilan d'entrée d'une matière : « Faisons le point », avant sa première séance (US-59)
 ├── /aujourdhui/matieres      Choisir une autre matière, puis un autre chapitre
 ├── /chapitres                Les chapitres en cours par prochaine séance, puis les terminés, repliés (US-43)
 ├── /chapitre/:code           Un chapitre : ses 3 étoiles, historique des essais, PDF
@@ -225,6 +226,7 @@ Le projet suit le squelette igo `fullstack` à la racine du dépôt ([api/](../.
 | `signalements` | lien « Signaler une erreur » au pied des fiches (US-38) | `POST /api/signalements` (chapitre, fiche, question facultative, message) : un e-mail à contact@nitroz.fr, gardé dans `error_reports` pour l'administration (30/11/2026) |
 | `amis` | ma team, mes amis, lien d'ami (US-53, US-54) | `GET /api/team`, `GET /api/friends`, `POST /api/friends` (un code), `DELETE /api/friends/:id`, `POST /api/friends/code` (changer mon lien), `GET /api/friend-links/:code` (public) |
 | `badges` | mes badges, badges du bilan (US-56, à faire) | `GET /api/badges` ; les badges gagnés par une séance arrivent avec son bilan |
+| `placement` | le bilan d'entrée (US-59) | `GET /api/placement/current`, `PUT /api/placement/current/exercises/:number`, `POST /api/placement/current/finish` |
 | `famille` | espace famille, récompenses, chapitres côté adulte | `GET /api/famille`, `GET /api/eleves/:id/trajectoire`, `GET /api/eleves/:id/recompenses`, `POST /api/eleves/:id/recompenses`, `PATCH /api/recompenses/:id`, `DELETE /api/recompenses/:id`, `GET /api/eleves/:id/chapitres/:code`, `PATCH /api/suivis/:id` (changer un niveau) |
 
 Les chemins seront traduits en anglais au début du développement, avec le reste du code (voir le [glossaire](../03-specs/glossaire.md)).

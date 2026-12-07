@@ -10,6 +10,17 @@ L'ordre réel pour un élève donné vient de son bilan d'entrée ([US-59](../..
 
 Priorité : ★★★ ce qui débloque tout le reste, ★★ important, ★ utile en appui.
 
+## Le rattrapage
+| Code | Chapitre | Priorité | État |
+|---|---|---|---|
+| M0a | Les calculs qui viennent tout seuls : ajouter 0, 1 et 10, les doubles, les paires qui font 10 | ★★★ | ☑ |
+| M0b | Dépasser 10 sans compter : passer par la dizaine, le double et un de plus | ★★★ | ☑ |
+| M0c | Calculer sur deux chiffres sans poser : les dizaines à part, atteindre la dizaine | ★★★ | ☑ |
+
+Les faits attendus dès le cycle 2, que le CM1 consolide (« leur mémorisation se poursuit avec une fluence qui se renforce »). Ils ne s'enseignent pas de zéro : ces trois chapitres les reprennent pour eux-mêmes, parce que tant qu'ils coûtent un effort, il n'en reste plus pour le raisonnement.
+
+C'est vers eux que le bilan d'entrée ([US-59](../../docs/03-specs/us/US-59.md)) renvoie un élève dont les bases d'avant le CM1 ne sont pas encore solides : M0a quand les faits manquent, M0b quand ils sont là mais ne servent pas encore, M0c quand le calcul sur deux chiffres passe encore par les doigts ou par l'opération posée.
+
 ## La numération, jusqu'à 9 999
 | Code | Chapitre | Priorité | État |
 |---|---|---|---|

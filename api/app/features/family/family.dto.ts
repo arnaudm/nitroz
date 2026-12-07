@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import type { Access } from '../../models/Follower';
+import { CHAPTER_CODE } from '../../shared/chapter-codes';
 import { AVATARS, isLinked } from '../../models/User';
 import type { UserRow } from '../../models/User';
 import type { StudySessionKind } from '../../models/StudySession';
@@ -58,7 +59,7 @@ export interface StudentDetail {
 
 export const ChapterParams = z.object({
   id: z.coerce.number().int().positive(),
-  code: z.string().regex(/^[A-Z]\d{2}$/),
+  code: z.string().regex(CHAPTER_CODE),
 });
 
 export const AnswerKeyParams = ChapterParams.extend({
@@ -129,6 +130,14 @@ export interface FullView {
     score: number | null;
     passed: boolean | null;
   }[];
+  // les bilans d'entrée passés et ce qu'ils ont mis en tête du parcours (US-59) :
+  // ce que le bilan a changé, jamais un temps ni une note
+  placements: {
+    subject: string;
+    subjectName: string;
+    date: string;
+    raised: { chapter: ChapterRef; said: string }[];
+  }[];
 }
 
 export interface FamilyStudent {
@@ -185,6 +194,12 @@ export const serialize = (family: Awaited<ReturnType<typeof getFamily>>): Family
       friends: o.full.friends,
       confusions: o.full.confusions.map((c) => ({ ...c, date: c.date.toISOString() })),
       recent: o.full.recent.map(({ day, ...s }) => ({ ...s, date: day })),
+      placements: o.full.placements.map((p) => ({
+        subject: p.subject,
+        subjectName: p.subjectName,
+        date: p.at.toISOString(),
+        raised: p.raised.map((r) => ({ chapter: r.chapter, said: r.said })),
+      })),
     },
   })),
 });

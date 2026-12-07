@@ -46,6 +46,13 @@ export interface FullView {
     score: number | null;
     passed: boolean | null;
   }[];
+  // les bilans d'entrée passés et ce qu'ils ont mis en tête du parcours (US-59)
+  placements: {
+    subject: string;
+    subjectName: string;
+    date: string;
+    raised: { chapter: ChapterRef; said: string }[];
+  }[];
 }
 
 export interface FamilyStudent {

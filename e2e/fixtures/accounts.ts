@@ -34,7 +34,11 @@ interface Progress {
   done?: (1 | 2)[];
 }
 
-export async function createStudent({ onboarded = false, progress = [] as Progress[] } = {}) {
+export async function createStudent({
+  onboarded = false,
+  progress = [] as Progress[],
+  track = '3eme-2026-2027',
+} = {}) {
   const id = `${Date.now()}-${randomBytes(4).toString('hex')}`;
   const email = `leo-${id}@nitroz.test`;
   const token = randomBytes(32).toString('base64url');
@@ -43,8 +47,8 @@ export async function createStudent({ onboarded = false, progress = [] as Progre
   try {
     const [user] = await db.execute<mysql.ResultSetHeader>(
       `INSERT INTO users (role, email, first_name, track, avatar, onboarded_at)
-       VALUES ('student', ?, 'Léo', '3eme-2026-2027', ?, ?)`,
-      [email, onboarded ? 'fox' : null, onboarded ? new Date() : null],
+       VALUES ('student', ?, 'Léo', ?, ?, ?)`,
+      [email, track, onboarded ? 'fox' : null, onboarded ? new Date() : null],
     );
     if (onboarded) {
       // tous les jours : aujourd'hui est un jour de révision, quel que soit le jour du test
@@ -62,15 +66,15 @@ export async function createStudent({ onboarded = false, progress = [] as Progre
     for (const p of progress) {
       await db.execute(
         `INSERT INTO chapter_progress (student_id, track, chapter, stars, next_kind, due_on)
-         VALUES (?, '3eme-2026-2027', ?, ?, ?, DATE_ADD(CURDATE(), INTERVAL ? DAY))`,
-        [user.insertId, p.chapter, p.stars, p.nextKind, p.dueInDays ?? 0],
+         VALUES (?, ?, ?, ?, ?, DATE_ADD(CURDATE(), INTERVAL ? DAY))`,
+        [user.insertId, track, p.chapter, p.stars, p.nextKind, p.dueInDays ?? 0],
       );
       for (const worksheet of p.done ?? []) {
         await db.execute(
           `INSERT INTO study_sessions
              (student_id, track, chapter, worksheet, kind, origin, step, finished_at, day)
-           VALUES (?, '3eme-2026-2027', ?, ?, ?, 'suggested', 'summary', NOW(), CURDATE())`,
-          [user.insertId, p.chapter, worksheet, worksheet === 2 ? 'worksheet2' : 'new'],
+           VALUES (?, ?, ?, ?, ?, 'suggested', 'summary', NOW(), CURDATE())`,
+          [user.insertId, track, p.chapter, worksheet, worksheet === 2 ? 'worksheet2' : 'new'],
         );
       }
     }

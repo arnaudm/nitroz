@@ -10,6 +10,90 @@ import { renderWithProviders } from '@/test/render';
 import { TodayPage } from './today-page';
 
 describe('TodayPage', () => {
+  it('ne propose aucune séance tant que le bilan n’est pas passé', async () => {
+    server.use(
+      http.get('/api/today', () =>
+        HttpResponse.json(
+          aToday({
+            placement: { code: 'maths', name: 'Mathématiques', position: 0 },
+            sessions: [],
+          }),
+        ),
+      ),
+    );
+    renderWithProviders(<TodayPage />);
+
+    expect(await screen.findByText('Séance 1 · avant de commencer')).toBeInTheDocument();
+    // le bilan ne se saute pas, et rien ne dit que tout est acquis
+    expect(screen.queryByRole('button', { name: /séance/ })).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/Tous les chapitres disponibles sont acquis/),
+    ).not.toBeInTheDocument();
+  });
+
+  it('place le bilan au rang que le serveur lui donne, annoncé tant que ce n’est pas son tour', async () => {
+    server.use(
+      http.get('/api/today', () =>
+        HttpResponse.json(
+          aToday({ placement: { code: 'francais', name: 'Français', position: 1 } }),
+        ),
+      ),
+    );
+    renderWithProviders(<TodayPage />);
+
+    // la séance 1 reste celle du chapitre, le bilan tient le rang 2 et attend son tour
+    expect(await screen.findByText('Séance 2 · ensuite')).toBeInTheDocument();
+    expect(screen.getByText('Faisons le point · Français')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Lancer la séance' })).toBeInTheDocument();
+  });
+
+  it('propose le bilan avant toute séance, tant qu’il n’est pas passé', async () => {
+    server.use(
+      http.get('/api/today', () =>
+        HttpResponse.json(
+          aToday({
+            placement: { code: 'maths', name: 'Mathématiques', position: 0 },
+            sessions: [],
+          }),
+        ),
+      ),
+    );
+    renderWithProviders(<TodayPage />);
+
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: 'Salut Léo, on commence par faire le point',
+      }),
+    ).toBeInTheDocument();
+    const [card] = screen.getAllByRole('article');
+    expect(within(card).getByText('Séance 1 · avant de commencer')).toBeInTheDocument();
+    expect(within(card).getByText('Mathématiques')).toBeInTheDocument();
+    expect(within(card).getByRole('link', { name: 'C’est parti' })).toHaveAttribute(
+      'href',
+      '/le-point',
+    );
+  });
+
+  it('garde les séances des matières déjà placées quand un bilan attend', async () => {
+    server.use(
+      http.get('/api/today', () =>
+        HttpResponse.json(
+          aToday({ placement: { code: 'francais', name: 'Français', position: 1 } }),
+        ),
+      ),
+    );
+    renderWithProviders(<TodayPage />);
+
+    // le titre parle des séances, pas du bilan : elle a de quoi travailler
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Salut Léo, voici tes séances' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Lancer la séance' })).toBeInTheDocument();
+    // le bilan attend son tour : annoncé, pas encore ouvrable
+    expect(screen.queryByRole('link', { name: 'C’est parti' })).not.toBeInTheDocument();
+  });
+
   it('montre la semaine et les deux séances, la première prête à lancer', async () => {
     renderWithProviders(<TodayPage />);
 

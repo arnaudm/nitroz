@@ -21,6 +21,8 @@ Un terme métier a toujours la même traduction :
 | cycle (primaire, collège) | `cycle` |
 | matière | `subject` |
 | chapitre | `chapter` |
+| chapitre de rattrapage (code `M0a`, `F0a`…) | un `chapter` comme un autre ; seul son code le distingue |
+| bilan d'entrée (« Faisons le point »), par matière | `placement` (jamais `bilan`, pris par le récapitulatif de fin de séance) |
 | fiche de cours | `lesson` |
 | feuille d'exercices | `worksheet` |
 | corrigé | `answer_key` |

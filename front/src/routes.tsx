@@ -98,6 +98,7 @@ const routes = createBrowserRouter([
             lazy: () => import('@/features/accounts/pages/student-layout'),
             children: [
               { path: 'aujourdhui', lazy: () => import('@/features/today/pages/today-page') },
+              { path: 'le-point', lazy: () => import('@/features/placement/pages/placement-page') },
               {
                 path: 'aujourdhui/matieres',
                 lazy: () => import('@/features/today/pages/subjects-page'),

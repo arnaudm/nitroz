@@ -28,6 +28,26 @@ Ils entrent en 5ème à la rentrée 2026, en 4ème à la rentrée 2027 et en 3è
 | `2026-programme-francais-cycle4.pdf` | Annexe 1 – Programme de français pour le cycle 4 | Annexe de l'arrêté du 18-2-2026, BO n° 10 du 5-3-2026 | https://www.education.gouv.fr/sites/default/files/document/Annexe%201%20%E2%80%93%20Programme%20de%20fran%C3%A7ais%20pour%20le%20cycle%204-480713.pdf | 30/11/2026 | Ce qui change en français pour la 4ème de 2027-2028 et la 3ème de 2028-2029 |
 | `2026-programme-maths-cycle4.pdf` | Annexe 2 – Programme de mathématiques pour le cycle 4 | Annexe de l'arrêté du 18-2-2026, BO n° 10 du 5-3-2026 | https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf | 30/11/2026 | Ce qui change en maths, année par année, pour la 4ème de 2027-2028 et la 3ème de 2028-2029 |
 
+## Programme de maths du cycle 3 (2025)
+
+Le cycle 3 est CM1, CM2 et 6ème. Le programme de 2025 s'applique au CM1 et en 6ème depuis la rentrée 2025, et au CM2 depuis la rentrée 2026 : en 2026-2027, il vaut pour les trois niveaux.
+
+| Fichier | Titre officiel | Référence | URL d'origine | Téléchargé | Sert à vérifier |
+|---|---|---|---|---|---|
+| `2025-programme-maths-cycle3.pdf` | Programme de mathématiques pour le cycle 3 | Arrêté du 10-4-2025, BO n° 16 du 17-4-2025 (NOR MENE2504620A) | https://www.education.gouv.fr/sites/default/files/programme-de-math-matiques-pour-le-cycle-3-439827.pdf | 07/12/2026 | Les objectifs d'apprentissage par année. CM1 : nombres entiers et calcul mental p. 6-9 (« nombres s'écrivant avec au plus six chiffres », « suite écrite et la suite orale des nombres jusqu'à 999 999 »). Le programme est écrit par année, CM1, CM2 et 6ème séparément |
+
+## Fiches d'intervention des évaluations nationales de début de CM1 (éduscol)
+
+Ce que les évaluations nationales mesurent à l'entrée du CM1, et comment elles relient un item raté à la lacune qui le cause. C'est la méthode du bilan d'entrée ([US-59](../../docs/03-specs/us/US-59.md)) : chaque fiche cible « les types de difficultés rencontrées **au regard des attendus de CE2** », puis agit « dans la perspective des attendus de CM1 ». Elles donnent aussi les durées officielles, d'où viennent les budgets de temps du bilan.
+
+| Fichier | Titre officiel | Référence | URL d'origine | Téléchargé | Sert à vérifier |
+|---|---|---|---|---|---|
+| `2026-eduscol-cm1-maths-faits-numeriques.pdf` | Mémoriser des faits numériques et des procédures | Éduscol, août 2026 — évaluations de début de CM1 | https://eduscol.education.gouv.fr/sites/default/files/document/2026evaluationdebutcm1mathematiquesficheinterventionmemoriserfaitsnumeriquesprocedures-129508.pdf | 10/12/2026 | Le tableau « calcul raté → lacune » qui donne les exercices du bilan de maths, et les durées : exercice 6, 1 minute pour 25 produits ; exercice 20, 3 minutes pour 18 calculs réfléchis |
+| `2026-eduscol-cm1-francais-sujet-verbe.pdf` | Identifier la relation sujet-verbe | Éduscol, août 2026 — évaluations de début de CM1 | https://eduscol.education.gouv.fr/sites/default/files/document/2026evaluationdebutcm1francaisficheinterventionidentifierrelationsujetverbe-129991.pdf | 10/12/2026 | Les cinq prérequis de l'accord sujet-verbe, dont « remplacer un groupe nominal sujet par un pronom personnel adapté » : c'est le plan de F0c |
+| `2026-eduscol-cm1-francais-groupe-nominal.pdf` | Accorder au sein du groupe nominal | Éduscol, août 2026 — évaluations de début de CM1 | https://eduscol.education.gouv.fr/sites/default/files/document/2026evaluationdebutcm1francaisficheinterventionaccordergroupenominal-129979.pdf | 10/12/2026 | Les attendus de fin de CE2 sur les classes de mots et la chaîne d'accords, et les marques irrégulières (-x, -al/-aux) |
+
+Une quatrième fiche, « Reconnaître les principaux constituants de la phrase » (septembre 2025), dit la même chose que la précédente sur le repérage du verbe et du sujet ; elle n'est pas copiée ici.
+
 ## Repères annuels de progression et attendus de fin d'année (2019)
 
 Documents Éduscol d'avril 2019, rendus applicables par la note de service n° 2019-072 du 28-5-2019 (BO n° 22 du 29-5-2019). Ils accompagnent le programme du cycle 4 de 2020 et disent en quelle année une notion est introduite. La série de 2019 n'en publie au cycle 4 que pour le français, les maths et l'EMC (et les langues vivantes) : voir « Non récupéré ».

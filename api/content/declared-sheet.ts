@@ -58,8 +58,9 @@ const loadSheet = (
   dir: string,
   worksheet: 1 | 2,
   key: AnswerKeyDoc | null,
+  sheetFile = (w: 1 | 2) => `feuille-${w}.md`,
 ): DeclaredSheet | null => {
-  const file = path.join(dir, `feuille-${worksheet}.md`);
+  const file = path.join(dir, sheetFile(worksheet));
   if (!fs.existsSync(file)) {
     return null;
   }
@@ -101,14 +102,38 @@ const loadSheet = (
   return { code, worksheet, file, lines, declared, questions, headings, key: keySheet };
 };
 
-export const loadDeclaredChapter = (code: string, dir: string): DeclaredChapter => {
-  const keyFile = path.join(dir, 'corrige.md');
+// Les noms des fichiers d'une fiche : ceux d'un chapitre par défaut, ceux du bilan quand
+// c'en est un (US-59). Le reste de la chaîne de vérification est le même.
+export interface SheetFiles {
+  key: string;
+  sheet: (worksheet: 1 | 2) => string;
+  worksheets: readonly (1 | 2)[];
+}
+
+const CHAPTER_FILES: SheetFiles = {
+  key: 'corrige.md',
+  sheet: (w) => `feuille-${w}.md`,
+  worksheets: [1, 2],
+};
+
+export const PLACEMENT_FILES: SheetFiles = {
+  key: 'bilan-corrige.md',
+  sheet: () => 'bilan.md',
+  worksheets: [1],
+};
+
+export const loadDeclaredChapter = (
+  code: string,
+  dir: string,
+  files: SheetFiles = CHAPTER_FILES,
+): DeclaredChapter => {
+  const keyFile = path.join(dir, files.key);
   const markdown = fs.existsSync(keyFile) ? fs.readFileSync(keyFile, 'utf8') : null;
   const key = markdown === null ? null : parseAnswerKey(markdown);
   return {
     code,
     dir,
-    sheets: ([1, 2] as const).flatMap((w) => loadSheet(code, dir, w, key) ?? []),
+    sheets: files.worksheets.flatMap((w) => loadSheet(code, dir, w, key, files.sheet) ?? []),
     keyFile,
     keyLines: markdown?.split('\n') ?? [],
     key,

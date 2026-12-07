@@ -1,14 +1,15 @@
 import { sendProblem } from '@igojs/server';
 import type { ApiHandler } from '@igojs/server';
-import type { Request, Response } from 'express';
+import type { Response } from 'express';
 
 import StudySession from '../../models/StudySession';
 import type { StudySessionRow } from '../../models/StudySession';
-import { studentUser } from '../../shared/acting-user';
+import { studentOnly } from '../../shared/acting-user';
+import { subjectToPlace } from '../placement/placement.service';
+import { getChapterContent } from '../tracks/chapters.service';
 import * as dto from './study-sessions.dto';
 import * as service from './study-sessions.service';
 
-const STUDENTS_ONLY = '/problems/students-only';
 const NO_ONGOING_SESSION = '/problems/no-ongoing-session';
 const SESSION_NOT_FOUND = '/problems/study-session-not-found';
 const CHAPTER_NOT_FOUND = '/problems/chapter-not-found';
@@ -21,20 +22,10 @@ const MISSING_ANSWERS = '/problems/missing-answers';
 const SINGLE_CHOICE = '/problems/single-choice';
 // une autre séance a été lancée ailleurs : celle-ci est arrêtée
 const SESSION_STOPPED = '/problems/study-session-stopped';
+// le bilan d'entrée de la matière n'est pas passé : il ne se saute pas (US-59)
+const PLACEMENT_FIRST = '/problems/placement-first';
 
 // L'élève connecté, ou la réponse qui dit pourquoi pas
-const studentOf = async <P>(req: Request<P>, res: Response) => {
-  const user = await studentUser(req, res);
-  if (!user) {
-    return null;
-  }
-  if (user.role !== 'student') {
-    sendProblem(res, 403, { type: STUDENTS_ONLY });
-    return null;
-  }
-  return user;
-};
-
 const respond = async (res: Response<dto.StudySession>, session: StudySessionRow, status = 200) => {
   const described = await service.describe(session);
   if (!described) {
@@ -59,9 +50,16 @@ export const start: ApiHandler<{ body: typeof dto.StartSession }> = async (
   req,
   res: Response<dto.StudySession>,
 ) => {
-  const student = await studentOf(req, res);
+  const student = await studentOnly(req, res);
   if (!student) {
     return;
+  }
+  // Le bilan d'entrée passe avant toute séance de sa matière, d'où qu'on la lance :
+  // « Aujourd'hui », la liste des matières ou celle des chapitres.
+  const toPlace = await subjectToPlace(student);
+  const subject = getChapterContent(student.track ?? '', req.body.chapter)?.subject;
+  if (toPlace && toPlace === subject) {
+    return void sendProblem(res, 409, { type: PLACEMENT_FIRST });
   }
   const result = await service.start(student, req.body.chapter, req.body.origin, req.body.replace);
   if ('error' in result) {
@@ -78,7 +76,7 @@ export const start: ApiHandler<{ body: typeof dto.StartSession }> = async (
 start.body = dto.StartSession;
 
 export const current: ApiHandler = async (req, res: Response<dto.StudySession>) => {
-  const student = await studentOf(req, res);
+  const student = await studentOnly(req, res);
   if (!student) {
     return;
   }
@@ -94,7 +92,7 @@ export const lastFinished: ApiHandler<{ query: typeof dto.LastFinishedQuery }> =
   req,
   res: Response<dto.StudySession>,
 ) => {
-  const student = await studentOf(req, res);
+  const student = await studentOnly(req, res);
   if (!student) {
     return;
   }
@@ -128,7 +126,7 @@ export const markLessonRead: ApiHandler<{ params: typeof dto.SessionId }> = asyn
   req,
   res: Response<dto.StudySession>,
 ) => {
-  const student = await studentOf(req, res);
+  const student = await studentOnly(req, res);
   if (!student) {
     return;
   }
@@ -144,7 +142,7 @@ export const saveAnswer: ApiHandler<{
   params: typeof dto.AnswerParams;
   body: typeof dto.SaveAnswer;
 }> = async (req, res) => {
-  const student = await studentOf(req, res);
+  const student = await studentOnly(req, res);
   if (!student) {
     return;
   }
@@ -173,7 +171,7 @@ export const submit: ApiHandler<{ params: typeof dto.SessionId }> = async (
   req,
   res: Response<dto.StudySession>,
 ) => {
-  const student = await studentOf(req, res);
+  const student = await studentOnly(req, res);
   if (!student) {
     return;
   }
@@ -203,7 +201,7 @@ submit.params = dto.SessionId;
 const afterResult =
   (move: typeof service.openAnswerKey): ApiHandler<{ params: typeof dto.SessionId }> =>
   async (req, res: Response<dto.StudySession>) => {
-    const student = await studentOf(req, res);
+    const student = await studentOnly(req, res);
     if (!student) {
       return;
     }
@@ -232,7 +230,7 @@ export const show: ApiHandler<{ params: typeof dto.SessionId }> = async (
   req,
   res: Response<dto.StudySession>,
 ) => {
-  const student = await studentOf(req, res);
+  const student = await studentOnly(req, res);
   if (!student) {
     return;
   }
@@ -249,7 +247,7 @@ export const answerKey: ApiHandler<{ params: typeof dto.SessionId }> = async (
   req,
   res: Response<dto.AnswerKey>,
 ) => {
-  const student = await studentOf(req, res);
+  const student = await studentOnly(req, res);
   if (!student) {
     return;
   }

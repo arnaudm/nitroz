@@ -83,7 +83,7 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 | [US-56](us/US-56.md) | Gagner des badges pour mes efforts | À faire |
 | [US-57](us/US-57.md) | Réviser mes bases en maths, dans un parcours de primaire | ✅ Livrée le 09/12/2026 (7 chapitres ; le parcours ouvre avec [US-66](us/US-66.md)) |
 | [US-58](us/US-58.md) | Créer mon compte de parent, celui de mon enfant, et basculer dessus | ✅ Livrée le 07/12/2026 |
-| [US-59](us/US-59.md) | Commencer par un bilan qui dit par où démarrer | À faire |
+| [US-59](us/US-59.md) | Commencer par un bilan qui dit par où démarrer | ✅ Livrée le 09/12/2026 |
 | [US-60](us/US-60.md) | Revoir un chapitre longtemps après, pour qu'il tienne | À faire |
 | [US-61](us/US-61.md) | Changer de classe | À faire |
 | [US-62](us/US-62.md) | Souffler quand un chapitre résiste | À faire |

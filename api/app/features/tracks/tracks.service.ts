@@ -2,6 +2,8 @@ import { logger } from '@igojs/server';
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { CHAPTER_ROW } from '../../shared/chapter-codes';
+
 // Le contenu n'est pas en base : il est lu dans chapitres/<parcours>/, à la
 // demande, puis gardé en mémoire. Il ne change qu'entre deux déploiements.
 
@@ -91,24 +93,22 @@ const readChapters = (trackDir: string, subject: string): Chapter[] => {
   }
   const subjectDir = path.join(trackDir, subject);
   const dirs = fs.existsSync(subjectDir) ? fs.readdirSync(subjectDir) : [];
-  return [...fs.readFileSync(file, 'utf8').matchAll(/^\| ([A-Z]\d{2}) \| (.+?) \|/gm)].map(
-    ([, code, name]) => {
-      const dir = dirs.find((d) => d.startsWith(`${code}-`));
-      const full = dir && path.join(subjectDir, dir);
-      return {
-        code,
-        name: name
-          .split(/ : | \(/)[0]
-          .replace(/\$[^$]*\$/g, '')
-          .trim(),
-        dir: dir ? `${subject}/${dir}` : null,
-        available:
-          !!full &&
-          fs.existsSync(path.join(full, 'cours.md')) &&
-          fs.existsSync(path.join(full, 'feuille-1.md')),
-      };
-    },
-  );
+  return [...fs.readFileSync(file, 'utf8').matchAll(CHAPTER_ROW)].map(([, code, name]) => {
+    const dir = dirs.find((d) => d.startsWith(`${code}-`));
+    const full = dir && path.join(subjectDir, dir);
+    return {
+      code,
+      name: name
+        .split(/ : | \(/)[0]
+        .replace(/\$[^$]*\$/g, '')
+        .trim(),
+      dir: dir ? `${subject}/${dir}` : null,
+      available:
+        !!full &&
+        fs.existsSync(path.join(full, 'cours.md')) &&
+        fs.existsSync(path.join(full, 'feuille-1.md')),
+    };
+  });
 };
 
 // Une valeur inconnue ferait parler l'accueil du brevet à une classe de primaire :

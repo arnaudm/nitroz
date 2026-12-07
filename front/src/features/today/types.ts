@@ -19,6 +19,8 @@ export interface Session {
 export interface Today {
   firstName: string | null;
   date: string;
+  // le bilan à passer et sa place dans la file du jour : il y tient le rang d'une séance
+  placement: { code: string; name: string; position: number } | null;
   week: { done: number; planned: number };
   sessions: Session[];
   streak: {
@@ -52,6 +54,8 @@ export const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : 
 export interface Subject {
   code: string;
   name: string;
+  // le bilan d'entrée de la matière reste à passer : aucun chapitre ne s'y lance
+  placement: boolean;
   started: number;
   proposedToday: boolean;
   // null : tout est acquis dans la matière

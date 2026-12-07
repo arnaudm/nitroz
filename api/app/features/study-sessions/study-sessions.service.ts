@@ -97,7 +97,7 @@ const canCorrect = async (attempt: AttemptRow) =>
   !!(await Answer.where({ attempt_id: attempt.id, correct: false }).first());
 
 // Crée la ligne, sauf si une requête concurrente vient de la créer (clé unique) : null alors
-const createUnlessTaken = async <T>(create: () => Promise<T>): Promise<T | null> => {
+export const createUnlessTaken = async <T>(create: () => Promise<T>): Promise<T | null> => {
   try {
     return await create();
   } catch (error) {
@@ -329,7 +329,7 @@ export const hintsOf = (
   return { questions, exercises };
 };
 
-const filled = (question: Question, value: AnswerValue | null | undefined) =>
+export const filled = (question: Question, value: AnswerValue | null | undefined) =>
   question.kind === 'check'
     ? Array.isArray(value) && value.length > 0
     : typeof value === 'string' && value.trim() !== '';
@@ -369,7 +369,7 @@ export const doneExercises = async (session: StudySessionRow): Promise<number[]>
     .map(([n]) => n);
 };
 
-const fits = (question: Question, value: AnswerValue) =>
+export const fits = (question: Question, value: AnswerValue) =>
   question.kind === 'check'
     ? Array.isArray(value) &&
       value.every((i) => i < question.options!) &&

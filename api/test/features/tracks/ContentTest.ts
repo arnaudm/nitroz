@@ -120,6 +120,31 @@ describe('chapitres/ : les fiches', function () {
           assert.deepStrictEqual(problems, []);
         });
       }
+
+      it('lit chaque bilan d’entrée sans erreur de rédaction', () => {
+        const problems = content.problems
+          .filter((p) => p.ref.startsWith('BILAN'))
+          .map((p) => describeProblem(p, repo));
+        assert.deepStrictEqual(problems, []);
+      });
+
+      it('renvoie, depuis chaque bilan, vers un chapitre du parcours', () => {
+        const codes = new Set(chapters.map((c) => c.code));
+        const strays = content.chapters
+          .filter((c) => c.code === 'BILAN')
+          .flatMap((bilan) =>
+            (bilan.key?.sheets ?? []).flatMap((sheet) =>
+              sheet.exercises
+                .filter((e) => e.diagnostic && !codes.has(e.diagnostic.chapter))
+                .map(
+                  (e) =>
+                    `${path.relative(repo, bilan.keyFile)}:${e.diagnostic!.line} ` +
+                    `exercice ${e.number} renvoie vers « ${e.diagnostic!.chapter} », absent du parcours`,
+                ),
+            ),
+          );
+        assert.deepStrictEqual(strays, []);
+      });
     });
   }
 });

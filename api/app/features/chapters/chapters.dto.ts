@@ -1,10 +1,11 @@
 import { z } from 'zod';
 
 import type { StudySessionKind } from '../../models/StudySession';
+import { CHAPTER_CODE } from '../../shared/chapter-codes';
 import type { ChapterContent } from '../tracks/chapters.service';
 import type { chapterDetail, listChapters } from './chapters.service';
 
-export const ChapterCode = z.object({ code: z.string().regex(/^[A-Z]\d{2}$/) });
+export const ChapterCode = z.object({ code: z.string().regex(CHAPTER_CODE) });
 
 interface ChapterRef {
   code: string;

@@ -25,6 +25,9 @@ export interface Session {
 export interface Today {
   firstName: string | null;
   date: string;
+  // le bilan à passer, et sa place dans la file des séances du jour : il y entre à son tour,
+  // décidé par l'équilibrage des matières, et prend la place de la première séance de la sienne
+  placement: { code: string; name: string; position: number } | null;
   week: { done: number; planned: number };
   sessions: Session[];
   streak: {
@@ -62,6 +65,7 @@ export const serialize = (
 ): Today => ({
   firstName,
   date: today.today,
+  placement: today.placement,
   week: today.week,
   sessions: today.sessions.map(serializeSession),
   streak: {
@@ -76,6 +80,8 @@ export const serialize = (
 export interface Subject {
   code: string;
   name: string;
+  // le bilan d'entrée de la matière reste à passer : aucun chapitre ne s'y lance
+  placement: boolean;
   started: number;
   proposedToday: boolean;
   // null : tout est acquis dans la matière
@@ -93,6 +99,7 @@ export const serializeSubjects = (
   subjects: subjects.map((s) => ({
     code: s.code,
     name: s.name,
+    placement: s.placement,
     started: s.started,
     proposedToday: s.proposedToday,
     proposal: s.proposal && serializeSession(s.proposal),

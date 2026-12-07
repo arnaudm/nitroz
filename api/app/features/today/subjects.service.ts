@@ -5,7 +5,7 @@ import type { StudySessionKind } from '../../models/StudySession';
 import type { UserRow } from '../../models/User';
 import { toYmd } from '../../shared/dates';
 import { getChapterContent } from '../tracks/chapters.service';
-import { getTrack } from '../tracks/tracks.service';
+import { orderedSubjects, subjectToPlace } from '../placement/placement.service';
 import * as rules from './today.rules';
 import { getToday } from './today.service';
 import type { TodaySession } from './today.service';
@@ -16,9 +16,11 @@ import type { TodaySession } from './today.service';
 
 export const subjectsFor = async (student: Instance<UserRow>) => {
   const track = student.track ?? '';
-  const [progress, today] = await Promise.all([
+  const [progress, today, subjects, toPlace] = await Promise.all([
     ChapterProgress.where({ student_id: student.id, track }).list(),
     getToday(student),
+    orderedSubjects(student),
+    subjectToPlace(student),
   ]);
   const byChapter = new Map(progress.map((p) => [p.chapter, p]));
   const proposedToday = today.sessions.find((s) => s.status !== 'done')?.content.subject ?? null;
@@ -42,7 +44,7 @@ export const subjectsFor = async (student: Instance<UserRow>) => {
     };
   };
 
-  return (getTrack(track)?.subjects ?? [])
+  return subjects
     .map((subject) => {
       const available = subject.chapters.filter((c) => c.available);
       if (available.length === 0) {
@@ -65,6 +67,8 @@ export const subjectsFor = async (student: Instance<UserRow>) => {
       return {
         code: subject.code,
         name: subject.name,
+        // son bilan d'entrée reste à passer : rien ne se lance ici avant (US-59)
+        placement: subject.code === toPlace,
         started: available.filter((c) => byChapter.has(c.code)).length,
         proposedToday: subject.code === proposedToday,
         proposal,

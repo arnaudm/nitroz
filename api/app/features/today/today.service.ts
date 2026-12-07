@@ -12,7 +12,8 @@ import type { Ymd } from '../../shared/dates';
 import { doneExercises } from '../study-sessions/study-sessions.service';
 import { getChapterContent } from '../tracks/chapters.service';
 import type { ChapterContent } from '../tracks/chapters.service';
-import { getTrack } from '../tracks/tracks.service';
+import { orderedSubjects, subjectToPlace } from '../placement/placement.service';
+import { SUBJECTS } from '../tracks/tracks.service';
 import * as rules from './today.rules';
 
 export type SessionStatus = 'done' | 'ongoing' | 'todo';
@@ -51,7 +52,8 @@ export const getToday = async (student: Instance<UserRow>, now = new Date()) => 
     dueOn: p.due_on ? toYmd(p.due_on) : null,
   }));
   const stars = new Map(progressRows.map((p) => [p.chapter, p.stars]));
-  const subjects = getTrack(track)?.subjects ?? [];
+  const subjects = await orderedSubjects(student);
+  const toPlace = await subjectToPlace(student);
 
   const card = (
     chapter: string,
@@ -106,9 +108,18 @@ export const getToday = async (student: Instance<UserRow>, now = new Date()) => 
       taken.add(ongoing.chapter);
     }
   }
-  while (list.length < rules.SESSIONS_PER_DAY) {
+  // Le bilan d'une matière prend la place de sa première séance : il entre dans la file à
+  // son tour, comme une séance, et l'équilibrage des matières décide quand (US-59).
+  let placementAt: number | null = null;
+  const toPropose = rules.SESSIONS_PER_DAY;
+  while (list.length < toPropose) {
     const next = rules.proposeSession(today, progress, subjects, taken);
     if (!next) {
+      break;
+    }
+    const subject = getChapterContent(track, next.chapter)?.subject;
+    if (toPlace && subject === toPlace) {
+      placementAt = list.length;
       break;
     }
     taken.add(next.chapter);
@@ -117,9 +128,18 @@ export const getToday = async (student: Instance<UserRow>, now = new Date()) => 
       list.push(c);
     }
   }
+  const placement =
+    toPlace && placementAt !== null
+      ? {
+          code: toPlace,
+          name: SUBJECTS.find((s) => s.code === toPlace)?.name ?? toPlace,
+          position: placementAt,
+        }
+      : null;
 
   return {
     today,
+    placement,
     week: rules.weekProgress(today, schedule, finishedDays),
     sessions: list,
     streak: rules.streak(today, schedule, finishedDays),

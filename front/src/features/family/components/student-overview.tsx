@@ -221,6 +221,39 @@ export function StudentOverview({ student, onSeen, seeing, onEnter, entering }: 
               )}
             </section>
           )}
+          {full && full.placements.length > 0 && (
+            <section className={panel}>
+              <h3 className={panelTitle}>Le point de départ</h3>
+              <p className="mb-2 text-xs text-muted">
+                Ce que le premier bilan a montré, et ce qu’il a mis en tête du parcours.
+              </p>
+              {full.placements.map((placement) => (
+                <div key={placement.subject}>
+                  <p className="font-bold">{placement.subjectName}</p>
+                  {placement.raised.length === 0 ? (
+                    <p className="text-muted">
+                      Rien à reprendre : le parcours commence là où il est prévu.
+                    </p>
+                  ) : (
+                    <ul className={rows}>
+                      {placement.raised.map((raised) => (
+                        <li
+                          key={raised.chapter.code}
+                          data-m={raised.chapter.subject}
+                          className={row}
+                        >
+                          <span className="grow">
+                            <ChapterName chapter={raised.chapter} />
+                            <small className="block text-xs text-muted">{raised.said}</small>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </section>
+          )}
           {full && (
             <section className={panel}>
               <p>
