@@ -9,6 +9,7 @@ Un terme métier a toujours la même traduction :
 | compte | `user` |
 | élève | `student` |
 | adulte qui suit un élève | `follower` |
+| compte rattaché (élève sans adresse, porté par un adulte) | `linked_account` |
 | niveau d'accès : suivi complet, encouragement | `access` : `full`, `encouragement` |
 | accord du parent | `parent_consent` |
 | ami, amitié, lien d'ami (son code) | `friend`, `friendship`, `friend_code` |
