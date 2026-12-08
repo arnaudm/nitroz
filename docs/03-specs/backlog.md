@@ -89,6 +89,7 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 | [US-62](us/US-62.md) | Souffler quand un chapitre résiste | À faire |
 | [US-63](us/US-63.md) | Refaire une feuille sans refaire la même | À faire |
 | [US-64](us/US-64.md) | Savoir ce qu'une séance lui a coûté | À faire |
+| [US-65](us/US-65.md) | Voir d'un coup d'œil lequel de mes enfants a besoin de moi | À faire |
 
 ## Tâches techniques
 
