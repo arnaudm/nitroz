@@ -40,7 +40,7 @@ export function PublicLayout() {
                 Se connecter
               </Link>
             )}
-            {pathname !== '/inscription' && (
+            {!pathname.startsWith('/inscription') && (
               <ButtonLink to="/inscription" variant="ghost">
                 Créer mon compte
               </ButtonLink>

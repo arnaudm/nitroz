@@ -16,10 +16,12 @@ type CheckEmailSectionProps = {
   email: string;
   // adresse du parent prévenu, après une inscription
   parentEmail?: string;
+  // on tutoie l'élève, on vouvoie les adultes
+  formal?: boolean;
 };
 
 // « Regarde ta boîte mail » : le lien du mail, ou son code tapé ici
-export function CheckEmailSection({ email, parentEmail }: CheckEmailSectionProps) {
+export function CheckEmailSection({ email, parentEmail, formal }: CheckEmailSectionProps) {
   const navigate = useNavigate();
   const [code, setCode] = useState('');
   const login = useLoginWithCode();
@@ -37,9 +39,11 @@ export function CheckEmailSection({ email, parentEmail }: CheckEmailSectionProps
     login.mutate({ email, code }, { onSuccess: (me) => navigate(homeOf(me)) });
   };
 
+  const heading = formal ? 'Regardez votre boîte mail' : 'Regarde ta boîte mail';
+
   return (
-    <MascotBehindCard pose="bravo" heading={<PageHeading>Regarde ta boîte mail</PageHeading>}>
-      <PageTitle>Regarde ta boîte mail</PageTitle>
+    <MascotBehindCard pose="bravo" heading={<PageHeading>{heading}</PageHeading>}>
+      <PageTitle>{heading}</PageTitle>
       <Card className="flex flex-col gap-4.5">
         <p className="text-muted">
           On a envoyé un lien à <b className="text-ink">{email}</b>. Il marche pendant 15 minutes,
@@ -54,7 +58,11 @@ export function CheckEmailSection({ email, parentEmail }: CheckEmailSectionProps
         <hr className="my-1 border-line" />
         <form onSubmit={submit} className="flex flex-col gap-4.5" noValidate>
           <TextField
-            label="Le mail est sur un autre appareil ? Tape le code"
+            label={
+              formal
+                ? 'Le mail est sur un autre appareil ? Tapez le code'
+                : 'Le mail est sur un autre appareil ? Tape le code'
+            }
             inputMode="numeric"
             autoComplete="one-time-code"
             maxLength={6}
@@ -82,7 +90,10 @@ export function CheckEmailSection({ email, parentEmail }: CheckEmailSectionProps
           </div>
           <p aria-live="polite" className="text-xs text-muted">
             {resend.isSuccess && 'Nouveau lien envoyé. Seul le dernier reçu marche.'}
-            {resend.isError && 'Le lien n’a pas pu être renvoyé. Réessaie dans un instant.'}
+            {resend.isError &&
+              (formal
+                ? 'Le lien n’a pas pu être renvoyé. Réessayez dans un instant.'
+                : 'Le lien n’a pas pu être renvoyé. Réessaie dans un instant.')}
           </p>
         </form>
       </Card>

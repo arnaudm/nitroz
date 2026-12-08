@@ -5,12 +5,15 @@ export type Role = 'student' | 'follower';
 export interface Me {
   id: number;
   role: Role;
-  email: string;
+  // null sur un compte rattaché, qui n'a pas d'adresse (US-58)
+  email: string | null;
   firstName: string | null;
   avatar: string | null;
   onboarded: boolean;
   // l'éditeur du site : « Administration » dans son compte
   admin: boolean;
+  // renseigné quand un adulte agit depuis l'espace de son enfant (US-58)
+  actingFor: { childFirstName: string | null } | null;
 }
 
 export interface SignUp {
@@ -22,6 +25,12 @@ export interface SignUp {
   dataNoticeRead: boolean;
   // le code du lien d'ami qui a mené ici (US-53)
   friendCode?: string;
+}
+
+export interface SignUpAdult {
+  firstName: string;
+  email: string;
+  dataNoticeRead: boolean;
 }
 
 export const AVATARS = [

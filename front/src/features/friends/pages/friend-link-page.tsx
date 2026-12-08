@@ -118,7 +118,10 @@ export function FriendLinkPage() {
   return (
     <Message icon={icon} title={invites}>
       {full && isFull}
-      <ButtonLink to={full ? '/inscription' : `/inscription?ami=${link.data.code}`} size="big">
+      <ButtonLink
+        to={full ? '/inscription/eleve' : `/inscription/eleve?ami=${link.data.code}`}
+        size="big"
+      >
         Créer mon compte
       </ButtonLink>
       <p className="text-muted">

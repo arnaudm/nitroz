@@ -69,16 +69,33 @@ test.describe('affichage clair ou sombre', () => {
     await audit(page);
   });
 
-  test('l’icône n’est pas dans la séance, qui garde l’affichage choisi', async ({ page }) => {
+  test('l’élève choisit son affichage depuis ses réglages', async ({ page }) => {
+    const { token } = await createStudent({ onboarded: true });
+    const today = new TodayPage(page);
+    await today.loginWith(token);
+    // l'en-tête de l'élève ne porte pas l'icône : le choix se pose une fois (US-58)
+    await expect(page.getByRole('button', { name: /Passer en affichage/ })).toHaveCount(0);
+
+    await page.goto('/reglages');
+    await page.getByRole('radio', { name: /Clair/ }).check();
+    expect(await theme(page)).toBe('light');
+    await audit(page);
+
+    // il tient d'un écran à l'autre, et au rechargement
+    await page.goto('/aujourdhui');
+    expect(await theme(page)).toBe('light');
+    await page.reload();
+    expect(await theme(page)).toBe('light');
+  });
+
+  test('la séance garde l’affichage choisi', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('nitroz-theme', 'light'));
     const { token } = await createStudent({ onboarded: true });
     const today = new TodayPage(page);
     await today.loginWith(token);
-    await expect(page.getByRole('button', { name: 'Passer en affichage sombre' })).toBeVisible();
 
     await today.start.click();
     await expect(page).toHaveURL(/\/seance\/cours$/);
-    await expect(page.getByRole('button', { name: /Passer en affichage/ })).toHaveCount(0);
     expect(await theme(page)).toBe('light');
     await audit(page);
   });

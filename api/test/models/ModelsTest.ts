@@ -107,7 +107,7 @@ describe('models', function () {
     await Follower.create({
       student_id: student.id,
       user_id: parent.id,
-      email: parent.email,
+      email: parent.email!,
       access: 'full',
       consent: true,
       invited_by: student.id,

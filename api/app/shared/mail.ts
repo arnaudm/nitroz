@@ -5,7 +5,9 @@ import { config, logger, mailer } from '@igojs/server';
 // et SMTP_FROM.
 export interface Mail {
   template: string;
-  to: string;
+  // nullable : un compte rattaché n'a pas d'adresse (US-58). Rien ne part alors,
+  // plutôt que de laisser chaque appelant s'en souvenir.
+  to: string | null;
   subject: string;
   data: Record<string, unknown>;
 }
@@ -21,6 +23,11 @@ export const appUrl = (path: string) =>
 const RESERVED = /@(.+\.)?(example\.(com|net|org)|[^@]+\.(test|example|invalid|localhost))$/i;
 
 export const sendMail = async (mail: Mail) => {
+  // Sans destinataire, rien ne part : un compte rattaché n'a pas d'adresse, et
+  // aucun e-mail ne doit le viser à aucune étape (US-58).
+  if (!mail.to) {
+    return;
+  }
   if (config.env === 'test') {
     outbox.push(mail);
     return;

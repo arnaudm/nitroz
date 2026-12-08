@@ -37,7 +37,7 @@ export class SignUpPage {
   }
 
   async goto() {
-    await this.page.goto('/inscription');
+    await this.page.goto('/inscription/eleve');
   }
 
   async fill({

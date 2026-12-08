@@ -37,7 +37,9 @@ Version du 24/11/2026. Le site s'appelle **Nitroz** (nitroz.fr). Il ne porte pas
 ```
 Public                        connecté : /, /inscription, /connexion mènent à son espace ; ailleurs, « Mon espace » (US-50)
 ├── /                         Présentation du site
-├── /inscription              L'élève crée son compte : prénom, e-mail, parcours, e-mail d'un parent
+├── /inscription              « Je suis élève » ou « Je suis un parent », puis le formulaire choisi (US-58)
+│   élève                    prénom, e-mail, parcours, e-mail d'un parent ; direct depuis un lien d'ami
+│   parent                   prénom et e-mail, rien de plus — la classe appartient à l'enfant (US-58)
 ├── /connexion                Tout le monde : e-mail, puis lien ou code reçu par e-mail
 ├── /connexion/lien/:jeton    Arrivée par le lien (valide, expiré ou déjà utilisé)
 ├── /invitation/:jeton        Un adulte accepte l'invitation d'un élève (suivi complet ou encouragement), ou invitation expirée
@@ -69,6 +71,7 @@ Public                        connecté : /, /inscription, /connexion mènent à
 Adulte qui suit un élève      un seul espace famille ; il montre, pour chaque élève, ce que le niveau d'accès permet
 ├── /famille                  Les deux niveaux : semaine, série, séances de la semaine, chapitres commencés et leurs étoiles
 │                             Suivi complet en plus : trajectoire, où ça bloque, « pas compris », récompense, dernières séances, ses amis (US-53)
+├── /famille/enfant/nouveau   Ajouter un enfant : son prénom, sa classe, son avatar — sans adresse ni mot de passe (US-58)
 ├── /famille/eleve/:id/chapitre/:code   Les deux niveaux : cours, feuilles et corrigés d'un chapitre commencé
 ├── /famille/eleve/:id        Suivi complet : le programme complet par matière, chaque essai et ses réponses
 ├── /famille/recompenses      Suivi complet : prévoir une récompense, marquer une récompense donnée
@@ -108,7 +111,7 @@ Administration                réservée aux adresses de ADMIN_EMAILS ; « Page 
 | Séance, feuille | La feuille avec les champs de réponse, le compteur « 7 réponses sur 9 ». En maths, les champs qui attendent une expression s'ouvrent avec un clavier de maths à l'écran (x², √, fractions), et une zone de calcul a une ligne par étape : essai sur M05 | Valider ma feuille (actif quand tout est rempli) |
 | Séance, résultat | La feuille avec « juste » ou « à revoir » sur chaque question et un indice (et « Je pense que ma réponse est juste », qui signale la question), la note en %, la jauge avec le seuil de 80 %, l'essai en cours sur 3. Tant qu'il reste un essai, les questions à revoir se corrigent sur place (US-41) | Valider mes corrections, ou Voir le corrigé |
 | Séance, corrigé | La feuille corrigée (US-48), avec la mise en page de la saisie. Chaque question montre la réponse de l'élève, juste ou à revoir, et, à revoir ou hors note, la réponse attendue (« Réponse : 8 », la bonne option marquée « bonne réponse ») ; le corrigé de chaque exercice suit l'exercice ; « Erreurs fréquentes à surveiller » en fin de feuille. La carte « Compare avec tes réponses » mène à chaque question à revoir | Terminer la séance |
-| Séance, bilan | L'étoile qui s'allume (« Feuille réussie : 2e étoile ») ou celle qui attend (« Séance terminée »), la récompense des parents si cette séance l'atteint, la semaine, la série, la prochaine étape du chapitre | Voir ma deuxième séance, ou Retour à l'accueil |
+| Séance, bilan | L'étoile qui s'allume (« Feuille réussie : 2e étoile ») ou celle qui attend (« Séance terminée »), la récompense des parents si cette séance l'atteint, la semaine, la série, la prochaine étape du chapitre. Après trois essais sans réussite : « Ce chapitre résiste », et le choix de le reprendre demain ou d'y revenir plus tard (US-62) | Voir ma deuxième séance, ou Retour à l'accueil |
 | Mes chapitres | Les chapitres en cours, triés par prochaine séance : code, titre, étoiles, prochaine étape (« Feuille 2, dans 2 jours »). Dessous, « Terminés (N) », replié : les chapitres à 3 étoiles, par matière (US-43). Rien sur les chapitres pas encore commencés | Ouvrir un chapitre |
 | Chapitre | Les 3 étoiles et leurs dates, les essais, les PDF à imprimer | Travailler ce chapitre ; avant la date de l'étape, Relire le cours |
 | Réglages | Prénom, avatar, jours de séance. La classe s'affiche sans se changer (US-42). Pas de réglage des animations : seul celui de l'appareil les coupe | Enregistrer |

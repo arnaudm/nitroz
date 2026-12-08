@@ -6,7 +6,7 @@ import Follower from '../../models/Follower';
 import LoginLink from '../../models/LoginLink';
 import StudySchedule from '../../models/StudySchedule';
 import type { Weekday } from '../../models/StudySchedule';
-import User from '../../models/User';
+import User, { isLinked } from '../../models/User';
 import type { UserRow } from '../../models/User';
 import { parisToday } from '../../shared/dates';
 import { appUrl, sendMail } from '../../shared/mail';
@@ -120,6 +120,43 @@ export const signUpStudent = async (input: {
   return { ok: true };
 };
 
+// Le parent qui s'inscrit de lui-même (US-58), sans qu'aucun élève l'ait invité.
+// Rien à envoyer à personne : il reçoit son lien de connexion, comme tout le monde.
+export const signUpAdult = async (input: {
+  firstName: string;
+  email: string;
+}): Promise<SignUpResult> => {
+  const existing = await findUserByEmail(input.email);
+  // Une personne, un rôle : une adresse d'élève ne devient pas un compte adulte
+  if (existing && existing.role !== 'follower') {
+    return { conflict: 'email' };
+  }
+
+  // Déjà inscrit : on lui renvoie simplement un lien, sans le dire
+  if (existing) {
+    await sendLoginLink(existing);
+    return { ok: true };
+  }
+
+  const adult = await User.create({
+    role: 'follower',
+    email: input.email,
+    first_name: input.firstName,
+  });
+  await attachPendingInvitations(adult);
+  await sendLoginLink(adult);
+  return { ok: true };
+};
+
+// Un élève l'avait déjà invité : le compte reprend ces invitations plutôt que de
+// les laisser orphelines. Elles restent « invited » — l'accord parental se donne
+// par le lien reçu, pas en s'inscrivant.
+const attachPendingInvitations = async (adult: UserRow) => {
+  await Follower.where({ email: adult.email, user_id: null, status: 'invited' }).update({
+    user_id: adult.id,
+  });
+};
+
 // Le parent prévenu, et ses relances : chaque mail porte un nouveau lien, valable 7 jours
 export const sendParentNotice = (
   to: string,
@@ -151,6 +188,11 @@ const isExpired = (link: { expires_at: Date; code_attempts: number }) =>
 const useLink = async (link: Awaited<ReturnType<typeof LoginLink.find>>): Promise<LoginResult> => {
   const user = link && (await User.find(link.user_id));
   if (!link || !user) {
+    return { error: 'not_found' };
+  }
+  // Un compte rattaché ne s'authentifie jamais seul : il n'existe qu'au travers
+  // de son adulte (US-58). Un lien qui le viserait ne vaut rien.
+  if (isLinked(user)) {
     return { error: 'not_found' };
   }
   const now = new Date();
@@ -234,13 +276,18 @@ export const saveSettings = async (
   });
 };
 
-export type EmailChangeRequest = { ok: true } | { error: 'same' | 'taken' };
+export type EmailChangeRequest = { ok: true } | { error: 'same' | 'taken' | 'linked' };
 
 // La nouvelle adresse reçoit un lien ; l'ancienne reste en place jusqu'à la confirmation
 export const requestEmailChange = async (
   user: UserRow,
   email: string,
 ): Promise<EmailChangeRequest> => {
+  // Poser une adresse sur un compte rattaché l'affranchirait de son adulte :
+  // ça ne se décide pas depuis le compte lui-même (US-58).
+  if (isLinked(user)) {
+    return { error: 'linked' };
+  }
   if (email === user.email) {
     return { error: 'same' };
   }

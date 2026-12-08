@@ -12,6 +12,11 @@ export function AccountLayout() {
   if (!me) {
     return null;
   }
+  // Depuis l'espace d'un enfant, « Mon compte » reste celui de l'adulte : il
+  // faut en sortir d'abord (US-58)
+  if (me.actingFor) {
+    return <Navigate to="/aujourdhui" replace />;
+  }
   if (me.role === 'follower') {
     return <FamilyShell />;
   }

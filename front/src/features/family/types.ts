@@ -53,6 +53,8 @@ export interface FamilyStudent {
   firstName: string | null;
   avatar: string | null;
   access: Access;
+  // un compte rattaché (US-58) : son adulte peut entrer dans son espace
+  linked: boolean;
   track: { name: string; exam: string } | null;
   week: { done: number; planned: number };
   streak: {
@@ -211,4 +213,18 @@ export interface DetailChapter {
 export interface StudentDetail {
   student: { id: number; firstName: string | null };
   subjects: { code: string; name: string; stars: number; chapters: DetailChapter[] }[];
+}
+
+// Ajouter un enfant (US-58) : ni adresse, ni mot de passe
+export interface NewChild {
+  firstName: string;
+  // absente tant que la classe n'est pas choisie : le serveur la demande
+  track?: string;
+  avatar?: string;
+}
+
+export interface Child {
+  id: number;
+  firstName: string | null;
+  avatar: string | null;
 }

@@ -997,7 +997,7 @@ describe('api/study-sessions, le corrigé et le bilan', function () {
     await Follower.create({
       student_id: student.id,
       user_id: parent.id,
-      email: parent.email,
+      email: parent.email!,
       access: 'full',
       status: 'accepted',
     });

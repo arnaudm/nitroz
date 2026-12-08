@@ -2,6 +2,7 @@ import { Link, NavLink, useLocation } from 'react-router';
 
 import { SiteShell } from '@/components/layout/site-shell';
 import { CheckIcon } from '@/components/ui/icons';
+import { SwitchedBack } from '@/features/family/sections/switched-back';
 import { OngoingSessionBanner } from '@/features/study-sessions/sections/ongoing-session-banner';
 import { useToday } from '@/features/today/api';
 
@@ -40,6 +41,8 @@ export function StudentShell({ me }: { me: Me }) {
           </NavLink>
         </nav>
       }
+      // le choix clair / sombre est dans les réglages : on le pose une fois (US-55)
+      themeToggle={false}
       actions={
         <>
           {streak !== undefined && (
@@ -62,6 +65,8 @@ export function StudentShell({ me }: { me: Me }) {
           >
             <span aria-hidden="true">{avatar?.emoji ?? '⚙️'}</span>
           </NavLink>
+          {/* en dernier : il sort du contexte, et voisine l'avatar qui dit de qui c'est l'espace */}
+          {me.actingFor && <SwitchedBack childFirstName={me.actingFor.childFirstName} />}
         </>
       }
     />

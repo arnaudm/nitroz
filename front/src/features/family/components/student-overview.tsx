@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 
+import { Button } from '@/components/ui/button';
 import { GiftIcon, StarIcon } from '@/components/ui/icons';
 import { Pill } from '@/components/ui/pill';
 import { Stars } from '@/components/ui/stars';
@@ -98,24 +99,27 @@ type Props = {
   onSeen: (confusionId: number) => void;
   // le point en train d'être marqué comme vu
   seeing?: number;
+  // entrer dans l'espace d'un enfant rattaché (US-58) ; absent pour un élève autonome
+  onEnter?: () => void;
+  entering?: boolean;
 };
 
 // Où en est un élève : ce que le niveau d'accès de l'adulte permet de voir
-export function StudentOverview({ student, onSeen, seeing }: Props) {
+export function StudentOverview({ student, onSeen, seeing, onEnter, entering }: Props) {
   const name = student.firstName ?? '';
   const avatar = AVATARS.find((a) => a.code === student.avatar);
   const { full } = student;
 
   return (
     <article aria-labelledby={`eleve-${student.id}`} className="flex flex-col gap-3.5">
-      <header className="flex items-center gap-3.5">
+      <header className="flex flex-wrap items-center gap-x-3.5 gap-y-2.5">
         <span
           aria-hidden="true"
           className="grid size-14 place-items-center rounded-full bg-fill-1 text-[30px]"
         >
           {avatar?.emoji ?? '🙂'}
         </span>
-        <div>
+        <div className="min-w-0">
           <h2 id={`eleve-${student.id}`} className="font-head text-l font-extrabold">
             {name}
           </h2>
@@ -127,6 +131,11 @@ export function StudentOverview({ student, onSeen, seeing }: Props) {
             </p>
           )}
         </div>
+        {student.linked && onEnter && (
+          <Button variant="ghost" className="ml-auto" busy={entering} onClick={onEnter}>
+            Entrer dans son espace
+          </Button>
+        )}
       </header>
 
       {full?.trajectory && <TrajectoryChart data={full.trajectory} />}

@@ -39,7 +39,7 @@ const follow = async (studentId: number, access: Access = 'full') => {
   await Follower.create({
     student_id: studentId,
     user_id: adult.id,
-    email: adult.email,
+    email: adult.email!,
     access,
     status: 'accepted',
   });

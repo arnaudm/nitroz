@@ -38,6 +38,7 @@ export const aStudent = (overrides: Partial<Me> = {}): Me => ({
   avatar: null,
   onboarded: false,
   admin: false,
+  actingFor: null,
   ...overrides,
 });
 
@@ -130,6 +131,7 @@ export const aFamilyStudent = (overrides: Partial<FamilyStudent> = {}): FamilySt
   firstName: 'Léo',
   avatar: 'fox',
   access: 'full',
+  linked: false,
   track: { name: '3ème, 2026-2027', exam: 'Brevet 2027' },
   week: { done: 6, planned: 10 },
   streak: {
@@ -260,6 +262,7 @@ export const problem = (
 export const handlers = [
   http.get('/api/tracks', () => HttpResponse.json({ tracks: [aTrack()] })),
   http.post('/api/accounts/signup', () => new HttpResponse(null, { status: 204 })),
+  http.post('/api/accounts/signup/adult', () => new HttpResponse(null, { status: 204 })),
   http.post('/api/accounts/login-links', () => new HttpResponse(null, { status: 204 })),
   http.post('/api/accounts/login/token', () => HttpResponse.json(aStudent())),
   http.post('/api/accounts/login/code', () => HttpResponse.json(aStudent())),

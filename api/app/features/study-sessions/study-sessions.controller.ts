@@ -4,8 +4,7 @@ import type { Request, Response } from 'express';
 
 import StudySession from '../../models/StudySession';
 import type { StudySessionRow } from '../../models/StudySession';
-import User from '../../models/User';
-import { UNAUTHENTICATED } from '../../shared/authentication';
+import { studentUser } from '../../shared/acting-user';
 import * as dto from './study-sessions.dto';
 import * as service from './study-sessions.service';
 
@@ -25,10 +24,8 @@ const SESSION_STOPPED = '/problems/study-session-stopped';
 
 // L'élève connecté, ou la réponse qui dit pourquoi pas
 const studentOf = async <P>(req: Request<P>, res: Response) => {
-  const user = await User.find(req.session!.userId!);
+  const user = await studentUser(req, res);
   if (!user) {
-    req.session = null;
-    sendProblem(res, 401, { type: UNAUTHENTICATED });
     return null;
   }
   if (user.role !== 'student') {

@@ -2,18 +2,15 @@ import { sendProblem } from '@igojs/server';
 import type { ApiHandler } from '@igojs/server';
 import type { Request, Response } from 'express';
 
-import User from '../../models/User';
-import { UNAUTHENTICATED } from '../../shared/authentication';
+import { studentUser } from '../../shared/acting-user';
 import { parisTodayYmd } from '../../shared/dates';
 import * as dto from './chapters.dto';
 import { getLessonHtml } from '../tracks/chapters.service';
 import * as service from './chapters.service';
 
 const studentOf = async <P>(req: Request<P>, res: Response) => {
-  const user = await User.find(req.session!.userId!);
+  const user = await studentUser(req, res);
   if (!user) {
-    req.session = null;
-    sendProblem(res, 401, { type: UNAUTHENTICATED });
     return null;
   }
   if (user.role !== 'student') {

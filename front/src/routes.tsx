@@ -34,7 +34,15 @@ const routes = createBrowserRouter([
               { index: true, lazy: () => import('@/features/home/pages/home-page') },
               {
                 path: 'inscription',
+                lazy: () => import('@/features/accounts/pages/signup-choice-page'),
+              },
+              {
+                path: 'inscription/eleve',
                 lazy: () => import('@/features/accounts/pages/signup-page'),
+              },
+              {
+                path: 'inscription/parent',
+                lazy: () => import('@/features/accounts/pages/signup-adult-page'),
               },
               { path: 'connexion', lazy: () => import('@/features/accounts/pages/login-page') },
             ],
@@ -122,6 +130,10 @@ const routes = createBrowserRouter([
             lazy: () => import('@/features/family/pages/family-layout'),
             children: [
               { path: 'famille', lazy: () => import('@/features/family/pages/family-page') },
+              {
+                path: 'famille/enfant/nouveau',
+                lazy: () => import('@/features/family/pages/add-child-page'),
+              },
               {
                 path: 'famille/recompenses',
                 lazy: () => import('@/features/family/pages/rewards-page'),

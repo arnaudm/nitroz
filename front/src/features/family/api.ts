@@ -5,9 +5,11 @@ import { apiClient } from '@/lib/api-client';
 import type {
   Access,
   AdultChapter,
+  Child,
   Family,
   FollowerList,
   FollowerView,
+  NewChild,
   NewInvitation,
   NewReward,
   RewardList,
@@ -136,4 +138,29 @@ export function useStudentDetail(studentId: number) {
     queryKey: ['family', 'detail', studentId],
     queryFn: () => apiClient.get<StudentDetail>(`/api/family/students/${studentId}`),
   });
+}
+
+// Entrer dans l'espace d'un enfant, ou en revenir : tout l'état serveur change de
+// compte, donc rien de ce qui est en cache ne vaut plus.
+function useSwitchSpace<Input, Output>(mutationFn: (input: Input) => Promise<Output>) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn,
+    onSuccess: () => queryClient.clear(),
+  });
+}
+
+// Créer l'enfant ouvre déjà son espace : l'adulte y arrive sans autre geste
+export function useAddChild() {
+  return useSwitchSpace((body: NewChild) => apiClient.post<Child>('/api/family/children', body));
+}
+
+export function useEnterChild() {
+  return useSwitchSpace((id: number) =>
+    apiClient.post<void>(`/api/family/children/${id}/enter`, {}),
+  );
+}
+
+export function useLeaveChild() {
+  return useSwitchSpace(() => apiClient.post<void>('/api/family/children/leave', {}));
 }

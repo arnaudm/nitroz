@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 
-import { problem, someSettings } from '@/test/handlers';
+import { aStudent, problem, someSettings } from '@/test/handlers';
 import { server } from '@/test/msw-server';
 import { renderWithProviders } from '@/test/render';
 
@@ -13,6 +13,28 @@ import { SettingsPage } from './settings-page';
 const renderPage = () => renderWithProviders(<SettingsPage />, { route: '/reglages' });
 
 describe('SettingsPage', () => {
+  it('n’offre ni « Ma famille » ni « Mon compte » dans l’espace d’un enfant', async () => {
+    // un compte rattaché n'a ni adresse, ni session, ni suppression à lui (US-58)
+    server.use(
+      http.get('/api/accounts/me', () =>
+        HttpResponse.json(aStudent({ actingFor: { childFirstName: 'Lila' } })),
+      ),
+    );
+    renderPage();
+
+    await screen.findByRole('textbox', { name: /Prénom/ });
+    expect(screen.queryByRole('link', { name: /Ma famille/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Mon compte/ })).not.toBeInTheDocument();
+  });
+
+  it('offre « Ma famille » et « Mon compte » à l’élève qui est chez lui', async () => {
+    renderPage();
+
+    await screen.findByRole('textbox', { name: /Prénom/ });
+    expect(screen.getByRole('link', { name: /Ma famille/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Mon compte/ })).toBeInTheDocument();
+  });
+
   it('affiche les réglages et enregistre les changements', async () => {
     let body: Settings | undefined;
     server.use(

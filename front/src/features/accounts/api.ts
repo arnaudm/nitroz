@@ -3,7 +3,7 @@ import type { QueryClient } from '@tanstack/react-query';
 
 import { apiClient } from '@/lib/api-client';
 
-import type { Me, Onboarding, Settings, SignUp } from './types';
+import type { Me, Onboarding, Settings, SignUp, SignUpAdult } from './types';
 
 const keys = {
   me: ['me'] as const,
@@ -32,6 +32,12 @@ export function useSession() {
 export function useSignUp() {
   return useMutation({
     mutationFn: (body: SignUp) => apiClient.post<void>('/api/accounts/signup', body),
+  });
+}
+
+export function useSignUpAdult() {
+  return useMutation({
+    mutationFn: (body: SignUpAdult) => apiClient.post<void>('/api/accounts/signup/adult', body),
   });
 }
 

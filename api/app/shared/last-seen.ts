@@ -12,13 +12,22 @@ export const markSeen = (userId: number, now = new Date()) =>
     deletion_reminded_at: null,
   });
 
-// Au plus une écriture par jour et par session
+// Au plus une écriture par jour et par session. En session basculée, c'est
+// l'enfant qu'on voit travailler : c'est sa visite qu'on note (US-58), suivie
+// à part pour qu'une bascule ne masque pas la visite de l'adulte.
 export const trackVisit = (req: Request, _res: Response, next: NextFunction) => {
-  const userId = req.session?.userId;
+  const session = req.session;
+  const childId = session?.actingAs;
+  const userId = childId ?? session?.userId;
   const today = parisTodayYmd();
-  if (!userId || req.session!.seenOn === today) {
+  const seenOn = childId === undefined ? session?.seenOn : session?.childSeenOn;
+  if (!userId || seenOn === today) {
     return next();
   }
-  req.session!.seenOn = today;
+  if (childId === undefined) {
+    session!.seenOn = today;
+  } else {
+    session!.childSeenOn = today;
+  }
   markSeen(userId).then(() => next(), next);
 };

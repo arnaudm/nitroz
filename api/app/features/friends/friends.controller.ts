@@ -4,7 +4,7 @@ import type { Request, Response } from 'express';
 
 import Friendship from '../../models/Friendship';
 import User from '../../models/User';
-import { UNAUTHENTICATED } from '../../shared/authentication';
+import { studentUser } from '../../shared/acting-user';
 import * as dto from './friends.dto';
 import * as service from './friends.service';
 
@@ -19,10 +19,8 @@ const TOO_MANY = 'Trop d’essais. Réessaie dans une heure.';
 
 // L'élève connecté ; un adulte n'a pas d'amis sur Nitroz
 const currentStudent = async <P>(req: Request<P>, res: Response) => {
-  const user = await User.find(req.session!.userId!);
+  const user = await studentUser(req, res);
   if (!user) {
-    req.session = null;
-    sendProblem(res, 401, { type: UNAUTHENTICATED });
     return null;
   }
   if (user.role !== 'student') {
