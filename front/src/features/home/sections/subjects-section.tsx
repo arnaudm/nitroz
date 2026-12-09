@@ -3,18 +3,27 @@ import { useState } from 'react';
 import { Reveal } from '@/components/ui/reveal';
 import { Lead, SectionTitle } from '@/components/ui/typography';
 import { useOpenTracks } from '@/features/tracks/api';
-import { chapterCount } from '@/features/tracks/types';
+import { byAge, chapterCount } from '@/features/tracks/types';
+import type { Track } from '@/features/tracks/types';
 
 import { SubjectsList } from '../components/subjects-list';
 
 const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
+// Le visiteur découvre ce que le site sait faire, pas son parcours le plus récent.
+// À égalité, la plus âgée : `open` va de la plus jeune à la plus âgée.
+const mostChapters = (open: Track[]) =>
+  open.reduce<Track | undefined>(
+    (best, t) => (best && chapterCount(best) > chapterCount(t) ? best : t),
+    undefined,
+  );
+
 // Une classe à la fois ; avec plusieurs classes ouvertes, un choix au-dessus de la liste
 export function SubjectsSection() {
   const { data, isPending, isError } = useOpenTracks();
-  const open = (data?.tracks ?? []).toSorted((a, b) => b.code.localeCompare(a.code));
+  const open = byAge(data?.tracks ?? []);
   const [chosen, setChosen] = useState<string | null>(null);
-  const track = open.find((t) => t.code === chosen) ?? open[0];
+  const track = open.find((t) => t.code === chosen) ?? mostChapters(open);
 
   return (
     <Reveal className="flex flex-col gap-5.5">
@@ -49,6 +58,14 @@ export function SubjectsSection() {
                 Les {chapterCount(track)} chapitres du {lowerFirst(track.exam)}, dans les{' '}
                 {track.subjects.length} matières des épreuves écrites. Ils arrivent au fil de
                 l’année, en commençant par les maths. Chaque point est un chapitre.
+              </>
+            ) : track.subjects.length === 1 ? (
+              <>
+                {chapterCount(track) > 1
+                  ? `Les ${chapterCount(track)} chapitres`
+                  : 'Le premier chapitre'}{' '}
+                de {lowerFirst(track.subjects[0].name)} de {track.programme}. Les autres matières
+                viendront. Chaque point est un chapitre.
               </>
             ) : (
               <>

@@ -1,3 +1,4 @@
+import { logger } from '@igojs/server';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -32,11 +33,14 @@ export interface Subject {
   chapters: Chapter[];
 }
 
+export type Cycle = 'primaire' | 'college';
+
 export interface Track {
   code: string;
   name: string;
   // la classe : « 4ème », « 3ème »
   programme: string;
+  cycle: Cycle;
   exam: string;
   // la première épreuve, « AAAA-MM-JJ » : la fin de la trajectoire ; null si inconnue
   examDate: string | null;
@@ -107,6 +111,19 @@ const readChapters = (trackDir: string, subject: string): Chapter[] => {
   );
 };
 
+// Une valeur inconnue ferait parler l'accueil du brevet à une classe de primaire :
+// elle se signale au lieu de passer pour du collège.
+export const readCycle = (code: string, value: string | undefined): Cycle => {
+  if (value === undefined || value === 'college') {
+    return 'college';
+  }
+  if (value === 'primaire') {
+    return 'primaire';
+  }
+  logger.warn('unknown track cycle', { track: code, cycle: value });
+  return 'college';
+};
+
 const isDate = (value: string | undefined): value is string =>
   /^\d{4}-\d{2}-\d{2}$/.test(value ?? '');
 
@@ -122,6 +139,7 @@ const readTrack = (root: string, code: string): Track | null => {
     code,
     name: meta.nom ?? code,
     programme: meta.programme ?? meta.nom ?? code,
+    cycle: readCycle(code, meta.cycle),
     exam: meta.examen ?? '',
     examDate: isDate(meta['date-examen']) ? meta['date-examen'] : null,
     endDate: isDate(meta['date-fin']) ? meta['date-fin'] : null,

@@ -11,6 +11,7 @@ export const aTrack = (overrides: Partial<Track> = {}): Track => ({
   code: '3eme-2026-2027',
   name: '3ème, 2026-2027',
   programme: '3ème',
+  cycle: 'college',
   exam: 'Brevet 2027',
   subjects: [
     {
@@ -29,6 +30,32 @@ export const aTrack = (overrides: Partial<Track> = {}): Track => ({
   ],
   ...overrides,
 });
+
+export const aFourth = (overrides: Partial<Track> = {}): Track =>
+  aTrack({
+    code: '4eme-2026-2027',
+    name: '4ème, 2026-2027',
+    programme: '4ème',
+    exam: '',
+    ...overrides,
+  });
+
+export const aPrimary = (overrides: Partial<Track> = {}): Track =>
+  aTrack({
+    code: 'cm1-2026-2027',
+    name: 'CM1, 2026-2027',
+    programme: 'CM1',
+    cycle: 'primaire',
+    exam: '',
+    subjects: [
+      {
+        code: 'maths',
+        name: 'Mathématiques',
+        chapters: [{ code: 'M01', name: 'La valeur des chiffres' }],
+      },
+    ],
+    ...overrides,
+  });
 
 export const aStudent = (overrides: Partial<Me> = {}): Me => ({
   id: 1,

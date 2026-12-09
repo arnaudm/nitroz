@@ -157,6 +157,13 @@ const attachPendingInvitations = async (adult: UserRow) => {
   });
 };
 
+// Les classes du primaire sont masculines : « son CM1 » et non « sa CM1 ».
+const MASCULINES = new Set(['CM1', 'CM2']);
+
+// « sa 3ème », « son CM1 ». Un libellé inconnu reste nu : « révise 2nde ».
+export const saClasse = (programme: string) =>
+  MASCULINES.has(programme) ? `son ${programme}` : `sa ${programme}`;
+
 // Le parent prévenu, et ses relances : chaque mail porte un nouveau lien, valable 7 jours
 export const sendParentNotice = (
   to: string,
@@ -169,9 +176,14 @@ export const sendParentNotice = (
     template: 'parent-notice',
     to,
     subject: reminder
-      ? `Rappel : ${firstName} révise sa ${programme} sur Nitroz`
-      : `${firstName} a créé son compte pour réviser sa ${programme}`,
-    data: { firstName, programme, reminder, link: appUrl(`/invitation/${token}`) },
+      ? `Rappel : ${firstName} révise ${saClasse(programme)} sur Nitroz`
+      : `${firstName} a créé son compte pour réviser ${saClasse(programme)}`,
+    data: {
+      firstName,
+      saClasse: saClasse(programme),
+      reminder,
+      link: appUrl(`/invitation/${token}`),
+    },
   });
 
 // La classe d'un élève, pour les e-mails : « 4ème », « 3ème »

@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 import { serialize } from '../../../app/features/tracks/tracks.dto';
-import { getTrack } from '../../../app/features/tracks/tracks.service';
+import { getTrack, readCycle } from '../../../app/features/tracks/tracks.service';
 
 dev.test();
 
@@ -21,6 +21,7 @@ describe('api/tracks', function () {
       assert.ok(track);
       assert.strictEqual(track.name, '3ème, 2026-2027');
       assert.strictEqual(track.programme, '3ème');
+      assert.strictEqual(track.cycle, 'college');
       assert.strictEqual(track.exam, 'Brevet 2027');
       assert.strictEqual(track.subjects.length, 8);
 
@@ -35,9 +36,19 @@ describe('api/tracks', function () {
     it('coupe le nom du chapitre avant ses précisions', async () => {
       const res = await agent.get('/api/tracks');
 
-      const maths = res.data.tracks[0].subjects[0];
+      const third = res.data.tracks.find((t: { code: string }) => t.code === '3eme-2026-2027');
+      const maths = third.subjects[0];
       const m05 = maths.chapters.find((c: { code: string }) => c.code === 'M05');
       assert.strictEqual(m05.name, 'Calcul littéral');
+    });
+
+    it('sert le cycle du parcours, qui dit au site à qui il parle', async () => {
+      const res = await agent.get('/api/tracks');
+
+      const cm1 = res.data.tracks.find((t: { code: string }) => t.code === 'cm1-2026-2027');
+      assert.ok(cm1, 'le CM1 est ouvert');
+      assert.strictEqual(cm1.cycle, 'primaire');
+      assert.strictEqual(cm1.exam, '');
     });
 
     it('ne sert pas les matières sans chapitre', async () => {
@@ -88,6 +99,11 @@ describe('api/tracks figures', function () {
         const track = getTrack('4eme-test');
 
         assert.strictEqual(track?.programme, '4ème');
+        // sans « cycle », un parcours est du collège : les parcours existants ne changent pas
+        assert.strictEqual(track?.cycle, 'college');
+        assert.strictEqual(readCycle('x', 'primaire'), 'primaire');
+        // une valeur inconnue ne passe pas pour du primaire
+        assert.strictEqual(readCycle('x', 'Primaire'), 'college');
         assert.strictEqual(track?.exam, '');
         assert.strictEqual(track?.examDate, null);
         assert.strictEqual(track?.endDate, '2027-07-03');

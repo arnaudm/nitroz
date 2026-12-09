@@ -1,15 +1,16 @@
 ---
 nom: CM1, 2026-2027
 programme: CM1
+cycle: primaire
 date-fin: 2027-07-03
-ouvert: non
+ouvert: oui
 ---
 
 # CM1, 2026-2027
 
 Premier parcours de primaire (voir [US-57](../../docs/03-specs/us/US-57.md)). Il n'y a pas d'examen en fin de CM1 : le parcours suit l'année scolaire, jusqu'aux vacances d'été.
 
-**Fermé à l'inscription** (`ouvert: non`) : le site public ne change pas tant que l'accueil n'accueille pas le primaire. Ses textes se construisent à partir des classes ouvertes et ne parlent aujourd'hui qu'au collège — « Révise ta CM1 », une question sur le brevet, un ordre d'affichage qui place le CM1 avant la 3ème. L'ouverture viendra avec l'US qui reprend l'accueil.
+**Ouvert à l'inscription le 09/12/2026** (`ouvert: oui`), avec les sept chapitres de maths de la progression, par [US-66](../../docs/03-specs/us/US-66.md).
 
 Ce parcours est né d'un besoin précis : une élève qui a du mal en numération et en calcul mental. Ce n'est pas une liste de lacunes mais un seul manque — sans la valeur des positions, $47 + 8$ ne se calcule pas de tête, une addition posée s'applique sans se comprendre, et la virgule des décimaux restera un mystère. La progression commence donc par la numération, et le reste du programme de CM1 (fractions, décimaux, multiples et diviseurs, problèmes) viendra ensuite.
 
@@ -32,7 +33,7 @@ Le cycle 3 est CM1, CM2 et 6ème. Une notion reprise d'une année sur l'autre l'
 
 ## Contenu du dossier
 
-- `parcours.md` : ce fichier. L'en-tête est lu par le site. Sans examen, c'est `date-fin` qui borne la trajectoire que voient les parents : le samedi 3 juillet 2027, début des vacances d'été (arrêté du 22 octobre 2025 fixant le calendrier scolaire 2026-2027).
+- `parcours.md` : ce fichier. L'en-tête est lu par le site ; `cycle: primaire` lui dit de ne pas parler du brevet à cette classe (US-66). Sans examen, c'est `date-fin` qui borne la trajectoire que voient les parents : le samedi 3 juillet 2027, début des vacances d'été (arrêté du 22 octobre 2025 fixant le calendrier scolaire 2026-2027).
 - `<matiere>.md` : la liste des chapitres prévus dans la matière (code, nom, priorité, état). L'ordre des lignes est celui des dépendances : chaque chapitre s'appuie sur le précédent.
 - `<matiere>/bilan.md` : le bilan d'entrée ([US-59](../../docs/03-specs/us/US-59.md)), qui dira par quel chapitre commencer.
 - `<matiere>/<CODE>-<nom>/` : un dossier par chapitre, avec ses fiches (`cours.md`, `feuille-1.md`, `feuille-2.md`, `corrige.md`), ses figures et ses PDF.

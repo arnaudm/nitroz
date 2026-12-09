@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import type { Track as TrackContent } from './tracks.service';
+import type { Cycle, Track as TrackContent } from './tracks.service';
 
 export interface Chapter {
   code: string;
@@ -18,6 +18,7 @@ export interface Track {
   name: string;
   // la classe : « 4ème », « 3ème »
   programme: string;
+  cycle: Cycle;
   // vide pour une classe sans examen
   exam: string;
   subjects: Subject[];
@@ -31,6 +32,7 @@ export const serialize = (track: TrackContent): Track => ({
   code: track.code,
   name: track.name,
   programme: track.programme,
+  cycle: track.cycle,
   exam: track.exam,
   // une matière sans chapitre n'existe pas encore pour le parcours : la servir
   // ferait compter des matières vides (« dans les 8 matières »)

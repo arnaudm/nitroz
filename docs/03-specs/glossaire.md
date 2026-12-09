@@ -17,6 +17,8 @@ Un terme métier a toujours la même traduction :
 | lien de connexion (lien magique) | `login_link` |
 | jours de séance | `study_schedule` |
 | parcours (programme et année) | `track` |
+| classe (« CM1 », « 3ème ») | `programme` |
+| cycle (primaire, collège) | `cycle` |
 | matière | `subject` |
 | chapitre | `chapter` |
 | fiche de cours | `lesson` |

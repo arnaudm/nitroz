@@ -152,7 +152,14 @@ describe('api/accounts', function () {
       await signUp();
 
       assert.strictEqual(outbox[0].subject, 'Léo a créé son compte pour réviser sa 3ème');
-      assert.strictEqual(outbox[0].data.programme, '3ème');
+      assert.strictEqual(outbox[0].data.saClasse, 'sa 3ème');
+    });
+
+    it('accorde l’article sur une classe du primaire', async () => {
+      await signUp({ track: 'cm1-2026-2027' });
+
+      assert.strictEqual(outbox[0].subject, 'Léo a créé son compte pour réviser son CM1');
+      assert.strictEqual(outbox[0].data.saClasse, 'son CM1');
     });
 
     it('refuse un programme qui n’est pas ouvert', async () => {

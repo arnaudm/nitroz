@@ -131,6 +131,7 @@ describe('api/admin', function () {
       const { signups, activity, success } = res.data;
       assert.strictEqual(signups.total, 2);
       assert.deepStrictEqual(signups.classes, [
+        { label: 'CM1', count: 0 },
         { label: '4ème', count: 0 },
         { label: '3ème', count: 2 },
       ]);

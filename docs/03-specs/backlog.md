@@ -81,7 +81,7 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 | [US-54](us/US-54.md) | Voir la semaine de mes amis | ✅ Livrée le 03/12/2026 |
 | [US-55](us/US-55.md) | Choisir un affichage clair ou sombre | ✅ Livrée le 04/12/2026 |
 | [US-56](us/US-56.md) | Gagner des badges pour mes efforts | À faire |
-| [US-57](us/US-57.md) | Réviser mes bases en maths, dans un parcours de primaire | ✅ Livrée le 09/12/2026 (7 chapitres ; le parcours ouvre avec l’accueil) |
+| [US-57](us/US-57.md) | Réviser mes bases en maths, dans un parcours de primaire | ✅ Livrée le 09/12/2026 (7 chapitres ; le parcours ouvre avec [US-66](us/US-66.md)) |
 | [US-58](us/US-58.md) | Créer mon compte de parent, celui de mon enfant, et basculer dessus | ✅ Livrée le 07/12/2026 |
 | [US-59](us/US-59.md) | Commencer par un bilan qui dit par où démarrer | À faire |
 | [US-60](us/US-60.md) | Revoir un chapitre longtemps après, pour qu'il tienne | À faire |
@@ -90,10 +90,13 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 | [US-63](us/US-63.md) | Refaire une feuille sans refaire la même | À faire |
 | [US-64](us/US-64.md) | Savoir ce qu'une séance lui a coûté | À faire |
 | [US-65](us/US-65.md) | Voir d'un coup d'œil lequel de mes enfants a besoin de moi | À faire |
+| [US-66](us/US-66.md) | Arriver sur un accueil qui parle à ma classe, du CM1 à la 3ème | ✅ Livrée le 09/12/2026 |
 
 ## Tâches techniques
 
-Ce qui ne relève d'aucune US. Aucune au 04/12/2026.
+Ce qui ne relève d'aucune US.
+
+- **Le tri des classes du tableau de bord admin** (`admin.service.ts`, 09/12/2026) trie par code décroissant, comme l'accueil avant [US-66](us/US-66.md). Il sort « CM1 · 4ème · 3ème », le bon ordre par accident. À reprendre avec l'ordre explicite du front (`byAge`) quand une classe au code moins commode ouvrira.
 
 ## À trancher
 
