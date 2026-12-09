@@ -91,6 +91,7 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 | [US-64](us/US-64.md) | Savoir ce qu'une séance lui a coûté | À faire |
 | [US-65](us/US-65.md) | Voir d'un coup d'œil lequel de mes enfants a besoin de moi | À faire |
 | [US-66](us/US-66.md) | Arriver sur un accueil qui parle à ma classe, du CM1 à la 3ème | ✅ Livrée le 09/12/2026 |
+| [US-67](us/US-67.md) | Lire des mots que je comprends, du CM1 à la 3ème | À faire |
 
 ## Tâches techniques
 
@@ -100,7 +101,9 @@ Ce qui ne relève d'aucune US.
 
 ## À trancher
 
-Les décisions qui attendent l'utilisateur, avec la recommandation. Aucune au 04/12/2026 : celles d'US-56 sont tranchées dans l'US.
+Les décisions qui attendent l'utilisateur, avec la recommandation.
+
+- **Un vocabulaire pour tous, ou un par cycle ?** ([US-67](us/US-67.md), 09/12/2026) Le site sert le primaire depuis [US-66](us/US-66.md), et trois mots structurants ne sont pas des mots du primaire (« réviser », « cours », « notion »). Recommandation : **un seul vocabulaire**, choisi dans le socle commun aux deux âges, avec une exception possible sur le seul couple « cours » ↔ « leçon ». Garder « séance » à l'écran : c'est l'unité de compte du produit, pas un habillage.
 
 ## À lire avec les US
 
