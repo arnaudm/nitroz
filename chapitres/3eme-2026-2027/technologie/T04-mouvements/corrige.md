@@ -50,7 +50,7 @@ ex4-f
 :::
 
 1. **Pignon et crémaillère** : le pignon tourne et la crémaillère, fixée au portail, avance en ligne droite.
-2. Vitesse du pignon : $1\,200 \times \dfrac{1}{40} = $ **30** tr/min. Avance par tour de pignon : 20 dents espacées de 5 mm, soit $20 \times 5 = $ **100** mm. Vitesse du portail : $30 \times 100 = 3\,000$ mm par minute, soit **3** m/min.
+2. Vitesse du pignon : $1\,200 \times \dfrac{1}{40} = 30$ tr/min. Avance par tour de pignon : 20 dents espacées de 5 mm, soit $20 \times 5 = 100$ mm. Vitesse du portail : $30 \times 100 = 3\,000$ mm par minute, soit **3** m/min.
 3. **Oui**. Réponse modèle : *Le portail avance de 3 m par minute. Pour s'ouvrir de 4,5 m, il lui faut $4{,}5 \div 3 = 1{,}5$ min. Comme 1,5 min est inférieur à 2 min, l'exigence est respectée.*
 
 ::: erreurs-frequentes
