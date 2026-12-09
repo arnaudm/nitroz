@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 200">
+<text class="mesure" x="4" y="16">a)</text>
+<polygon points="40,32 110,32 110,62 40,62"/>
+<text class="mesure" x="75" y="26" text-anchor="middle">7 cm</text>
+<text class="mesure" x="116" y="50" text-anchor="start">3 cm</text>
+<text class="mesure" x="75" y="76" text-anchor="middle">7 cm</text>
+<text class="mesure" x="34" y="50" text-anchor="end">3 cm</text>
+
+<text class="mesure" x="162" y="16">b)</text>
+<polygon points="196,26 246,26 246,76 196,76"/>
+<text class="mesure" x="221" y="20" text-anchor="middle">5 cm</text>
+<text class="mesure" x="252" y="54" text-anchor="start">5 cm</text>
+<text class="mesure" x="221" y="90" text-anchor="middle">5 cm</text>
+<text class="mesure" x="190" y="54" text-anchor="end">5 cm</text>
+
+<text class="mesure" x="4" y="110">c)</text>
+<polygon points="40,120 100,120 70,160"/>
+<text class="mesure" x="70" y="114" text-anchor="middle">6 cm</text>
+<text class="mesure" x="34" y="146" text-anchor="end">5 cm</text>
+<text class="mesure" x="107" y="146" text-anchor="start">5 cm</text>
+
+<text class="mesure" x="162" y="110">d)</text>
+<polygon points="186,120 256,120 256,150 226,150 226,140 186,140"/>
+<text class="mesure" x="221" y="114" text-anchor="middle">7 cm</text>
+<text class="mesure" x="262" y="138" text-anchor="start">3 cm</text>
+<text class="mesure" x="241" y="166" text-anchor="middle">3 cm</text>
+<text class="mesure" x="231" y="149" text-anchor="start">1 cm</text>
+<text class="mesure" x="206" y="156" text-anchor="middle">4 cm</text>
+<text class="mesure" x="180" y="134" text-anchor="end">2 cm</text>
+</svg>

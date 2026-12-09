@@ -88,7 +88,8 @@ On écrit pour un élève qui a du mal à se concentrer, parfois avec un TDAH. C
 
 ## La fiche de cours
 
-Elle tient sur **une page A4** : `pnpm pdf` affiche ⚠️ si elle déborde.
+Elle vise **une page A4** : `pnpm pdf` affiche ⚠️ si elle déborde. Voir « Une page : un
+objectif, pas un couperet ».
 
 - **2 à 4 parties**, titrées `## 1. …`, `## 2. …`. Leurs titres sont repris sur le site (« Au programme : Les priorités opératoires · Les nombres relatifs · Les fractions ») : un titre court et parlant, sans verbe conjugué.
 - **Des blocs courts**, chacun dans un encadré dont le type donne la couleur, la même dans toutes les fiches :
@@ -133,7 +134,7 @@ D'abord les boîtes, ensuite les ×, à la fin les +.
 
 ## Les feuilles d'exercices
 
-Une feuille est un **formulaire à l'écran** : chaque question est corrigée automatiquement, par une règle ou par l'IA. Elle tient aussi sur **une page A4** pour l'impression. **Elle ne contient aucune réponse** : ni réponse attendue, ni bonne option, ni règle. Tout cela est dans le corrigé, sous l'identifiant de la question.
+Une feuille est un **formulaire à l'écran** : chaque question est corrigée automatiquement, par une règle ou par l'IA. Elle vise aussi **une page A4** à l'impression (voir « Une page : un objectif, pas un couperet »). **Elle ne contient aucune réponse** : ni réponse attendue, ni bonne option, ni règle. Tout cela est dans le corrigé, sous l'identifiant de la question.
 
 ### Ce qu'on y écrit
 
@@ -419,9 +420,32 @@ Option B
 - **Frise chronologique** (histoire) : décrire les événements dans `figures/frise.json`, puis `python3 scripts/figures/frise.py` (voir le README à la racine).
 - **Typographie** : guillemets « … », espace avant `:` `;` `?` `!`, apostrophe ’ ou '.
 
+## Une page : un objectif, pas un couperet
+
+**Viser une page A4 par fiche de cours et par feuille. Jamais au prix du contenu ni de la
+lisibilité** (tranché par l'utilisateur le 09/12/2026).
+
+**La page n'existe qu'à l'impression.** `@page A4` est dans `front/src/styles/impression.css`,
+chargé par la seule page `/impression` du build de `pnpm pdf` ([US-49](../docs/03-specs/us/US-49.md)).
+Sur le site — là où l'élève travaille — la fiche défile : une feuille un peu longue ne gêne
+personne. Le ⚠️ est un signal, pas un bloqueur : rien ne refuse une fiche qui déborde, et
+une fiche livrée sur deux pages reste servie.
+
+**Ce qui se corrige toujours** : une fiche **plus large** que la page (`trop large` dans la
+sortie de `pnpm pdf`). Elle fait réduire la page entière à l'impression, donc rapetisse le
+texte — l'inverse de ce qu'on veut pour un élève qui a du mal à lire.
+
+**Ce qui est légitime pour gagner de la hauteur** : réduire la largeur demandée d'une figure,
+passer un bloc en `::::colonnes`, retirer une redite, resserrer une explication bavarde.
+
+**Ce qui ne l'est pas** : retirer une question, un exemple résolu ou un piège ; raccourcir une
+zone de rédaction ou de calcul dont l'élève a besoin pour écrire ; tasser des énoncés qui
+doivent se lire posément ; remplacer `\dfrac` par `\frac` là où la fraction est l'objet de la
+question. Une fiche qui déborde de quelques centimètres vaut mieux qu'une fiche amputée.
+
 ## Avant de dire qu'un chapitre est fini
 
-1. **La page** : aucun ⚠️, chaque fiche de cours et d'exercices tient sur une page et pas plus large qu'elle. `pnpm pdf <CODE>` (par exemple `pnpm pdf M05` ; `PARCOURS=4eme-2026-2027 pnpm pdf M05` pour un autre parcours).
+1. **La page** : `pnpm pdf <CODE>` (par exemple `pnpm pdf M05` ; `PARCOURS=4eme-2026-2027 pnpm pdf M05` pour un autre parcours). Aucune fiche **plus large** que la page — celui-là se corrige toujours. Un ⚠️ de hauteur se regarde, et se laisse s'il faudrait retirer du contenu pour l'enlever : voir « Une page : un objectif, pas un couperet ».
 2. `cd api && npx mocha --require tsx --reporter spec test/features/tracks/ContentTest.ts` (quelques secondes, sans base ; `pnpm test` le lance aussi) : voir « Le test des fiches ».
 3. Relire les quatre fiches avec cette liste :
    - le cours a 2 à 4 parties titrées, un exemple corrigé, un piège, un « À retenir » de 3 à 5 points ;
@@ -438,6 +462,28 @@ Option B
    - aucun indice ne donne la réponse ;
    - le ton : tutoiement, rien de culpabilisant, pas de pression.
 4. Cocher le chapitre dans la liste de la matière.
+
+## Avant de dire qu'une matière est finie
+
+Une chose que la liste ci-dessus ne voit pas : elle vérifie chaque chapitre, jamais la matière.
+Le CM1 a été déclaré fini deux fois à tort (09/12/2026) parce que la couverture n'avait été
+vérifiée que contre `maths.md` — une liste écrite par la même main que les chapitres. Un plan
+ne prouve pas sa propre complétude.
+
+**Avant d'annoncer qu'une matière est couverte, la confronter à la source**, c'est-à-dire au
+programme officiel dans `sources/`, pas à la liste de la matière :
+
+1. Extraire les objectifs d'apprentissage de la bonne classe (`pdftotext -layout`). Un PDF de
+   cycle en couvre trois : le sommaire répète les titres, le corps vient après. Vérifier le
+   compte obtenu — un bloc anormalement petit signale un découpage faux, pas une partie courte.
+2. Confronter chaque objectif aux `cours.md` et aux deux feuilles. Un objectif cité dans un
+   cours mais sans aucune question n'est **pas** couvert.
+3. Classer ce qui manque : ce qu'une règle pourrait corriger (un nombre, un choix, un mot, une
+   figure fournie) est un **manque** ; ce qui demande un tracé, un instrument ou une production
+   libre est **écarté**, et se dit dans la liste de la matière.
+
+Ce qui manque s'écrit ou se documente, nommément, dans la liste de la matière et dans l'US.
+Tant que ce passage n'a pas eu lieu, une matière est « avancée », pas « finie ».
 
 La maquette (`docs/02-maquettes/`) est archivée : `pnpm maquette` n'existe plus.
 

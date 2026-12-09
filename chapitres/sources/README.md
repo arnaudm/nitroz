@@ -28,13 +28,24 @@ Ils entrent en 5ème à la rentrée 2026, en 4ème à la rentrée 2027 et en 3è
 | `2026-programme-francais-cycle4.pdf` | Annexe 1 – Programme de français pour le cycle 4 | Annexe de l'arrêté du 18-2-2026, BO n° 10 du 5-3-2026 | https://www.education.gouv.fr/sites/default/files/document/Annexe%201%20%E2%80%93%20Programme%20de%20fran%C3%A7ais%20pour%20le%20cycle%204-480713.pdf | 30/11/2026 | Ce qui change en français pour la 4ème de 2027-2028 et la 3ème de 2028-2029 |
 | `2026-programme-maths-cycle4.pdf` | Annexe 2 – Programme de mathématiques pour le cycle 4 | Annexe de l'arrêté du 18-2-2026, BO n° 10 du 5-3-2026 | https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf | 30/11/2026 | Ce qui change en maths, année par année, pour la 4ème de 2027-2028 et la 3ème de 2028-2029 |
 
-## Programme de maths du cycle 3 (2025)
+## Programmes du cycle 3 (CM1, CM2, 6ème)
 
-Le cycle 3 est CM1, CM2 et 6ème. Le programme de 2025 s'applique au CM1 et en 6ème depuis la rentrée 2025, et au CM2 depuis la rentrée 2026 : en 2026-2027, il vaut pour les trois niveaux.
+Le cycle 3 est CM1, CM2 et 6ème. **Le CM1 de 2026-2027 est la classe par laquelle les nouveaux programmes entrent** : trois matières y changent de texte cette année, alors que le CM2 et la 6ème restent sur l'ancien. Les listes de chapitres d'un parcours de CM1 citent donc des textes différents de ceux d'un parcours de CM2.
+
+| Matière | Texte applicable au CM1 en 2026-2027 | Applicable au CM2 et en 6ème |
+|---|---|---|
+| Maths, français | Arrêté du 10-4-2025 (BO n° 16 du 17-4-2025) | Oui, depuis la rentrée 2026 |
+| Histoire-géographie | Arrêté du 22-4-2026 (BO n° 22 du 28-5-2026) | Non : rentrée 2027-2028 |
+| Sciences et technologie | Arrêté du 5-6-2026 (BO n° 24 du 11-6-2026) | Non : rentrée 2027-2028 |
 
 | Fichier | Titre officiel | Référence | URL d'origine | Téléchargé | Sert à vérifier |
 |---|---|---|---|---|---|
 | `2025-programme-maths-cycle3.pdf` | Programme de mathématiques pour le cycle 3 | Arrêté du 10-4-2025, BO n° 16 du 17-4-2025 (NOR MENE2504620A) | https://www.education.gouv.fr/sites/default/files/programme-de-math-matiques-pour-le-cycle-3-439827.pdf | 07/12/2026 | Les objectifs d'apprentissage par année. CM1 : nombres entiers et calcul mental p. 6-9 (« nombres s'écrivant avec au plus six chiffres », « suite écrite et la suite orale des nombres jusqu'à 999 999 »). Le programme est écrit par année, CM1, CM2 et 6ème séparément |
+| `2025-programme-francais-cycle3.pdf` | Programme de français pour le cycle 3 | Annexe 1 de l'arrêté du 10-4-2025, BO n° 16 du 17-4-2025 (NOR MENE2504620A) | https://www.education.gouv.fr/sites/default/files/programme-de-fran-ais-pour-le-cycle-3-439824.pdf | 09/12/2026 | Les objectifs d'apprentissage par année, en lecture, écriture, oral, vocabulaire, grammaire et orthographe. La partie « Grammaire et orthographe grammaticale » du CM1 (p. 15-17) est écrite objectif par objectif, et dit la conjugaison à mémoriser |
+| `2026-bo22-programme-histoire-geo-cycle3.pdf` | Bulletin officiel n° 22 du 28 mai 2026 | Arrêté du 22-4-2026, JO du 8-5-2026 (NOR MENE2608631A) | https://www.education.gouv.fr/sites/default/files/document/boenjs22pdf-516809.pdf | 09/12/2026 | L'annexe 4 est le programme d'histoire-géographie du cycle 3, par thèmes et par année. L'article 3 donne le calendrier : CM1 à la rentrée 2026-2027, CM2 et 6ème à la rentrée 2027-2028. BO complet (100 pages) : l'annexe seule n'a pas d'URL stable trouvée |
+| `2026-programme-sciences-technologie-cycle3.pdf` | Annexe 2 – Programme de sciences et technologie du cycle 3 | Arrêté du 5-6-2026, BO n° 24 du 11-6-2026 (NOR MENE2611650A) | https://bulletin-officiel-dsfr.education.gouv.fr/sites/default/files/2026-07/ensel650_annexe2ok.pdf | 09/12/2026 | Les quatre domaines et leurs objectifs par année. Le CM1 ouvre sur « Le cerveau : introduction à quelques grandes fonctions », absent de l'ancien texte |
+
+L'ancien programme de sciences et technologie du cycle 3 (rentrée 2023) et l'ancien programme d'histoire-géographie (arrêté du 9-11-2015) ne sont pas copiés ici : ils ne valent plus pour le CM1, seul niveau de primaire servi par le site.
 
 ## Fiches d'intervention des évaluations nationales de début de CM1 (éduscol)
 

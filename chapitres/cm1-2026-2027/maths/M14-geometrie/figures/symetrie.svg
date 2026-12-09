@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 78">
+<polygon points="14,58 58,58 58,14 14,14"/>
+<line class="acc" x1="36" y1="6" x2="36" y2="66"/>
+<line class="acc" x1="6" y1="36" x2="66" y2="36"/>
+<line class="acc" x1="8" y1="8" x2="64" y2="64"/>
+<line class="acc" x1="64" y1="8" x2="8" y2="64"/>
+<text class="mesure" x="36" y="74" text-anchor="middle">le carré : 4 axes</text>
+<polygon points="110,58 182,58 182,24 110,24"/>
+<line class="acc" x1="146" y1="16" x2="146" y2="66"/>
+<line class="acc" x1="102" y1="41" x2="190" y2="41"/>
+<text class="mesure" x="146" y="74" text-anchor="middle">le rectangle : 2 axes</text>
+</svg>

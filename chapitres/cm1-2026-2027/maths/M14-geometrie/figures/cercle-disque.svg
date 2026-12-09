@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 112">
+<path d="M 14 54 A 34 34 0 0 1 82 54 A 34 34 0 0 1 14 54"/>
+<circle cx="48" cy="54" r="3"/>
+<line class="acc" x1="48" y1="54" x2="72" y2="30"/>
+<text class="acc-t" x="76" y="26">rayon</text>
+<line class="acc" x1="14" y1="54" x2="82" y2="54"/>
+<text class="acc-t" x="86" y="58">diamètre</text>
+<text class="mesure" x="48" y="100" text-anchor="middle">le cercle : le tour</text>
+<circle cx="230" cy="54" r="34"/>
+<text class="mesure" x="230" y="100" text-anchor="middle">le disque : avec le dedans</text>
+</svg>

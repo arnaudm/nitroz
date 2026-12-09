@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 128">
+<polygon class="acc" points="40,104 40,44 100,44 100,64 150,64 150,104"/>
+<text class="mesure" x="34" y="78" text-anchor="end">6 cm</text>
+<text class="mesure" x="70" y="38" text-anchor="middle">6 cm</text>
+<text class="mesure" x="106" y="58" text-anchor="start">2 cm</text>
+<text class="mesure" x="125" y="80" text-anchor="middle">5 cm</text>
+<text class="mesure" x="156" y="88" text-anchor="start">4 cm</text>
+<text class="mesure" x="95" y="120" text-anchor="middle">11 cm</text>
+<text class="mesure" x="190" y="66">Le tour :</text>
+<text class="mesure" x="190" y="84">6 + 6 + 2 + 5 + 4 + 11</text>
+<text class="acc-t" x="190" y="102">= 34 cm</text>
+</svg>

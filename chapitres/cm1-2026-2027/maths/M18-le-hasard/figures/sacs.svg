@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 118">
+<path d="M24,12 L96,12 L106,80 Q60,94 14,80 Z" style="fill:none;stroke:#1b1b2b;stroke-width:1.6"/>
+<circle cx="38" cy="34" r="8" style="fill:#c9b6f5;stroke:#1b1b2b;stroke-width:1.4"/>
+<circle cx="60" cy="32" r="8" style="fill:#c9b6f5;stroke:#1b1b2b;stroke-width:1.4"/>
+<circle cx="82" cy="36" r="8" style="fill:#c9b6f5;stroke:#1b1b2b;stroke-width:1.4"/>
+<circle cx="40" cy="60" r="8" style="fill:#fff;stroke:#1b1b2b;stroke-width:1.4"/>
+<circle cx="62" cy="62" r="8" style="fill:#fff;stroke:#1b1b2b;stroke-width:1.4"/>
+<circle cx="82" cy="60" r="8" style="fill:#fff;stroke:#1b1b2b;stroke-width:1.4"/>
+<text x="60" y="108" text-anchor="middle">sac A</text>
+<path d="M144,12 L216,12 L226,80 Q180,94 134,80 Z" style="fill:none;stroke:#1b1b2b;stroke-width:1.6"/>
+<circle cx="180" cy="32" r="8" style="fill:#c9b6f5;stroke:#1b1b2b;stroke-width:1.4"/>
+<circle cx="158" cy="34" r="8" style="fill:#fff;stroke:#1b1b2b;stroke-width:1.4"/>
+<circle cx="202" cy="36" r="8" style="fill:#fff;stroke:#1b1b2b;stroke-width:1.4"/>
+<circle cx="160" cy="60" r="8" style="fill:#fff;stroke:#1b1b2b;stroke-width:1.4"/>
+<circle cx="182" cy="62" r="8" style="fill:#fff;stroke:#1b1b2b;stroke-width:1.4"/>
+<circle cx="202" cy="60" r="8" style="fill:#fff;stroke:#1b1b2b;stroke-width:1.4"/>
+<text x="180" y="108" text-anchor="middle">sac B</text>
+</svg>

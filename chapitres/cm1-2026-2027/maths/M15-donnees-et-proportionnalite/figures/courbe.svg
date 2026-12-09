@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 134">
+<line class="fin" x1="40" y1="100" x2="206" y2="100"/>
+<text class="mesure" x="34" y="104" text-anchor="end">0</text>
+<line class="fin" x1="40" y1="92" x2="206" y2="92"/>
+<line class="fin" x1="40" y1="84" x2="206" y2="84"/>
+<text class="mesure" x="34" y="88" text-anchor="end">4</text>
+<line class="fin" x1="40" y1="76" x2="206" y2="76"/>
+<line class="fin" x1="40" y1="68" x2="206" y2="68"/>
+<text class="mesure" x="34" y="72" text-anchor="end">8</text>
+<line class="fin" x1="40" y1="60" x2="206" y2="60"/>
+<line class="fin" x1="40" y1="52" x2="206" y2="52"/>
+<text class="mesure" x="34" y="56" text-anchor="end">12</text>
+<line class="fin" x1="40" y1="44" x2="206" y2="44"/>
+<line class="fin" x1="40" y1="36" x2="206" y2="36"/>
+<text class="mesure" x="34" y="40" text-anchor="end">16</text>
+<line class="fin" x1="40" y1="28" x2="206" y2="28"/>
+<line class="fin" x1="40" y1="20" x2="206" y2="20"/>
+<text class="mesure" x="34" y="24" text-anchor="end">20</text>
+<line class="fin" x1="40" y1="20" x2="40" y2="100"/>
+<text class="mesure" x="40" y="114" text-anchor="middle">8 h</text>
+<line class="fin" x1="66.6667" y1="20" x2="66.6667" y2="100"/>
+<text class="mesure" x="66.6667" y="114" text-anchor="middle">10 h</text>
+<line class="fin" x1="93.3333" y1="20" x2="93.3333" y2="100"/>
+<text class="mesure" x="93.3333" y="114" text-anchor="middle">12 h</text>
+<line class="fin" x1="120" y1="20" x2="120" y2="100"/>
+<text class="mesure" x="120" y="114" text-anchor="middle">14 h</text>
+<line class="fin" x1="146.667" y1="20" x2="146.667" y2="100"/>
+<text class="mesure" x="146.667" y="114" text-anchor="middle">16 h</text>
+<line class="fin" x1="173.333" y1="20" x2="173.333" y2="100"/>
+<text class="mesure" x="173.333" y="114" text-anchor="middle">18 h</text>
+<line x1="40" y1="100" x2="206" y2="100"/>
+<line x1="40" y1="16" x2="40" y2="100"/>
+<polyline class="acc" points="40,76 66.6667,60 93.3333,44 120,28 146.667,36 173.333,52"/>
+<circle cx="40" cy="76" r="2.5"/>
+<circle cx="66.6667" cy="60" r="2.5"/>
+<circle cx="93.3333" cy="44" r="2.5"/>
+<circle cx="120" cy="28" r="2.5"/>
+<circle cx="146.667" cy="36" r="2.5"/>
+<circle cx="173.333" cy="52" r="2.5"/>
+<text class="mesure" x="123" y="131" text-anchor="middle">température, en degrés</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 66">
+<line x1="14" y1="34" x2="280" y2="34"/>
+<polyline class="fin" points="272,28 280,34 272,40"/>
+<line x1="24" y1="20" x2="24" y2="48"/>
+<text x="24" y="62" text-anchor="middle">0</text>
+<line class="fin" x1="36" y1="29" x2="36" y2="39"/>
+<line class="fin" x1="48" y1="29" x2="48" y2="39"/>
+<line class="fin" x1="60" y1="29" x2="60" y2="39"/>
+<line class="fin" x1="72" y1="29" x2="72" y2="39"/>
+<line class="fin" x1="84" y1="29" x2="84" y2="39"/>
+<line class="fin" x1="96" y1="29" x2="96" y2="39"/>
+<line class="fin" x1="108" y1="29" x2="108" y2="39"/>
+<line class="fin" x1="120" y1="29" x2="120" y2="39"/>
+<line class="fin" x1="132" y1="29" x2="132" y2="39"/>
+<line x1="144" y1="20" x2="144" y2="48"/>
+<text x="144" y="62" text-anchor="middle">1</text>
+<line class="fin" x1="156" y1="29" x2="156" y2="39"/>
+<line class="fin" x1="168" y1="29" x2="168" y2="39"/>
+<line class="fin" x1="180" y1="29" x2="180" y2="39"/>
+<line class="fin" x1="192" y1="29" x2="192" y2="39"/>
+<line class="fin" x1="204" y1="29" x2="204" y2="39"/>
+<line class="fin" x1="216" y1="29" x2="216" y2="39"/>
+<line class="fin" x1="228" y1="29" x2="228" y2="39"/>
+<line class="fin" x1="240" y1="29" x2="240" y2="39"/>
+<line class="fin" x1="252" y1="29" x2="252" y2="39"/>
+<line x1="264" y1="20" x2="264" y2="48"/>
+<text x="264" y="62" text-anchor="middle">2</text>
+<line class="acc" x1="72" y1="18" x2="72" y2="48"/>
+<text class="acc-t" x="72" y="13" text-anchor="middle">E</text>
+<line class="acc" x1="168" y1="18" x2="168" y2="48"/>
+<text class="acc-t" x="168" y="13" text-anchor="middle">F</text>
+<line class="acc" x1="252" y1="18" x2="252" y2="48"/>
+<text class="acc-t" x="252" y="13" text-anchor="middle">G</text>
+</svg>
