@@ -2,6 +2,7 @@ import { dev } from '@igojs/server';
 import assert from 'assert';
 
 import { getPlacementSheet } from '../../../app/features/placement/placement.content';
+import type { SubjectCode } from '../../../app/features/tracks/tracks.service';
 import type { Question } from '../../../app/features/tracks/worksheet';
 import Follower from '../../../app/models/Follower';
 import type { Access } from '../../../app/models/Follower';
@@ -27,7 +28,7 @@ const createStudent = (track = TRACK) =>
 const createAdult = () =>
   User.create({ role: 'follower', email: 'adulte@example.com', first_name: 'Sam' });
 
-const sheet = () => getPlacementSheet(TRACK, 'maths')!;
+const sheet = (subject: SubjectCode = 'maths') => getPlacementSheet(TRACK, subject)!;
 
 const get = (userId: number) => agent.get('/api/placement/current', { session: { userId } });
 
@@ -47,8 +48,8 @@ const rightAnswer = (question: Question) =>
     : (question.expected?.[0] ?? '');
 
 // Les réponses d'un exercice : justes ou fausses, avec un temps de réponse
-const answersFor = (number: number, right: boolean, ms = 1000) =>
-  sheet()
+const answersFor = (number: number, right: boolean, ms = 1000, subject: SubjectCode = 'maths') =>
+  sheet(subject)
     .exercises.find((e) => e.number === number)!
     .questions.map((q) => ({
       ref: q.ref,
@@ -56,9 +57,14 @@ const answersFor = (number: number, right: boolean, ms = 1000) =>
       ms,
     }));
 
-const fillAll = async (userId: number, right: boolean, ms = 1000) => {
-  for (const exercise of sheet().exercises) {
-    await save(userId, exercise.number, answersFor(exercise.number, right, ms));
+const fillAll = async (
+  userId: number,
+  right: boolean,
+  ms = 1000,
+  subject: SubjectCode = 'maths',
+) => {
+  for (const exercise of sheet(subject).exercises) {
+    await save(userId, exercise.number, answersFor(exercise.number, right, ms, subject));
   }
 };
 
@@ -276,9 +282,17 @@ describe('api/placement', function () {
       assert.ok(slow.length > 0);
     });
 
-    it('ne propose plus le bilan une fois terminé', async () => {
+    it('passe au bilan de l\u2019autre mati\u00e8re, puis n\u2019en propose plus aucun', async () => {
       const student = await createStudent();
       await fillAll(student.id, true, 500);
+      await finish(student.id);
+
+      // le bilan de maths est pass\u00e9 : le CM1 garde celui de fran\u00e7ais (US-59)
+      const ensuite = await get(student.id);
+      assert.strictEqual(ensuite.statusCode, 200);
+      assert.strictEqual(ensuite.data.subject, 'francais');
+
+      await fillAll(student.id, true, 500, 'francais');
       await finish(student.id);
 
       const res = await get(student.id);

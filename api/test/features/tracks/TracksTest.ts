@@ -52,13 +52,13 @@ describe('api/tracks', function () {
     });
 
     it('ne sert pas les matières sans chapitre', async () => {
-      // le CM1 n'a que des maths : les sept autres matières ne sont pas servies
+      // le CM1 ouvre les maths et le français : les six autres matières ne sont pas servies
       const cm1 = getTrack('cm1-2026-2027')!;
       assert.strictEqual(cm1.subjects.length, 8);
 
       assert.deepStrictEqual(
         serialize(cm1).subjects.map((s) => s.code),
-        ['maths'],
+        ['maths', 'francais'],
       );
     });
   });

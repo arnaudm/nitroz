@@ -14,12 +14,13 @@ Premier parcours de primaire (voir [US-57](../../docs/03-specs/us/US-57.md)). Il
 
 Ce parcours est né d'un besoin précis : une élève qui a du mal en numération et en calcul mental. Ce n'est pas une liste de lacunes mais un seul manque — sans la valeur des positions, $47 + 8$ ne se calcule pas de tête, une addition posée s'applique sans se comprendre, et la virgule des décimaux restera un mystère. La progression commence donc par la numération, et le reste du programme de CM1 (fractions, décimaux, multiples et diviseurs, problèmes) viendra ensuite.
 
-Seul `maths.md` existe au départ. Les autres matières viendront quand les maths auront servi.
+Les maths d'abord, puis le français ([US-68](../../docs/03-specs/us/US-68.md)), limité aux deux domaines qui se corrigent par une règle. Les autres matières viendront ensuite.
 
 ## Programme de référence
 
 | Matière | Programme de CM1 |
 |---|---|
+| Français | Programme de français du cycle 3 (arrêté du 10 avril 2025, BO n° 16 du 17 avril 2025, NOR MENE2504620A), même arrêté que les maths. |
 | Maths | Programme de mathématiques du cycle 3 (arrêté du 10 avril 2025, BO n° 16 du 17 avril 2025, NOR MENE2504620A), en vigueur au CM1 depuis la rentrée 2025. Le texte donne ses objectifs d'apprentissage par année : CM1, CM2 et 6ème séparément. |
 
 Le cycle 3 est CM1, CM2 et 6ème. Une notion reprise d'une année sur l'autre l'est avec une autre exigence : les nombres entiers vont jusqu'à 999 999 en CM1, jusqu'au milliard en CM2. Les fiches d'une année ne se partagent donc pas avec une autre.

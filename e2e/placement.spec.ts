@@ -6,8 +6,8 @@ import { createStudent } from './fixtures/accounts';
 import { PlacementPage } from './pages/placement.page';
 import { TodayPage } from './pages/today.page';
 
-// Le bilan d'entrée (US-59). Le CM1 est le parcours qui en a un : c'est par lui qu'on
-// atteint l'écran, pas le sujet du test.
+// Le bilan d'entrée (US-59). Le CM1 en a un par matière : c'est par lui qu'on atteint
+// l'écran, pas le sujet du test.
 const WITH_PLACEMENT = 'cm1-2026-2027';
 
 const noViolation = async (page: Page) => {
@@ -57,8 +57,10 @@ test.describe('faisons le point', () => {
     await expect(placement.done).toHaveText('C’est noté, merci !');
     await expect(placement.firstChapter.or(placement.toToday)).toBeVisible();
 
-    // le bilan passé, l'accueil propose de nouveau des séances
+    // le CM1 a deux bilans : celui de français entre dans la file à son tour, comme une
+    // séance, et s'annonce sans être ouvrable tant que la séance de maths passe devant (US-59)
     await page.goto('/aujourdhui');
-    await expect(today.start).toBeVisible();
+    await expect(page.getByText('Faisons le point · Français')).toBeVisible();
+    await expect(placement.card).toHaveCount(0);
   });
 });
