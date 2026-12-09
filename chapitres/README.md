@@ -50,22 +50,41 @@ chapitres/3eme-2026-2027/                le parcours : un programme et une anné
                                          le corrigé donne un PDF par feuille : 3-corrige-1.pdf, 5-corrige-2.pdf
 ```
 
-- **Le code** vient de la liste de la matière (`maths.md`) : M pour maths, F français, H histoire, G géographie, E EMC, P physique-chimie, S SVT, T technologie. On ne renumérote jamais un chapitre existant, car les réponses des élèves y sont rattachées.
+- **Le code** vient de la liste de la matière (`maths.md`) : M pour maths, F français, H histoire, G géographie, E EMC, P physique-chimie, S SVT, T technologie, puis deux caractères. On ne renumérote jamais un chapitre existant, car les réponses des élèves y sont rattachées.
+- **`<matière>0<lettre>` : un chapitre de rattrapage.** `M0a`, `M0b`, `F0a`… reprennent ce qui est attendu *avant* le niveau du parcours et que l'élève n'a pas acquis. Ils se placent en tête de la liste de leur matière, avant le premier chapitre du programme, et la lettre les ordonne entre eux. C'est vers eux que renvoie le bilan d'entrée ([US-59](../docs/03-specs/us/US-59.md)) quand il montre un blocage en amont.
+  - Le rang `0` les distingue du programme de l'année : il reste libre pour en intercaler d'autres (`M0c`…) sans renuméroter ceux qui suivent.
+  - Ils sont **courts** : ce sont des élèves en difficulté qui les font. Deux ou trois exercices par feuille, une notion par chapitre.
+  - Ils restent **du niveau du parcours** : on y reprend ce que le programme de l'année dit de consolider, pas le programme d'une classe antérieure. Écrire les fiches d'une autre année est un autre sujet.
 - **Le nom du dossier** : le code, puis quelques mots en minuscules, sans accents, reliés par des tirets.
 - **La liste de la matière** donne l'ordre conseillé et la priorité. Quand un chapitre est écrit, on coche sa colonne « État ».
-- **Le programme de référence** de chaque matière et les épreuves sont dans [`brevet-2027.md`](3eme-2026-2027/brevet-2027.md). Le programme change d'une année à l'autre : on écrit pour le parcours du dossier.
+- **Le programme de référence** de chaque matière est donné par le `parcours.md` du dossier ; quand le parcours prépare un examen, ses épreuves ont leur fiche à côté (en 3ème, [`brevet-2027.md`](3eme-2026-2027/brevet-2027.md)). Le programme change d'une année à l'autre : on écrit pour le parcours du dossier.
 
 ## Le ton
 
-On écrit pour un élève de 3ème qui a du mal à se concentrer, parfois avec un TDAH. Chaque mot doit l'aider à commencer et à continuer.
+On écrit pour un élève qui a du mal à se concentrer, parfois avec un TDAH. Chaque mot doit l'aider à commencer et à continuer.
 
 - **On tutoie.** Phrases courtes, verbes simples, une idée par phrase. Ce qui s'adresse au parent le vouvoie.
 - **On décrit, on ne juge pas.** « À revoir », jamais « faux » ou « erreur ». « La feuille reviendra », jamais « tu dois refaire ».
 - **Pas de pression.** Pas de « vite », pas de « attention ! », pas de compte à rebours. La durée d'une feuille est indicative (« environ 15 min »).
-- **Du concret.** Un exemple tiré de la vie de tous les jours (argent, pizza, ascenseur, température) vaut mieux qu'une définition abstraite.
-- **Le vocabulaire du brevet** est donné et expliqué, pas évité : l'élève doit le reconnaître le jour de l'examen.
+- **Du concret.** Un exemple tiré de la vie de tous les jours vaut mieux qu'une définition abstraite.
 - **Des personnages variés** dans les énoncés : prénoms divers, filles et garçons. Un rôle négatif (jugé, puni, qui se trompe, qui triche) ne reçoit jamais un prénom qui renvoie à une origine : on le décrit par son rôle (« une commerçante », « un élève ») pour ne nourrir aucun stéréotype.
-- On écrit « 3ème » pour la classe.
+
+### Écrire pour l'âge du parcours
+
+**Le parcours dit l'âge de son lecteur, et c'est lui qui règle le ton.** Le CM1 a 9 ans, la 3ème en a 14 : ce qu'on écrit pour l'un ne convient pas à l'autre. Les consignes ci-dessus valent partout ; ce qui suit se décide parcours par parcours.
+
+| | Ce qui varie | Repère au primaire (CM1) | Repère au collège (3ème) |
+|---|---|---|---|
+| **Les phrases** | leur longueur | 8 à 12 mots, une proposition | 15 à 20 mots, une subordonnée admise |
+| **Les mots** | ce que l'élève a déjà rencontré | ceux de son manuel ; tout mot savant est défini à sa première apparition | le vocabulaire de la matière, donné et expliqué |
+| **Les exemples** | ce qu'il a déjà vécu | billes, goûter, récréation, trajet à pied | argent, réductions, vitesse, sport, travail d'été |
+| **La charge d'une feuille** | ce qu'il tient sans décrocher | des questions courtes et nombreuses, `duree` de 10 min | 3 exercices, `duree` de 15 à 20 min |
+| **L'examen** | s'il y en a un | aucun : pas de 🎓, rien sur le brevet | le vocabulaire et le format du brevet, un exercice 🎓 possible |
+
+- **L'examen se lit dans `parcours.md`** : sans `examen` ni `date-examen` (`cycle: primaire`), on n'en parle pas. Le 🎓 marque un exercice au format de l'examen : il n'a de sens que là où cet examen existe.
+- **Un doute sur un mot** : on prend celui que l'élève rencontre à l'école, pas celui du programme, qui est écrit pour les enseignants.
+- **On nomme la classe comme l'élève la nomme** : « CM1 », « 3ème ».
+- **Un chapitre voisin du même parcours donne le ton** : c'est la référence la plus sûre, avant ce tableau.
 
 ## La fiche de cours
 
@@ -118,16 +137,16 @@ Une feuille est un **formulaire à l'écran** : chaque question est corrigée au
 
 ### Ce qu'on y écrit
 
-- **L'en-tête** : `titre` (le même que la fiche de cours), `duree` (environ 15 min pour la feuille 1, 20 min pour la feuille 2), et `calculatrice: oui` ou `non` quand la feuille a des calculs. Rien d'autre. Une calculatrice permise pour un seul exercice se dit dans sa consigne.
+- **L'en-tête** : `titre` (le même que la fiche de cours), `duree` (au collège, environ 15 min pour la feuille 1 et 20 min pour la feuille 2 ; au primaire, moins — voir « Écrire pour l'âge du parcours »), et `calculatrice: oui` ou `non` quand la feuille a des calculs. Rien d'autre. Une calculatrice permise pour un seul exercice se dit dans sa consigne.
 - **En tête de feuille, seulement ce qui vaut pour toute la feuille** : des données utiles. Une consigne sur la forme des réponses (« écris les étapes ») va sur l'exercice concerné.
 - **2 à 4 exercices**, titrés `## Exercice 1 : …`, numérotés dans l'ordre. Ces titres sont repris sur le site comme étapes de la séance (« Exercice 1 · Échauffement : les priorités ») : court, parlant, souvent un verbe à l'infinitif (« Trouver le sujet », « Calculer l'hypoténuse »).
-- **Du plus simple au plus difficile.** Le premier exercice est un échauffement : l'élève doit réussir vite. Une feuille peut finir par un exercice dans le style du brevet, marqué 🎓 dans son titre ; ce n'est pas obligatoire. Le ⭐ est réservé aux étoiles gagnées : il n'apparaît jamais dans une fiche.
+- **Du plus simple au plus difficile.** Le premier exercice est un échauffement : l'élève doit réussir vite. Dans un parcours qui prépare un examen, une feuille peut finir par un exercice à son format, marqué 🎓 dans son titre ; ce n'est pas obligatoire, et un parcours sans examen n'en a pas. Le ⭐ est réservé aux étoiles gagnées : il n'apparaît jamais dans une fiche.
 - **La feuille 1** applique directement le cours. **La feuille 2** vérifie, deux jours plus tard, ce qui est resté : pas de question qui demande de relire le cours, et des énoncés différents de la feuille 1.
 - **Dans un exercice, dans cet ordre** : la consigne, l'exemple, l'indice s'il y en a un, les questions.
 - **Une consigne courte par exercice, avec un verbe d'action** : calcule, écris, complète, coche, choisis, explique, justifie. Elle dit ce qu'on écrit dans le champ : « Écris seulement le résultat », « Écris les étapes, une par ligne ».
 - **Des consignes faisables à l'écran comme sur papier.** Pas de « entoure », « souligne », « relie », « colorie » ou « dessine » : ces gestes n'existent pas dans un formulaire. On écrit plutôt « écris le mot », « coche la bonne réponse », « recopie le verbe ».
 - **Pas de case dessinée à remplir** (`\boxed{}`, `▢` dans une formule) : on ne peut rien y écrire à l'écran. Chaque trou est une vraie question, au besoin une expression : `$DF =$ [expression ex2-a moyen] $=$ [nombre ex2-b court] cm`.
-- **Les QCM sont bienvenus**, même là où le brevet n'en pose pas : rapides à faire et corrigés sans ambiguïté.
+- **Les QCM sont bienvenus**, même là où l'examen n'en pose pas : rapides à faire et corrigés sans ambiguïté.
 - **Pas de `<` ni de `>` hors d'une formule** : une comparaison s'écrit `$19 < 20$`.
 
 ### Une question, une réponse juste
@@ -227,7 +246,7 @@ b) Le gaz que les muscles rejettent (sa formule chimique) : [texte ex1-b court f
 
 ### L'exemple
 
-**Un exemple résolu ouvre chaque exercice**, juste après la consigne : l'élève voit exactement ce qu'on attend. Seul un exercice 🎓 n'en a pas : il reste au format du brevet. L'exemple n'est pas une question : il n'a pas d'identifiant ni d'entrée dans le corrigé.
+**Un exemple résolu ouvre chaque exercice**, juste après la consigne : l'élève voit exactement ce qu'on attend. Seul un exercice 🎓 n'en a pas : il reste au format de l'examen. L'exemple n'est pas une question : il n'a pas d'identifiant ni d'entrée dans le corrigé.
 
 - **D'autres valeurs que les questions**, et jamais une de leurs réponses.
 - **La forme exacte des réponses de l'exercice** : ce que l'élève écrirait dans le champ, ni plus ni moins. Une lettre si le champ attend une lettre, une fraction irréductible si le champ attend une fraction irréductible, le groupe entier si le champ attend un groupe recopié.

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
+import { serialize } from '../../../app/features/tracks/tracks.dto';
 import { getTrack } from '../../../app/features/tracks/tracks.service';
 
 dev.test();
@@ -37,6 +38,17 @@ describe('api/tracks', function () {
       const maths = res.data.tracks[0].subjects[0];
       const m05 = maths.chapters.find((c: { code: string }) => c.code === 'M05');
       assert.strictEqual(m05.name, 'Calcul littéral');
+    });
+
+    it('ne sert pas les matières sans chapitre', async () => {
+      // le CM1 n'a que des maths : les sept autres matières ne sont pas servies
+      const cm1 = getTrack('cm1-2026-2027')!;
+      assert.strictEqual(cm1.subjects.length, 8);
+
+      assert.deepStrictEqual(
+        serialize(cm1).subjects.map((s) => s.code),
+        ['maths'],
+      );
     });
   });
 });

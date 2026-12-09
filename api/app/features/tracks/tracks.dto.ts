@@ -32,11 +32,15 @@ export const serialize = (track: TrackContent): Track => ({
   name: track.name,
   programme: track.programme,
   exam: track.exam,
-  subjects: track.subjects.map((subject) => ({
-    code: subject.code,
-    name: subject.name,
-    chapters: subject.chapters.map((chapter) => ({ code: chapter.code, name: chapter.name })),
-  })),
+  // une matière sans chapitre n'existe pas encore pour le parcours : la servir
+  // ferait compter des matières vides (« dans les 8 matières »)
+  subjects: track.subjects
+    .filter((subject) => subject.chapters.length > 0)
+    .map((subject) => ({
+      code: subject.code,
+      name: subject.name,
+      chapters: subject.chapters.map((chapter) => ({ code: chapter.code, name: chapter.name })),
+    })),
 });
 
 export const FigureParams = z.object({
