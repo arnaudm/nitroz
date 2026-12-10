@@ -143,7 +143,7 @@ Positionnement, nom, cible, adoption, discours. Référence :
 `docs/01-cadrage/projet.md`.
 
 - Acquis : le TDAH guide la conception, pas l'affiche ; tout en ligne ; pas que
-  le brevet ; Nitroz sur nitroz.fr ; gratuit sans date de fin ; collège d'abord
-  (la 4ème ensuite). L'avis de l'élève compte pour le style, le nom et le ton.
+  le brevet ; Nitroz sur nitroz.fr ; gratuit sans date de fin ; du CM1 à la 3ème
+  (CM1 ouvert le 10/12/2026). L'avis de l'élève compte pour le style, le nom et le ton.
 - Sources datées pour ce qui vient de dehors. Un nom ne se propose qu'avec son
   .fr vérifié (`whois`). Rien de privé dans une recherche (ni noms, ni TDAH).
