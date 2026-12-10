@@ -36,6 +36,17 @@ export const SignUp = z
     error: 'Indique l’adresse d’un parent, pas la tienne.',
   });
 
+// L'adulte est vouvoyé : ses messages ne peuvent pas être ceux de l'élève (US-58).
+export const SignUpAdult = z.object({
+  firstName: z
+    .string()
+    .trim()
+    .min(1, { error: 'Indiquez votre prénom.' })
+    .max(80, { error: 'Votre prénom est trop long.' }),
+  email: email('Cette adresse e-mail n’a pas l’air complète.'),
+  dataNoticeRead: z.literal(true, { error: 'Cochez la case pour continuer.' }),
+});
+
 export const SendLoginLink = z.object({
   email: email('Cette adresse e-mail n’a pas l’air complète.'),
 });
@@ -82,19 +93,24 @@ export const ConfirmEmail = z.object({
   token: z.string().min(1).max(100),
 });
 
-// Le compte connecté
+// Le compte connecté. En session basculée (US-58), c'est l'enfant rattaché :
+// l'espace élève est alors le sien, à l'identique, et `actingFor` porte la bande
+// qui dit de qui c'est l'espace et comment en sortir.
 export interface Me {
   id: number;
   role: Role;
-  email: string;
+  // null sur un compte rattaché, qui n'a pas d'adresse
+  email: string | null;
   firstName: string | null;
   avatar: string | null;
   onboarded: boolean;
   // l'éditeur du site (ADMIN_EMAILS) : « Administration » dans son compte
   admin: boolean;
+  // renseigné quand un adulte agit depuis l'espace de son enfant
+  actingFor: { childFirstName: string | null } | null;
 }
 
-export const serializeMe = (user: UserRow): Me => ({
+export const serializeMe = (user: UserRow, actingFor: UserRow | null = null): Me => ({
   id: user.id,
   role: user.role,
   email: user.email,
@@ -102,4 +118,5 @@ export const serializeMe = (user: UserRow): Me => ({
   avatar: user.avatar,
   onboarded: user.role !== 'student' || user.onboarded_at !== null,
   admin: isAdmin(user),
+  actingFor: actingFor && { childFirstName: actingFor.first_name },
 });

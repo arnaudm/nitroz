@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 100">
+<line x1="14" y1="34" x2="266" y2="34"/>
+<text class="acc-t" x="270" y="38">d1</text>
+<line x1="14" y1="74" x2="266" y2="74"/>
+<text class="acc-t" x="270" y="78">d2</text>
+<line x1="70" y1="16" x2="70" y2="96"/>
+<text class="acc-t" x="70" y="12" text-anchor="middle">d3</text>
+<polyline class="fin" points="70,42 78,42 78,34"/>
+<line x1="160" y1="16" x2="216" y2="96"/>
+<text class="acc-t" x="158" y="12" text-anchor="middle">d4</text>
+</svg>

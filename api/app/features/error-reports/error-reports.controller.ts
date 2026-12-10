@@ -1,16 +1,14 @@
 import { sendProblem } from '@igojs/server';
 import type { ApiHandler } from '@igojs/server';
 
-import User from '../../models/User';
-import { UNAUTHENTICATED } from '../../shared/authentication';
+import { studentUser } from '../../shared/acting-user';
 import * as dto from './error-reports.dto';
 import * as service from './error-reports.service';
 
 export const report: ApiHandler<{ body: typeof dto.ReportError }> = async (req, res) => {
-  const user = await User.find(req.session!.userId!);
+  const user = await studentUser(req, res);
   if (!user) {
-    req.session = null;
-    return void sendProblem(res, 401, { type: UNAUTHENTICATED });
+    return;
   }
   const result = await service.report(user, req.body);
   if ('error' in result) {

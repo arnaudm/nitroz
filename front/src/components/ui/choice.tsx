@@ -1,4 +1,5 @@
 import type { InputHTMLAttributes, ReactNode } from 'react';
+import { Link } from 'react-router';
 
 type ChoiceProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
   type: 'radio' | 'checkbox';
@@ -44,6 +45,18 @@ export function ChoiceCard({ type, children, ...props }: ChoiceProps) {
       <input type={type} className={input} {...props} />
       {children}
     </label>
+  );
+}
+
+// La même carte, quand le choix mène ailleurs plutôt qu'il ne coche
+export function ChoiceLink({ to, children }: { to: string; children: ReactNode }) {
+  return (
+    <Link
+      to={to}
+      className="flex min-h-(--hit) flex-col justify-center rounded-m bg-fill-1 px-4.5 py-3 hover:bg-fill-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink"
+    >
+      {children}
+    </Link>
   );
 }
 

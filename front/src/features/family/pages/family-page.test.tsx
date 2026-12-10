@@ -12,6 +12,64 @@ import { FamilyPage } from './family-page';
 const renderPage = () => renderWithProviders(<FamilyPage />, { route: '/famille' });
 
 describe('FamilyPage', () => {
+  it('montre ce que le bilan d’entrée a mis en tête du parcours, sans note ni temps', async () => {
+    server.use(
+      http.get('/api/family', () =>
+        HttpResponse.json(
+          aFamily({
+            students: [
+              aFamilyStudent({
+                full: {
+                  ...aFamilyStudent().full!,
+                  placements: [
+                    {
+                      subject: 'maths',
+                      subjectName: 'Mathématiques',
+                      date: '2026-12-09T10:00:00.000Z',
+                      raised: [
+                        {
+                          chapter: {
+                            code: 'M0a',
+                            title: 'Les calculs qui viennent tout seuls',
+                            subject: 'maths',
+                            subjectName: 'Mathématiques',
+                          },
+                          said: 'juste, mais pas encore automatique',
+                        },
+                      ],
+                    },
+                  ],
+                },
+              }),
+            ],
+          }),
+        ),
+      ),
+    );
+    renderPage();
+
+    const leo = await screen.findByRole('article', { name: 'Léo' });
+    expect(within(leo).getByText('Le point de départ')).toBeInTheDocument();
+    expect(within(leo).getByText(/Les calculs qui viennent tout seuls/)).toBeInTheDocument();
+    expect(within(leo).getByText('juste, mais pas encore automatique')).toBeInTheDocument();
+    // jamais un temps, jamais un classement
+    expect(within(leo).queryByText(/seconde/i)).not.toBeInTheDocument();
+  });
+
+  it('ne montre rien du bilan à un adulte en encouragement', async () => {
+    server.use(
+      http.get('/api/family', () =>
+        HttpResponse.json(
+          aFamily({ students: [aFamilyStudent({ access: 'encouragement', full: null })] }),
+        ),
+      ),
+    );
+    renderPage();
+
+    const leo = await screen.findByRole('article', { name: 'Léo' });
+    expect(within(leo).queryByText('Le point de départ')).not.toBeInTheDocument();
+  });
+
   it('montre où en est l’élève : semaine, série, récompense, blocages, points pas compris, séances', async () => {
     renderPage();
 

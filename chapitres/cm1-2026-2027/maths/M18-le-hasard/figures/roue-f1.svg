@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<path d="M60,52 L60.0,10.0 A42,42 0 0 1 102.0,52.0 Z" style="fill:#c9b6f5;stroke:#1b1b2b;stroke-width:1.4"/>
+<path d="M60,52 L102.0,52.0 A42,42 0 0 1 60.0,94.0 Z" style="fill:#fff;stroke:#1b1b2b;stroke-width:1.4"/>
+<path d="M60,52 L60.0,94.0 A42,42 0 0 1 18.0,52.0 Z" style="fill:#fff;stroke:#1b1b2b;stroke-width:1.4"/>
+<path d="M60,52 L18.0,52.0 A42,42 0 0 1 60.0,10.0 Z" style="fill:#fff;stroke:#1b1b2b;stroke-width:1.4"/>
+<text x="60" y="114" text-anchor="middle">la roue</text>
+</svg>

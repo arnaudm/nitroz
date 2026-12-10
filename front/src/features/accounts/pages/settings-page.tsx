@@ -10,7 +10,8 @@ import { PageHeading } from '@/components/ui/typography';
 import { ApiError } from '@/lib/api-client';
 import { MascotBehindCard } from '@/components/ui/mascot';
 
-import { useSaveSettings, useSettings } from '../api';
+import { useMe, useSaveSettings, useSettings } from '../api';
+import { ThemeChoice } from '../components/theme-choice';
 import { AVATARS, WEEKDAYS } from '../types';
 import type { Settings, Weekday } from '../types';
 
@@ -128,6 +129,8 @@ function SettingsForm({ initial }: { initial: Settings }) {
 // Les réglages de l'élève : prénom, avatar, jours
 export function SettingsPage() {
   const settings = useSettings();
+  // depuis l'espace d'un enfant, inviter un adulte reste au parent (US-58)
+  const switched = Boolean(useMe().data?.actingFor);
 
   return (
     <>
@@ -151,30 +154,39 @@ export function SettingsPage() {
           )}
           {settings.data && <SettingsForm initial={settings.data} />}
           <div className="grid gap-3.5">
-            <Link
-              to="/reglages/famille"
-              className="flex items-center gap-4 rounded-(--r-l) border border-line bg-card px-5.5 py-5 hover:bg-fill-1"
-            >
-              <span aria-hidden="true" className="text-[30px]">
-                👪
-              </span>
-              <span className="flex flex-col">
-                <b className="font-head font-bold">Ma famille</b>
-                <span className="text-muted">Inviter un adulte et choisir ce qu’il voit.</span>
-              </span>
-            </Link>
-            <Link
-              to="/compte"
-              className="flex items-center gap-4 rounded-(--r-l) border border-line bg-card px-5.5 py-5 hover:bg-fill-1"
-            >
-              <span aria-hidden="true" className="text-[30px]">
-                🔑
-              </span>
-              <span className="flex flex-col">
-                <b className="font-head font-bold">Mon compte</b>
-                <span className="text-muted">Adresse e-mail, déconnexion, suppression.</span>
-              </span>
-            </Link>
+            {/* l'affichage ne passe pas par le serveur : sa propre carte, hors du formulaire */}
+            <Card>
+              <ThemeChoice />
+            </Card>
+            {!switched && (
+              <Link
+                to="/reglages/famille"
+                className="flex items-center gap-4 rounded-(--r-l) border border-line bg-card px-5.5 py-5 hover:bg-fill-1"
+              >
+                <span aria-hidden="true" className="text-[30px]">
+                  👪
+                </span>
+                <span className="flex flex-col">
+                  <b className="font-head font-bold">Ma famille</b>
+                  <span className="text-muted">Inviter un adulte et choisir ce qu’il voit.</span>
+                </span>
+              </Link>
+            )}
+            {/* un compte rattaché n'a ni adresse, ni session, ni suppression à lui (US-58) */}
+            {!switched && (
+              <Link
+                to="/compte"
+                className="flex items-center gap-4 rounded-(--r-l) border border-line bg-card px-5.5 py-5 hover:bg-fill-1"
+              >
+                <span aria-hidden="true" className="text-[30px]">
+                  🔑
+                </span>
+                <span className="flex flex-col">
+                  <b className="font-head font-bold">Mon compte</b>
+                  <span className="text-muted">Adresse e-mail, déconnexion, suppression.</span>
+                </span>
+              </Link>
+            )}
           </div>
         </div>
       </MascotBehindCard>

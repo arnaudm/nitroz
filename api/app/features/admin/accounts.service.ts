@@ -87,6 +87,21 @@ export const detail = async (user: UserRow): Promise<AccountDetail> => {
 
 export type ActionResult = { ok: true } | { error: string; status: number; detail?: string };
 
+// Un compte rattaché n'a pas d'adresse à lui : la poser l'affranchirait de son adulte (US-58).
+const EMAIL_CHANGE_PROBLEMS = {
+  taken: {
+    error: '/problems/email-taken',
+    status: 409,
+    detail: 'Cette adresse est déjà celle d’un autre compte.',
+  },
+  same: { error: '/problems/same-email', status: 409, detail: 'C’est déjà l’adresse du compte.' },
+  linked: {
+    error: '/problems/linked-account',
+    status: 409,
+    detail: 'Ce compte est rattaché à un adulte : son adresse se change depuis le compte adulte.',
+  },
+} as const;
+
 // La nouvelle adresse confirme par le lien reçu, comme dans les réglages ; l'ancienne est prévenue
 export const changeEmail = async (user: UserRow, email: string): Promise<ActionResult> => {
   if (isAdmin(user)) {
@@ -98,13 +113,7 @@ export const changeEmail = async (user: UserRow, email: string): Promise<ActionR
   }
   const result = await requestEmailChange(user, email);
   if ('error' in result) {
-    return result.error === 'taken'
-      ? {
-          error: '/problems/email-taken',
-          status: 409,
-          detail: 'Cette adresse est déjà celle d’un autre compte.',
-        }
-      : { error: '/problems/same-email', status: 409, detail: 'C’est déjà l’adresse du compte.' };
+    return EMAIL_CHANGE_PROBLEMS[result.error];
   }
   await sendMail({
     template: 'email-change-notice',
@@ -205,9 +214,10 @@ export const changeTrack = async (
   return { ok: true };
 };
 
-// L'adresse retapée confirme ; l'effacement est celui de « Mon compte »
+// L'adresse retapée confirme ; l'effacement est celui de « Mon compte ».
+// Un compte rattaché n'a pas d'adresse à retaper : il s'en va avec son adulte.
 export const remove = async (user: Instance<UserRow>, email: string): Promise<ActionResult> => {
-  if (email.trim().toLowerCase() !== user.email.toLowerCase()) {
+  if (!user.email || email.trim().toLowerCase() !== user.email.toLowerCase()) {
     return {
       error: '/problems/confirmation-mismatch',
       status: 400,

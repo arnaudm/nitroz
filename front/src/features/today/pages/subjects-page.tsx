@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from 'react-router';
 
 import { PageTitle } from '@/components/layout/page-title';
+import { ButtonLink } from '@/components/ui/button-link';
 import { Card } from '@/components/ui/card';
 import { Stars } from '@/components/ui/stars';
 import { PageHeading, TextLink } from '@/components/ui/typography';
@@ -83,7 +84,26 @@ export function SubjectsPage() {
                   </p>
                 </Card>
               )}
-              {selected && !selected.proposal && (
+              {selected?.placement && (
+                <article
+                  data-m={selected.code}
+                  className="flex flex-col gap-2 rounded-(--r-l) border-[1.5px] border-quest-edge bg-quest px-5.5 py-5 text-quest-ink"
+                >
+                  <h2 className="font-head text-(length:--t-m) font-bold">
+                    On commence par faire le point
+                  </h2>
+                  <p className="text-quest-muted">
+                    Quelques questions, et je te dis par où commencer en {selected.name}.
+                  </p>
+                  <ButtonLink
+                    to="/le-point"
+                    className="mt-1.5 self-start focus-visible:outline-action"
+                  >
+                    C’est parti
+                  </ButtonLink>
+                </article>
+              )}
+              {selected && !selected.placement && !selected.proposal && (
                 <Card data-m={selected.code} className="flex flex-col gap-2 sm:px-5.5 sm:py-5">
                   <h2 className="font-head text-(length:--t-m) font-bold">
                     Tout est acquis en {selected.name}
@@ -93,7 +113,7 @@ export function SubjectsPage() {
                   </p>
                 </Card>
               )}
-              {selected?.proposal && (
+              {selected?.proposal && !selected.placement && (
                 <CurrentSessionCard
                   session={selected.proposal}
                   number={1}
@@ -109,7 +129,7 @@ export function SubjectsPage() {
                   }
                 />
               )}
-              {selected && selected.others.length > 0 && (
+              {selected && !selected.placement && selected.others.length > 0 && (
                 <details className="rounded-(--r-l) border border-line bg-card">
                   <summary className="flex min-h-(--hit) cursor-pointer items-center px-5.5 py-3.5 font-bold">
                     Un autre chapitre de {selected.name}

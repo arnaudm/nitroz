@@ -34,7 +34,11 @@ interface Progress {
   done?: (1 | 2)[];
 }
 
-export async function createStudent({ onboarded = false, progress = [] as Progress[] } = {}) {
+export async function createStudent({
+  onboarded = false,
+  progress = [] as Progress[],
+  track = '3eme-2026-2027',
+} = {}) {
   const id = `${Date.now()}-${randomBytes(4).toString('hex')}`;
   const email = `leo-${id}@nitroz.test`;
   const token = randomBytes(32).toString('base64url');
@@ -43,8 +47,8 @@ export async function createStudent({ onboarded = false, progress = [] as Progre
   try {
     const [user] = await db.execute<mysql.ResultSetHeader>(
       `INSERT INTO users (role, email, first_name, track, avatar, onboarded_at)
-       VALUES ('student', ?, 'Léo', '3eme-2026-2027', ?, ?)`,
-      [email, onboarded ? 'fox' : null, onboarded ? new Date() : null],
+       VALUES ('student', ?, 'Léo', ?, ?, ?)`,
+      [email, track, onboarded ? 'fox' : null, onboarded ? new Date() : null],
     );
     if (onboarded) {
       // tous les jours : aujourd'hui est un jour de révision, quel que soit le jour du test
@@ -62,15 +66,15 @@ export async function createStudent({ onboarded = false, progress = [] as Progre
     for (const p of progress) {
       await db.execute(
         `INSERT INTO chapter_progress (student_id, track, chapter, stars, next_kind, due_on)
-         VALUES (?, '3eme-2026-2027', ?, ?, ?, DATE_ADD(CURDATE(), INTERVAL ? DAY))`,
-        [user.insertId, p.chapter, p.stars, p.nextKind, p.dueInDays ?? 0],
+         VALUES (?, ?, ?, ?, ?, DATE_ADD(CURDATE(), INTERVAL ? DAY))`,
+        [user.insertId, track, p.chapter, p.stars, p.nextKind, p.dueInDays ?? 0],
       );
       for (const worksheet of p.done ?? []) {
         await db.execute(
           `INSERT INTO study_sessions
              (student_id, track, chapter, worksheet, kind, origin, step, finished_at, day)
-           VALUES (?, '3eme-2026-2027', ?, ?, ?, 'suggested', 'summary', NOW(), CURDATE())`,
-          [user.insertId, p.chapter, worksheet, worksheet === 2 ? 'worksheet2' : 'new'],
+           VALUES (?, ?, ?, ?, ?, 'suggested', 'summary', NOW(), CURDATE())`,
+          [user.insertId, track, p.chapter, worksheet, worksheet === 2 ? 'worksheet2' : 'new'],
         );
       }
     }
@@ -111,8 +115,8 @@ export async function createFollower(studentId: number, access: 'full' | 'encour
   const db = await connect();
   try {
     const [user] = await db.execute<mysql.ResultSetHeader>(
-      `INSERT INTO users (role, email) VALUES ('follower', ?)`,
-      [email],
+      `INSERT INTO users (role, email, first_name) VALUES ('follower', ?, ?)`,
+      [email, 'Claire'],
     );
     await db.execute(
       `INSERT INTO followers (student_id, user_id, email, access, status, accepted_at)
@@ -158,4 +162,28 @@ export async function createAdmin() {
     await db.end();
   }
   return { token };
+}
+
+// Un adulte qui ne suit encore personne, pour créer son premier enfant (US-58).
+// Il n'a pas de ligne `followers` : la purge des comptes ne tourne pas pendant un test.
+export async function createAdultWithoutStudent() {
+  const email = `parent-seul-${Date.now()}-${randomBytes(4).toString('hex')}@nitroz.test`;
+  const token = randomBytes(32).toString('base64url');
+  const db = await connect();
+  let adultId = 0;
+  try {
+    const [user] = await db.execute<mysql.ResultSetHeader>(
+      `INSERT INTO users (role, email) VALUES ('follower', ?)`,
+      [email],
+    );
+    await db.execute(
+      `INSERT INTO login_links (user_id, token_hash, code_hash, expires_at)
+       VALUES (?, ?, ?, ?)`,
+      [user.insertId, sha256(token), sha256('000000'), new Date(Date.now() + 15 * 60 * 1000)],
+    );
+    adultId = user.insertId;
+  } finally {
+    await db.end();
+  }
+  return { id: adultId, email, token };
 }

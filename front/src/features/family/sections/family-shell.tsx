@@ -17,6 +17,8 @@ export function FamilyShell() {
   return (
     <SiteShell
       brandTo="/famille"
+      // le choix clair / sombre est dans « Votre compte » : on le pose une fois (US-55)
+      themeToggle={false}
       nav={
         <nav aria-label="Menu" className="flex flex-wrap gap-1">
           <NavLink to="/famille" end className={tab}>

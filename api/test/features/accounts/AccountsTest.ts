@@ -29,6 +29,15 @@ const signUp = (values = {}) =>
   });
 
 const requestLink = (email: string) => agent.post('/api/accounts/login-links', { body: { email } });
+const signUpAdult = (values = {}) =>
+  agent.post('/api/accounts/signup/adult', {
+    body: {
+      firstName: 'Claire',
+      email: 'Claire@Example.com ',
+      dataNoticeRead: true,
+      ...values,
+    },
+  });
 
 // Le jeton et le code du dernier lien envoyé, lus dans le mail
 const lastLoginMail = () => {
@@ -144,7 +153,14 @@ describe('api/accounts', function () {
       await signUp();
 
       assert.strictEqual(outbox[0].subject, 'Léo a créé son compte pour réviser sa 3ème');
-      assert.strictEqual(outbox[0].data.programme, '3ème');
+      assert.strictEqual(outbox[0].data.saClasse, 'sa 3ème');
+    });
+
+    it('accorde l’article sur une classe du primaire', async () => {
+      await signUp({ track: 'cm1-2026-2027' });
+
+      assert.strictEqual(outbox[0].subject, 'Léo a créé son compte pour réviser son CM1');
+      assert.strictEqual(outbox[0].data.saClasse, 'son CM1');
     });
 
     it('refuse un programme qui n’est pas ouvert', async () => {
@@ -172,6 +188,96 @@ describe('api/accounts', function () {
 
       assert.strictEqual(res.statusCode, 409);
       assert.deepStrictEqual(errorPaths(res), ['parentEmail']);
+    });
+  });
+
+  describe('POST /api/accounts/signup/adult', function () {
+    it('crée le compte adulte et lui envoie un lien, sans prévenir personne', async () => {
+      const res = await signUpAdult();
+
+      assert.strictEqual(res.statusCode, 204);
+      const adult = await User.where({ email: 'claire@example.com' }).first();
+      assert.ok(adult);
+      assert.strictEqual(adult.role, 'follower');
+      assert.strictEqual(adult.first_name, 'Claire');
+      assert.strictEqual(adult.track, null);
+
+      assert.deepStrictEqual(
+        outbox.map((m) => [m.template, m.to]),
+        [['login-link', 'claire@example.com']],
+      );
+    });
+
+    it('vouvoie l’adulte dans son lien de connexion', async () => {
+      await signUpAdult();
+
+      const mail = outbox.at(-1);
+      assert.strictEqual(mail?.data.formal, true);
+      assert.match(String(mail?.subject), /Votre lien/);
+    });
+
+    it('reprend les invitations en attente adressées à lui', async () => {
+      const student = await createStudent();
+      await Follower.create({
+        student_id: student.id,
+        email: 'claire@example.com',
+        access: 'full',
+        consent: true,
+        status: 'invited',
+        invited_by: student.id,
+      });
+
+      await signUpAdult();
+
+      const adult = await User.where({ email: 'claire@example.com' }).first();
+      const follower = await Follower.where({ student_id: student.id }).first();
+      assert.strictEqual(follower?.user_id, adult?.id);
+      // l'accord parental se donne par le lien reçu, pas en s'inscrivant
+      assert.strictEqual(follower?.status, 'invited');
+      const after = await User.find(student.id);
+      assert.strictEqual(after?.parent_consent_at, null);
+    });
+
+    it('renvoie un lien à un adulte déjà inscrit, sans créer de doublon', async () => {
+      await signUpAdult();
+      outbox.length = 0;
+
+      const res = await signUpAdult({ firstName: 'Claire B.' });
+
+      assert.strictEqual(res.statusCode, 204);
+      assert.strictEqual(await User.where({ email: 'claire@example.com' }).count(), 1);
+      assert.deepStrictEqual(
+        outbox.map((m) => m.template),
+        ['login-link'],
+      );
+    });
+
+    it('refuse l’adresse d’un élève', async () => {
+      await createStudent();
+
+      const res = await signUpAdult({ email: 'leo@example.com' });
+
+      assert.strictEqual(res.statusCode, 409);
+      assert.deepStrictEqual(errorPaths(res), ['email']);
+    });
+
+    it('refuse un prénom vide, une adresse invalide ou la case non cochée', async () => {
+      assert.deepStrictEqual(errorPaths(await signUpAdult({ firstName: ' ' })), ['firstName']);
+      assert.deepStrictEqual(errorPaths(await signUpAdult({ email: 'pas-une-adresse' })), [
+        'email',
+      ]);
+      assert.deepStrictEqual(errorPaths(await signUpAdult({ dataNoticeRead: false })), [
+        'dataNoticeRead',
+      ]);
+    });
+
+    it('ne demande ni classe ni adresse de parent', async () => {
+      const res = await signUpAdult({ track: '3eme-2026-2027', parentEmail: 'x@example.com' });
+
+      assert.strictEqual(res.statusCode, 204);
+      const adult = await User.where({ email: 'claire@example.com' }).first();
+      assert.strictEqual(adult?.track, null);
+      assert.strictEqual(await Follower.where({ email: 'x@example.com' }).count(), 0);
     });
   });
 
@@ -444,6 +550,7 @@ describe('api/accounts', function () {
         avatar: null,
         onboarded: false,
         admin: false,
+        actingFor: null,
       });
     });
 

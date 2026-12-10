@@ -2,8 +2,7 @@ import { logger, sendProblem } from '@igojs/server';
 import type { ApiHandler } from '@igojs/server';
 import type { Request, Response } from 'express';
 
-import User from '../../models/User';
-import { UNAUTHENTICATED } from '../../shared/authentication';
+import { actingUser, adultUser, studentUser } from '../../shared/acting-user';
 import { getTrack } from '../tracks/tracks.service';
 import * as dto from './accounts.dto';
 import * as service from './accounts.service';
@@ -18,6 +17,7 @@ const LOGIN_LINK_USED = '/problems/login-link-used';
 const LOGIN_CODE_WRONG = '/problems/login-code-wrong';
 const LOGIN_LINKS_QUOTA = '/problems/login-links-quota';
 const STUDENTS_ONLY = '/problems/students-only';
+const LINKED_ACCOUNT = '/problems/linked-account';
 const SAME_EMAIL = '/problems/same-email';
 const EMAIL_TAKEN = '/problems/email-taken';
 const EMAIL_CHANGE_NOT_FOUND = '/problems/email-change-not-found';
@@ -35,16 +35,6 @@ const emailTaken = (res: Response) =>
       },
     ],
   });
-
-// Le compte en session ; sans lui, la session est périmée
-const currentUser = async (req: Request, res: Response) => {
-  const user = await User.find(req.session!.userId!);
-  if (!user) {
-    req.session = null;
-    sendProblem(res, 401, { type: UNAUTHENTICATED });
-  }
-  return user;
-};
 
 const ROLE_CONFLICT_MESSAGES = {
   email: 'Cette adresse est celle d’un compte parent ou proche. Indique ta propre adresse.',
@@ -74,6 +64,24 @@ export const signUp: ApiHandler<{ body: typeof dto.SignUp }> = async (req, res) 
   res.status(204).end();
 };
 signUp.body = dto.SignUp;
+
+export const signUpAdult: ApiHandler<{ body: typeof dto.SignUpAdult }> = async (req, res) => {
+  const result = await service.signUpAdult(req.body);
+  if ('conflict' in result) {
+    return void sendProblem(res, 409, {
+      type: ROLE_CONFLICT,
+      errors: [
+        {
+          path: 'email',
+          code: 'role_conflict',
+          message: 'Cette adresse est celle d’un compte élève. Indiquez votre propre adresse.',
+        },
+      ],
+    });
+  }
+  res.status(204).end();
+};
+signUpAdult.body = dto.SignUpAdult;
 
 // Même réponse pour une adresse inconnue : on ne révèle pas qui a un compte
 export const sendLoginLink: ApiHandler<{ body: typeof dto.SendLoginLink }> = async (req, res) => {
@@ -153,7 +161,7 @@ export const completeOnboarding: ApiHandler<{ body: typeof dto.Onboarding }> = a
   req,
   res: Response<dto.Me>,
 ) => {
-  const user = await currentUser(req, res);
+  const user = await studentUser(req, res);
   if (!user) {
     return;
   }
@@ -166,14 +174,15 @@ export const completeOnboarding: ApiHandler<{ body: typeof dto.Onboarding }> = a
 completeOnboarding.body = dto.Onboarding;
 
 export const me: ApiHandler = async (req, res: Response<dto.Me>) => {
-  const user = await currentUser(req, res);
-  if (user) {
-    res.json(dto.serializeMe(user));
+  const found = await actingUser(req, res);
+  if (found) {
+    const switched = found.acting.id !== found.authenticated.id;
+    res.json(dto.serializeMe(found.acting, switched ? found.acting : null));
   }
 };
 
 export const settings: ApiHandler = async (req, res: Response<dto.Settings>) => {
-  const user = await currentUser(req, res);
+  const user = await studentUser(req, res);
   if (!user) {
     return;
   }
@@ -187,7 +196,7 @@ export const saveSettings: ApiHandler<{ body: typeof dto.SaveSettings }> = async
   req,
   res: Response<dto.Settings>,
 ) => {
-  const user = await currentUser(req, res);
+  const user = await studentUser(req, res);
   if (!user) {
     return;
   }
@@ -200,7 +209,7 @@ export const saveSettings: ApiHandler<{ body: typeof dto.SaveSettings }> = async
 saveSettings.body = dto.SaveSettings;
 
 export const changeEmail: ApiHandler<{ body: typeof dto.ChangeEmail }> = async (req, res) => {
-  const user = await currentUser(req, res);
+  const user = await adultUser(req, res);
   if (!user) {
     return;
   }
@@ -208,6 +217,9 @@ export const changeEmail: ApiHandler<{ body: typeof dto.ChangeEmail }> = async (
   if ('error' in result) {
     if (result.error === 'taken') {
       return void emailTaken(res);
+    }
+    if (result.error === 'linked') {
+      return void sendProblem(res, 403, { type: LINKED_ACCOUNT });
     }
     return void sendProblem(res, 400, {
       type: SAME_EMAIL,
@@ -247,7 +259,7 @@ export const logout: ApiHandler = async (req, res) => {
 };
 
 export const deleteAccount: ApiHandler = async (req, res) => {
-  const user = await currentUser(req, res);
+  const user = await adultUser(req, res);
   if (!user) {
     return;
   }

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 112">
+<polyline points="20,70 20,22"/>
+<polyline points="20,70 68,70"/>
+<polyline class="fin" points="30,70 30,60 20,60"/>
+<text class="acc-t" x="40" y="88" text-anchor="middle">droit</text>
+<text class="mesure" x="40" y="106" text-anchor="middle">a</text>
+
+<polyline points="110,70 110,22"/>
+<polyline points="110,70 144,36"/>
+<path class="fin" d="M 110 56 A 14 14 0 0 0 120 60"/>
+<text class="acc-t" x="130" y="88" text-anchor="middle">plus petit</text>
+<text class="mesure" x="130" y="106" text-anchor="middle">b</text>
+
+<polyline points="206,70 206,22"/>
+<polyline points="206,70 252,78"/>
+<path class="fin" d="M 206 56 A 14 14 0 0 0 219 72"/>
+<text class="acc-t" x="228" y="100" text-anchor="middle">plus grand</text>
+<text class="mesure" x="228" y="38" text-anchor="middle">c</text>
+</svg>

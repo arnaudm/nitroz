@@ -3,8 +3,7 @@ import type { ApiHandler } from '@igojs/server';
 import type { Request, Response } from 'express';
 
 import Reward from '../../models/Reward';
-import User from '../../models/User';
-import { UNAUTHENTICATED } from '../../shared/authentication';
+import { adultUser } from '../../shared/acting-user';
 import { accessTo } from '../family/family.service';
 import * as dto from './rewards.dto';
 import * as service from './rewards.service';
@@ -14,19 +13,9 @@ const REWARD_NOT_FOUND = '/problems/reward-not-found';
 const REWARD_REACHED = '/problems/reward-reached';
 const REWARD_NOT_REACHED = '/problems/reward-not-reached';
 
-const currentAdult = async <P>(req: Request<P>, res: Response) => {
-  const user = await User.find(req.session!.userId!);
-  if (!user) {
-    req.session = null;
-    sendProblem(res, 401, { type: UNAUTHENTICATED });
-    return null;
-  }
-  return user;
-};
-
 // La récompense, si l'adulte suit son élève en suivi complet
 const ownedReward = async <P>(req: Request<P>, res: Response, id: number) => {
-  const adult = await currentAdult(req, res);
+  const adult = await adultUser(req, res);
   if (!adult) {
     return null;
   }
@@ -43,7 +32,7 @@ const ownedReward = async <P>(req: Request<P>, res: Response, id: number) => {
 };
 
 export const list: ApiHandler = async (req, res: Response<dto.RewardList>) => {
-  const adult = await currentAdult(req, res);
+  const adult = await adultUser(req, res);
   if (!adult) {
     return;
   }
@@ -54,7 +43,7 @@ export const list: ApiHandler = async (req, res: Response<dto.RewardList>) => {
 };
 
 export const create: ApiHandler<{ body: typeof dto.CreateReward }> = async (req, res) => {
-  const adult = await currentAdult(req, res);
+  const adult = await adultUser(req, res);
   if (!adult) {
     return;
   }

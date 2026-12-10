@@ -32,8 +32,14 @@ const createStudent = (row: Partial<UserRow> = {}) =>
     ...row,
   });
 
-const createAdult = async (studentId: number, email: string, access: 'full' | 'encouragement') => {
+const createAdult = async (
+  studentId: number,
+  email: string,
+  access: 'full' | 'encouragement',
+  createdAt = new Date(),
+) => {
   const adult = await User.create({ role: 'follower', email, last_login_at: new Date() });
+  await adult.update({ created_at: createdAt });
   await Follower.create({
     student_id: studentId,
     user_id: adult.id,
@@ -83,8 +89,8 @@ describe('accounts/retention', function () {
     it('est averti 30 jours avant, puis 7 jours avant, puis supprimé avec ses adultes', async () => {
       const lastSeen = monthsAgo(12);
       const student = await createStudent({ last_seen_at: lastSeen });
-      const parent = await createAdult(student.id, 'parent@example.com', 'full');
-      const aunt = await createAdult(student.id, 'tante@example.com', 'encouragement');
+      const parent = await createAdult(student.id, 'parent@example.com', 'full', lastSeen);
+      const aunt = await createAdult(student.id, 'tante@example.com', 'encouragement', lastSeen);
       const sixMonths = monthsAgo(-6, lastSeen).getTime();
 
       await purgeAccounts(new Date(sixMonths - 31 * DAY));
@@ -219,8 +225,39 @@ describe('accounts/retention', function () {
 
     it('est supprimé quand il ne suit plus personne', async () => {
       const student = await createStudent({ last_seen_at: new Date() });
-      const parent = await createAdult(student.id, 'parent@example.com', 'full');
+      const parent = await createAdult(student.id, 'parent@example.com', 'full', monthsAgo(2));
       await User.delete(student.id);
+
+      await purgeAccounts();
+
+      assert.strictEqual(await reload(parent.id), null);
+    });
+
+    // US-58 : le parent crée son compte avant l'enfant, donc il n'en suit aucun
+    // le temps de s'y mettre — y compris avant d'avoir cliqué son premier lien
+    it('est gardé le temps qu’il crée son enfant', async () => {
+      const parent = await User.create({ role: 'follower', email: 'claire@example.com' });
+
+      await purgeAccounts();
+
+      assert.ok(await reload(parent.id));
+    });
+
+    it('est gardé après s’être connecté, tant qu’il n’a pas créé son enfant', async () => {
+      const parent = await User.create({
+        role: 'follower',
+        email: 'claire@example.com',
+        last_login_at: new Date(),
+      });
+
+      await purgeAccounts();
+
+      assert.ok(await reload(parent.id));
+    });
+
+    it('est supprimé s’il n’a toujours créé personne au bout de 30 jours', async () => {
+      const parent = await User.create({ role: 'follower', email: 'claire@example.com' });
+      await parent.update({ created_at: monthsAgo(2) });
 
       await purgeAccounts();
 

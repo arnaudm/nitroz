@@ -37,7 +37,7 @@ describe('FriendLinkPage', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Créer mon compte' })).toHaveAttribute(
       'href',
-      '/inscription?ami=K7P3QX',
+      '/inscription/eleve?ami=K7P3QX',
     );
     expect(screen.getByText('K7P3QX')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Connecte-toi' })).toHaveAttribute(

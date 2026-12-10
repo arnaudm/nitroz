@@ -37,7 +37,9 @@ Version du 24/11/2026, tenue à jour depuis. Le site s'appelle **Nitroz** (nitro
 ```
 Public                        connecté : /, /inscription, /connexion mènent à son espace ; ailleurs, « Mon espace » (US-50)
 ├── /                         Présentation du site
-├── /inscription              L'élève crée son compte : prénom, e-mail, parcours, e-mail d'un parent
+├── /inscription              « Je suis élève » ou « Je suis un parent », puis le formulaire choisi (US-58)
+│   élève                    prénom, e-mail, parcours, e-mail d'un parent ; direct depuis un lien d'ami
+│   parent                   prénom et e-mail, rien de plus — la classe appartient à l'enfant (US-58)
 ├── /connexion                Tout le monde : e-mail, puis lien ou code reçu par e-mail
 ├── /connexion/lien/:jeton    Arrivée par le lien (valide, expiré ou déjà utilisé)
 ├── /invitation/:jeton        Un adulte accepte l'invitation d'un élève (suivi complet ou encouragement), ou invitation expirée
@@ -49,6 +51,7 @@ Public                        connecté : /, /inscription, /connexion mènent à
 Élève                         onglets : Aujourd'hui · Mes chapitres · Ma team (US-54)
 ├── /bienvenue                Première connexion : avatar, jours de séance
 ├── /aujourdhui               La semaine, les deux séances du jour, la série, la récompense des parents
+├── /le-point                 Le bilan d'entrée d'une matière : « Faisons le point », avant sa première séance (US-59)
 ├── /aujourdhui/matieres      Choisir une autre matière, puis un autre chapitre
 ├── /chapitres                Les chapitres en cours par prochaine séance, puis les terminés, repliés (US-43)
 ├── /chapitre/:code           Un chapitre : ses 3 étoiles, historique des essais, PDF
@@ -69,6 +72,7 @@ Public                        connecté : /, /inscription, /connexion mènent à
 Adulte qui suit un élève      un seul espace famille ; il montre, pour chaque élève, ce que le niveau d'accès permet
 ├── /famille                  Les deux niveaux : semaine, série, séances de la semaine, chapitres commencés et leurs étoiles
 │                             Suivi complet en plus : trajectoire, où ça bloque, « pas compris », récompense, dernières séances, ses amis (US-53)
+├── /famille/enfant/nouveau   Ajouter un enfant : son prénom, sa classe, son avatar — sans adresse ni mot de passe (US-58)
 ├── /famille/eleve/:id/chapitre/:code   Les deux niveaux : cours, feuilles et corrigés d'un chapitre commencé
 ├── /famille/eleve/:id        Suivi complet : le programme complet par matière, chaque essai et ses réponses
 ├── /famille/recompenses      Suivi complet : prévoir une récompense, marquer une récompense donnée
@@ -91,8 +95,8 @@ Administration                réservée aux adresses de ADMIN_EMAILS ; « Page 
 
 | Page | Ce qu'on y voit | Action principale |
 |---|---|---|
-| Présentation | Pour l'élève de 3ème : « Tout le programme de 3ème, par petites séances », puis « deux courtes séances par jour de révision », sans nombre de chapitres. Pas de barre ni de séance : le visiteur n'a encore rien commencé. Puis « Fait pour ceux qui n'aiment pas réviser », un chapitre et ses trois étoiles (à réussir, avec « ta séance compte quand même »), une récompense des parents, toutes les matières (qui arrivent au fil de l'année, en commençant par les maths), ce que le parent voit, quelques questions. Le site est gratuit, sans date de fin annoncée : ni ligne sous le bouton, ni « saison pilote » dans les questions (« C'est gratuit ? » : « Oui. »). Pas de durée promise, pas de papier, pas de fonction promise avant d'exister, le brevet n'apparaît que comme un fait | Créer mon compte |
-| Inscription | Prénom, e-mail, classe (« 4ème » ou « 3ème », dès que la 4ème est ouverte, US-42 ; sinon la 3ème, sans choix), e-mail d'un parent (toujours demandé, pour le prévenir) | Recevoir mon lien |
+| Présentation | Pour l'élève, du primaire au collège : « Ton programme, une petite séance à la fois », qui ne nomme aucune classe, puis la ligne des classes ouvertes de la plus jeune à la plus âgée (« Du CM1 à la 3ème », US-66), puis « deux courtes séances par jour de révision », sans nombre de chapitres. Pas de barre ni de séance : le visiteur n'a encore rien commencé. Puis « Fait pour ceux qui n'aiment pas réviser », un chapitre et ses trois étoiles (à réussir, avec « ta séance compte quand même »), une récompense des parents, toutes les matières (qui arrivent au fil de l'année, en commençant par les maths), ce que le parent voit, quelques questions, construites à partir des classes ouvertes : le brevet n'est nommé qu'aux classes de collège qui y mènent, et une classe de primaire ouverte ajoute la sienne (US-66). Le site est gratuit, sans date de fin annoncée : ni ligne sous le bouton, ni « saison pilote » dans les questions (« C'est gratuit ? » : « Oui. »). Pas de durée promise, pas de papier, pas de fonction promise avant d'exister, le brevet n'apparaît que comme un fait | Créer mon compte |
+| Inscription | Prénom, e-mail, classe (les parcours ouverts, de la plus jeune à la plus âgée — « CM1 », « 4ème », « 3ème » — US-42 et US-66 ; une seule classe ouverte, pas de choix), e-mail d'un parent (toujours demandé, pour le prévenir) | Recevoir mon lien |
 | Connexion | E-mail. Après envoi : « regarde ta boîte mail », champ pour le code à 6 chiffres, renvoyer le lien | Recevoir mon lien, puis Me connecter |
 | Arrivée par le lien | « C'est bon, tu es connecté », ou lien expiré, ou lien déjà utilisé (avec « Recevoir un nouveau lien ») | Continuer |
 | Invitation | « Léo t'invite à suivre ses révisions », le niveau d'accès et ce qu'il permet de voir | Accepter l'invitation |
@@ -109,7 +113,7 @@ Administration                réservée aux adresses de ADMIN_EMAILS ; « Page 
 | Séance, feuille | La feuille avec les champs de réponse, le compteur « 7 réponses sur 9 ». En maths, les champs qui attendent une expression s'ouvrent avec un clavier de maths à l'écran (x², √, fractions), et une zone de calcul a une ligne par étape : essai sur M05 | Valider ma feuille (actif quand tout est rempli) |
 | Séance, résultat | La feuille avec « juste » ou « à revoir » sur chaque question et un indice (et « Je pense que ma réponse est juste », qui signale la question), la note en %, la jauge avec le seuil de 80 %, l'essai en cours sur 3. Tant qu'il reste un essai, les questions à revoir se corrigent sur place (US-41) | Valider mes corrections, ou Voir le corrigé |
 | Séance, corrigé | La feuille corrigée (US-48), avec la mise en page de la saisie. Chaque question montre la réponse de l'élève, juste ou à revoir, et, à revoir ou hors note, la réponse attendue (« Réponse : 8 », la bonne option marquée « bonne réponse ») ; le corrigé de chaque exercice suit l'exercice ; « Erreurs fréquentes à surveiller » en fin de feuille. La carte « Compare avec tes réponses » mène à chaque question à revoir | Terminer la séance |
-| Séance, bilan | L'étoile qui s'allume (« Feuille réussie : 2e étoile ») ou celle qui attend (« Séance terminée »), la récompense des parents si cette séance l'atteint, la semaine, la série, la prochaine étape du chapitre | Voir ma deuxième séance, ou Retour à l'accueil |
+| Séance, bilan | L'étoile qui s'allume (« Feuille réussie : 2e étoile ») ou celle qui attend (« Séance terminée »), la récompense des parents si cette séance l'atteint, la semaine, la série, la prochaine étape du chapitre. Après trois essais sans réussite : « Ce chapitre résiste », et le choix de le reprendre demain ou d'y revenir plus tard (US-62) | Voir ma deuxième séance, ou Retour à l'accueil |
 | Mes chapitres | Les chapitres en cours, triés par prochaine séance : code, titre, étoiles, prochaine étape (« Feuille 2, dans 2 jours »). Dessous, « Terminés (N) », replié : les chapitres à 3 étoiles, par matière (US-43). Rien sur les chapitres pas encore commencés | Ouvrir un chapitre |
 | Chapitre | Les 3 étoiles et leurs dates, les essais, les PDF à imprimer | Travailler ce chapitre ; avant la date de l'étape, Relire le cours |
 | Réglages | Prénom, avatar, jours de séance. La classe s'affiche sans se changer (US-42). Pas de réglage des animations : seul celui de l'appareil les coupe | Enregistrer |
@@ -180,7 +184,7 @@ Aujourd'hui ── Lancer la séance          (séance du jour, autre matière o
 
 ## La trajectoire, côté parent
 
-- **Le graphe** va de l'inscription de l'élève au brevet, ou à la fin de l'année scolaire pour une classe sans examen (4ème, US-42). En abscisse, les semaines ; en ordonnée, les chapitres commencés : une séance lancée, même abandonnée (décision du 03/12/2026).
+- **Le graphe** va de l'inscription de l'élève au brevet, ou à la fin de l'année scolaire pour une classe sans examen (4ème, US-42 ; CM1, US-57). En abscisse, les semaines ; en ordonnée, les chapitres commencés : une séance lancée, même abandonnée (décision du 03/12/2026).
 - **La cible** répartit les chapitres du parcours en ligne droite sur le calendrier, de l'inscription au brevet.
 - **Le réel** est le nombre de chapitres commencés à chaque date. **La projection** prolonge le rythme des quatre dernières semaines jusqu'au brevet.
 - Le graphe dit les choses sans juger : « En avance de 3 chapitres », « 5 chapitres de retard sur la cible ».
@@ -226,6 +230,7 @@ Le projet suit le squelette igo `fullstack` à la racine du dépôt ([api/](../.
 | `family`, `rewards` | espace famille, élève, chapitre côté adulte, récompenses | `/api/family`, `/api/rewards` |
 | `admin` | administration (US-45, US-46) | `/api/admin` |
 | `badges` | mes badges, badges du bilan (US-56, à faire) | `GET /api/badges` ; les badges gagnés par une séance arrivent avec son bilan |
+| `placement` | le bilan d'entrée (US-59) | `/api/placement` |
 
 Les fiches restent écrites en Markdown dans `chapitres/<parcours>/`. Il n'y a pas de contenu en base : le serveur lit les fiches à la demande et garde le résultat en cache. Les réponses attendues ne quittent jamais le serveur.
 

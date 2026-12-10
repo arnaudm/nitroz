@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 86">
+<polygon points="16,64 68,64 68,12 16,12"/>
+<polyline class="fin" points="16,54 26,54 26,64"/>
+<text class="acc-t" x="42" y="82" text-anchor="middle">P</text>
+<polygon points="104,66 164,66 134,14"/>
+<polyline class="fin" points="116,42 122,46"/>
+<polyline class="fin" points="146,46 152,42"/>
+<polyline class="fin" points="131,62 137,70"/>
+<text class="acc-t" x="134" y="82" text-anchor="middle">Q</text>
+<polygon points="206,66 272,66 206,22"/>
+<polyline class="fin" points="206,56 216,56 216,66"/>
+<text class="acc-t" x="239" y="82" text-anchor="middle">R</text>
+</svg>

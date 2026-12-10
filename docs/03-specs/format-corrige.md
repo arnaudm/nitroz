@@ -324,8 +324,32 @@ Une explication qui ne ferait que redire les réponses ne s'écrit pas : sur la 
 | explication de l'exercice | sous l'exercice | sous l'exercice | oui | celle de son exercice |
 | `::: erreurs-frequentes` | en fin de feuille | en fin de feuille | oui | oui |
 | `::: pour-le-parent` | jamais : il n'est pas envoyé au navigateur de l'élève | en fin de feuille | oui | jamais |
+| `::: diagnostic` | jamais : il n'est pas envoyé au navigateur de l'élève | non | non | non |
 
 Depuis [US-48](us/US-48.md), le corrigé est la feuille elle-même : l'élève y lit sa réponse à côté de la réponse attendue, l'adulte la réponse attendue dans chaque champ et l'« Attendu » dans chaque zone ; l'explication de chaque exercice suit l'exercice, dans un encadré « Corrigé de l'exercice N ». Depuis [US-49](us/US-49.md), le PDF du corrigé (`3-corrige-1.pdf`, `5-corrige-2.pdf`) imprime la feuille corrigée de l'adulte. Aucun n'affiche les blocs de correction.
+
+## Le bloc de diagnostic
+
+Un **bilan d'entrée** ([US-59](us/US-59.md)) est une feuille comme une autre, écrite dans `<parcours>/<matière>/bilan.md` avec son corrigé `bilan-corrige.md`. Ce qui le distingue : chaque exercice y porte un bloc `::: diagnostic`, qui dit vers quel chapitre du parcours renvoyer quand il n'est pas réussi.
+
+```
+::: diagnostic
+chapitre: M0a
+teste: les doubles et les paires qui font 10
+budget: 5 s par question
+:::
+```
+
+| Clé | Rôle | Obligatoire |
+|---|---|---|
+| `chapitre` | le code du chapitre mis en tête du parcours quand l'exercice n'est pas réussi ; il doit exister dans le parcours | oui |
+| `teste` | ce que l'exercice vérifie, lu par le parent | oui |
+| `budget` | le temps par question au-delà duquel une réponse juste est tenue pour reconstruite plutôt qu'automatique, écrit `N s par question` | non |
+
+- **Le bloc ne part jamais vers le navigateur** : ni le chapitre visé, ni le budget. L'élève ne voit pas vers quoi son exercice renvoie, et aucun compte à rebours ne tourne.
+- **Sans `budget`, rien n'est jugé sur la vitesse** dans cet exercice : seules les réponses fausses ou vides y remontent le chapitre. C'est le bon choix pour un exercice de raisonnement, où la lenteur ne veut rien dire.
+- **Un exercice sans bloc ne remonte rien.** Un bilan se termine utilement par un exercice de ce genre, qui regarde sans classer.
+- **Un même chapitre remonté par deux exercices ne l'est qu'une fois**, à sa première cause.
 
 ## Le test des fiches
 
@@ -333,6 +357,8 @@ Le test des fiches (`api/test/features/tracks/ContentTest.ts`, lancé par `pnpm 
 
 - **Une erreur** fait toujours échouer le test : la fiche n'est pas lisible par le site, ou une question ne peut pas être corrigée.
 - **Un défaut** fait échouer le test, sauf s'il figure dans `a-reprendre.tsv` (plus bas) : la fiche se lit et se corrige, mais elle est mal écrite.
+
+Les bilans d'entrée y passent comme les autres fiches. Le test vérifie en plus que chaque `::: diagnostic` renvoie vers un chapitre qui existe dans le parcours : un renvoi vers un chapitre absent mènerait l'élève nulle part.
 
 | N° | Ce qui est signalé | Fichier | Sorte |
 |---|---|---|---|
@@ -347,7 +373,7 @@ Le test des fiches (`api/test/features/tracks/ContentTest.ts`, lancé par `pnpm 
 | 9 | une option inconnue, ou qui ne s'applique pas au format ; une liste sans `{dans l'ordre}` ni `{sans ordre}`, ou avec les deux ; `{±T}` dans un exercice sans figure ni image ; une cible illisible, avec une lettre ou sans opération | corrigé | erreur |
 | 10 | un tableau dont la première cellule d'en-tête est vide | fiche | défaut |
 | 11 | la syntaxe de la fiche ([format des exercices](format-exercices.md#ce-que-le-test-refuse-dans-une-fiche)) | fiche | erreur |
-| 12 | une question sans entrée ; une entrée sans question ; une entrée dans la partie d'un autre exercice ; deux entrées pour un identifiant ; une ligne du bloc qui n'est ni une entrée ni un critère ; un critère sous une entrée qui n'est pas une zone | corrigé | erreur |
+| 12 | une question sans entrée ; une entrée sans question ; une entrée dans la partie d'un autre exercice ; deux entrées pour un identifiant ; une ligne du bloc qui n'est ni une entrée ni un critère ; un critère sous une entrée qui n'est pas une zone ; un bloc `::: diagnostic` sans `chapitre:` ou sans `teste:`, dont le chapitre n'est pas un code, dont le budget est mal écrit, ou qui porte une clé inconnue | corrigé | erreur |
 | 13 | une entrée qui ne correspond pas au format : une forme que son format n'admet pas (un mot dans un `nombre`, une expression dans une `fraction`), un `nombre` dont la première forme n'est pas un nombre décimal, une `fraction` dont la première forme n'est pas une fraction, une forme d'`expression` illisible, un `choix` qui ne désigne pas exactement une option, un nom d'option qui n'existe pas ; une forme de `texte` ou de `liste` qui contient un caractère en exposant ou en indice, sur un champ dont la marque n'a pas `formule` | fiche et corrigé | erreur |
 | 14 | un indice qui contient une forme acceptée ou le nom d'une bonne option d'une question de son exercice ; un indice de question dont l'identifiant n'est pas une question de l'exercice | fiche | erreur |
 | 15 | un en-tête `---` en tête du corrigé ; une feuille sans sa partie `# Feuille N` ; un exercice sans sa partie `## Exercice N`, ou une partie de trop ; un titre après le numéro (`## Exercice 2 : Le vocabulaire`) ; une feuille sans exactement un `::: erreurs-frequentes` | corrigé | erreur |

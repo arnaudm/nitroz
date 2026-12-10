@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 112">
+<rect x="14" y="24" width="56" height="56"/>
+<rect class="acc" x="92" y="32" width="38" height="40"/>
+<text class="mesure" x="72" y="16" text-anchor="middle">sans mesurer</text>
+<text class="acc-t" x="72" y="100" text-anchor="middle">la 2e tient dans la 1re</text>
+
+<line class="fin" x1="176" y1="24" x2="176" y2="76"/>
+<line class="fin" x1="189" y1="24" x2="189" y2="76"/>
+<line class="fin" x1="202" y1="24" x2="202" y2="76"/>
+<line class="fin" x1="215" y1="24" x2="215" y2="76"/>
+<line class="fin" x1="228" y1="24" x2="228" y2="76"/>
+<line class="fin" x1="176" y1="24" x2="228" y2="24"/>
+<line class="fin" x1="176" y1="37" x2="228" y2="37"/>
+<line class="fin" x1="176" y1="50" x2="228" y2="50"/>
+<line class="fin" x1="176" y1="63" x2="228" y2="63"/>
+<line class="fin" x1="176" y1="76" x2="228" y2="76"/>
+<rect class="acc" x="176" y="24" width="39" height="26" style="fill:#c9b6f5"/>
+<text class="mesure" x="202" y="16" text-anchor="middle">avec un quadrillage</text>
+<text class="acc-t" x="202" y="100" text-anchor="middle">6 carreaux : 6 cm²</text>
+</svg>

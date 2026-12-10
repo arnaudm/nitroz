@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 118">
+<text class="mesure" x="4" y="22">a)</text>
+<rect x="30" y="8" width="46" height="26" style="fill:#c9b6f5"/>
+<rect x="76" y="8" width="46" height="26" style="fill:#c9b6f5"/>
+<rect x="122" y="8" width="46" height="26" style="fill:#c9b6f5"/>
+<rect x="168" y="8" width="46" height="26"/>
+<rect x="214" y="8" width="46" height="26"/>
+<text class="mesure" x="4" y="62">b)</text>
+<rect x="30" y="48" width="58" height="26" style="fill:#c9b6f5"/>
+<rect x="88" y="48" width="57" height="26"/>
+<rect x="145" y="48" width="57" height="26"/>
+<rect x="202" y="48" width="58" height="26"/>
+<text class="mesure" x="4" y="102">c)</text>
+<rect x="30" y="88" width="23" height="26" style="fill:#c9b6f5"/>
+<rect x="53" y="88" width="23" height="26" style="fill:#c9b6f5"/>
+<rect x="76" y="88" width="23" height="26" style="fill:#c9b6f5"/>
+<rect x="99" y="88" width="23" height="26" style="fill:#c9b6f5"/>
+<rect x="122" y="88" width="23" height="26" style="fill:#c9b6f5"/>
+<rect x="145" y="88" width="23" height="26" style="fill:#c9b6f5"/>
+<rect x="168" y="88" width="23" height="26" style="fill:#c9b6f5"/>
+<rect x="191" y="88" width="23" height="26"/>
+<rect x="214" y="88" width="23" height="26"/>
+<rect x="237" y="88" width="23" height="26"/>
+</svg>

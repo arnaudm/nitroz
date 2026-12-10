@@ -133,6 +133,9 @@ const superscript = (s: string) => scripted(s, SUPERSCRIPTS, '^');
 const SYMBOLS: Record<string, string> = {
   times: '×',
   div: '÷',
+  ldots: '…',
+  dots: '…',
+  cdots: '…',
   cdot: '·',
   approx: '≈',
   le: '≤',

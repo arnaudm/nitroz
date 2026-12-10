@@ -55,7 +55,7 @@ const chapters = SUBJECTS.map((s) => path.join(SRC, s.code))
   .flatMap((dir) =>
     fs
       .readdirSync(dir, { withFileTypes: true })
-      .filter((e) => e.isDirectory() && /^[A-Z]\d{2}\b/.test(e.name))
+      .filter((e) => e.isDirectory() && /^[A-Z]\d[\da-z]\b/.test(e.name))
       .map((e) => path.join(dir, e.name)),
   )
   .filter((dir) => !filter || path.relative(SRC, dir).includes(filter))
@@ -89,7 +89,7 @@ const send = (res: http.ServerResponse, status: number, type: string, body: stri
 };
 const server = http.createServer((req, res) => {
   const url = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname);
-  const fiche = /^\/api\/print\/([A-Z]\d{2})\/([\w-]+)$/.exec(url);
+  const fiche = /^\/api\/print\/([A-Z]\d[\da-z])\/([\w-]+)$/.exec(url);
   if (fiche) {
     const dir = byCode.get(fiche[1]);
     const name = fiche[2] as Printed;
@@ -99,7 +99,7 @@ const server = http.createServer((req, res) => {
       ? send(res, 200, TYPES['.json'], JSON.stringify(data))
       : send(res, 404, TYPES['.json'], '{"status":404}');
   }
-  const figure = /^\/api\/print\/figures\/([A-Z]\d{2})\/([\w-]+\.\w+)$/.exec(url);
+  const figure = /^\/api\/print\/figures\/([A-Z]\d[\da-z])\/([\w-]+\.\w+)$/.exec(url);
   if (figure) {
     const file = path.join(byCode.get(figure[1]) ?? '', 'figures', figure[2]);
     return fs.existsSync(file)

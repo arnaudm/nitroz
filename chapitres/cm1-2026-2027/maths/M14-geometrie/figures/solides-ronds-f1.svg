@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 92">
+<path d="M 92 42 A 28 28 0 0 1 148 42 A 28 28 0 0 1 92 42"/>
+<path class="pointille" d="M 92 42 A 28 10 0 0 0 148 42"/>
+<path d="M 92 42 A 28 10 0 0 1 148 42"/>
+<text class="acc-t" x="120" y="86" text-anchor="middle">R</text>
+<path d="M 14 64 A 26 9 0 0 0 66 64"/>
+<path class="pointille" d="M 14 64 A 26 9 0 0 1 66 64"/>
+<line x1="14" y1="64" x2="40" y2="14"/>
+<line x1="66" y1="64" x2="40" y2="14"/>
+<text class="acc-t" x="40" y="86" text-anchor="middle">P</text>
+<path d="M 172 24 A 24 8 0 0 0 220 24 A 24 8 0 0 0 172 24"/>
+<line x1="172" y1="24" x2="172" y2="64"/>
+<line x1="220" y1="24" x2="220" y2="64"/>
+<path d="M 172 64 A 24 8 0 0 0 220 64"/>
+<path class="pointille" d="M 172 64 A 24 8 0 0 1 220 64"/>
+<text class="acc-t" x="196" y="86" text-anchor="middle">S</text>
+</svg>

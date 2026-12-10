@@ -10,11 +10,14 @@ export interface Subject {
   chapters: Chapter[];
 }
 
+export type Cycle = 'primaire' | 'college';
+
 export interface Track {
   code: string;
   name: string;
   // la classe : « 4ème », « 3ème »
   programme: string;
+  cycle: Cycle;
   // vide pour une classe sans examen
   exam: string;
   subjects: Subject[];
@@ -26,3 +29,47 @@ export interface TrackList {
 
 export const chapterCount = (track: Track) =>
   track.subjects.reduce((n, subject) => n + subject.chapters.length, 0);
+
+// Une classe absente de cette liste se range après les autres et se nomme sans
+// article : mieux vaut « de 2nde » qu'un genre deviné.
+const PROGRAMMES: { programme: string; feminin: boolean }[] = [
+  { programme: 'CM1', feminin: false },
+  { programme: 'CM2', feminin: false },
+  { programme: '6ème', feminin: true },
+  { programme: '5ème', feminin: true },
+  { programme: '4ème', feminin: true },
+  { programme: '3ème', feminin: true },
+];
+
+const rank = (track: Track) => {
+  const i = PROGRAMMES.findIndex((p) => p.programme === track.programme);
+  return i === -1 ? PROGRAMMES.length : i;
+};
+
+export const byAge = (tracks: Track[]) => tracks.toSorted((a, b) => rank(a) - rank(b));
+
+const feminin = (programme: string) => PROGRAMMES.find((p) => p.programme === programme)?.feminin;
+
+// « la 3ème », « le CM1 ». Une classe inconnue se nomme nue : « 2nde ».
+export const laClasse = (programme: string) => {
+  const f = feminin(programme);
+  return f === undefined ? programme : `${f ? 'la' : 'le'} ${programme}`;
+};
+
+// « de la 3ème », « du CM1 », et « de 2nde » pour une classe inconnue
+export const deLaClasse = (programme: string) => {
+  const f = feminin(programme);
+  if (f === undefined) {
+    return `de ${programme}`;
+  }
+  return f ? `de la ${programme}` : `du ${programme}`;
+};
+
+// « à la 3ème », « au CM1 », et « à 2nde » pour une classe inconnue
+export const aLaClasse = (programme: string) => {
+  const f = feminin(programme);
+  if (f === undefined) {
+    return `à ${programme}`;
+  }
+  return f ? `à la ${programme}` : `au ${programme}`;
+};

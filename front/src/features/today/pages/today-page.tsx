@@ -7,10 +7,11 @@ import { MascotBehindCard } from '@/components/ui/mascot';
 import type { MascotPose } from '@/components/ui/mascot';
 
 import { useToday } from '../api';
+import { PlacementCard } from '../components/placement-card';
 import { CurrentSessionCard, DoneSessionCard, NextSessionCard } from '../components/session-cards';
 import { RewardCard } from '../components/reward-card';
 import { StreakCard } from '../components/streak-card';
-import type { Today } from '../types';
+import type { Session, Today } from '../types';
 
 // « mardi 24 novembre », à partir du jour donné par l'API (à Paris)
 const longDate = (day: string) => {
@@ -23,8 +24,17 @@ const longDate = (day: string) => {
   return text.charAt(0).toUpperCase() + text.slice(1);
 };
 
+type QueueItem =
+  | { kind: 'session'; session: Session }
+  | { kind: 'placement'; code: string; name: string; position: number };
+
 const titleOf = (today: Today) => {
   const name = today.firstName ?? '';
+  // Le bilan ne fait le titre que s'il est seul : une matière déjà placée a ses séances,
+  // et c'est par elles que la journée commence.
+  if (today.placement && today.sessions.length === 0) {
+    return `Salut ${name}, on commence par faire le point`;
+  }
   const done = today.sessions.filter((s) => s.status === 'done').length;
   const left = today.sessions.some((s) => s.status !== 'done');
   if (done > 2) {
@@ -38,6 +48,9 @@ const titleOf = (today: Today) => {
 
 // Le renard suit la journée : il présente, il pousse, il se repose
 const poseOf = (today: Today): MascotPose => {
+  if (today.placement && today.sessions.length === 0) {
+    return 'presente';
+  }
   const done = today.sessions.filter((s) => s.status === 'done').length;
   const left = today.sessions.some((s) => s.status !== 'done');
   if (!left) {
@@ -66,7 +79,13 @@ export function TodayPage() {
   }
 
   const title = titleOf(data);
-  const current = data.sessions.findIndex((s) => s.status !== 'done');
+  // La file du jour : les séances, et le bilan au rang que le serveur lui donne. Il y tient
+  // la place d'une séance, et devient actif quand c'est son tour.
+  const queue: QueueItem[] = data.sessions.map((session) => ({ kind: 'session', session }));
+  if (data.placement) {
+    queue.splice(data.placement.position, 0, { kind: 'placement', ...data.placement });
+  }
+  const current = queue.findIndex((i) => i.kind === 'placement' || i.session.status !== 'done');
 
   return (
     <>
@@ -88,7 +107,7 @@ export function TodayPage() {
       {/* les séances l'une sous l'autre ; sur grand écran, la série et la récompense à droite */}
       <div className="grid items-start lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-3.5">
         <div>
-          {data.sessions.length === 0 ? (
+          {data.sessions.length === 0 && !data.placement ? (
             <section className="mb-5.5 rounded-(--r-l) border border-line bg-card px-5.5 py-5">
               <h2 className="font-head text-(length:--t-m) font-bold">
                 Tous les chapitres disponibles sont acquis
@@ -97,8 +116,20 @@ export function TodayPage() {
             </section>
           ) : (
             <div className="mb-5.5 grid gap-3.5">
-              {data.sessions.map((session, i) => {
+              {queue.map((item, i) => {
                 const number = i + 1;
+                if (item.kind === 'placement') {
+                  return (
+                    <PlacementCard
+                      key="placement"
+                      subject={item.code}
+                      name={item.name}
+                      number={number}
+                      next={i !== current}
+                    />
+                  );
+                }
+                const { session } = item;
                 if (session.status === 'done') {
                   return (
                     <DoneSessionCard key={session.chapter.code} session={session} number={number} />

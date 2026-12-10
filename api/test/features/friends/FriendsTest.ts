@@ -236,7 +236,7 @@ describe('api/friends', function () {
       await Follower.create({
         student_id: leo.id,
         user_id: adult.id,
-        email: adult.email,
+        email: adult.email!,
         access: 'full',
         status: 'accepted',
       });

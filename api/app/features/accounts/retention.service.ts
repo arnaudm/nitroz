@@ -92,11 +92,13 @@ const deleteUsers = async (users: Instance<UserRow>[], reason: string) => {
   }
 };
 
-// Les élèves inactifs : un e-mail 30 jours avant, un rappel 7 jours avant, puis la suppression
+// Les élèves inactifs : un e-mail 30 jours avant, un rappel 7 jours avant, puis la suppression.
+// Les comptes rattachés en sont exclus : ils n'ont pas d'adresse où être prévenus, et
+// c'est la suppression de leur adulte qui les emporte (US-58).
 const purgeInactiveStudents = async (now: Date) => {
   // un premier tri large en SQL (un mois dure au moins 28 jours), la date exacte se compare ensuite
   const inactive = await User.where(
-    'role = ? AND last_login_at IS NOT NULL AND deletion_warned_at IS NULL AND COALESCE(last_seen_at, last_login_at) <= ?',
+    'role = ? AND linked_to IS NULL AND last_login_at IS NOT NULL AND deletion_warned_at IS NULL AND COALESCE(last_seen_at, last_login_at) <= ?',
     ['student', addDays(now, WARNING_DAYS - 28 * INACTIVE_MONTHS)],
   ).list();
   for (const student of inactive) {
@@ -125,22 +127,27 @@ const purgeInactiveStudents = async (now: Date) => {
   );
 };
 
-// Un élève qui n'a jamais cliqué son premier lien : 30 jours, sans autre e-mail
+// Un élève qui n'a jamais cliqué son premier lien : 30 jours, sans autre e-mail.
+// Un compte rattaché n'a pas de lien à cliquer : il ne relève pas de cette règle.
 const purgeNeverActivated = async (now: Date) =>
   deleteUsers(
-    await User.where('role = ? AND last_login_at IS NULL AND created_at <= ?', [
-      'student',
-      addDays(now, -NEVER_ACTIVATED_DAYS),
-    ]).list(),
+    await User.where(
+      'role = ? AND linked_to IS NULL AND last_login_at IS NULL AND created_at <= ?',
+      ['student', addDays(now, -NEVER_ACTIVATED_DAYS)],
+    ).list(),
     'never_activated',
   );
 
-// Un adulte qui ne suit plus personne
-const purgeLonelyAdults = async () =>
+// Un adulte qui ne suit personne, passé le délai de l'élève jamais activé. Depuis
+// US-58 un parent s'inscrit avant de créer son enfant : sans ce délai son compte
+// partait à la purge suivante, et le lien de son mail ne marchait plus. L'adulte dont
+// l'élève s'en va attend donc lui aussi — il ne voit ni ne reçoit plus rien d'ici là.
+const purgeLonelyAdults = async (now: Date) =>
   deleteUsers(
     await User.where(
-      'role = ? AND NOT EXISTS (SELECT 1 FROM followers WHERE followers.user_id = users.id AND followers.status = ?)',
-      ['follower', 'accepted'],
+      `role = ? AND created_at <= ?
+       AND NOT EXISTS (SELECT 1 FROM followers WHERE followers.user_id = users.id AND followers.status = ?)`,
+      ['follower', addDays(now, -NEVER_ACTIVATED_DAYS), 'accepted'],
     ).list(),
     'no_student',
   );
@@ -160,6 +167,6 @@ const purgeExpired = async (now: Date) => {
 export const purgeAccounts = async (now = new Date()) => {
   await purgeInactiveStudents(now);
   await purgeNeverActivated(now);
-  await purgeLonelyAdults();
+  await purgeLonelyAdults(now);
   await purgeExpired(now);
 };

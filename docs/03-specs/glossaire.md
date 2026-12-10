@@ -9,6 +9,7 @@ Un terme métier a toujours la même traduction :
 | compte | `user` |
 | élève | `student` |
 | adulte qui suit un élève | `follower` |
+| compte rattaché (élève sans adresse, porté par un adulte) | `linked_account` |
 | niveau d'accès : suivi complet, encouragement | `access` : `full`, `encouragement` |
 | accord du parent | `parent_consent` |
 | ami, amitié, lien d'ami (son code) | `friend`, `friendship`, `friend_code` |
@@ -16,8 +17,12 @@ Un terme métier a toujours la même traduction :
 | lien de connexion (lien magique) | `login_link` |
 | jours de séance | `study_schedule` |
 | parcours (programme et année) | `track` |
+| classe (« CM1 », « 3ème ») | `programme` |
+| cycle (primaire, collège) | `cycle` |
 | matière | `subject` |
 | chapitre | `chapter` |
+| chapitre de rattrapage (code `M0a`, `F0a`…) | un `chapter` comme un autre ; seul son code le distingue |
+| bilan d'entrée (« Faisons le point »), par matière | `placement` (jamais `bilan`, pris par le récapitulatif de fin de séance) |
 | fiche de cours | `lesson` |
 | feuille d'exercices | `worksheet` |
 | corrigé | `answer_key` |

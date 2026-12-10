@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 88">
+<line x1="14" y1="44" x2="108" y2="44"/>
+<line x1="61" y1="14" x2="61" y2="74"/>
+<polyline class="fin" points="61,34 71,34 71,44"/>
+<text class="acc-t" x="14" y="38">d1</text>
+<text class="acc-t" x="66" y="22">d2</text>
+<text class="mesure" x="61" y="86" text-anchor="middle">perpendiculaires</text>
+<line x1="160" y1="32" x2="256" y2="32"/>
+<line x1="160" y1="60" x2="256" y2="60"/>
+<text class="acc-t" x="160" y="26">d3</text>
+<text class="acc-t" x="160" y="54">d4</text>
+<text class="mesure" x="208" y="86" text-anchor="middle">parallèles</text>
+</svg>

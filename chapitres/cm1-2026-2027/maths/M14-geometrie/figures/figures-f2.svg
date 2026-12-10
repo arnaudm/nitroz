@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 82">
+<polygon points="14,62 43,16 72,62"/>
+<polyline class="fin" points="26,41 32,38"/>
+<polyline class="fin" points="54,38 60,41"/>
+<text class="acc-t" x="43" y="78" text-anchor="middle">E</text>
+<polygon points="100,62 148,62 148,14 100,14"/>
+<polyline class="fin" points="100,54 108,54 108,62"/>
+<text class="acc-t" x="124" y="78" text-anchor="middle">F</text>
+<polygon points="176,38 200,14 224,38 200,62"/>
+<text class="acc-t" x="200" y="78" text-anchor="middle">G</text>
+<polygon points="252,62 320,62 320,32 252,32"/>
+<polyline class="fin" points="252,54 260,54 260,62"/>
+<text class="acc-t" x="286" y="78" text-anchor="middle">H</text>
+</svg>

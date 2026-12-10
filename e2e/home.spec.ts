@@ -8,8 +8,9 @@ test.describe('accueil', () => {
     const home = new HomePage(page);
     await home.goto();
 
-    await expect(home.heading).toHaveText('Révise ta 4ème ou ta 3ème, par petites séances.');
-    await expect(page).toHaveTitle('Révise ta 4ème ou ta 3ème, par petites séances · Nitroz');
+    await expect(home.heading).toHaveText('Ton programme, une petite séance à la fois.');
+    await expect(page).toHaveTitle('Ton programme, une petite séance à la fois · Nitroz');
+    await expect(home.classLine).toHaveText('Du CM1 à la 3ème.');
     await expect(home.signUp).toHaveAttribute('href', '/inscription');
     await expect(home.signIn).toHaveAttribute('href', '/connexion');
   });
@@ -18,6 +19,7 @@ test.describe('accueil', () => {
     const home = new HomePage(page);
     await home.goto();
 
+    await expect(home.classChoice).toHaveText(['CM1', '4ème', '3ème']);
     await expect(home.subjects).toHaveCount(8);
     await expect(page.getByText('Mathématiques')).toBeVisible();
   });

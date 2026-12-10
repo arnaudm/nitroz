@@ -16,6 +16,7 @@ const SUBJECTS: Subject[] = [
   {
     code: 'maths',
     name: 'Mathématiques',
+    placement: false,
     started: 0,
     proposedToday: true,
     proposal,
@@ -24,6 +25,7 @@ const SUBJECTS: Subject[] = [
   {
     code: 'emc',
     name: 'EMC',
+    placement: false,
     started: 2,
     proposedToday: false,
     proposal: null,
@@ -37,6 +39,23 @@ const renderPage = (route = '/aujourdhui/matieres') => {
 };
 
 describe('SubjectsPage', () => {
+  it('mène au bilan plutôt qu’à une séance dans une matière qui l’attend', async () => {
+    server.use(
+      http.get('/api/today/subjects', () =>
+        HttpResponse.json({
+          subjects: [{ ...SUBJECTS[0], placement: true }],
+        }),
+      ),
+    );
+    renderWithProviders(<SubjectsPage />, { route: '/aujourdhui/matieres?matiere=maths' });
+
+    expect(await screen.findByText('On commence par faire le point')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'C’est parti' })).toHaveAttribute('href', '/le-point');
+    expect(screen.queryByRole('button', { name: /séance/i })).not.toBeInTheDocument();
+    // le bilan ne se contourne pas en choisissant un chapitre soi-même
+    expect(screen.queryByText('Un autre chapitre de Mathématiques')).not.toBeInTheDocument();
+  });
+
   it('liste les matières, avec les chapitres commencés et celle proposée aujourd’hui', async () => {
     renderPage();
 

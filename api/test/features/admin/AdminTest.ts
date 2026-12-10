@@ -111,14 +111,14 @@ describe('api/admin', function () {
       await Follower.create({
         student_id: test.id,
         user_id: admin.id,
-        email: admin.email,
+        email: admin.email!,
         status: 'accepted',
       });
       const aunt = await User.create({ role: 'follower', email: 'tante@example.com' });
       await Follower.create({
         student_id: leo.id,
         user_id: aunt.id,
-        email: aunt.email,
+        email: aunt.email!,
         status: 'accepted',
         consent: false,
       });
@@ -132,6 +132,7 @@ describe('api/admin', function () {
       const { signups, activity, success } = res.data;
       assert.strictEqual(signups.total, 2);
       assert.deepStrictEqual(signups.classes, [
+        { label: 'CM1', count: 0 },
         { label: '4ème', count: 0 },
         { label: '3ème', count: 2 },
       ]);
@@ -251,6 +252,19 @@ describe('api/admin', function () {
       assert.strictEqual(res.data.student.followers[0].email, 'parent@example.com');
       assert.doesNotMatch(JSON.stringify(res.data), /"17"/);
       assert.strictEqual(missing.statusCode, 404);
+    });
+
+    it('refusent de poser une adresse sur un compte rattaché, en disant pourquoi', async () => {
+      const parent = await createStudent('parent-lie@example.com', { role: 'follower' });
+      const enfant = await createStudent('', { email: null, linked_to: parent.id });
+
+      const res = await agent.post(`/api/admin/accounts/${enfant.id}/email-change`, {
+        ...as(),
+        body: { email: 'enfant@example.com' },
+      });
+
+      assert.strictEqual(res.statusCode, 409);
+      assert.strictEqual(res.data.type, '/problems/linked-account');
     });
 
     it('changent d’adresse après confirmation, en prévenant l’ancienne', async () => {

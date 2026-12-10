@@ -4,7 +4,7 @@ import type { Request, Response } from 'express';
 
 import Follower from '../../models/Follower';
 import User from '../../models/User';
-import { UNAUTHENTICATED } from '../../shared/authentication';
+import { adultUser } from '../../shared/acting-user';
 import * as dto from './followers.dto';
 import * as service from './followers.service';
 
@@ -45,18 +45,9 @@ const INVITE_ERRORS = {
   },
 };
 
-const currentUser = async <P>(req: Request<P>, res: Response) => {
-  const user = await User.find(req.session!.userId!);
-  if (!user) {
-    req.session = null;
-    sendProblem(res, 401, { type: UNAUTHENTICATED });
-  }
-  return user;
-};
-
 // La ligne visée, si le compte gère la famille de son élève
 const managedFollower = async <P>(req: Request<P>, res: Response, id: number) => {
-  const user = await currentUser(req, res);
+  const user = await adultUser(req, res);
   if (!user) {
     return null;
   }
@@ -73,7 +64,7 @@ const managedFollower = async <P>(req: Request<P>, res: Response, id: number) =>
 };
 
 export const list: ApiHandler = async (req, res: Response<dto.FollowerList>) => {
-  const user = await currentUser(req, res);
+  const user = await adultUser(req, res);
   if (!user) {
     return;
   }
@@ -88,7 +79,7 @@ export const invite: ApiHandler<{ body: typeof dto.Invite }> = async (
   req,
   res: Response<dto.FollowerView>,
 ) => {
-  const user = await currentUser(req, res);
+  const user = await adultUser(req, res);
   if (!user) {
     return;
   }

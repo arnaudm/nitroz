@@ -57,7 +57,8 @@ export const DeleteBody = z.object({ email: z.string().min(1) });
 // Un compte trouvé : de quoi le reconnaître, rien de plus
 export interface AccountRow {
   id: number;
-  email: string;
+  // null sur un compte rattaché (US-58)
+  email: string | null;
   firstName: string | null;
   role: Role;
   programme: string | null;

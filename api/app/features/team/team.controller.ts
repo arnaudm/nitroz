@@ -2,8 +2,7 @@ import { sendProblem } from '@igojs/server';
 import type { ApiHandler } from '@igojs/server';
 import type { Response } from 'express';
 
-import User from '../../models/User';
-import { UNAUTHENTICATED } from '../../shared/authentication';
+import { studentUser } from '../../shared/acting-user';
 import type * as dto from './team.dto';
 import * as service from './team.service';
 
@@ -11,10 +10,9 @@ const NOT_ALLOWED = '/problems/not-allowed';
 
 // Un adulte ne voit pas la semaine des amis de l'élève qu'il suit
 export const show: ApiHandler = async (req, res: Response<dto.Team>) => {
-  const user = await User.find(req.session!.userId!);
+  const user = await studentUser(req, res);
   if (!user) {
-    req.session = null;
-    return void sendProblem(res, 401, { type: UNAUTHENTICATED });
+    return;
   }
   if (user.role !== 'student') {
     return void sendProblem(res, 403, { type: NOT_ALLOWED });

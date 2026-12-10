@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 84">
+<polygon points="12,66 56,66 56,22 12,22"/>
+<polyline class="fin" points="12,58 20,58 20,66"/>
+<text class="mesure" x="34" y="80" text-anchor="middle">carré</text>
+<polygon points="84,66 156,66 156,32 84,32"/>
+<polyline class="fin" points="84,58 92,58 92,66"/>
+<text class="mesure" x="120" y="80" text-anchor="middle">rectangle</text>
+<polygon points="182,44 206,22 230,44 206,66"/>
+<text class="mesure" x="206" y="80" text-anchor="middle">losange</text>
+<polygon points="286,66 334,66 286,26"/>
+<polyline class="fin" points="286,58 294,58 294,66"/>
+<text class="mesure" x="302" y="80" text-anchor="middle">triangle rectangle</text>
+</svg>

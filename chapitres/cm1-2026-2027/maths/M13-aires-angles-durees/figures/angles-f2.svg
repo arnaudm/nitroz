@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 88">
+<polyline points="14,62 62,62"/>
+<polyline points="14,62 58,42"/>
+<path class="fin" d="M 28 62 A 14 14 0 0 0 27 56"/>
+<text class="acc-t" x="14" y="80" text-anchor="middle">E</text>
+<polyline points="84,62 132,62"/>
+<polyline points="84,62 84,14"/>
+<path class="fin" d="M 98 62 A 14 14 0 0 0 84 48"/>
+<text class="acc-t" x="84" y="80" text-anchor="middle">F</text>
+<polyline points="158,58 202,78"/>
+<polyline points="158,58 158,10"/>
+<path class="fin" d="M 171 64 A 14 14 0 0 0 158 44"/>
+<text class="acc-t" x="170" y="80" text-anchor="middle">G</text>
+<polyline points="222,62 270,62"/>
+<polyline points="222,62 234,16"/>
+<path class="fin" d="M 236 62 A 14 14 0 0 0 226 48"/>
+<text class="acc-t" x="222" y="80" text-anchor="middle">H</text>
+</svg>

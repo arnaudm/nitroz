@@ -2,6 +2,8 @@
 // « ## Exercice N » sans titre, un bloc « ::: correction » par exercice, une entrée par
 // question sous son identifiant. Ce module le lit ; il ne déduit rien.
 
+import { CHAPTER_CODE } from '../../shared/chapter-codes';
+
 export const FIELD_FORMATS = ['nombre', 'fraction', 'expression', 'texte', 'liste'] as const;
 export const CHOICE_FORMATS = ['choix', 'choix-multiple'] as const;
 export const ZONE_FORMATS = ['calcul', 'rédaction'] as const;
@@ -52,6 +54,17 @@ export interface KeyEntry {
   criteria: Criterion[];
 }
 
+// ::: diagnostic d'un exercice du bilan d'entrée (US-59) : le chapitre vers lequel il
+// renvoie quand il est raté, et le temps au-delà duquel une réponse juste est reconstruite
+export interface KeyDiagnostic {
+  line: number;
+  chapter: string;
+  // ce que l'exercice teste, lu par le parent
+  tests: string;
+  // par question, en millisecondes ; null : aucune réponse n'est classée « reconstruite »
+  budgetMs: number | null;
+}
+
 export interface KeyExercise {
   number: number;
   line: number;
@@ -61,6 +74,7 @@ export interface KeyExercise {
   // ce qui s'affiche sous l'exercice : sans bloc de correction ni encadré du parent ou des
   // erreurs fréquentes
   explanation: string;
+  diagnostic?: KeyDiagnostic;
 }
 
 export interface KeyBox {
@@ -201,6 +215,74 @@ const parseEntry = (line: string, at: number, exercise: number): KeyEntry | null
   return null;
 };
 
+const DIAGNOSTIC_KEYS = ['chapitre', 'teste', 'budget'];
+const BUDGET = /^(\d+) s par question$/;
+
+// Le bloc ::: diagnostic d'un exercice : « chapitre: M04 », « teste: … », « budget: 8 s par
+// question ». Ce qui ne s'écrit pas ainsi est un problème de vérification 12.
+const parseDiagnostic = (
+  lines: string[],
+  at: number,
+  exercise: number,
+  sheet: number | undefined,
+): { diagnostic: KeyDiagnostic | null; problems: KeyProblem[] } => {
+  const problems: KeyProblem[] = [];
+  const id = `ex${exercise}`;
+  const values = new Map<string, string>();
+  lines.forEach((line, i) => {
+    if (!line.trim()) {
+      return;
+    }
+    const m = /^([\w-]+):\s*(.*)$/.exec(line);
+    if (!m || !DIAGNOSTIC_KEYS.includes(m[1])) {
+      problems.push({
+        check: 12,
+        line: at + i + 1,
+        id,
+        sheet,
+        detail: `ligne du bloc diagnostic qui n'est pas une clé connue (${DIAGNOSTIC_KEYS.join(', ')}) : « ${line.trim().slice(0, 50)} »`,
+      });
+      return;
+    }
+    values.set(m[1], m[2].trim());
+  });
+
+  const chapter = values.get('chapitre') ?? '';
+  const tests = values.get('teste') ?? '';
+  const budget = values.get('budget');
+  if (!CHAPTER_CODE.test(chapter)) {
+    problems.push({
+      check: 12,
+      line: at,
+      id,
+      sheet,
+      detail: chapter
+        ? `chapitre « ${chapter} » du bloc diagnostic : un code de chapitre s'écrit M05 ou M0a`
+        : 'bloc diagnostic sans « chapitre: »',
+    });
+  }
+  if (!tests) {
+    problems.push({ check: 12, line: at, id, sheet, detail: 'bloc diagnostic sans « teste: »' });
+  }
+  if (budget !== undefined && !BUDGET.test(budget)) {
+    problems.push({
+      check: 12,
+      line: at,
+      id,
+      sheet,
+      detail: `budget « ${budget} » du bloc diagnostic : il s'écrit « 8 s par question »`,
+    });
+  }
+  if (problems.length > 0) {
+    return { diagnostic: null, problems };
+  }
+  const seconds = budget === undefined ? null : Number(BUDGET.exec(budget)![1]);
+  return {
+    diagnostic: { line: at, chapter, tests, budgetMs: seconds === null ? null : seconds * 1000 },
+    problems,
+  };
+};
+
 export const parseAnswerKey = (markdown: string): AnswerKeyDoc => {
   const lines = markdown.split('\n');
   const problems: KeyProblem[] = [];
@@ -235,6 +317,13 @@ export const parseAnswerKey = (markdown: string): AnswerKeyDoc => {
         if (block.kind === 'pour-le-parent' || block.kind === 'erreurs-frequentes') {
           const box = { line: block.line, markdown: block.lines.join('\n').trim() };
           (block.kind === 'pour-le-parent' ? sheet!.parentNotes : sheet!.frequentErrors).push(box);
+        }
+        if (block.kind === 'diagnostic' && exercise) {
+          const read = parseDiagnostic(block.lines, block.line, exercise.number, sheet?.number);
+          problems.push(...read.problems);
+          if (read.diagnostic) {
+            exercise.diagnostic = read.diagnostic;
+          }
         }
         block = null;
         last = null;
@@ -328,13 +417,25 @@ export const parseAnswerKey = (markdown: string): AnswerKeyDoc => {
       continue;
     }
     const open = BOX_OPEN.exec(line);
-    if (open && ['correction', 'pour-le-parent', 'erreurs-frequentes'].includes(open[1])) {
-      if (open[1] === 'correction' && !exercise) {
+    if (
+      open &&
+      ['correction', 'pour-le-parent', 'erreurs-frequentes', 'diagnostic'].includes(open[1])
+    ) {
+      if ((open[1] === 'correction' || open[1] === 'diagnostic') && !exercise) {
         problems.push({
           check: 12,
           line: at,
           sheet: sheet?.number,
-          detail: 'bloc de correction hors d’une partie « ## Exercice N »',
+          detail: `bloc ${open[1] === 'correction' ? 'de correction' : 'diagnostic'} hors d’une partie « ## Exercice N »`,
+        });
+      }
+      if (open[1] === 'diagnostic' && exercise?.diagnostic) {
+        problems.push({
+          check: 12,
+          line: at,
+          id: `ex${exercise.number}`,
+          sheet: sheet?.number,
+          detail: 'deux blocs diagnostic dans le même exercice',
         });
       }
       if (!sheet && open[1] !== 'correction') {

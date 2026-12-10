@@ -1,6 +1,9 @@
 import { z } from 'zod';
 
 import type { Access } from '../../models/Follower';
+import { CHAPTER_CODE } from '../../shared/chapter-codes';
+import { AVATARS, isLinked } from '../../models/User';
+import type { UserRow } from '../../models/User';
 import type { StudySessionKind } from '../../models/StudySession';
 import type { QuestionView } from '../study-sessions/study-sessions.dto';
 import type { ExpectedAnswer } from '../tracks/corrected-sheet';
@@ -56,7 +59,7 @@ export interface StudentDetail {
 
 export const ChapterParams = z.object({
   id: z.coerce.number().int().positive(),
-  code: z.string().regex(/^[A-Z]\d{2}$/),
+  code: z.string().regex(CHAPTER_CODE),
 });
 
 export const AnswerKeyParams = ChapterParams.extend({
@@ -127,6 +130,14 @@ export interface FullView {
     score: number | null;
     passed: boolean | null;
   }[];
+  // les bilans d'entrée passés et ce qu'ils ont mis en tête du parcours (US-59) :
+  // ce que le bilan a changé, jamais un temps ni une note
+  placements: {
+    subject: string;
+    subjectName: string;
+    date: string;
+    raised: { chapter: ChapterRef; said: string }[];
+  }[];
 }
 
 export interface FamilyStudent {
@@ -134,6 +145,8 @@ export interface FamilyStudent {
   firstName: string | null;
   avatar: string | null;
   access: Access;
+  // un compte rattaché (US-58) : l'adulte qui le porte peut entrer dans son espace
+  linked: boolean;
   track: { name: string; exam: string } | null;
   week: { done: number; planned: number };
   streak: {
@@ -160,6 +173,7 @@ export const serialize = (family: Awaited<ReturnType<typeof getFamily>>): Family
     firstName: o.student.first_name,
     avatar: o.student.avatar,
     access: o.access,
+    linked: isLinked(o.student),
     track: o.track,
     week: o.week,
     streak: {
@@ -180,6 +194,41 @@ export const serialize = (family: Awaited<ReturnType<typeof getFamily>>): Family
       friends: o.full.friends,
       confusions: o.full.confusions.map((c) => ({ ...c, date: c.date.toISOString() })),
       recent: o.full.recent.map(({ day, ...s }) => ({ ...s, date: day })),
+      placements: o.full.placements.map((p) => ({
+        subject: p.subject,
+        subjectName: p.subjectName,
+        date: p.at.toISOString(),
+        raised: p.raised.map((r) => ({ chapter: r.chapter, said: r.said })),
+      })),
     },
   })),
+});
+
+// Ajouter un enfant (US-58) : ni adresse, ni mot de passe, rien à envoyer.
+// Les messages s'adressent à l'adulte, qui est vouvoyé.
+export const CreateChild = z.object({
+  firstName: z
+    .string()
+    .trim()
+    .min(1, { error: 'Indiquez son prénom.' })
+    .max(80, { error: 'Ce prénom est trop long.' }),
+  track: z.string({ error: 'Choisissez sa classe.' }).min(1, 'Choisissez sa classe.'),
+  avatar: z.enum(AVATARS, { error: 'Choisissez son avatar.' }),
+});
+
+export const ChildParams = z.object({
+  id: z.coerce.number().int().positive(),
+});
+
+// L'enfant qui vient d'être créé : de quoi arriver sur son espace
+export interface Child {
+  id: number;
+  firstName: string | null;
+  avatar: string | null;
+}
+
+export const serializeChild = (child: UserRow): Child => ({
+  id: child.id,
+  firstName: child.first_name,
+  avatar: child.avatar,
 });

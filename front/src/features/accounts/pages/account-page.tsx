@@ -11,14 +11,15 @@ import { ApiError } from '@/lib/api-client';
 import { MascotBehindCard } from '@/components/ui/mascot';
 
 import { useChangeEmail, useDeleteAccount, useLogout, useMe } from '../api';
+import { ThemeChoice } from '../components/theme-choice';
 import type { Me } from '../types';
 
 const cardTitle = 'mb-2 font-head text-(length:--t-m) font-bold';
 
-function EmailCard({ me }: { me: Me }) {
+function EmailCard({ me, current }: { me: Me; current: string }) {
   const vous = me.role === 'follower';
   const change = useChangeEmail();
-  const [email, setEmail] = useState(me.email);
+  const [email, setEmail] = useState(current);
   const error = change.error instanceof ApiError ? change.error : undefined;
 
   return (
@@ -62,7 +63,7 @@ function EmailCard({ me }: { me: Me }) {
             type="submit"
             variant="ghost"
             className="self-start"
-            disabled={!email.trim() || email.trim() === me.email || change.isPending}
+            disabled={!email.trim() || email.trim() === current || change.isPending}
           >
             Changer d’adresse
           </Button>
@@ -164,7 +165,13 @@ export function AccountPage() {
       >
         <div className="grid items-start gap-3.5 lg:grid-cols-2">
           <div className="grid gap-3.5">
-            <EmailCard me={me} />
+            {me.email !== null && <EmailCard me={me} current={me.email} />}
+            {/* l'élève a le sien dans ses réglages ; l'adulte n'a que cette page */}
+            {me.role === 'follower' && (
+              <Card>
+                <ThemeChoice formal />
+              </Card>
+            )}
             <LogoutCard vous={me.role === 'follower'} />
           </div>
           <DeleteCard me={me} />

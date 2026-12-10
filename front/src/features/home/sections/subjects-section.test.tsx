@@ -3,7 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 
-import { aTrack } from '@/test/handlers';
+import { aFourth, aPrimary, aTrack } from '@/test/handlers';
+
 import { server } from '@/test/msw-server';
 import { renderWithProviders } from '@/test/render';
 
@@ -25,32 +26,65 @@ describe('SubjectsSection', () => {
     ).toBeInTheDocument();
   });
 
-  it('montre une classe à la fois quand deux sont ouvertes', async () => {
+  it('ouvre sur la classe la mieux fournie, et range les classes de la plus jeune à la plus âgée', async () => {
     server.use(
       http.get('/api/tracks', () =>
         HttpResponse.json({
           tracks: [
             aTrack(),
-            aTrack({
-              code: '4eme-2026-2027',
-              name: '4ème, 2026-2027',
-              programme: '4ème',
-              exam: '',
+            aFourth({
+              subjects: [
+                {
+                  code: 'maths',
+                  name: 'Mathématiques',
+                  chapters: [{ code: 'M01', name: 'Calcul' }],
+                },
+              ],
             }),
+            aPrimary(),
           ],
         }),
       ),
     );
     renderWithProviders(<SubjectsSection />);
 
-    const fourth = await screen.findByRole('button', { name: '4ème' });
-    expect(fourth).toHaveAttribute('aria-pressed', 'true');
+    // la 3ème a 3 chapitres, la 4ème 1 et le CM1 1 : c'est elle qui s'ouvre
+    const third = await screen.findByRole('button', { name: '3ème' });
+    expect(third).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText(/Les 3 chapitres du brevet 2027/)).toBeInTheDocument();
+
+    expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual([
+      'CM1',
+      '4ème',
+      '3ème',
+    ]);
+  });
+
+  it('dit la matière plutôt que leur nombre quand la classe n’en a qu’une', async () => {
+    server.use(
+      http.get('/api/tracks', () => HttpResponse.json({ tracks: [aTrack(), aPrimary()] })),
+    );
+    renderWithProviders(<SubjectsSection />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'CM1' }));
+
+    expect(
+      screen.getByText(
+        /Le premier chapitre de mathématiques de CM1\. Les autres matières viendront\./,
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/dans les 1 matières/)).not.toBeInTheDocument();
+  });
+
+  it('change de classe au clic', async () => {
+    server.use(http.get('/api/tracks', () => HttpResponse.json({ tracks: [aTrack(), aFourth()] })));
+    renderWithProviders(<SubjectsSection />);
+
+    await userEvent.click(await screen.findByRole('button', { name: '4ème' }));
+
     expect(
       screen.getByText(/Les 3 chapitres de 4ème, dans les 2 matières\. Ils arrivent au fil/),
     ).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: '3ème' }));
-
-    expect(screen.getByText(/Les 3 chapitres du brevet 2027/)).toBeInTheDocument();
   });
 
   it('signale une erreur serveur au lieu de charger sans fin', async () => {

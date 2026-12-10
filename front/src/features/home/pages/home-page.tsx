@@ -4,6 +4,7 @@ import { ButtonLink } from '@/components/ui/button-link';
 import { Reveal } from '@/components/ui/reveal';
 import { DisplayTitle, Faq, Lead, SectionTitle, TextLink } from '@/components/ui/typography';
 import { useOpenTracks } from '@/features/tracks/api';
+import { aLaClasse, byAge, deLaClasse, laClasse } from '@/features/tracks/types';
 import type { Track } from '@/features/tracks/types';
 import { Mascot } from '@/components/ui/mascot';
 
@@ -15,59 +16,95 @@ import { SubjectsSection } from '../sections/subjects-section';
 
 const section = 'flex flex-col gap-5.5';
 
-// Les classes ouvertes, la plus jeune d'abord : « 4ème », « 3ème »
-const classesOf = (tracks: Track[]) => tracks.toSorted((a, b) => b.code.localeCompare(a.code));
+// Aucune classe nommée : le titre ne change plus quand un parcours ouvre (US-66)
+const HEADLINE = 'Ton programme, une petite séance à la fois';
 
-// Les textes de l'accueil se construisent à partir des classes ouvertes : la 4ème n'y
-// apparaît que le jour où elle ouvre
-const textsOf = (tracks: Track[]) => {
-  const open = classesOf(tracks);
-  const classes = open.map((t) => t.programme);
-  const several = classes.length > 1;
-  const faq: [string, string][] = [
-    ['C’est gratuit ?', 'Oui.'],
-    ['Ça marche sur téléphone ?', 'Oui : téléphone, tablette ou ordinateur. Rien à installer.'],
-    [
-      'Il faut réviser combien ?',
-      'Deux courtes séances par jour de révision. Tu choisis tes jours, et tu peux t’arrêter après la deuxième.',
-    ],
-    ['Et si je rate un jour ?', 'Tu peux manquer deux jours par semaine sans casser ta série.'],
-    ...open
-      .filter((t) => !t.exam)
-      .map((t): [string, string] => [
-        `Pourquoi commencer dès la ${t.programme} ?`,
-        'Le brevet porte sur le programme de la 5ème à la 3ème. Ce que tu revois cette année, c’est déjà ça de moins à revoir en 3ème.',
-      ]),
-    several
-      ? ['Et les autres classes ?', 'D’autres suivront.']
-      : [`Et après la ${classes[0] ?? ''} ?`, 'D’autres programmes suivront.'],
-  ];
-  return {
-    headline: several
-      ? `Révise ${classes.map((c) => `ta ${c}`).join(' ou ')}, par petites séances`
-      : `Tout le programme de ${classes[0]}, par petites séances`,
-    faq,
-  };
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
+// Le mot qu'un enfant emploie, là où la liste des matières affiche son nom complet
+const SUBJECT_WORDS: Record<string, string> = { maths: 'maths' };
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// « le CM1 », « le CM1 et le CM2 », « le CM1, le CM2 et la 6ème »
+const joinFr = (items: string[]) =>
+  items.length < 2 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} et ${items.at(-1)}`;
+
+const classLineOf = (open: Track[]) => {
+  const first = open[0]?.programme;
+  const last = open.at(-1)?.programme;
+  if (!first || !last) {
+    return null;
+  }
+  return first === last
+    ? `Pour ${laClasse(first)}.`
+    : `${capitalize(deLaClasse(first))} ${aLaClasse(last)}.`;
 };
+
+// Les matières viennent des données : la réponse suit le jour où le français s'ajoute
+const primaryQuestion = (open: Track[]): [string, string][] => {
+  const primary = open.filter((t) => t.cycle === 'primaire');
+  if (primary.length === 0) {
+    return [];
+  }
+  const classes = joinFr(primary.map((t) => laClasse(t.programme)));
+  const subjects = joinFr([
+    ...new Set(
+      primary.flatMap((t) =>
+        t.subjects.map((s) => `en ${SUBJECT_WORDS[s.code] ?? lowerFirst(s.name)}`),
+      ),
+    ),
+  ]);
+  const plusieurs = primary.length > 1;
+  return [
+    [
+      'C’est aussi pour le primaire ?',
+      `Oui. ${capitalize(classes)} ${plusieurs ? 'travaillent leurs' : 'travaille ses'} bases ${subjects}, par petites séances comme les autres.`,
+    ],
+  ];
+};
+
+const faqOf = (open: Track[]): [string, string][] => [
+  ['C’est gratuit ?', 'Oui.'],
+  ['Ça marche sur téléphone ?', 'Oui : téléphone, tablette ou ordinateur. Rien à installer.'],
+  [
+    'Il faut réviser combien ?',
+    'Deux courtes séances par jour de révision. Tu choisis tes jours, et tu peux t’arrêter après la deuxième.',
+  ],
+  ['Et si je rate un jour ?', 'Tu peux manquer deux jours par semaine sans casser ta série.'],
+  ...open
+    .filter((t) => t.cycle === 'college' && !t.exam)
+    .map((t): [string, string] => [
+      `Pourquoi commencer dès la ${t.programme} ?`,
+      'Le brevet porte sur le programme de la 5ème à la 3ème. Ce que tu revois cette année, c’est déjà ça de moins à revoir en 3ème.',
+    ]),
+  ...primaryQuestion(open),
+  open.length > 1
+    ? ['Et les autres classes ?', 'D’autres suivront.']
+    : open[0]
+      ? [`Et après ${laClasse(open[0].programme)} ?`, 'D’autres programmes suivront.']
+      : ['Et les autres classes ?', 'D’autres suivront.'],
+];
 
 // L'accueil d'un visiteur : il n'a encore rien commencé, donc aucune barre à lui ni séance ;
 // les aperçus sont des exemples, présentés comme tels.
 // Pas de nombre de chapitres en accroche : on montre la prochaine marche, pas l'escalier.
 export function HomePage() {
-  const { data, isPending, failureCount } = useOpenTracks();
-  // dès le premier échec, sans attendre les nouveaux essais
-  const waiting = isPending && failureCount === 0;
-  const texts = data && data.tracks.length > 0 ? textsOf(data.tracks) : null;
-  const headline = texts?.headline ?? 'Tout ton programme, par petites séances';
+  const { data } = useOpenTracks();
+  const open = byAge(data?.tracks ?? []);
+  const classLine = classLineOf(open);
   return (
     <>
-      <PageTitle>{headline}</PageTitle>
+      <PageTitle>{HEADLINE}</PageTitle>
       <section className="grid items-center gap-10 pt-10 pb-2 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16">
         <div>
           <DisplayTitle>
-            {/* le titre attend les classes ouvertes pour les nommer ; sans elles, un titre qui ne les nomme pas */}
-            {waiting ? '\u00a0' : <AnimatedText key={headline} text={`${headline}.`} />}
+            <AnimatedText text={`${HEADLINE}.`} />
           </DisplayTitle>
+          {classLine && (
+            <p className={`mt-5 font-bold text-accent-text ${riseClass} [--delay:250ms]`}>
+              {classLine}
+            </p>
+          )}
           <Lead className={`mt-5 max-w-[40ch] ${riseClass} [--delay:350ms]`}>
             Deux courtes séances par jour de révision : le site te dit quoi réviser, et chaque
             chapitre a trois étoiles à gagner.
@@ -127,7 +164,7 @@ export function HomePage() {
             <SectionTitle>Questions</SectionTitle>
             <Mascot pose="reflechit" size="large" className="max-sm:h-48 lg:h-64" />
           </div>
-          {texts && <Faq items={texts.faq} />}
+          {open.length > 0 && <Faq items={faqOf(open)} />}
         </section>
 
         <Reveal className="relative flex flex-col items-start gap-6 overflow-clip rounded-(--r-l) border border-line-2 bg-[radial-gradient(120%_140%_at_0%_0%,rgba(139,125,255,.32),transparent_60%),var(--card)] px-6 py-10 sm:px-12 sm:py-14">

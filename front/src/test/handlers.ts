@@ -3,6 +3,7 @@ import { http, HttpResponse } from 'msw';
 import type { Me, Settings } from '@/features/accounts/types';
 import type { Family, FamilyStudent, FollowerList, RewardList } from '@/features/family/types';
 import type { Invitation } from '@/features/invitations/types';
+import type { Placement } from '@/features/placement/types';
 import type { Today } from '@/features/today/types';
 import type { Track } from '@/features/tracks/types';
 import type { StudySession } from '@/features/study-sessions/types';
@@ -11,6 +12,7 @@ export const aTrack = (overrides: Partial<Track> = {}): Track => ({
   code: '3eme-2026-2027',
   name: '3ème, 2026-2027',
   programme: '3ème',
+  cycle: 'college',
   exam: 'Brevet 2027',
   subjects: [
     {
@@ -30,6 +32,32 @@ export const aTrack = (overrides: Partial<Track> = {}): Track => ({
   ...overrides,
 });
 
+export const aFourth = (overrides: Partial<Track> = {}): Track =>
+  aTrack({
+    code: '4eme-2026-2027',
+    name: '4ème, 2026-2027',
+    programme: '4ème',
+    exam: '',
+    ...overrides,
+  });
+
+export const aPrimary = (overrides: Partial<Track> = {}): Track =>
+  aTrack({
+    code: 'cm1-2026-2027',
+    name: 'CM1, 2026-2027',
+    programme: 'CM1',
+    cycle: 'primaire',
+    exam: '',
+    subjects: [
+      {
+        code: 'maths',
+        name: 'Mathématiques',
+        chapters: [{ code: 'M01', name: 'La valeur des chiffres' }],
+      },
+    ],
+    ...overrides,
+  });
+
 export const aStudent = (overrides: Partial<Me> = {}): Me => ({
   id: 1,
   role: 'student',
@@ -38,12 +66,14 @@ export const aStudent = (overrides: Partial<Me> = {}): Me => ({
   avatar: null,
   onboarded: false,
   admin: false,
+  actingFor: null,
   ...overrides,
 });
 
 export const aToday = (overrides: Partial<Today> = {}): Today => ({
   firstName: 'Léo',
   date: '2026-11-24',
+  placement: null,
   week: { done: 0, planned: 10 },
   sessions: [
     {
@@ -130,6 +160,7 @@ export const aFamilyStudent = (overrides: Partial<FamilyStudent> = {}): FamilySt
   firstName: 'Léo',
   avatar: 'fox',
   access: 'full',
+  linked: false,
   track: { name: '3ème, 2026-2027', exam: 'Brevet 2027' },
   week: { done: 6, planned: 10 },
   streak: {
@@ -181,6 +212,7 @@ export const aFamilyStudent = (overrides: Partial<FamilyStudent> = {}): FamilySt
       },
     ],
     recent: [{ id: 3, chapter: M01, kind: 'new', date: '2026-11-27', score: 90, passed: true }],
+    placements: [],
   },
   ...overrides,
 });
@@ -257,9 +289,49 @@ export const problem = (
 
 // Les handlers par défaut décrivent le cas nominal ; un test surcharge avec
 // server.use() le seul cas qui le concerne.
+export const aPlacement = (overrides: Partial<Placement> = {}): Placement => ({
+  subject: 'maths',
+  title: 'Faisons le point',
+  introHtml: '<p>Quelques questions pour savoir par où commencer.</p>',
+  exercises: [
+    {
+      number: 1,
+      title: 'Exercice 1 : Des calculs tout simples',
+      html: '<p>8 + 6 = <span data-q="BILAN-f1-ex1-a"></span></p>',
+      questions: [
+        {
+          ref: 'BILAN-f1-ex1-a',
+          kind: 'text',
+          required: true,
+          label: 'a)',
+          math: false,
+        },
+      ],
+    },
+    {
+      number: 2,
+      title: 'Exercice 2 : Les doubles',
+      html: '<p>7 + 7 = <span data-q="BILAN-f1-ex2-a"></span></p>',
+      questions: [
+        {
+          ref: 'BILAN-f1-ex2-a',
+          kind: 'text',
+          required: true,
+          label: 'a)',
+          math: false,
+        },
+      ],
+    },
+  ],
+  done: [],
+  ...overrides,
+});
+
 export const handlers = [
+  http.get('/api/placement/current', () => HttpResponse.json(aPlacement())),
   http.get('/api/tracks', () => HttpResponse.json({ tracks: [aTrack()] })),
   http.post('/api/accounts/signup', () => new HttpResponse(null, { status: 204 })),
+  http.post('/api/accounts/signup/adult', () => new HttpResponse(null, { status: 204 })),
   http.post('/api/accounts/login-links', () => new HttpResponse(null, { status: 204 })),
   http.post('/api/accounts/login/token', () => HttpResponse.json(aStudent())),
   http.post('/api/accounts/login/code', () => HttpResponse.json(aStudent())),

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90">
+<polygon points="10,68 48,68 48,30 10,30"/>
+<polyline points="10,30 24,18 62,18 62,56 48,68"/>
+<line x1="48" y1="30" x2="62" y2="18"/>
+<polyline class="pointille" points="24,18 24,56 62,56"/>
+<polyline class="pointille" points="24,56 10,68"/>
+<text class="mesure" x="36" y="84" text-anchor="middle">cube</text>
+<polygon points="88,62 122,72 156,62 122,16"/>
+<polyline class="pointille" points="88,62 110,54 156,62"/>
+<line class="pointille" x1="110" y1="54" x2="122" y2="16"/>
+<line x1="122" y1="72" x2="122" y2="16"/>
+<text class="mesure" x="122" y="84" text-anchor="middle">pyramide</text>
+<polygon points="178,66 222,66 200,28"/>
+<polyline points="222,66 240,54 240,20 200,28"/>
+<line x1="240" y1="20" x2="200" y2="28"/>
+<polyline class="pointille" points="178,66 196,54 240,54"/>
+<line class="pointille" x1="196" y1="54" x2="200" y2="28"/>
+<text class="mesure" x="209" y="84" text-anchor="middle">prisme droit</text>
+<path d="M 274 26 A 18 6 0 0 0 310 26 A 18 6 0 0 0 274 26"/>
+<line x1="274" y1="26" x2="274" y2="62"/>
+<line x1="310" y1="26" x2="310" y2="62"/>
+<path d="M 274 62 A 18 6 0 0 0 310 62"/>
+<path class="pointille" d="M 274 62 A 18 6 0 0 1 310 62"/>
+<text class="mesure" x="292" y="84" text-anchor="middle">cylindre</text>
+</svg>

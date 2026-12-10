@@ -6,6 +6,7 @@ import * as controller from './accounts.controller';
 const router = express.Router();
 
 router.post('/signup', controller.signUp);
+router.post('/signup/adult', controller.signUpAdult);
 router.post('/login-links', controller.sendLoginLink);
 router.post('/login/token', controller.loginWithToken);
 router.post('/login/code', controller.loginWithCode);

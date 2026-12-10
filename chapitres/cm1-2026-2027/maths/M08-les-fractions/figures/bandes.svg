@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 118">
+<text class="mesure" x="4" y="22">a)</text>
+<rect x="30" y="8" width="46" height="26" style="fill:#c9b6f5"/>
+<rect x="76" y="8" width="46" height="26" style="fill:#c9b6f5"/>
+<rect x="122" y="8" width="46" height="26"/>
+<rect x="168" y="8" width="46" height="26"/>
+<rect x="214" y="8" width="46" height="26"/>
+<text class="mesure" x="4" y="62">b)</text>
+<rect x="30" y="48" width="76" height="26" style="fill:#c9b6f5"/>
+<rect x="106" y="48" width="77" height="26"/>
+<rect x="183" y="48" width="77" height="26"/>
+<text class="mesure" x="4" y="102">c)</text>
+<rect x="30" y="88" width="29" height="26" style="fill:#c9b6f5"/>
+<rect x="59" y="88" width="29" height="26" style="fill:#c9b6f5"/>
+<rect x="88" y="88" width="29" height="26" style="fill:#c9b6f5"/>
+<rect x="117" y="88" width="29" height="26"/>
+<rect x="146" y="88" width="29" height="26"/>
+<rect x="175" y="88" width="29" height="26"/>
+<rect x="204" y="88" width="28" height="26"/>
+<rect x="232" y="88" width="28" height="26"/>
+</svg>

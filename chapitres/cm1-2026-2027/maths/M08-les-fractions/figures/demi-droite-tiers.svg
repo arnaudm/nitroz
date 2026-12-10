@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 66">
+<line x1="14" y1="34" x2="272" y2="34"/>
+<polyline class="fin" points="264,28 272,34 264,40"/>
+<line x1="24" y1="20" x2="24" y2="48"/>
+<line x1="144" y1="20" x2="144" y2="48"/>
+<line x1="264" y1="20" x2="264" y2="48"/>
+<line class="fin" x1="64" y1="29" x2="64" y2="39"/>
+<line class="fin" x1="104" y1="29" x2="104" y2="39"/>
+<line class="fin" x1="184" y1="29" x2="184" y2="39"/>
+<line class="fin" x1="224" y1="29" x2="224" y2="39"/>
+<text x="24" y="62" text-anchor="middle">0</text>
+<text x="144" y="62" text-anchor="middle">1</text>
+<text x="264" y="62" text-anchor="middle">2</text>
+<line class="acc" x1="64" y1="18" x2="64" y2="48"/>
+<line class="acc" x1="224" y1="18" x2="224" y2="48"/>
+<text class="acc-t" x="64" y="13" text-anchor="middle">C</text>
+<text class="acc-t" x="224" y="13" text-anchor="middle">D</text>
+</svg>

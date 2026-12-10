@@ -6,7 +6,12 @@ import User from '../../models/User';
 import type { UserRow } from '../../models/User';
 import { appUrl, sendMail } from '../../shared/mail';
 import { randomToken, sha256 } from '../../shared/tokens';
-import { INVITATION_TTL, findUserByEmail, programmeOf } from '../accounts/accounts.service';
+import {
+  INVITATION_TTL,
+  findUserByEmail,
+  programmeOf,
+  saClasse,
+} from '../accounts/accounts.service';
 import { accessTo, followedStudents } from '../family/family.service';
 
 // Qui gère les adultes qui suivent un élève : l'élève lui-même, ou un adulte en suivi complet
@@ -35,7 +40,7 @@ const send = async (follower: FollowerRow, student: UserRow, inviter: UserRow, t
         : `Une invitation à suivre les révisions de ${student.first_name} sur Nitroz`,
     data: {
       firstName: student.first_name,
-      programme: programmeOf(student.track),
+      saClasse: saClasse(programmeOf(student.track)),
       byStudent: inviter.id === student.id,
       encouragement: follower.access === 'encouragement',
       link: appUrl(`/invitation/${token}`),

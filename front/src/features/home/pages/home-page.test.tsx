@@ -2,7 +2,8 @@ import { screen } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 
-import { aTrack } from '@/test/handlers';
+import { aFourth, aPrimary, aTrack } from '@/test/handlers';
+
 import { server } from '@/test/msw-server';
 
 import { renderWithProviders } from '@/test/render';
@@ -10,16 +11,17 @@ import { renderWithProviders } from '@/test/render';
 import { HomePage } from './home-page';
 
 describe('HomePage', () => {
-  it('garde un titre quand les classes ne se chargent pas', async () => {
+  it('garde son titre, sans nommer de classe, quand elles ne se chargent pas', async () => {
     server.use(http.get('/api/tracks', () => HttpResponse.json({}, { status: 500 })));
     renderWithProviders(<HomePage />);
 
     expect(
       await screen.findByRole('heading', {
         level: 1,
-        name: 'Tout ton programme, par petites séances.',
+        name: 'Ton programme, une petite séance à la fois.',
       }),
     ).toBeInTheDocument();
+    expect(screen.queryByText(/^(De la|Du|Pour l[ae]) /)).not.toBeInTheDocument();
   });
 
   it('dit ce qu’est le site et propose de créer un compte', async () => {
@@ -28,9 +30,10 @@ describe('HomePage', () => {
     expect(
       await screen.findByRole('heading', {
         level: 1,
-        name: 'Tout le programme de 3ème, par petites séances.',
+        name: 'Ton programme, une petite séance à la fois.',
       }),
     ).toBeInTheDocument();
+    expect(await screen.findByText('Pour la 3ème.')).toBeInTheDocument();
     expect(screen.queryByText(/Gratuit cette année|saison pilote/)).not.toBeInTheDocument();
     expect(screen.getByText('Oui.')).toBeInTheDocument();
     expect(screen.queryByText(/4ème/)).not.toBeInTheDocument();
@@ -43,23 +46,57 @@ describe('HomePage', () => {
       '/connexion',
     );
     expect(await screen.findByText('Mathématiques')).toBeInTheDocument();
-    expect(document.title).toBe('Tout le programme de 3ème, par petites séances · Nitroz');
+    expect(document.title).toBe('Ton programme, une petite séance à la fois · Nitroz');
     expect(
       screen.getByText(/^Deux courtes séances par jour de révision : le site te dit quoi réviser/),
     ).toBeInTheDocument();
   });
 
-  it('nomme les deux classes quand la 4ème est ouverte', async () => {
+  it('nomme la plus jeune et la plus âgée des classes ouvertes', async () => {
+    server.use(
+      http.get('/api/tracks', () =>
+        HttpResponse.json({ tracks: [aTrack(), aFourth(), aPrimary()] }),
+      ),
+    );
+
+    renderWithProviders(<HomePage />);
+
+    expect(await screen.findByText('Du CM1 à la 3ème.')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'Ton programme, une petite séance à la fois.',
+      }),
+    ).toBeInTheDocument();
+    expect(document.title).toBe('Ton programme, une petite séance à la fois · Nitroz');
+  });
+
+  it('ne parle du brevet qu’aux classes de collège qui y mènent', async () => {
+    server.use(
+      http.get('/api/tracks', () =>
+        HttpResponse.json({ tracks: [aTrack(), aFourth(), aPrimary()] }),
+      ),
+    );
+
+    renderWithProviders(<HomePage />);
+
+    expect(await screen.findByText('Pourquoi commencer dès la 4ème ?')).toBeInTheDocument();
+    expect(screen.queryByText('Pourquoi commencer dès la CM1 ?')).not.toBeInTheDocument();
+    expect(screen.getByText('C’est aussi pour le primaire ?')).toBeInTheDocument();
+    expect(screen.getByText(/^Oui\. Le CM1 travaille ses bases en maths,/)).toBeInTheDocument();
+  });
+
+  it('suit les matières du primaire quand une s’ajoute', async () => {
     server.use(
       http.get('/api/tracks', () =>
         HttpResponse.json({
           tracks: [
             aTrack(),
-            aTrack({
-              code: '4eme-2026-2027',
-              name: '4ème, 2026-2027',
-              programme: '4ème',
-              exam: '',
+            aPrimary({
+              subjects: [
+                { code: 'maths', name: 'Mathématiques', chapters: [{ code: 'M01', name: 'Un' }] },
+                { code: 'francais', name: 'Français', chapters: [{ code: 'F01', name: 'Deux' }] },
+              ],
             }),
           ],
         }),
@@ -69,15 +106,18 @@ describe('HomePage', () => {
     renderWithProviders(<HomePage />);
 
     expect(
-      await screen.findByRole('heading', {
-        level: 1,
-        name: 'Révise ta 4ème ou ta 3ème, par petites séances.',
-      }),
+      await screen.findByText(/bases en maths et en français, par petites séances/),
     ).toBeInTheDocument();
-    expect(document.title).toBe('Révise ta 4ème ou ta 3ème, par petites séances · Nitroz');
-    expect(screen.queryByText(/Gratuit cette année|saison pilote/)).not.toBeInTheDocument();
-    expect(screen.getByText('Pourquoi commencer dès la 4ème ?')).toBeInTheDocument();
     expect(screen.getByText('Et les autres classes ?')).toBeInTheDocument();
+  });
+
+  it('ne propose pas la question du primaire quand aucune classe de primaire n’est ouverte', async () => {
+    server.use(http.get('/api/tracks', () => HttpResponse.json({ tracks: [aTrack(), aFourth()] })));
+
+    renderWithProviders(<HomePage />);
+
+    expect(await screen.findByText('De la 4ème à la 3ème.')).toBeInTheDocument();
+    expect(screen.queryByText('C’est aussi pour le primaire ?')).not.toBeInTheDocument();
   });
 
   it('montre un exercice corrigé, présenté comme un exemple', () => {

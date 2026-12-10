@@ -6,13 +6,14 @@ import type {
   StudySessionStep,
 } from '../../models/StudySession';
 import type { AnswerValue } from '../../models/Answer';
+import { CHAPTER_CODE, QUESTION_REF } from '../../shared/chapter-codes';
 import type { ChapterContent } from '../tracks/chapters.service';
 import { getReminderHtml } from '../tracks/chapters.service';
 import type { ExpectedAnswer } from '../tracks/corrected-sheet';
 import type { FieldSize, Question } from '../tracks/worksheet';
 
 export const StartSession = z.object({
-  chapter: z.string().regex(/^[A-Z]\d{2}$/),
+  chapter: z.string().regex(CHAPTER_CODE),
   origin: z.enum(['suggested', 'subject', 'chosen']),
   // une autre séance est en cours : l'élève a confirmé qu'elle s'arrête
   replace: z.boolean().default(false),
@@ -20,11 +21,11 @@ export const StartSession = z.object({
 
 export const SessionId = z.object({ id: z.coerce.number().int().positive() });
 
-export const LastFinishedQuery = z.object({ chapter: z.string().regex(/^[A-Z]\d{2}$/) });
+export const LastFinishedQuery = z.object({ chapter: z.string().regex(CHAPTER_CODE) });
 
 export const AnswerParams = z.object({
   id: z.coerce.number().int().positive(),
-  ref: z.string().regex(/^[A-Z]\d{2}-f[12]-ex\d+-[a-z]+$/),
+  ref: z.string().regex(QUESTION_REF),
 });
 
 // Le texte saisi, ou les rangs des cases cochées

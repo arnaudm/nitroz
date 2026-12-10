@@ -19,6 +19,10 @@ export function DataNotice({ titleId, titled = true }: { titleId?: string; title
       <ul className={list}>
         <li>Ton prénom et ton adresse e-mail.</li>
         <li>Tes séances : dates, réponses aux feuilles, notes, étoiles.</li>
+        <li>
+          Le bilan du début : tes réponses, et le temps que tu as mis à répondre. Ça sert à savoir
+          par où commencer, jamais à te noter ni à te presser.
+        </li>
         <li>Les adresses des personnes que tu invites.</li>
         <li>Tes amis sur Nitroz, que tu ajoutes par ton lien d’ami ou son code.</li>
         <li>Les erreurs que tu signales dans une fiche, avec ton message.</li>
@@ -28,7 +32,8 @@ export function DataNotice({ titleId, titled = true }: { titleId?: string; title
         <li>Toi.</li>
         <li>
           Un adulte en suivi complet, comme le parent que tu indiques à l’inscription : tes séances,
-          tes réponses, les corrections.
+          tes réponses, les corrections, et ce que le bilan du début a mis en tête de ton parcours.
+          Jamais le temps que tu as mis.
         </li>
         <li>
           Un adulte en encouragement : ta semaine, ta série, tes chapitres et leurs étoiles, pas tes

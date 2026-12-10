@@ -14,6 +14,7 @@ import type { UserRow } from '../../models/User';
 import { mondayOf, parisTodayYmd, toYmd } from '../../shared/dates';
 import type { Ymd } from '../../shared/dates';
 import { friendsOf } from '../friends/friends.service';
+import { forParent as placementsForParent } from '../placement/placement.service';
 import { MAX_ATTEMPTS } from '../study-sessions/grading';
 import { getChapterContent } from '../tracks/chapters.service';
 import { getTrack } from '../tracks/tracks.service';
@@ -174,6 +175,10 @@ export const overview = async (student: UserRow, access: Access, now = new Date(
         score: last(s)?.score ?? null,
         passed: last(s)?.passed ?? null,
       })),
+    placements: (await placementsForParent(student.id, track)).map((p) => ({
+      ...p,
+      raised: p.raised.map((r) => ({ chapter: chapterRef(track, r.chapter), said: r.said })),
+    })),
   };
   return { ...base, full };
 };

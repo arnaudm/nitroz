@@ -1,9 +1,10 @@
+import fs from 'node:fs';
 import path from 'node:path';
 
 import { findChaptersDir, getTrack } from '../app/features/tracks/tracks.service';
 import { problemsOf } from './declared-checks';
 import type { Problem } from './declared-checks';
-import { loadDeclaredChapter } from './declared-sheet';
+import { loadDeclaredChapter, PLACEMENT_FILES } from './declared-sheet';
 import type { DeclaredChapter } from './declared-sheet';
 
 // Un parcours lu en entier, comme le site le lit : ses chapitres et ce que le test des
@@ -39,5 +40,12 @@ export const readTrackContent = (code: string): TrackContent => {
     .flatMap((s) => s.chapters)
     .filter((c) => c.available && c.dir)
     .map((c) => loadDeclaredChapter(c.code, path.join(findChaptersDir(), code, c.dir!)));
-  return { code, chapters, problems: chapters.flatMap(problemsOf), refs: refsOf(chapters) };
+  // Le bilan d'entrée d'une matière est une fiche comme une autre pour le test des fiches,
+  // sous un code qui n'est pas celui d'un chapitre (US-59).
+  const placements = track.subjects
+    .map((s) => path.join(findChaptersDir(), code, s.code))
+    .filter((dir) => fs.existsSync(path.join(dir, 'bilan.md')))
+    .map((dir) => loadDeclaredChapter('BILAN', dir, PLACEMENT_FILES));
+  const all = [...chapters, ...placements];
+  return { code, chapters: all, problems: all.flatMap(problemsOf), refs: refsOf(all) };
 };

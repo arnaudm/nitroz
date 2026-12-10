@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 104">
+<text class="mesure" x="4" y="22">Le tout</text>
+<rect x="4" y="28" width="242" height="22"/>
+<text class="acc-t" x="125" y="43" text-anchor="middle">26 €</text>
+<line class="pointille" x1="125" y1="50" x2="125" y2="62"/>
+<rect class="acc" x="4" y="62" width="121" height="22" fill="none"/>
+<text class="mesure" x="64" y="77" text-anchor="middle">14 €</text>
+<rect x="125" y="62" width="121" height="22"/>
+<text class="mesure" x="186" y="77" text-anchor="middle">?</text>
+<text class="mesure" x="4" y="98">la part connue</text>
+<text class="mesure" x="246" y="98" text-anchor="end">la part cherchée</text>
+</svg>
