@@ -35,7 +35,8 @@ et `e2e/` arrivent avec le `CLAUDE.md` de leur paquet.
   test rouge hors de son travail se relance, puis se signale.
 - **Le produit** : règles en tête de `docs/03-specs/backlog.md` ; « 3ème » pour la
   classe. La réponse attendue ne part jamais vers le navigateur avant le
-  corrigé.
+  corrigé. Le bilan d'entrée ordonne le parcours, il ne le verrouille jamais :
+  ce qu'il change tient dans `liftChapters`.
 - **Rapport** : court, en français — ce qui a changé, les vérifications et leur
   résultat réel, ce qui n'a pas été vérifié, ce qui reste.
 
