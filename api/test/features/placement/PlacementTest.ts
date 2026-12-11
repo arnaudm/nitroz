@@ -9,6 +9,7 @@ import type { Access } from '../../../app/models/Follower';
 import Placement from '../../../app/models/Placement';
 import PlacementAnswer from '../../../app/models/PlacementAnswer';
 import User from '../../../app/models/User';
+import { isRemedialChapter } from '../../../app/shared/chapter-codes';
 
 dev.test();
 
@@ -269,6 +270,32 @@ describe('api/placement', function () {
       assert.ok(raised.includes('M0a'));
       assert.ok(raised.every((c, i) => raised.indexOf(c) === i));
       assert.strictEqual(res.data.chapter.code, raised[0]);
+    });
+
+    it('ne remonte rien pour une seule réponse à revoir dans un exercice', async () => {
+      const student = await createStudent();
+      for (const exercise of sheet().exercises) {
+        const answers = answersFor(exercise.number, true);
+        if (exercise.number === 1 && answers.length > 1) {
+          answers[0]!.value = 'réponse fausse';
+        }
+        await save(student.id, exercise.number, answers);
+      }
+
+      await finish(student.id);
+
+      const placement = await Placement.where({ student_id: student.id }).first();
+      assert.deepStrictEqual(placement!.raised, []);
+    });
+
+    it('ne propose pas un chapitre de rattrapage que le bilan n’a pas remonté', async () => {
+      const student = await createStudent();
+      await fillAll(student.id, true);
+
+      const res = await finish(student.id);
+
+      assert.strictEqual(res.statusCode, 200);
+      assert.ok(!isRemedialChapter(res.data.chapter.code));
     });
 
     it('classe « reconstruit » une réponse juste mais trop lente', async () => {
