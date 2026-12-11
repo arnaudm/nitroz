@@ -186,12 +186,17 @@ const raisedBySubject = async (student: Instance<UserRow>) => {
   return bySubject;
 };
 
-// Les matières du parcours, les chapitres remontés par le bilan en tête. C'est le seul
-// point d'entrée : les règles qui choisissent un chapitre lisent ce catalogue.
+// Les matières du parcours, les chapitres remontés par le bilan en tête et les chapitres
+// de rattrapage qu'il n'a pas remontés retirés. C'est le seul point d'entrée : les règles
+// qui choisissent un chapitre lisent ce catalogue.
 export const orderedSubjects = async (student: Instance<UserRow>): Promise<Subject[]> => {
-  const subjects = getTrack(student.track ?? '')?.subjects ?? [];
-  const raised = await raisedBySubject(student);
-  return raised.size === 0 ? subjects : liftChapters(subjects, raised);
+  const track = student.track ?? '';
+  const subjects = getTrack(track)?.subjects ?? [];
+  const [raised, progress] = await Promise.all([
+    raisedBySubject(student),
+    ChapterProgress.where({ student_id: student.id, track }).list(),
+  ]);
+  return liftChapters(subjects, raised, new Set(progress.map((p) => p.chapter)));
 };
 
 // Ce que le bilan a trouvé, dit au parent sans jugement sur l'enfant (US-59) : ce qui est

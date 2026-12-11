@@ -7,6 +7,10 @@
 
 export const CHAPTER_CODE = /^[A-Z]\d[\da-z]$/;
 
+// Un chapitre de rattrapage : le rang 0 et une lettre (`M0a`), la convention de
+// chapitres/README.md. Il ne se propose que si le bilan l'a remonté (US-59).
+export const isRemedialChapter = (code: string) => /^[A-Z]0[a-z]$/.test(code);
+
 export const QUESTION_REF = /^[A-Z]\d[\da-z]-f[12]-ex\d+-[a-z]+$/;
 
 // La même référence, découpée : chapitre, feuille, exercice, question
