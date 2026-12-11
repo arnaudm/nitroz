@@ -3,8 +3,7 @@ import type { ApiHandler } from '@igojs/server';
 import type { Request, Response } from 'express';
 
 import Friendship from '../../models/Friendship';
-import User from '../../models/User';
-import { studentUser } from '../../shared/acting-user';
+import { studentUser, viewerOf } from '../../shared/acting-user';
 import * as dto from './friends.dto';
 import * as service from './friends.service';
 
@@ -136,7 +135,7 @@ export const showLink: ApiHandler<{ params: typeof dto.LinkParams }> = async (
     await service.countMiss(key);
     return void sendProblem(res, 404, { type: FRIEND_CODE_UNKNOWN });
   }
-  const viewer = req.session?.userId ? await User.find(req.session.userId) : null;
+  const viewer = await viewerOf(req);
   const relation: dto.FriendLink['relation'] = !viewer
     ? 'visitor'
     : viewer.role !== 'student'

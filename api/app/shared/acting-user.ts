@@ -38,15 +38,35 @@ export const actingUser = async <P>(req: Request<P>, res: Response): Promise<Act
   if (childId === undefined) {
     return { authenticated, acting: authenticated };
   }
-  const child = await User.find(childId);
+  const child = await linkedChild(authenticated, childId);
   // L'enfant a disparu ou n'est plus porté : on quitte la bascule sans
   // déconnecter l'adulte, qui est toujours authentifié.
-  if (!child || child.linked_to !== authenticated.id) {
+  if (!child) {
     delete req.session!.actingAs;
     sendProblem(res, 403, { type: NOT_LINKED });
     return null;
   }
   return { authenticated, acting: child };
+};
+
+const linkedChild = async (authenticated: Instance<UserRow>, childId: number) => {
+  const child = await User.find(childId);
+  return child && child.linked_to === authenticated.id ? child : null;
+};
+
+// Pour une route publique : qui regarde, enfant rattaché compris ; null pour un visiteur.
+// Ne répond jamais : une bascule qui ne tient plus montre la page à l'adulte.
+export const viewerOf = async <P>(req: Request<P>) => {
+  const userId = req.session?.userId;
+  const authenticated = userId ? await User.find(userId) : null;
+  if (!authenticated) {
+    return null;
+  }
+  const childId = req.session?.actingAs;
+  if (childId === undefined) {
+    return authenticated;
+  }
+  return (await linkedChild(authenticated, childId)) ?? authenticated;
 };
 
 // Pour une route d'élève : le compte qui agit, enfant rattaché compris.

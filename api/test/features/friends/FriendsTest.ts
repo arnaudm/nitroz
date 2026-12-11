@@ -304,6 +304,24 @@ describe('api/friends', function () {
       assert.strictEqual(await relation(adult.id), 'adult');
     });
 
+    it('voit l’enfant, et non l’adulte, dans l’espace d’un enfant rattaché (US-58)', async () => {
+      const leo = await createStudent('Léo', 'K7P3QX');
+      const parent = await User.create({ role: 'follower', email: 'parent@example.com' });
+      // créer l'enfant ouvre la session sur son espace
+      const session: { userId: number; actingAs?: number } = { userId: parent.id };
+      await agent.post('/api/family/children', {
+        session,
+        body: { firstName: 'Lila', track: '3eme-2026-2027', avatar: 'cat' },
+      });
+      const lila = session.actingAs!;
+
+      const viewed = async () =>
+        (await agent.get('/api/friend-links/K7P3QX', { session })).data.relation;
+      assert.strictEqual(await viewed(), 'none');
+      await befriend(leo.id, lila);
+      assert.strictEqual(await viewed(), 'friend');
+    });
+
     it('dit quand qui invite a déjà 30 amis', async () => {
       const leo = await createStudent('Léo', 'K7P3QX');
       for (let i = 0; i < 30; i++) {
