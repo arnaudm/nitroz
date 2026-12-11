@@ -9,6 +9,7 @@ import StudySession from '../../models/StudySession';
 import type { StudySessionKind } from '../../models/StudySession';
 import type { UserRow } from '../../models/User';
 import { parisTodayYmd, toYmd } from '../../shared/dates';
+import { setAsideChapters } from '../today/set-aside.service';
 import { getChapterContent } from '../tracks/chapters.service';
 import { findChaptersDir, getTrack } from '../tracks/tracks.service';
 
@@ -59,6 +60,7 @@ export const listChapters = async (student: Instance<UserRow>) => {
     ChapterProgress.where({ student_id: student.id, track }).list(),
     ongoingOf(student.id),
   ]);
+  const aside = await setAsideChapters(student.id, rows, parisTodayYmd());
   const codes = new Set(rows.map((r) => r.chapter));
   if (ongoing && ongoing.track === track) {
     codes.add(ongoing.chapter);
@@ -73,6 +75,7 @@ export const listChapters = async (student: Instance<UserRow>) => {
           content,
           stars: progress?.stars ?? 0,
           next: progress ? nextOf(progress.next_kind, progress.due_on) : null,
+          setAside: aside.has(code),
           mastered: !!progress && progress.next_kind === null,
           ongoing: ongoing?.chapter === code,
         }
@@ -137,6 +140,9 @@ export const chapterDetail = async (student: Instance<UserRow>, code: string) =>
     stars: progress?.stars ?? 0,
     starsWon: stars,
     next: progress ? nextOf(progress.next_kind, progress.due_on) : null,
+    setAside: progress
+      ? (await setAsideChapters(student.id, [progress], parisTodayYmd())).has(code)
+      : false,
     started: !!progress || ongoing?.chapter === code,
     mastered: kind === null,
     ongoing: ongoing?.chapter === code,

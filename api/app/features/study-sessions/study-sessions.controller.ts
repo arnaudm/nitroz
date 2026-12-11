@@ -24,6 +24,8 @@ const SINGLE_CHOICE = '/problems/single-choice';
 const SESSION_STOPPED = '/problems/study-session-stopped';
 // le bilan d'entrée de la matière n'est pas passé : il ne se saute pas (US-59)
 const PLACEMENT_FIRST = '/problems/placement-first';
+// « plus tard » hors du bilan d'une feuille 1 perdue au 3e essai (US-62)
+const SET_ASIDE_NOT_ALLOWED = '/problems/set-aside-not-allowed';
 
 // L'élève connecté, ou la réponse qui dit pourquoi pas
 const respond = async (res: Response<dto.StudySession>, session: StudySessionRow, status = 200) => {
@@ -267,3 +269,23 @@ answerKey.params = dto.SessionId;
 
 export const finish = afterResult(service.finish);
 finish.params = dto.SessionId;
+
+export const setAside: ApiHandler<{ params: typeof dto.SessionId }> = async (
+  req,
+  res: Response<dto.StudySession>,
+) => {
+  const student = await studentOnly(req, res);
+  if (!student) {
+    return;
+  }
+  const session = await own(student.id, req.params.id);
+  if (!session) {
+    return void sendProblem(res, 404, { type: SESSION_NOT_FOUND });
+  }
+  const result = await service.setAsideChapter(session);
+  if ('error' in result) {
+    return void sendProblem(res, 409, { type: SET_ASIDE_NOT_ALLOWED });
+  }
+  await respond(res, result.session);
+};
+setAside.params = dto.SessionId;

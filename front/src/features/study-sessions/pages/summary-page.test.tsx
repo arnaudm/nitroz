@@ -1,4 +1,5 @@
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 
@@ -10,6 +11,7 @@ import type { StudySession, Summary } from '../types';
 import { SummaryPage } from './summary-page';
 
 const aSummary = (overrides: Partial<Summary> = {}): Summary => ({
+  setAside: null,
   passed: true,
   graded: true,
   score: 85,
@@ -40,6 +42,9 @@ const finished = (summary: Summary | null, stars = 1): StudySession => ({
   result: null,
   summary,
 });
+
+const resisting = (setAside: Summary['setAside']) =>
+  finished(aSummary({ setAside, passed: false, star: null, score: 40, attempts: 3 }), 0);
 
 const LAST_FINISHED = '/api/study-sessions/last-finished';
 
@@ -143,6 +148,87 @@ describe('SummaryPage', () => {
     await expect
       .poll(() => screen.getByTestId('location').textContent)
       .toBe('/chapitre/M01/seance/cours');
+  });
+
+  describe('un chapitre qui résiste (US-62)', () => {
+    it('propose le choix, « Je le reprends demain » en action principale', async () => {
+      renderSummary(resisting('offer'));
+
+      expect(await screen.findByText('Ce chapitre résiste.')).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'Je le reprends demain' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'J’y reviens plus tard' })).toBeInTheDocument();
+    });
+
+    it('ne montre pas la mascotte : l’élève vient de rater', async () => {
+      renderSummary(resisting('offer'));
+
+      await screen.findByText('Ce chapitre résiste.');
+      expect(document.querySelector('[data-mascot]')).toBeNull();
+    });
+
+    it('remplace le « ça revient demain » par le choix', async () => {
+      renderSummary(resisting('offer'));
+
+      await screen.findByText('Ce chapitre résiste.');
+      expect(screen.queryByText(/Prochaine étape pour ce chapitre/)).toBeNull();
+      expect(screen.queryByText(/La feuille reviendra bientôt/)).toBeNull();
+    });
+
+    it('ne rappelle ni la note ni le nombre d’essais', async () => {
+      renderSummary(resisting('offer'));
+
+      await screen.findByText('Ce chapitre résiste.');
+      expect(screen.queryByText(/40 %/)).toBeNull();
+      expect(screen.queryByText(/3 essais/)).toBeNull();
+    });
+
+    it('« plus tard » enregistre le choix et le dit', async () => {
+      const session = resisting('offer');
+      server.use(http.get(LAST_FINISHED, () => HttpResponse.json(session)));
+      server.use(
+        http.post('/api/study-sessions/:id/set-aside', () =>
+          HttpResponse.json({ ...session, summary: { ...session.summary!, setAside: 'done' } }),
+        ),
+      );
+      renderAt();
+
+      await userEvent.click(await screen.findByRole('button', { name: 'J’y reviens plus tard' }));
+
+      expect(
+        await screen.findByText('D’accord. On le remettra dans tes séances plus tard.'),
+      ).toBeInTheDocument();
+    });
+
+    it('signale un choix qui n’a pas pu être enregistré', async () => {
+      const session = resisting('offer');
+      server.use(http.get(LAST_FINISHED, () => HttpResponse.json(session)));
+      server.use(
+        http.post('/api/study-sessions/:id/set-aside', () =>
+          problem(409, '/problems/set-aside-not-allowed'),
+        ),
+      );
+      renderAt();
+
+      await userEvent.click(await screen.findByRole('button', { name: 'J’y reviens plus tard' }));
+
+      expect(await screen.findByRole('alert')).toHaveTextContent(/n’a pas pu être enregistré/);
+    });
+
+    it('annonce la mise de côté que le site a prise, sans rien demander', async () => {
+      renderSummary(resisting('forced'));
+
+      expect(
+        await screen.findByText('On met ce chapitre de côté, on le reprendra plus tard.'),
+      ).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'J’y reviens plus tard' })).toBeNull();
+    });
+
+    it('ne propose rien sur une séance réussie', async () => {
+      renderSummary(finished(aSummary()));
+
+      await screen.findByText(/Première étoile/);
+      expect(screen.queryByText('Ce chapitre résiste.')).toBeNull();
+    });
   });
 
   it('signale une erreur serveur', async () => {

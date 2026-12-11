@@ -100,6 +100,9 @@ export interface StudySession {
   } | null;
   // le bilan, une fois la séance terminée
   summary: {
+    // le chapitre résiste (US-62) : le choix proposé, le choix fait, ou la mise de côté
+    // que le site a prise lui-même
+    setAside: 'offer' | 'done' | 'forced' | null;
     passed: boolean;
     graded: boolean;
     score: number | null;

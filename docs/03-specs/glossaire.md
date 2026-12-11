@@ -34,6 +34,7 @@ Un terme métier a toujours la même traduction :
 | note | `score` |
 | étoile, progression | `star`, `progress` |
 | progression d'un chapitre (étoiles, prochaine étape) | `chapter_progress` |
+| mise de côté d'un chapitre qui résiste, et son retour | `set_aside` (`set_aside_at`, `set_aside_after`) |
 | « pas compris » (signalé depuis une explication) | `confusion` |
 | signalement d'une erreur dans une fiche | `error_report` |
 | changement d'adresse e-mail | `email_change` |

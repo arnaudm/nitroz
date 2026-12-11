@@ -13,7 +13,13 @@ export type Next = { kind: Kind; dueOn: string | null } | null;
 
 export interface ChapterList {
   today: string;
-  chapters: (ChapterRef & { stars: number; next: Next; mastered: boolean; ongoing: boolean })[];
+  chapters: (ChapterRef & {
+    stars: number;
+    next: Next;
+    setAside: boolean;
+    mastered: boolean;
+    ongoing: boolean;
+  })[];
 }
 
 export interface Chapter extends ChapterRef {
@@ -21,6 +27,7 @@ export interface Chapter extends ChapterRef {
   stars: number;
   starsWon: ({ star: number; worksheet: number; date: string; score: number | null } | null)[];
   next: Next;
+  setAside: boolean;
   started: boolean;
   mastered: boolean;
   ongoing: boolean;
@@ -51,9 +58,18 @@ const EARLY_ACTIONS: Record<Exclude<Kind, 'new'>, string> = {
 };
 
 // L'étape d'un chapitre commencé, pas encore due : elle se fait quand même, mais en second (D3)
-export const earlyStep = (c: Pick<Chapter, 'today' | 'next' | 'ongoing' | 'mastered'>) => {
+export const earlyStep = (
+  c: Pick<Chapter, 'today' | 'next' | 'ongoing' | 'mastered' | 'setAside'>,
+) => {
   const next = c.next;
-  if (c.ongoing || c.mastered || !next?.dueOn || next.kind === 'new' || next.dueOn <= c.today) {
+  if (
+    c.ongoing ||
+    c.mastered ||
+    c.setAside ||
+    !next?.dueOn ||
+    next.kind === 'new' ||
+    next.dueOn <= c.today
+  ) {
     return null;
   }
   return {

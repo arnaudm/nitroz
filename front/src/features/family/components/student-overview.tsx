@@ -194,7 +194,7 @@ export function StudentOverview({ student, onSeen, seeing, onEnter, entering }: 
           {full && (
             <section className={panel}>
               <h3 className={panelTitle}>Où ça bloque</h3>
-              {full.blocked.length === 0 ? (
+              {full.blocked.length === 0 && full.setAside.length === 0 ? (
                 <p className="text-muted">Rien de bloqué pour l’instant.</p>
               ) : (
                 <ul className={rows}>
@@ -205,6 +205,20 @@ export function StudentOverview({ student, onSeen, seeing, onEnter, entering }: 
                         <small className="block text-xs text-muted">
                           {KINDS[b.kind].label}, 3 essais sans réussir
                           {b.score !== null && ` (${b.score} %)`}
+                        </small>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {full.setAside.length > 0 && (
+                <ul className={rows}>
+                  {full.setAside.map((a) => (
+                    <li key={a.chapter.code} data-m={a.chapter.subject} className={row}>
+                      <span className="grow">
+                        <ChapterName chapter={a.chapter} />
+                        <small className="block text-xs text-muted">
+                          Mis de côté, revient le {shortDate(a.back)}
                         </small>
                       </span>
                     </li>

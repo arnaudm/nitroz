@@ -20,6 +20,7 @@ const list: ChapterList = {
       subjectName: 'Français',
       stars: 3,
       next: null,
+      setAside: false,
       mastered: true,
       ongoing: false,
     },
@@ -30,6 +31,7 @@ const list: ChapterList = {
       subjectName: 'Mathématiques',
       stars: 1,
       next: { kind: 'worksheet2', dueOn: '2026-11-29' },
+      setAside: false,
       mastered: false,
       ongoing: false,
     },
@@ -71,6 +73,19 @@ describe('ChaptersPage', () => {
     expect(screen.getByRole('link', { name: 'Commencer un autre chapitre' })).toBeInTheDocument();
     // le chapitre terminé attend, replié
     expect(screen.queryByRole('link', { name: /F01/ })).not.toBeInTheDocument();
+  });
+
+  it('dit qu’un chapitre mis de côté revient, sans date (US-62)', async () => {
+    const aside: ChapterList = {
+      ...list,
+      chapters: [{ ...list.chapters[1], setAside: true }],
+    };
+    server.use(http.get('/api/chapters', () => HttpResponse.json(aside)));
+
+    renderWithProviders(<ChaptersPage />);
+
+    expect(await screen.findByText('Tu y reviendras plus tard')).toBeInTheDocument();
+    expect(screen.queryByText(/Feuille 2, dans/)).not.toBeInTheDocument();
   });
 
   it('met d’abord la séance en cours, puis ce qui est dû, puis le reste par date', async () => {

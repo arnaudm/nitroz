@@ -25,7 +25,13 @@ type Next = { kind: StudySessionKind; dueOn: string | null } | null;
 
 export interface ChapterList {
   today: string;
-  chapters: (ChapterRef & { stars: number; next: Next; mastered: boolean; ongoing: boolean })[];
+  chapters: (ChapterRef & {
+    stars: number;
+    next: Next;
+    setAside: boolean;
+    mastered: boolean;
+    ongoing: boolean;
+  })[];
 }
 
 export const serializeList = (
@@ -37,6 +43,7 @@ export const serializeList = (
     ...refOf(c.content),
     stars: c.stars,
     next: c.next,
+    setAside: c.setAside,
     mastered: c.mastered,
     ongoing: c.ongoing,
   })),
@@ -47,6 +54,7 @@ export interface Chapter extends ChapterRef {
   stars: number;
   starsWon: ({ star: number; worksheet: number; date: string; score: number | null } | null)[];
   next: Next;
+  setAside: boolean;
   started: boolean;
   mastered: boolean;
   ongoing: boolean;
@@ -69,6 +77,7 @@ export const serialize = (
   stars: detail.stars,
   starsWon: detail.starsWon,
   next: detail.next,
+  setAside: detail.setAside,
   started: detail.started,
   mastered: detail.mastered,
   ongoing: detail.ongoing,

@@ -10,6 +10,9 @@ export interface ChapterProgressRow {
   stars: number;
   next_kind: StudySessionKind | null;
   due_on: Date | null;
+  // mis de côté (US-62) : le jour du départ, et les séances terminées à ce moment-là
+  set_aside_at: Date | null;
+  set_aside_after: number | null;
   started_at: Date;
   updated_at: Date;
 }
@@ -24,6 +27,8 @@ class ChapterProgress extends Model<ChapterProgressRow>({
     'stars',
     'next_kind',
     'due_on',
+    'set_aside_at',
+    'set_aside_after',
     'started_at',
     'updated_at',
   ],

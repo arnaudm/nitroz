@@ -1,7 +1,16 @@
 import assert from 'assert';
 
-import { nextProgress, outcomeOf } from '../../../app/features/study-sessions/progress.rules';
+import {
+  SET_ASIDE_MAX_DAYS,
+  SET_ASIDE_SESSIONS,
+  canSetAside,
+  nextProgress,
+  outcomeOf,
+  setAsideOver,
+  setAsideUntil,
+} from '../../../app/features/study-sessions/progress.rules';
 import type { StudySessionKind } from '../../../app/models/StudySession';
+import { addDays as addDaysTo } from '../../../app/shared/dates';
 
 // Les séances d'un chapitre, l'une après l'autre : [jour, réussie] ; l'étape vient du chapitre
 const replay = (sessions: [day: string, passed: boolean][]) => {
@@ -91,5 +100,37 @@ describe('study-sessions/progress.rules', function () {
         [3, null, null],
       ],
     );
+  });
+
+  describe('mettre un chapitre de côté (US-62)', () => {
+    it('propose le choix après trois essais perdus sur la feuille 1', () => {
+      assert.strictEqual(canSetAside('new', false, 3), true);
+      assert.strictEqual(canSetAside('retry', false, 3), true);
+    });
+
+    it('ne propose rien avant le troisième essai', () => {
+      assert.strictEqual(canSetAside('new', false, 1), false);
+      assert.strictEqual(canSetAside('new', false, 2), false);
+    });
+
+    it('ne propose rien sur une feuille réussie, ni sur une feuille non notée', () => {
+      assert.strictEqual(canSetAside('new', true, 3), false);
+      assert.strictEqual(canSetAside('new', null, 3), false);
+    });
+
+    it('ne propose rien sur la feuille 2 ni sur la révision : une étoile est déjà gagnée', () => {
+      assert.strictEqual(canSetAside('worksheet2', false, 3), false);
+      assert.strictEqual(canSetAside('review', false, 3), false);
+    });
+
+    it('le chapitre revient après sept séances terminées', () => {
+      const mark = { after: 10 };
+      assert.strictEqual(setAsideOver(mark, 16), false);
+      assert.strictEqual(setAsideOver(mark, 10 + SET_ASIDE_SESSIONS), true);
+    });
+
+    it('la borne du mois est une date, posée dans due_on', () => {
+      assert.strictEqual(setAsideUntil('2026-12-01'), addDaysTo('2026-12-01', SET_ASIDE_MAX_DAYS));
+    });
   });
 });

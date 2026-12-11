@@ -28,6 +28,8 @@ export interface FullView {
   reward: { label: string; sessionsLeft: number } | null;
   rewardsToGive: { label: string }[];
   blocked: { chapter: ChapterRef; kind: Kind; score: number | null }[];
+  // mis de côté (US-62) : la date de retour est une estimation, au rythme de l'élève
+  setAside: { chapter: ChapterRef; back: string }[];
   // le prénom de ses amis sur Nitroz (US-53)
   friends: string[];
   confusions: {

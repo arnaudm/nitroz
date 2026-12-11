@@ -12,7 +12,7 @@ import { aiClient } from '../../../app/shared/ai';
 import type { Message } from '../../../app/shared/ai';
 
 import { getWorksheetForm } from '../../../app/features/tracks/chapters.service';
-import { parisToday } from '../../../app/shared/dates';
+import { parisToday, parisTodayYmd, toYmd } from '../../../app/shared/dates';
 import { outbox } from '../../../app/shared/mail';
 
 dev.test();
@@ -925,6 +925,27 @@ describe('api/study-sessions, la correction', function () {
 const post = (userId: number, id: number, path: string) =>
   agent.post(`/api/study-sessions/${id}/${path}`, { session: { userId } });
 
+// Une feuille 1 perdue à ses trois essais, puis terminée : le bilan propose alors le choix
+const failThrice = async (chapter = 'M01') => {
+  const { student, session } = await atWorksheet(chapter);
+  const wrong = {
+    ...M01_F1,
+    'M01-f1-ex1-a': '0',
+    'M01-f1-ex1-b': '0',
+    'M01-f1-ex1-c': '0',
+    'M01-f1-ex1-d': '0',
+  };
+  await fillWorksheet(student.id, session, wrong);
+  await submit(student.id, session.id);
+  for (let i = 0; i < 2; i++) {
+    await save(student.id, session.id, 'M01-f1-ex1-a', '1');
+    await submit(student.id, session.id);
+  }
+  await post(student.id, session.id, 'answer-key');
+  const finished = await post(student.id, session.id, 'finish');
+  return { student, session, finished };
+};
+
 describe('api/study-sessions, le corrigé et le bilan', function () {
   it('refuse le corrigé avant l’heure (403), puis le donne avec les questions à revoir', async () => {
     const { student, session } = await atWorksheet();
@@ -960,6 +981,7 @@ describe('api/study-sessions, le corrigé et le bilan', function () {
 
     assert.strictEqual(res.data.step, 'summary');
     assert.deepStrictEqual(res.data.summary, {
+      setAside: null,
       passed: true,
       graded: true,
       score: 100,
@@ -1053,6 +1075,182 @@ describe('api/study-sessions, le corrigé et le bilan', function () {
     }).first();
     assert.strictEqual(progress?.stars, 0);
     assert.strictEqual(progress?.next_kind, 'retry');
+  });
+
+  describe('mettre un chapitre de côté (US-62)', function () {
+    it('propose le choix au bilan d’une feuille perdue au 3e essai', async () => {
+      const { finished } = await failThrice();
+
+      assert.strictEqual(finished.data.summary.setAside, 'offer');
+    });
+
+    it('« plus tard » sort le chapitre des séances du jour, et le bilan le dit', async () => {
+      const { student, session } = await failThrice();
+
+      const res = await post(student.id, session.id, 'set-aside');
+
+      assert.strictEqual(res.statusCode, 200);
+      assert.strictEqual(res.data.summary.setAside, 'done');
+      const progress = await ChapterProgress.where({
+        student_id: student.id,
+        chapter: 'M01',
+      }).first();
+      assert.ok(progress?.set_aside_at, 'le chapitre porte sa marque');
+      // la séance faite aujourd'hui reste à l'écran ; c'est la suivante qui ne se propose plus
+      const today = await agent.get('/api/today', { session: { userId: student.id } });
+      assert.ok(
+        !today.data.sessions.some(
+          (s: { chapter: { code: string }; status: string }) =>
+            s.chapter.code === 'M01' && s.status !== 'done',
+        ),
+        'M01 ne se propose plus',
+      );
+    });
+
+    it('rejoué, « plus tard » ne repousse pas le retour', async () => {
+      const { student, session } = await failThrice();
+      await post(student.id, session.id, 'set-aside');
+      const first = await ChapterProgress.where({
+        student_id: student.id,
+        chapter: 'M01',
+      }).first();
+
+      await post(student.id, session.id, 'set-aside');
+
+      const again = await ChapterProgress.where({
+        student_id: student.id,
+        chapter: 'M01',
+      }).first();
+      assert.strictEqual(again?.set_aside_after, first?.set_aside_after);
+    });
+
+    it('un chapitre mis de côté se reprend avant son retour, et la marque tombe', async () => {
+      const { student, session } = await failThrice();
+      await post(student.id, session.id, 'set-aside');
+
+      // US-17 : le chapitre reste ouvert, l'élève peut le relancer quand il veut
+      const relaunched = await agent.post('/api/study-sessions', {
+        session: { userId: student.id },
+        body: { chapter: 'M01', origin: 'chosen' },
+      });
+
+      assert.strictEqual(relaunched.statusCode, 201);
+      const progress = await ChapterProgress.where({
+        student_id: student.id,
+        chapter: 'M01',
+      }).first();
+      assert.strictEqual(progress?.set_aside_at, null, 'reprendre le chapitre le remet en jeu');
+      // le dueOn du mois tombe avec la marque : sinon le chapitre resterait écarté
+      assert.ok(
+        progress?.due_on && toYmd(progress.due_on) <= parisTodayYmd(),
+        'la date du mois ne retient plus le chapitre',
+      );
+    });
+
+    it('à la troisième séance ratée d’affilée, met de côté sans demander', async () => {
+      const { student, session } = await failThrice();
+      // deux séances ratées de plus sur le même chapitre
+      let last = session;
+      for (const _ of [2, 3]) {
+        const again = await agent.post('/api/study-sessions', {
+          session: { userId: student.id },
+          body: { chapter: 'M01', origin: 'chosen' },
+        });
+        const atSheet = await post(student.id, again.data.id, 'lesson-read');
+        const wrong = Object.fromEntries(
+          Object.keys(M01_F1).map((ref) => [ref, M01_F1[ref] === null ? 'mon calcul' : '0']),
+        );
+        await fillWorksheet(student.id, atSheet.data, wrong);
+        await submit(student.id, again.data.id);
+        for (let i = 0; i < 2; i++) {
+          await save(student.id, again.data.id, 'M01-f1-ex1-a', `9${i}`);
+          await submit(student.id, again.data.id);
+        }
+        await post(student.id, again.data.id, 'answer-key');
+        last = (await post(student.id, again.data.id, 'finish')).data;
+      }
+
+      assert.strictEqual(last.summary.setAside, 'forced');
+      const progress = await ChapterProgress.where({
+        student_id: student.id,
+        chapter: 'M01',
+      }).first();
+      assert.ok(progress?.set_aside_at, 'le chapitre est de côté sans que l’élève l’ait demandé');
+    });
+
+    it('les étoiles et la série ne changent pas quand on met de côté', async () => {
+      const { student, session } = await failThrice();
+      const before = await ChapterProgress.where({
+        student_id: student.id,
+        chapter: 'M01',
+      }).first();
+
+      const res = await post(student.id, session.id, 'set-aside');
+
+      const after = await ChapterProgress.where({
+        student_id: student.id,
+        chapter: 'M01',
+      }).first();
+      assert.strictEqual(after?.stars, before?.stars);
+      // la séance a été faite : elle compte toujours pour la semaine et la série
+      assert.strictEqual(res.data.summary.week.done, 1);
+      assert.strictEqual(res.data.summary.sessionsToday, 1);
+    });
+
+    it('refuse « plus tard » depuis un bilan périmé, le chapitre ayant avancé', async () => {
+      const { student, session } = await failThrice();
+      // l'élève reprend et réussit : le chapitre passe à la feuille 2
+      const relaunched = await agent.post('/api/study-sessions', {
+        session: { userId: student.id },
+        body: { chapter: 'M01', origin: 'chosen' },
+      });
+      const atSheet = await post(student.id, relaunched.data.id, 'lesson-read');
+      await fillWorksheet(student.id, atSheet.data, M01_F1);
+      await submit(student.id, relaunched.data.id);
+      await post(student.id, relaunched.data.id, 'answer-key');
+      await post(student.id, relaunched.data.id, 'finish');
+
+      // l'ancien bilan est resté ouvert dans un onglet
+      const res = await post(student.id, session.id, 'set-aside');
+
+      assert.strictEqual(res.statusCode, 409);
+      const progress = await ChapterProgress.where({
+        student_id: student.id,
+        chapter: 'M01',
+      }).first();
+      assert.strictEqual(progress?.set_aside_at, null);
+      assert.strictEqual(progress?.next_kind, 'worksheet2');
+    });
+
+    it('refuse « plus tard » sur une feuille réussie (409)', async () => {
+      const { student, session } = await atWorksheet();
+      await fillWorksheet(student.id, session, M01_F1);
+      await submit(student.id, session.id);
+      await post(student.id, session.id, 'answer-key');
+      await post(student.id, session.id, 'finish');
+
+      const res = await post(student.id, session.id, 'set-aside');
+
+      assert.strictEqual(res.statusCode, 409);
+      assert.strictEqual(res.data.type, '/problems/set-aside-not-allowed');
+    });
+
+    it('refuse « plus tard » avant le bilan (409)', async () => {
+      const { student, session } = await atWorksheet();
+
+      const res = await post(student.id, session.id, 'set-aside');
+
+      assert.strictEqual(res.statusCode, 409);
+    });
+
+    it('ne met pas de côté le chapitre d’un autre élève (404)', async () => {
+      const { session } = await failThrice();
+      const other = await createStudent('ines@example.com');
+
+      const res = await post(other.id, session.id, 'set-aside');
+
+      assert.strictEqual(res.statusCode, 404);
+    });
   });
 
   it('ne termine pas une séance avant le corrigé', async () => {

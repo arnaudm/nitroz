@@ -65,6 +65,27 @@ describe('today.rules', function () {
       });
     });
 
+    it('ne propose pas un chapitre mis de côté : son dueOn est au mois (US-62)', () => {
+      const progress = [
+        { chapter: 'M01', nextKind: 'retry' as const, dueOn: '2026-12-24' },
+        { chapter: 'F01', nextKind: 'worksheet2' as const, dueOn: '2026-11-24' },
+      ];
+
+      assert.deepStrictEqual(proposeSession('2026-11-24', progress, SUBJECTS, new Set()), {
+        chapter: 'F01',
+        kind: 'worksheet2',
+      });
+    });
+
+    it('le reprend quand il est revenu : son dueOn est retombé à aujourd’hui', () => {
+      const progress = [{ chapter: 'M01', nextKind: 'retry' as const, dueOn: '2026-11-24' }];
+
+      assert.deepStrictEqual(proposeSession('2026-11-24', progress, SUBJECTS, new Set()), {
+        chapter: 'M01',
+        kind: 'retry',
+      });
+    });
+
     it('à date égale, suit l’ordre des matières puis celui des chapitres', () => {
       const progress = [
         { chapter: 'H01', nextKind: 'worksheet2' as const, dueOn: '2026-11-24' },
