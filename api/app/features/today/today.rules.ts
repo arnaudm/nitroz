@@ -83,6 +83,8 @@ export const proposeSession = (
 ): Proposal | null => {
   const rank = new Map(subjects.flatMap((s) => s.chapters).map((c, i) => [c.code, i]));
   const rankOf = (chapter: string) => rank.get(chapter) ?? rank.size;
+  // Un chapitre mis de côté (US-62) porte un `dueOn` à un mois : c'est lui qui l'écarte,
+  // et il retombe à aujourd'hui dès que le chapitre revient.
   const due = progress
     .filter((p) => p.nextKind && p.dueOn && p.dueOn <= today && !exclude.has(p.chapter))
     .toSorted(

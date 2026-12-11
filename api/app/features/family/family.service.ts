@@ -11,11 +11,13 @@ import StudySession from '../../models/StudySession';
 import type { StudySessionRow } from '../../models/StudySession';
 import User from '../../models/User';
 import type { UserRow } from '../../models/User';
-import { mondayOf, parisTodayYmd, toYmd } from '../../shared/dates';
+import { addDays, daysBetween, mondayOf, parisTodayYmd, toYmd } from '../../shared/dates';
 import type { Ymd } from '../../shared/dates';
 import { friendsOf } from '../friends/friends.service';
 import { forParent as placementsForParent } from '../placement/placement.service';
 import { MAX_ATTEMPTS } from '../study-sessions/grading';
+import { SET_ASIDE_SESSIONS } from '../study-sessions/progress.rules';
+import { setAsideChapters } from '../today/set-aside.service';
 import { getChapterContent } from '../tracks/chapters.service';
 import { getTrack } from '../tracks/tracks.service';
 import * as rules from '../today/today.rules';
@@ -106,6 +108,24 @@ export const overview = async (student: UserRow, access: Access, now = new Date(
       score: last(s)?.score ?? null,
     }));
 
+  // La date annoncée au parent est une estimation : elle prolonge le rythme de séances que
+  // l'élève tient depuis la mise de côté, sans dépasser `due_on`, qui est le jour où le
+  // chapitre revient au plus tard.
+  const aside = await setAsideChapters(student.id, progress, today);
+  const setAsideReturns = progress
+    .filter((p) => aside.has(p.chapter))
+    .map((p) => {
+      const since = toYmd(p.set_aside_at!);
+      const atLatest = p.due_on ? toYmd(p.due_on) : null;
+      const elapsed = daysBetween(since, today);
+      const doneSince = finished.length - (p.set_aside_after ?? finished.length);
+      const left = Math.max(0, SET_ASIDE_SESSIONS - doneSince);
+      const perDay = elapsed > 0 ? doneSince / elapsed : 0;
+      const guess = perDay > 0 ? addDays(since, elapsed + Math.ceil(left / perDay)) : atLatest;
+      const back = !guess || (atLatest && guess > atLatest) ? atLatest : guess;
+      return { chapter: chapterRef(track, p.chapter), back: back ?? today };
+    });
+
   const next = rewards.find((r) => !r.reached_at);
   const trackInfo = getTrack(track);
 
@@ -155,6 +175,7 @@ export const overview = async (student: UserRow, access: Access, now = new Date(
       .filter((r) => r.reached_at && !r.given_at)
       .map((r) => ({ label: r.label })),
     blocked,
+    setAside: setAsideReturns,
     friends: (await friendsOf(student.id)).map((f) => f.firstName),
     confusions: confusions.map((c) => ({
       id: c.id,

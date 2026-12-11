@@ -143,6 +143,56 @@ test.describe('correction', () => {
     await expect(page.getByRole('heading', { name: 'Feuille réussie : 1re étoile' })).toBeVisible();
   });
 
+  // Trois essais perdus sur la feuille 1 : le bilan propose alors de souffler (US-62).
+  // Un essai se rejoue en corrigeant une question à revoir — toujours faux.
+  const failThreeAttempts = async (page: Page) => {
+    const session = await toWorksheet(page);
+    await fill(session, [0, 1, 2, 3]);
+    await session.submit.click();
+    const boxes = session.lesson.getByRole('textbox');
+    for (const attempt of [1, 2]) {
+      await expect(page.getByText(`Essai ${attempt} sur 3`)).toBeVisible();
+      await boxes.nth(0).fill(`99${attempt}`);
+      await page.getByRole('button', { name: 'Valider mes corrections' }).click();
+      await expect(page.getByText('Pas de question de plus juste cette fois.')).toBeVisible();
+    }
+    await page.getByRole('button', { name: 'Voir le corrigé' }).click();
+    await page.getByRole('button', { name: 'Terminer la séance' }).click();
+  };
+
+  test('un chapitre qui résiste se met de côté depuis le bilan (US-62)', async ({ page }) => {
+    await failThreeAttempts(page);
+
+    await expect(page).toHaveURL(/\/chapitre\/M01\/seance\/bilan$/);
+    await expect(page.getByText('Ce chapitre résiste.')).toBeVisible();
+    // la suite n'est plus annoncée : c'est le choix qui la décide (la mascotte absente et
+    // l'absence de note se vérifient sur summary-page.test.tsx)
+    await expect(page.getByText(/Prochaine étape pour ce chapitre/)).toBeHidden();
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    expect(results.violations).toEqual([]);
+
+    await page.getByRole('button', { name: 'J’y reviens plus tard' }).click();
+
+    await expect(
+      page.getByText('D’accord. On le remettra dans tes séances plus tard.'),
+    ).toBeVisible();
+    await page.goto('/chapitres');
+    await expect(page.getByText('Tu y reviendras plus tard')).toBeVisible();
+  });
+
+  test('le bilan d’un chapitre qui résiste tient à 390 px', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await failThreeAttempts(page);
+
+    await expect(page.getByText('Ce chapitre résiste.')).toBeVisible();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(false);
+  });
+
   test('le corrigé et le bilan ne portent aucune violation d’accessibilité', async ({ page }) => {
     const session = await toWorksheet(page);
     await fill(session, [0]);

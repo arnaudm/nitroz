@@ -86,7 +86,7 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 | [US-59](us/US-59.md) | Commencer par un bilan qui dit par où démarrer | ✅ Livrée le 09/12/2026 |
 | [US-60](us/US-60.md) | Revoir un chapitre longtemps après, pour qu'il tienne | À faire |
 | [US-61](us/US-61.md) | Changer de classe | À faire |
-| [US-62](us/US-62.md) | Souffler quand un chapitre résiste | À faire |
+| [US-62](us/US-62.md) | Souffler quand un chapitre résiste | ✅ Livrée le 11/12/2026 (retour après 7 séances, plafonné à 30 jours ; le compteur de « plus tard » est abandonné) |
 | [US-63](us/US-63.md) | Refaire une feuille sans refaire la même | À faire |
 | [US-64](us/US-64.md) | Savoir ce qu'une séance lui a coûté | À faire |
 | [US-65](us/US-65.md) | Voir d'un coup d'œil lequel de mes enfants a besoin de moi | À faire |
@@ -105,6 +105,8 @@ Ce qui ne relève d'aucune US.
 Les décisions qui attendent l'utilisateur, avec la recommandation. Celles d'US-56 sont tranchées dans l'US.
 
 - **Nombre d'exercices par feuille** (venu du plan du site) : il varie (au 04/12/2026, feuille 1 : 3 à 5, feuille 2 : 2 à 5). Recommandation : ne pas le fixer ; la durée de la feuille (environ 15 min pour la feuille 1, 20 pour la feuille 2, dans [chapitres/README.md](../../chapitres/README.md)) est la vraie contrainte pour l'élève.
+- **Les délais de `outcomeOf` se comptent en jours, pas en séances** (relevé le 11/12/2026, en livrant [US-62](us/US-62.md)). La feuille 2 à +2 jours et la révision à +7 représentent des quantités de travail très différentes selon le rythme : ~4 et ~14 séances pour qui révise tous les jours, ~2 et ~6 pour qui révise trois jours par semaine. Recommandation : **distinguer les deux**. La révision vise la mémorisation, que l'oubli gouverne — elle reste en jours, et son horizon mériterait d'être rallongé ([US-60](us/US-60.md)). La feuille 2 vise l'espacement de la pratique, et gagnerait à se compter en séances. À ne pas glisser dans une autre US : changer `outcomeOf` touche les `due_on` déjà écrits de tous les élèves en cours.
+- **Le rythme choisi tient-il le programme ?** (relevé le 11/12/2026) `study_schedule` laisse choisir ses jours sans aucune contrainte, et rien ne dit à l'élève ni au parent qu'à deux jours par semaine le parcours ne rentre pas dans l'année. La trajectoire existe déjà (`family.service.ts`) mais n'est montrée qu'au parent en suivi complet, et jamais au moment du choix. Recommandation : le dire au parent au choix des jours et quand l'écart se creuse ; à l'élève, seulement sous une forme qui ne met aucune pression (règle du ton : pas de compte à rebours, pas de date de fin).
 - **Un vocabulaire pour tous, ou un par cycle ?** ([US-67](us/US-67.md), 09/12/2026) Le site sert le primaire depuis [US-66](us/US-66.md), et trois mots structurants ne sont pas des mots du primaire (« réviser », « cours », « notion »). Recommandation : **un seul vocabulaire**, choisi dans le socle commun aux deux âges, avec une exception possible sur le seul couple « cours » ↔ « leçon ». Garder « séance » à l'écran : c'est l'unité de compte du produit, pas un habillage.
 
 ## À lire avec les US

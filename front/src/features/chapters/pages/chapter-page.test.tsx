@@ -19,6 +19,7 @@ const aChapter = (overrides: Partial<Chapter> = {}): Chapter => ({
   stars: 1,
   starsWon: [{ star: 1, worksheet: 1, date: '2026-11-25', score: 85 }, null, null],
   next: { kind: 'worksheet2', dueOn: '2026-11-29' },
+  setAside: false,
   started: true,
   mastered: false,
   ongoing: false,

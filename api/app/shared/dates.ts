@@ -35,6 +35,10 @@ export const addDays = (day: Ymd, n: number): Ymd => {
   return d.toISOString().slice(0, 10);
 };
 
+// Les jours entre deux dates, en jours entiers
+export const daysBetween = (from: Ymd, to: Ymd) =>
+  Math.round((fromYmd(to).getTime() - fromYmd(from).getTime()) / 86400000);
+
 const WEEKDAY_CODES = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
 export const weekdayOf = (day: Ymd) => WEEKDAY_CODES[fromYmd(day).getUTCDay()];
 

@@ -18,6 +18,10 @@ const nextLabel = (today: string, chapter: ListedChapter) => {
   if (chapter.ongoing) {
     return 'Séance en cours';
   }
+  // mis de côté : il revient tout seul, et l'élève n'a aucune date à retenir (US-62)
+  if (chapter.setAside) {
+    return 'Tu y reviendras plus tard';
+  }
   return chapter.next
     ? `${KINDS[chapter.next.kind].label}, ${when(today, chapter.next.dueOn)}`
     : '';

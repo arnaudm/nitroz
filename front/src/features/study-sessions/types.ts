@@ -15,8 +15,13 @@ export interface StudySession {
   summary: Summary | null;
 }
 
+// Le chapitre résiste (US-62) : le choix proposé, le choix fait, ou la mise de côté que
+// le site a prise lui-même
+export type SetAside = 'offer' | 'done' | 'forced' | null;
+
 // Le bilan d'une séance terminée
 export interface Summary {
+  setAside: SetAside;
   passed: boolean;
   // une feuille sans réponses attendues n'est pas notée : elle compte comme réussie
   graded: boolean;

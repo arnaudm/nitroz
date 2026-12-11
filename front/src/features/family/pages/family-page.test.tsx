@@ -168,6 +168,56 @@ describe('FamilyPage', () => {
     expect(within(leo).queryByText(/amis sur Nitroz/)).not.toBeInTheDocument();
   });
 
+  it('montre un chapitre mis de côté et sa date de retour (US-62)', async () => {
+    const student = aFamilyStudent();
+    server.use(
+      http.get('/api/family', () =>
+        HttpResponse.json(
+          aFamily({
+            students: [
+              {
+                ...student,
+                full: {
+                  ...student.full!,
+                  blocked: [],
+                  setAside: [
+                    {
+                      chapter: {
+                        code: 'F01',
+                        title: 'Les classes de mots',
+                        subject: 'francais',
+                        subjectName: 'Français',
+                      },
+                      back: '2027-01-08',
+                    },
+                  ],
+                },
+              },
+            ],
+          }),
+        ),
+      ),
+    );
+    renderPage();
+
+    const leo = await screen.findByRole('article', { name: 'Léo' });
+    expect(within(leo).getByText(/Mis de côté, revient le/)).toBeInTheDocument();
+  });
+
+  it('ne montre pas un chapitre mis de côté en encouragement', async () => {
+    server.use(
+      http.get('/api/family', () =>
+        HttpResponse.json(
+          aFamily({ students: [aFamilyStudent({ access: 'encouragement', full: null })] }),
+        ),
+      ),
+    );
+    renderPage();
+
+    const leo = await screen.findByRole('article', { name: 'Léo' });
+    expect(within(leo).queryByText(/Mis de côté/)).not.toBeInTheDocument();
+  });
+
   it('dit quand le suivi n’a pas pu être chargé', async () => {
     server.use(http.get('/api/family', () => problem(500, 'about:blank')));
     renderPage();

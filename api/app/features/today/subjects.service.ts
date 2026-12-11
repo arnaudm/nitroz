@@ -16,9 +16,11 @@ import type { TodaySession } from './today.service';
 
 export const subjectsFor = async (student: Instance<UserRow>) => {
   const track = student.track ?? '';
-  const [progress, today, subjects, toPlace] = await Promise.all([
+  // getToday d'abord : il rend les chapitres dont la mise de côté est finie, et la
+  // progression doit être lue après, sinon elle les voit encore de côté (US-62)
+  const today = await getToday(student);
+  const [progress, subjects, toPlace] = await Promise.all([
     ChapterProgress.where({ student_id: student.id, track }).list(),
-    getToday(student),
     orderedSubjects(student),
     subjectToPlace(student),
   ]);
@@ -52,7 +54,7 @@ export const subjectsFor = async (student: Instance<UserRow>) => {
       }
       const steps = available
         .map((c) => byChapter.get(c.code))
-        .filter((p) => p && p.next_kind)
+        .filter((p) => p && p.next_kind && !p.set_aside_at)
         .toSorted((a, b) => (a!.due_on?.getTime() ?? 0) - (b!.due_on?.getTime() ?? 0));
       const due = steps.find((p) => !p!.due_on || toYmd(p!.due_on) <= today.today);
       const fresh = available.find((c) => !byChapter.has(c.code));

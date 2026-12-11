@@ -15,6 +15,7 @@ import type { ChapterContent } from '../tracks/chapters.service';
 import { orderedSubjects, subjectToPlace } from '../placement/placement.service';
 import { SUBJECTS } from '../tracks/tracks.service';
 import * as rules from './today.rules';
+import { setAsideChapters } from './set-aside.service';
 
 export type SessionStatus = 'done' | 'ongoing' | 'todo';
 
@@ -46,6 +47,8 @@ export const getToday = async (student: Instance<UserRow>, now = new Date()) => 
   const schedule = schedules.map((s) => ({ since: toYmd(s.since), days: s.days }));
   const finished = sessions.filter((s) => s.finished_at && s.day);
   const finishedDays: Ymd[] = finished.map((s) => toYmd(s.day!));
+  // rend les chapitres dont la mise de côté est finie : leur `due_on` retombe à aujourd'hui
+  await setAsideChapters(student.id, progressRows, today);
   const progress = progressRows.map((p) => ({
     chapter: p.chapter,
     nextKind: p.next_kind,

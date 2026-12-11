@@ -26,7 +26,14 @@ import type { ExpectedAnswer } from '../tracks/corrected-sheet';
 import { exerciseOf } from '../tracks/worksheet';
 import type { Question, WorksheetForm } from '../tracks/worksheet';
 import { streak, weekProgress, WORKSHEET_OF } from '../today/today.rules';
-import { nextProgress, outcomeOf } from './progress.rules';
+import { liftSetAside } from '../today/set-aside.service';
+import {
+  SET_ASIDE_AFTER_FAILURES,
+  canSetAside,
+  nextProgress,
+  outcomeOf,
+  setAsideUntil,
+} from './progress.rules';
 import { gradeExpressionWithAi, gradeWithAi } from './ai-grading';
 import { reachRewards } from '../rewards/rewards.service';
 import {
@@ -636,6 +643,10 @@ export const start = async (
       await ongoing.update({ abandoned_at: new Date() });
     }
   }
+  // l'élève revient de lui-même sur un chapitre mis de côté (US-62) : il n'y est plus
+  if (progress?.set_aside_at) {
+    await liftSetAside(progress, parisTodayYmd());
+  }
   const session = await StudySession.create({
     student_id: student.id,
     track,
@@ -700,6 +711,76 @@ export const answerKey = async (session: StudySessionRow): Promise<AnswerKeyResu
   return { html: sheet.html, expected: sheet.expected, toReview };
 };
 
+const finishedCount = async (studentId: number) =>
+  (await StudySession.where({ student_id: studentId }).list()).filter((s) => s.finished_at).length;
+
+// Les séances du chapitre, de la plus récente à la plus ancienne, perdues d'affilée :
+// trois de suite et le site met le chapitre de côté sans demander (US-62)
+const failedInARow = async (session: StudySessionRow) => {
+  const done = (
+    await StudySession.where({
+      student_id: session.student_id,
+      track: session.track,
+      chapter: session.chapter,
+    }).list()
+  )
+    .filter((s) => s.finished_at)
+    .toSorted((a, b) => b.finished_at!.getTime() - a.finished_at!.getTime());
+  let failed = 0;
+  for (const past of done) {
+    const attempt = await gradedAttempt(past);
+    if (!attempt || (await passedOf(past, attempt)) !== false) {
+      break;
+    }
+    failed++;
+  }
+  return failed;
+};
+
+export type SetAsideResult = { session: Instance<StudySessionRow> } | { error: 'not_allowed' };
+
+// « J'y reviens plus tard » au bilan : le chapitre sort des séances du jour. Refusé
+// ailleurs qu'au bilan d'une feuille 1 perdue au 3e essai.
+export const setAsideChapter = async (
+  session: Instance<StudySessionRow>,
+): Promise<SetAsideResult> => {
+  const attempt = await gradedAttempt(session);
+  if (session.step !== 'summary' || !attempt) {
+    return { error: 'not_allowed' };
+  }
+  const passed = await passedOf(session, attempt);
+  if (!canSetAside(session.kind, passed, attempt.number)) {
+    return { error: 'not_allowed' };
+  }
+  // un bilan resté ouvert dans un onglet ne met pas de côté un chapitre qui a avancé depuis
+  const progress = await ChapterProgress.where({
+    student_id: session.student_id,
+    track: session.track,
+    chapter: session.chapter,
+  }).first();
+  if (progress?.next_kind !== 'retry') {
+    return { error: 'not_allowed' };
+  }
+  await setAside(session);
+  return { session };
+};
+
+// Rejouable sans effet : une marque déjà posée n'est pas repoussée
+export const setAside = async (session: StudySessionRow) => {
+  const where = { student_id: session.student_id, track: session.track, chapter: session.chapter };
+  const progress = await ChapterProgress.where(where).first();
+  if (!progress || progress.set_aside_at) {
+    return;
+  }
+  const today = parisTodayYmd();
+  await progress.update({
+    set_aside_at: parisToday(),
+    set_aside_after: await finishedCount(session.student_id),
+    // le mois au bout duquel il revient quoi qu'il arrive : une borne en jours est une date
+    due_on: new Date(`${setAsideUntil(today)}T00:00:00`),
+  });
+};
+
 export type FinishResult = { session: Instance<StudySessionRow> } | { error: 'not_allowed' };
 
 // Terminer la séance : elle compte pour la semaine et la série, réussie ou non ;
@@ -717,6 +798,10 @@ export const finish = async (session: Instance<StudySessionRow>): Promise<Finish
     stars: next.stars,
     next_kind: next.nextKind,
     due_on: next.dueOn === null ? null : new Date(`${next.dueOn}T00:00:00`),
+    // l'élève est revenu sur le chapitre : il n'est plus de côté, et un nouvel échec
+    // reproposera le choix plutôt que de prolonger l'ancienne mise de côté
+    set_aside_at: null,
+    set_aside_after: null,
   };
   if (progress) {
     await progress.update(values);
@@ -728,6 +813,13 @@ export const finish = async (session: Instance<StudySessionRow>): Promise<Finish
     finished_at: new Date(),
     day: parisToday(),
   });
+  // trois séances perdues d'affilée : le chapitre passe de côté sans qu'on le demande
+  if (
+    canSetAside(session.kind, passed, attempt.number) &&
+    (await failedInARow(finished)) >= SET_ASIDE_AFTER_FAILURES
+  ) {
+    await setAside(finished);
+  }
   await reachRewards(finished);
   return { session: finished };
 };
@@ -739,6 +831,29 @@ const settle = async (session: Instance<StudySessionRow>) => {
     return false;
   }
   return 'session' in (await finish(opened.session));
+};
+
+export type SetAsideState = 'offer' | 'done' | 'forced' | null;
+
+// Ce que le bilan propose sur un chapitre qui résiste (US-62) : le choix, le mot qui suit
+// le choix fait, ou la mise de côté que le site a prise lui-même
+const setAsideState = async (
+  session: StudySessionRow,
+  passed: boolean | null,
+  attempts: number,
+): Promise<SetAsideState> => {
+  if (!canSetAside(session.kind, passed, attempts)) {
+    return null;
+  }
+  const progress = await ChapterProgress.where({
+    student_id: session.student_id,
+    track: session.track,
+    chapter: session.chapter,
+  }).first();
+  if (!progress?.set_aside_at) {
+    return 'offer';
+  }
+  return (await failedInARow(session)) >= SET_ASIDE_AFTER_FAILURES ? 'forced' : 'done';
 };
 
 // Le bilan : l'étoile, la semaine, la série, la prochaine étape, la suite de la journée
@@ -755,6 +870,7 @@ export const summaryOf = async (session: StudySessionRow) => {
   const schedule = schedules.map((s) => ({ since: toYmd(s.since), days: s.days }));
   const days = finished.filter((s) => s.finished_at && s.day).map((s) => toYmd(s.day!));
   return {
+    setAside: await setAsideState(session, passed, attempt.number),
     passed: passed !== false,
     graded: attempt.score !== null,
     score: attempt.score,

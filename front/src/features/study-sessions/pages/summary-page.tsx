@@ -11,7 +11,8 @@ import { ApiError } from '@/lib/api-client';
 import { MascotBehindCard } from '@/components/ui/mascot';
 import type { MascotPose } from '@/components/ui/mascot';
 
-import { useLastFinished } from '../api';
+import { useLastFinished, useSetAside } from '../api';
+import { SetAsideBlock } from '../components/set-aside-block';
 import { sessionPath } from '../paths';
 import { STEPS_OF } from '../types';
 import type { Summary } from '../types';
@@ -53,6 +54,7 @@ const poseOf = (summary: Summary): MascotPose => {
 export function SummaryPage() {
   const { code = '' } = useParams();
   const { data: session, isPending, error } = useLastFinished(code);
+  const setAside = useSetAside(code);
 
   if (isPending) {
     return <p className="text-muted">Chargement du bilan…</p>;
@@ -79,12 +81,20 @@ export function SummaryPage() {
   const steps = STEPS_OF[session.kind];
   const star = KINDS[session.kind].star;
   const another = summary.sessionsToday < 2;
+  // le chapitre résiste : l'élève vient de rater, et la mascotte n'est jamais triste
+  const resists = summary.setAside !== null;
 
   return (
     <>
       <PageTitle>{`Bilan · ${code}`}</PageTitle>
       <Stepper steps={steps.map((s) => STEPS[s])} current={steps.length - 1} />
-      <MascotBehindCard pose={poseOf(summary)} heading={null} center className="mx-auto max-w-160">
+      <MascotBehindCard
+        pose={poseOf(summary)}
+        heading={null}
+        center
+        ready={!resists}
+        className="mx-auto max-w-160"
+      >
         <section
           data-m={session.chapter.subject}
           className="flex flex-col items-center gap-4 rounded-(--r-l) border border-line bg-card px-5 py-7 text-center sm:px-10 sm:py-9"
@@ -100,10 +110,18 @@ export function SummaryPage() {
           </h1>
           <p className="text-muted">
             <span className="text-m-night tabular-nums">{session.chapter.code}</span> ·{' '}
-            {session.chapter.title} : {detailOf(summary)}{' '}
-            {summary.star
-              ? BRAVO[summary.star]
-              : 'La feuille reviendra bientôt, après un rappel du cours. L’étoile t’attend.'}
+            {session.chapter.title}
+            {/* un chapitre qui résiste ne rappelle ni sa note ni le retour de la feuille :
+                le choix en dessous dit la suite, et l'US ne veut aucun chiffre ici */}
+            {!resists && (
+              <>
+                {' : '}
+                {detailOf(summary)}{' '}
+                {summary.star
+                  ? BRAVO[summary.star]
+                  : 'La feuille reviendra bientôt, après un rappel du cours. L’étoile t’attend.'}
+              </>
+            )}
           </p>
 
           {summary.rewards.map((label) => (
@@ -126,22 +144,38 @@ export function SummaryPage() {
             <p>
               Ta série : <b>{plural(summary.streakDays, 'jour')}</b> de révision d’affilée.
             </p>
-            <p>
-              {summary.next ? (
-                <>
-                  Prochaine étape pour ce chapitre :{' '}
-                  <b>{KINDS[summary.next.kind].label.toLowerCase()}</b>, {when(summary.next.inDays)}
-                  .
-                </>
-              ) : (
-                <>
-                  <b>Les trois étoiles sont gagnées.</b> Le chapitre est maîtrisé.
-                </>
-              )}
-            </p>
+            {!resists && (
+              <p>
+                {summary.next ? (
+                  <>
+                    Prochaine étape pour ce chapitre :{' '}
+                    <b>{KINDS[summary.next.kind].label.toLowerCase()}</b>,{' '}
+                    {when(summary.next.inDays)}.
+                  </>
+                ) : (
+                  <>
+                    <b>Les trois étoiles sont gagnées.</b> Le chapitre est maîtrisé.
+                  </>
+                )}
+              </p>
+            )}
           </div>
 
-          <ButtonLink to="/aujourdhui" size="big">
+          {resists && (
+            <SetAsideBlock
+              state={summary.setAside}
+              busy={setAside.isPending}
+              failed={setAside.isError}
+              onLater={() => setAside.mutate(session.id)}
+            />
+          )}
+
+          {/* le choix porte l'action principale de l'écran : celle-ci s'efface derrière lui */}
+          <ButtonLink
+            to="/aujourdhui"
+            size="big"
+            variant={summary.setAside === 'offer' ? 'ghost' : 'primary'}
+          >
             {another ? 'Voir ma deuxième séance' : 'Retour à l’accueil'}
           </ButtonLink>
           {!another && (

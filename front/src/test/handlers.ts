@@ -200,6 +200,7 @@ export const aFamilyStudent = (overrides: Partial<FamilyStudent> = {}): FamilySt
     reward: { label: 'Choisir le film du soir', sessionsLeft: 3 },
     rewardsToGive: [],
     blocked: [{ chapter: F01, kind: 'new', score: 60 }],
+    setAside: [],
     friends: ['Malik', 'Zoé'],
     confusions: [
       {

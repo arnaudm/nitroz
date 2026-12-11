@@ -152,6 +152,20 @@ export function useLastFinished(chapter: string) {
   });
 }
 
+// « J'y reviens plus tard » : le chapitre sort des séances du jour (US-62)
+export function useSetAside(chapter: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) =>
+      apiClient.post<StudySession>(`/api/study-sessions/${id}/set-aside`, {}),
+    onSuccess: (session) => {
+      queryClient.setQueryData(keys.lastFinished(chapter), session);
+      queryClient.setQueryData(['study-session', session.id], session);
+      return queryClient.invalidateQueries({ queryKey: ['today'] });
+    },
+  });
+}
+
 // Le corrigé n'arrive qu'à son étape : avant, l'API répond 403
 export function useAnswerKey(id: number) {
   return useQuery({
