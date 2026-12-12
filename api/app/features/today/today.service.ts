@@ -140,9 +140,18 @@ export const getToday = async (student: Instance<UserRow>, now = new Date()) => 
         }
       : null;
 
+  // Ce qui viendrait ensuite, si l'élève en a encore envie (US-69)
+  const dayDone = list.length > 0 && list.every((s) => s.status === 'done');
+  const next =
+    dayDone && !placement
+      ? rules.proposeExtraSession(today, progress, subjects, taken, toPlace)
+      : null;
+  const extra = next ? card(next.chapter, next.kind, 'todo') : null;
+
   return {
     today,
     placement,
+    extra,
     week: rules.weekProgress(today, schedule, finishedDays),
     sessions: list,
     streak: rules.streak(today, schedule, finishedDays),

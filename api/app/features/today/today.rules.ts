@@ -100,6 +100,27 @@ export const proposeSession = (
   return chapter ? { chapter, kind: 'new' } : null;
 };
 
+// La séance en plus, une fois les séances du jour faites (US-69). Le bilan d'entrée d'une
+// matière passe avant toute séance de la sienne, qu'une route refuserait : ses chapitres
+// sortent du catalogue et de la progression. Les mettre dans `taken` ne suffirait pas —
+// ils y compteraient comme commencés, et fausseraient l'équilibrage des matières.
+export const proposeExtraSession = (
+  today: Ymd,
+  progress: Progress[],
+  subjects: CatalogSubject[],
+  taken: Set<string>,
+  subjectToPlace: string | null,
+): Proposal | null => {
+  const open = subjects.filter((s) => s.code !== subjectToPlace);
+  const reachable = new Set(open.flatMap((s) => s.chapters).map((c) => c.code));
+  return proposeSession(
+    today,
+    progress.filter((p) => reachable.has(p.chapter)),
+    open,
+    taken,
+  );
+};
+
 // --- Jours de révision -------------------------------------------------------
 
 export interface Schedule {
