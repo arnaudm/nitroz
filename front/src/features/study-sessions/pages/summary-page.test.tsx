@@ -120,6 +120,38 @@ describe('SummaryPage', () => {
     expect(screen.getByText(/tu peux t’arrêter là/)).toBeInTheDocument();
   });
 
+  it('ouvre la porte vers une séance de plus', async () => {
+    renderSummary(finished(aSummary({ sessionsToday: 2 })));
+
+    expect(await screen.findByRole('link', { name: 'Retour à l’accueil' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Encore une séance ?' })).toHaveAttribute(
+      'href',
+      '/aujourdhui',
+    );
+  });
+
+  it('ne propose pas d’enchaîner tant qu’une séance du jour reste à faire', async () => {
+    renderSummary(finished(aSummary({ sessionsToday: 1 })));
+
+    expect(
+      await screen.findByRole('link', { name: 'Voir ma deuxième séance' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Encore une séance ?' })).not.toBeInTheDocument();
+  });
+
+  it('laisse le choix du chapitre qui résiste seul à l’écran', async () => {
+    renderSummary(finished(aSummary({ sessionsToday: 2, setAside: 'offer', passed: false })));
+
+    expect(await screen.findByText('Ce chapitre résiste.')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Encore une séance ?' })).not.toBeInTheDocument();
+  });
+
+  it('propose d’enchaîner une fois le chapitre mis de côté', async () => {
+    renderSummary(finished(aSummary({ sessionsToday: 2, setAside: 'done', passed: false })));
+
+    expect(await screen.findByRole('link', { name: 'Encore une séance ?' })).toBeInTheDocument();
+  });
+
   it('après une 3e séance, dit le nombre plutôt que « deux »', async () => {
     renderSummary(finished(aSummary({ sessionsToday: 3 })));
 

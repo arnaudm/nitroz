@@ -94,6 +94,7 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 | [US-66](us/US-66.md) | Arriver sur un accueil qui parle à ma classe, du CM1 à la 3ème | ✅ Livrée le 09/12/2026 |
 | [US-67](us/US-67.md) | Lire des mots que je comprends, du CM1 à la 3ème | À faire |
 | [US-68](us/US-68.md) | Travailler mon français au CM1 | ✅ Livrée le 09/12/2026, complétée le 10/12/2026 (17 chapitres et le bilan d'entrée) |
+| [US-69](us/US-69.md) | Continuer quand j'en ai encore envie | ✅ Livrée le 12/12/2026 (une carte proposée sous le message d'arrêt, sans limite ; `SESSIONS_PER_DAY` inchangé) |
 
 ## Tâches techniques
 

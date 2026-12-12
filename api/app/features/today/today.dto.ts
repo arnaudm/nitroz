@@ -30,6 +30,8 @@ export interface Today {
   placement: { code: string; name: string; position: number } | null;
   week: { done: number; planned: number };
   sessions: Session[];
+  // ce que l'élève pourrait faire une fois ses séances du jour faites (US-69)
+  extra: Session | null;
   streak: {
     days: number;
     missesLeft: number;
@@ -68,6 +70,7 @@ export const serialize = (
   placement: today.placement,
   week: today.week,
   sessions: today.sessions.map(serializeSession),
+  extra: today.extra && serializeSession(today.extra),
   streak: {
     days: today.streak.days,
     missesLeft: today.streak.missesLeft,

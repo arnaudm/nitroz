@@ -23,6 +23,8 @@ export interface Today {
   placement: { code: string; name: string; position: number } | null;
   week: { done: number; planned: number };
   sessions: Session[];
+  // ce que l'élève pourrait faire une fois ses séances du jour faites
+  extra: Session | null;
   streak: {
     days: number;
     missesLeft: number;

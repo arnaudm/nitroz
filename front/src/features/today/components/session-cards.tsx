@@ -183,6 +183,44 @@ export function NextSessionCard({ session, number }: { session: Session; number:
   );
 }
 
+// La séance en plus, une fois le jour fait : elle se propose sans se mettre en avant (US-69)
+export function ExtraSessionCard({
+  session,
+  starting,
+  error,
+  onStart,
+}: {
+  session: Session;
+  starting?: boolean;
+  error?: string;
+  onStart: () => void;
+}) {
+  return (
+    <article
+      data-m={session.chapter.subject}
+      className={`${mini} shadow-[inset_0_0_0_1.5px_var(--line-2)]`}
+    >
+      <span className={`${tag} text-muted`}>Encore une ?</span>
+      <b>
+        <ChapterTitle session={session} />
+      </b>
+      <p className="text-muted">
+        {KINDS[session.kind].label}. Environ {session.minutes} min, si tu en as envie.
+      </p>
+      {error && (
+        <p role="alert" className="text-xs font-bold text-redo">
+          {error}
+        </p>
+      )}
+      <div className="mt-2">
+        <Button variant="ghost" disabled={starting} onClick={onStart}>
+          Lancer cette séance
+        </Button>
+      </div>
+    </article>
+  );
+}
+
 // Une séance terminée aujourd'hui : toute la carte mène au chapitre, pour revoir où on en est
 export function DoneSessionCard({ session, number }: { session: Session; number: number }) {
   return (

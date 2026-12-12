@@ -185,6 +185,12 @@ export function SummaryPage() {
                 : 'Tes deux séances sont faites : tu peux t’arrêter là.'}
             </p>
           )}
+          {/* tant que le chapitre qui résiste attend son choix, celui-ci reste seul (US-69) */}
+          {!another && summary.setAside !== 'offer' && (
+            <ButtonLink to="/aujourdhui" variant="text">
+              Encore une séance ?
+            </ButtonLink>
+          )}
         </section>
       </MascotBehindCard>
     </>
