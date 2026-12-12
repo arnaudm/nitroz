@@ -161,7 +161,13 @@ export const finish = async (student: Instance<UserRow>): Promise<FinishResult> 
   }
   const raised = raisedChapters(
     sheet.exercises,
-    answers.map((a) => ({ exercise: a.exercise, correct: a.correct, responseMs: a.response_ms })),
+    answers.map((a) => ({
+      exercise: a.exercise,
+      correct: a.correct,
+      responseMs: a.response_ms,
+      // des cases cochées ne se tapent pas : seule une saisie au clavier porte un coût
+      typed: typeof a.value === 'string' ? a.value : null,
+    })),
   );
   const row = await Placement.where({
     student_id: student.id,

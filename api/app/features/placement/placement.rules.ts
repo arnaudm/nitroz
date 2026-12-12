@@ -10,6 +10,8 @@ export interface GradedAnswer {
   exercise: number;
   correct: boolean | null;
   responseMs: number | null;
+  // ce que l'élève a tapé, pour en déduire le coût de frappe ; null : rien n'est déduit
+  typed?: string | null;
 }
 
 export interface ExerciseDiagnostic {
@@ -23,6 +25,44 @@ export interface ExerciseDiagnostic {
 // à part. Une hésitation isolée ne dit rien ; deux disent que la procédure se reconstruit.
 const SLOW_ANSWERS_TO_RAISE = 2;
 
+// Le temps mesuré court jusqu'à la dernière frappe : il paie la saisie au clavier, que le
+// budget ne couvre pas — il vient d'épreuves où l'élève écrit au crayon sur une feuille
+// déjà sous les yeux. Un élève de primaire cherche ses touches, chiffres compris : sans
+// cette déduction, une réponse longue dépasse son budget avant toute réflexion (« le petit
+// chien du voisin », 24 caractères, dépasse 20 s de budget à la frappe seule).
+// Valeurs observées sur un élève de CM1, décembre 2026.
+const ENTERING_FIELD_MS = 2000;
+const PER_CHARACTER_MS = 1000;
+// une lettre accentuée demande une touche morte ou une combinaison
+const PER_ACCENTED_CHARACTER_MS = 1500;
+
+// La marge au-delà du budget : le temps qui reste après déduction tient encore la lecture
+// de l'énoncé et les allers-retours avec lui pendant la saisie, que rien ne sait séparer de
+// la réflexion. Un dépassement net les absorbe sans perdre ce que le budget repère.
+const SLOW_FACTOR = 1.5;
+
+// Au-delà de l'ASCII : lettres accentuées, cédille, ligatures — ce qui demande une touche
+// morte ou une combinaison sur un clavier français.
+const isAccented = (character: string) => (character.codePointAt(0) ?? 0) > 127;
+
+// Ce que la saisie a coûté, hors réflexion : l'entrée dans le champ, puis chaque caractère.
+// Des cases à cocher ne se tapent pas ; une réponse inconnue ne déduit que l'entrée.
+const typingMsOf = (typed: string | null | undefined): number => {
+  if (!typed) {
+    return ENTERING_FIELD_MS;
+  }
+  const characters = [...typed].reduce(
+    (total, character) =>
+      total + (isAccented(character) ? PER_ACCENTED_CHARACTER_MS : PER_CHARACTER_MS),
+    0,
+  );
+  return ENTERING_FIELD_MS + characters;
+};
+
+// Le temps de réflexion : ce qui reste du temps mesuré une fois la frappe payée.
+export const thinkingMsOf = (answer: GradedAnswer): number | null =>
+  answer.responseMs === null ? null : Math.max(0, answer.responseMs - typingMsOf(answer.typed));
+
 // Deux réponses à revoir, pour la même raison que la lenteur : sur un exercice qui en
 // compte plusieurs, une seule erreur est une étourderie, et déclencher un chapitre de
 // rattrapage complet dessus coûte plus qu'elle ne révèle. Un exercice qui ne pose qu'une
@@ -31,8 +71,8 @@ const MISSED_ANSWERS_TO_RAISE = 2;
 
 // Un exercice remonte son chapitre quand assez de ses réponses sont à revoir ou laissées
 // vides (`missed`), ou quand assez de réponses justes ont dépassé le budget de leur
-// question (`slow`) : une réponse reconstruite n'est pas un automatisme. `missed`
-// l'emporte sur `slow`.
+// question, frappe déduite et marge comprise (`slow`) : une réponse reconstruite n'est pas
+// un automatisme. `missed` l'emporte sur `slow`.
 const causeOf = (
   answers: GradedAnswer[],
   budgetMs: number | null | undefined,
@@ -42,8 +82,12 @@ const causeOf = (
   if (missed > 0 && missed >= Math.min(MISSED_ANSWERS_TO_RAISE, graded.length)) {
     return 'missed';
   }
+  const slowThreshold = budgetMs ? budgetMs * SLOW_FACTOR : 0;
   const slow = budgetMs
-    ? graded.filter((a) => a.responseMs !== null && a.responseMs > budgetMs).length
+    ? graded.filter((a) => {
+        const thinking = thinkingMsOf(a);
+        return thinking !== null && thinking > slowThreshold;
+      }).length
     : 0;
   if (slow >= SLOW_ANSWERS_TO_RAISE) {
     return 'slow';

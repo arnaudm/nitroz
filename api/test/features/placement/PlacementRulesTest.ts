@@ -1,6 +1,10 @@
 import assert from 'assert';
 
-import { liftChapters, raisedChapters } from '../../../app/features/placement/placement.rules';
+import {
+  liftChapters,
+  raisedChapters,
+  thinkingMsOf,
+} from '../../../app/features/placement/placement.rules';
 import type {
   ExerciseDiagnostic,
   GradedAnswer,
@@ -13,8 +17,12 @@ const EXERCISES: ExerciseDiagnostic[] = [
   { number: 4 },
 ];
 
-const answer = (exercise: number, correct: boolean | null, responseMs: number | null = null) =>
-  ({ exercise, correct, responseMs }) satisfies GradedAnswer;
+const answer = (
+  exercise: number,
+  correct: boolean | null,
+  responseMs: number | null = null,
+  typed: string | null = null,
+) => ({ exercise, correct, responseMs, typed }) satisfies GradedAnswer;
 
 describe('placement.rules', function () {
   describe('chapitres remontés', function () {
@@ -44,20 +52,28 @@ describe('placement.rules', function () {
     });
 
     it('remonte le chapitre de deux réponses justes mais trop lentes', function () {
-      const raised = raisedChapters(EXERCISES, [answer(1, true, 9000), answer(1, true, 9000)]);
+      // « 14 » : 2 s d'entrée et 2 s de frappe, donc 14 s de réflexion — au-delà des 7,5 s
+      // que laisse un budget de 5 s
+      const raised = raisedChapters(EXERCISES, [
+        answer(1, true, 18_000, '14'),
+        answer(1, true, 18_000, '14'),
+      ]);
       assert.deepStrictEqual(raised, [{ exercise: 1, chapter: 'M0a', cause: 'slow' }]);
     });
 
     it('ne remonte rien pour une seule réponse lente', function () {
-      const raised = raisedChapters(EXERCISES, [answer(1, true, 9000), answer(1, true, 100)]);
+      const raised = raisedChapters(EXERCISES, [
+        answer(1, true, 18_000, '14'),
+        answer(1, true, 100, '14'),
+      ]);
       assert.deepStrictEqual(raised, []);
     });
 
     it('« à revoir » l’emporte sur « trop lent »', function () {
       const raised = raisedChapters(EXERCISES, [
-        answer(1, false, 9000),
-        answer(1, false, 9000),
-        answer(1, true, 9000),
+        answer(1, false, 18_000, '14'),
+        answer(1, false, 18_000, '14'),
+        answer(1, true, 18_000, '14'),
       ]);
       assert.deepStrictEqual(raised, [{ exercise: 1, chapter: 'M0a', cause: 'missed' }]);
     });
@@ -83,11 +99,43 @@ describe('placement.rules', function () {
         { number: 2, chapter: 'M0a', budgetMs: 5000 },
       ];
       const raised = raisedChapters(exercises, [
-        answer(1, true, 9000),
-        answer(1, true, 9000),
+        answer(1, true, 18_000, '14'),
+        answer(1, true, 18_000, '14'),
         answer(2, false),
       ]);
       assert.deepStrictEqual(raised, [{ exercise: 1, chapter: 'M0a', cause: 'slow' }]);
+    });
+
+    it('ne punit pas une réponse longue tapée par un élève qui cherche ses touches', function () {
+      // le cas qui a motivé la correction : « le petit chien du voisin », 24 caractères,
+      // tapés en 30 s. Le budget de 20 s était dépassé par la frappe seule.
+      const exercises: ExerciseDiagnostic[] = [{ number: 1, chapter: 'F0a', budgetMs: 20_000 }];
+      const typed = 'le petit chien du voisin';
+      const raised = raisedChapters(exercises, [
+        answer(1, true, 30_000, typed),
+        answer(1, true, 30_000, typed),
+      ]);
+      assert.deepStrictEqual(raised, []);
+    });
+
+    it('voit encore l’élève qui compte sur ses doigts en maths', function () {
+      // deux chiffres tapés vite, mais 20 s entre les deux questions : la frappe déduite,
+      // il reste 16 s de réflexion pour un budget de 5 s
+      const raised = raisedChapters(EXERCISES, [
+        answer(1, true, 20_000, '12'),
+        answer(1, true, 20_000, '15'),
+      ]);
+      assert.deepStrictEqual(raised, [{ exercise: 1, chapter: 'M0a', cause: 'slow' }]);
+    });
+
+    it('laisse passer un dépassement de peu du budget', function () {
+      // 11 s dont 4 s de frappe : 7 s de réflexion, au-delà des 5 s du budget mais sous la
+      // marge qui couvre la lecture de l’énoncé
+      const raised = raisedChapters(EXERCISES, [
+        answer(1, true, 11_000, '12'),
+        answer(1, true, 11_000, '15'),
+      ]);
+      assert.deepStrictEqual(raised, []);
     });
 
     it('garde l’ordre des exercices', function () {
@@ -101,6 +149,30 @@ describe('placement.rules', function () {
         raised.map((r) => r.chapter),
         ['M0a', 'M0b'],
       );
+    });
+  });
+
+  describe('temps de réflexion, frappe déduite', function () {
+    it('retranche l’entrée dans le champ et chaque caractère', function () {
+      assert.strictEqual(thinkingMsOf(answer(1, true, 10_000, '14')), 6000);
+    });
+
+    it('compte une lettre accentuée plus cher', function () {
+      // « ét » : 1,5 s pour l'accentuée et 1 s pour l'autre, après 2 s d'entrée
+      assert.strictEqual(thinkingMsOf(answer(1, true, 10_000, 'ét')), 5500);
+      assert.strictEqual(thinkingMsOf(answer(1, true, 10_000, 'et')), 6000);
+    });
+
+    it('ne retranche que l’entrée dans le champ pour des cases cochées', function () {
+      assert.strictEqual(thinkingMsOf(answer(1, true, 10_000, null)), 8000);
+    });
+
+    it('ne descend jamais sous zéro', function () {
+      assert.strictEqual(thinkingMsOf(answer(1, true, 500, 'des gâteaux ronds')), 0);
+    });
+
+    it('ne mesure rien sans temps de réponse', function () {
+      assert.strictEqual(thinkingMsOf(answer(1, true, null, '14')), null);
     });
   });
 
