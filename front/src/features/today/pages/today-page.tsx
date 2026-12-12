@@ -165,7 +165,7 @@ export function TodayPage() {
           {/* le jour est fait : on dit d'abord qu'on peut s'arrêter, la suite vient après */}
           {current < 0 && data.sessions.length > 0 && (
             <>
-              <p className="-mt-2 mb-3.5 text-muted">Tu peux t’arrêter là pour aujourd’hui.</p>
+              <p className="-mt-1 mb-3.5">Tu peux t’arrêter là pour aujourd’hui.</p>
               {extra && (
                 <div className="mb-5.5">
                   <ExtraSessionCard

@@ -6,6 +6,7 @@ import { ButtonLink } from '@/components/ui/button-link';
 import { Stars } from '@/components/ui/stars';
 import { Stepper } from '@/components/ui/stepper';
 import { WeekBar } from '@/components/ui/week-bar';
+import { useToday } from '@/features/today/api';
 import { KINDS, STEPS } from '@/features/today/types';
 import { ApiError } from '@/lib/api-client';
 import { MascotBehindCard } from '@/components/ui/mascot';
@@ -54,6 +55,7 @@ const poseOf = (summary: Summary): MascotPose => {
 export function SummaryPage() {
   const { code = '' } = useParams();
   const { data: session, isPending, error } = useLastFinished(code);
+  const { data: today } = useToday();
   const setAside = useSetAside(code);
 
   if (isPending) {
@@ -81,6 +83,8 @@ export function SummaryPage() {
   const steps = STEPS_OF[session.kind];
   const star = KINDS[session.kind].star;
   const another = summary.sessionsToday < 2;
+  // l'accueil dira s'il reste quelque chose à faire : le bouton le reprend
+  const more = Boolean(today?.extra);
   // le chapitre résiste : l'élève vient de rater, et la mascotte n'est jamais triste
   const resists = summary.setAside !== null;
 
@@ -176,21 +180,10 @@ export function SummaryPage() {
             size="big"
             variant={summary.setAside === 'offer' ? 'ghost' : 'primary'}
           >
-            {another ? 'Voir ma deuxième séance' : 'Retour à l’accueil'}
+            {/* le bouton annonce ce qui attend à l'accueil : la séance d'après, ou ce que
+                l'élève peut encore faire s'il en a envie (US-69) */}
+            {another ? 'Voir ma deuxième séance' : more ? 'Voir la suite' : 'Retour à l’accueil'}
           </ButtonLink>
-          {!another && (
-            <p className="text-muted">
-              {summary.sessionsToday > 2
-                ? `${summary.sessionsToday} séances aujourd’hui, plus que prévu : tu peux t’arrêter là.`
-                : 'Tes deux séances sont faites : tu peux t’arrêter là.'}
-            </p>
-          )}
-          {/* tant que le chapitre qui résiste attend son choix, celui-ci reste seul (US-69) */}
-          {!another && summary.setAside !== 'offer' && (
-            <ButtonLink to="/aujourdhui" variant="text">
-              Encore une séance ?
-            </ButtonLink>
-          )}
         </section>
       </MascotBehindCard>
     </>
