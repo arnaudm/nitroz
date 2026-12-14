@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 
-import { problem } from '@/test/handlers';
+import { aToday, problem } from '@/test/handlers';
 import { server } from '@/test/msw-server';
 import { renderWithProviders } from '@/test/render';
 
@@ -24,6 +24,9 @@ const aSummary = (overrides: Partial<Summary> = {}): Summary => ({
   rewards: [],
   ...overrides,
 });
+
+// la séance en plus que l'accueil proposerait (US-69)
+const anExtra = () => aToday().sessions[1]!;
 
 const finished = (summary: Summary | null, stars = 1): StudySession => ({
   id: 7,
@@ -113,18 +116,30 @@ describe('SummaryPage', () => {
     expect(screen.queryByText(/Récompense de tes parents/)).not.toBeInTheDocument();
   });
 
-  it('après la 2e séance du jour, propose de s’arrêter là', async () => {
+  it('après la 2e séance du jour, ramène à l’accueil sans rien ajouter', async () => {
     renderSummary(finished(aSummary({ sessionsToday: 2 })));
 
     expect(await screen.findByRole('link', { name: 'Retour à l’accueil' })).toBeInTheDocument();
-    expect(screen.getByText(/tu peux t’arrêter là/)).toBeInTheDocument();
+    // le choix de continuer ou de s'arrêter se pose à l'accueil, pas ici
+    expect(screen.queryByText(/tu peux t’arrêter là/)).not.toBeInTheDocument();
   });
 
-  it('après une 3e séance, dit le nombre plutôt que « deux »', async () => {
-    renderSummary(finished(aSummary({ sessionsToday: 3 })));
+  it('annonce la suite quand il reste quelque chose à faire', async () => {
+    server.use(http.get('/api/today', () => HttpResponse.json(aToday({ extra: anExtra() }))));
+    renderSummary(finished(aSummary({ sessionsToday: 2 })));
+
+    expect(await screen.findByRole('link', { name: 'Voir la suite' })).toHaveAttribute(
+      'href',
+      '/aujourdhui',
+    );
+  });
+
+  it('mène d’abord à la séance du jour qui reste', async () => {
+    server.use(http.get('/api/today', () => HttpResponse.json(aToday({ extra: anExtra() }))));
+    renderSummary(finished(aSummary({ sessionsToday: 1 })));
 
     expect(
-      await screen.findByText('3 séances aujourd’hui, plus que prévu : tu peux t’arrêter là.'),
+      await screen.findByRole('link', { name: 'Voir ma deuxième séance' }),
     ).toBeInTheDocument();
   });
 

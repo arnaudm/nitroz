@@ -8,7 +8,12 @@ import type { MascotPose } from '@/components/ui/mascot';
 
 import { useToday } from '../api';
 import { PlacementCard } from '../components/placement-card';
-import { CurrentSessionCard, DoneSessionCard, NextSessionCard } from '../components/session-cards';
+import {
+  CurrentSessionCard,
+  DoneSessionCard,
+  ExtraSessionCard,
+  NextSessionCard,
+} from '../components/session-cards';
 import { RewardCard } from '../components/reward-card';
 import { StreakCard } from '../components/streak-card';
 import type { Session, Today } from '../types';
@@ -27,6 +32,8 @@ const longDate = (day: string) => {
 type QueueItem =
   | { kind: 'session'; session: Session }
   | { kind: 'placement'; code: string; name: string; position: number };
+
+const launchError = 'La séance n’a pas pu être lancée. Réessaie dans un instant.';
 
 const titleOf = (today: Today) => {
   const name = today.firstName ?? '';
@@ -79,6 +86,7 @@ export function TodayPage() {
   }
 
   const title = titleOf(data);
+  const extra = data.extra;
   // La file du jour : les séances, et le bilan au rang que le serveur lui donne. Il y tient
   // la place d'une séance, et devient actif quand c'est son tour.
   const queue: QueueItem[] = data.sessions.map((session) => ({ kind: 'session', session }));
@@ -142,11 +150,7 @@ export function TodayPage() {
                       session={session}
                       number={number}
                       starting={starting}
-                      error={
-                        failed
-                          ? 'La séance n’a pas pu être lancée. Réessaie dans un instant.'
-                          : undefined
-                      }
+                      error={failed ? launchError : undefined}
                       onStart={() => launch({ chapter: session.chapter.code, origin: 'suggested' })}
                       otherSubject
                     />
@@ -158,8 +162,21 @@ export function TodayPage() {
               })}
             </div>
           )}
+          {/* le jour est fait : on dit d'abord qu'on peut s'arrêter, la suite vient après */}
           {current < 0 && data.sessions.length > 0 && (
-            <p className="-mt-2 mb-5.5 text-muted">Tu peux t’arrêter là pour aujourd’hui.</p>
+            <>
+              <p className="-mt-1 mb-3.5">Tu peux t’arrêter là pour aujourd’hui.</p>
+              {extra && (
+                <div className="mb-5.5">
+                  <ExtraSessionCard
+                    session={extra}
+                    starting={starting}
+                    error={failed ? launchError : undefined}
+                    onStart={() => launch({ chapter: extra.chapter.code, origin: 'suggested' })}
+                  />
+                </div>
+              )}
+            </>
           )}
         </div>
 

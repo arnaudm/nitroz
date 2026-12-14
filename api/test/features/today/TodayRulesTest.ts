@@ -3,6 +3,7 @@ import assert from 'assert';
 import {
   isStudyDay,
   pickNewChapter,
+  proposeExtraSession,
   proposeSession,
   streak,
   weekProgress,
@@ -135,6 +136,72 @@ describe('today.rules', function () {
         proposeSession('2026-11-24', progress, SUBJECTS, new Set())?.chapter,
         'F01',
       );
+    });
+  });
+
+  describe('la séance en plus', function () {
+    it('propose la même chose que les séances du jour quand rien n’est à placer', () => {
+      const taken = new Set(['M01', 'F01']);
+
+      assert.deepStrictEqual(
+        proposeExtraSession('2026-11-24', [], SUBJECTS, taken, null),
+        proposeSession('2026-11-24', [], SUBJECTS, taken),
+      );
+    });
+
+    it('saute les chapitres déjà travaillés aujourd’hui', () => {
+      assert.strictEqual(
+        proposeExtraSession('2026-11-24', [], SUBJECTS, new Set(['M01', 'M02']), null)?.chapter,
+        'F01',
+      );
+    });
+
+    it('n’est jamais dans une matière dont le bilan d’entrée reste à passer', () => {
+      // les maths pèsent le plus : sans le bilan à passer, M01 serait proposé
+      assert.strictEqual(
+        proposeExtraSession('2026-11-24', [], SUBJECTS, new Set(), 'maths')?.chapter,
+        'F01',
+      );
+    });
+
+    it('écarte la matière à placer sans fausser l’équilibrage des autres', () => {
+      // deux chapitres de français commencés : l'histoire passe devant, maths écartées
+      const started = [
+        { chapter: 'F01', nextKind: null, dueOn: null },
+        { chapter: 'F02', nextKind: null, dueOn: null },
+      ];
+
+      assert.strictEqual(
+        proposeExtraSession('2026-11-24', started, SUBJECTS, new Set(), 'maths')?.chapter,
+        'H01',
+      );
+    });
+
+    // `subjectToPlace` ne nomme qu'une matière dont aucun chapitre n'est commencé
+    // (`placement.service.ts`) : si cet invariant tombe, le chapitre dû passerait le filtre
+    // du catalogue et la route le refuserait en 409
+    it('écarte la matière à placer même quand un de ses chapitres serait dû', () => {
+      const progress = [{ chapter: 'M01', nextKind: 'retry' as const, dueOn: '2026-11-20' }];
+
+      assert.deepStrictEqual(
+        proposeExtraSession('2026-11-24', progress, SUBJECTS, new Set(), 'maths'),
+        { chapter: 'F01', kind: 'new' },
+      );
+    });
+
+    it('ne propose pas un chapitre mis de côté, dont l’échéance est au mois', () => {
+      const progress = [{ chapter: 'M01', nextKind: 'retry' as const, dueOn: '2026-12-24' }];
+
+      assert.deepStrictEqual(
+        proposeExtraSession('2026-11-24', progress, SUBJECTS, new Set(), null),
+        { chapter: 'F01', kind: 'new' },
+      );
+    });
+
+    it('ne propose rien quand il ne reste rien à travailler', () => {
+      const taken = new Set(['M01', 'M02', 'F01', 'F02', 'H01']);
+
+      assert.strictEqual(proposeExtraSession('2026-11-24', [], SUBJECTS, taken, null), null);
     });
   });
 

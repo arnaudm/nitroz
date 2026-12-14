@@ -114,6 +114,7 @@ export const aToday = (overrides: Partial<Today> = {}): Today => ({
       step: null,
     },
   ],
+  extra: null,
   streak: {
     days: 0,
     missesLeft: 2,

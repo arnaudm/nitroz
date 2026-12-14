@@ -36,6 +36,31 @@ const createStudent = async () => {
 
 const getToday = (userId: number) => agent.get('/api/today', { session: { userId } });
 
+// Une séance terminée aujourd'hui sur ce chapitre, sa première étoile gagnée
+const finishSession = async (studentId: number, chapter: string) => {
+  const session = await StudySession.create({
+    student_id: studentId,
+    track: TRACK,
+    chapter,
+    worksheet: 1,
+    kind: 'new',
+    origin: 'suggested',
+    step: 'summary',
+    finished_at: new Date(),
+    day: parisToday(),
+  });
+  await Attempt.create({ study_session_id: session.id, number: 1, score: 90, passed: true });
+  await ChapterProgress.create({
+    student_id: studentId,
+    track: TRACK,
+    chapter,
+    stars: 1,
+    next_kind: 'worksheet2',
+    due_on: new Date(`${addDays(parisTodayYmd(), 2)}T00:00:00`),
+  });
+  return session;
+};
+
 describe('api/today', function () {
   describe('GET /api/today', function () {
     it('propose deux chapitres à un élève qui débute', async () => {
@@ -202,6 +227,79 @@ describe('api/today', function () {
         label: 'Choisir le film du soir',
         sessionsLeft: 7,
       });
+    });
+
+    it('ne propose rien en plus tant qu’une séance reste à faire', async () => {
+      const student = await createStudent();
+
+      const res = await getToday(student.id);
+
+      assert.strictEqual(res.data.extra, null);
+    });
+
+    it('propose une séance en plus quand les séances du jour sont faites', async () => {
+      const student = await createStudent();
+      await finishSession(student.id, 'M01');
+      await finishSession(student.id, 'F01');
+
+      const res = await getToday(student.id);
+
+      assert.strictEqual(res.data.sessions.length, 2);
+      assert.strictEqual(res.data.extra.status, 'todo');
+      assert.ok(!['M01', 'F01'].includes(res.data.extra.chapter.code));
+    });
+
+    it('propose encore après la troisième séance : il n’y a pas de limite', async () => {
+      const student = await createStudent();
+      await finishSession(student.id, 'M01');
+      await finishSession(student.id, 'F01');
+      await finishSession(student.id, 'H01');
+
+      const res = await getToday(student.id);
+
+      assert.strictEqual(res.data.sessions.length, 3);
+      assert.ok(!['M01', 'F01', 'H01'].includes(res.data.extra.chapter.code));
+    });
+
+    it('ne propose pas de séance en plus pendant une séance en cours', async () => {
+      const student = await createStudent();
+      await finishSession(student.id, 'M01');
+      await StudySession.create({
+        student_id: student.id,
+        track: TRACK,
+        chapter: 'F01',
+        worksheet: 1,
+        kind: 'new',
+        origin: 'suggested',
+        step: 'lesson',
+        started_at: new Date(),
+      });
+
+      const res = await getToday(student.id);
+
+      assert.strictEqual(res.data.extra, null);
+    });
+
+    it('ne propose pas en plus un chapitre mis de côté', async () => {
+      const student = await createStudent();
+      await finishSession(student.id, 'M01');
+      await finishSession(student.id, 'F01');
+      // H01 serait le prochain : mis de côté, il porte une échéance à un mois
+      await ChapterProgress.create({
+        student_id: student.id,
+        track: TRACK,
+        chapter: 'H01',
+        stars: 0,
+        next_kind: 'retry',
+        due_on: new Date(`${addDays(parisTodayYmd(), 30)}T00:00:00`),
+        set_aside_at: new Date(),
+        set_aside_after: 99,
+      });
+
+      const res = await getToday(student.id);
+
+      assert.ok(res.data.extra, 'une séance reste proposée');
+      assert.notStrictEqual(res.data.extra.chapter.code, 'H01');
     });
 
     it('répond 401 sans session', async () => {

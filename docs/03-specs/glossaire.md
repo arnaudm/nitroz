@@ -29,6 +29,7 @@ Un terme métier a toujours la même traduction :
 | encadré de la fiche | `box` |
 | question, réponse attendue, indice | `question`, `expected`, `hint` |
 | séance | `study_session` (pas `session`, déjà pris par la session de connexion) |
+| séance en plus (« Encore une ? »), une fois les séances du jour faites | `extra` (US-69) ; en base, une `study_session` comme une autre |
 | essai | `attempt` |
 | réponse de l'élève | `answer` |
 | note | `score` |

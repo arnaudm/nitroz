@@ -175,6 +175,59 @@ describe('TodayPage', () => {
     ).toBeInTheDocument();
   });
 
+  it('propose une séance en plus sous le message d’arrêt, une fois le jour fait', async () => {
+    const base = aToday();
+    const done = { ...base.sessions[0], status: 'done' as const };
+    server.use(
+      http.get('/api/today', () =>
+        HttpResponse.json(aToday({ sessions: [done, done], extra: base.sessions[1] })),
+      ),
+    );
+
+    renderWithProviders(<TodayPage />);
+
+    const stop = await screen.findByText('Tu peux t’arrêter là pour aujourd’hui.');
+    const card = screen.getByRole('article');
+    expect(within(card).getByText('Encore une ?')).toBeInTheDocument();
+    expect(within(card).getByText(/Environ 25 min, si tu en as envie/)).toBeInTheDocument();
+    // le message d'arrêt vient avant la proposition
+    expect(stop.compareDocumentPosition(card)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
+  it('ne propose rien de plus quand il n’y a plus de chapitre à travailler', async () => {
+    const base = aToday();
+    const done = { ...base.sessions[0], status: 'done' as const };
+    server.use(http.get('/api/today', () => HttpResponse.json(aToday({ sessions: [done, done] }))));
+
+    renderWithProviders(<TodayPage />);
+
+    expect(await screen.findByText('Tu peux t’arrêter là pour aujourd’hui.')).toBeInTheDocument();
+    expect(screen.queryByText('Encore une ?')).not.toBeInTheDocument();
+  });
+
+  it('lance la séance en plus', async () => {
+    const base = aToday();
+    const done = { ...base.sessions[0], status: 'done' as const };
+    let body: unknown;
+    server.use(
+      http.get('/api/today', () =>
+        HttpResponse.json(aToday({ sessions: [done, done], extra: base.sessions[1] })),
+      ),
+      http.post('/api/study-sessions', async ({ request }) => {
+        body = await request.json();
+        return HttpResponse.json(aStudySession({ chapter: base.sessions[1].chapter }), {
+          status: 201,
+        });
+      }),
+    );
+
+    renderWithProviders(<TodayPage />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Lancer cette séance' }));
+
+    expect(body).toEqual({ chapter: 'M02', origin: 'suggested' });
+  });
+
   it('propose de reprendre une séance en cours, là où elle en était', async () => {
     const base = aToday();
     server.use(
