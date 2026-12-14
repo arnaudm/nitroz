@@ -55,10 +55,11 @@ const poseOf = (summary: Summary): MascotPose => {
 export function SummaryPage() {
   const { code = '' } = useParams();
   const { data: session, isPending, error } = useLastFinished(code);
-  const { data: today } = useToday();
+  // le libellé du bouton dépend de l'accueil : l'attendre évite qu'il se réétiquette (US-69)
+  const { data: today, isPending: todayPending } = useToday();
   const setAside = useSetAside(code);
 
-  if (isPending) {
+  if (isPending || todayPending) {
     return <p className="text-muted">Chargement du bilan…</p>;
   }
   if (error) {
