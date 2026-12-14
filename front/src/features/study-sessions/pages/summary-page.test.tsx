@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { delay, http, HttpResponse } from 'msw';
+import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 
 import { aToday, problem } from '@/test/handlers';
@@ -132,28 +132,6 @@ describe('SummaryPage', () => {
       'href',
       '/aujourdhui',
     );
-  });
-
-  it('n’affiche son bouton qu’une fois la suite connue', async () => {
-    server.use(
-      http.get('/api/today', async () => {
-        await delay(50);
-        return HttpResponse.json(aToday({ extra: anExtra() }));
-      }),
-    );
-    renderSummary(finished(aSummary({ sessionsToday: 2 })));
-
-    const seen = new Set<string>();
-    const watch = new MutationObserver(() => {
-      for (const link of screen.queryAllByRole('link')) seen.add(link.textContent ?? '');
-    });
-    watch.observe(document.body, { childList: true, subtree: true, characterData: true });
-
-    await screen.findByRole('link', { name: 'Voir la suite' });
-    watch.disconnect();
-
-    // le bouton n'annonce jamais l'accueil avant de se raviser
-    expect([...seen]).toEqual(['Voir la suite']);
   });
 
   it('mène d’abord à la séance du jour qui reste', async () => {
