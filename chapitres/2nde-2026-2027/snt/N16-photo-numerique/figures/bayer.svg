@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 196" style="font-size:17px">
+<rect x="10" y="10" width="44" height="44" style="fill:#cfeccd;stroke:var(--ink,#1d2433);stroke-width:1.5"/>
+<text x="32.0" y="38.0" text-anchor="middle" style="font-weight:bold;fill:#1d6b25">V</text>
+<rect x="54" y="10" width="44" height="44" style="fill:#f6c9c4;stroke:var(--ink,#1d2433);stroke-width:1.5"/>
+<text x="76.0" y="38.0" text-anchor="middle" style="font-weight:bold;fill:#a5221a">R</text>
+<rect x="98" y="10" width="44" height="44" style="fill:#cfeccd;stroke:var(--ink,#1d2433);stroke-width:1.5"/>
+<text x="120.0" y="38.0" text-anchor="middle" style="font-weight:bold;fill:#1d6b25">V</text>
+<rect x="142" y="10" width="44" height="44" style="fill:#f6c9c4;stroke:var(--ink,#1d2433);stroke-width:1.5"/>
+<text x="164.0" y="38.0" text-anchor="middle" style="font-weight:bold;fill:#a5221a">R</text>
+<rect x="10" y="54" width="44" height="44" style="fill:#c9d8f6;stroke:var(--ink,#1d2433);stroke-width:1.5"/>
+<text x="32.0" y="82.0" text-anchor="middle" style="font-weight:bold;fill:#1f3f99">B</text>
+<rect x="54" y="54" width="44" height="44" style="fill:#cfeccd;stroke:var(--ink,#1d2433);stroke-width:1.5"/>
+<text x="76.0" y="82.0" text-anchor="middle" style="font-weight:bold;fill:#1d6b25">V</text>
+<rect x="98" y="54" width="44" height="44" style="fill:#c9d8f6;stroke:var(--ink,#1d2433);stroke-width:1.5"/>
+<text x="120.0" y="82.0" text-anchor="middle" style="font-weight:bold;fill:#1f3f99">B</text>
+<rect x="142" y="54" width="44" height="44" style="fill:#cfeccd;stroke:var(--ink,#1d2433);stroke-width:1.5"/>
+<text x="164.0" y="82.0" text-anchor="middle" style="font-weight:bold;fill:#1d6b25">V</text>
+<rect x="10" y="98" width="44" height="44" style="fill:#cfeccd;stroke:var(--ink,#1d2433);stroke-width:1.5"/>
+<text x="32.0" y="126.0" text-anchor="middle" style="font-weight:bold;fill:#1d6b25">V</text>
+<rect x="54" y="98" width="44" height="44" style="fill:#f6c9c4;stroke:var(--ink,#1d2433);stroke-width:1.5"/>
+<text x="76.0" y="126.0" text-anchor="middle" style="font-weight:bold;fill:#a5221a">R</text>
+<rect x="98" y="98" width="44" height="44" style="fill:#cfeccd;stroke:var(--ink,#1d2433);stroke-width:1.5"/>
+<text x="120.0" y="126.0" text-anchor="middle" style="font-weight:bold;fill:#1d6b25">V</text>
+<rect x="142" y="98" width="44" height="44" style="fill:#f6c9c4;stroke:var(--ink,#1d2433);stroke-width:1.5"/>
+<text x="164.0" y="126.0" text-anchor="middle" style="font-weight:bold;fill:#a5221a">R</text>
+<rect x="10" y="142" width="44" height="44" style="fill:#c9d8f6;stroke:var(--ink,#1d2433);stroke-width:1.5"/>
+<text x="32.0" y="170.0" text-anchor="middle" style="font-weight:bold;fill:#1f3f99">B</text>
+<rect x="54" y="142" width="44" height="44" style="fill:#cfeccd;stroke:var(--ink,#1d2433);stroke-width:1.5"/>
+<text x="76.0" y="170.0" text-anchor="middle" style="font-weight:bold;fill:#1d6b25">V</text>
+<rect x="98" y="142" width="44" height="44" style="fill:#c9d8f6;stroke:var(--ink,#1d2433);stroke-width:1.5"/>
+<text x="120.0" y="170.0" text-anchor="middle" style="font-weight:bold;fill:#1f3f99">B</text>
+<rect x="142" y="142" width="44" height="44" style="fill:#cfeccd;stroke:var(--ink,#1d2433);stroke-width:1.5"/>
+<text x="164.0" y="170.0" text-anchor="middle" style="font-weight:bold;fill:#1d6b25">V</text>
+<rect x="10" y="10" width="88" height="88" style="fill:none;stroke:var(--m,#2459c9);stroke-width:4"/>
+</svg>

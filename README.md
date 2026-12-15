@@ -303,6 +303,7 @@ python3 scripts/figures/physique/2nde_p01_p10.py              # P01, P03, P06, P
 python3 scripts/figures/2nde_svt_s01_s10.py                   # S01 à S10, écrites dans leur chapitre
 python3 scripts/figures/2nde_ses.py                           # C02, C04, C06, C07, écrites dans leur chapitre
 python3 scripts/figures/2nde_snt.py                           # N03, N06, N08 : graphes (vérifie ses calculs par des assert)
+python3 scripts/figures/2nde_snt_n11_n17.py                   # N13 : graphes, N16 : mosaïque de Bayer ; vérifie chemins et sommes NMEA
 ```
 
 ### La maquette
