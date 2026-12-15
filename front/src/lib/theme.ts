@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-import { THEME_STORAGE_KEY } from './theme-boot';
+import { THEME_COLORS, THEME_STORAGE_KEY } from './theme-boot';
 
 // Sombre par défaut ; le clair est un choix de l'appareil (US-55)
 export type Theme = 'dark' | 'light';
@@ -25,6 +25,7 @@ export function setTheme(theme: Theme) {
   } else {
     delete root.dataset.theme;
   }
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme]);
   try {
     if (theme === 'light') {
       localStorage.setItem(THEME_STORAGE_KEY, 'light');

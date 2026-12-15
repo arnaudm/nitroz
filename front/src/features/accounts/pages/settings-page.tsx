@@ -11,6 +11,7 @@ import { ApiError } from '@/lib/api-client';
 import { MascotBehindCard } from '@/components/ui/mascot';
 
 import { useMe, useSaveSettings, useSettings } from '../api';
+import { HomeScreenCard } from '../components/home-screen-card';
 import { ThemeChoice } from '../components/theme-choice';
 import { AVATARS, WEEKDAYS } from '../types';
 import type { Settings, Weekday } from '../types';
@@ -158,6 +159,7 @@ export function SettingsPage() {
             <Card>
               <ThemeChoice />
             </Card>
+            <HomeScreenCard />
             {!switched && (
               <Link
                 to="/reglages/famille"

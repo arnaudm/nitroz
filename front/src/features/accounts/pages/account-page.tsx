@@ -11,6 +11,7 @@ import { ApiError } from '@/lib/api-client';
 import { MascotBehindCard } from '@/components/ui/mascot';
 
 import { useChangeEmail, useDeleteAccount, useLogout, useMe } from '../api';
+import { HomeScreenCard } from '../components/home-screen-card';
 import { ThemeChoice } from '../components/theme-choice';
 import type { Me } from '../types';
 
@@ -172,6 +173,7 @@ export function AccountPage() {
                 <ThemeChoice formal />
               </Card>
             )}
+            {me.role === 'follower' && <HomeScreenCard formal />}
             <LogoutCard vous={me.role === 'follower'} />
           </div>
           <DeleteCard me={me} />

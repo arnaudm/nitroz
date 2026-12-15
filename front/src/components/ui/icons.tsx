@@ -118,6 +118,25 @@ export function SunIcon({ className }: IconProps) {
   );
 }
 
+// Le bouton Partager de Safari : une boîte ouverte, une flèche qui en sort (US-70)
+export function ShareIcon({ className }: IconProps) {
+  return (
+    <StrokeIcon className={className}>
+      <path d="M12 3v12M8 7l4-4 4 4M8.5 10H6v10.5h12V10h-2.5" />
+    </StrokeIcon>
+  );
+}
+
+// Le carré « + » de « Sur l'écran d'accueil »
+export function AddSquareIcon({ className }: IconProps) {
+  return (
+    <StrokeIcon className={className}>
+      <rect x="4" y="4" width="16" height="16" rx="3.5" />
+      <path d="M12 8.5v7M8.5 12h7" />
+    </StrokeIcon>
+  );
+}
+
 export function MoonIcon({ className }: IconProps) {
   return (
     <StrokeIcon className={className}>

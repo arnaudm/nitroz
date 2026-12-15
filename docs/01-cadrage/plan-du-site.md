@@ -66,7 +66,7 @@ Public                        connecté : /, /inscription, /connexion mènent à
 ├── /badges                   Mes badges : une carte par famille et sa marche suivante, les badges cachés gagnés (US-56, à faire)
 ├── /team                     Ma semaine et celle de mes amis : séances faites, jours remplis, série (US-54)
 ├── /team/amis                Mon lien d'ami à partager, ajouter un ami par son code, mes amis (US-53 ; `/reglages/amis` y mène)
-├── /reglages                 Prénom, avatar, jours de séance
+├── /reglages                 Prénom, avatar, jours de séance, affichage, Nitroz sur l'écran d'accueil (US-70)
 └── /reglages/famille         Inviter un adulte et choisir son niveau d'accès, voir les invitations
 
 Adulte qui suit un élève      un seul espace famille ; il montre, pour chaque élève, ce que le niveau d'accès permet
@@ -79,7 +79,7 @@ Adulte qui suit un élève      un seul espace famille ; il montre, pour chaque 
 └── /famille/invites          Suivi complet : inviter un adulte, changer un niveau d'accès
 
 Tous les comptes
-├── /compte                   E-mail, déconnexion, suppression du compte
+├── /compte                   E-mail, affichage et écran d'accueil (adulte, US-70), déconnexion, suppression du compte
 └── /compte/adresse/:jeton    Confirmer une nouvelle adresse e-mail
 
 Administration                réservée aux adresses de ADMIN_EMAILS ; « Page introuvable » pour tout autre visiteur

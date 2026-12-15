@@ -47,5 +47,6 @@ Un terme métier a toujours la même traduction :
 | trajectoire, cible, projection | `trajectory`, `target`, `projection` |
 | rappel (encadré « À retenir » avant la feuille) | `reminder` |
 | bilan | `summary` |
+| appli installée (Nitroz ouvert depuis l'écran d'accueil) | `installed`, `standalone` (le `display-mode` du navigateur) |
 
 La base ne contient que ce qui concerne les personnes. Le contenu (chapitres, fiches, questions, réponses attendues) est lu dans les fiches Markdown : la base désigne un chapitre par son code (`M05`) et une question par son identifiant (`M05-f1-ex2-c`).

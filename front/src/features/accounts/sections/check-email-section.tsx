@@ -7,6 +7,7 @@ import { Card } from '@/components/ui/card';
 import { PageHeading } from '@/components/ui/typography';
 import { TextField } from '@/components/ui/field';
 import { ApiError } from '@/lib/api-client';
+import { isStandalone } from '@/lib/install';
 import { MascotBehindCard } from '@/components/ui/mascot';
 
 import { useLoginWithCode, useSendLoginLink } from '../api';
@@ -47,6 +48,14 @@ export function CheckEmailSection({ email, parentEmail, formal }: CheckEmailSect
   };
 
   const heading = formal ? 'Regardez votre boîte mail' : 'Regarde ta boîte mail';
+  // dans l'appli installée (US-70), le lien du mail s'ouvrirait dans le navigateur : le code d'abord
+  const codeLabel = isStandalone()
+    ? formal
+      ? 'Dans l’appli, tapez le code du mail'
+      : 'Dans l’appli, tape le code du mail'
+    : formal
+      ? 'Le mail est sur un autre appareil ? Tapez le code'
+      : 'Le mail est sur un autre appareil ? Tape le code';
 
   return (
     <MascotBehindCard pose="bravo" heading={<PageHeading>{heading}</PageHeading>}>
@@ -65,11 +74,7 @@ export function CheckEmailSection({ email, parentEmail, formal }: CheckEmailSect
         <hr className="my-1 border-line" />
         <form onSubmit={submit} className="flex flex-col gap-4.5" noValidate>
           <TextField
-            label={
-              formal
-                ? 'Le mail est sur un autre appareil ? Tapez le code'
-                : 'Le mail est sur un autre appareil ? Tape le code'
-            }
+            label={codeLabel}
             inputMode="numeric"
             autoComplete="one-time-code"
             maxLength={6}

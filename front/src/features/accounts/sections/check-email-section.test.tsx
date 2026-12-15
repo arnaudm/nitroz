@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http } from 'msw';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { problem } from '@/test/handlers';
 import { server } from '@/test/msw-server';
@@ -10,6 +10,8 @@ import { renderWithProviders } from '@/test/render';
 import { CheckEmailSection } from './check-email-section';
 
 const codeInput = () => screen.getByLabelText(/tape le code/i);
+
+afterEach(() => vi.unstubAllGlobals());
 
 describe('CheckEmailSection', () => {
   it('connecte avec le code et mène à la bienvenue', async () => {
@@ -24,6 +26,13 @@ describe('CheckEmailSection', () => {
     await userEvent.click(submit);
 
     expect(await screen.findByTestId('location')).toHaveTextContent('/bienvenue');
+  });
+
+  it('met le code en avant dans l’appli installée, où le lien du mail s’ouvrirait ailleurs', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    renderWithProviders(<CheckEmailSection email="leo@example.com" />);
+
+    expect(screen.getByLabelText('Dans l’appli, tape le code du mail')).toBeInTheDocument();
   });
 
   it('dit quand le code n’est pas le bon', async () => {

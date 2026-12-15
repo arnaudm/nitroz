@@ -6,11 +6,14 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider } from 'react-router';
 
 import { ErrorBoundary } from '@/components/layout/error-boundary';
+import { listenForInstall } from '@/lib/install';
 import { queryClient } from '@/lib/query-client';
 import { reloadOnNewBuild } from '@/lib/reload-on-new-build';
 import { router } from '@/routes';
 
 import './index.css';
+
+listenForInstall();
 
 reloadOnNewBuild(() => {
   const next = router.state.navigation.location;
