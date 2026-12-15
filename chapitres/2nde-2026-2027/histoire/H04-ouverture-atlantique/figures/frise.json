@@ -1,0 +1,12 @@
+{"debut": 1400, "fin": 1600, "pas": 50,
+ "periodes": [],
+ "evenements": [
+  [1453, "haut", 0, "1453", "les Ottomans à Constantinople"],
+  [1492.8, "bas", 0, "1492", "Colomb en Amérique"],
+  [1494.4, "haut", 1, "1494", "traité de Tordesillas"],
+  [1498.4, "haut", 0, "1498", "Vasco de Gama en Inde"],
+  [1519.7, "bas", 1, "1519-1522", "tour du monde de Magellan"],
+  [1521.6, "haut", 2, "1521", "Cortés prend Tenochtitlan"],
+  [1545, "bas", 0, "1545", "fondation de Potosí"],
+  [1550.6, "haut", 0, "1550-1551", "controverse de Valladolid"]
+ ]}

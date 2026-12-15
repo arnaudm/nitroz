@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.0 0.0 300.0 150.0">
+<rect x="0" y="0" width="300" height="150" style="fill:#fff;stroke:none"/>
+<text x="66.0" y="13.0" text-anchor="middle" style="font-size:7px;fill:#1d2433;font-weight:700">Phase 1</text>
+<rect x="98" y="18" width="96" height="94" style="fill:#fdf1df;stroke:none"/>
+<text x="146.0" y="13.0" text-anchor="middle" style="font-size:7px;fill:#1d2433;font-weight:700">Phase 2</text>
+<text x="242.0" y="13.0" text-anchor="middle" style="font-size:7px;fill:#1d2433;font-weight:700">Phase 3</text>
+<line x1="98" y1="18" x2="98" y2="112" style="stroke:#5b6475;stroke-width:0.6;stroke-dasharray:2,2"/>
+<line x1="194" y1="18" x2="194" y2="112" style="stroke:#5b6475;stroke-width:0.6;stroke-dasharray:2,2"/>
+<line x1="34" y1="112" x2="290" y2="112" style="stroke:#1d2433;stroke-width:0.8"/>
+<line x1="34" y1="112" x2="34" y2="16" style="stroke:#1d2433;stroke-width:0.8"/>
+<text x="30.0" y="22.0" text-anchor="end" style="font-size:6.2px;fill:#5b6475;font-weight:400">taux</text>
+<text x="30.0" y="29.0" text-anchor="end" style="font-size:6.2px;fill:#5b6475;font-weight:400">élevé</text>
+<text x="30.0" y="109.0" text-anchor="end" style="font-size:6.2px;fill:#5b6475;font-weight:400">faible</text>
+<text x="290.0" y="121.0" text-anchor="end" style="font-size:6.2px;fill:#5b6475;font-weight:400">temps</text>
+<path d="M34,28 C70,30 90,26 108,30 C150,38 165,92 194,96 C230,99 260,98 290,98" style="fill:none;stroke:#3b82c4;stroke-width:2"/>
+<path d="M34,32 C55,26 70,36 98,36 C125,40 130,88 160,94 C190,98 240,99 290,99" style="fill:none;stroke:#c8322f;stroke-width:2;stroke-dasharray:5,2.5"/>
+<line x1="34" y1="128" x2="50" y2="128" style="stroke:#3b82c4;stroke-width:2"/>
+<text x="54.0" y="130.3" style="font-size:7px;fill:#1d2433;font-weight:400">natalité</text>
+<line x1="104" y1="128" x2="120" y2="128" style="stroke:#c8322f;stroke-width:2;stroke-dasharray:5,2.5"/>
+<text x="124.0" y="130.3" style="font-size:7px;fill:#1d2433;font-weight:400">mortalité</text>
+<rect x="174" y="124" width="12" height="8" style="fill:#fdf1df;stroke:#5b6475;stroke-width:0.3"/>
+<text x="190.0" y="130.3" style="font-size:7px;fill:#1d2433;font-weight:400">forte croissance de la population</text>
+<text x="290.0" y="146.0" text-anchor="end" style="font-size:5.8px;fill:#5b6475;font-weight:400;font-style:italic">Schéma : un modèle, chaque pays suit son propre rythme</text>
+</svg>

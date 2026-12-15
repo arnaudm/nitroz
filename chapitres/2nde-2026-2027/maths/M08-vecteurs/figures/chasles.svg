@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -10 152 96">
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="0" y1="0" x2="0" y2="80"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="20" y1="0" x2="20" y2="80"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="40" y1="0" x2="40" y2="80"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="60" y1="0" x2="60" y2="80"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="80" y1="0" x2="80" y2="80"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="100" y1="0" x2="100" y2="80"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="120" y1="0" x2="120" y2="80"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="140" y1="0" x2="140" y2="80"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="0" y1="0" x2="140" y2="0"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="0" y1="20" x2="140" y2="20"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="0" y1="40" x2="140" y2="40"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="0" y1="60" x2="140" y2="60"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="0" y1="80" x2="140" y2="80"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:1.8" x1="10.0" y1="70.0" x2="64.3" y2="15.7"/>
+<polygon style="fill:var(--ink,#1d2433);stroke:none" points="70.0,10.0 59.7,13.9 66.1,20.3"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:1.8" x1="70.0" y1="10.0" x2="123.3" y2="45.6"/>
+<polygon style="fill:var(--ink,#1d2433);stroke:none" points="130.0,50.0 124.2,40.7 119.2,48.2"/>
+<line class="acc" style="stroke:var(--m,#2459c9);stroke-width:2.4" x1="10.0" y1="70.0" x2="122.1" y2="51.3"/>
+<polygon style="fill:var(--m,#2459c9);stroke:none" points="130.0,50.0 119.4,47.2 120.9,56.1"/>
+<circle style="fill:var(--ink,#1d2433)" cx="10.0" cy="70.0" r="3"/>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round" text-anchor="middle" x="6.0" y="84.0">A</text>
+<circle style="fill:var(--ink,#1d2433)" cx="70.0" cy="10.0" r="3"/>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round" text-anchor="middle" x="70.0" y="2.0">B</text>
+<circle style="fill:var(--ink,#1d2433)" cx="130.0" cy="50.0" r="3"/>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round" text-anchor="middle" x="139.0" y="46.0">C</text>
+</svg>

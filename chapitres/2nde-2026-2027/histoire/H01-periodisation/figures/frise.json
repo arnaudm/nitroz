@@ -1,0 +1,9 @@
+{"debut": -3500, "fin": 2000, "pas": 1000,
+ "periodes": [[-3300, 476, "Antiquité"], [476, 1492, "Moyen Âge"]],
+ "evenements": [
+  [-3300, "haut", 0, "v. 3300 av. J.-C.", "l'écriture"],
+  [476, "bas", 0, "476", "fin de l'Empire romain d'Occident"],
+  [1453, "haut", 0, "1453", "prise de Constantinople"],
+  [1492, "bas", 1, "1492", "Colomb atteint l'Amérique"],
+  [1789, "haut", 1, "1789", "Révolution"]
+ ]}

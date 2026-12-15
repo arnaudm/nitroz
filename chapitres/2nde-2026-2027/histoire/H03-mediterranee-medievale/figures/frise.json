@@ -1,0 +1,11 @@
+{"debut": 600, "fin": 1550, "pas": 100,
+ "periodes": [[1099, 1291, "États latins d'Orient"]],
+ "evenements": [
+  [622, "haut", 0, "622", "l'Hégire"],
+  [1054, "haut", 1, "1054", "schisme"],
+  [1095, "haut", 0, "1095", "appel à la croisade"],
+  [1146, "bas", 0, "1146", "Bernard à Vézelay"],
+  [1187, "bas", 1, "1187", "Saladin reprend Jérusalem"],
+  [1204, "haut", 2, "1204", "sac de Constantinople"],
+  [1492, "haut", 0, "1492", "prise de Grenade"]
+ ]}

@@ -1,0 +1,11 @@
+{"debut": 1670, "fin": 1800, "pas": 10,
+ "periodes": [[1775.3, 1783.7, ""]],
+ "evenements": [
+  [1679, "haut", 0, "1679", "Habeas Corpus"],
+  [1689, "bas", 0, "1688-1689", "Glorieuse Révolution, Bill of Rights"],
+  [1734, "haut", 0, "1734", "Lettres philosophiques"],
+  [1748, "bas", 0, "1748", "De l'esprit des lois"],
+  [1776.5, "haut", 0, "1776", "Déclaration d'indépendance"],
+  [1787.7, "bas", 0, "1787", "Constitution"],
+  [1789.3, "haut", 1, "1789", "Washington président"]
+ ]}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 98">
+<line style="stroke:#1d2433;stroke-width:1.5" x1="6" y1="24" x2="230" y2="24"/>
+<polygon style="fill:#1d2433;stroke:none" points="236,24 229,20.5 229,27.5"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="14" y1="20" x2="14" y2="28"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="14" y="46" text-anchor="middle">−3</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="40" y1="20" x2="40" y2="28"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="40" y="46" text-anchor="middle">−2</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="66" y1="20" x2="66" y2="28"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="66" y="46" text-anchor="middle">−1</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="92" y1="20" x2="92" y2="28"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="92" y="46" text-anchor="middle">0</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="118" y1="20" x2="118" y2="28"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="118" y="46" text-anchor="middle">1</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="144" y1="20" x2="144" y2="28"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="144" y="46" text-anchor="middle">2</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="170" y1="20" x2="170" y2="28"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="170" y="46" text-anchor="middle">3</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="196" y1="20" x2="196" y2="28"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="196" y="46" text-anchor="middle">4</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="222" y1="20" x2="222" y2="28"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="222" y="46" text-anchor="middle">5</text>
+<line class="acc" x1="66" y1="24" x2="170" y2="24"/>
+<polyline class="acc" points="71,16 66,16 66,32 71,32"/>
+<polyline class="acc" points="175,16 170,16 170,32 175,32"/>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="244" y="28" text-anchor="start">[−1 ; 3[</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="6" y1="68" x2="230" y2="68"/>
+<polygon style="fill:#1d2433;stroke:none" points="236,68 229,64.5 229,71.5"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="14" y1="64" x2="14" y2="72"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="14" y="90" text-anchor="middle">−3</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="40" y1="64" x2="40" y2="72"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="40" y="90" text-anchor="middle">−2</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="66" y1="64" x2="66" y2="72"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="66" y="90" text-anchor="middle">−1</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="92" y1="64" x2="92" y2="72"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="92" y="90" text-anchor="middle">0</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="118" y1="64" x2="118" y2="72"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="118" y="90" text-anchor="middle">1</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="144" y1="64" x2="144" y2="72"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="144" y="90" text-anchor="middle">2</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="170" y1="64" x2="170" y2="72"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="170" y="90" text-anchor="middle">3</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="196" y1="64" x2="196" y2="72"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="196" y="90" text-anchor="middle">4</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="222" y1="64" x2="222" y2="72"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="222" y="90" text-anchor="middle">5</text>
+<line class="acc" x1="118" y1="68" x2="228" y2="68"/>
+<polyline class="acc" points="113,60 118,60 118,76 113,76"/>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="244" y="72" text-anchor="start">]1 ; +∞[</text>
+</svg>

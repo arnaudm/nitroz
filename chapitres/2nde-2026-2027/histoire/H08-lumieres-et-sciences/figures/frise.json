@@ -1,0 +1,12 @@
+{"debut": 1600, "fin": 1780, "pas": 20,
+ "periodes": [[1751, 1772, ""]],
+ "evenements": [
+  [1610, "haut", 0, "1610", "Galilée et sa lunette"],
+  [1633, "bas", 0, "1633", "Galilée condamné"],
+  [1666, "haut", 0, "1666", "Académie des sciences"],
+  [1687, "bas", 0, "1687", "Newton : la gravitation"],
+  [1712, "haut", 0, "1712", "machine de Newcomen"],
+  [1740, "bas", 0, "1740", "Institutions de physique"],
+  [1751, "haut", 1, "1751-1772", "l'Encyclopédie"],
+  [1758, "bas", 1, "1758", "Tableau économique"]
+ ]}

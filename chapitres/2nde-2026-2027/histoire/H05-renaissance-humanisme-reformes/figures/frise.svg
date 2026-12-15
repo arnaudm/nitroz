@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 155">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="acc" x1="521" y1="78" x2="614" y2="78" style="stroke-width:7"/>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">1450</text>
+<line class="fin" x1="82" y1="74" x2="82" y2="82"/>
+<text x="82" y="95" text-anchor="middle" style="font-size:11px">1460</text>
+<line class="fin" x1="133" y1="74" x2="133" y2="82"/>
+<text x="133" y="95" text-anchor="middle" style="font-size:11px">1470</text>
+<line class="fin" x1="185" y1="74" x2="185" y2="82"/>
+<text x="185" y="95" text-anchor="middle" style="font-size:11px">1480</text>
+<line class="fin" x1="237" y1="74" x2="237" y2="82"/>
+<text x="237" y="95" text-anchor="middle" style="font-size:11px">1490</text>
+<line class="fin" x1="288" y1="74" x2="288" y2="82"/>
+<text x="288" y="95" text-anchor="middle" style="font-size:11px">1500</text>
+<line class="fin" x1="340" y1="74" x2="340" y2="82"/>
+<text x="340" y="95" text-anchor="middle" style="font-size:11px">1510</text>
+<line class="fin" x1="392" y1="74" x2="392" y2="82"/>
+<text x="392" y="95" text-anchor="middle" style="font-size:11px">1520</text>
+<line class="fin" x1="443" y1="74" x2="443" y2="82"/>
+<text x="443" y="95" text-anchor="middle" style="font-size:11px">1530</text>
+<line class="fin" x1="495" y1="74" x2="495" y2="82"/>
+<text x="495" y="95" text-anchor="middle" style="font-size:11px">1540</text>
+<line class="fin" x1="547" y1="74" x2="547" y2="82"/>
+<text x="547" y="95" text-anchor="middle" style="font-size:11px">1550</text>
+<line class="fin" x1="598" y1="74" x2="598" y2="82"/>
+<text x="598" y="95" text-anchor="middle" style="font-size:11px">1560</text>
+<line class="fin" x1="650" y1="74" x2="650" y2="82"/>
+<text x="650" y="95" text-anchor="middle" style="font-size:11px">1570</text>
+<line class="pointille" x1="56" y1="75" x2="56" y2="60"/>
+<circle cx="56" cy="78" r="3"/>
+<text x="56" y="44" text-anchor="middle" style="font-size:11px">vers 1455</text>
+<text class="mesure" x="56" y="56" text-anchor="middle" style="font-size:11px">Bible de Gutenberg</text>
+<line class="pointille" x1="330" y1="100" x2="330" y2="101"/>
+<circle cx="330" cy="78" r="3"/>
+<text x="330" y="112" text-anchor="middle" style="font-size:11px">1508-1512</text>
+<text class="mesure" x="330" y="124" text-anchor="middle" style="font-size:11px">plafond de la Sixtine</text>
+<line class="pointille" x1="345" y1="75" x2="345" y2="60"/>
+<circle cx="345" cy="78" r="3"/>
+<text x="345" y="44" text-anchor="middle" style="font-size:11px">1511</text>
+<text class="mesure" x="345" y="56" text-anchor="middle" style="font-size:11px">Éloge de la folie</text>
+<line class="pointille" x1="376" y1="75" x2="376" y2="34"/>
+<circle cx="376" cy="78" r="3"/>
+<text x="376" y="18" text-anchor="middle" style="font-size:11px">1517</text>
+<text class="mesure" x="376" y="30" text-anchor="middle" style="font-size:11px">Luther et les indulgences</text>
+<line class="pointille" x1="454" y1="100" x2="454" y2="127"/>
+<circle cx="454" cy="78" r="3"/>
+<text x="454" y="138" text-anchor="middle" style="font-size:11px">1532</text>
+<text class="mesure" x="454" y="150" text-anchor="middle" style="font-size:11px">Pantagruel</text>
+<line class="pointille" x1="474" y1="75" x2="474" y2="60"/>
+<circle cx="474" cy="78" r="3"/>
+<text x="474" y="44" text-anchor="middle" style="font-size:11px">1536</text>
+<text class="mesure" x="474" y="56" text-anchor="middle" style="font-size:11px">Calvin à Genève</text>
+<line class="pointille" x1="521" y1="100" x2="521" y2="101"/>
+<circle cx="521" cy="78" r="3"/>
+<text x="521" y="112" text-anchor="middle" style="font-size:11px">1545-1563</text>
+<text class="mesure" x="521" y="124" text-anchor="middle" style="font-size:11px">concile de Trente</text>
+</svg>

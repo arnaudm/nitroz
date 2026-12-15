@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220">
+<line x1="74.8" y1="180" x2="74.8" y2="26" class="pointille"/>
+<line x1="97.6" y1="180" x2="97.6" y2="26" class="pointille"/>
+<text x="97.6" y="195" text-anchor="middle" class="mesure" style="font-size:11px">50</text>
+<line x1="120.4" y1="180" x2="120.4" y2="26" class="pointille"/>
+<line x1="143.2" y1="180" x2="143.2" y2="26" class="pointille"/>
+<text x="143.2" y="195" text-anchor="middle" class="mesure" style="font-size:11px">100</text>
+<line x1="166" y1="180" x2="166" y2="26" class="pointille"/>
+<line x1="188.8" y1="180" x2="188.8" y2="26" class="pointille"/>
+<text x="188.8" y="195" text-anchor="middle" class="mesure" style="font-size:11px">150</text>
+<line x1="211.6" y1="180" x2="211.6" y2="26" class="pointille"/>
+<line x1="234.4" y1="180" x2="234.4" y2="26" class="pointille"/>
+<text x="234.4" y="195" text-anchor="middle" class="mesure" style="font-size:11px">200</text>
+<line x1="257.2" y1="180" x2="257.2" y2="26" class="pointille"/>
+<line x1="280" y1="180" x2="280" y2="26" class="pointille"/>
+<text x="280" y="195" text-anchor="middle" class="mesure" style="font-size:11px">250</text>
+<text x="47" y="184" text-anchor="end" class="mesure" style="font-size:11px">1</text>
+<line x1="52" y1="164.6" x2="280" y2="164.6" class="pointille"/>
+<line x1="52" y1="149.2" x2="280" y2="149.2" class="pointille"/>
+<text x="47" y="153.2" text-anchor="end" class="mesure" style="font-size:11px">1,02</text>
+<line x1="52" y1="133.8" x2="280" y2="133.8" class="pointille"/>
+<line x1="52" y1="118.4" x2="280" y2="118.4" class="pointille"/>
+<text x="47" y="122.4" text-anchor="end" class="mesure" style="font-size:11px">1,04</text>
+<line x1="52" y1="103" x2="280" y2="103" class="pointille"/>
+<line x1="52" y1="87.6" x2="280" y2="87.6" class="pointille"/>
+<text x="47" y="91.6" text-anchor="end" class="mesure" style="font-size:11px">1,06</text>
+<line x1="52" y1="72.2" x2="280" y2="72.2" class="pointille"/>
+<line x1="52" y1="56.8" x2="280" y2="56.8" class="pointille"/>
+<text x="47" y="60.8" text-anchor="end" class="mesure" style="font-size:11px">1,08</text>
+<line x1="52" y1="41.4" x2="280" y2="41.4" class="pointille"/>
+<line x1="52" y1="26" x2="280" y2="26" class="pointille"/>
+<text x="47" y="30" text-anchor="end" class="mesure" style="font-size:11px">1,1</text>
+<line x1="52" y1="180" x2="286" y2="180"/>
+<line x1="52" y1="180" x2="52" y2="20"/>
+<polygon points="292,180 284,176 284,184" style="fill:#1d2433;stroke:none"/>
+<polygon points="52,14 48,22 56,22" style="fill:#1d2433;stroke:none"/>
+<text x="292" y="210" text-anchor="end" class="mesure">concentration Cm (g/L)</text>
+<text x="58" y="18" text-anchor="start" class="mesure">masse volumique ρ (g/mL)</text>
+<line x1="52" y1="180" x2="280" y2="26" class="acc"/>
+<circle cx="97.6" cy="149.2" r="2.5"/>
+<circle cx="143.2" cy="118.4" r="2.5"/>
+<circle cx="188.8" cy="87.6" r="2.5"/>
+<circle cx="234.4" cy="56.8" r="2.5"/>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 129">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="acc" x1="532" y1="78" x2="572" y2="78" style="stroke-width:7"/>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">1670</text>
+<line class="fin" x1="78" y1="74" x2="78" y2="82"/>
+<text x="78" y="95" text-anchor="middle" style="font-size:11px">1680</text>
+<line class="fin" x1="125" y1="74" x2="125" y2="82"/>
+<text x="125" y="95" text-anchor="middle" style="font-size:11px">1690</text>
+<line class="fin" x1="173" y1="74" x2="173" y2="82"/>
+<text x="173" y="95" text-anchor="middle" style="font-size:11px">1700</text>
+<line class="fin" x1="221" y1="74" x2="221" y2="82"/>
+<text x="221" y="95" text-anchor="middle" style="font-size:11px">1710</text>
+<line class="fin" x1="268" y1="74" x2="268" y2="82"/>
+<text x="268" y="95" text-anchor="middle" style="font-size:11px">1720</text>
+<line class="fin" x1="316" y1="74" x2="316" y2="82"/>
+<text x="316" y="95" text-anchor="middle" style="font-size:11px">1730</text>
+<line class="fin" x1="364" y1="74" x2="364" y2="82"/>
+<text x="364" y="95" text-anchor="middle" style="font-size:11px">1740</text>
+<line class="fin" x1="412" y1="74" x2="412" y2="82"/>
+<text x="412" y="95" text-anchor="middle" style="font-size:11px">1750</text>
+<line class="fin" x1="459" y1="74" x2="459" y2="82"/>
+<text x="459" y="95" text-anchor="middle" style="font-size:11px">1760</text>
+<line class="fin" x1="507" y1="74" x2="507" y2="82"/>
+<text x="507" y="95" text-anchor="middle" style="font-size:11px">1770</text>
+<line class="fin" x1="555" y1="74" x2="555" y2="82"/>
+<text x="555" y="95" text-anchor="middle" style="font-size:11px">1780</text>
+<line class="fin" x1="602" y1="74" x2="602" y2="82"/>
+<text x="602" y="95" text-anchor="middle" style="font-size:11px">1790</text>
+<line class="fin" x1="650" y1="74" x2="650" y2="82"/>
+<text x="650" y="95" text-anchor="middle" style="font-size:11px">1800</text>
+<line class="pointille" x1="73" y1="75" x2="73" y2="60"/>
+<circle cx="73" cy="78" r="3"/>
+<text x="73" y="44" text-anchor="middle" style="font-size:11px">1679</text>
+<text class="mesure" x="73" y="56" text-anchor="middle" style="font-size:11px">Habeas Corpus</text>
+<line class="pointille" x1="121" y1="100" x2="121" y2="101"/>
+<circle cx="121" cy="78" r="3"/>
+<text x="121" y="112" text-anchor="middle" style="font-size:11px">1688-1689</text>
+<text class="mesure" x="121" y="124" text-anchor="middle" style="font-size:11px">Glorieuse Révolution, Bill of Rights</text>
+<line class="pointille" x1="335" y1="75" x2="335" y2="60"/>
+<circle cx="335" cy="78" r="3"/>
+<text x="335" y="44" text-anchor="middle" style="font-size:11px">1734</text>
+<text class="mesure" x="335" y="56" text-anchor="middle" style="font-size:11px">Lettres philosophiques</text>
+<line class="pointille" x1="402" y1="100" x2="402" y2="101"/>
+<circle cx="402" cy="78" r="3"/>
+<text x="402" y="112" text-anchor="middle" style="font-size:11px">1748</text>
+<text class="mesure" x="402" y="124" text-anchor="middle" style="font-size:11px">De l'esprit des lois</text>
+<line class="pointille" x1="538" y1="75" x2="538" y2="60"/>
+<circle cx="538" cy="78" r="3"/>
+<text x="538" y="44" text-anchor="middle" style="font-size:11px">1776</text>
+<text class="mesure" x="538" y="56" text-anchor="middle" style="font-size:11px">Déclaration d'indépendance</text>
+<line class="pointille" x1="591" y1="100" x2="591" y2="101"/>
+<circle cx="591" cy="78" r="3"/>
+<text x="591" y="112" text-anchor="middle" style="font-size:11px">1787</text>
+<text class="mesure" x="591" y="124" text-anchor="middle" style="font-size:11px">Constitution</text>
+<line class="pointille" x1="599" y1="75" x2="599" y2="34"/>
+<circle cx="599" cy="78" r="3"/>
+<text x="599" y="18" text-anchor="middle" style="font-size:11px">1789</text>
+<text class="mesure" x="599" y="30" text-anchor="middle" style="font-size:11px">Washington président</text>
+</svg>

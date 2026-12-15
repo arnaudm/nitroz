@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 155">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">1400</text>
+<line class="fin" x1="185" y1="74" x2="185" y2="82"/>
+<text x="185" y="95" text-anchor="middle" style="font-size:11px">1450</text>
+<line class="fin" x1="340" y1="74" x2="340" y2="82"/>
+<text x="340" y="95" text-anchor="middle" style="font-size:11px">1500</text>
+<line class="fin" x1="495" y1="74" x2="495" y2="82"/>
+<text x="495" y="95" text-anchor="middle" style="font-size:11px">1550</text>
+<line class="fin" x1="650" y1="74" x2="650" y2="82"/>
+<text x="650" y="95" text-anchor="middle" style="font-size:11px">1600</text>
+<line class="pointille" x1="194" y1="75" x2="194" y2="60"/>
+<circle cx="194" cy="78" r="3"/>
+<text x="194" y="44" text-anchor="middle" style="font-size:11px">1453</text>
+<text class="mesure" x="194" y="56" text-anchor="middle" style="font-size:11px">les Ottomans à Constantinople</text>
+<line class="pointille" x1="318" y1="100" x2="318" y2="101"/>
+<circle cx="318" cy="78" r="3"/>
+<text x="318" y="112" text-anchor="middle" style="font-size:11px">1492</text>
+<text class="mesure" x="318" y="124" text-anchor="middle" style="font-size:11px">Colomb en Amérique</text>
+<line class="pointille" x1="323" y1="75" x2="323" y2="34"/>
+<circle cx="323" cy="78" r="3"/>
+<text x="323" y="18" text-anchor="middle" style="font-size:11px">1494</text>
+<text class="mesure" x="323" y="30" text-anchor="middle" style="font-size:11px">traité de Tordesillas</text>
+<line class="pointille" x1="335" y1="75" x2="335" y2="60"/>
+<circle cx="335" cy="78" r="3"/>
+<text x="335" y="44" text-anchor="middle" style="font-size:11px">1498</text>
+<text class="mesure" x="335" y="56" text-anchor="middle" style="font-size:11px">Vasco de Gama en Inde</text>
+<line class="pointille" x1="401" y1="100" x2="401" y2="127"/>
+<circle cx="401" cy="78" r="3"/>
+<text x="401" y="138" text-anchor="middle" style="font-size:11px">1519-1522</text>
+<text class="mesure" x="401" y="150" text-anchor="middle" style="font-size:11px">tour du monde de Magellan</text>
+<line class="pointille" x1="407" y1="75" x2="407" y2="8"/>
+<circle cx="407" cy="78" r="3"/>
+<text x="407" y="-8" text-anchor="middle" style="font-size:11px">1521</text>
+<text class="mesure" x="407" y="4" text-anchor="middle" style="font-size:11px">Cortés prend Tenochtitlan</text>
+<line class="pointille" x1="480" y1="100" x2="480" y2="101"/>
+<circle cx="480" cy="78" r="3"/>
+<text x="480" y="112" text-anchor="middle" style="font-size:11px">1545</text>
+<text class="mesure" x="480" y="124" text-anchor="middle" style="font-size:11px">fondation de Potosí</text>
+<line class="pointille" x1="497" y1="75" x2="497" y2="60"/>
+<circle cx="497" cy="78" r="3"/>
+<text x="497" y="44" text-anchor="middle" style="font-size:11px">1550-1551</text>
+<text class="mesure" x="497" y="56" text-anchor="middle" style="font-size:11px">controverse de Valladolid</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 155">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="acc" x1="356" y1="78" x2="481" y2="78" style="stroke-width:7"/>
+<text class="acc-t" x="418" y="71" text-anchor="middle">États latins d'Orient</text>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">600</text>
+<line class="fin" x1="95" y1="74" x2="95" y2="82"/>
+<text x="95" y="95" text-anchor="middle" style="font-size:11px">700</text>
+<line class="fin" x1="161" y1="74" x2="161" y2="82"/>
+<text x="161" y="95" text-anchor="middle" style="font-size:11px">800</text>
+<line class="fin" x1="226" y1="74" x2="226" y2="82"/>
+<text x="226" y="95" text-anchor="middle" style="font-size:11px">900</text>
+<line class="fin" x1="291" y1="74" x2="291" y2="82"/>
+<text x="291" y="95" text-anchor="middle" style="font-size:11px">1000</text>
+<line class="fin" x1="356" y1="74" x2="356" y2="82"/>
+<text x="356" y="95" text-anchor="middle" style="font-size:11px">1100</text>
+<line class="fin" x1="422" y1="74" x2="422" y2="82"/>
+<text x="422" y="95" text-anchor="middle" style="font-size:11px">1200</text>
+<line class="fin" x1="487" y1="74" x2="487" y2="82"/>
+<text x="487" y="95" text-anchor="middle" style="font-size:11px">1300</text>
+<line class="fin" x1="552" y1="74" x2="552" y2="82"/>
+<text x="552" y="95" text-anchor="middle" style="font-size:11px">1400</text>
+<line class="fin" x1="617" y1="74" x2="617" y2="82"/>
+<text x="617" y="95" text-anchor="middle" style="font-size:11px">1500</text>
+<line class="pointille" x1="44" y1="75" x2="44" y2="60"/>
+<circle cx="44" cy="78" r="3"/>
+<text x="44" y="44" text-anchor="middle" style="font-size:11px">622</text>
+<text class="mesure" x="44" y="56" text-anchor="middle" style="font-size:11px">l'Hégire</text>
+<line class="pointille" x1="326" y1="75" x2="326" y2="34"/>
+<circle cx="326" cy="78" r="3"/>
+<text x="326" y="18" text-anchor="middle" style="font-size:11px">1054</text>
+<text class="mesure" x="326" y="30" text-anchor="middle" style="font-size:11px">schisme</text>
+<line class="pointille" x1="353" y1="75" x2="353" y2="60"/>
+<circle cx="353" cy="78" r="3"/>
+<text x="353" y="44" text-anchor="middle" style="font-size:11px">1095</text>
+<text class="mesure" x="353" y="56" text-anchor="middle" style="font-size:11px">appel à la croisade</text>
+<line class="pointille" x1="386" y1="100" x2="386" y2="101"/>
+<circle cx="386" cy="78" r="3"/>
+<text x="386" y="112" text-anchor="middle" style="font-size:11px">1146</text>
+<text class="mesure" x="386" y="124" text-anchor="middle" style="font-size:11px">Bernard à Vézelay</text>
+<line class="pointille" x1="413" y1="100" x2="413" y2="127"/>
+<circle cx="413" cy="78" r="3"/>
+<text x="413" y="138" text-anchor="middle" style="font-size:11px">1187</text>
+<text class="mesure" x="413" y="150" text-anchor="middle" style="font-size:11px">Saladin reprend Jérusalem</text>
+<line class="pointille" x1="424" y1="75" x2="424" y2="8"/>
+<circle cx="424" cy="78" r="3"/>
+<text x="424" y="-8" text-anchor="middle" style="font-size:11px">1204</text>
+<text class="mesure" x="424" y="4" text-anchor="middle" style="font-size:11px">sac de Constantinople</text>
+<line class="pointille" x1="612" y1="75" x2="612" y2="60"/>
+<circle cx="612" cy="78" r="3"/>
+<text x="612" y="44" text-anchor="middle" style="font-size:11px">1492</text>
+<text class="mesure" x="612" y="56" text-anchor="middle" style="font-size:11px">prise de Grenade</text>
+</svg>

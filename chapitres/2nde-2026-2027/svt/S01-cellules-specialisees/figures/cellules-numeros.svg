@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 224">
+<path d="M40,110 C36,70 70,44 112,48 C152,52 176,80 170,116 C164,152 130,170 92,166 C58,162 42,140 40,110 Z" style="fill:#fde8e4;stroke:#7a4b45;stroke-width:2"/>
+<circle cx="100" cy="106" r="20" style="fill:#d9c8f0;stroke:#5b3f8a;stroke-width:1.5"/>
+<circle cx="104" cy="102" r="5" style="fill:#5b3f8a"/>
+<ellipse cx="66" cy="90" rx="11" ry="5" transform="rotate(30 66 90)" style="fill:#f6b26b;stroke:#a0522d;stroke-width:1"/>
+<ellipse cx="140" cy="128" rx="11" ry="5" transform="rotate(-20 140 128)" style="fill:#f6b26b;stroke:#a0522d;stroke-width:1"/>
+<ellipse cx="128" cy="72" rx="11" ry="5" transform="rotate(60 128 72)" style="fill:#f6b26b;stroke:#a0522d;stroke-width:1"/>
+<rect x="250" y="40" width="150" height="132" rx="6" style="fill:#e3f1d6;stroke:#6b8e23;stroke-width:5"/>
+<rect x="256" y="46" width="138" height="120" rx="4" style="fill:none;stroke:#7a4b45;stroke-width:1.2"/>
+<rect x="276" y="62" width="100" height="86" rx="18" style="fill:#d6ebf7;stroke:#4a7ea0;stroke-width:1.2"/>
+<circle cx="380" cy="64" r="11" style="fill:#d9c8f0;stroke:#5b3f8a;stroke-width:1.5"/>
+<ellipse cx="266" cy="70" rx="8" ry="4.5" style="fill:#4caf50;stroke:#2e7d32;stroke-width:1"/>
+<ellipse cx="266" cy="140" rx="8" ry="4.5" style="fill:#4caf50;stroke:#2e7d32;stroke-width:1"/>
+<ellipse cx="318" cy="156" rx="8" ry="4.5" style="fill:#4caf50;stroke:#2e7d32;stroke-width:1"/>
+<ellipse cx="360" cy="156" rx="8" ry="4.5" style="fill:#4caf50;stroke:#2e7d32;stroke-width:1"/>
+<ellipse cx="386" cy="112" rx="8" ry="4.5" style="fill:#4caf50;stroke:#2e7d32;stroke-width:1"/>
+<text class="mesure" x="105" y="216" text-anchor="middle">Cellule animale</text>
+<text class="mesure" x="325" y="216" text-anchor="middle">Cellule végétale</text>
+<line class="fin" x1="104" y1="92" x2="130" y2="22"/>
+<text x="134" y="29" text-anchor="start" style="font-size:18px">1</text>
+<line class="fin" x1="60" y1="60" x2="20" y2="30"/>
+<text x="24" y="37" text-anchor="start" style="font-size:18px">2</text>
+<line class="fin" x1="70" y1="140" x2="20" y2="186"/>
+<text x="24" y="193" text-anchor="start" style="font-size:18px">3</text>
+<line class="fin" x1="140" y1="128" x2="150" y2="186"/>
+<text x="154" y="193" text-anchor="start" style="font-size:18px">4</text>
+<line class="fin" x1="250" y1="60" x2="220" y2="22"/>
+<text x="224" y="29" text-anchor="start" style="font-size:18px">5</text>
+<line class="fin" x1="386" y1="112" x2="412" y2="112"/>
+<text x="416" y="119" text-anchor="start" style="font-size:18px">6</text>
+<line class="fin" x1="326" y1="105" x2="412" y2="168"/>
+<text x="416" y="175" text-anchor="start" style="font-size:18px">7</text>
+</svg>

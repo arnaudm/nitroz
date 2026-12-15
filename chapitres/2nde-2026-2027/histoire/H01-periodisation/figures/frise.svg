@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 155">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="acc" x1="53" y1="78" x2="478" y2="78" style="stroke-width:7"/>
+<text class="acc-t" x="265" y="71" text-anchor="middle">Antiquité</text>
+<line class="acc" x1="478" y1="78" x2="593" y2="78" style="stroke-width:7"/>
+<text class="acc-t" x="535" y="71" text-anchor="middle">Moyen Âge</text>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">-3500</text>
+<line class="fin" x1="143" y1="74" x2="143" y2="82"/>
+<text x="143" y="95" text-anchor="middle" style="font-size:11px">-2500</text>
+<line class="fin" x1="255" y1="74" x2="255" y2="82"/>
+<text x="255" y="95" text-anchor="middle" style="font-size:11px">-1500</text>
+<line class="fin" x1="368" y1="74" x2="368" y2="82"/>
+<text x="368" y="95" text-anchor="middle" style="font-size:11px">-500</text>
+<line class="fin" x1="481" y1="74" x2="481" y2="82"/>
+<text x="481" y="95" text-anchor="middle" style="font-size:11px">500</text>
+<line class="fin" x1="594" y1="74" x2="594" y2="82"/>
+<text x="594" y="95" text-anchor="middle" style="font-size:11px">1500</text>
+<line class="pointille" x1="53" y1="75" x2="53" y2="60"/>
+<circle cx="53" cy="78" r="3"/>
+<text x="53" y="44" text-anchor="middle" style="font-size:11px">v. 3300 av. J.-C.</text>
+<text class="mesure" x="53" y="56" text-anchor="middle" style="font-size:11px">l'écriture</text>
+<line class="pointille" x1="478" y1="100" x2="478" y2="101"/>
+<circle cx="478" cy="78" r="3"/>
+<text x="478" y="112" text-anchor="middle" style="font-size:11px">476</text>
+<text class="mesure" x="478" y="124" text-anchor="middle" style="font-size:11px">fin de l'Empire romain d'Occident</text>
+<line class="pointille" x1="588" y1="75" x2="588" y2="60"/>
+<circle cx="588" cy="78" r="3"/>
+<text x="588" y="44" text-anchor="middle" style="font-size:11px">1453</text>
+<text class="mesure" x="588" y="56" text-anchor="middle" style="font-size:11px">prise de Constantinople</text>
+<line class="pointille" x1="593" y1="100" x2="593" y2="127"/>
+<circle cx="593" cy="78" r="3"/>
+<text x="593" y="138" text-anchor="middle" style="font-size:11px">1492</text>
+<text class="mesure" x="593" y="150" text-anchor="middle" style="font-size:11px">Colomb atteint l'Amérique</text>
+<line class="pointille" x1="626" y1="75" x2="626" y2="34"/>
+<circle cx="626" cy="78" r="3"/>
+<text x="626" y="18" text-anchor="middle" style="font-size:11px">1789</text>
+<text class="mesure" x="626" y="30" text-anchor="middle" style="font-size:11px">Révolution</text>
+</svg>

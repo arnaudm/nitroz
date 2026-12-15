@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -10 252 116">
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="0" y1="0" x2="0" y2="100"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="20" y1="0" x2="20" y2="100"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="40" y1="0" x2="40" y2="100"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="60" y1="0" x2="60" y2="100"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="80" y1="0" x2="80" y2="100"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="100" y1="0" x2="100" y2="100"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="120" y1="0" x2="120" y2="100"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="140" y1="0" x2="140" y2="100"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="160" y1="0" x2="160" y2="100"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="180" y1="0" x2="180" y2="100"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="200" y1="0" x2="200" y2="100"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="220" y1="0" x2="220" y2="100"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="240" y1="0" x2="240" y2="100"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="0" y1="0" x2="240" y2="0"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="0" y1="20" x2="240" y2="20"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="0" y1="40" x2="240" y2="40"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="0" y1="60" x2="240" y2="60"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="0" y1="80" x2="240" y2="80"/>
+<line style="stroke:#d3d8e2;stroke-width:0.8" x1="0" y1="100" x2="240" y2="100"/>
+<line class="acc" style="stroke:var(--m,#2459c9);stroke-width:2.4" x1="0.0" y1="80.0" x2="32.8" y2="63.6"/>
+<polygon style="fill:var(--m,#2459c9);stroke:none" points="40.0,60.0 29.0,60.4 33.1,68.5"/>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;font-style:italic;fill:var(--m,#2459c9)" text-anchor="middle" x="16.0" y="60.0">u</text>
+<line style="stroke:var(--m,#2459c9);stroke-width:1.1" x1="12.0" y1="47.0" x2="19.0" y2="47.0"/>
+<polygon style="fill:var(--m,#2459c9);stroke:none" points="20.5,47.0 16.5,44.8 16.5,49.2"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:1.8" x1="60.0" y1="100.0" x2="172.8" y2="43.6"/>
+<polygon style="fill:var(--ink,#1d2433);stroke:none" points="180.0,40.0 169.0,40.4 173.1,48.5"/>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;font-style:italic;fill:var(--ink,#1d2433)" text-anchor="middle" x="112.0" y="54.0">v</text>
+<line style="stroke:var(--ink,#1d2433);stroke-width:1.1" x1="108.0" y1="41.0" x2="115.0" y2="41.0"/>
+<polygon style="fill:var(--ink,#1d2433);stroke:none" points="116.5,41.0 112.5,38.8 112.5,43.2"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:1.8" x1="120.0" y1="0.0" x2="47.2" y2="36.4"/>
+<polygon style="fill:var(--ink,#1d2433);stroke:none" points="40.0,40.0 51.0,39.6 46.9,31.5"/>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;font-style:italic;fill:var(--ink,#1d2433)" text-anchor="middle" x="88.0" y="4.0">w</text>
+<line style="stroke:var(--ink,#1d2433);stroke-width:1.1" x1="84.0" y1="-9.0" x2="91.0" y2="-9.0"/>
+<polygon style="fill:var(--ink,#1d2433);stroke:none" points="92.5,-9.0 88.5,-11.2 88.5,-6.8"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:1.8" x1="200.0" y1="80.0" x2="212.8" y2="73.6"/>
+<polygon style="fill:var(--ink,#1d2433);stroke:none" points="220.0,70.0 209.0,70.4 213.1,78.5"/>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;font-style:italic;fill:var(--ink,#1d2433)" text-anchor="middle" x="208.0" y="66.0">t</text>
+<line style="stroke:var(--ink,#1d2433);stroke-width:1.1" x1="204.0" y1="53.0" x2="211.0" y2="53.0"/>
+<polygon style="fill:var(--ink,#1d2433);stroke:none" points="212.5,53.0 208.5,50.8 208.5,55.2"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:1.8" x1="200.0" y1="40.0" x2="216.4" y2="7.2"/>
+<polygon style="fill:var(--ink,#1d2433);stroke:none" points="220.0,0.0 211.5,6.9 219.6,11.0"/>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;font-style:italic;fill:var(--ink,#1d2433)" text-anchor="middle" x="200.0" y="12.0">s</text>
+<line style="stroke:var(--ink,#1d2433);stroke-width:1.1" x1="196.0" y1="-1.0" x2="203.0" y2="-1.0"/>
+<polygon style="fill:var(--ink,#1d2433);stroke:none" points="204.5,-1.0 200.5,-3.2 200.5,1.2"/>
+</svg>

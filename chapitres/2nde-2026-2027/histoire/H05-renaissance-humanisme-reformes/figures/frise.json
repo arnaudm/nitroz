@@ -1,0 +1,11 @@
+{"debut": 1450, "fin": 1570, "pas": 10,
+ "periodes": [[1545, 1563, ""]],
+ "evenements": [
+  [1455, "haut", 0, "vers 1455", "Bible de Gutenberg"],
+  [1508, "bas", 0, "1508-1512", "plafond de la Sixtine"],
+  [1511, "haut", 0, "1511", "Éloge de la folie"],
+  [1517, "haut", 1, "1517", "Luther et les indulgences"],
+  [1532, "bas", 1, "1532", "Pantagruel"],
+  [1536, "haut", 0, "1536", "Calvin à Genève"],
+  [1545, "bas", 0, "1545-1563", "concile de Trente"]
+ ]}

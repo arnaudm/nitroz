@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 155">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="acc" x1="160" y1="78" x2="272" y2="78" style="stroke-width:7"/>
+<text class="acc-t" x="216" y="71" text-anchor="middle">guerres de Religion</text>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">1520</text>
+<line class="fin" x1="92" y1="74" x2="92" y2="82"/>
+<text x="92" y="95" text-anchor="middle" style="font-size:11px">1540</text>
+<line class="fin" x1="154" y1="74" x2="154" y2="82"/>
+<text x="154" y="95" text-anchor="middle" style="font-size:11px">1560</text>
+<line class="fin" x1="216" y1="74" x2="216" y2="82"/>
+<text x="216" y="95" text-anchor="middle" style="font-size:11px">1580</text>
+<line class="fin" x1="278" y1="74" x2="278" y2="82"/>
+<text x="278" y="95" text-anchor="middle" style="font-size:11px">1600</text>
+<line class="fin" x1="340" y1="74" x2="340" y2="82"/>
+<text x="340" y="95" text-anchor="middle" style="font-size:11px">1620</text>
+<line class="fin" x1="402" y1="74" x2="402" y2="82"/>
+<text x="402" y="95" text-anchor="middle" style="font-size:11px">1640</text>
+<line class="fin" x1="464" y1="74" x2="464" y2="82"/>
+<text x="464" y="95" text-anchor="middle" style="font-size:11px">1660</text>
+<line class="fin" x1="526" y1="74" x2="526" y2="82"/>
+<text x="526" y="95" text-anchor="middle" style="font-size:11px">1680</text>
+<line class="fin" x1="588" y1="74" x2="588" y2="82"/>
+<text x="588" y="95" text-anchor="middle" style="font-size:11px">1700</text>
+<line class="fin" x1="650" y1="74" x2="650" y2="82"/>
+<text x="650" y="95" text-anchor="middle" style="font-size:11px">1720</text>
+<line class="pointille" x1="91" y1="75" x2="91" y2="60"/>
+<circle cx="91" cy="78" r="3"/>
+<text x="91" y="44" text-anchor="middle" style="font-size:11px">1539</text>
+<text class="mesure" x="91" y="56" text-anchor="middle" style="font-size:11px">ordonnance de Villers-Cotterêts</text>
+<line class="pointille" x1="273" y1="100" x2="273" y2="101"/>
+<circle cx="273" cy="78" r="3"/>
+<text x="273" y="112" text-anchor="middle" style="font-size:11px">1598</text>
+<text class="mesure" x="273" y="124" text-anchor="middle" style="font-size:11px">édit de Nantes</text>
+<line class="pointille" x1="468" y1="75" x2="468" y2="60"/>
+<circle cx="468" cy="78" r="3"/>
+<text x="468" y="44" text-anchor="middle" style="font-size:11px">1661</text>
+<text class="mesure" x="468" y="56" text-anchor="middle" style="font-size:11px">règne personnel de Louis XIV</text>
+<line class="pointille" x1="476" y1="100" x2="476" y2="101"/>
+<circle cx="476" cy="78" r="3"/>
+<text x="476" y="112" text-anchor="middle" style="font-size:11px">1664</text>
+<text class="mesure" x="476" y="124" text-anchor="middle" style="font-size:11px">compagnie des Indes</text>
+<line class="pointille" x1="533" y1="75" x2="533" y2="34"/>
+<circle cx="533" cy="78" r="3"/>
+<text x="533" y="18" text-anchor="middle" style="font-size:11px">1682</text>
+<text class="mesure" x="533" y="30" text-anchor="middle" style="font-size:11px">la cour à Versailles</text>
+<line class="pointille" x1="544" y1="100" x2="544" y2="127"/>
+<circle cx="544" cy="78" r="3"/>
+<text x="544" y="138" text-anchor="middle" style="font-size:11px">1685</text>
+<text class="mesure" x="544" y="150" text-anchor="middle" style="font-size:11px">révocation de l'édit de Nantes</text>
+<line class="pointille" x1="637" y1="75" x2="637" y2="60"/>
+<circle cx="637" cy="78" r="3"/>
+<text x="637" y="44" text-anchor="middle" style="font-size:11px">1715</text>
+<text class="mesure" x="637" y="56" text-anchor="middle" style="font-size:11px">fin du règne</text>
+</svg>

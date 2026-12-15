@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 155">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="acc" x1="340" y1="78" x2="616" y2="78" style="stroke-width:7"/>
+<text class="acc-t" x="478" y="71" text-anchor="middle">essor des ports et de la traite</text>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">1600</text>
+<line class="fin" x1="92" y1="74" x2="92" y2="82"/>
+<text x="92" y="95" text-anchor="middle" style="font-size:11px">1620</text>
+<line class="fin" x1="154" y1="74" x2="154" y2="82"/>
+<text x="154" y="95" text-anchor="middle" style="font-size:11px">1640</text>
+<line class="fin" x1="216" y1="74" x2="216" y2="82"/>
+<text x="216" y="95" text-anchor="middle" style="font-size:11px">1660</text>
+<line class="fin" x1="278" y1="74" x2="278" y2="82"/>
+<text x="278" y="95" text-anchor="middle" style="font-size:11px">1680</text>
+<line class="fin" x1="340" y1="74" x2="340" y2="82"/>
+<text x="340" y="95" text-anchor="middle" style="font-size:11px">1700</text>
+<line class="fin" x1="402" y1="74" x2="402" y2="82"/>
+<text x="402" y="95" text-anchor="middle" style="font-size:11px">1720</text>
+<line class="fin" x1="464" y1="74" x2="464" y2="82"/>
+<text x="464" y="95" text-anchor="middle" style="font-size:11px">1740</text>
+<line class="fin" x1="526" y1="74" x2="526" y2="82"/>
+<text x="526" y="95" text-anchor="middle" style="font-size:11px">1760</text>
+<line class="fin" x1="588" y1="74" x2="588" y2="82"/>
+<text x="588" y="95" text-anchor="middle" style="font-size:11px">1780</text>
+<line class="fin" x1="650" y1="74" x2="650" y2="82"/>
+<text x="650" y="95" text-anchor="middle" style="font-size:11px">1800</text>
+<line class="pointille" x1="61" y1="75" x2="61" y2="60"/>
+<circle cx="61" cy="78" r="3"/>
+<text x="61" y="44" text-anchor="middle" style="font-size:11px">1610</text>
+<text class="mesure" x="61" y="56" text-anchor="middle" style="font-size:11px">Loyseau : les trois ordres</text>
+<line class="pointille" x1="151" y1="100" x2="151" y2="101"/>
+<circle cx="151" cy="78" r="3"/>
+<text x="151" y="112" text-anchor="middle" style="font-size:11px">1639</text>
+<text class="mesure" x="151" y="124" text-anchor="middle" style="font-size:11px">révolte des Va-nu-pieds</text>
+<line class="pointille" x1="303" y1="75" x2="303" y2="60"/>
+<circle cx="303" cy="78" r="3"/>
+<text x="303" y="44" text-anchor="middle" style="font-size:11px">1688</text>
+<text class="mesure" x="303" y="56" text-anchor="middle" style="font-size:11px">Les Caractères</text>
+<line class="pointille" x1="442" y1="75" x2="442" y2="34"/>
+<circle cx="442" cy="78" r="3"/>
+<text x="442" y="18" text-anchor="middle" style="font-size:11px">1733</text>
+<text class="mesure" x="442" y="30" text-anchor="middle" style="font-size:11px">salon de Mme de Tencin</text>
+<line class="pointille" x1="489" y1="100" x2="489" y2="101"/>
+<circle cx="489" cy="78" r="3"/>
+<text x="489" y="112" text-anchor="middle" style="font-size:11px">1748</text>
+<text class="mesure" x="489" y="124" text-anchor="middle" style="font-size:11px">De l'esprit des lois</text>
+<line class="pointille" x1="616" y1="100" x2="616" y2="127"/>
+<circle cx="616" cy="78" r="3"/>
+<text x="616" y="138" text-anchor="middle" style="font-size:11px">1789</text>
+<text class="mesure" x="616" y="150" text-anchor="middle" style="font-size:11px">Révolution française</text>
+</svg>

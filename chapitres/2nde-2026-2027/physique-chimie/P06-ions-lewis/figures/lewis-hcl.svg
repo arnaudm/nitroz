@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 100">
+<text x="40" y="54" text-anchor="middle" style="font-size:18px">H</text>
+<text x="120" y="54" text-anchor="middle" style="font-size:18px">Cl</text>
+<line x1="53" y1="48" x2="107" y2="48" style="stroke:#1d2433;stroke-width:2.0"/>
+<line x1="114" y1="29" x2="126" y2="29" style="stroke:#1d2433;stroke-width:2.0"/>
+<line x1="126" y1="67" x2="114" y2="67" style="stroke:#1d2433;stroke-width:2.0"/>
+<line x1="139" y1="42" x2="139" y2="54" style="stroke:#1d2433;stroke-width:2.0"/>
+<text x="76" y="92" text-anchor="middle" class="mesure" style="font-size:11px">doublet liant</text>
+<line x1="76" y1="80" x2="76" y2="53" class="fin"/>
+<text x="170" y="18" text-anchor="start" class="mesure" style="font-size:11px">doublet non liant</text>
+<line x1="168" y1="22" x2="144" y2="47" class="fin"/>
+</svg>

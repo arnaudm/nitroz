@@ -18,7 +18,7 @@ Un terme métier a toujours la même traduction :
 | jours de séance | `study_schedule` |
 | parcours (programme et année) | `track` |
 | classe (« CM1 », « 3ème ») | `programme` |
-| cycle (primaire, collège) | `cycle` |
+| cycle (primaire, collège, lycée) | `cycle` : `primaire`, `college`, `lycee` (lycée : US-71) |
 | matière | `subject` |
 | chapitre | `chapter` |
 | chapitre de rattrapage (code `M0a`, `F0a`…) | un `chapter` comme un autre ; son code le distingue (`isRemedialChapter`), et il n'entre au catalogue que remonté par le bilan |

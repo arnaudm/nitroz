@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 155">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="acc" x1="297" y1="78" x2="580" y2="78" style="stroke-width:7"/>
+<text class="acc-t" x="438" y="71" text-anchor="middle">Empire romain</text>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">-500</text>
+<line class="fin" x1="143" y1="74" x2="143" y2="82"/>
+<text x="143" y="95" text-anchor="middle" style="font-size:11px">-300</text>
+<line class="fin" x1="255" y1="74" x2="255" y2="82"/>
+<text x="255" y="95" text-anchor="middle" style="font-size:11px">-100</text>
+<line class="fin" x1="368" y1="74" x2="368" y2="82"/>
+<text x="368" y="95" text-anchor="middle" style="font-size:11px">100</text>
+<line class="fin" x1="481" y1="74" x2="481" y2="82"/>
+<text x="481" y="95" text-anchor="middle" style="font-size:11px">300</text>
+<line class="fin" x1="594" y1="74" x2="594" y2="82"/>
+<text x="594" y="95" text-anchor="middle" style="font-size:11px">500</text>
+<line class="pointille" x1="42" y1="75" x2="42" y2="60"/>
+<circle cx="42" cy="78" r="3"/>
+<text x="42" y="44" text-anchor="middle" style="font-size:11px">478 av. J.-C.</text>
+<text class="mesure" x="42" y="56" text-anchor="middle" style="font-size:11px">ligue de Délos</text>
+<line class="pointille" x1="62" y1="100" x2="62" y2="101"/>
+<circle cx="62" cy="78" r="3"/>
+<text x="62" y="112" text-anchor="middle" style="font-size:11px">443-429 av. J.-C.</text>
+<text class="mesure" x="62" y="124" text-anchor="middle" style="font-size:11px">Périclès stratège</text>
+<line class="pointille" x1="297" y1="75" x2="297" y2="60"/>
+<circle cx="297" cy="78" r="3"/>
+<text x="297" y="44" text-anchor="middle" style="font-size:11px">27 av. J.-C.</text>
+<text class="mesure" x="297" y="56" text-anchor="middle" style="font-size:11px">Octave devient Auguste</text>
+<line class="pointille" x1="431" y1="100" x2="431" y2="101"/>
+<circle cx="431" cy="78" r="3"/>
+<text x="431" y="112" text-anchor="middle" style="font-size:11px">212</text>
+<text class="mesure" x="431" y="124" text-anchor="middle" style="font-size:11px">édit de Caracalla</text>
+<line class="pointille" x1="488" y1="75" x2="488" y2="60"/>
+<circle cx="488" cy="78" r="3"/>
+<text x="488" y="44" text-anchor="middle" style="font-size:11px">313</text>
+<text class="mesure" x="488" y="56" text-anchor="middle" style="font-size:11px">édit de Milan</text>
+<line class="pointille" x1="498" y1="100" x2="498" y2="127"/>
+<circle cx="498" cy="78" r="3"/>
+<text x="498" y="138" text-anchor="middle" style="font-size:11px">330</text>
+<text class="mesure" x="498" y="150" text-anchor="middle" style="font-size:11px">Constantinople</text>
+<line class="pointille" x1="580" y1="75" x2="580" y2="34"/>
+<circle cx="580" cy="78" r="3"/>
+<text x="580" y="18" text-anchor="middle" style="font-size:11px">476</text>
+<text class="mesure" x="580" y="30" text-anchor="middle" style="font-size:11px">fin de l'Empire d'Occident</text>
+</svg>

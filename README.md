@@ -290,6 +290,19 @@ python3 scripts/figures/figures_svt_4eme_s07_s10.py            # S07 à S10, éc
 python3 scripts/figures/physique/p08_p10_4eme.py               # P08 à P10, écrites dans leur chapitre
 ```
 
+Figures de 2nde (`D=chapitres/2nde-2026-2027`) :
+
+```sh
+python3 scripts/figures/2nde_maths_nombres.py                 # M01, M02 : droites graduées, intervalles
+python3 scripts/figures/2nde_maths_fonctions.py               # M07, M09 : courbes
+python3 scripts/figures/2nde_maths_vecteurs.py                # M08 : vecteurs (vérifie ses réponses par des assert)
+python3 scripts/figures/2nde_cartes_geo.py g03 $D/geographie/G03-france-milieux/figures   # aussi g04, g05, g10
+python3 scripts/figures/migrations_monde.py $D/geographie/G07-migrations-internationales/figures
+python3 scripts/figures/planisphere_tourisme.py $D/geographie/G08-mobilites-touristiques/figures
+python3 scripts/figures/physique/2nde_p01_p10.py              # P01, P03, P06, P08, écrites dans leur chapitre
+python3 scripts/figures/2nde_svt_s01_s10.py                   # S01 à S10, écrites dans leur chapitre
+```
+
 ### La maquette
 
 Archivée : elle ne se régénère plus, et son générateur a disparu avec US-49. Pour la

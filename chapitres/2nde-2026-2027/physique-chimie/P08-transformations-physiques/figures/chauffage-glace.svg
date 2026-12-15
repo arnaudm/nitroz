@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220">
+<line x1="68.2857" y1="170" x2="68.2857" y2="26" class="pointille"/>
+<line x1="84.5714" y1="170" x2="84.5714" y2="26" class="pointille"/>
+<text x="84.5714" y="185" text-anchor="middle" class="mesure" style="font-size:11px">2</text>
+<line x1="100.857" y1="170" x2="100.857" y2="26" class="pointille"/>
+<line x1="117.143" y1="170" x2="117.143" y2="26" class="pointille"/>
+<text x="117.143" y="185" text-anchor="middle" class="mesure" style="font-size:11px">4</text>
+<line x1="133.429" y1="170" x2="133.429" y2="26" class="pointille"/>
+<line x1="149.714" y1="170" x2="149.714" y2="26" class="pointille"/>
+<text x="149.714" y="185" text-anchor="middle" class="mesure" style="font-size:11px">6</text>
+<line x1="166" y1="170" x2="166" y2="26" class="pointille"/>
+<line x1="182.286" y1="170" x2="182.286" y2="26" class="pointille"/>
+<text x="182.286" y="185" text-anchor="middle" class="mesure" style="font-size:11px">8</text>
+<line x1="198.571" y1="170" x2="198.571" y2="26" class="pointille"/>
+<line x1="214.857" y1="170" x2="214.857" y2="26" class="pointille"/>
+<text x="214.857" y="185" text-anchor="middle" class="mesure" style="font-size:11px">10</text>
+<line x1="231.143" y1="170" x2="231.143" y2="26" class="pointille"/>
+<line x1="247.429" y1="170" x2="247.429" y2="26" class="pointille"/>
+<text x="247.429" y="185" text-anchor="middle" class="mesure" style="font-size:11px">12</text>
+<line x1="263.714" y1="170" x2="263.714" y2="26" class="pointille"/>
+<line x1="280" y1="170" x2="280" y2="26" class="pointille"/>
+<text x="280" y="185" text-anchor="middle" class="mesure" style="font-size:11px">14</text>
+<text x="47" y="174" text-anchor="end" class="mesure" style="font-size:11px">-20</text>
+<line x1="52" y1="158" x2="280" y2="158" class="pointille"/>
+<line x1="52" y1="146" x2="280" y2="146" class="pointille"/>
+<text x="47" y="150" text-anchor="end" class="mesure" style="font-size:11px">-10</text>
+<line x1="52" y1="134" x2="280" y2="134" class="pointille"/>
+<line x1="52" y1="122" x2="280" y2="122" class="pointille"/>
+<text x="47" y="126" text-anchor="end" class="mesure" style="font-size:11px">0</text>
+<line x1="52" y1="110" x2="280" y2="110" class="pointille"/>
+<line x1="52" y1="98" x2="280" y2="98" class="pointille"/>
+<text x="47" y="102" text-anchor="end" class="mesure" style="font-size:11px">10</text>
+<line x1="52" y1="86" x2="280" y2="86" class="pointille"/>
+<line x1="52" y1="74" x2="280" y2="74" class="pointille"/>
+<text x="47" y="78" text-anchor="end" class="mesure" style="font-size:11px">20</text>
+<line x1="52" y1="62" x2="280" y2="62" class="pointille"/>
+<line x1="52" y1="50" x2="280" y2="50" class="pointille"/>
+<text x="47" y="54" text-anchor="end" class="mesure" style="font-size:11px">30</text>
+<line x1="52" y1="38" x2="280" y2="38" class="pointille"/>
+<line x1="52" y1="26" x2="280" y2="26" class="pointille"/>
+<text x="47" y="30" text-anchor="end" class="mesure" style="font-size:11px">40</text>
+<line x1="52" y1="170" x2="286" y2="170"/>
+<line x1="52" y1="170" x2="52" y2="20"/>
+<polygon points="292,170 284,166 284,174" style="fill:#1d2433;stroke:none"/>
+<polygon points="52,14 48,22 56,22" style="fill:#1d2433;stroke:none"/>
+<text x="292" y="200" text-anchor="end" class="mesure">temps (min)</text>
+<text x="58" y="18" text-anchor="start" class="mesure">température (°C)</text>
+<polyline points="52.0,170.0 84.6,122.0 182.3,122.0 280.0,26.0" class="acc" style="fill:none"/>
+</svg>

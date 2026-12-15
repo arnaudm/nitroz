@@ -1,0 +1,10 @@
+{"debut": 1600, "fin": 1800, "pas": 20,
+ "periodes": [[1700, 1789, "essor des ports et de la traite"]],
+ "evenements": [
+  [1610, "haut", 0, "1610", "Loyseau : les trois ordres"],
+  [1639, "bas", 0, "1639", "révolte des Va-nu-pieds"],
+  [1688, "haut", 0, "1688", "Les Caractères"],
+  [1733, "haut", 1, "1733", "salon de Mme de Tencin"],
+  [1748, "bas", 0, "1748", "De l'esprit des lois"],
+  [1789, "bas", 1, "1789", "Révolution française"]
+ ]}

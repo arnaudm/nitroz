@@ -1,0 +1,11 @@
+{"debut": 1520, "fin": 1720, "pas": 20,
+ "periodes": [[1562, 1598, "guerres de Religion"]],
+ "evenements": [
+  [1539.6, "haut", 0, "1539", "ordonnance de Villers-Cotterêts"],
+  [1598.3, "bas", 0, "1598", "édit de Nantes"],
+  [1661.2, "haut", 0, "1661", "règne personnel de Louis XIV"],
+  [1664, "bas", 0, "1664", "compagnie des Indes"],
+  [1682.3, "haut", 1, "1682", "la cour à Versailles"],
+  [1685.8, "bas", 1, "1685", "révocation de l'édit de Nantes"],
+  [1715.7, "haut", 0, "1715", "fin du règne"]
+ ]}

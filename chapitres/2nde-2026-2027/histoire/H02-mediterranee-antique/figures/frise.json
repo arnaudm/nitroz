@@ -1,0 +1,11 @@
+{"debut": -500, "fin": 600, "pas": 200,
+ "periodes": [[-27, 476, "Empire romain"]],
+ "evenements": [
+  [-478, "haut", 0, "478 av. J.-C.", "ligue de Délos"],
+  [-443, "bas", 0, "443-429 av. J.-C.", "Périclès stratège"],
+  [-27, "haut", 0, "27 av. J.-C.", "Octave devient Auguste"],
+  [212, "bas", 0, "212", "édit de Caracalla"],
+  [313, "haut", 0, "313", "édit de Milan"],
+  [330, "bas", 1, "330", "Constantinople"],
+  [476, "haut", 1, "476", "fin de l'Empire d'Occident"]
+ ]}

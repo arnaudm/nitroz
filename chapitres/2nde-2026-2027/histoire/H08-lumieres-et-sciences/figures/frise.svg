@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 155">
+<line x1="20" y1="78" x2="662" y2="78"/>
+<polyline points="656,73 664,78 656,83"/>
+<line class="acc" x1="550" y1="78" x2="622" y2="78" style="stroke-width:7"/>
+<line class="fin" x1="30" y1="74" x2="30" y2="82"/>
+<text x="30" y="95" text-anchor="middle" style="font-size:11px">1600</text>
+<line class="fin" x1="99" y1="74" x2="99" y2="82"/>
+<text x="99" y="95" text-anchor="middle" style="font-size:11px">1620</text>
+<line class="fin" x1="168" y1="74" x2="168" y2="82"/>
+<text x="168" y="95" text-anchor="middle" style="font-size:11px">1640</text>
+<line class="fin" x1="237" y1="74" x2="237" y2="82"/>
+<text x="237" y="95" text-anchor="middle" style="font-size:11px">1660</text>
+<line class="fin" x1="306" y1="74" x2="306" y2="82"/>
+<text x="306" y="95" text-anchor="middle" style="font-size:11px">1680</text>
+<line class="fin" x1="374" y1="74" x2="374" y2="82"/>
+<text x="374" y="95" text-anchor="middle" style="font-size:11px">1700</text>
+<line class="fin" x1="443" y1="74" x2="443" y2="82"/>
+<text x="443" y="95" text-anchor="middle" style="font-size:11px">1720</text>
+<line class="fin" x1="512" y1="74" x2="512" y2="82"/>
+<text x="512" y="95" text-anchor="middle" style="font-size:11px">1740</text>
+<line class="fin" x1="581" y1="74" x2="581" y2="82"/>
+<text x="581" y="95" text-anchor="middle" style="font-size:11px">1760</text>
+<line class="fin" x1="650" y1="74" x2="650" y2="82"/>
+<text x="650" y="95" text-anchor="middle" style="font-size:11px">1780</text>
+<line class="pointille" x1="64" y1="75" x2="64" y2="60"/>
+<circle cx="64" cy="78" r="3"/>
+<text x="64" y="44" text-anchor="middle" style="font-size:11px">1610</text>
+<text class="mesure" x="64" y="56" text-anchor="middle" style="font-size:11px">Galilée et sa lunette</text>
+<line class="pointille" x1="144" y1="100" x2="144" y2="101"/>
+<circle cx="144" cy="78" r="3"/>
+<text x="144" y="112" text-anchor="middle" style="font-size:11px">1633</text>
+<text class="mesure" x="144" y="124" text-anchor="middle" style="font-size:11px">Galilée condamné</text>
+<line class="pointille" x1="257" y1="75" x2="257" y2="60"/>
+<circle cx="257" cy="78" r="3"/>
+<text x="257" y="44" text-anchor="middle" style="font-size:11px">1666</text>
+<text class="mesure" x="257" y="56" text-anchor="middle" style="font-size:11px">Académie des sciences</text>
+<line class="pointille" x1="330" y1="100" x2="330" y2="101"/>
+<circle cx="330" cy="78" r="3"/>
+<text x="330" y="112" text-anchor="middle" style="font-size:11px">1687</text>
+<text class="mesure" x="330" y="124" text-anchor="middle" style="font-size:11px">Newton : la gravitation</text>
+<line class="pointille" x1="416" y1="75" x2="416" y2="60"/>
+<circle cx="416" cy="78" r="3"/>
+<text x="416" y="44" text-anchor="middle" style="font-size:11px">1712</text>
+<text class="mesure" x="416" y="56" text-anchor="middle" style="font-size:11px">machine de Newcomen</text>
+<line class="pointille" x1="512" y1="100" x2="512" y2="101"/>
+<circle cx="512" cy="78" r="3"/>
+<text x="512" y="112" text-anchor="middle" style="font-size:11px">1740</text>
+<text class="mesure" x="512" y="124" text-anchor="middle" style="font-size:11px">Institutions de physique</text>
+<line class="pointille" x1="550" y1="75" x2="550" y2="34"/>
+<circle cx="550" cy="78" r="3"/>
+<text x="550" y="18" text-anchor="middle" style="font-size:11px">1751-1772</text>
+<text class="mesure" x="550" y="30" text-anchor="middle" style="font-size:11px">l'Encyclopédie</text>
+<line class="pointille" x1="574" y1="100" x2="574" y2="127"/>
+<circle cx="574" cy="78" r="3"/>
+<text x="574" y="138" text-anchor="middle" style="font-size:11px">1758</text>
+<text class="mesure" x="574" y="150" text-anchor="middle" style="font-size:11px">Tableau économique</text>
+</svg>

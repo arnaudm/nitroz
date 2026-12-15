@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 192.4">
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="162.4" x2="26" y2="22"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="41" y1="162.4" x2="41" y2="22"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="56" y1="162.4" x2="56" y2="22"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="71" y1="162.4" x2="71" y2="22"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="86" y1="162.4" x2="86" y2="22"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="101" y1="162.4" x2="101" y2="22"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="116" y1="162.4" x2="116" y2="22"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="131" y1="162.4" x2="131" y2="22"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="146" y1="162.4" x2="146" y2="22"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="161" y1="162.4" x2="161" y2="22"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="176" y1="162.4" x2="176" y2="22"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="162.4" x2="176" y2="162.4"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="151.6" x2="176" y2="151.6"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="140.8" x2="176" y2="140.8"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="130" x2="176" y2="130"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="119.2" x2="176" y2="119.2"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="108.4" x2="176" y2="108.4"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="97.6" x2="176" y2="97.6"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="86.8" x2="176" y2="86.8"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="76" x2="176" y2="76"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="65.2" x2="176" y2="65.2"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="54.4" x2="176" y2="54.4"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="43.6" x2="176" y2="43.6"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="32.8" x2="176" y2="32.8"/>
+<line style="stroke:#c3cad8;stroke-width:0.8" x1="26" y1="22" x2="176" y2="22"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="26" y1="162.4" x2="186" y2="162.4"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="26" y1="162.4" x2="26" y2="12"/>
+<polygon style="fill:#1d2433;stroke:none" points="191,162.4 184,158.9 184,165.9"/>
+<polygon style="fill:#1d2433;stroke:none" points="26,7 22.5,14 29.5,14"/>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="41" y1="159.9" x2="41" y2="164.9"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="41" y="175.4" text-anchor="middle">1</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="56" y1="159.9" x2="56" y2="164.9"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="56" y="175.4" text-anchor="middle">2</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="71" y1="159.9" x2="71" y2="164.9"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="71" y="175.4" text-anchor="middle">3</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="86" y1="159.9" x2="86" y2="164.9"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="86" y="175.4" text-anchor="middle">4</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="101" y1="159.9" x2="101" y2="164.9"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="101" y="175.4" text-anchor="middle">5</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="116" y1="159.9" x2="116" y2="164.9"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="116" y="175.4" text-anchor="middle">6</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="131" y1="159.9" x2="131" y2="164.9"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="131" y="175.4" text-anchor="middle">7</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="146" y1="159.9" x2="146" y2="164.9"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="146" y="175.4" text-anchor="middle">8</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="161" y1="159.9" x2="161" y2="164.9"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="161" y="175.4" text-anchor="middle">9</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="176" y1="159.9" x2="176" y2="164.9"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="176" y="175.4" text-anchor="middle">10</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="23.5" y1="140.8" x2="28.5" y2="140.8"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="21" y="144.8" text-anchor="end">4</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="23.5" y1="119.2" x2="28.5" y2="119.2"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="21" y="123.2" text-anchor="end">8</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="23.5" y1="97.6" x2="28.5" y2="97.6"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="21" y="101.6" text-anchor="end">12</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="23.5" y1="76" x2="28.5" y2="76"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="21" y="80" text-anchor="end">16</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="23.5" y1="54.4" x2="28.5" y2="54.4"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="21" y="58.4" text-anchor="end">20</text>
+<line style="stroke:#1d2433;stroke-width:1.5" x1="23.5" y1="32.8" x2="28.5" y2="32.8"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="21" y="36.8" text-anchor="end">24</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="22" y="175.4" text-anchor="end">0</text>
+<polyline class="acc" points="26,162.4 26.94,159.05 27.88,155.73 28.81,152.46 29.75,149.24 30.69,146.05 31.62,142.91 32.56,139.81 33.5,136.75 34.44,133.73 35.38,130.76 36.31,127.83 37.25,124.94 38.19,122.09 39.12,119.28 40.06,116.52 41,113.8 41.94,111.12 42.88,108.48 43.81,105.89 44.75,103.34 45.69,100.83 46.62,98.36 47.56,95.93 48.5,93.55 49.44,91.21 50.38,88.91 51.31,86.65 52.25,84.44 53.19,82.26 54.12,80.13 55.06,78.05 56,76 56.94,74 57.88,72.03 58.81,70.11 59.75,68.24 60.69,66.4 61.62,64.61 62.56,62.86 63.5,61.15 64.44,59.48 65.38,57.86 66.31,56.28 67.25,54.74 68.19,53.24 69.12,51.78 70.06,50.37 71,49 71.94,47.67 72.88,46.38 73.81,45.14 74.75,43.94 75.69,42.78 76.62,41.66 77.56,40.58 78.5,39.55 79.44,38.56 80.38,37.61 81.31,36.7 82.25,35.84 83.19,35.01 84.12,34.23 85.06,33.5 86,32.8 86.94,32.15 87.88,31.53 88.81,30.96 89.75,30.44 90.69,29.95 91.62,29.51 92.56,29.11 93.5,28.75 94.44,28.43 95.38,28.16 96.31,27.93 97.25,27.74 98.19,27.59 99.12,27.48 100.06,27.42 101,27.4 101.94,27.42 102.88,27.48 103.81,27.59 104.75,27.74 105.69,27.93 106.62,28.16 107.56,28.43 108.5,28.75 109.44,29.11 110.38,29.51 111.31,29.95 112.25,30.44 113.19,30.96 114.12,31.53 115.06,32.15 116,32.8 116.94,33.5 117.88,34.23 118.81,35.01 119.75,35.84 120.69,36.7 121.62,37.61 122.56,38.56 123.5,39.55 124.44,40.58 125.38,41.66 126.31,42.78 127.25,43.94 128.19,45.14 129.12,46.38 130.06,47.67 131,49 131.94,50.37 132.88,51.78 133.81,53.24 134.75,54.74 135.69,56.28 136.62,57.86 137.56,59.48 138.5,61.15 139.44,62.86 140.38,64.61 141.31,66.4 142.25,68.24 143.19,70.11 144.12,72.03 145.06,74 146,76 146.94,78.05 147.88,80.13 148.81,82.26 149.75,84.44 150.69,86.65 151.62,88.91 152.56,91.21 153.5,93.55 154.44,95.93 155.38,98.36 156.31,100.83 157.25,103.34 158.19,105.89 159.12,108.48 160.06,111.12 161,113.8 161.94,116.52 162.88,119.28 163.81,122.09 164.75,124.94 165.69,127.83 166.62,130.76 167.56,133.73 168.5,136.75 169.44,139.81 170.38,142.91 171.31,146.05 172.25,149.24 173.19,152.46 174.12,155.73 175.06,159.05 176,162.4"/>
+<circle style="fill:#2459c9" cx="101" cy="27.4" r="3"/>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="184" y="188.4" text-anchor="end">x (cm)</text>
+<text class="mesure" style="paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round" x="35" y="12" text-anchor="start">aire (cm²)</text>
+</svg>

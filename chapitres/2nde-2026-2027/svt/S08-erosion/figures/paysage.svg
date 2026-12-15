@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 205">
+<path d="M10,40 L40,30 L70,52 L100,44 C140,80 190,118 250,136 C290,146 320,150 350,152 L350,200 L10,200 Z" style="fill:#d7c4a3;stroke:#6d5a3c;stroke-width:1.5"/>
+<rect x="350" y="152" width="140" height="48" style="fill:#bfe0f5;stroke:none"/>
+<line x1="350" y1="152" x2="490" y2="152" style="stroke:#4a7ea0;stroke-width:1.5"/>
+<path d="M96,48 C140,84 190,120 250,134 C290,143 320,148 352,150" style="stroke:#3b82c4;stroke-width:4;fill:none"/>
+<polygon points="52,46 61,42 65,51 55,55" style="fill:#9e8f7a;stroke:#4a3f30;stroke-width:1"/>
+<polygon points="66,56 75,52 79,61 69,65" style="fill:#9e8f7a;stroke:#4a3f30;stroke-width:1"/>
+<polygon points="84,54 93,50 97,59 87,63" style="fill:#9e8f7a;stroke:#4a3f30;stroke-width:1"/>
+<ellipse cx="170" cy="116" rx="6" ry="4" style="fill:#b5a58d;stroke:#4a3f30;stroke-width:1"/>
+<ellipse cx="196" cy="130" rx="6" ry="4" style="fill:#b5a58d;stroke:#4a3f30;stroke-width:1"/>
+<ellipse cx="222" cy="140" rx="6" ry="4" style="fill:#b5a58d;stroke:#4a3f30;stroke-width:1"/>
+<path d="M352,176 C390,173 440,173 488,176" style="stroke:#e8dcc0;stroke-width:7;fill:none"/>
+<path d="M352,184 C390,181 440,181 488,184" style="stroke:#d9c9a6;stroke-width:7;fill:none"/>
+<path d="M352,192 C390,189 440,189 488,192" style="stroke:#e8dcc0;stroke-width:7;fill:none"/>
+<text class="mesure" x="16" y="22">amont</text>
+<text class="mesure" x="455" y="144" text-anchor="middle">aval (mer)</text>
+<line class="fin" x1="70" y1="50" x2="130" y2="26"/>
+<text x="134" y="30" text-anchor="start">altération, érosion</text>
+<line class="fin" x1="196" y1="124" x2="196" y2="76"/>
+<text x="196" y="72" text-anchor="middle">transport</text>
+<line class="fin" x1="380" y1="182" x2="380" y2="108"/>
+<text x="380" y="104" text-anchor="middle">sédimentation</text>
+</svg>

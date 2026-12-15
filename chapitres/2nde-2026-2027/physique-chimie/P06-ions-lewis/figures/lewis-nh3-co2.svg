@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 110">
+<text x="30" y="51" text-anchor="middle" style="font-size:18px">H</text>
+<text x="75" y="51" text-anchor="middle" style="font-size:18px">N</text>
+<text x="120" y="51" text-anchor="middle" style="font-size:18px">H</text>
+<text x="75" y="96" text-anchor="middle" style="font-size:18px">H</text>
+<line x1="41" y1="45" x2="64" y2="45" style="stroke:#1d2433;stroke-width:2.0"/>
+<line x1="86" y1="45" x2="109" y2="45" style="stroke:#1d2433;stroke-width:2.0"/>
+<line x1="75" y1="58" x2="75" y2="77" style="stroke:#1d2433;stroke-width:2.0"/>
+<line x1="69" y1="29" x2="81" y2="29" style="stroke:#1d2433;stroke-width:2.0"/>
+<text x="75" y="108" text-anchor="middle" class="mesure" style="font-size:11px">ammoniac</text>
+<text x="190" y="56" text-anchor="middle" style="font-size:18px">O</text>
+<text x="245" y="56" text-anchor="middle" style="font-size:18px">C</text>
+<text x="300" y="56" text-anchor="middle" style="font-size:18px">O</text>
+<line x1="201" y1="47.5" x2="234" y2="47.5" style="stroke:#1d2433;stroke-width:2.0"/>
+<line x1="201" y1="52.5" x2="234" y2="52.5" style="stroke:#1d2433;stroke-width:2.0"/>
+<line x1="256" y1="47.5" x2="289" y2="47.5" style="stroke:#1d2433;stroke-width:2.0"/>
+<line x1="256" y1="52.5" x2="289" y2="52.5" style="stroke:#1d2433;stroke-width:2.0"/>
+<line x1="176.304" y1="38.2776" x2="186.696" y2="32.2776" style="stroke:#1d2433;stroke-width:2.0"/>
+<line x1="186.696" y1="67.7224" x2="176.304" y2="61.7224" style="stroke:#1d2433;stroke-width:2.0"/>
+<line x1="303.304" y1="32.2776" x2="313.696" y2="38.2776" style="stroke:#1d2433;stroke-width:2.0"/>
+<line x1="313.696" y1="61.7224" x2="303.304" y2="67.7224" style="stroke:#1d2433;stroke-width:2.0"/>
+<text x="245" y="108" text-anchor="middle" class="mesure" style="font-size:11px">dioxyde de carbone</text>
+</svg>
