@@ -9,10 +9,12 @@ que voient les élèves le premier. Publier une version :
 
 ## [Non publié]
 
+## [1.1.0] - 2026-12-15
+
 ### Ajouté
 
 - La 2nde, ouverte à l'inscription (US-71) : neuf matières, dont la SES (11
-  chapitres) et la SNT (10 chapitres sur 17), deux matières nouvelles sur le site.
+  chapitres) et la SNT (17 chapitres), deux matières nouvelles sur le site.
 - Le choix de la classe montre toutes les classes du CM1 à la 2nde, avec l'année
   scolaire ; celles qui ne sont pas encore sur Nitroz sont grisées.
 
@@ -20,6 +22,22 @@ que voient les élèves le premier. Publier une version :
 
 - Sous « Toutes les matières », une classe sans examen ne dit plus que ses
   chapitres commencent par les maths et le français.
+- Les mentions légales disent que les fiches suivent les programmes officiels,
+  et non plus ceux du seul cycle 4.
+- La page `/ds` (le design system) est servie en production, hors des menus et
+  non indexée.
+
+### Corrigé
+
+- Les chapitres de 2nde, relus matière par matière après leur ouverture : faits
+  et chiffres revérifiés à la source, textes d'auteurs comparés mot à mot,
+  réponses recalculées. Entre autres : un vers attribué à Corneille qui n'existe
+  pas (F08) et une phrase prêtée à Las Casas (H04), remplacés par des textes
+  vérifiés ; le mulet (S04), né d'un âne et d'une jument ; le bon article de la
+  Convention pour une manifestation interdite (E04) ; une « erreur fréquente » qui
+  décrivait la bonne méthode (C05) ; des consignes qui admettaient deux réponses
+  (M09, S05, G06, N05) ; des réponses justes jusque-là refusées.
+- Dans l'en-tête d'une fiche imprimée, un titre long ne touche plus le logo.
 
 ## [1.0.0] - 2026-12-15
 
@@ -40,5 +58,6 @@ livrées avant cette date sont dans [le backlog](docs/03-specs/backlog.md).
   (dépasser 10) en CM1, M01 (nombres relatifs) en 4ème. Dans F0b, le piège avait
   un exemple faux, et la feuille 2 comptait « le jeu bruyant » comme à revoir.
 
-[Non publié]: https://github.com/arnaudm/nitroz/compare/v1.0.0...HEAD
+[Non publié]: https://github.com/arnaudm/nitroz/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/arnaudm/nitroz/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/arnaudm/nitroz/releases/tag/v1.0.0
