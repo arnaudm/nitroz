@@ -12,6 +12,7 @@ export type Expr =
   | { type: 'neg'; arg: Expr }
   | { type: 'pow'; base: Expr; exp: Expr }
   | { type: 'sqrt'; arg: Expr }
+  | { type: 'abs'; arg: Expr }
   | { type: 'frac'; num: Expr; den: Expr }
   | { type: 'div'; left: Expr; right: Expr }
   // une équation : « 4x+7=17 »
@@ -25,6 +26,10 @@ type Token =
   | { t: 'close' }
   | { t: 'sqrt' }
   | { t: 'frac' }
+  // « | » ouvre ou ferme une valeur absolue ; \lvert et \rvert disent lequel
+  | { t: 'bar' }
+  | { t: 'absopen' }
+  | { t: 'absclose' }
   | { t: 'eq' };
 
 const SUPERSCRIPTS: Record<string, string> = {
@@ -62,6 +67,7 @@ const normalize = (input: string) =>
     .replace(/[−–—]/g, '-')
     .replace(/\{,\}|,/g, '.')
     .replace(/√/g, '\\sqrt')
+    .replace(/\\infty/g, '∞')
     .replace(/[⁰¹²³⁴-⁹⁺⁻⁽⁾]+/g, superscript)
     .replace(/\\mathrm\{([^}]*)\}/g, '$1');
 
@@ -102,9 +108,17 @@ const tokenize = (input: string): Token[] | null => {
     // une lettre grecque en LaTeX ; les espaces sont déjà retirés : « \DeltaT »
     const greek = GREEK_NAMES.find((name) => s.startsWith(`\\${name}`, i));
     const number = /^\d+(?:\.\d+)?/.exec(s.slice(i));
+    const bar = /^(?:\\lvert|\\rvert|\\vert|\\mid|\|)/.exec(s.slice(i));
     if (number) {
       tokens.push({ t: 'num', value: Number(number[0]) });
       i += number[0].length;
+    } else if (c === '∞') {
+      tokens.push({ t: 'num', value: Infinity });
+      i++;
+    } else if (bar) {
+      const side = bar[0] === '\\lvert' ? 'absopen' : bar[0] === '\\rvert' ? 'absclose' : 'bar';
+      tokens.push({ t: side });
+      i += bar[0].length;
     } else if (s.startsWith('\\sqrt', i)) {
       tokens.push({ t: 'sqrt' });
       i += 5;
@@ -155,6 +169,8 @@ const tokenize = (input: string): Token[] | null => {
 
 class Parser {
   private i = 0;
+  // dans une valeur absolue, « | » la ferme au lieu d'en ouvrir une autre
+  private absDepth = 0;
 
   constructor(private readonly tokens: Token[]) {}
 
@@ -238,7 +254,14 @@ class Parser {
   private startsFactor() {
     const t = this.peek();
     return (
-      !!t && (t.t === 'num' || t.t === 'var' || t.t === 'open' || t.t === 'sqrt' || t.t === 'frac')
+      !!t &&
+      (t.t === 'num' ||
+        t.t === 'var' ||
+        t.t === 'open' ||
+        t.t === 'sqrt' ||
+        t.t === 'frac' ||
+        t.t === 'absopen' ||
+        (t.t === 'bar' && this.absDepth === 0))
     );
   }
 
@@ -275,6 +298,19 @@ class Parser {
     return inner;
   }
 
+  private absolute(): Expr | null {
+    this.i++;
+    this.absDepth++;
+    const arg = this.sum();
+    this.absDepth--;
+    const close = this.peek()?.t;
+    if (!arg || (close !== 'bar' && close !== 'absclose')) {
+      return null;
+    }
+    this.i++;
+    return { type: 'abs', arg };
+  }
+
   private atom(): Expr | null {
     const t = this.peek();
     if (!t) {
@@ -290,6 +326,9 @@ class Parser {
     }
     if (t.t === 'open') {
       return this.group();
+    }
+    if (t.t === 'bar' || t.t === 'absopen') {
+      return this.absolute();
     }
     if (t.t === 'sqrt') {
       this.i++;
@@ -363,6 +402,8 @@ const canonical = (e: Expr): Expr => {
       return { type: 'pow', base: canonical(e.base), exp: canonical(e.exp) };
     case 'sqrt':
       return { type: 'sqrt', arg: canonical(e.arg) };
+    case 'abs':
+      return { type: 'abs', arg: canonical(e.arg) };
     case 'frac':
       return { type: 'frac', num: canonical(e.num), den: canonical(e.den) };
     case 'div':
@@ -389,6 +430,8 @@ const keyOf = (e: Expr): string => {
       return `^(${keyOf(e.base)},${keyOf(e.exp)})`;
     case 'sqrt':
       return `r(${keyOf(e.arg)})`;
+    case 'abs':
+      return `a(${keyOf(e.arg)})`;
     case 'frac':
     case 'div':
       return `/(${keyOf(e.type === 'frac' ? e.num : e.left)},${keyOf(e.type === 'frac' ? e.den : e.right)})`;
@@ -411,6 +454,7 @@ const variables = (e: Expr, found = new Set<string>()): Set<string> => {
       break;
     case 'neg':
     case 'sqrt':
+    case 'abs':
       variables(e.arg, found);
       break;
     case 'add':
@@ -455,6 +499,8 @@ const evaluate = (e: Expr, values: Record<string, number>): number => {
       return evaluate(e.base, values) ** evaluate(e.exp, values);
     case 'sqrt':
       return Math.sqrt(evaluate(e.arg, values));
+    case 'abs':
+      return Math.abs(evaluate(e.arg, values));
     case 'frac':
       return evaluate(e.num, values) / evaluate(e.den, values);
     case 'div':
@@ -487,10 +533,11 @@ const sameDifference = (a: Expr, b: Expr) => {
     );
     const x = evaluate(a, values);
     const y = evaluate(b, values);
-    if (!Number.isFinite(x) || !Number.isFinite(y)) {
+    // −∞ vaut −∞ ; une valeur hors du domaine ne compare rien
+    if (x !== y && (!Number.isFinite(x) || !Number.isFinite(y))) {
       continue;
     }
-    if (Math.abs(x - y) > 1e-9 * Math.max(1, Math.abs(x), Math.abs(y))) {
+    if (x !== y && Math.abs(x - y) > 1e-9 * Math.max(1, Math.abs(x), Math.abs(y))) {
       return false;
     }
     compared++;

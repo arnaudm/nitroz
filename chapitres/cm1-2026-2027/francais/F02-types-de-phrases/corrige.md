@@ -53,8 +53,8 @@ ex3-e = ne ; plus {dans l'ordre}
 ::: correction
 ex4-a = Lina n'écoute pas la maîtresse.
 ex4-b = Il ne range pas sa chambre.
-ex4-c = Est-ce que tu as faim ? | Est-ce que tu as faim?
-ex4-d = Viens-tu ? | Viens-tu?
+ex4-c = Est-ce que tu as faim ?
+ex4-d = Viens-tu ?
 :::
 
 - a) **Lina n'écoute pas la maîtresse.** Devant la voyelle de *écoute*, *ne* devient *n'*.
@@ -145,8 +145,8 @@ ex3-e = ne ; jamais {dans l'ordre}
 ::: correction
 ex4-a = Tom ne finit pas son exercice.
 ex4-b = Elle n'oublie pas son manteau.
-ex4-c = Est-ce que tu pars ? | Est-ce que tu pars?
-ex4-d = Chantes-tu ? | Chantes-tu?
+ex4-c = Est-ce que tu pars ?
+ex4-d = Chantes-tu ?
 :::
 
 - a) *Tom **ne** finit **pas** son exercice.*

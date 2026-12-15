@@ -38,7 +38,7 @@ ex2-e = 11
 ex3-a = 0 ; 2 {dans l'ordre}
 ex3-b = 1
 ex3-c = aucune
-ex3-d = [−1 ; 3] | [ −1 ; 3 ]
+ex3-d = [−1 ; 3]
 ex3-e = $[-2 \,;\, 0[ \cup ]2 \,;\, 4]$
 :::
 
@@ -93,9 +93,9 @@ ex2-e = -3 ; 3 {dans l'ordre}
 
 ::: correction
 ex3-a = -1 ; 2 {dans l'ordre}
-ex3-b = ]−1 ; 2[ | ] −1 ; 2 [
+ex3-b = ]−1 ; 2[
 ex3-c = -2 ; 2 {dans l'ordre}
-ex3-d = [−1 ; 1] | [ −1 ; 1 ]
+ex3-d = [−1 ; 1]
 :::
 
 1. Les deux courbes se coupent en $(-1 \,;\, -3)$ et en $(2 \,;\, 0)$ : on garde les abscisses. *Vérification :* $(-1)^2 - 4 = -3 = -1 - 2$.

@@ -514,6 +514,46 @@ describe('le format de US-52, sur des feuilles de test', function () {
       );
     });
 
+    it('nombre : une tolérance écrite avec une virgule', () => {
+      const q = single('nombre', '12 {±0,5, unité cm}', 'S16', ' cm');
+      assert.deepStrictEqual(q.entry?.options.unknown, []);
+      assert.deepStrictEqual(
+        ['11,5', '12,5 cm', '12,6'].map((v) => gradeAnswer(q, v)),
+        [true, true, false],
+      );
+    });
+
+    it('expression : l’unité recopiée avec {unité}', () => {
+      const q = single('expression', '$6\\sqrt{5}$ {unité cm}', 'M04', ' cm');
+      assert.deepStrictEqual(
+        ['6√5 cm', '6\\sqrt{5}', '6√6 cm'].map((v) => gradeAnswer(q, v)),
+        [true, true, false],
+      );
+    });
+
+    it('texte : un intervalle, aux espaces près autour des crochets', () => {
+      const q = single('texte', '[-2 ; 5]', 'M02');
+      assert.deepStrictEqual(
+        ['[ -2 ; 5]', '[-2 ; 5 ]', '[-2;5]', '[-2 ; 5['].map((v) => gradeAnswer(q, v)),
+        [true, true, true, false],
+      );
+      assert.strictEqual(gradeAnswer(single('texte', ']-∞ ; 3[', 'M02'), '] -∞ ; 3 ['), true);
+    });
+
+    it('texte : du code, aux espaces et aux guillemets près', () => {
+      assert.strictEqual(gradeAnswer(single('texte', 'n = n + 1', 'N01'), 'n=n+1'), true);
+      assert.strictEqual(gradeAnswer(single('texte', 'n != 0', 'N01'), 'n!=0'), true);
+      const print = single('texte', 'print("Bonjour")', 'N01');
+      assert.deepStrictEqual(
+        ["print('Bonjour')", 'print( "Bonjour" )', 'print("Bonsoir")'].map((v) =>
+          gradeAnswer(print, v),
+        ),
+        [true, true, false],
+      );
+      assert.strictEqual(gradeAnswer(single('texte', 'l’eau', 'F09'), "l'eau"), true);
+      assert.strictEqual(gradeAnswer(single('texte', 'l’eau', 'F09'), 'leau'), false);
+    });
+
     it('fraction : telle qu’écrite', () => {
       const q = single('fraction', '5/6');
       assert.deepStrictEqual(

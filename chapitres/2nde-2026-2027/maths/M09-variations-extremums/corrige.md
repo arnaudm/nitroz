@@ -17,7 +17,7 @@ ex1-d = croissante
 ## Exercice 2
 
 ::: correction
-ex2-a = [−1 ; 3] | [ −1 ; 3 ]
+ex2-a = [−1 ; 3]
 ex2-b = 4
 ex2-c = -1
 ex2-d = -2

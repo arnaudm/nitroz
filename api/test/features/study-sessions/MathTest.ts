@@ -108,6 +108,29 @@ describe('les expressions', function () {
       assert.strictEqual(form('√74', '\\sqrt{74}'), true);
       assert.strictEqual(form('√75', '\\sqrt{74}'), false);
     });
+
+    it('lit l’infini, en LaTeX ou tapé', function () {
+      assert.strictEqual(form('-∞', '-\\infty'), true);
+      assert.strictEqual(form('+\\infty', '+\\infty'), true);
+      assert.strictEqual(form('∞', '-\\infty'), false);
+      assert.strictEqual(equal('-\\infty', '-\\infty'), true);
+      assert.strictEqual(equal('\\infty', '-\\infty'), false);
+    });
+
+    it('lit la valeur absolue, du clavier ou tapée', function () {
+      for (const value of [
+        '|x-3|',
+        '\\left|x-3\\right|',
+        '\\vert x-3\\vert',
+        '\\lvert 3-x\\rvert',
+      ]) {
+        assert.strictEqual(equal(value, '\\lvert x-3\\rvert'), true, value);
+      }
+      assert.strictEqual(form('2|x|+1', '1+2\\lvert x\\rvert'), true);
+      assert.strictEqual(form('|x|', 'x'), false);
+      assert.strictEqual(equal('|x-3|', 'x-3'), false);
+      assert.strictEqual(form('|x', '\\lvert x\\rvert'), null);
+    });
   });
 
   describe('toute écriture égale (~)', function () {

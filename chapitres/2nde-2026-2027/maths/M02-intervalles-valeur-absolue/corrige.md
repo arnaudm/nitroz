@@ -3,9 +3,9 @@
 ## Exercice 1
 
 ::: correction
-ex1-a = [-2 ; 5] | [ -2 ; 5 ]
-ex1-b = ]1 ; 4] | ] 1 ; 4 ]
-ex1-c = [0 ; 3,5[ | [ 0 ; 3,5 [
+ex1-a = [-2 ; 5]
+ex1-b = ]1 ; 4]
+ex1-c = [0 ; 3,5[
 ex1-d = $\left[7 \,;\, +\infty\right[$
 ex1-e = $\left]-\infty \,;\, -1\right[$
 :::
@@ -32,8 +32,8 @@ ex2-e = Non
 ## Exercice 3
 
 ::: correction
-ex3-a = ]-3 ; 1] | ] -3 ; 1 ]
-ex3-b = [-1 ; 4[ | [ -1 ; 4 [
+ex3-a = ]-3 ; 1]
+ex3-b = [-1 ; 4[
 ex3-c = $\left[2 \,;\, +\infty\right[$
 :::
 
@@ -47,7 +47,7 @@ ex3-c = $\left[2 \,;\, +\infty\right[$
 ex4-a = 7
 ex4-b = 5
 ex4-c = 7
-ex4-d = [4 ; 8] | [ 4 ; 8 ]
+ex4-d = [4 ; 8]
 :::
 
 - b) $|3 - 8| = |-5| = 5$.
@@ -67,7 +67,7 @@ ex4-d = [4 ; 8] | [ 4 ; 8 ]
 ::: correction
 ex1-a = $-4 < x \leqslant 1$
 ex1-b = $x \geqslant 0$
-ex1-c = [-5 ; 2[ | [ -5 ; 2 [
+ex1-c = [-5 ; 2[
 :::
 
 - a) Le crochet tourné vers l'extérieur en $-4$ donne $<$ ; le crochet tourné vers $1$ donne $\leqslant$.
@@ -77,8 +77,8 @@ ex1-c = [-5 ; 2[ | [ -5 ; 2 [
 ## Exercice 2
 
 ::: correction
-ex2-a = [-1 ; 5] | [ -1 ; 5 ]
-ex2-b = [-3 ; 1] | [ -3 ; 1 ]
+ex2-a = [-1 ; 5]
+ex2-b = [-3 ; 1]
 ex2-c = 7
 ex2-d = 3
 :::
@@ -102,9 +102,9 @@ ex3-c = $\sqrt{2}-1$
 ## Exercice 4
 
 ::: correction
-ex4-a = [23,5 ; 26,5] | [ 23,5 ; 26,5 ]
+ex4-a = [23,5 ; 26,5]
 ex4-b = non
-ex4-c = [24 ; 26,5] | [ 24 ; 26,5 ]
+ex4-c = [24 ; 26,5]
 ex4-d = non
 ex4-e
   Attendu : l'eau peut descendre jusqu'à **23,5 °C**, qui est en dessous de **24 °C**, la température minimale des poissons.

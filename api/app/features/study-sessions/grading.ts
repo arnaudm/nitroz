@@ -44,8 +44,11 @@ export const asText = (value: string) =>
     .replace(/Œ/g, 'OE')
     // les espaces qui se suivent n'en font qu'une
     .replace(/[\s  ]+/g, ' ')
-    // « 1;2;3 » vaut « 1 ; 2 ; 3 », « 25% » vaut « 25 % »
-    .replace(/ ?([;,:%<>=]) ?/g, '$1')
+    // « 1;2;3 » vaut « 1 ; 2 ; 3 », « 25% » vaut « 25 % », « [-2;5] » vaut « [ -2 ; 5 ] »,
+    // « n=n+1 » vaut « n = n + 1 »
+    .replace(/ ?([;,:%<>=+\-*/()[\]!?]) ?/g, '$1')
+    // un guillemet simple, mais pas l'apostrophe : « print('a') » vaut « print("a") »
+    .replace(/(?<![\p{L}\d])'|'(?![\p{L}\d ])/gu, '')
     .trim()
     .replace(/[.!]+$/, '')
     .trim();

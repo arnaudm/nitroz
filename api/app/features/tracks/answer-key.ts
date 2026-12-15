@@ -104,11 +104,12 @@ export interface AnswerKeyDoc {
   problems: KeyProblem[];
 }
 
-// Les options entre accolades, à la fin d'une entrée : « {article, presque} »
+// Les options entre accolades, à la fin d'une entrée : « {article, presque} » ; une virgule
+// entre deux chiffres est décimale : « {±0,5} »
 export const parseEntryOptions = (raw: string): EntryOptions => {
   const options: EntryOptions = { written: [], unknown: [] };
   for (const option of raw
-    .split(',')
+    .split(/(?<!\d),|,(?!\d)/)
     .map((o) => o.trim())
     .filter(Boolean)) {
     const unit = /^unité\s+(.+)$/.exec(option);

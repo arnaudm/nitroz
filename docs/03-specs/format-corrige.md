@@ -143,7 +143,7 @@ Pour toutes les réponses : une question laissée vide empêche de valider la fe
 
 ### `expression`
 
-**Les formes** : une expression LaTeX entre `$` (`$x^2+7x+12$`, `$\sqrt{100}$`, `$4x+7=17$`), ou un nombre décimal (`$10^3$ | 1000`), dans l'ordre où on veut les afficher. Une forme ne contient ni `]` ni `|` : la racine cubique et la valeur absolue ne sont pas au programme du collège.
+**Les formes** : une expression LaTeX entre `$` (`$x^2+7x+12$`, `$\sqrt{100}$`, `$4x+7=17$`), ou un nombre décimal (`$10^3$ | 1000`), dans l'ordre où on veut les afficher. Une forme ne contient ni `]` ni `|` : la valeur absolue s'y écrit `\lvert x-3 \rvert` (l'élève tape `|x-3|`), l'infini `\infty`.
 
 **La comparaison, par défaut : la même écriture, à l'ordre près.** C'est la forme qui est évaluée : développer, factoriser, réduire.
 
@@ -171,8 +171,8 @@ Pour toutes les réponses : une question laissée vide empêche de valider la fe
 **Les formes** : un texte, sans `|`.
 
 **La comparaison, par défaut**. Avant de comparer, de chaque côté :
-- les espaces qui se suivent n'en font qu'une, et celles autour de `; , : % < > =` ne comptent pas (`1;2` vaut `1 ; 2`) ;
-- le type d'apostrophe ne compte pas (`'` vaut `’`), les guillemets (`« » " “ ”`) sont retirés, `−` et `–` valent `-` ;
+- les espaces qui se suivent n'en font qu'une, et celles autour de `; , : % < > = + - * / ( ) [ ] ! ?` ne comptent pas (`1;2` vaut `1 ; 2`, `[-2;5]` vaut `[ -2 ; 5 ]`, `n=n+1` vaut `n = n + 1`) ;
+- le type d'apostrophe ne compte pas (`'` vaut `’`), les guillemets (`« » " “ ”`, et `'` quand il n'est pas une apostrophe entre deux lettres) sont retirés, `−` et `–` valent `-` ;
 - un point ou un point d'exclamation final ne compte pas ;
 - `oe` vaut `œ` : « coeur » est juste pour « cœur ».
 

@@ -153,11 +153,13 @@ export const gradeDeclared = (
       }
       continue;
     }
-    const ok = matchesExpression(value, latex, options.anyForm ? 'value' : 'form');
-    if (ok) {
+    const results = withUnits(value, options.units).map((v) =>
+      matchesExpression(v, latex, options.anyForm ? 'value' : 'form'),
+    );
+    if (results.includes(true)) {
       return true;
     }
-    unreadable ||= ok === null;
+    unreadable ||= results.every((ok) => ok === null);
   }
   return unreadable ? UNREADABLE : false;
 };
