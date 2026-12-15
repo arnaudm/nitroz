@@ -49,6 +49,8 @@ export function SiteShell({
   banner,
   themeToggle = true,
 }: SiteShellProps) {
+  // le commit déployé, posé par le build Docker ; absent en développement
+  const version = import.meta.env.VITE_APP_VERSION;
   return (
     <>
       <header className="sticky top-0 z-10 border-b border-line bg-night/90 backdrop-blur-md">
@@ -87,6 +89,7 @@ export function SiteShell({
           <Link to="/confidentialite" className="hover:text-ink">
             Confidentialité
           </Link>
+          {version && <span>Version {version}</span>}
         </footer>
       )}
     </>

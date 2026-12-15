@@ -1,11 +1,15 @@
 import { screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { renderWithProviders } from '@/test/render';
 
 import { SiteShell } from './site-shell';
 
 describe('SiteShell', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it('a pour logo la tête du renard', () => {
     renderWithProviders(<SiteShell brandTo="/" />);
 
@@ -19,5 +23,16 @@ describe('SiteShell', () => {
 
     renderWithProviders(<SiteShell brandTo="/" themeToggle={false} />);
     expect(screen.queryByRole('button', { name: /Passer en affichage/ })).not.toBeInTheDocument();
+  });
+
+  it('donne la version déployée en pied de page, et rien sans elle', () => {
+    vi.stubEnv('VITE_APP_VERSION', 'ccf92e12');
+    const { unmount } = renderWithProviders(<SiteShell brandTo="/" />);
+    expect(screen.getByRole('contentinfo')).toHaveTextContent('Version ccf92e12');
+    unmount();
+
+    vi.stubEnv('VITE_APP_VERSION', '');
+    renderWithProviders(<SiteShell brandTo="/" />);
+    expect(screen.getByRole('contentinfo')).not.toHaveTextContent('Version');
   });
 });
