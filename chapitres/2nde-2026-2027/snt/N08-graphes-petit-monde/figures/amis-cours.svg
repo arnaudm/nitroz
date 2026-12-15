@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 160" style="font-size:17px">
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="49.0" y1="40.0" x2="131.0" y2="40.0"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="149.0" y1="40.0" x2="231.0" y2="40.0"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="140.0" y1="49.0" x2="140.0" y2="121.0"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="249.0" y1="40.0" x2="331.0" y2="40.0"/>
+<circle cx="40" cy="40" r="8" style="fill:var(--m,#2459c9)"/>
+<text x="40" y="26" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">Inès</text>
+<circle cx="140" cy="40" r="8" style="fill:var(--m,#2459c9)"/>
+<text x="140" y="26" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">Hugo</text>
+<circle cx="240" cy="40" r="8" style="fill:var(--m,#2459c9)"/>
+<text x="240" y="26" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">Maël</text>
+<circle cx="140" cy="130" r="8" style="fill:var(--m,#2459c9)"/>
+<text x="140" y="154" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">Sacha</text>
+<circle cx="340" cy="40" r="8" style="fill:var(--m,#2459c9)"/>
+<text x="340" y="26" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">Yara</text>
+</svg>

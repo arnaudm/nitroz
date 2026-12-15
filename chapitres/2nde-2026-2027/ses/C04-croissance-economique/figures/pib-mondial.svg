@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 172">
+<rect x="0" y="0" width="300" height="172" style="fill:#fff;stroke:none"/>
+<text x="4" y="11" text-anchor="start" style="font-size:7.4px;fill:#1d2433;font-weight:700">PIB mondial par habitant, en dollars de 2011</text>
+<line x1="40" y1="140" x2="284" y2="140" style="stroke:#d5dae4;stroke-width:0.5"/>
+<text x="36" y="142.3" text-anchor="end" style="font-size:6px;fill:#5b6475;font-weight:400">0</text>
+<line x1="40" y1="120.33" x2="284" y2="120.33" style="stroke:#d5dae4;stroke-width:0.5"/>
+<text x="36" y="122.63" text-anchor="end" style="font-size:6px;fill:#5b6475;font-weight:400">3 000</text>
+<line x1="40" y1="100.67" x2="284" y2="100.67" style="stroke:#d5dae4;stroke-width:0.5"/>
+<text x="36" y="102.97" text-anchor="end" style="font-size:6px;fill:#5b6475;font-weight:400">6 000</text>
+<line x1="40" y1="81" x2="284" y2="81" style="stroke:#d5dae4;stroke-width:0.5"/>
+<text x="36" y="83.3" text-anchor="end" style="font-size:6px;fill:#5b6475;font-weight:400">9 000</text>
+<line x1="40" y1="61.33" x2="284" y2="61.33" style="stroke:#d5dae4;stroke-width:0.5"/>
+<text x="36" y="63.63" text-anchor="end" style="font-size:6px;fill:#5b6475;font-weight:400">12 000</text>
+<line x1="40" y1="41.67" x2="284" y2="41.67" style="stroke:#d5dae4;stroke-width:0.5"/>
+<text x="36" y="43.97" text-anchor="end" style="font-size:6px;fill:#5b6475;font-weight:400">15 000</text>
+<line x1="40" y1="22" x2="284" y2="22" style="stroke:#d5dae4;stroke-width:0.5"/>
+<text x="36" y="24.3" text-anchor="end" style="font-size:6px;fill:#5b6475;font-weight:400">18 000</text>
+<line x1="40" y1="140" x2="40" y2="143" style="stroke:#1d2433;stroke-width:0.6"/>
+<text x="40" y="150" text-anchor="middle" style="font-size:6.2px;fill:#5b6475;font-weight:400">1800</text>
+<line x1="93.04" y1="140" x2="93.04" y2="143" style="stroke:#1d2433;stroke-width:0.6"/>
+<text x="93.04" y="150" text-anchor="middle" style="font-size:6.2px;fill:#5b6475;font-weight:400">1850</text>
+<line x1="146.09" y1="140" x2="146.09" y2="143" style="stroke:#1d2433;stroke-width:0.6"/>
+<text x="146.09" y="150" text-anchor="middle" style="font-size:6.2px;fill:#5b6475;font-weight:400">1900</text>
+<line x1="199.13" y1="140" x2="199.13" y2="143" style="stroke:#1d2433;stroke-width:0.6"/>
+<text x="199.13" y="150" text-anchor="middle" style="font-size:6.2px;fill:#5b6475;font-weight:400">1950</text>
+<line x1="252.17" y1="140" x2="252.17" y2="143" style="stroke:#1d2433;stroke-width:0.6"/>
+<text x="252.17" y="150" text-anchor="middle" style="font-size:6.2px;fill:#5b6475;font-weight:400">2000</text>
+<line x1="40" y1="140" x2="284" y2="140" style="stroke:#1d2433;stroke-width:0.8"/>
+<line x1="40" y1="140" x2="40" y2="18" style="stroke:#1d2433;stroke-width:0.8"/>
+<polyline points="61.22,132.61 114.26,129.88 146.09,125.15 199.13,117.97 252.17,75.07 275.51,30.67" style="fill:none;stroke:#3b82c4;stroke-width:2"/>
+<circle cx="61.22" cy="132.61" r="2.2" style="fill:#3b82c4;stroke:none"/>
+<text x="61.22" y="127.61" text-anchor="middle" style="font-size:6.4px;fill:#1d2433;font-weight:700">1 128</text>
+<circle cx="114.26" cy="129.88" r="2.2" style="fill:#3b82c4;stroke:none"/>
+<text x="114.26" y="124.88" text-anchor="middle" style="font-size:6.4px;fill:#1d2433;font-weight:700">1 543</text>
+<circle cx="146.09" cy="125.15" r="2.2" style="fill:#3b82c4;stroke:none"/>
+<text x="146.09" y="120.15" text-anchor="middle" style="font-size:6.4px;fill:#1d2433;font-weight:700">2 265</text>
+<circle cx="199.13" cy="117.97" r="2.2" style="fill:#3b82c4;stroke:none"/>
+<text x="199.13" y="112.97" text-anchor="middle" style="font-size:6.4px;fill:#1d2433;font-weight:700">3 360</text>
+<circle cx="252.17" cy="75.07" r="2.2" style="fill:#3b82c4;stroke:none"/>
+<text x="248.17" y="77.07" text-anchor="end" style="font-size:6.4px;fill:#1d2433;font-weight:700">9 904</text>
+<circle cx="275.51" cy="30.67" r="2.2" style="fill:#3b82c4;stroke:none"/>
+<text x="271.51" y="32.67" text-anchor="end" style="font-size:6.4px;fill:#1d2433;font-weight:700">16 677</text>
+<text x="296" y="166" text-anchor="end" style="font-size:5.6px;fill:#5b6475;font-weight:400;font-style:italic">Source : Maddison Project Database 2023 (Bolt et van Zanden), via Our World in Data.</text>
+</svg>

@@ -50,7 +50,7 @@ chapitres/3eme-2026-2027/                le parcours : un programme et une anné
                                          le corrigé donne un PDF par feuille : 3-corrige-1.pdf, 5-corrige-2.pdf
 ```
 
-- **Le code** vient de la liste de la matière (`maths.md`) : M pour maths, F français, H histoire, G géographie, E EMC, P physique-chimie, S SVT, T technologie, puis deux caractères. On ne renumérote jamais un chapitre existant, car les réponses des élèves y sont rattachées.
+- **Le code** vient de la liste de la matière (`maths.md`) : M pour maths, F français, H histoire, G géographie, E EMC, P physique-chimie, S SVT, T technologie, C SES, N SNT, puis deux caractères. On ne renumérote jamais un chapitre existant, car les réponses des élèves y sont rattachées.
 - **`<matière>0<lettre>` : un chapitre de rattrapage.** `M0a`, `M0b`, `F0a`… reprennent ce qui est attendu *avant* le niveau du parcours et que l'élève n'a pas acquis. Ils se placent en tête de la liste de leur matière, avant le premier chapitre du programme, et la lettre les ordonne entre eux. C'est vers eux que renvoie le bilan d'entrée ([US-59](../docs/03-specs/us/US-59.md)) quand il montre un blocage en amont.
   - Le rang `0` les distingue du programme de l'année : il reste libre pour en intercaler d'autres (`M0c`…) sans renuméroter ceux qui suivent.
   - Ils sont **courts** : ce sont des élèves en difficulté qui les font. Deux ou trois exercices par feuille, une notion par chapitre.
@@ -81,6 +81,7 @@ On écrit pour un élève qui a du mal à se concentrer, parfois avec un TDAH. C
 | **La charge d'une feuille** | ce qu'il tient sans décrocher | des questions courtes et nombreuses, `duree` de 10 min | 3 exercices, `duree` de 15 à 20 min |
 | **L'examen** | s'il y en a un | aucun : pas de 🎓, rien sur le brevet | le vocabulaire et le format du brevet, un exercice 🎓 possible |
 
+- **Le lycée (2nde) s'écrit comme le collège** : colonne « 3ème », avec le vocabulaire de la matière en 2nde. Il n'a pas d'examen dans l'année (`cycle: lycee`, sans `examen`) : pas de 🎓, et le bac n'est jamais présenté comme une échéance.
 - **L'examen se lit dans `parcours.md`** : sans `examen` ni `date-examen` (`cycle: primaire`), on n'en parle pas. Le 🎓 marque un exercice au format de l'examen : il n'a de sens que là où cet examen existe.
 - **Un doute sur un mot** : on prend celui que l'élève rencontre à l'école, pas celui du programme, qui est écrit pour les enseignants.
 - **On nomme la classe comme l'élève la nomme** : « CM1 », « 3ème ».

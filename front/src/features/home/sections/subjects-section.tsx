@@ -70,8 +70,8 @@ export function SubjectsSection() {
             ) : (
               <>
                 Les {chapterCount(track)} chapitres de {track.programme}, dans les{' '}
-                {track.subjects.length} matières. Ils arrivent au fil de l’année, en commençant par
-                les maths et le français. Chaque point est un chapitre.
+                {track.subjects.length} matières. Ils arrivent au fil de l’année. Chaque point est
+                un chapitre.
               </>
             )}
           </Lead>

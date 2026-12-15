@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 190" style="font-size:17px">
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="77.5" y1="95.0" x2="152.5" y2="45.0"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="77.5" y1="105.0" x2="152.5" y2="155.0"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="167.7" y1="44.6" x2="252.3" y2="95.4"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="167.7" y1="155.4" x2="252.3" y2="104.6"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="269.0" y1="100.0" x2="351.0" y2="100.0"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="367.7" y1="95.4" x2="452.3" y2="44.6"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="367.7" y1="104.6" x2="452.3" y2="155.4"/>
+<circle cx="70" cy="100" r="8" style="fill:var(--m,#2459c9)"/>
+<text x="57" y="105" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">Nora</text>
+<circle cx="160" cy="40" r="8" style="fill:var(--m,#2459c9)"/>
+<text x="160" y="26" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">Paul</text>
+<circle cx="160" cy="160" r="8" style="fill:var(--m,#2459c9)"/>
+<text x="160" y="184" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">Lina</text>
+<circle cx="260" cy="100" r="8" style="fill:var(--m,#2459c9)"/>
+<text x="260" y="86" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">Omar</text>
+<circle cx="360" cy="100" r="8" style="fill:var(--m,#2459c9)"/>
+<text x="360" y="86" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">Tom</text>
+<circle cx="460" cy="40" r="8" style="fill:var(--m,#2459c9)"/>
+<text x="460" y="26" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">Zoé</text>
+<circle cx="460" cy="160" r="8" style="fill:var(--m,#2459c9)"/>
+<text x="460" y="184" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">Rose</text>
+</svg>

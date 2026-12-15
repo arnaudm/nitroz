@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 
-import { aFourth, aPrimary, aTrack } from '@/test/handlers';
+import { aFourth, aPrimary, aSecond, aTrack } from '@/test/handlers';
 
 import { server } from '@/test/msw-server';
 
@@ -84,6 +84,31 @@ describe('HomePage', () => {
     expect(screen.queryByText('Pourquoi commencer dès la CM1 ?')).not.toBeInTheDocument();
     expect(screen.getByText('C’est aussi pour le primaire ?')).toBeInTheDocument();
     expect(screen.getByText(/^Oui\. Le CM1 travaille ses bases en maths,/)).toBeInTheDocument();
+  });
+
+  it('va jusqu’à la 2nde, sans lui parler du brevet', async () => {
+    server.use(
+      http.get('/api/tracks', () =>
+        HttpResponse.json({ tracks: [aSecond(), aFourth(), aPrimary()] }),
+      ),
+    );
+
+    renderWithProviders(<HomePage />);
+
+    expect(await screen.findByText('Du CM1 à la 2nde.')).toBeInTheDocument();
+    expect(screen.getByText('Pourquoi commencer dès la 4ème ?')).toBeInTheDocument();
+    expect(screen.queryByText(/dès la 2nde/)).not.toBeInTheDocument();
+    expect(screen.getByText('Et les autres classes ?')).toBeInTheDocument();
+  });
+
+  it('ne dit jamais « brevet » quand seule la 2nde est ouverte', async () => {
+    server.use(http.get('/api/tracks', () => HttpResponse.json({ tracks: [aSecond()] })));
+
+    renderWithProviders(<HomePage />);
+
+    expect(await screen.findByText('Pour la 2nde.')).toBeInTheDocument();
+    expect(await screen.findByText('SNT')).toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent(/brevet/i);
   });
 
   it('suit les matières du primaire quand une s’ajoute', async () => {

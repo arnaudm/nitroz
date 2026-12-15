@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 118">
+<rect x="0" y="0" width="300" height="118" style="fill:#fff;stroke:none"/>
+<text x="4" y="11" text-anchor="start" style="font-size:7.4px;fill:#1d2433;font-weight:700">Part des salariés selon la taille de l'entreprise, en 2024 (en %)</text>
+<text x="145" y="31" text-anchor="end" style="font-size:6.4px;fill:#1d2433;font-weight:400">Microentreprises (moins de 10 personnes)</text>
+<rect x="150" y="24" width="68" height="10" style="fill:#3b82c4;stroke:none"/>
+<text x="221" y="32" text-anchor="start" style="font-size:7px;fill:#1d2433;font-weight:700">17 %</text>
+<text x="145" y="51" text-anchor="end" style="font-size:6.4px;fill:#1d2433;font-weight:400">PME (10 à 249 personnes)</text>
+<rect x="150" y="44" width="116" height="10" style="fill:#3b82c4;stroke:none"/>
+<text x="269" y="52" text-anchor="start" style="font-size:7px;fill:#1d2433;font-weight:700">29 %</text>
+<text x="145" y="71" text-anchor="end" style="font-size:6.4px;fill:#1d2433;font-weight:400">ETI (250 à 4 999 personnes)</text>
+<rect x="150" y="64" width="104" height="10" style="fill:#3b82c4;stroke:none"/>
+<text x="257" y="72" text-anchor="start" style="font-size:7px;fill:#1d2433;font-weight:700">26 %</text>
+<text x="145" y="91" text-anchor="end" style="font-size:6.4px;fill:#1d2433;font-weight:400">Grandes entreprises (5 000 personnes et plus)</text>
+<rect x="150" y="84" width="112" height="10" style="fill:#3b82c4;stroke:none"/>
+<text x="265" y="92" text-anchor="start" style="font-size:7px;fill:#1d2433;font-weight:700">28 %</text>
+<line x1="150" y1="20" x2="150" y2="104" style="stroke:#1d2433;stroke-width:0.8"/>
+<text x="296" y="114" text-anchor="end" style="font-size:5.6px;fill:#5b6475;font-weight:400;font-style:italic">Champ : entreprises marchandes hors agriculture et finance. Source : Insee, 2026.</text>
+</svg>

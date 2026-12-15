@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 240" style="font-size:14px">
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="48.0" y1="60.0" x2="82.0" y2="60.0"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="117.2" y1="54.8" x2="182.8" y2="35.2"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="114.7" y1="70.3" x2="185.3" y2="119.7"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="218.0" y1="30.0" x2="282.0" y2="30.0"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="212.7" y1="117.3" x2="287.3" y2="42.7"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="218.0" y1="130.0" x2="282.0" y2="130.0"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="214.1" y1="141.2" x2="285.9" y2="198.8"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="316.1" y1="38.0" x2="383.9" y2="72.0"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="316.1" y1="122.0" x2="383.9" y2="88.0"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="311.0" y1="195.7" x2="389.0" y2="94.3"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="418.0" y1="80.0" x2="452.0" y2="80.0"/>
+<rect x="11" y="46" width="38" height="28" rx="4" style="fill:#fff;stroke:var(--ink,#1d2433);stroke-width:2"/>
+<text x="30" y="65" text-anchor="middle" style="font-weight:bold">A</text>
+<circle cx="100" cy="60" r="17" style="fill:#eef2fb;stroke:var(--m,#2459c9);stroke-width:2"/>
+<text x="100" y="65" text-anchor="middle" style="font-weight:bold">R1</text>
+<circle cx="200" cy="30" r="17" style="fill:#eef2fb;stroke:var(--m,#2459c9);stroke-width:2"/>
+<text x="200" y="35" text-anchor="middle" style="font-weight:bold">R2</text>
+<circle cx="200" cy="130" r="17" style="fill:#eef2fb;stroke:var(--m,#2459c9);stroke-width:2"/>
+<text x="200" y="135" text-anchor="middle" style="font-weight:bold">R3</text>
+<circle cx="300" cy="30" r="17" style="fill:#eef2fb;stroke:var(--m,#2459c9);stroke-width:2"/>
+<text x="300" y="35" text-anchor="middle" style="font-weight:bold">R4</text>
+<circle cx="300" cy="130" r="17" style="fill:#eef2fb;stroke:var(--m,#2459c9);stroke-width:2"/>
+<text x="300" y="135" text-anchor="middle" style="font-weight:bold">R5</text>
+<circle cx="400" cy="80" r="17" style="fill:#eef2fb;stroke:var(--m,#2459c9);stroke-width:2"/>
+<text x="400" y="85" text-anchor="middle" style="font-weight:bold">R6</text>
+<circle cx="300" cy="210" r="17" style="fill:#eef2fb;stroke:var(--m,#2459c9);stroke-width:2"/>
+<text x="300" y="215" text-anchor="middle" style="font-weight:bold">R7</text>
+<rect x="451" y="66" width="38" height="28" rx="4" style="fill:#fff;stroke:var(--ink,#1d2433);stroke-width:2"/>
+<text x="470" y="85" text-anchor="middle" style="font-weight:bold">B</text>
+</svg>

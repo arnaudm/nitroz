@@ -16,6 +16,8 @@ export const SUBJECTS = [
   { code: 'physique-chimie', name: 'Physique-chimie' },
   { code: 'svt', name: 'SVT' },
   { code: 'technologie', name: 'Technologie' },
+  { code: 'ses', name: 'SES' },
+  { code: 'snt', name: 'SNT' },
 ] as const;
 
 export type SubjectCode = (typeof SUBJECTS)[number]['code'];
@@ -35,7 +37,7 @@ export interface Subject {
   chapters: Chapter[];
 }
 
-export type Cycle = 'primaire' | 'college';
+export type Cycle = 'primaire' | 'college' | 'lycee';
 
 export interface Track {
   code: string;
@@ -117,8 +119,8 @@ export const readCycle = (code: string, value: string | undefined): Cycle => {
   if (value === undefined || value === 'college') {
     return 'college';
   }
-  if (value === 'primaire') {
-    return 'primaire';
+  if (value === 'primaire' || value === 'lycee') {
+    return value;
   }
   logger.warn('unknown track cycle', { track: code, cycle: value });
   return 'college';

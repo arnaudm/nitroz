@@ -10,7 +10,7 @@ export interface Subject {
   chapters: Chapter[];
 }
 
-export type Cycle = 'primaire' | 'college';
+export type Cycle = 'primaire' | 'college' | 'lycee';
 
 export interface Track {
   code: string;
@@ -31,7 +31,7 @@ export const chapterCount = (track: Track) =>
   track.subjects.reduce((n, subject) => n + subject.chapters.length, 0);
 
 // Une classe absente de cette liste se range après les autres et se nomme sans
-// article : mieux vaut « de 2nde » qu'un genre deviné.
+// article : mieux vaut « de 1ère » qu'un genre deviné.
 const PROGRAMMES: { programme: string; feminin: boolean }[] = [
   { programme: 'CM1', feminin: false },
   { programme: 'CM2', feminin: false },
@@ -39,6 +39,7 @@ const PROGRAMMES: { programme: string; feminin: boolean }[] = [
   { programme: '5ème', feminin: true },
   { programme: '4ème', feminin: true },
   { programme: '3ème', feminin: true },
+  { programme: '2nde', feminin: true },
 ];
 
 const rank = (track: Track) => {
@@ -50,13 +51,13 @@ export const byAge = (tracks: Track[]) => tracks.toSorted((a, b) => rank(a) - ra
 
 const feminin = (programme: string) => PROGRAMMES.find((p) => p.programme === programme)?.feminin;
 
-// « la 3ème », « le CM1 ». Une classe inconnue se nomme nue : « 2nde ».
+// « la 3ème », « le CM1 ». Une classe inconnue se nomme nue : « 1ère ».
 export const laClasse = (programme: string) => {
   const f = feminin(programme);
   return f === undefined ? programme : `${f ? 'la' : 'le'} ${programme}`;
 };
 
-// « de la 3ème », « du CM1 », et « de 2nde » pour une classe inconnue
+// « de la 3ème », « du CM1 », et « de 1ère » pour une classe inconnue
 export const deLaClasse = (programme: string) => {
   const f = feminin(programme);
   if (f === undefined) {
@@ -65,7 +66,7 @@ export const deLaClasse = (programme: string) => {
   return f ? `de la ${programme}` : `du ${programme}`;
 };
 
-// « à la 3ème », « au CM1 », et « à 2nde » pour une classe inconnue
+// « à la 3ème », « au CM1 », et « à 1ère » pour une classe inconnue
 export const aLaClasse = (programme: string) => {
   const f = feminin(programme);
   if (f === undefined) {

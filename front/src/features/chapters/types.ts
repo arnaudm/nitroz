@@ -94,4 +94,6 @@ export const SUBJECT_ORDER = [
   'physique-chimie',
   'svt',
   'technologie',
+  'ses',
+  'snt',
 ];

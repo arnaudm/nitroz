@@ -20,6 +20,8 @@ export const SUBJECTS = [
   ['physique-chimie', 'Physique-chimie'],
   ['svt', 'SVT'],
   ['technologie', 'Technologie'],
+  ['ses', 'SES'],
+  ['snt', 'SNT'],
 ] as const;
 
 const M02 = { code: 'M02', title: 'Puissances', subject: 'maths', subjectName: 'Mathématiques' };

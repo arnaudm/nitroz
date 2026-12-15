@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 220" style="font-size:14px">
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="48.0" y1="110.0" x2="82.0" y2="110.0"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="113.5" y1="98.1" x2="166.5" y2="51.9"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="113.5" y1="121.9" x2="166.5" y2="168.1"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="198.0" y1="40.0" x2="262.0" y2="40.0"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="190.5" y1="54.6" x2="269.5" y2="165.4"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="198.0" y1="180.0" x2="262.0" y2="180.0"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="196.9" y1="173.8" x2="353.1" y2="116.2"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="294.2" y1="51.1" x2="355.8" y2="98.9"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="294.2" y1="168.9" x2="355.8" y2="121.1"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="388.0" y1="110.0" x2="422.0" y2="110.0"/>
+<rect x="11" y="96" width="38" height="28" rx="4" style="fill:#fff;stroke:var(--ink,#1d2433);stroke-width:2"/>
+<text x="30" y="115" text-anchor="middle" style="font-weight:bold">A</text>
+<circle cx="100" cy="110" r="17" style="fill:#eef2fb;stroke:var(--m,#2459c9);stroke-width:2"/>
+<text x="100" y="115" text-anchor="middle" style="font-weight:bold">R1</text>
+<circle cx="180" cy="40" r="17" style="fill:#eef2fb;stroke:var(--m,#2459c9);stroke-width:2"/>
+<text x="180" y="45" text-anchor="middle" style="font-weight:bold">R2</text>
+<circle cx="180" cy="180" r="17" style="fill:#eef2fb;stroke:var(--m,#2459c9);stroke-width:2"/>
+<text x="180" y="185" text-anchor="middle" style="font-weight:bold">R3</text>
+<circle cx="280" cy="40" r="17" style="fill:#eef2fb;stroke:var(--m,#2459c9);stroke-width:2"/>
+<text x="280" y="45" text-anchor="middle" style="font-weight:bold">R4</text>
+<circle cx="280" cy="180" r="17" style="fill:#eef2fb;stroke:var(--m,#2459c9);stroke-width:2"/>
+<text x="280" y="185" text-anchor="middle" style="font-weight:bold">R5</text>
+<circle cx="370" cy="110" r="17" style="fill:#eef2fb;stroke:var(--m,#2459c9);stroke-width:2"/>
+<text x="370" y="115" text-anchor="middle" style="font-weight:bold">R6</text>
+<rect x="421" y="96" width="38" height="28" rx="4" style="fill:#fff;stroke:var(--ink,#1d2433);stroke-width:2"/>
+<text x="440" y="115" text-anchor="middle" style="font-weight:bold">B</text>
+</svg>

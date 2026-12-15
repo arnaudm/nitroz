@@ -52,9 +52,9 @@ describe('api/tracks', function () {
     });
 
     it('ne sert pas les matières sans chapitre', async () => {
-      // le CM1 ouvre les maths et le français : les six autres matières ne sont pas servies
+      // le CM1 ouvre les maths et le français : les huit autres matières ne sont pas servies
       const cm1 = getTrack('cm1-2026-2027')!;
-      assert.strictEqual(cm1.subjects.length, 8);
+      assert.strictEqual(cm1.subjects.length, 10);
 
       assert.deepStrictEqual(
         serialize(cm1).subjects.map((s) => s.code),
@@ -85,6 +85,40 @@ describe('api/tracks figures', function () {
     assert.strictEqual(res.statusCode, 401);
   });
 
+  describe('un parcours de lycée', function () {
+    it('lit son cycle et sert la SES et la SNT quand il en a', () => {
+      const root = fs.mkdtempSync(path.join(os.tmpdir(), 'parcours-'));
+      fs.mkdirSync(path.join(root, '2nde-test'));
+      fs.writeFileSync(
+        path.join(root, '2nde-test', 'parcours.md'),
+        '---\nnom: 2nde, 2026-2027\nprogramme: 2nde\ncycle: lycee\ndate-fin: 2027-07-03\nouvert: non\n---\n',
+      );
+      fs.writeFileSync(path.join(root, '2nde-test', 'ses.md'), '| C01 | Les économistes |\n');
+      fs.writeFileSync(path.join(root, '2nde-test', 'snt.md'), '| N01 | Python |\n');
+      const before = process.env.CHAPTERS_DIR;
+      process.env.CHAPTERS_DIR = root;
+      try {
+        const track = getTrack('2nde-test');
+
+        assert.strictEqual(track?.cycle, 'lycee');
+        assert.deepStrictEqual(
+          track && serialize(track).subjects.map((s) => [s.code, s.name, s.chapters[0].code]),
+          [
+            ['ses', 'SES', 'C01'],
+            ['snt', 'SNT', 'N01'],
+          ],
+        );
+      } finally {
+        if (before === undefined) {
+          delete process.env.CHAPTERS_DIR;
+        } else {
+          process.env.CHAPTERS_DIR = before;
+        }
+        fs.rmSync(root, { recursive: true });
+      }
+    });
+  });
+
   describe('un parcours sans examen', function () {
     it('lit sa classe et la fin de l’année, qui borne sa trajectoire', () => {
       const root = fs.mkdtempSync(path.join(os.tmpdir(), 'parcours-'));
@@ -104,6 +138,9 @@ describe('api/tracks figures', function () {
         assert.strictEqual(readCycle('x', 'primaire'), 'primaire');
         // une valeur inconnue ne passe pas pour du primaire
         assert.strictEqual(readCycle('x', 'Primaire'), 'college');
+        assert.strictEqual(readCycle('x', 'lycee'), 'lycee');
+        assert.strictEqual(readCycle('x', 'lycée'), 'college');
+        assert.strictEqual(readCycle('x', 'lycees'), 'college');
         assert.strictEqual(track?.exam, '');
         assert.strictEqual(track?.examDate, null);
         assert.strictEqual(track?.endDate, '2027-07-03');

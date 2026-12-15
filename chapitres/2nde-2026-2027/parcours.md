@@ -1,6 +1,7 @@
 ---
 nom: 2nde, 2026-2027
 programme: 2nde
+cycle: lycee
 date-fin: 2027-07-03
 ouvert: non
 ---
@@ -9,7 +10,7 @@ ouvert: non
 
 Premier parcours de lycée : la seconde générale et technologique. Il n'y a pas d'examen en fin de 2nde (les épreuves anticipées de français sont en 1ère) : le parcours suit l'année scolaire, jusqu'aux vacances d'été.
 
-**Fermé à l'inscription** (`ouvert: non`) tant que ses premiers chapitres ne sont pas relus. L'ouvrir demandera un cycle « lycée » que le site ne connaît pas encore : sans lui, l'accueil parlerait du brevet à cette classe. L'en-tête ne déclare donc pas de `cycle` pour l'instant.
+**Fermé à l'inscription** (`ouvert: non`) tant que ses chapitres ne sont pas relus (US-71) : l'ouverture se fait une fois, avec les neuf matières, sur accord de l'utilisateur. Son cycle est `lycee` : l'accueil ne lui parle pas du brevet.
 
 Un parcours, c'est un programme et une année. Les codes des chapitres sont propres au parcours : le M01 de 2nde n'est pas celui de 3ème, et les réponses des élèves ne se mélangent pas.
 
@@ -22,10 +23,12 @@ Un parcours, c'est un programme et une année. Les codes des chapitres sont prop
 | Histoire, géographie | Programme de seconde générale et technologique (arrêté du 17 janvier 2019, BOEN spécial n° 1 du 22 janvier 2019). Les programmes d'histoire-géographie de 2026 ne touchent que les cycles 2 et 3. |
 | EMC | Programme d'EMC du CP à la terminale (arrêté du 29 mai 2024, BO n° 24 du 13 juin 2024), en 2nde depuis la rentrée 2024 : « Droits, libertés et responsabilité ». |
 | Physique-chimie, SVT | Programmes de seconde générale et technologique (arrêté du 17 janvier 2019, BOEN spécial n° 1 du 22 janvier 2019). |
+| SES | Programme de seconde générale et technologique (arrêté du 17 janvier 2019, BOEN spécial n° 1 du 22 janvier 2019, NOR MENE1901638A). |
+| SNT | Programme de seconde générale et technologique (arrêté du 17 janvier 2019, BOEN spécial n° 1 du 22 janvier 2019, NOR MENE1901641A). Une révision est annoncée pour la rentrée 2027 (saisine du CSP du 20 juillet 2026) ; rien ne change en 2026-2027. |
 
-Les PDF sont dans [`sources/`](../sources/README.md) ; chaque liste de matière cite ses sources. SES et SNT, au tronc commun de 2nde, ne sont pas encore des matières du site ; les langues vivantes et l'EPS n'en sont pas, comme au collège.
+Les PDF sont dans [`sources/`](../sources/README.md) ; chaque liste de matière cite ses sources. Les langues vivantes et l'EPS ne sont pas des matières du site, comme au collège.
 
-**Écrit le 15/12/2026** : les 10 premiers chapitres de maths, français, histoire, géographie, EMC, physique-chimie et SVT.
+**Écrit le 15/12/2026** : les 10 premiers chapitres de maths, français, histoire, géographie, EMC, physique-chimie, SVT et SNT (N01 à N10 sur 17), et les 11 chapitres de SES (codes C pour la SES, N pour la SNT).
 
 ## Contenu du dossier
 

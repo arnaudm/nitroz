@@ -14,15 +14,15 @@ const aTrack = (programme: string, code = programme): Track => ({
 
 describe('byAge', () => {
   it('range les classes de la plus jeune à la plus âgée', () => {
-    const tracks = [aTrack('3ème'), aTrack('CM1'), aTrack('4ème'), aTrack('CM2')];
+    const tracks = [aTrack('2nde'), aTrack('3ème'), aTrack('CM1'), aTrack('4ème'), aTrack('CM2')];
 
-    expect(byAge(tracks).map((t) => t.programme)).toEqual(['CM1', 'CM2', '4ème', '3ème']);
+    expect(byAge(tracks).map((t) => t.programme)).toEqual(['CM1', 'CM2', '4ème', '3ème', '2nde']);
   });
 
   it('range une classe inconnue après les autres, sans changer leur ordre', () => {
-    const tracks = [aTrack('2nde'), aTrack('3ème'), aTrack('Terminale'), aTrack('CM1')];
+    const tracks = [aTrack('1ère'), aTrack('3ème'), aTrack('Terminale'), aTrack('CM1')];
 
-    expect(byAge(tracks).map((t) => t.programme)).toEqual(['CM1', '3ème', '2nde', 'Terminale']);
+    expect(byAge(tracks).map((t) => t.programme)).toEqual(['CM1', '3ème', '1ère', 'Terminale']);
   });
 
   it('garde l’ordre reçu entre deux parcours de la même classe', () => {
@@ -40,11 +40,13 @@ describe('l’article d’une classe', () => {
     expect(deLaClasse('4ème')).toBe('de la 4ème');
     expect(aLaClasse('CM2')).toBe('au CM2');
     expect(aLaClasse('3ème')).toBe('à la 3ème');
+    expect(laClasse('2nde')).toBe('la 2nde');
+    expect(aLaClasse('2nde')).toBe('à la 2nde');
   });
 
   it('nomme une classe inconnue sans article plutôt que de se tromper', () => {
-    expect(laClasse('2nde')).toBe('2nde');
-    expect(deLaClasse('2nde')).toBe('de 2nde');
-    expect(aLaClasse('2nde')).toBe('à 2nde');
+    expect(laClasse('1ère')).toBe('1ère');
+    expect(deLaClasse('1ère')).toBe('de 1ère');
+    expect(aLaClasse('1ère')).toBe('à 1ère');
   });
 });

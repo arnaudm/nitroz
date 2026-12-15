@@ -88,6 +88,12 @@
   --technologie: #475569;
   --technologie-soft: #eef1f5;
   --technologie-night: #b8c4d6;
+  --ses: #9a26b8;
+  --ses-soft: #f7e9fb;
+  --ses-night: #e3a6f7;
+  --snt: #00709c;
+  --snt-soft: #e2f2fa;
+  --snt-night: #74c2f2;
 
   /* Typographie : Rubik pour les titres et les chiffres de jeu, Atkinson pour tout ce qui se lit */
   --face-head: 'Rubik', system-ui, sans-serif;
@@ -153,6 +159,8 @@
   --physique-chimie-night: var(--physique-chimie);
   --svt-night: var(--svt);
   --technologie-night: var(--technologie);
+  --ses-night: var(--ses);
+  --snt-night: var(--snt);
 }
 
 [data-m='maths'] {
@@ -194,4 +202,14 @@
   --m: var(--technologie);
   --m-soft: var(--technologie-soft);
   --mc: var(--technologie-night);
+}
+[data-m='ses'] {
+  --m: var(--ses);
+  --m-soft: var(--ses-soft);
+  --mc: var(--ses-night);
+}
+[data-m='snt'] {
+  --m: var(--snt);
+  --m-soft: var(--snt-soft);
+  --mc: var(--snt-night);
 }

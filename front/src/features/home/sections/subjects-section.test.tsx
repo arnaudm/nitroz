@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 
-import { aFourth, aPrimary, aTrack } from '@/test/handlers';
+import { aFourth, aPrimary, aSecond, aTrack } from '@/test/handlers';
 
 import { server } from '@/test/msw-server';
 import { renderWithProviders } from '@/test/render';
@@ -83,8 +83,23 @@ describe('SubjectsSection', () => {
     await userEvent.click(await screen.findByRole('button', { name: '4ème' }));
 
     expect(
-      screen.getByText(/Les 3 chapitres de 4ème, dans les 2 matières\. Ils arrivent au fil/),
+      screen.getByText(
+        'Les 3 chapitres de 4ème, dans les 2 matières. Ils arrivent au fil de l’année. Chaque point est un chapitre.',
+      ),
     ).toBeInTheDocument();
+  });
+
+  it('montre la SES et la SNT de la 2nde, dans leur couleur', async () => {
+    server.use(http.get('/api/tracks', () => HttpResponse.json({ tracks: [aSecond()] })));
+    renderWithProviders(<SubjectsSection />);
+
+    expect(
+      await screen.findByText(
+        'Les 3 chapitres de 2nde, dans les 3 matières. Ils arrivent au fil de l’année. Chaque point est un chapitre.',
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByText('SES').closest('[data-m]')).toHaveAttribute('data-m', 'ses');
+    expect(screen.getByText('SNT').closest('[data-m]')).toHaveAttribute('data-m', 'snt');
   });
 
   it('signale une erreur serveur au lieu de charger sans fin', async () => {

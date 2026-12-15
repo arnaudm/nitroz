@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200" style="font-size:14px">
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="61.8" y1="47.1" x2="157.3" y2="34.4"/>
+<polygon style="fill:var(--ink,#1d2433)" points="168.2,32.9 156.6,29.4 158.0,39.3"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="51.1" y1="69.0" x2="93.4" y2="141.5"/>
+<polygon style="fill:var(--ink,#1d2433)" points="98.9,151.0 97.7,139.0 89.1,144.0"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="318.2" y1="47.1" x2="222.7" y2="34.4"/>
+<polygon style="fill:var(--ink,#1d2433)" points="211.8,32.9 222.0,39.3 223.4,29.4"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="120.9" y1="150.9" x2="173.6" y2="58.7"/>
+<polygon style="fill:var(--ink,#1d2433)" points="179.1,49.1 169.3,56.2 178.0,61.1"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="259.1" y1="150.9" x2="206.4" y2="58.7"/>
+<polygon style="fill:var(--ink,#1d2433)" points="200.9,49.1 202.0,61.1 210.7,56.2"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="281.1" y1="151.0" x2="323.4" y2="78.5"/>
+<polygon style="fill:var(--ink,#1d2433)" points="328.9,69.0 319.1,76.0 327.7,81.0"/>
+<line style="stroke:var(--ink,#1d2433);stroke-width:2" x1="132.0" y1="170.0" x2="237.0" y2="170.0"/>
+<polygon style="fill:var(--ink,#1d2433)" points="248.0,170.0 237.0,165.0 237.0,175.0"/>
+<rect x="18" y="34" width="44" height="32" rx="3" style="fill:#fff;stroke:var(--m,#2459c9);stroke-width:2"/>
+<text x="40" y="55" text-anchor="middle" style="font-weight:bold">A</text>
+<rect x="168" y="14" width="44" height="32" rx="3" style="fill:#fff;stroke:var(--m,#2459c9);stroke-width:2"/>
+<text x="190" y="35" text-anchor="middle" style="font-weight:bold">B</text>
+<rect x="318" y="34" width="44" height="32" rx="3" style="fill:#fff;stroke:var(--m,#2459c9);stroke-width:2"/>
+<text x="340" y="55" text-anchor="middle" style="font-weight:bold">C</text>
+<rect x="88" y="154" width="44" height="32" rx="3" style="fill:#fff;stroke:var(--m,#2459c9);stroke-width:2"/>
+<text x="110" y="175" text-anchor="middle" style="font-weight:bold">D</text>
+<rect x="248" y="154" width="44" height="32" rx="3" style="fill:#fff;stroke:var(--m,#2459c9);stroke-width:2"/>
+<text x="270" y="175" text-anchor="middle" style="font-weight:bold">E</text>
+</svg>

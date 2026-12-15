@@ -174,7 +174,7 @@ const attachPendingInvitations = async (adult: UserRow) => {
 // Les classes du primaire sont masculines : « son CM1 » et non « sa CM1 ».
 const MASCULINES = new Set(['CM1', 'CM2']);
 
-// « sa 3ème », « son CM1 ». Un libellé inconnu reste nu : « révise 2nde ».
+// « sa 3ème », « sa 2nde », « son CM1 ».
 export const saClasse = (programme: string) =>
   MASCULINES.has(programme) ? `son ${programme}` : `sa ${programme}`;
 

@@ -58,6 +58,21 @@ export const aPrimary = (overrides: Partial<Track> = {}): Track =>
     ...overrides,
   });
 
+export const aSecond = (overrides: Partial<Track> = {}): Track =>
+  aTrack({
+    code: '2nde-2026-2027',
+    name: '2nde, 2026-2027',
+    programme: '2nde',
+    cycle: 'lycee',
+    exam: '',
+    subjects: [
+      { code: 'maths', name: 'Mathématiques', chapters: [{ code: 'M01', name: 'Nombres réels' }] },
+      { code: 'ses', name: 'SES', chapters: [{ code: 'C01', name: 'Les économistes' }] },
+      { code: 'snt', name: 'SNT', chapters: [{ code: 'N01', name: 'Python' }] },
+    ],
+    ...overrides,
+  });
+
 export const aStudent = (overrides: Partial<Me> = {}): Me => ({
   id: 1,
   role: 'student',
