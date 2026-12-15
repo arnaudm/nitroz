@@ -9,6 +9,18 @@ que voient les élèves le premier. Publier une version :
 
 ## [Non publié]
 
+### Ajouté
+
+- La 2nde, ouverte à l'inscription (US-71) : neuf matières, dont la SES (11
+  chapitres) et la SNT (10 chapitres sur 17), deux matières nouvelles sur le site.
+- Le choix de la classe montre toutes les classes du CM1 à la 2nde, avec l'année
+  scolaire ; celles qui ne sont pas encore sur Nitroz sont grisées.
+
+### Modifié
+
+- Sous « Toutes les matières », une classe sans examen ne dit plus que ses
+  chapitres commencent par les maths et le français.
+
 ## [1.0.0] - 2026-12-15
 
 Première version numérotée. Le site est en ligne depuis fin novembre 2026 : les US
