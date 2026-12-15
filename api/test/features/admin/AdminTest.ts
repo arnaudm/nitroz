@@ -135,6 +135,7 @@ describe('api/admin', function () {
         { label: 'CM1', count: 0 },
         { label: '4ème', count: 0 },
         { label: '3ème', count: 2 },
+        { label: '2nde', count: 0 },
       ]);
       assert.strictEqual(signups.consent, 1);
       assert.strictEqual(signups.adults, 1);

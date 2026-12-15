@@ -25,7 +25,7 @@ test.describe('affichage clair ou sombre', () => {
     });
     const home = new HomePage(page);
     await home.goto();
-    await expect(home.subjects).toHaveCount(8);
+    await expect(home.subjects).toHaveCount(9);
     expect(await theme(page)).toBeNull();
 
     await page.getByRole('button', { name: 'Passer en affichage clair' }).click();
@@ -34,13 +34,13 @@ test.describe('affichage clair ou sombre', () => {
     // posé par le script en ligne, avant que l'application ne démarre
     await page.reload({ waitUntil: 'commit' });
     await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
-    await expect(home.subjects).toHaveCount(8);
+    await expect(home.subjects).toHaveCount(9);
     await audit(page);
     expect(refused).toEqual([]);
 
     await page.getByRole('button', { name: 'Passer en affichage sombre' }).click();
     await page.reload();
-    await expect(home.subjects).toHaveCount(8);
+    await expect(home.subjects).toHaveCount(9);
     expect(await theme(page)).toBeNull();
   });
 

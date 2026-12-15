@@ -76,6 +76,7 @@ test.describe('accessibilité', () => {
     await signUp.goto();
     await expect(signUp.track('4ème')).toBeVisible();
     await expect(signUp.track('3ème')).toBeVisible();
+    await expect(signUp.track('2nde')).toHaveAccessibleName(/^2nde\s*Programme de 2nde/);
     await audit(page);
 
     await signUp.dataNoticeLink.click();

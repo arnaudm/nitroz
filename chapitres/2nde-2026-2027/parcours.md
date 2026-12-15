@@ -3,14 +3,14 @@ nom: 2nde, 2026-2027
 programme: 2nde
 cycle: lycee
 date-fin: 2027-07-03
-ouvert: non
+ouvert: oui
 ---
 
 # 2nde, 2026-2027
 
 Premier parcours de lycée : la seconde générale et technologique. Il n'y a pas d'examen en fin de 2nde (les épreuves anticipées de français sont en 1ère) : le parcours suit l'année scolaire, jusqu'aux vacances d'été.
 
-**Fermé à l'inscription** (`ouvert: non`) tant que ses chapitres ne sont pas relus (US-71) : l'ouverture se fait une fois, avec les neuf matières, sur accord de l'utilisateur. Son cycle est `lycee` : l'accueil ne lui parle pas du brevet.
+**Ouvert à l'inscription le 15/12/2026** (US-71), avec ses neuf matières. Son cycle est `lycee` : l'accueil ne lui parle pas du brevet.
 
 Un parcours, c'est un programme et une année. Les codes des chapitres sont propres au parcours : le M01 de 2nde n'est pas celui de 3ème, et les réponses des élèves ne se mélangent pas.
 

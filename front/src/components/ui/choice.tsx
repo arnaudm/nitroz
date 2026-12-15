@@ -36,13 +36,14 @@ export function ChoiceTile({ type, children, ...props }: ChoiceProps) {
   );
 }
 
-// Une carte à choisir, avec une ligne de précision : une classe…
+// Une carte à choisir, avec une ligne de précision : une classe… Désactivée, elle reste
+// visible mais grisée : un choix qui n'existe pas encore
 export function ChoiceCard({ type, children, ...props }: ChoiceProps) {
   return (
     <label
-      className={`relative flex min-h-(--hit) cursor-pointer flex-col justify-center rounded-m bg-fill-1 px-4.5 py-3 ${checked}`}
+      className={`relative flex min-h-(--hit) cursor-pointer flex-col justify-center rounded-m bg-fill-1 px-4.5 py-3 has-[:disabled]:cursor-default has-[:disabled]:bg-transparent has-[:disabled]:text-dim has-[:disabled]:shadow-[inset_0_0_0_1.5px_var(--line)] ${checked}`}
     >
-      <input type={type} className={input} {...props} />
+      <input type={type} className={`${input} disabled:cursor-default`} {...props} />
       {children}
     </label>
   );

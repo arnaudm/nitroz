@@ -33,7 +33,7 @@ test.describe('Nitroz sur l’écran d’accueil', () => {
   }) => {
     const home = new HomePage(page);
     await home.goto();
-    await expect(home.subjects).toHaveCount(8);
+    await expect(home.subjects).toHaveCount(9);
 
     const href = await page.evaluate(
       () => document.querySelector('link[rel="manifest"]')?.getAttribute('href') ?? null,
@@ -53,7 +53,7 @@ test.describe('Nitroz sur l’écran d’accueil', () => {
     await page.getByRole('button', { name: 'Passer en affichage clair' }).click();
     expect(await themeColor(page)).toBe('#f4f2fb');
     await page.reload();
-    await expect(home.subjects).toHaveCount(8);
+    await expect(home.subjects).toHaveCount(9);
     expect(await themeColor(page)).toBe('#f4f2fb');
   });
 

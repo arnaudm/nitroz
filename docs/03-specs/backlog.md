@@ -96,7 +96,7 @@ Chaque US a son fichier dans [us/](us/) : le récit, ce qu'on voit, les critère
 | [US-68](us/US-68.md) | Travailler mon français au CM1 | ✅ Livrée le 09/12/2026, complétée le 10/12/2026 (17 chapitres et le bilan d'entrée) |
 | [US-69](us/US-69.md) | Continuer quand j'en ai encore envie | ✅ Livrée le 12/12/2026 (une carte proposée sous le message d'arrêt, sans limite ; `SESSIONS_PER_DAY` inchangé) |
 | [US-70](us/US-70.md) | Mettre Nitroz sur mon écran d'accueil | ✅ Livrée le 15/12/2026 (installable, sans service worker ; à vérifier sur un vrai iPhone et un vrai Android) |
-| [US-71](us/US-71.md) | M'inscrire en 2nde, avec la SES et la SNT | Développée le 15/12/2026, parcours fermé : ouverture après relecture et accord |
+| [US-71](us/US-71.md) | M'inscrire en 2nde, avec la SES et la SNT | ✅ Livrée le 15/12/2026 |
 
 ## Tâches techniques
 

@@ -4,12 +4,12 @@ import { Link, useNavigate } from 'react-router';
 import { PageTitle } from '@/components/layout/page-title';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { ChoiceCard, ChoiceTile } from '@/components/ui/choice';
+import { ChoiceTile } from '@/components/ui/choice';
 import { TextField } from '@/components/ui/field';
 import { PageHeading } from '@/components/ui/typography';
 import { AVATARS } from '@/features/accounts/types';
 import { useOpenTracks } from '@/features/tracks/api';
-import { byAge } from '@/features/tracks/types';
+import { ClassChoice } from '@/features/tracks/components/class-choice';
 import { ApiError } from '@/lib/api-client';
 
 import { useAddChild } from '../api';
@@ -64,37 +64,13 @@ export function AddChildPage() {
               error={fieldError('firstName')}
             />
 
-            <fieldset>
-              <legend className="mb-2.5 font-bold">
-                Sa classe
-                <span aria-hidden="true" className="ml-1 text-required">
-                  *
-                </span>
-              </legend>
-              <div className="grid gap-2.5 sm:grid-cols-2">
-                {byAge(open).map((t) => (
-                  <ChoiceCard
-                    key={t.code}
-                    type="radio"
-                    name="track"
-                    value={t.code}
-                    checked={track === t.code}
-                    aria-invalid={fieldError('track') ? true : undefined}
-                    onChange={() => setTrack(t.code)}
-                  >
-                    <b className="font-head font-bold">{t.programme}</b>{' '}
-                    <span className="text-xs text-muted">
-                      {t.exam || `Programme de ${t.programme}`}
-                    </span>
-                  </ChoiceCard>
-                ))}
-              </div>
-              {fieldError('track') && (
-                <p role="alert" className="mt-2 text-xs font-bold text-redo">
-                  {fieldError('track')}
-                </p>
-              )}
-            </fieldset>
+            <ClassChoice
+              legend="Sa classe"
+              open={open}
+              value={track}
+              onChange={setTrack}
+              error={fieldError('track')}
+            />
 
             <fieldset>
               <legend className="mb-2.5 font-bold">

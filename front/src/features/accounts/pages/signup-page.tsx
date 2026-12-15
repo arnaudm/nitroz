@@ -5,7 +5,6 @@ import { PageTitle } from '@/components/layout/page-title';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Dialog } from '@/components/ui/dialog';
-import { ChoiceCard } from '@/components/ui/choice';
 import { CheckboxField, TextField } from '@/components/ui/field';
 import { Pill } from '@/components/ui/pill';
 import { PageHeading, TextLink } from '@/components/ui/typography';
@@ -13,7 +12,7 @@ import { useFriendLink } from '@/features/friends/api';
 import { avatarOf } from '@/features/friends/types';
 import { DataNotice } from '@/features/legal/components/data-notice';
 import { useOpenTracks } from '@/features/tracks/api';
-import { byAge } from '@/features/tracks/types';
+import { ClassChoice } from '@/features/tracks/components/class-choice';
 import { ApiError } from '@/lib/api-client';
 import { MascotBehindCard } from '@/components/ui/mascot';
 
@@ -109,37 +108,13 @@ export function SignUpPage() {
               error={fieldError('email')}
             />
             {choosing ? (
-              <fieldset className="flex flex-col gap-2">
-                <legend className="mb-2 font-bold">
-                  Ta classe
-                  <span aria-hidden="true" className="ml-1 text-required">
-                    *
-                  </span>
-                </legend>
-                <div className="grid gap-2.5 sm:grid-cols-2">
-                  {byAge(open).map((t) => (
-                    <ChoiceCard
-                      key={t.code}
-                      type="radio"
-                      name="track"
-                      value={t.code}
-                      checked={chosen === t.code}
-                      aria-invalid={fieldError('track') ? true : undefined}
-                      onChange={() => setChosen(t.code)}
-                    >
-                      <b className="font-head font-bold">{t.programme}</b>{' '}
-                      <span className="text-xs text-muted">
-                        {t.exam || `Programme de ${t.programme}`}
-                      </span>
-                    </ChoiceCard>
-                  ))}
-                </div>
-                {fieldError('track') && (
-                  <p role="alert" className="text-xs font-bold text-redo">
-                    {fieldError('track')}
-                  </p>
-                )}
-              </fieldset>
+              <ClassChoice
+                legend="Ta classe"
+                open={open}
+                value={chosen ?? ''}
+                onChange={setChosen}
+                error={fieldError('track')}
+              />
             ) : (
               <div className="flex flex-col gap-2">
                 <span className="font-bold">Ton programme</span>

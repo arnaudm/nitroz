@@ -42,6 +42,13 @@ const PROGRAMMES: { programme: string; feminin: boolean }[] = [
   { programme: '2nde', feminin: true },
 ];
 
+// Toutes les classes du site, ouvertes ou non : le choix de la classe les montre toutes
+export const CLASSES = PROGRAMMES.map((p) => p.programme);
+
+// « 2026-2027 », lu dans le code du parcours (« 3eme-2026-2027 ») ; null s'il n'en porte pas
+export const schoolYearOf = (track: Pick<Track, 'code'>) =>
+  /(\d{4}-\d{4})$/.exec(track.code)?.[1] ?? null;
+
 const rank = (track: Track) => {
   const i = PROGRAMMES.findIndex((p) => p.programme === track.programme);
   return i === -1 ? PROGRAMMES.length : i;

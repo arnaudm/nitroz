@@ -163,6 +163,16 @@ describe('api/accounts', function () {
       assert.strictEqual(outbox[0].data.saClasse, 'son CM1');
     });
 
+    it('inscrit en 2nde, sans parler du brevet au parent', async () => {
+      const res = await signUp({ track: '2nde-2026-2027' });
+
+      assert.strictEqual(res.statusCode, 204);
+      const student = await User.where({ email: 'leo@example.com' }).first();
+      assert.strictEqual(student?.track, '2nde-2026-2027');
+      assert.strictEqual(outbox[0].subject, 'Léo a créé son compte pour réviser sa 2nde');
+      assert.doesNotMatch(JSON.stringify(outbox[0]), /brevet/i);
+    });
+
     it('refuse un programme qui n’est pas ouvert', async () => {
       const res = await signUp({ track: '3eme-2099-2100' });
 
