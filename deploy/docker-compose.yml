@@ -16,6 +16,7 @@ x-build: &build
   args:
     NODE_VERSION: ${NODE_VERSION:-24}
     GIT_COMMIT: ${GIT_COMMIT:-unknown}
+    APP_VERSION: ${APP_VERSION:-}
 
 services:
   app:

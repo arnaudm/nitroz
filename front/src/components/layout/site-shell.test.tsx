@@ -26,9 +26,9 @@ describe('SiteShell', () => {
   });
 
   it('donne la version déployée en pied de page, et rien sans elle', () => {
-    vi.stubEnv('VITE_APP_VERSION', 'ccf92e12');
+    vi.stubEnv('VITE_APP_VERSION', 'v1.0.0');
     const { unmount } = renderWithProviders(<SiteShell brandTo="/" />);
-    expect(screen.getByRole('contentinfo')).toHaveTextContent('Version ccf92e12');
+    expect(screen.getByRole('contentinfo')).toHaveTextContent('Version 1.0.0');
     unmount();
 
     vi.stubEnv('VITE_APP_VERSION', '');

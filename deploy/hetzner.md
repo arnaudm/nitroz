@@ -98,6 +98,25 @@ correspond toujours à un commit. Le déploiement attend que `/health/ready`
 réponde, et échoue sinon. Retour arrière : `git revert` du commit fautif sur
 `main`, puis déploiement ; si une migration a abîmé des données, restaurer.
 
+### Publier une version
+
+Les versions suivent [SemVer](https://semver.org/lang/fr/) depuis 1.0.0
+(15/12/2026) : un correctif ou une fiche reprise monte le dernier chiffre, une US
+livrée le deuxième, un changement qui casse ce que voient les élèves le premier.
+
+```sh
+pnpm -r --include-workspace-root exec npm pkg set version=1.1.0   # les quatre package.json
+git commit -m "chore(release): 1.1.0" -- package.json api/package.json front/package.json e2e/package.json
+git tag -a v1.1.0 -m "1.1.0"
+git push origin main v1.1.0
+pnpm run deploy
+```
+
+Le pied de page affiche la version (`git describe --tags`, sans son « v ») :
+« 1.1.0 » sur un tag, « 1.1.0-3-gabc1234 » sur un déploiement fait trois commits
+plus tard. Faro la reçoit aussi ; les logs de l'API donnent celle de
+`api/package.json`.
+
 Les commandes suivantes supposent :
 
 ```sh

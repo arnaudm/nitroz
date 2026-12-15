@@ -49,8 +49,8 @@ export function SiteShell({
   banner,
   themeToggle = true,
 }: SiteShellProps) {
-  // le commit déployé, posé par le build Docker ; absent en développement
-  const version = import.meta.env.VITE_APP_VERSION;
+  // la version déployée, sans le « v » du tag ; absente en développement
+  const version = import.meta.env.VITE_APP_VERSION?.replace(/^v/, '');
   return (
     <>
       <header className="sticky top-0 z-10 border-b border-line bg-night/90 backdrop-blur-md">

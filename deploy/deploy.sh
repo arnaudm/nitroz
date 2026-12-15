@@ -17,11 +17,13 @@ fail() {
 [ -z "$(git status --porcelain)" ] || fail "modifications non commitées"
 docker context inspect "$CONTEXT" > /dev/null 2>&1 || fail "contexte Docker '$CONTEXT' absent (voir deploy/hetzner.md)"
 
-export NODE_VERSION GIT_COMMIT
+export NODE_VERSION GIT_COMMIT APP_VERSION
 NODE_VERSION="$(cat .nvmrc)"
 GIT_COMMIT="$(git rev-parse --short HEAD)"
+# le dernier tag (v1.2.0), suivi des commits venus après lui (v1.2.0-3-gabc1234)
+APP_VERSION="$(git describe --tags --always)"
 
-echo "deploy: $GIT_COMMIT → $CONTEXT"
+echo "deploy: $APP_VERSION ($GIT_COMMIT) → $CONTEXT"
 docker --context "$CONTEXT" compose -f "$COMPOSE_FILE" --env-file "$ENV_FILE" up -d --build --wait --remove-orphans
 docker --context "$CONTEXT" image prune -f > /dev/null
 # le cache de build grossit à chaque déploiement : 40 Go de disque

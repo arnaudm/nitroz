@@ -16,9 +16,9 @@ FROM base AS build
 RUN pnpm install --frozen-lockfile
 COPY api api
 COPY front front
-# le commit, affiché en pied de page et transmis à Faro comme version
-ARG GIT_COMMIT
-RUN VITE_APP_VERSION=$GIT_COMMIT pnpm build
+# la version (git describe, posée par deploy.sh), affichée en pied de page et transmise à Faro
+ARG APP_VERSION
+RUN VITE_APP_VERSION=$APP_VERSION pnpm build
 
 # api : dépendances de production et JS compilé
 FROM base AS api
