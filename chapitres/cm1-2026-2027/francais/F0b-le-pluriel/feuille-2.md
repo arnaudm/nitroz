@@ -26,7 +26,7 @@ c) ma jolie photo : [texte ex2-c long]
 
 d) ce livre amusant : [texte ex2-d long]
 
-e) le nouveau bateau : [texte ex2-e long]
+e) le bateau rapide : [texte ex2-f long]
 
 ## Exercice 3 : Retrouver le singulier
 

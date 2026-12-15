@@ -32,7 +32,7 @@ ex2-e = des amis gentils
 - d) **ces longues routes** : *cette* devient *ces*.
 - e) **des amis gentils** : trois mots, trois changements.
 
-Le *-s* se met à la fin de chaque mot du groupe, sauf sur le déterminant, qui change de mot.
+Le *-s* se met au nom et à l'adjectif. Le déterminant, lui, change de mot.
 
 ## Exercice 3
 
@@ -57,8 +57,7 @@ Cette fiche reprend une base du cycle 2 : la chaîne d'accord dans le groupe nom
 :::
 
 ::: erreurs-frequentes
-- Marquer seulement le nom : *les petits chats*, pas *les petit chat*.
-- Ajouter un *-s* au déterminant : on écrit *les*, pas *less*, et *des*, pas *dess*.
+- Marquer seulement le nom : *les petits chats*, pas *les petit chats*.
 - Ajouter un *-s* à un nom qui finit déjà par *-s* ou *-x* : *des souris*, pas *des sourises*.
 :::
 
@@ -85,19 +84,19 @@ ex2-a = les fleurs rouges
 ex2-b = des nuages gris
 ex2-c = mes jolies photos
 ex2-d = ces livres amusants
-ex2-e = les nouveaux bateaux
+ex2-f = les bateaux rapides
 :::
 
 - a) **les fleurs rouges** : *la* devient *les*.
 - b) **des nuages gris** : *gris* finit déjà par un *-s*, il ne change pas.
 - c) **mes jolies photos** : *ma* devient *mes*.
 - d) **ces livres amusants** : *ce* devient *ces*.
-- e) **les nouveaux bateaux** : deux mots en *-eau*, donc deux *-x*.
+- e) **les bateaux rapides** : *bateau* finit en *-eau*, il prend un *-x* ; *rapide* prend un *-s*.
 
 ## Exercice 3
 
 ::: correction
-ex3-a = un jeu bruyant
+ex3-a = le jeu bruyant
 ex3-b = une souris grise
 ex3-c = ce gâteau sucré
 ex3-d
@@ -106,13 +105,13 @@ ex3-d
   À revoir : une réponse qui dit qu'il faut enlever le *-s* de *les* ; une réponse qui ne parle pas de l'accord.
 :::
 
-- a) **un jeu bruyant** : le *-x* de *jeux* disparaît au singulier.
+- a) **le jeu bruyant** : *les* redevient *le*, et le *-x* de *jeux* disparaît.
 - b) **une souris grise** : *souris* s'écrit pareil au singulier, mais l'adjectif, lui, change.
 - c) **ce gâteau sucré** : le déterminant redevient *ce*, et le *-x* disparaît.
 - d) Réponse modèle : *les* annonce plusieurs chiens, alors il fallait un *-s* à *petit* et un *-s* à *chien*. Il a écrit « les petits chiens ».
 
 ::: erreurs-frequentes
 - Oublier l'adjectif et ne marquer que le nom.
-- Laisser le *-x* ou le *-s* du pluriel en repassant au singulier : *un jeu*, pas *un jeux*.
+- Laisser le *-x* ou le *-s* du pluriel en repassant au singulier : *le jeu*, pas *le jeux*.
 - Croire qu'un nom invariable rend tout le groupe invariable : *des souris grises*.
 :::

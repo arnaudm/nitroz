@@ -4,47 +4,27 @@ titre: Dépasser 10 sans compter
 
 ## 1. Passer par la dizaine
 
-::::colonnes
-::: methode S'arrêter à 10
-Pour $9 + 5$, je m'arrête d'abord à $10$.
+::: methode Remplir jusqu'à 10
+Pour $7 + 4$ :
 
-1. De $9$ à $10$, il faut $1$.
-2. Il me reste $5 - 1 = 4$.
-3. $10 + 4 = 14$
+1. Il manque $3$ à $7$ pour faire $10$ : $7 + 3$, c'est une paire qui fait $10$.
+2. Je coupe le $4$ en deux : $4 = 3 + 1$.
+3. $7 + 3 = 10$, puis $10 + 1 = 11$.
 
-$$9 + 5 = 14$$
+$$7 + 4 = 7 + 3 + 1 = 10 + 1 = 11$$
 :::
 
 ::: explication
-Monter un escalier est plus facile si on s'arrête sur le palier.
+Ta boîte de feutres a $10$ places. Il y a déjà $7$ feutres dedans : il reste $3$ places vides.
 
-9 + 5 d'un coup, c'est moins facile. Mais aller jusqu'à 10, puis ajouter ce qui reste, c'est deux petits pas faciles.
+On te donne $4$ feutres. Tu en mets $3$ dans la boîte : elle est pleine, ça fait $10$. Le dernier reste à côté.
 
-[plus simple]
-
-Je monte jusqu'à 10, puis je continue.
-:::
-
-[colonne]
-
-::: astuce C'est la paire qui fait 10 qui aide
-Pour $8 + 6$ : la paire de $8$, c'est $2$.
-
-J'en prends $2$ sur le $6$, il en reste $4$.
-
-$$8 + 6 = 10 + 4 = 14$$
-:::
-
-::: explication
-Tu connais déjà les paires qui font 10. C'est elles qui disent combien il faut pour atteindre le palier.
-
-Si tu les sais par cœur, cette étape ne te coûte rien.
+$10$ dans la boîte, $1$ à côté : tu as $11$ feutres.
 
 [plus simple]
 
-La paire qui fait 10 donne la première étape.
+Je remplis jusqu'à $10$, puis j'ajoute ce qui reste.
 :::
-::::
 
 ## 2. Le double, et un de plus
 
@@ -74,8 +54,8 @@ Deux nombres qui se suivent : le double du petit, $+\,1$.
 :::
 
 ::: retenir
-- Pour dépasser $10$ : je monte jusqu'à $10$, puis je continue.
-- C'est la **paire qui fait 10** qui donne la première étape.
+- Pour dépasser $10$ : je remplis jusqu'à $10$, puis j'ajoute ce qui reste.
+- La **paire qui fait 10** dit combien il manque : $7 + 3$, donc il manque $3$ à $7$.
 - Deux nombres qui **se suivent** : le double du plus petit, et $1$ de plus.
 - Plusieurs chemins donnent le bon résultat : le meilleur est celui qui vient le plus vite.
 :::

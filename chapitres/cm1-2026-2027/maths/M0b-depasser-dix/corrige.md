@@ -14,7 +14,7 @@ ex1-f = 12
 - a) $8 + 6$ : de $8$ à $10$, il faut $2$. Il reste $6 - 2 = 4$. Donc $10 + 4 = 14$.
 - b) $7 + 5$ : de $7$ à $10$, il faut $3$. Il reste $5 - 3 = 2$. Donc $10 + 2 = 12$.
 
-C'est la paire qui fait $10$ qui donne la première étape : la paire de $8$ est $2$, celle de $7$ est $3$.
+C'est la paire qui fait $10$ qui donne la première étape : $8 + 2 = 10$, $7 + 3 = 10$.
 
 ## Exercice 2
 

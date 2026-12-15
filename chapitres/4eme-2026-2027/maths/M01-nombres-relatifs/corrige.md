@@ -75,7 +75,7 @@ ex4-g = C
 - Le nombre négatif est **$C$** ($-2$). $A = 19$ et $B = 7$ sont positifs.
 
 ::: erreurs-frequentes
-- Ex. 1 b : appliquer « deux moins donnent plus » à une addition, et trouver $14$ au lieu de $-14$.
+- Ex. 1 b : appliquer la règle des signes de la multiplication à une addition, et trouver $14$ au lieu de $-14$.
 - Ex. 2 d : compter le $4$ comme un signe « − ». Seuls les nombres négatifs comptent.
 - Ex. 4 : calculer de gauche à droite sans respecter les priorités ($7 - 3 = 4$, puis $4 \times (-4)$).
 :::

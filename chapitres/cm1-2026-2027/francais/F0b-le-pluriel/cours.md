@@ -12,10 +12,10 @@ Quand il y en a plusieurs, le nom prend un **-s**. Et tous les mots du paquet le
 
 | Un seul | Plusieurs |
 |---|---|
-| le petit chat | le**s** petit**s** chat**s** |
-| une image colorée | de**s** image**s** colorée**s** |
+| le petit chat | **les** petit**s** chat**s** |
+| une image colorée | **des** image**s** colorée**s** |
 
-Le **-s** du pluriel s'écrit à la fin de chaque mot du groupe.
+Le nom et l'adjectif prennent un **-s** à la fin. Le déterminant, lui, change de mot.
 :::
 
 ::: explication
@@ -36,7 +36,7 @@ Un mot change, tous changent.
 3. J'ajoute un **-s** au nom.
 4. J'ajoute un **-s** à l'**adjectif**, s'il y en a un.
 
-*le grand camion* → *le**s** grand**s** camion**s***
+*le grand camion* → **les** grand**s** camion**s**
 :::
 
 ::: explication
@@ -86,14 +86,15 @@ Ces noms-là prennent un **-x** au lieu d'un **-s**.
 - un jeu → des jeu**x**
 - un cheveu → des cheveu**x**
 
-Et les noms qui finissent déjà par **-s**, **-x** ou **-z** ne bougent pas :
+Et les mots qui finissent déjà par **-s**, **-x** ou **-z** ne bougent pas :
 
 - une souris → des souri**s**
 - une noix → des noi**x**
+- un ours heureux → des our**s** heureu**x**
 :::
 
 ::: explication
-Un mot qui finit déjà par le son « s » n'a pas besoin d'un deuxième. « Des sourisss », ça ne s'écrit pas.
+Un mot qui finit déjà par -s, -x ou -z n'a pas besoin d'un -s en plus. « Des sourises », ça ne s'écrit pas.
 
 Les mots en -eau et en -eu prennent un -x : c'est une habitude de la langue française, elle s'apprend par cœur. Tu en connais déjà beaucoup.
 
@@ -107,14 +108,16 @@ Les mots en -eau et en -eu prennent un -x : c'est une habitude de la langue fran
 
 ::: piege
 - **On n'entend pas le pluriel** : *le petit chat* et *les petits chats* se disent presque pareil. Il faut donc y **penser** en écrivant, l'oreille ne le dira pas.
-- **On oublie l'adjectif** : on écrit *les petit**s** chat**s***, pas *les petits chat*. Tous les mots du groupe prennent la marque.
-- **On ajoute un -s au déterminant** : on écrit *le**s***, pas *less*. Les déterminants changent de mot, ils ne prennent pas de -s en plus.
+- **On oublie l'adjectif** : on écrit *les petit**s** chat**s***, pas *les petit chat**s***. Tous les mots du groupe prennent la marque.
+- **On ajoute un -s de trop** : on écrit *des souri**s***, pas *des sourises*. Le mot finit déjà par un -s.
 :::
 
 ::: explication
 Quand tu dis « les petits chats » à voix haute, tu entends surtout « les » au début. La fin des mots ne s'entend pas.
 
 C'est pour ça que le pluriel est un travail des yeux et de la tête, pas des oreilles. Avant d'écrire un groupe de mots, demande-toi : un seul, ou plusieurs ?
+
+Ensuite, pose ton doigt sur chaque mot du groupe. Le nom et l'adjectif ont-ils leur marque ?
 
 [plus simple]
 
@@ -126,4 +129,4 @@ L'oreille ne t'aidera pas. C'est à toi d'y penser.
 - Le pluriel ordinaire, c'est un **-s** à la fin du nom et de l'adjectif.
 - Les déterminants **changent de mot** : le, la → **les** · un, une → **des** · mon, ma → **mes** · ce, cette → **ces**.
 - Les noms en **-eau** et en **-eu** prennent un **-x** : des gâteaux, des jeux.
-- Un nom qui finit déjà par **-s**, **-x** ou **-z** ne change pas : des souris, des noix.
+- Un mot qui finit déjà par **-s**, **-x** ou **-z** ne change pas : des souris, des noix.

@@ -106,15 +106,14 @@ D'abord les boîtes, ensuite les ×, à la fin les +.
 :::
 
 ::: piege
-- $(-5) + (-3) = -8$, pas $8$ : « deux moins donnent plus » ne vaut que pour **×** et **÷**.
-- $-5 + 3 \times (-4)$ : je ne commence pas par $-5 + 3$, la multiplication passe avant.
-- $(-2) \times (-3) \times (-4) = -24$ : trois « − », c'est négatif.
+- $(-5) + (-3) = -8$, pas $8$ : c'est une addition. « Mêmes signes → positif » ne vaut que pour **×** et **÷**.
+- $(-2) \times (-3) \times (-4) = -24$, pas $24$ : trois « − », c'est impair, donc négatif.
 :::
 
 ::: explication
-(−5) + (−3), c'est une dette de 5 € plus une dette de 3 € : tu dois 8 €, pas tu gagnes 8 €. La règle des signes, c'est pour × et ÷ seulement.
+(−5) + (−3), c'est une dette de 5 €, puis une dette de 3 €. Tu dois 8 € : −8. Tu n'as rien gagné.
 
-Et la multiplication passe devant l'addition, comme une ambulance dans la circulation, même si elle est écrite après.
+(−2) × (−3) × (−4) : deux demi-tours te remettent du côté positif, le troisième te retourne. Tu finis du côté négatif : −24.
 
 [plus simple]
 
