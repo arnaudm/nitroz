@@ -55,7 +55,7 @@ Des cellules pareilles forment un tissu. Plusieurs tissus forment un organe.
 [colonne]
 
 ::: exemple Une forme pour une fonction
-- **Globule rouge** : sans noyau → transporte le dioxygène.
+- **Globule rouge** : plein d'hémoglobine → transporte le dioxygène.
 - **Neurone** : longs prolongements → message nerveux.
 - **Cellule musculaire** : se contracte → mouvement.
 - **Cellule de feuille** : chloroplastes → photosynthèse.

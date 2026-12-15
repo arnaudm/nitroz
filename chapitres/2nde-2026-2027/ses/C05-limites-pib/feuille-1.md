@@ -34,6 +34,8 @@ Calcule. *Exemple :* le niveau de vie médian par mois : $\dfrac{26\,740}{12} \a
 
 ## Exercice 3 : Ce que le PIB ne voit pas
 
+*Exemple :* la disparition d'espèces animales et végétales est, elle aussi, une limite écologique de la croissance.
+
 1\. Coche **les deux** limites écologiques de la croissance.
 
 [choix-multiple ex3-a] ☐ l'épuisement des ressources naturelles ☐ la hausse des salaires ☐ les émissions de gaz à effet de serre ☐ la baisse du chômage

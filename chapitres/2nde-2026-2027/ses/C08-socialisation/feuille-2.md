@@ -41,4 +41,6 @@ c) De 1973 à 2018, cet écart : [choix ex2-c] ○ s'est creusé ○ s'est rédu
 
 Rédige un paragraphe de 5 à 6 lignes : explique ce que veut dire « socialisation différenciée », donne un exemple d'instance qui socialise différemment filles et garçons, puis appuie-toi sur le chiffre.
 
+*Exemple, pour le milieu social :* les parents transmettent leurs goûts ; en 2018, 80 % des cadres ont visité un site du patrimoine, contre 32 % des employés et ouvriers.
+
 [rédaction ex3-a 6 lignes]

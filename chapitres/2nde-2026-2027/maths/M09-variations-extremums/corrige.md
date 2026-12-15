@@ -89,14 +89,14 @@ ex2-g = 1
 ::: correction
 ex3-a = $T(4) > T(9)$
 ex3-b
-  Attendu : $4$ et $9$ sont dans l'intervalle $[0 \,;\, 30]$, $4 < 9$, et $T$ y est **décroissante**, donc l'ordre est **inversé** : $T(4) > T(9)$.
-  Accepté : « le thé refroidit, donc il est plus chaud à 4 min qu'à 9 min » si le sens de variation est cité ; une phrase sans citer l'intervalle.
+  Attendu : $4$ et $9$ sont dans l'intervalle $[0 \,;\, 30]$, $4 < 9$, et $T$ y est **strictement décroissante**, donc l'ordre est **inversé** : $T(4) > T(9)$.
+  Accepté : « le thé refroidit, donc il est plus chaud à 4 min qu'à 9 min » si le sens de variation est cité ; « décroissante » sans « strictement » ; une phrase sans citer l'intervalle.
   À revoir : « car 4 est plus petit que 9 » sans parler du sens de variation ; « l'ordre est conservé ».
 ex3-c = $p(-3) < p(-1{,}5)$
 :::
 
-- a) et b) Réponse modèle : *$4 < 9$ et $T$ est décroissante sur $[0 \,;\, 30]$, donc l'ordre s'inverse : $T(4) > T(9)$. Le thé est plus chaud à 4 minutes qu'à 9 minutes.*
-- c) $-3 < -1{,}5$, et $p$ est croissante sur $[-5 \,;\, 0]$ : l'ordre est conservé.
+- a) et b) Réponse modèle : *$4 < 9$ et $T$ est strictement décroissante sur $[0 \,;\, 30]$, donc l'ordre s'inverse : $T(4) > T(9)$. Le thé est plus chaud à 4 minutes qu'à 9 minutes.*
+- c) $-3 < -1{,}5$, et $p$ est strictement croissante sur $[-5 \,;\, 0]$ : l'ordre est conservé.
 
 ## Exercice 4
 

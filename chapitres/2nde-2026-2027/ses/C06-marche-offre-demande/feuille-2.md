@@ -32,12 +32,14 @@ a) La quantité demandée à 150 € : [nombre ex2-a court] vélos
 
 b) La quantité offerte à 250 € : [nombre ex2-b court] vélos
 
-c) Le taux de variation de la quantité demandée quand le prix passe de 100 € à 200 € : [nombre ex2-c court] %
+c) Le taux de variation de la quantité demandée quand le prix passe de 100 € à 200 €, avec son signe : [nombre ex2-c court] %
 
 d) Ce tableau montre que la demande : [choix ex2-d] ○ croît avec le prix ○ décroît avec le prix
 
 ## Exercice 3 : Expliquer l'offre
 
 Quand le prix des vélos d'occasion monte, il y a plus de vélos à vendre. Explique pourquoi, avec une raison.
+
+*Exemple, pour la demande :* quand le prix des vélos d'occasion monte, certains acheteurs gardent leur vieux vélo plus longtemps : la quantité demandée baisse.
 
 [rédaction ex3-a 3 lignes]

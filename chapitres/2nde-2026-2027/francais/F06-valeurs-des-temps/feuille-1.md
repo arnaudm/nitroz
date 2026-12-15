@@ -17,7 +17,7 @@ Coche la valeur du présent en gras. *Exemple :* « Je t'**écris** depuis le tr
 ## Exercice 2 : Imparfait ou passé simple ?
 
 Coche le temps qui convient au récit : le décor à l'imparfait, les actions de premier plan au passé simple.\
-*Exemple :* « La nuit … tombée. » (était / fut) → était
+*Exemple :* « Le vent … fort. » (soufflait / souffla) → soufflait
 
 a) Il … depuis le matin. [choix ex2-a] ○ pleuvait ○ plut
 

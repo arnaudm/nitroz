@@ -91,7 +91,7 @@ ex2-d = Expliquer
 ## Exercice 3
 
 ::: correction
-ex3-a = hommes | êtres humains {article, presque}
+ex3-a = hommes | êtres humains | humains | paysans {article, presque}
 ex3-b = près de la dixième partie du peuple
 ex3-c = la misère du peuple
 ex3-d = le document 2

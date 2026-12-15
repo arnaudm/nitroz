@@ -25,7 +25,7 @@ ex2-c = diffamation {article, presque}
 ex2-d = provocation à la haine {article, presque}
 :::
 
-1. **Apologie du terrorisme** : l'éloge d'un attentat. 2. **Négationnisme** : contester l'existence d'un crime contre l'humanité. 3. **Diffamation** : on l'accuse d'un fait précis, sans preuve. 4. **Provocation à la haine** : on vise des personnes pour leur origine.
+3. **Diffamation** : on l'accuse d'un fait précis, sans preuve. 4. **Provocation à la haine** : on vise des personnes pour leur origine.
 
 ## Exercice 3
 
@@ -59,7 +59,7 @@ ex1-c = en ligne
 ex1-d = l'article 11 de la DDHC
 :::
 
-1. **La diffamation accuse d'un fait, l'injure insulte sans fait** : les deux sont punies, à l'écrit comme à l'oral. · 2. **Le négationnisme**. · 3. **En ligne** : 7 ans de prison au plus, au lieu de 5. · 4. **L'article 11 de la DDHC**.
+1. **La diffamation accuse d'un fait, l'injure insulte sans fait** : les deux sont punies, à l'écrit comme à l'oral. · 3. **En ligne** : 7 ans de prison au plus, au lieu de 5.
 
 ## Exercice 2
 

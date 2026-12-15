@@ -33,7 +33,7 @@ ex3-b
 
 ::: erreurs-frequentes
 - Oublier de ranger les valeurs dans l'ordre avant de chercher la médiane.
-- Diviser dans le mauvais sens : le plus grand niveau de vie par le plus petit.
+- Diviser dans le mauvais sens : le plus petit niveau de vie par le plus grand.
 - Croire que le PIB baisse quand la nature est abîmée.
 :::
 

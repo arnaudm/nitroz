@@ -44,6 +44,8 @@ Sur une île, trois producteurs travaillent l'un après l'autre.
 | Une fromagerie (fromage) | 90 000 € | 40 000 € |
 | Un restaurant (plats au fromage) | 150 000 € | 90 000 € |
 
+*Exemple :* un pêcheur vend 10 000 € de poisson à un restaurant, qui vend 25 000 € de plats : PIB $= 10\,000 + (25\,000 - 10\,000) = 25\,000$ €.
+
 1\. Le PIB de l'île : [nombre ex3-a moyen] €
 
 2\. Un élève additionne les ventes et trouve 280 000 €. Explique pourquoi ce n'est pas le PIB de l'île.

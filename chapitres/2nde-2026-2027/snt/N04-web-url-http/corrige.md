@@ -8,8 +8,6 @@ ex1-b = A
 ex1-c = B
 :::
 
-1965 : l'hypertexte existe avant le Web, qui naît en 1989 et devient accessible à tous en 1993.
-
 ## Exercice 2
 
 ::: correction
@@ -18,8 +16,6 @@ ex2-b = www.example.net
 ex2-c = /meteo/lyon.html | meteo/lyon.html
 ex2-d = lundi
 :::
-
-`https` est le protocole, `www.example.net` le serveur, `/meteo/lyon.html` le chemin jusqu'au `?`, et `jour=lundi` le paramètre.
 
 ## Exercice 3
 
@@ -48,7 +44,7 @@ ex1-c = Client
 ex1-d = Serveur
 :::
 
-Le client demande et affiche ; le serveur stocke, fabrique et répond. d) Une page de résultats est **dynamique** : le serveur la fabrique pour ta recherche.
+d) Une page de résultats est **dynamique** : le serveur la fabrique pour ta recherche.
 
 ## Exercice 2
 

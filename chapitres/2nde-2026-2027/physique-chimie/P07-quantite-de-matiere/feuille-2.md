@@ -25,7 +25,7 @@ Le sucre est du saccharose, de formule $\text{C}_{12}\text{H}_{22}\text{O}_{11}$
 
 2\. Calcule le nombre de molécules dans le morceau de sucre (2 chiffres significatifs).
 
-3\. Calcule la quantité de saccharose dans le morceau (2 chiffres significatifs).
+3\. Calcule la quantité de matière de saccharose dans le morceau (2 chiffres significatifs).
 
 Tes calculs :
 

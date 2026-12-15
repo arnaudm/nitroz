@@ -41,4 +41,6 @@ L'État veut que l'on boive moins de sodas très sucrés. Il crée une taxe pay�
 
 Explique, avec le modèle du marché, ce que la taxe change au prix et à la quantité de sodas achetés. Dis aussi qui supporte la taxe.
 
+*Exemple, pour une subvention :* une subvention aux vendeurs de vélos électriques déplace la courbe d'offre vers la droite : le prix baisse, et on achète plus de vélos.
+
 [rédaction ex3-a 4 lignes]

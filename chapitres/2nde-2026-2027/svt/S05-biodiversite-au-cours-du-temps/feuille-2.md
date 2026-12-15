@@ -24,7 +24,7 @@ Coche Vrai ou Faux. Corrige chaque phrase fausse sur sa ligne.
 
 a) Part des espèces d'amphibiens menacées : plus de [nombre ex2-a court] %
 
-b) Le groupe dont la part d'espèces menacées est la plus grande : [choix ex2-b] ○ les amphibiens ○ les mammifères marins
+b) Le groupe dont plus de 40 % des espèces sont menacées : [choix ex2-b] ○ les amphibiens ○ les mammifères marins
 
 ## Exercice 3 : Une 6e crise ?
 

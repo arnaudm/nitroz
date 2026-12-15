@@ -49,7 +49,7 @@ ex1-c = non
 ex1-d = oui
 :::
 
-1. $\dfrac{100\,000}{4} = 25\,000$ voix · 2. 24 000 voix, c'est moins d'un quart des inscrits : il y aura un 2nd tour · 3. 11 000 voix font 11 % des inscrits, sous les 12,5 % · 4. 13 000 voix font 13 % des inscrits.
+1. $\dfrac{100\,000}{4} = 25\,000$ voix · 2. 24 000 voix, c'est moins d'un quart des inscrits : il y aura un 2nd tour · 3. 8 000 voix font 8 % des inscrits, sous les 12,5 % · 4. 13 000 voix font 13 % des inscrits.
 
 ## Exercice 2
 

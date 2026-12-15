@@ -28,7 +28,7 @@ Coche, puis corrige chaque phrase fausse sur sa ligne. *Exemple :* « Tordesilla
 
 ## Exercice 3 : Analyser un texte de Las Casas
 
-> « Les Espagnols, oubliant qu'ils étaient hommes, ont traité ces innocentes créatures avec une cruauté digne des loups, des tigres et des lions affamés. […] aussi ne compte-t-on plus aujourd'hui que deux cents indigènes dans l'île Espagnole, qui en nourrissait trois millions autrefois. […] C'est l'avidité des Espagnols qui a été l'unique cause de cette horrible boucherie : ils n'ont connu d'autre dieu que l'or ; ils n'ont senti d'autre besoin que de se gorger de richesses […]. J'ai vu moi-même tout ce que je raconte. »
+> « Les Espagnols, oubliant qu'ils étaient hommes, ont traité ces innocentes créatures avec une cruauté digne des loups, des tigres et des lions affamés. […] aussi ne compte-t-on plus aujourd'hui que deux cents indigènes dans l'île Espagnole, qui en nourrissait trois millions autrefois. […] Je raconte ce que j'ai vu. […] C'est l'avidité des Espagnols qui a été l'unique cause de cette horrible boucherie : ils n'ont connu d'autre dieu que l'or ; ils n'ont senti d'autre besoin que de se gorger de richesses […]. »
 >
 > — B. de Las Casas, prêtre dominicain, *Relation des cruautés commises par les Espagnols conquérans de l'Amérique*, rédigée en 1542 pour le futur roi Philippe II, imprimée en 1552 ; trad. J.-A. Llorente, 1822. *Île Espagnole : Hispaniola (Haïti, République dominicaine). Avidité : désir violent de s'enrichir.*
 

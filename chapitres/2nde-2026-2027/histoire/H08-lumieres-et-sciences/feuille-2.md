@@ -31,7 +31,7 @@ Coche Vrai ou Faux. Corrige chaque phrase fausse sur sa ligne. *Exemple :* « Ne
 ::::colonnes
 > […] dans un siècle où le goût de la Physique entre dans tous les rangs […] ? […] Jusqu'au dernier siècle, les Sciences ont été un secret impénétrable, auquel les prétendus Savants étaient seuls initiés […]. Ce sont Descartes et Galilée qui ont formé les Huygens et les Leibniz […] ; et c'est en profitant des travaux de Kepler […] que Monsieur Newton a découvert cette force universelle répandue dans toute la Nature, qui fait circuler les Planètes autour du Soleil et qui opère la pesanteur sur la terre.
 >
-> — Émilie du Châtelet, *Institutions de physique*, Paris, 1740, avant-propos (orthographe modernisée). Livre écrit pour son fils, âgé de treize ans. *Initiés : admis à connaître un secret. La pesanteur : ce qui fait tomber les objets.*
+> — Émilie du Châtelet, *Institutions de physique*, Paris, 1740, avant-propos (orthographe modernisée). Livre écrit pour son fils, âgé d'environ douze ans. *Initiés : admis à connaître un secret. La pesanteur : ce qui fait tomber les objets.*
 
 [colonne]
 

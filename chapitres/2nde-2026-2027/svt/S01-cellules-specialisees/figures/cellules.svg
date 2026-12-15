@@ -14,6 +14,8 @@
 <ellipse cx="318" cy="156" rx="8" ry="4.5" style="fill:#4caf50;stroke:#2e7d32;stroke-width:1"/>
 <ellipse cx="360" cy="156" rx="8" ry="4.5" style="fill:#4caf50;stroke:#2e7d32;stroke-width:1"/>
 <ellipse cx="386" cy="112" rx="8" ry="4.5" style="fill:#4caf50;stroke:#2e7d32;stroke-width:1"/>
+<ellipse cx="266" cy="105" rx="8" ry="3.5" transform="rotate(90 266 105)" style="fill:#f6b26b;stroke:#a0522d;stroke-width:1"/>
+<ellipse cx="318" cy="54" rx="8" ry="3.5" transform="rotate(0 318 54)" style="fill:#f6b26b;stroke:#a0522d;stroke-width:1"/>
 <text class="mesure" x="105" y="216" text-anchor="middle">Cellule animale</text>
 <text class="mesure" x="325" y="216" text-anchor="middle">Cellule végétale</text>
 <line class="fin" x1="104" y1="92" x2="130" y2="22"/>

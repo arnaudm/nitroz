@@ -14,14 +14,14 @@ Le pseudo et l'adresse e-mail disent qui tu es ; le mot de passe et le code le p
 ## Exercice 2
 
 ::: correction
-ex2-a = 0,9
-ex2-b = 3
+ex2-a = 0,9 {unité milliard | milliards}
+ex2-b = 3 {unité fois}
 ex2-c = 3 milliards
 :::
 
 - a) $943$ millions $= 0{,}943$ milliard, soit $0{,}9$ au dixième.
 - b) $3\,000 \div 943 \approx 3{,}2$, soit environ **3** fois plus.
-- c) Facebook dépasse 3 milliards d'utilisateurs par mois depuis janvier 2025.
+- c) Facebook dépasse 3 milliards d'utilisateurs par mois depuis 2023.
 
 ## Exercice 3
 
@@ -34,7 +34,6 @@ ex3-e = 3018
 :::
 
 1. Le réseau vend aux annonceurs l'accès à des utilisateurs choisis d'après leurs données.
-2. a) Une photo publiée sans accord pour humilier et b) des messages insultants répétés sont de la cyberviolence.
 
 ::: erreurs-frequentes
 - Confondre identifiant et mot de passe : le premier dit qui tu es, le second le prouve.

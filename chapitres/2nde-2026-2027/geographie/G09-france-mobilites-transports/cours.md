@@ -18,7 +18,7 @@ La **distance-temps**, c'est la distance mesurée en **temps de trajet**, pas en
 :::
 
 ::: explication
-Bordeaux n'a pas bougé sur la carte. Pourtant, depuis la LGV de 2017, on y va depuis Paris en 2 h 04 au lieu de 3 h. Pour un voyageur, Bordeaux s'est donc « rapprochée ». C'est la distance-temps.
+Bordeaux n'a pas bougé sur la carte. Pourtant, depuis la LGV de 2017, on y va depuis Paris en 2 h environ, au lieu de 3 h avant. Pour un voyageur, Bordeaux s'est donc « rapprochée ». C'est la distance-temps.
 
 [plus simple]
 
@@ -45,7 +45,7 @@ Les **métropoles** bien reliées attirent entreprises et habitants. Des espaces
 [colonne]
 
 ::: definition La continuité territoriale
-Aider les habitants des îles et de l'outre-mer à se déplacer comme sur le continent. La **Corse** reçoit **187 millions d'euros** par an pour ses liaisons en avion et en bateau (État, 2024).
+Aider les habitants des îles et de l'outre-mer à se déplacer comme sur le continent. La **Corse** reçoit une dotation de base de **187 millions d'euros** par an pour ses liaisons en avion et en bateau (État, 2024).
 :::
 ::::
 

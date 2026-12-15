@@ -93,11 +93,11 @@ def perimetre(cote):
     return 4 * cote
 ```
 
-2\. Ce que renvoie `aire(6, 4)` : [nombre ex3-b court]
-
 [colonne]
 
 1\. Ta fonction `aire`, en deux lignes :
 
 [rédaction ex3-a 3 lignes]
 ::::
+
+2\. Ce que renvoie `aire(6, 4)` : [nombre ex3-b court]

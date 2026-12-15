@@ -20,7 +20,6 @@ ex2-c = B
 
 - a) Les flèches vers B partent de A, C, D et E.
 - b) Une seule flèche arrive sur E, depuis D.
-- c) **B**, avec 4 liens entrants : c'est la page la plus citée.
 
 ## Exercice 3
 
@@ -64,7 +63,6 @@ ex2-c = A
 :::
 
 - a) Vers D : depuis A, B et E. b) Vers E : depuis B et C.
-- c) **A** : aucune flèche n'arrive sur A.
 
 ## Exercice 3
 

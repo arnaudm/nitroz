@@ -16,7 +16,7 @@ L'**ADN** (acide désoxyribonucléique) est une très longue molécule faite de 
 :::
 
 ::: explication
-Imagine une échelle de corde qu'on tord sur elle-même : les deux montants sont les brins, les barreaux sont les paires de bases. Chaque demi-barreau est un nucléotide.
+Imagine une échelle de corde qu'on tord sur elle-même : les deux montants sont les brins, les barreaux sont les paires de bases. Un nucléotide, c'est un morceau de montant avec son demi-barreau.
 
 [plus simple]
 

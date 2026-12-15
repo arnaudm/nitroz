@@ -122,7 +122,7 @@ ex4-d
 - c) **Oui**. Réponse modèle : *$\overrightarrow{PR} = 3\,\overrightarrow{PQ}$, donc les vecteurs $\overrightarrow{PR}$ et $\overrightarrow{PQ}$ sont colinéaires. Les droites $(PR)$ et $(PQ)$ sont parallèles et ont le point $P$ en commun : elles sont confondues, et $P$, $Q$, $R$ sont alignés.*
 
 ::: pour-le-parent
-L'exercice 4c est un premier raisonnement de géométrie avec les vecteurs : il revient en 1ère. Si votre enfant hésite, demandez-lui de dessiner trois points qui vérifient l'égalité.
+L'exercice 4c est un premier raisonnement de géométrie avec les vecteurs : il revient plus tard dans l'année, avec les coordonnées. Si votre enfant hésite, demandez-lui de dessiner trois points qui vérifient l'égalité.
 :::
 
 ::: erreurs-frequentes

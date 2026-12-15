@@ -46,7 +46,7 @@ d) Complète le tableau de variations de $k$.
 
 ## Exercice 3 : Comparer et justifier
 
-Un thé refroidit. Sa température $T(t)$, en °C, après $t$ minutes, est une fonction décroissante sur $[0 \,;\, 30]$. *Exemple :* $g$ est croissante sur $[0 \,;\, 5]$ et $1 < 2$, donc $g(1) < g(2)$ : l'ordre est conservé.
+Un thé refroidit. Sa température $T(t)$, en °C, après $t$ minutes, est une fonction strictement décroissante sur $[0 \,;\, 30]$. *Exemple :* $g$ est strictement croissante sur $[0 \,;\, 5]$ et $1 < 2$, donc $g(1) < g(2)$ : l'ordre est conservé.
 
 a) Coche la bonne comparaison : [choix ex3-a] ○ $T(4) < T(9)$ ○ $T(4) > T(9)$
 
@@ -54,7 +54,7 @@ b) Justifie ta réponse avec le sens de variation.
 
 [rédaction ex3-b 2 lignes]
 
-c) Une fonction $p$ est croissante sur $[-5 \,;\, 0]$. Coche la bonne comparaison : [choix ex3-c] ○ $p(-3) < p(-1{,}5)$ ○ $p(-3) > p(-1{,}5)$
+c) Une fonction $p$ est strictement croissante sur $[-5 \,;\, 0]$. Coche la bonne comparaison : [choix ex3-c] ○ $p(-3) < p(-1{,}5)$ ○ $p(-3) > p(-1{,}5)$
 
 ## Exercice 4 : La plus grande aire
 

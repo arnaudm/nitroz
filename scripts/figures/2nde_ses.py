@@ -74,7 +74,7 @@ def repartition_entreprises():
         s.rect(x0, y + 2, v * scale, 10, BLUE)
         s.text(x0 + v * scale + 3, y + 10, f"{v} %", size=7, bold=True)
     s.line(x0, 20, x0, 104, INK, 0.8)
-    s.text(296, 114, "Champ : entreprises marchandes hors agriculture et finance. Source : Insee, 2026.", size=5.6, anchor="end", color=MUTED, italic=True)
+    s.text(296, 114, "Champ : secteurs principalement marchands, hors agriculture et finance. Source : Insee, 2026.", size=5.6, anchor="end", color=MUTED, italic=True)
     s.save(ROOT / "C02-producteurs-production" / "figures" / "repartition-entreprises.svg")
 
 
@@ -105,12 +105,15 @@ def pib_mondial():
         s.circle(X(a), Y(v), 2.2, BLUE)
         dx, anchor = (-4, "end") if a >= 2000 else (0, "middle")
         dy = 2 if a >= 2000 else -5
+        if a == 1950:
+            # sous le coude, à droite : au-dessus, l'étiquette toucherait la courbe
+            dx, anchor, dy = 4, "start", 9
         s.text(X(a) + dx, Y(v) + dy, f"{v:,}".replace(",", " "), size=6.4, anchor=anchor, bold=True)
     s.text(296, 166, "Source : Maddison Project Database 2023 (Bolt et van Zanden), via Our World in Data.", size=5.6, anchor="end", color=MUTED, italic=True)
     s.save(ROOT / "C04-croissance-economique" / "figures" / "pib-mondial.svg")
 
 
-def marche(name, folder, curves, title, point=None):
+def marche(name, folder, curves, title, points=()):
     """Le marché des barquettes de fraises : prix de 0 à 7 €, quantités de 0 à 700 par jour."""
     s = Svg(300, 204)
     s.text(4, 10, title, size=7.4, bold=True)
@@ -142,12 +145,13 @@ def marche(name, folder, curves, title, point=None):
                 pts.append((X(q), Y(p)))
         s.polyline(pts, color, 2, dash)
         s.text(X(lq), Y(lp), label, size=7.4, anchor="start", color=color, bold=True)
-    if point:
-        q, p, lab = point
+    # points d'équilibre, avec leurs pointillés vers les axes pour lire prix et quantité
+    for q, p, lab in points:
         s.line(X(q), Y(p), X(q), bottom, MUTED, 0.7, "2,2")
         s.line(left, Y(p), X(q), Y(p), MUTED, 0.7, "2,2")
         s.circle(X(q), Y(p), 2.6, INK)
-        s.text(X(q) + 5, Y(p) - 4, lab, size=7.4, bold=True)
+        if lab:
+            s.text(X(q) + 5, Y(p) - 4, lab, size=7.4, bold=True)
     s.text(296, 200, "Modèle : un marché imaginaire.", size=5.6, anchor="end", color=MUTED, italic=True)
     s.save(ROOT / folder / "figures" / f"{name}.svg")
 
@@ -170,6 +174,7 @@ if __name__ == "__main__":
     d = ("Demande", demande, BLUE, None, (590, 1.6))
     o = ("Offre", offre, RED, None, (560, 5.6))
     marche("fraises-offre-demande", "C06-marche-offre-demande", [d, o], "Le marché des barquettes de fraises d'une ville")
-    marche("fraises-equilibre", "C07-prix-equilibre", [d, o], "Le marché des barquettes de fraises d'une ville", point=(300, 4, "E"))
-    o_taxe = ("Offre avec la taxe", offre_taxe, GREEN, "5,2.5", (300, 6.75))
-    marche("fraises-taxe", "C07-prix-equilibre", [d, o, o_taxe], "Une taxe de 1 € par barquette, payée par les vendeurs")
+    marche("fraises-equilibre", "C07-prix-equilibre", [d, o], "Le marché des barquettes de fraises d'une ville", points=[(300, 4, "E")])
+    o_taxe = ("Offre avec la taxe", offre_taxe, GREEN, "5,2.5", (70, 6.55))
+    taxe_points = [(300, 4, ""), (250, 4.5, "")]
+    marche("fraises-taxe", "C07-prix-equilibre", [d, o, o_taxe], "Une taxe de 1 € par barquette, payée par les vendeurs", points=taxe_points)

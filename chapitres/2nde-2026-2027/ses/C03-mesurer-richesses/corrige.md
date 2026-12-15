@@ -9,7 +9,7 @@ ex1-c = Valeur ajoutée
 ex1-d = Consommations intermédiaires
 :::
 
-a) Ce qui est vendu · b) Ce qui reste une fois tout payé · c) La richesse créée · d) L'électricité est consommée pendant la production.
+d) L'électricité est consommée pendant la production.
 
 ## Exercice 2
 

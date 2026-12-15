@@ -58,7 +58,7 @@ b) Ce que calcule ce programme : [choix ex2-b] ○ la moyenne ○ le maximum ○
 
 En 2024, les centres de données ont consommé environ $415$ TWh d'électricité, près de $1{,}5$ % de l'électricité mondiale (AIE). *Exemple :* $1$ % de $1\,000$ TWh, c'est $10$ TWh.
 
-1\. L'électricité consommée dans le monde en 2024, arrondie au millier de TWh : [nombre ex3-a moyen] TWh
+1\. D'après ces chiffres, l'électricité consommée dans le monde en 2024, arrondie au millier de TWh : [nombre ex3-a moyen] TWh
 
 2\. Coche **les deux** principales causes de la consommation d'un centre de données : [choix-multiple ex3-b] ☐ faire fonctionner les serveurs ☐ refroidir les machines ☐ éclairer le parking ☐ chauffer les bureaux
 

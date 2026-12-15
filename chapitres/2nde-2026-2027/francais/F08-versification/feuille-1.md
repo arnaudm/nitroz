@@ -5,14 +5,14 @@ duree: 15 min
 
 ## Exercice 1 : Compter les syllabes
 
-Compte les syllabes du vers et écris le nombre en chiffres. Attention au *e* muet.\
+Compte les syllabes du vers et écris le nombre en chiffres. Pense au *e* muet.\
 *Exemple :* « Le chêne un jour dit au roseau » → *Le / chê / n(e) un / jour / dit / au / ro / seau* → 8
 
 | Vers | Syllabes |
 |---|---|
 | a) « Un roitelet pour vous est un pesant fardeau » (La Fontaine) | [nombre ex1-a] |
 | b) « Brave l'effort de la tempête. » (La Fontaine) | [nombre ex1-b] |
-| c) « Pour l'exposer aux coups d'un sort capricieux » (Corneille, avec une diérèse) | [nombre ex1-c] |
+| c) « Dans l'Orient désert quel devint mon ennui ! » (Racine, avec une diérèse) | [nombre ex1-c] |
 
 ## Exercice 2 : Les rimes
 
@@ -38,12 +38,12 @@ Coche le genre de la rime. *Exemple :* « fleur » → Masculine
 > Vivre entre ses parents le reste de son âge !
 >
 > Quand reverrai-je, hélas, de mon petit village\
-> Fumer la cheminée : et en quelle saison\
+> Fumer la cheminée, et en quelle saison\
 > Reverrai-je le clos de ma pauvre maison,\
 > Qui m'est une province, et beaucoup davantage ?
 >
 > Plus me plaît le séjour qu'ont bâti mes aïeux,\
-> Que des palais romains le front audacieux :\
+> Que des palais romains le front audacieux ;\
 > Plus que le marbre dur me plaît l'ardoise fine,
 >
 > Plus mon Loire gaulois, que le Tibre latin,\

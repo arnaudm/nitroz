@@ -32,7 +32,6 @@ ex3-b
   À revoir : une réponse qui parle d'une population jeune ou nombreuse ; une réponse sans lien avec la natalité ou l'âge.
 :::
 
-1. **Le vieillissement**.
 2. Réponse modèle : au Japon, les femmes ont en moyenne moins de 1,5 enfant, sous le seuil de 2,1. Il naît donc peu d'enfants, et près de 3 habitants sur 10 ont 65 ans ou plus.
 
 ::: erreurs-frequentes
@@ -58,7 +57,7 @@ a) **8,2 milliards** ; 10,3 milliards est le pic attendu dans les années 2080 �
 
 ::: correction
 ex2-a = vieillissement {article, presque}
-ex2-b = fécondité | indice de fécondité | taux de fécondité {article, presque}
+ex2-b = fécondité | indice de fécondité | indice synthétique de fécondité | taux de fécondité {article, presque}
 ex2-c = transition démographique {article, presque}
 :::
 

@@ -34,6 +34,10 @@ Dans un morceau d'ADN à deux brins, les bases A représentent 30 % de toutes le
 
 Écris seulement le nombre. *Exemple :* si les bases G représentaient 15 %, les bases C représenteraient **15** %.
 
+::: indice
+Commence par les paires A-T : combien de % font-elles à elles deux ? Le reste se partage entre C et G.
+:::
+
 a) Pourcentage de bases T : [nombre ex3-a court] %
 
 b) Pourcentage de bases C : [nombre ex3-b court] %

@@ -54,7 +54,7 @@ Aléas **naturels** (séisme, cyclone, crue) ou **technologiques** (usine). Le *
 | Haïti, 12 janvier | 7,0 | 222 570 (bilan officiel) |
 | Chili, 27 février | 8,8 | au moins 521, et 56 disparus |
 
-*Source : USGS.* Le séisme du Chili est **plus fort**, mais fait **bien moins de morts** : normes parasismiques, secours organisés. Haïti, très pauvre, est bien plus **vulnérable**.
+*Source : USGS, bilans de 2010.* Le séisme du Chili est **plus fort**, mais fait **bien moins de morts** : normes parasismiques, secours organisés. Haïti, très pauvre, est bien plus **vulnérable**.
 :::
 
 En 2025 : **358 catastrophes** naturelles, **16 607 morts**, **110,2 millions** de personnes touchées (EM-DAT, 2026).

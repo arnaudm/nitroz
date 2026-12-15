@@ -94,7 +94,6 @@ ex3-e
   À revoir : une définition du mercantilisme sans aucun élément du texte ; « Colbert veut acheter plus de produits anglais ».
 :::
 
-1. Les **Hollandais** et les **Anglais**, avec leurs vaisseaux.
 2. **1664**, pour les Indes occidentales comme pour les Indes orientales.
 3. **Produire ce qu'on importait**, c'est-à-dire ce qu'on achetait à l'étranger : les draps fins, les glaces de Venise.
 4. **Non** : Voltaire naît en 1694, trente ans après les débuts de Colbert. Il écrit en historien, d'après des documents.

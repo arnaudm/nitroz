@@ -63,7 +63,6 @@ ex2-c = vCard (.vcf)
 :::
 
 - a) La première ligne d'un CSV donne les descripteurs, dans l'ordre des colonnes.
-- b) Les valeurs d'Inès, dans le même ordre que les descripteurs.
 
 ## Exercice 3
 
@@ -71,7 +70,7 @@ ex2-c = vCard (.vcf)
 ex3-a = sont publiées pour que chacun puisse les réutiliser
 ex3-b
   Attendu : les métadonnées de la photo peuvent contenir sa **position GPS** ; n'importe qui peut alors savoir **où Jade habite** ; elle aurait pu **retirer la localisation** (ou les métadonnées) avant de publier.
-  Accepté : « couper la géolocalisation de l'appareil photo » ; « ne pas publier la photo » ; « mettre son compte en privé », en plus du risque de la position.
+  Accepté : « couper la géolocalisation de l'appareil photo » ; « ne pas publier la photo » ; « rendre son blog privé », en plus du risque de la position.
   À revoir : un risque sans lien avec les métadonnées (« on voit sa maison sur la photo » seulement) ; pas de solution.
 :::
 
@@ -82,7 +81,7 @@ Sur la plupart des téléphones, l'application photo permet de couper l'enregist
 :::
 
 ::: erreurs-frequentes
-- Mettre des espaces autour des virgules ou changer l'ordre des valeurs : chaque valeur doit tomber sous son descripteur.
+- Changer l'ordre des valeurs : chaque valeur doit tomber sous son descripteur.
 - Croire que toutes les métadonnées sont tapées par l'utilisateur : l'appareil en enregistre beaucoup tout seul.
 - Oublier que la position GPS d'une photo est une donnée personnelle.
 :::

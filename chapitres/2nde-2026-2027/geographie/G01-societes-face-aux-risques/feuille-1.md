@@ -36,7 +36,7 @@ Coche le moment où l'on prend chaque mesure. *Exemple :* « faire un exercice d
 | Haïti | 7,0 | 222 570 (bilan officiel) |
 | Chili | 8,8 | au moins 521, et 56 disparus |
 
-*Source : USGS (service géologique des États-Unis).*
+*Source : USGS (service géologique des États-Unis), bilans publiés en 2010.*
 
 1\. Le séisme le plus fort (la plus grande magnitude) a eu lieu : [choix ex3-a] ○ en Haïti ○ au Chili
 

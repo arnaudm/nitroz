@@ -61,7 +61,6 @@ ex2-c = href
 :::
 
 - a) L'adresse va dans `href`, le texte cliquable entre les balises.
-- b) Les couleurs du CSS s'écrivent en anglais : `blue`.
 
 ## Exercice 3
 

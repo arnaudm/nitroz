@@ -42,4 +42,4 @@ Un message affiche le lien « www.example.org/mon-compte ». Son code HTML est :
 
 [rédaction ex3-b 3 lignes]
 
-3\. Une chanteuse est morte en 1960. Ses chansons entrent dans le domaine public le 1er janvier [nombre ex3-c court].
+3\. Une compositrice est morte en 1960. Ses chansons entrent dans le domaine public le 1er janvier [nombre ex3-c court].

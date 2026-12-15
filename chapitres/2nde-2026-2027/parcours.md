@@ -28,7 +28,7 @@ Un parcours, c'est un programme et une année. Les codes des chapitres sont prop
 
 Les PDF sont dans [`sources/`](../sources/README.md) ; chaque liste de matière cite ses sources. Les langues vivantes et l'EPS ne sont pas des matières du site, comme au collège.
 
-**Écrit le 15/12/2026** : les 10 premiers chapitres de maths, français, histoire, géographie, EMC, physique-chimie, SVT et SNT (N01 à N10 sur 17), et les 11 chapitres de SES (codes C pour la SES, N pour la SNT).
+**Écrit le 15/12/2026** : les 10 premiers chapitres de maths, français, histoire, géographie, EMC, physique-chimie et SVT, et tous les chapitres de SES (11) et de SNT (17), avec les codes C pour la SES et N pour la SNT. **Relus le 15/12/2026**, matière par matière, après l'ouverture : faits revérifiés à la source, textes d'auteurs comparés mot à mot, réponses recalculées.
 
 ## Contenu du dossier
 

@@ -37,7 +37,7 @@ On migre pour **travailler**, **étudier**, rejoindre sa **famille** ou **fuir**
 ::: definition Pour les pays d'arrivée
 - Des **travailleurs**, utiles quand on vieillit.
 - Des **politiques** : frontières, visas, accueil.
-- France : **8,0 millions** d'immigrés, **11,6 %** des habitants (INSEE, 2025).
+- France : **8,0 millions** d'immigrés, **11,6 %** des habitants en 2025 (INSEE).
 :::
 ::::
 
@@ -52,7 +52,7 @@ Le migrant aide sa famille avec l'argent qu'il envoie, mais son pays perd un tra
 ## 3. Étude de cas : la Méditerranée, un bassin migratoire
 
 ::: exemple Une frontière dangereuse
-Entre l'Afrique, le Moyen-Orient et l'UE, des migrants traversent sur des bateaux surchargés : au moins **2 185 morts ou disparus** en 2025, près de **36 000** depuis 2014 (OIM, 2026). L'UE surveille ses frontières ; Libye, Tunisie, Turquie sont des pays de passage.
+Entre l'Afrique, le Moyen-Orient et l'UE, des migrants traversent sur des bateaux surchargés : au moins **2 185 morts ou disparus** en 2025, plus de **33 000** de 2014 à 2025 (OIM, 2026). L'UE surveille ses frontières ; Libye, Tunisie, Turquie sont des pays de passage.
 :::
 
 ::: piege

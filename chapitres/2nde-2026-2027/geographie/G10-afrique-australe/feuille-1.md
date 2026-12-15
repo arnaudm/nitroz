@@ -48,7 +48,7 @@ Commence par le pays le plus au sud, puis remonte vers le nord en suivant la cô
 
 ## Exercice 3 : L'Afrique du Sud
 
-1\. Le nom de la ségrégation des Noirs en Afrique du Sud, abolie dans les années 1990 : [texte ex3-a moyen]
+1\. Le nom du régime de ségrégation raciale en Afrique du Sud, aboli dans les années 1990 : [texte ex3-a moyen]
 
 2\. Avec un indice de Gini de 54,1, l'Afrique du Sud est : [choix ex3-b] ○ très égalitaire ○ très inégalitaire
 

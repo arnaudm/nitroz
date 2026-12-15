@@ -31,7 +31,7 @@ c) Le départ des jeunes diplômés d'un pays vers l'étranger : [texte ex2-c lo
 
 ## Exercice 3 : La Méditerranée
 
-> En 2025, au moins 2 185 personnes sont mortes ou ont disparu en Méditerranée en tentant de rejoindre l'Europe. Depuis 2014, l'OIM en a recensé près de 36 000.
+> En 2025, au moins 2 185 personnes sont mortes ou ont disparu en Méditerranée en tentant de rejoindre l'Europe. De 2014 à 2025, l'OIM en a recensé plus de 33 000.
 >
 > D'après l'Organisation internationale pour les migrations (OIM), février 2026.
 

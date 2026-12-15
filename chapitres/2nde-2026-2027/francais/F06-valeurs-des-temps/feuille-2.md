@@ -8,6 +8,14 @@ duree: 20 min
 Écris le temps du verbe : *présent, imparfait, passé simple, passé composé, plus-que-parfait, futur, futur antérieur*.\
 *Exemple :* tu marches → présent
 
+::: indice
+Un auxiliaire (*avoir*, *être*) suivi d'un participe ? Donne d'abord le temps de l'auxiliaire.
+
+[plus simple]
+
+Sans auxiliaire, regarde la terminaison ; avec, conjugue l'auxiliaire seul.
+:::
+
 ::::colonnes
 a) nous avions fini : [texte ex1-a long]
 
@@ -25,6 +33,10 @@ e) j'ai compris : [texte ex1-e long]
 ## Exercice 2 : Accompli ou non accompli ?
 
 L'action est-elle montrée en cours ou terminée ? Coche. *Exemple :* elle écrit → Non accompli
+
+::: indice
+Cherche un auxiliaire (*avoir*, *être*) devant un participe passé.
+:::
 
 | Forme verbale | Accompli | Non accompli |
 |---|---|---|

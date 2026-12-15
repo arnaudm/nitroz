@@ -19,7 +19,7 @@ Coche le nom de chaque roche, vue à la loupe. *Exemple :* une roche faite de sa
 
 a) Range ces étapes dans l'ordre, séparées par « ; » : *cimentation, dépôt, compaction, enfouissement*.
 
-*Exemple :* érosion ; transport ; dépôt
+*Exemple :* altération ; érosion ; transport
 
 Dans l'ordre : [liste ex2-a long]
 

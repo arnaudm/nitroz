@@ -28,7 +28,7 @@ ex2-c = je le recoupe avec d'autres sources avant d'y croire
 
 ::: correction
 ex3-a = un algorithme de recommandation
-ex3-b = chambre d'écho | bulle de filtres | bulle de filtre {article, presque}
+ex3-b = chambre d'écho | chambres d'écho | bulle de filtres | bulle de filtre {article, presque}
 ex3-c
   Attendu : deux conseils concrets pour **varier ses sources** ou **vérifier** l'information : chercher l'avis de sources fiables (médecin, site de santé officiel, médias reconnus), recouper, s'abonner à des comptes variés, chercher volontairement d'autres points de vue.
   Accepté : réinitialiser ou trier ses recommandations ; en parler à un adulte ; se demander qui a intérêt à vendre ce régime.
@@ -56,7 +56,7 @@ ex1-c = une vidéo truquée qui fait dire à quelqu'un ce qu'il n'a jamais dit
 ex1-d = la comparer avec d'autres sources fiables
 :::
 
-1. **L'Union européenne** : il s'applique à toutes les plateformes depuis 2024. · 2. **Signaler un contenu illicite**, à la police et à la gendarmerie. · 3. **Une vidéo truquée**, souvent fabriquée avec une IA. · 4. **La comparer avec d'autres sources fiables**.
+1. **L'Union européenne** : il s'applique à toutes les plateformes depuis 2024. · 2. **Signaler un contenu illicite**, à la police et à la gendarmerie. · 3. **Une vidéo truquée**, souvent fabriquée avec une IA.
 
 ## Exercice 2
 

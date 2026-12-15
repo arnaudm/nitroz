@@ -94,7 +94,7 @@ ex2-l = 1
 ## Exercice 3
 
 ::: correction
-ex3-a = dioxyde de carbone ; eau {sans ordre, article}
+ex3-a = dioxyde de carbone ; eau | vapeur d'eau {sans ordre, article}
 ex3-b = 2
 ex3-c = 13
 ex3-d = 8

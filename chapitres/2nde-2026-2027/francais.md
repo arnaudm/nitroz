@@ -54,6 +54,28 @@ Priorité : ★★★ essentiel pour la suite (1ère et ses épreuves anticipée
 - **La contraction de texte et l'essai** (F21) sont l'exercice écrit de la voie technologique en 1ère ; le programme de 2nde les recommande pour toutes les classes, au titre de la littérature d'idées. Priorité ★★ pour cette raison.
 - **La concordance des temps** est rattachée par le programme au verbe ; elle est placée en F15, avec les modes, pour laisser F06 aux valeurs des temps de l'indicatif.
 
+## Couverture du programme (relecture du 15/12/2026)
+Confrontée au programme officiel, la matière est **avancée**, pas finie : F01 à F10 couvrent le roman et le récit (F01, F03, F05), la poésie du Moyen Âge au XVIIIe siècle (F07 à F09), l'explication de texte (F10) et trois points de langue (classes et fonctions F02, accords F04, valeurs des temps et aspect F06).
+- **Manque encore, prévu dans la liste** : le théâtre (F11, F12), la littérature d'idées et la presse (F17, F18, F21), la phrase complexe (F13), les relatives (F14), les valeurs modales et la concordance des temps (F15), les relations logiques (F19), le lexique (F20), le commentaire et la dissertation (F16, F22).
+- **Manque dans F07** : la **préciosité**, que le programme cite parmi les mouvements de la poésie ; le cours présente le baroque à sa place. À ajouter dans une reprise de F07 (la fiche de cours déborde déjà).
+- **Écarté** : la lecture expressive, l'exposé, le débat et les écrits d'appropriation, qui demandent une production orale ou libre.
+
 ## Sources
 - Programme de français de seconde générale et technologique (BOEN spécial n° 1 du 22 janvier 2019, annexe 1) : https://cache.media.education.gouv.fr/file/SP1-MEN-22-1-2019/92/8/spe575_annexe1_1062928.pdf (copie locale : `chapitres/sources/2019-programme-francais-2nde.pdf`) ; texte de l'arrêté : https://www.education.gouv.fr/bo/19/Special1/MENE1901575A.htm
 - Modification du 28 septembre 2020 (BOEN n° 40 du 22 octobre 2020) : https://www.education.gouv.fr/bo/20/Hebdo40/MENE2025804A.htm
+- Terminologie grammaticale (Eduscol, 2020), l'apposition détachée par une virgule, quelle que soit sa classe (F02) : synthèse de la circonscription de Maromme, https://maromme.circonscription.ac-normandie.fr/IMG/pdf/grammaire-du-franc_ais.pdf (renvoie aux p. 94-97 de la brochure)
+- Textes d'auteurs, vérifiés mot à mot le 15/12/2026 sur Wikisource (domaine public) :
+  - Voltaire, *Candide*, chapitre I (Garnier, 1877) : https://fr.wikisource.org/wiki/Candide,_ou_l%E2%80%99Optimisme/Garnier_1877/Chapitre_1
+  - Zola, *Germinal*, première partie, chapitre I : https://fr.wikisource.org/wiki/Germinal/Partie_I/Chapitre_1
+  - Maupassant, « La Parure » (*Contes du jour et de la nuit*, Flammarion, 1885) : https://fr.wikisource.org/wiki/Contes_du_jour_et_de_la_nuit_(%C3%A9d._Flammarion,_1885)/La_Parure
+  - Flaubert, *Madame Bovary*, première partie, chapitre I : https://fr.wikisource.org/wiki/Madame_Bovary/Premi%C3%A8re_partie/1
+  - Balzac, *Eugénie Grandet* : https://fr.wikisource.org/wiki/Eug%C3%A9nie_Grandet
+  - Ronsard, « Mignonne, allons voir si la rose » (Vaganay, Garnier, 1923) : https://fr.wikisource.org/wiki/Les_Odes_(Ronsard)/%C2%AB_Mignonne,_allons_voir_si_la_rose_%C2%BB ; « Comme on voit sur la branche… » (*Sur la mort de Marie*, sonnet III) : https://fr.wikisource.org/wiki/Comme_on_voit_sur_la_branche_au_mois_de_May_la_rose ; « Quand vous serez bien vieille… » (*Sonnets pour Hélène*, II, XLII, Sorg, 1921) : https://fr.wikisource.org/wiki/Le_second_livre_des_Sonnets_pour_H%C3%A9l%C3%A8ne/Quand_vous_serez_bien_vieille
+  - Charles d'Orléans, rondeau LXIII (Héricault, Flammarion, 1915) : https://fr.wikisource.org/wiki/Le_temps_a_laissi%C3%A9_son_manteau
+  - Du Bellay, *Les Regrets*, sonnet XXXI : https://fr.wikisource.org/wiki/Les_Regrets_(du_Bellay)
+  - Louise Labé, sonnet VIII (Visan, Sansot, 1910) : https://fr.wikisource.org/wiki/%C3%89l%C3%A9gies_et_Sonnets/Ie_vis,_ie_meurs_:_ie_me_brule_et_me_noye%E2%80%A6
+  - La Fontaine, « Le Chêne et le Roseau » (*Fables*, I, 22, éd. 1874) : https://fr.wikisource.org/wiki/Fables_de_La_Fontaine_(%C3%A9d._1874)/Le_Ch%C3%AAne_et_le_Roseau
+  - Corneille, *Le Cid*, acte IV (Marty-Laveaux) : https://fr.wikisource.org/wiki/Le_Cid/%C3%89dition_Marty-Laveaux/Acte_IV
+  - Racine, *Andromaque*, acte V (Mesnard, 1865) : https://fr.wikisource.org/wiki/Andromaque/%C3%89dition_Mesnard,_1865/Acte_V ; *Bérénice*, acte I, scène 4 (Didot, 1854) : https://fr.wikisource.org/wiki/B%C3%A9r%C3%A9nice_(%C3%A9ditions_Didot,_1854)
+  - Molière, *L'Avare*, acte III (Louandre, 1910) : https://fr.wikisource.org/wiki/L%E2%80%99Avare_(Moli%C3%A8re)/%C3%89dition_Louandre,_1910/Acte_III
+  - Villon, « Ballade des dames du temps jadis » : https://fr.wikisource.org/wiki/Le_Livre_des_ballades/Mais_ou_sont_les_neiges_d%E2%80%99antan

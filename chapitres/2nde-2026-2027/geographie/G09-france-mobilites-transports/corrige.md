@@ -56,8 +56,8 @@ a) **La voiture** : 74 % des actifs qui se déplacent pour travailler · b) **le
 ## Exercice 2
 
 ::: correction
-ex2-a = aménager {presque}
-ex2-b = désenclaver {presque}
+ex2-a = aménager | aménagement | aménagement du territoire {article, presque}
+ex2-b = désenclaver | désenclavement {article, presque}
 ex2-c = covoiturage | covoiturer {article, presque}
 :::
 

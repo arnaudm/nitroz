@@ -70,7 +70,7 @@ Je change les nombres devant, jamais les petits chiffres. Même compte des deux 
 ## 3. Endothermique ou exothermique
 
 ::: definition
-Une transformation chimique **exothermique** cède de l'énergie au milieu : sa température **monte** (une combustion). Une transformation **endothermique** en reçoit : la température du milieu **baisse**. L'énergie échangée est proportionnelle à la quantité de réactif qui réagit.
+Une transformation chimique **exothermique** cède de l'énergie au milieu : la température du milieu **monte** (une combustion). Une transformation **endothermique** en reçoit : la température du milieu **baisse**. L'énergie échangée est proportionnelle à la quantité de réactif qui réagit.
 :::
 
 ::: explication

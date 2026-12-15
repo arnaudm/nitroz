@@ -12,8 +12,6 @@ ex1-f = chloroplaste {article, presque}
 ex1-g = vacuole {article, presque}
 :::
 
-1 : **noyau** (il contient l'ADN) · 2 : **membrane** · 3 : **cytoplasme** · 4 : **mitochondrie** (la respiration) · 5 : **paroi** (le contour rigide, seulement chez la plante) · 6 : **chloroplaste** (la photosynthèse, seulement chez la plante) · 7 : **vacuole**
-
 ## Exercice 2
 
 ::: correction
@@ -21,10 +19,6 @@ ex2-a = organisme ; organe ; tissu ; cellule ; ADN {dans l'ordre, article}
 ex2-b = 10 à 100 micromètres
 ex2-c = 1000
 :::
-
-a) Un **organisme** est fait d'**organes**, eux-mêmes faits de **tissus**, faits de **cellules** ; l'**ADN** est une molécule rangée dans la cellule.
-b) **10 à 100 micromètres** : il faut un microscope pour voir une cellule.
-c) **1 000** : un micromètre, c'est mille nanomètres.
 
 ## Exercice 3
 
@@ -41,8 +35,6 @@ ex3-e
 
 - a) Le neurone **transmet le message nerveux** grâce à ses longs prolongements.
 - b) La cellule de feuille **fait la photosynthèse** dans ses chloroplastes.
-- c) Le globule rouge **transporte le dioxygène**.
-- d) La cellule musculaire **se contracte**.
 - e) Réponse modèle : les deux cellules ont le même ADN, mais chacune n'**exprime** qu'une partie de ses gènes. Elles n'utilisent pas les mêmes informations : elles ont donc une forme et une fonction différentes.
 
 ::: erreurs-frequentes

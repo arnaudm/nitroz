@@ -47,6 +47,8 @@ Jamais de 0 en bas d'une fraction. Jamais de négatif sous une racine.
 ::::colonnes
 ::: definition Courbe représentative
 Dans un repère, la **courbe** $C_f$ de $f$ est l'ensemble des points $M(x \,;\, y)$ tels que $y = f(x)$. On dit que $y = f(x)$ est son **équation**.
+
+Avec $f(x) = x^2 - 3$, le point de $C_f$ d'abscisse 4 a pour ordonnée $f(4) = 16 - 3 = 13$.
 :::
 
 ::: explication
@@ -65,8 +67,6 @@ Sur la courbe : l'ordonnée est toujours l'image de l'abscisse.
 $f(x) = x^2 - 3$. Le point $A(2 \,;\, 1)$ est-il sur $C_f$ ?
 1. Je calcule l'image de l'abscisse : $f(2) = 2^2 - 3 = 1$.
 2. Je compare à l'ordonnée : $1 = 1$, donc **oui**, $A$ est sur $C_f$.
-
-Le point de $C_f$ d'abscisse 4 a pour ordonnée $f(4) = 16 - 3 = 13$.
 :::
 
 ::: explication

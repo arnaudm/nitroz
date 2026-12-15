@@ -36,4 +36,6 @@ c) En France, en 2025, dans le privé, le salaire net moyen est de 2 797 € et 
 
 Rédige un paragraphe de 5 à 6 lignes qui utilise les deux informations.
 
+*Exemple de lien, sur un autre sujet :* « Les filles lisent plus souvent que les garçons. Or lire aide à réussir à l'école : la socialisation pèse donc sur la réussite scolaire. »
+
 [rédaction ex3-a 6 lignes]

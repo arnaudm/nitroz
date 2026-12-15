@@ -49,7 +49,7 @@ Réponds avec les documents. *Exemple :* le texte du document 1 → la Constitut
 
 1\. Les trois mots du document 1 qui protègent les médias, séparés par des virgules : [liste ex3-a long]
 
-2\. Dans le document 2, les journalistes qui renoncent à enquêter par peur font de : [choix ex3-b] ○ l'autocensure ○ la déontologie ○ la censure
+2\. Dans un tel pays, un journaliste qui renonce à enquêter par peur d'être arrêté fait de : [choix ex3-b] ○ l'autocensure ○ la déontologie ○ la censure
 
 3\. En 4 ou 5 lignes, explique ce qui manque à la démocratie dans le pays du document 2. Appuie-toi sur les deux documents.
 

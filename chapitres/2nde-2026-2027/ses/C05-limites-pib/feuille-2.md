@@ -40,4 +40,6 @@ c) Nettoyer une marée noire fait : [choix ex1-c] ○ augmenter le PIB ○ baiss
 
 Rédige un paragraphe de 5 à 6 lignes avec deux arguments : un sur les inégalités, un sur l'environnement. Appuie chacun sur un exemple ou un chiffre du chapitre.
 
+*Exemple d'argument, sur une autre limite :* le PIB ne compte pas le travail fait gratuitement à la maison ; en 2010, les femmes y consacrent 4 h 01 par jour, et les hommes 2 h 13 (Insee).
+
 [rédaction ex3-a 6 lignes]

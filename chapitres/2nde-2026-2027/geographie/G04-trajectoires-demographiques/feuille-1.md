@@ -29,7 +29,7 @@ Coche la classe de la légende pour chaque pays numéroté. *Exemple :* l'Austra
 
 d) Le pays 2, le plus peuplé du monde depuis 2023 : [texte ex2-d moyen]
 
-e) Le pays 1, où chaque femme a en moyenne 5,9 enfants : [texte ex2-e moyen]
+e) Le pays 1, en Afrique de l'Ouest : [texte ex2-e moyen]
 
 ## Exercice 3 : Deux défis
 

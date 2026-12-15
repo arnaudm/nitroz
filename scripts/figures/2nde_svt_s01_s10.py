@@ -44,6 +44,10 @@ def cellules(noms):
     p.append('<circle cx="380" cy="64" r="11" style="fill:#d9c8f0;stroke:#5b3f8a;stroke-width:1.5"/>')
     for cx, cy in [(266, 70), (266, 140), (318, 156), (360, 156), (386, 112)]:
         p.append(f'<ellipse cx="{cx}" cy="{cy}" rx="8" ry="4.5" style="fill:#4caf50;stroke:#2e7d32;stroke-width:1"/>')
+    # la cellule végétale a aussi des mitochondries
+    for cx, cy, rot in [(266, 105, 90), (318, 54, 0)]:
+        p.append(f'<ellipse cx="{cx}" cy="{cy}" rx="8" ry="3.5" transform="rotate({rot} {cx} {cy})" '
+                 'style="fill:#f6b26b;stroke:#a0522d;stroke-width:1"/>')
     p.append('<text class="mesure" x="105" y="216" text-anchor="middle">Cellule animale</text>')
     p.append('<text class="mesure" x="325" y="216" text-anchor="middle">Cellule végétale</text>')
     marks = [
@@ -158,7 +162,7 @@ def graphe_derive():
     p = []
     gens = 40
     couleurs = ["#c62828", "#1565c0", "#2e7d32", "#ef6c00"]
-    panneaux = [("Population de 10 individus", 10, [4, 9, 1, 6], 60),
+    panneaux = [("Population de 10 individus", 10, [4, 9, 1, 29], 60),
                 ("Population de 1 000 individus", 1000, [1, 2, 3, 4], 300)]
     for titre, n, graines, x0 in panneaux:
         y0, w, h = 175, 200, 130
@@ -248,7 +252,8 @@ def roches(noms):
         else:
             for _ in range(160):
                 x, y = cx + rng.uniform(-60, 60), cy + rng.uniform(-60, 60)
-                g.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="1" height="1" style="fill:#8a8378;stroke:none"/>')
+                # 0,2 unité = 0,05 mm à l'échelle (40 unités pour 1 cm) : moins de 1/16 mm
+                g.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="0.2" height="0.2" style="fill:#8a8378;stroke:none"/>')
         g.append('</g>')
         p.extend(g)
         p.append(f'<circle cx="{cx}" cy="{cy}" r="62" style="fill:none;stroke:#333;stroke-width:1.5"/>')

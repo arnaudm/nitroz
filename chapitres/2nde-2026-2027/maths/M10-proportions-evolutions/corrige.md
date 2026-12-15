@@ -29,12 +29,12 @@ ex2-c = 20 {unité %}
 ## Exercice 3
 
 ::: correction
-ex3-a = 6
+ex3-a = 6 {unité €}
 ex3-b = 1,15
-ex3-c = 15
+ex3-c = 15 {unité %}
 ex3-d = -50
 ex3-e = 0,8
-ex3-f = -20
+ex3-f = -20 {unité %}
 :::
 
 - a) $46 - 40 = 6$ ; $46 \div 40 = 1{,}15$ ; $1{,}15 - 1 = 0{,}15$, soit 15 %.

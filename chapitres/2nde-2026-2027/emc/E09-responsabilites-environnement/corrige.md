@@ -10,8 +10,6 @@ ex1-d = État
 ex1-e = Entreprise
 :::
 
-Les États signent les accords et votent les lois ; les entreprises changent leurs produits et rendent compte de leur pollution ; les consommateurs choisissent, réparent et trient.
-
 ## Exercice 2
 
 ::: correction
@@ -32,8 +30,6 @@ ex3-c
   À revoir : « pour que la France décide pour les autres » ; une réponse sans lien avec le caractère mondial du problème.
 :::
 
-1. **2015**, en décembre, lors de la COP21.
-2. **Chaque pays** fixe ses propres objectifs.
 3. Réponse modèle : *Le climat ne connaît pas de frontières : les gaz émis par un pays réchauffent toute la planète. Aucun pays ne peut régler seul le problème : il faut que tous s'engagent ensemble vers un même objectif.*
 
 ::: erreurs-frequentes
@@ -53,7 +49,7 @@ ex1-c = de prendre des mesures supplémentaires pour le climat
 ex1-d = les écodélégués
 :::
 
-1. **Tenir compte des effets de son activité**. · 2. **La Haute Autorité pour la transparence de la vie publique**. · 3. **Des mesures supplémentaires**, avant le 31 mars 2022, dans l'affaire de Grande-Synthe. · 4. **Les écodélégués**.
+3. **Des mesures supplémentaires**, avant le 31 mars 2022, dans l'affaire de Grande-Synthe.
 
 ## Exercice 2
 

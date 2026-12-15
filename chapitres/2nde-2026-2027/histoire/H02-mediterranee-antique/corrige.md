@@ -7,7 +7,7 @@ ex1-a = démocratie {article, presque}
 ex1-b = métèque {article, presque}
 ex1-c = ligue de Délos {article, presque}
 ex1-d = principat {article, presque}
-ex1-e = culte {article, presque}
+ex1-e = culte | religion {article, presque}
 :::
 
 ## Exercice 2
@@ -102,7 +102,6 @@ ex3-d
 
 1. **Auguste** : il raconte lui-même sa vie, à la fin de son règne.
 2. Le **Sénat** et le **peuple** : les institutions de la République.
-3. Une **monarchie**, et même « absolue ».
 4. Réponse modèle : *Le document 1 est écrit par Auguste lui-même : il veut laisser l'image d'un homme modeste qui a rendu le pouvoir à la République. Le document 2 est écrit par un historien du XIXe siècle, qui regarde ses pouvoirs réels : Auguste les a tous réunis. Derrière les apparences de la République, c'est une monarchie.*
 
 ::: erreurs-frequentes

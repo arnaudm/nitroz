@@ -9,9 +9,9 @@ calculatrice: non
 Complète avec un nombre. *Exemple :* pour $\dfrac{1}{x + 1}$, le nombre interdit est $-1$, car $-1 + 1 = 0$.
 
 ::::colonnes
-a) Pour $\dfrac{3}{x - 7}$, le nombre interdit est [nombre ex1-a court]
+a) Nombre interdit pour $\dfrac{3}{x - 7}$ : [nombre ex1-a court]
 
-b) Pour $\dfrac{x}{2x + 6}$, le nombre interdit est [nombre ex1-b court]
+b) Nombre interdit pour $\dfrac{x}{2x + 6}$ : [nombre ex1-b court]
 
 [colonne]
 
@@ -28,7 +28,7 @@ a) Le point $A(-2 \,;\, 3)$ est-il sur $C_g$ ? [choix ex2-a] ○ oui ○ non
 
 b) Calcule $g(1) = 2 \times 1^2 - 5$ en écrivant les étapes.
 
-[calcul ex2-b 2 lignes]
+[calcul ex2-b 2 lignes formule]
 
 $g(1) =$ [nombre ex2-c court]
 
@@ -39,17 +39,17 @@ d) Les abscisses des points de $C_g$ d'ordonnée 13, du plus petit au plus grand
 ## Exercice 3 : Deux courbes
 
 ::::colonnes
-$f(x) = x^2 - 4$ et $g(x) = x - 2$, sur $[-3 \,;\, 3]$. Lis les réponses sur le graphique.
+$f(x) = x^2 - 4$ et $g(x) = x - 2$, sur $[-3 \,;\, 3]$. Lis les réponses sur le graphique. Écris les solutions du plus petit au plus grand, et sépare les nombres par « ; ».
 
 *Exemple :* $g(x) = -5$ a une solution : $x = -3$.
 
-1\. $f(x) = g(x)$, solutions du plus petit au plus grand, séparées par « ; » : [liste ex3-a moyen]
+1\. Solutions de $f(x) = g(x)$ : [liste ex3-a moyen]
 
-2\. $f(x) < g(x)$, écris l'intervalle avec « ; » : [texte ex3-b moyen]
+2\. Intervalle où $f(x) < g(x)$ : [texte ex3-b moyen]
 
-3\. $f(x) = 0$, solutions du plus petit au plus grand : [liste ex3-c moyen]
+3\. Solutions de $f(x) = 0$ : [liste ex3-c moyen]
 
-4\. $f(x) \leqslant -3$, écris l'intervalle : [texte ex3-d moyen]
+4\. Intervalle où $f(x) \leqslant -3$ : [texte ex3-d moyen]
 
 [colonne]
 
@@ -64,8 +64,8 @@ a) $h(0{,}5) =$ [nombre ex4-a court] m
 
 b) $h(2) =$ [nombre ex4-b court] m
 
-c) La balle est en l'air de 0 s jusqu'à son retour au sol. La borne de droite de l'intervalle où $h$ a un sens : [nombre ex4-c court]
+c) $h$ a un sens de 0 s jusqu'au retour de la balle au sol. Borne de droite de cet intervalle : [nombre ex4-c court]
 
 d) Calcule $h(3)$, puis explique pourquoi ce calcul n'a pas de sens pour la balle.
 
-[rédaction ex4-d 2 lignes]
+[rédaction ex4-d 2 lignes formule]

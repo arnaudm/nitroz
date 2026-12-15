@@ -40,7 +40,7 @@ IDH en 2025 : Namibie **0,738**, Botswana **0,733**, Afrique du Sud **0,727**, Z
 [colonne]
 
 ::: exemple L'Afrique du Sud, émergente et inégale
-Marquée par l'**apartheid**, ségrégation des Noirs abolie après les élections libres du **27 avril 1994**. Gini **54,1** (Banque mondiale, 2022), chômage **33,7 %** (Stats SA, 2026).
+Marquée par l'**apartheid**, ségrégation raciale : lois abolies en 1991, élections libres le **27 avril 1994**. Gini **54,1** (Banque mondiale, 2022), chômage **33,7 %** (Stats SA, 2026).
 :::
 ::::
 

@@ -37,6 +37,6 @@ Pendant un appel vidéo avec sa cousine, l'image de Jade se fige quelques second
 
 1\. Le protocole qui garantit que le jeu arrive complet : [choix ex3-a] ○ IP ○ TCP
 
-2\. Explique pourquoi l'image de l'appel peut se figer, alors que rien ne se perd.
+2\. Explique pourquoi l'image de l'appel peut se figer, alors que le jeu, lui, arrive complet.
 
 [rédaction ex3-b 3 lignes]

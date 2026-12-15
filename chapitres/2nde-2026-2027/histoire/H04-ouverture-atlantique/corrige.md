@@ -9,8 +9,6 @@ ex1-c = C
 ex1-d = D
 :::
 
-a) **A** : Colomb, au service des rois d'Espagne · b) **B** : Vasco de Gama, pour le Portugal · c) **C** : Cortés prend Tenochtitlan · d) **D** : Las Casas, face à Sepúlveda. La lettre E servait d'exemple.
-
 ## Exercice 2
 
 ::: correction
@@ -33,7 +31,6 @@ ex3-d
   À revoir : une réponse qui ne parle que de la conversion ; « ils deviennent des citoyens espagnols libres ».
 :::
 
-1. Le **12 octobre 1492**, le jour où Colomb débarque.
 2. **Non** : ils prennent les sabres par la lame et se coupent ; leurs armes sont des bâtons.
 3. Colomb pense qu'ils feront « de bons serviteurs » et qu'ils « se feraient chrétiens sans difficulté ».
 4. Réponse modèle : *Les Amérindiens sont conquis par les Espagnols et les Portugais, et forcés de travailler dans les mines et les plantations. Surtout, les maladies venues d'Europe, comme la variole, les tuent par millions : leur population s'effondre.*
@@ -100,7 +97,6 @@ ex3-e
 :::
 
 1. **1552** : le texte, rédigé dix ans plus tôt, est alors imprimé à Séville.
-2. **3 000 000** habitants autrefois, **200** aujourd'hui, d'après lui.
 3. **L'avidité des Espagnols** : « ils n'ont connu d'autre dieu que l'or ».
 4. Réponse modèle : *Las Casas veut que le futur roi protège les Indiens : il écrit pour dénoncer, et il exagère pour frapper le lecteur. Ses chiffres ne sont pas vérifiés, et il oublie la principale cause des morts : les maladies venues d'Europe. Ses témoignages sur les violences restent précieux, mais il faut les confronter à d'autres sources.*
 

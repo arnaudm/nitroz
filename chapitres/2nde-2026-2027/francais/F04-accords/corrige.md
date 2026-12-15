@@ -37,14 +37,14 @@ ex2-e = regarde
 ::: correction
 ex3-a = Toutes ces choses
 ex3-b = vue
-ex3-c = regrets
+ex3-c = regrets {article}
 ex3-d
   Attendu : le sujet de « éveillait » est **la vue** de la petite Bretonne… (au singulier) ; *Bretonne* et *ménage* sont des mots du groupe sujet ou de la relative, ce ne sont pas les noyaux qui commandent le verbe.
   Accepté : « c'est la vue qui éveillait » (encadrement par c'est… qui) ; « Bretonne est le complément de vue » ; « ménage est dans la relative qui faisait son humble ménage ».
   À revoir : dire que le sujet est *Bretonne* ou *ménage* ; dire que le verbe s'accorde avec le mot le plus proche.
 :::
 
-1. **Toutes ces choses** : *c'est toutes ces choses qui la torturaient*. Le sujet est loin du verbe, séparé par une relative entre virgules.
+1. **Toutes ces choses** : *ce sont toutes ces choses qui la torturaient*. Le sujet est loin du verbe, séparé par une relative entre virgules.
 2. **vue** : *La vue de la petite Bretonne qui faisait son humble ménage* ; le noyau est *vue*.
 3. **regrets** : *des regrets désolés*, masculin pluriel.
 4. Réponse modèle : *Le sujet de « éveillait » est « la vue de la petite Bretonne qui faisait son humble ménage ». Son noyau est « vue », au singulier : « Bretonne » est son complément et « ménage » appartient à la relative.*

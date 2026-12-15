@@ -33,7 +33,7 @@ ex3-c
   À revoir : une réponse qui ne traite qu'une des deux idées ; « c'est un pays pauvre » sans parler de sa puissance.
 :::
 
-1. **L'apartheid**, aboli après les élections de 1994.
+1. **L'apartheid** : ses grandes lois sont abolies en 1991, et les premières élections libres ont lieu en 1994.
 2. **Très inégalitaire** : 54,1, l'un des indices les plus élevés du monde.
 3. Réponse modèle : l'Afrique du Sud est une puissance économique, riche de ses mines et de ses grandes villes comme Johannesburg. Mais les richesses y sont très mal partagées : le chômage dépasse 30 % et beaucoup vivent dans des townships pauvres.
 
@@ -53,7 +53,7 @@ ex1-c = Namib | désert du Namib {article, presque}
 ex1-d = chutes Victoria | Victoria {article, presque}
 :::
 
-1. **Johannesburg**, 4,8 millions d'habitants · 2. **Le Cap** · 3. **Le Namib**, un désert côtier · 4. **Les chutes Victoria**, entre la Zambie et le Zimbabwe.
+1. **Johannesburg**, 4,8 millions d'habitants · 3. **Le Namib**, un désert côtier · 4. **Les chutes Victoria**, entre la Zambie et le Zimbabwe.
 
 ## Exercice 2
 

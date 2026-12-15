@@ -30,7 +30,7 @@ c) En 2025, la population de la France : [choix ex1-c] ○ a augmenté ○ a bai
 
 a) Le territoire le plus jeune : [texte ex2-a long]
 
-b) Le territoire où la population vieillit le plus : [texte ex2-b long]
+b) Le territoire où la population est la plus âgée : [texte ex2-b long]
 
 c) Le département de métropole où la pauvreté est la plus forte : [texte ex2-c long]
 

@@ -83,7 +83,7 @@ Réponse modèle :
 *Par exemple, accuser sans preuve quelqu'un de vol dans une publication, c'est une diffamation punie par la loi. Cependant, on peut critiquer une idée ou débattre librement. Ainsi, s'exprimer en ligne est une liberté, mais une liberté responsable.*
 
 ::: pour-le-parent
-Ce plan (idée, argument, exemple, conclusion) sert dans toutes les matières du lycée. Pour aider votre enfant, demandez-lui de souligner, dans sa réponse, le connecteur qui ouvre chaque partie.
+Ce plan (idée, argument, exemple, conclusion) sert dans toutes les matières du lycée. Pour aider votre enfant, demandez-lui de repérer, dans sa réponse, le connecteur qui ouvre chaque partie.
 :::
 
 ::: erreurs-frequentes

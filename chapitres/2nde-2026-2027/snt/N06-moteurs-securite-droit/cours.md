@@ -24,7 +24,7 @@ Collecter, faire l'index des mots, puis classer les pages.
 ::: piege
 - Les premiers résultats ne sont pas forcément les meilleurs : certains sont des **liens sponsorisés**, payés par des annonceurs.
 - La navigation privée efface les traces **sur ton appareil**, pas celles que gardent les sites.
-- Une image trouvée par un moteur n'est pas libre de droits.
+- Une image trouvée par un moteur n'est pas forcément libre de droits.
 :::
 ::::
 

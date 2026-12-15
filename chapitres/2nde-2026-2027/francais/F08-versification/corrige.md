@@ -10,7 +10,7 @@ ex1-c = 12
 
 - a) **12** : *Un / roi / te / let / pour / vous / est / un / pe / sant / far / deau*, un alexandrin.
 - b) **8** : *Bra / ve / l'ef / fort / de / la / tem / pê / t(e)*. Le *e* de *Brave* compte, devant la consonne *l* ; celui de *tempête*, en fin de vers, non.
-- c) **12** : *Pour / l'ex / po / ser / aux / coups / d'un / sort / ca / pri / ci / eux*. La diérèse *ci-eux* donne la douzième syllabe.
+- c) **12** : *Dans / l'O / ri / ent / dé / sert / quel / de / vint / mon / en / nui*. La diérèse *ri-ent* donne la douzième syllabe.
 
 ## Exercice 2
 
@@ -33,7 +33,7 @@ ex3-a = un sonnet
 ex3-b = 12
 ex3-c = embrassées
 ex3-d
-  Attendu : la **nostalgie**, le regret ou la tristesse d'être loin de chez lui, appuyés sur un mot (« hélas », « mon petit village », « ma pauvre maison ») et sur la **ponctuation** (le point d'interrogation des questions, ou les deux points).
+  Attendu : la **nostalgie**, le regret ou la tristesse d'être loin de chez lui, appuyés sur un mot (« hélas », « mon petit village », « ma pauvre maison ») et sur la **ponctuation** (le point d'interrogation des questions, ou les virgules autour de « hélas »).
   Accepté : « il a le mal du pays » ; « il veut rentrer chez lui » ; « il est impatient de revoir sa maison » ; une seule citation de mot si la ponctuation est bien commentée.
   À revoir : un sentiment de joie ou de fierté d'être à Rome ; une réponse sans appui sur le texte.
 :::
@@ -74,7 +74,7 @@ ex2-c = césure {article, presque}
 ex2-d = tercet {article, presque}
 :::
 
-- a) **alexandrin** · b) **diérèse** (la synérèse fait l'inverse) · c) **césure** · d) **tercet**
+- b) **diérèse** : la synérèse fait l'inverse.
 
 ## Exercice 3
 

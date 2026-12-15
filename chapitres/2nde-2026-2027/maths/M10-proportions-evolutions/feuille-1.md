@@ -32,8 +32,8 @@ Complète le tableau. Le taux est négatif pour une baisse. *Exemple :* de 50 à
 
 | Situation | Variation absolue | Coefficient multiplicateur | Taux d'évolution (en %) |
 |---|---|---|---|
-| a) Un abonnement passe de 40 € à 46 €. | [nombre ex3-a] | [nombre ex3-b] | [nombre ex3-c] |
-| b) Un stock passe de 250 objets à 200 objets. | [nombre ex3-d] | [nombre ex3-e] | [nombre ex3-f] |
+| a) Un abonnement passe de 40 € à 46 €. | [nombre ex3-a] € | [nombre ex3-b] | [nombre ex3-c] % |
+| b) Un stock passe de 250 objets à 200 objets. | [nombre ex3-d] | [nombre ex3-e] | [nombre ex3-f] % |
 
 ## Exercice 4 : Évolutions successives
 
@@ -45,6 +45,6 @@ b) Une baisse de 20 %, puis une hausse de 20 %. Taux global : [nombre ex4-b cour
 
 c) Un prix vient d'augmenter de 25 %. Taux de l'évolution qui le ramène au prix de départ : [nombre ex4-c court] %
 
-d) Inès affirme : « Une hausse de 10 % puis une hausse de 20 %, ça fait une hausse de 30 %. » Explique pourquoi elle se trompe.
+d) Un élève affirme : « Une hausse de 10 % puis une hausse de 20 %, ça fait une hausse de 30 %. » Explique pourquoi ce n'est pas juste.
 
 [rédaction ex4-d 2 lignes]

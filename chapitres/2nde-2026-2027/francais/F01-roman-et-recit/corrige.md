@@ -10,7 +10,6 @@ ex1-d = biographie
 :::
 
 - a) **Roman épistolaire** : du latin *epistola*, la lettre. Par exemple les *Lettres persanes* de Montesquieu (1721).
-- b) **Nouvelle** : court, peu de personnages, souvent une chute (Maupassant).
 - c) **Conte philosophique** : *Candide* de Voltaire (1759).
 - d) **Biographie** : la vie d'un autre ; l'**auto**biographie raconte sa propre vie.
 

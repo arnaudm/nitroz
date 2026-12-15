@@ -43,7 +43,7 @@ ex3-e = $[-2 \,;\, 0[ \cup ]2 \,;\, 4]$
 :::
 
 - a) La droite $y = 3$ coupe $C$ en deux points, d'abscisses $0$ et $2$.
-- b) $4$ est le point le plus haut de $C$, atteint une seule fois, en $x = 1$.
+- b) Le point le plus haut de $C$ est à la hauteur $4$, atteinte une seule fois, en $x = 1$.
 - c) **aucune** : $C$ ne monte jamais jusqu'à 5.
 - d) $C$ est sur l'axe horizontal ou au-dessus entre $-1$ et $3$ ; avec $\geqslant$, les deux bornes sont comprises.
 - e) $C$ est sous la droite $y = 3$ à gauche de 0 et à droite de 2. En 0 et en 2, $f(x) = 3$ exactement : ces deux nombres sont exclus, et $-2$ et $4$ sont compris (ce sont les bornes de l'ensemble de définition).

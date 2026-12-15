@@ -9,7 +9,7 @@ ex1-c = Sociologie
 ex1-d = Science politique
 :::
 
-a) **Science politique** : le vote, c'est la conquête du pouvoir · b) **Économie** : l'entreprise répartit des ressources rares · c) **Sociologie** : un comportement appris dans la famille · d) **Science politique**.
+a) **Science politique** : le vote, c'est la conquête du pouvoir · b) **Économie** : l'entreprise répartit des ressources rares · c) **Sociologie** : un comportement appris dans la famille.
 
 ## Exercice 2
 
@@ -59,8 +59,6 @@ ex1-d = causalité | lien de causalité {article, presque}
 ::: correction
 ex2-a = C ; B ; E ; D ; A {dans l'ordre}
 :::
-
-On pose une question, on imagine une réponse possible, on enquête, on compare la réponse aux faits, puis on conclut.
 
 ## Exercice 3
 

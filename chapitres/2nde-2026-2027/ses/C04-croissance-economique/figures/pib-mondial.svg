@@ -35,7 +35,7 @@
 <circle cx="146.09" cy="125.15" r="2.2" style="fill:#3b82c4;stroke:none"/>
 <text x="146.09" y="120.15" text-anchor="middle" style="font-size:6.4px;fill:#1d2433;font-weight:700">2 265</text>
 <circle cx="199.13" cy="117.97" r="2.2" style="fill:#3b82c4;stroke:none"/>
-<text x="199.13" y="112.97" text-anchor="middle" style="font-size:6.4px;fill:#1d2433;font-weight:700">3 360</text>
+<text x="203.13" y="126.97" text-anchor="start" style="font-size:6.4px;fill:#1d2433;font-weight:700">3 360</text>
 <circle cx="252.17" cy="75.07" r="2.2" style="fill:#3b82c4;stroke:none"/>
 <text x="248.17" y="77.07" text-anchor="end" style="font-size:6.4px;fill:#1d2433;font-weight:700">9 904</text>
 <circle cx="275.51" cy="30.67" r="2.2" style="fill:#3b82c4;stroke:none"/>

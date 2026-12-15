@@ -68,7 +68,7 @@ Je l'enlève et la phrase tient : CC. Elle ne tient plus : complément essentiel
 ::: definition Les expansions du nom
 - **Épithète** : un adjectif placé contre le nom (*une maison **ancienne***).
 - **Complément du nom** : relié au nom par une préposition (*le phare **de la côte***).
-- **Apposition** : détachée par une virgule, elle désigne la même réalité que le nom (*Balzac, **le romancier**, …*).
+- **Apposition** : un groupe détaché par une virgule, qui précise le nom (*Balzac, **le romancier**, …* ; ***Épuisée**, Léa s'assit.*).
 :::
 
 ::: explication

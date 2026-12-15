@@ -30,7 +30,7 @@ Coche ce que demande chaque consigne. *Exemple :* « Recopie la date de la sourc
 ::::colonnes
 > **Document 1.** L'on voit certains animaux farouches, des mâles et des femelles, répandus par la campagne, noirs, livides et tout brûlés du soleil, attachés à la terre qu'ils fouillent […] ; […] quand ils se lèvent sur leurs pieds, ils montrent une face humaine, et en effet ils sont des hommes ; ils se retirent la nuit dans des tanières où ils vivent de pain noir, d'eau et de racines […].
 >
-> — La Bruyère, moraliste, *Les Caractères*, « De l'homme », 1re éd. 1688 (éd. Flammarion, 1880). *Livides : très pâles.*
+> — La Bruyère, moraliste, *Les Caractères*, « De l'homme », 4e éd., 1689 (éd. Flammarion, 1880). *Livides : très pâles.*
 
 > **Document 2.** Par toutes les recherches que j'ai pu faire, j'ai remarqué que près de la dixième partie du peuple est réduite à la mendicité, et mendie effectivement ; que des neuf autres parties il y en a cinq qui ne sont pas en état de faire l'aumône à celle-là […].
 >

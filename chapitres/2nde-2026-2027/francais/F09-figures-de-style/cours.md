@@ -32,7 +32,7 @@ Une **figure de style** est une manière de dire qui produit un **effet**. En 2n
 ::::colonnes
 ::: definition
 - **Allitération** : la répétition d'une **consonne** (*le **v**ent **v**iolent **v**ibre*).
-- **Assonance** : la répétition d'une **voyelle** (*l**ou**rde, s**ou**rde n**ui**t*).
+- **Assonance** : la répétition d'une **voyelle** (*un c**ou**p s**ou**rd et l**ou**rd*).
 - Elles imitent un bruit, un mouvement, ou créent une atmosphère.
 :::
 

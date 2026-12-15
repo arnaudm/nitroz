@@ -27,8 +27,6 @@ ex2-d = O₂ {casse}
 
 a) **L'eau** et **le dioxyde de carbone** sont consommés ; le glucose et le dioxygène sont produits.
 b) **L'eau** et **le dioxyde de carbone** sont produits ; la respiration consomme le glucose et le dioxygène.
-c) **La mitochondrie**.
-d) **O₂**, le dioxygène.
 
 ## Exercice 3
 
@@ -49,7 +47,7 @@ d) Réponse modèle : dans le noir, la photosynthèse s'arrête : les chlorelles
 ::: erreurs-frequentes
 - Croire que les plantes et les algues ne respirent pas : elles respirent **tout le temps**.
 - Inverser substrats et produits : la photosynthèse **consomme** le CO₂ et **produit** le dioxygène.
-- Écrire « O2 » avec un 2 en exposant : dans une formule chimique, le 2 est en indice.
+- Écrire O² : dans une formule chimique, le 2 est en indice (O₂).
 :::
 
 # Feuille 2
@@ -74,7 +72,6 @@ ex1-h hors note
 :::
 
 - a) **Faux** : les cellules végétales respirent, jour et nuit, dans leurs mitochondries.
-- b) **Vrai**.
 - c) **Faux** : sous terre et sans chloroplaste, elle est **hétérotrophe**.
 - d) **Vrai** : chaque réaction transforme une molécule, que la suivante transforme à son tour.
 

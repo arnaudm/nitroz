@@ -93,7 +93,7 @@ ex3-e
 2. **Le vent** : c'est une **périphrase**, qui fait du vent un monstre né du Nord.
 3. **« Comme il disait ces mots »** : on passe du dialogue au récit.
 4. **Plus vivante** : c'est un présent de narration, la tempête se déroule sous nos yeux.
-5. Réponse modèle : *Le chêne, qui se croyait « au Caucase pareil », est déraciné, alors que le roseau survit car il « plie et ne romp[t] pas ». La fable montre que l'orgueil est puni et que la souplesse vaut mieux que la force.*
+5. Réponse modèle : *Le chêne, qui se croyait « au Caucase pareil », est déraciné, alors que le roseau survit : « Je plie et ne romps pas », disait-il. La fable montre que l'orgueil est puni et que la souplesse vaut mieux que la force.*
 
 ::: erreurs-frequentes
 - Raconter la tempête au lieu de dégager la leçon.

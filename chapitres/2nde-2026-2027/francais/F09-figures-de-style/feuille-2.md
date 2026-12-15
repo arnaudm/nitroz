@@ -29,16 +29,16 @@ d) « Je te l'ai répété mille fois ! » : [texte ex2-d long]
 
 ## Exercice 3 : Racine, la folie d'Oreste
 
-Oreste a tué le roi Pyrrhus pour plaire à Hermione, qu'il aime ; elle s'est donné la mort. À la fin de la pièce, il perd la raison.
+Oreste a fait tuer le roi Pyrrhus pour plaire à Hermione, qu'il aime ; elle s'est donné la mort. À la fin de la pièce, il perd la raison.
 
 > Mais quelle épaisse nuit tout à coup m'environne ?\
 > De quel côté sortir ? D'où vient que je frissonne ?\
-> Quelle horreur me saisit ? Grâce au ciel, j'entrevoi…\
+> Quelle horreur me saisit ? Grâce au ciel, j'entrevoi.\
 > Dieux ! quels ruisseaux de sang coulent autour de moi !\
 > […]\
 > Dieux ! quels affreux regards elle jette sur moi !\
-> Quels démons ! quels serpents traîne-t-elle après soi ?\
-> Eh bien ! filles d'enfer, vos mains sont-elles prêtes ?\
+> Quels démons, quels serpents traîne-t-elle après soi ?\
+> Hé bien ! filles d'enfer, vos mains sont-elles prêtes ?\
 > Pour qui sont ces serpents qui sifflent sur vos têtes ?
 >
 > — Jean Racine, *Andromaque* (1667), acte V, scène 5. *M'environne : m'entoure. Elle : Hermione. Les filles d'enfer : les Furies, déesses de la vengeance, coiffées de serpents.*

@@ -14,7 +14,7 @@ Dans une circonscription, il y a 100 000 inscrits. Au 1er tour, seuls 45 000 vot
 
 2\. Le candidat A a 24 000 voix, plus de la moitié des exprimés. Il est élu dès le 1er tour : [choix ex1-b] ○ oui ○ non
 
-3\. Le candidat B a 11 000 voix. Il peut se présenter au 2nd tour : [choix ex1-c] ○ oui ○ non
+3\. Le candidat B a 8 000 voix. Il peut se présenter au 2nd tour : [choix ex1-c] ○ oui ○ non
 
 4\. La candidate C a 13 000 voix. Elle peut se présenter au 2nd tour : [choix ex1-d] ○ oui ○ non
 
@@ -44,5 +44,7 @@ d) Avec un scrutin majoritaire, où la liste arrivée en tête prend tous les si
 ## Exercice 3 : Argumenter
 
 Rédige 4 à 5 lignes : donne un avantage et un inconvénient du scrutin majoritaire, chacun avec une raison.
+
+*Exemple, sur un autre sujet :* un avantage du vote par correspondance : il est simple, car on vote sans se déplacer ; un inconvénient : le secret du vote est plus difficile à garantir.
 
 [rédaction ex3-a 5 lignes]

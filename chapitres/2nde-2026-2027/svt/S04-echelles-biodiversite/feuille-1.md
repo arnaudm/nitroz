@@ -18,7 +18,7 @@ Coche l'échelle de biodiversité de chaque observation. *Exemple :* les groupes
 
 Coche la bonne réponse. *Exemple :* deux bergers allemands ont des chiots fertiles → une seule espèce.
 
-a) Un cheval et une ânesse ont un mulet, qui est stérile. Le cheval et l'âne forment : [choix ex2-a] ○ une seule espèce ○ deux espèces
+a) Un âne et une jument ont un mulet, qui est stérile. L'âne et le cheval forment : [choix ex2-a] ○ une seule espèce ○ deux espèces
 
 b) Un caniche et un labrador ont des chiots qui, adultes, auront à leur tour des chiots. Ils forment : [choix ex2-b] ○ une seule espèce ○ deux espèces
 

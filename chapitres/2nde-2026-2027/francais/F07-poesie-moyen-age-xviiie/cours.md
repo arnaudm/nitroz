@@ -45,7 +45,7 @@ Tout passe : profite du moment.
 [colonne]
 
 ::: exemple Ronsard, « Mignonne, allons voir si la rose » (1553)
-« Cueillez, cueillez votre jeunesse : / Comme à cette fleur, la vieillesse / Fera ternir votre beauté. »
+« Cueillez, cueillez votre jeunesse : / Comme à cette fleur la vieillesse / Fera ternir votre beauté. »
 - **Carpe diem** : *Cueillez votre jeunesse*.
 - **La fuite du temps** : la vieillesse fera *ternir* la beauté, comme la rose fanée.
 :::

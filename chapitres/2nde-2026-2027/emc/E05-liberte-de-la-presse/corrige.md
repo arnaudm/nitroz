@@ -54,7 +54,7 @@ ex1-c = l'Arcom
 ex1-d = supprimée
 :::
 
-1. **La comparer avec une autre source indépendante**. · 2. **Une ONG** : une organisation non gouvernementale. · 3. **L'Arcom**. · 4. **Supprimée** : les régimes autoritaires contrôlent l'information.
+2. **Une ONG** : une organisation non gouvernementale. · 4. **Supprimée** : les régimes autoritaires contrôlent l'information.
 
 ## Exercice 2
 
@@ -65,7 +65,7 @@ ex2-c = 1
 ex2-d = 3
 :::
 
-Le signalement (c), la vérification (b), la rédaction (d), la publication (a) : on ne publie jamais avant d'avoir vérifié.
+On ne publie jamais avant d'avoir vérifié.
 
 ## Exercice 3
 
@@ -79,7 +79,7 @@ ex3-c
 :::
 
 1. **liberté, pluralisme, indépendance** : « la liberté, le pluralisme et l'indépendance des médias ».
-2. **L'autocensure** : ils renoncent eux-mêmes. L'arrestation des journalistes, elle, relève de la censure.
+2. **L'autocensure** : il renonce lui-même. L'arrestation des journalistes, elle, relève de la censure.
 3. Réponse modèle :
 
 *En France, la Constitution protège « la liberté, le pluralisme et l'indépendance des médias ». Dans le pays du document 2, rien de cela n'existe : toutes les chaînes appartiennent à l'État et ne montrent que ses réussites.*

@@ -34,6 +34,8 @@ d) La quantité offerte à 3 € : [nombre ex2-d court]
 
 ## Exercice 3 : Ce que montrent les courbes
 
+*Exemple :* quand le prix des fraises passe de 6 € à 3 €, la quantité offerte baisse.
+
 1\. Quand le prix des fraises passe de 3 € à 6 €, la quantité demandée : [choix ex3-a] ○ augmente ○ baisse
 
 2\. La courbe qui monte quand le prix augmente : [choix ex3-b] ○ la demande ○ l'offre

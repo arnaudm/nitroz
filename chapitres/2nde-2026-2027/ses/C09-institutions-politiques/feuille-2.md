@@ -33,6 +33,8 @@ c) Le vote par lequel l'Assemblée nationale peut renverser le Gouvernement : [t
 >
 > — Max Weber, *Le Savant et le politique*
 
+*Exemple :* dans cette phrase, ce sur quoi l'État exerce ce monopole → un territoire.
+
 1\. Dans cette phrase, ce que l'État est le seul à pouvoir utiliser : [choix ex3-a] ○ la force ○ l'argent ○ les médias
 
 2\. Un policier qui arrête un voleur et un voleur qui frappe un passant emploient tous les deux la force. Explique avec le texte pourquoi on n'accepte que la force du policier.

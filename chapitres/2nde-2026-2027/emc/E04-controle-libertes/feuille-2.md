@@ -35,13 +35,13 @@ Coche Vrai ou Faux. Corrige chaque phrase fausse sur sa ligne.
 
 ## Exercice 3 : Peut-on limiter une liberté ?
 
-> **Document 1 :** « L'exercice de ces libertés comportant des devoirs et des responsabilités peut être soumis à certaines formalités, conditions, restrictions ou sanctions prévues par la loi, qui constituent des mesures nécessaires, dans une société démocratique, à la sécurité nationale, à l'intégrité territoriale ou à la sûreté publique, à la défense de l'ordre et à la prévention du crime […]. »
+> **Document 1 :** « L'exercice de ces droits ne peut faire l'objet d'autres restrictions que celles qui, prévues par la loi, constituent des mesures nécessaires, dans une société démocratique, à la sécurité nationale, à la sûreté publique, à la défense de l'ordre et à la prévention du crime […]. »
 >
-> — Convention européenne des droits de l'homme, 1950, article 10 (liberté d'expression), paragraphe 2
+> — Convention européenne des droits de l'homme, 1950, article 11 (liberté de réunion), paragraphe 2
 
 > **Document 2 :** des groupes annoncent sur les réseaux sociaux qu'ils viendront « casser » pendant une manifestation. Le préfet interdit la manifestation pour le seul samedi prévu. Une association saisit le juge : elle estime que sa liberté de manifester est atteinte. *(Situation écrite pour l'exercice.)*
 
-Réponds avec les documents. *Exemple :* la liberté protégée par l'article 10 → la liberté d'expression
+Réponds avec les documents. *Exemple :* la liberté protégée par l'article 11 → la liberté de réunion
 
 1\. D'après le document 1, les restrictions doivent être prévues par : [texte ex3-a moyen]
 

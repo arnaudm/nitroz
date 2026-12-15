@@ -86,7 +86,7 @@ ex1-e = Faux
 ::: correction
 ex2-a = $n+1$
 ex2-b = $2n+3$
-ex2-c = $3n+3$
+ex2-c = $3n+3$ | $3(n+1)$
 ex2-d = impair
 :::
 

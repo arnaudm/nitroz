@@ -35,7 +35,6 @@ ex3-b = 2 km
 ex3-c = un aléa, sans risque
 :::
 
-a) **900** km.
 b) **2 km** : 20 %, c'est 20 sur 100, soit 2 sur 10.
 c) **Un aléa, sans risque** : rien n'est menacé. Si une maison y était construite, il y aurait un risque.
 
@@ -58,7 +57,7 @@ ex1-c = un aléa menace des personnes ou des biens
 ## Exercice 2
 
 ::: correction
-ex2-a = 500
+ex2-a = 500 {unité milliards de tonnes | milliards}
 ex2-b = très lentement, par l'érosion des roches
 ex2-c
   Attendu : le sable des plages est **apporté** par les cours d'eau, qui le transportent depuis les roches érodées ; si on le prélève dans les rivières, **moins de sable arrive** jusqu'à la mer ; les plages ne sont plus **réalimentées**, les vagues les érodent et elles reculent.

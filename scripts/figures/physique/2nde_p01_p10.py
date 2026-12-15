@@ -16,7 +16,7 @@ def out(chapter, name):
 
 
 def fmt(v):
-    return f'{v:.3f}'.rstrip('0').rstrip('.').replace('.', ',')
+    return f'{v:.3f}'.rstrip('0').rstrip('.').replace('.', ',').replace('-', '−')
 
 
 def arrowhead_x(s, x, y):

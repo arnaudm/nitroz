@@ -23,7 +23,7 @@ Seul l'État a le droit d'utiliser la force, et on l'accepte.
 | **Président de la République** | élu pour **5 ans** au suffrage universel **direct** ; deux mandats de suite au plus | nomme le Premier ministre ; peut **dissoudre** l'Assemblée nationale |
 | **Gouvernement** | le **Premier ministre** et les ministres | « **détermine et conduit la politique de la nation** » ; fait appliquer les lois |
 | **Parlement** | **Assemblée nationale** : **577** députés, élus pour 5 ans au suffrage direct ; **Sénat** : **348** sénateurs, élus pour 6 ans au suffrage **indirect** | **vote la loi**, **contrôle** le Gouvernement |
-| **Conseil constitutionnel** | **9** membres, nommés pour 9 ans | vérifie que les lois respectent la **Constitution** |
+| **Conseil constitutionnel** | **9** membres nommés pour 9 ans | vérifie que les lois respectent la **Constitution** |
 | **Autorité judiciaire** | les juges | **juge** les litiges et les délits, protège la liberté individuelle |
 
 ## 3. La séparation des pouvoirs

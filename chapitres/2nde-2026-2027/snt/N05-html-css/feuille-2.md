@@ -23,7 +23,7 @@ a) Le code d'un lien « Accueil » vers `https://www.example.org` : [choix ex2-a
 ○ `<a href="https://www.example.org">Accueil</a>`\
 ○ `<a>https://www.example.org Accueil</a>`
 
-b) Pour écrire les paragraphes en bleu, `p { color: ...; }`. La valeur qui remplace les points : [texte ex2-b moyen]
+b) Pour écrire les paragraphes en bleu, `p { color: ...; }`. La valeur qui remplace les points, le nom de la couleur en anglais : [texte ex2-b moyen]
 
 c) Le nom de l'attribut qui donne l'adresse de destination d'un lien : [texte ex2-c moyen]
 

@@ -68,14 +68,13 @@ ex2-b = 6
 ex2-c = non
 :::
 
-a) **1** : seule la 6e lettre change, A chez Inès, C chez Malik.
-b) **6**.
+a) et b) **1** différence, en **6**e position : A chez Inès, C chez Malik.
 c) **Non** : une seule lettre différente suffit à changer la séquence, donc l'information.
 
 ## Exercice 3
 
 ::: correction
-ex3-a = 6
+ex3-a = 6 {unité milliards}
 ex3-b
   Attendu : l'information est dans l'**ordre** des nucléotides (la **séquence**) ; en changeant l'ordre des 4 lettres sur de longues séquences, on obtient un très grand nombre de gènes différents.
   Accepté : la comparaison avec l'alphabet qui écrit tous les mots ; « chaque gène a sa propre suite de lettres ».

@@ -38,7 +38,7 @@ L'intendant, c'est le représentant du roi dans une province.
 
 ## 2. Le roi et les religions
 
-Les **guerres de Religion** (1562-1598) opposent catholiques et protestants. En **1598**, **Henri IV** signe l'**édit de Nantes** : les protestants ont la **liberté de conscience** et un culte limité. En **1685**, **Louis XIV** le **révoque** : le protestantisme est interdit, au moins **200 000** protestants s'exilent.
+Les **guerres de Religion** (1562-1598) opposent catholiques et protestants. En **1598**, **Henri IV** signe l'**édit de Nantes** : les protestants ont la **liberté de conscience** et un culte limité. En **1685**, **Louis XIV** le **révoque** : le protestantisme est interdit, **150 000 à 200 000** protestants s'exilent.
 
 ::: explication
 La liberté de conscience, c'est le droit de croire ce qu'on veut sans être poursuivi. Pour Louis XIV, un royaume uni doit avoir une seule religion, celle du roi : « une foi, une loi, un roi ». Avant la révocation, des soldats logés de force chez les protestants les poussent à se convertir : les dragonnades.

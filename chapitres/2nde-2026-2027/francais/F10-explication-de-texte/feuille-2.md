@@ -58,7 +58,7 @@ Coche l'étape que fait chaque phrase. *Exemple :* « Le mot *nuit* revient troi
 >
 > — Jean de La Fontaine, *Fables* (1668), livre I, fable 22. *Un roitelet : un tout petit oiseau. D'aventure : par hasard. Brave : défie. L'aquilon : un vent violent ; le zéphyr : un vent doux. La compassion : la pitié. L'empire des morts : le monde souterrain.*
 
-1\. « mon front, au Caucase pareil » : quelle figure le chêne emploie-t-il pour parler de lui ? [texte ex3-a long]
+1\. « mon front, au Caucase pareil » : le mot « pareil » est l'outil de quelle figure ? [texte ex3-a long]
 
 2\. « Le plus terrible des enfants / Que le Nord eût portés jusque-là dans ses flancs » désigne : [choix ex3-b] ○ le vent ○ le chêne ○ le roseau
 

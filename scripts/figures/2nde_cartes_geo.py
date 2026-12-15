@@ -137,8 +137,13 @@ def choropleth(values, classes, labels, numeros, legend_title, source):
         fill = classes[k] if k is not None else '#e4e4e4'
         d = ''.join(d_of(r, PW, 0.15) for r in rings(f['geometry']))
         b.append(f'<path d="{d}" style="fill:{fill};stroke:#fff;stroke-width:0.25"/>')
-    for s, la, lo in numeros:
+    for s, la, lo, *pt in numeros:
         x, y = PW(la, lo)
+        if pt:
+            # pays trop petit pour sa pastille : pastille à côté, reliée au pays par un trait
+            px, py = PW(*pt)
+            b.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{px:.1f}" y2="{py:.1f}" style="stroke:{INK};stroke-width:0.6"/>')
+            b.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="1" style="fill:{INK};stroke:#fff;stroke-width:0.3"/>')
         if len(s) <= 2:
             b.append(badge(x, y, s))
         else:
@@ -176,7 +181,7 @@ def g04(out):
     noms = [('Niger', 17, 9), ('Inde', 22, 79), ('Japon', 38, 139), ('Chine', 33, 104), ('France', 47, 2.5),
             ('Brésil', -10, -52), ('Nigeria', 9, 8)]
     write(out, 'fecondite-monde', choropleth(vals, SEQ4, labels, [], title, src))
-    nums = [('1', 17, 9), ('2', 22, 79), ('3', 35, 143.5), ('4', -10, -52), ('5', 47, 2.5)]
+    nums = [('1', 17, 9), ('2', 22, 79), ('3', 31, 151, 36.5, 139), ('4', -10, -52), ('5', 50, -14, 46.6, 2.4)]
     write(out, 'fecondite-monde-numeros', choropleth(vals, SEQ4, labels, nums, title, src))
     for n, la, lo in noms:
         print(n, tfr.get({'Niger': 'NER', 'Inde': 'IND', 'Japon': 'JPN', 'Chine': 'CHN', 'France': 'FRA', 'Brésil': 'BRA', 'Nigeria': 'NGA'}[n]))
@@ -234,7 +239,7 @@ def g05(out):
     title = 'Indice de développement humain (IDH) en 2025'
     src = 'Source : PNUD, Rapport sur le développement humain 2026'
     write(out, 'idh-monde', choropleth(vals, IDH4, labels, [], title, src))
-    nums = [('1', -10, -52), ('2', 22, 79), ('3', 17, 9), ('4', 47, 2.5), ('5', -29, 24.5)]
+    nums = [('1', -10, -52), ('2', 22, 79), ('3', 17, 9), ('4', 50, -14, 46.6, 2.4), ('5', -29, 24.5)]
     write(out, 'idh-monde-numeros', choropleth(vals, IDH4, labels, nums, title, src))
     for c in ('BRA', 'IND', 'NER', 'FRA', 'ZAF'):
         print(c, vals.get(c))

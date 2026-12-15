@@ -45,6 +45,19 @@ Priorité : ★★★ essentiel pour la suite (1ère, terminale) et très prése
 - **Le thème 3 dit que l'animal est institué « objet de droit »**. Le Code civil dit, depuis la loi du 16 février 2015 (art. 515-14), que les animaux sont « des êtres vivants doués de sensibilité » ; E08 enseigne cette formule, celle du droit, et ne reprend pas l'expression du programme.
 - **L'arrêté du 19 juin 2024 modifiant l'arrêté du 29 mai 2024** (cité « arrêté du 29-5-2024 modifié » par le BO n° 27 de 2025) n'a pas pu être lu : son texte n'est ni sur une page du BO accessible ni cité ailleurs (seul le site de l'IH2EF le mentionne, sans le détailler). On ne sait pas s'il touche la partie de 2nde.
 
+## Couverture du programme (relecture du 15/12/2026)
+
+Confrontée aux pages 25-26 du BO n° 24 de 2024 : chaque contenu d'enseignement a au moins une question, sauf ce qui suit.
+
+- **Manques** (une règle pourrait les corriger, à ajouter à une prochaine reprise) :
+  - l'article 31 de la loi de 1905 (E02) : dans le cours, sans question ;
+  - la « réinformation » (E07) : dans le cours, sans question ;
+  - le Code européen des bonnes pratiques contre la désinformation (2018), et la régulation au niveau mondial (E07) : absents ;
+  - la loi Pleven (1972) et le négationnisme sont questionnés, mais aucune question ne demande le nom ou la date de la loi Pleven (E06) ;
+  - le maintien des droits civiques des détenus (droit de vote) n'est qu'une réponse acceptée en E04, feuille 2, exercice 2 ;
+  - l'influence des groupes de pression sur les politiques de santé ou d'environnement (E09) : définis et questionnés, sans étude d'enquête.
+- **Écarté** : la rencontre de journalistes, la recherche documentaire et l'action d'élève (écodélégués, CVL) demandent une production libre hors du site ; les fiches n'en gardent que le savoir.
+
 ## Sources
 - Programme : BO n° 24 du 13 juin 2024, https://education.gouv.fr/sites/default/files/Bulletin_officiel_MENJS_2024_06_13_BO24-1718196134.pdf (art. 3 p. 3, 2nde p. 25-26 du PDF)
 - Arrêté pour la Nouvelle-Calédonie : BO n° 27 du 3 juillet 2025, https://www.education.gouv.fr/sites/default/files/boenjs_27.pdf (p. 14)
@@ -63,3 +76,12 @@ Priorité : ★★★ essentiel pour la suite (1ère, terminale) et très prése
 - Loi Pleven (1972), loi Gayssot (1990) : CNCDH, https://www.cncdh.fr/sites/default/files/2023-06/Panorama%20de%20la%20l%C3%A9gislation%20-%20Annexe%20Rapport%202022%20Lutte%20contre%20le%20racisme.pdf ; motifs de la provocation à la haine : https://www.justice.fr/fiche/provocation-haine-violence-discrimination
 - Pharos : https://www.service-public.gouv.fr/particuliers/vosdroits/F47157
 - Accord de Paris : rapport du Sénat n° 652 (2015-2016), https://www.senat.fr/rap/a15-652/a15-652_mono.html ; https://www.ecologie.gouv.fr/actualites/climat-laccord-paris-10-ans ; répertoire des représentants d'intérêts : https://www.hatvp.fr/le-repertoire/
+- Arrêt Benjamin, texte de la décision (deux arrêtés du maire annulés) : https://www.conseil-etat.fr/fr/arianeweb/CE/decision/1933-05-19/17413 ; la formule « la liberté est la règle, la restriction de police l'exception » est celle du commissaire du gouvernement (page de l'arrêt citée plus haut)
+- Constitution (art. 1er, 34, 55, 66, 66-1) : https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur
+- Convention européenne des droits de l'homme (Rome, 4 novembre 1950 ; art. 3, 10 et 11) : https://www.echr.coe.int/documents/d/echr/convention_fra
+- Droit de vote des détenus (perdu seulement par une condamnation à la privation des droits civiques) : https://www.service-public.gouv.fr/particuliers/vosdroits/F1227 ; Contrôleur général des lieux de privation de liberté (loi du 30 octobre 2007) : https://www.cglpl.fr/accueil/faq/
+- Règlement sur les services numériques, applicable à toutes les plateformes depuis le 17 février 2024 : https://www.economie.gouv.fr/actualites/numerique-le-reglement-sur-les-services-numeriques-entre-en-vigueur
+- Code civil, art. 515-14 : créé par la loi n° 2015-177 du 16 février 2015 (question écrite AN n° 1957, 15e législature, https://questions.assemblee-nationale.fr/q15/15-1957QE.htm) ; sa rédaction, « Les animaux sont des êtres vivants doués de sensibilité. Sous réserve des lois qui les protègent, les animaux sont soumis au régime des biens. », lue dans le texte adopté par l'Assemblée nationale, https://www.assemblee-nationale.fr/14/pdf/ta/ta0467.pdf
+- Grande-Synthe (Conseil d'État, 1er juillet 2021 ; « l'objectif de réduction issu de l'Accord de Paris, de - 40 % par rapport au niveau de 1990 », mesures avant le 31 mars 2022) : https://conseil-etat.fr/actualites/emissions-de-gaz-a-effet-de-serre-le-conseil-d-etat-enjoint-au-gouvernement-de-prendre-des-mesures-supplementaires-avant-le-31-mars-2022
+- Conseil des délégués pour la vie lycéenne : https://www.education.gouv.fr/reussir-au-lycee/vie-lyceenne-41546
+- Mésinformation, désinformation, malinformation : CLEMI, https://www.clemi.fr/ressources/ressources-pedagogiques/savoir-analyser-les-desordres-informationnels ; éduscol, https://eduscol.education.gouv.fr/5997/lutter-contre-les-manipulations-de-l-information-et-les-ingerences-numeriques-etrangeres

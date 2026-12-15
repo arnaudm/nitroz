@@ -21,8 +21,7 @@ ex2-c = Physique
 ex2-d = Moral
 :::
 
-- a) **Physique** : le visage. · b) **Moral** : deux traits de caractère.
-- c) **Physique** : le vêtement fait partie du portrait physique. · d) **Moral** : l'honnêteté.
+- c) **Physique** : le vêtement fait partie du portrait physique.
 
 ## Exercice 3
 
@@ -39,7 +38,7 @@ ex3-d
 1. **15** : « d'une quinzaine d'années environ ».
 2. **De la campagne** : « un gars de la campagne ».
 3. **comme un chantre de village** : la comparaison le rattache encore à la campagne.
-4. Réponse modèle : *Charles est un garçon timide et mal à l'aise : il reste « dans l'angle, derrière la porte » et il a l'air « fort embarrassé ». Ses vêtements trop petits, qui laissent voir « des poignets rouges habitués à être nus », montrent un paysan qui n'est pas à sa place au collège.*
+4. Réponse modèle : *Charles est un garçon timide et mal à l'aise : il reste « dans l'angle, derrière la porte » et il a l'air « fort embarrassé ». Ses vêtements trop petits, qui laissent voir « des poignets rouges habitués à être nus », montrent un garçon de la campagne qui n'est pas à sa place au collège.*
 
 ::: erreurs-frequentes
 - Recopier les détails du portrait sans dire ce qu'ils révèlent du personnage.
@@ -82,8 +81,8 @@ ex3-a = trapu ; carré {dans l'ordre}
 ex3-b = dangereux
 ex3-c = une métaphore
 ex3-d
-  Attendu : deux détails physiques cités entre guillemets (« trapu, carré », « larges épaules », « l'expression calme et dévoratrice », « basilic », « tanné ») mis en relation avec le caractère : un homme **dur**, **dangereux**, **avare** ou rusé ; et l'idée que Balzac l'écrit lui-même : « Cette figure annonçait » son caractère.
-  Accepté : « son corps massif montre sa force et sa solidité » ; « ses yeux dévorent comme il dévore l'argent » ; une réponse qui cite « un caractère de bronze » comme conclusion.
+  Attendu : deux détails physiques cités entre guillemets (« trapu, carré », « larges épaules », « l'expression calme et dévoratrice », « basilic », « tanné ») mis en relation avec le caractère : un homme **dur**, **dangereux**, **avare** ou rusé.
+  Accepté : « Cette figure annonçait » cité pour montrer que Balzac le dit lui-même ; « son corps massif montre sa force et sa solidité » ; « ses yeux dévorent comme il dévore l'argent » ; une réponse qui cite « un caractère de bronze » comme conclusion.
   À revoir : un seul détail ; un portrait physique recopié sans lien avec le caractère ; dire que Grandet est doux ou généreux.
 :::
 

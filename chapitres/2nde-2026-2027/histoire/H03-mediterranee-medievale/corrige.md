@@ -35,7 +35,6 @@ ex3-e
   À revoir : une réponse qui parle de la première croisade de 1095 ; « pour attaquer Constantinople ».
 :::
 
-1. **Bernard de Clairvaux**, un moine très écouté, en **1146**.
 2. **La Terre sainte**, où Jésus a vécu : « la terre de promesse ».
 3. Il veut que les chevaliers **cessent de se battre entre eux** et partent pour la Terre sainte. Il interdit au contraire de persécuter les Juifs.
 4. Réponse modèle : *En 1144, les musulmans ont repris Édesse, un des États latins d'Orient. Bernard craint pour Jérusalem : à la demande du pape, il appelle les chevaliers à partir pour une deuxième croisade.*

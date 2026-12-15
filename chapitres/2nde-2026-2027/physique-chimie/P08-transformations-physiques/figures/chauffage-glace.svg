@@ -20,10 +20,10 @@
 <line x1="263.714" y1="170" x2="263.714" y2="26" class="pointille"/>
 <line x1="280" y1="170" x2="280" y2="26" class="pointille"/>
 <text x="280" y="185" text-anchor="middle" class="mesure" style="font-size:11px">14</text>
-<text x="47" y="174" text-anchor="end" class="mesure" style="font-size:11px">-20</text>
+<text x="47" y="174" text-anchor="end" class="mesure" style="font-size:11px">−20</text>
 <line x1="52" y1="158" x2="280" y2="158" class="pointille"/>
 <line x1="52" y1="146" x2="280" y2="146" class="pointille"/>
-<text x="47" y="150" text-anchor="end" class="mesure" style="font-size:11px">-10</text>
+<text x="47" y="150" text-anchor="end" class="mesure" style="font-size:11px">−10</text>
 <line x1="52" y1="134" x2="280" y2="134" class="pointille"/>
 <line x1="52" y1="122" x2="280" y2="122" class="pointille"/>
 <text x="47" y="126" text-anchor="end" class="mesure" style="font-size:11px">0</text>

@@ -44,7 +44,7 @@ Pouvoir séparé de la religion, droits écrits, règles rangées : c'est ainsi 
 2. Le juge vérifie : l'interdiction était-elle **nécessaire** pour éviter des troubles ?
 3. Non : le **Conseil d'État annule** l'interdiction du maire.
 
-« La liberté est la règle, la restriction de police l'exception. »
+« La liberté est la règle, la restriction de police l'exception » (le commissaire du gouvernement).
 :::
 
 ::: explication

@@ -14,7 +14,7 @@ a) Le prix d'un sandwich passe de 4 € à 5 € : [nombre ex1-a court] %
 
 b) Un salaire passe de 2 000 € à 1 900 € : [nombre ex1-b court] %
 
-c) Le PIB de la France passe de 2 833,8 milliards d'euros en 2023 à 2 935,2 milliards en 2024 (arrondis au dixième) : [nombre ex1-c court] %
+c) Le PIB de la France passe de 2 833,8 milliards d'euros en 2023 à 2 935,2 milliards en 2024. Arrondis au dixième : [nombre ex1-c court] %
 
 ## Exercice 2 : Lire une série chronologique
 
@@ -35,6 +35,8 @@ Réponds avec le graphique. Arrondis les coefficients au dixième.
 ## Exercice 3 : En valeur ou en volume ?
 
 En 2024, le PIB de la France augmente de 3,6 % en valeur et de 1,5 % en volume (INSEE).
+
+*Exemple :* en 2025, le PIB augmente de 1,9 % en valeur et de 0,8 % en volume : la croissance de 2025 est de 0,8 %.
 
 1\. La croissance économique de la France en 2024 : [choix ex3-a] ○ 3,6 % ○ 1,5 %
 

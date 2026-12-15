@@ -25,9 +25,11 @@ La courbe monte : croissante. Elle descend : décroissante.
 
 [colonne]
 
-[figure variations-cours 44mm]
+[figure variations-cours 38mm]
 
 Cette fonction est croissante sur $[-3 \,;\, -1]$, décroissante sur $[-1 \,;\, 2]$, croissante sur $[2 \,;\, 4]$.
+
+Elle l'est même **strictement** : $a < b$ donne $f(a) < f(b)$, ou $f(a) > f(b)$. Les flèches d'un tableau de variations sont toujours strictes.
 ::::
 
 ## 2. Le tableau de variations
@@ -56,10 +58,10 @@ En haut les $x$, en bas les hauteurs, et des flèches qui montent ou descendent.
 
 ::: methode Comparer deux images
 Si $a$ et $b$ sont dans un intervalle où $f$ est :
-- **croissante** : $f(a)$ et $f(b)$ sont dans le **même ordre** que $a$ et $b$ ;
-- **décroissante** : l'ordre est **inversé**.
+- **strictement croissante** : $f(a)$ et $f(b)$ sont dans le **même ordre** que $a$ et $b$ ;
+- **strictement décroissante** : l'ordre est **inversé**.
 
-Ici, $f$ est décroissante sur $[-1 \,;\, 2]$ et $0 < 1$, donc $f(0) > f(1)$.
+Ici, $f$ est strictement décroissante sur $[-1 \,;\, 2]$ et $0 < 1$, donc $f(0) > f(1)$.
 :::
 
 ::: explication
@@ -83,7 +85,7 @@ Ci-dessus, sur $[-3 \,;\, 4]$ : le maximum est $3$, atteint en $x = -1$ ; le min
 ::: explication
 Le maximum, c'est l'altitude du plus haut sommet du trajet ; il est atteint à un endroit précis, en $x = -1$. Le minimum, c'est l'altitude de la vallée la plus basse.
 
-Attention à l'intervalle : sur $[2 \,;\, 4]$ seulement, le plus haut point est au bout, en $x = 4$, et le maximum vaut 2.
+Regarde bien l'intervalle : sur $[2 \,;\, 4]$ seulement, le plus haut point est au bout, en $x = 4$, et le maximum vaut 2.
 
 [plus simple]
 

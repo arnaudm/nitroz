@@ -49,8 +49,8 @@ Réponds avec le diagramme. *Exemple :* part des salariés qui travaillent dans 
 
 1\. Part des salariés qui travaillent dans une microentreprise : [nombre ex3-a court] %
 
-2\. Part des salariés qui travaillent dans une entreprise de 250 personnes ou plus (ETI et grandes entreprises) : [nombre ex3-b court] %
+2\. Part des salariés qui travaillent dans une ETI ou une grande entreprise : [nombre ex3-b court] %
 
-3\. Les microentreprises sont 97 % des entreprises, mais n'emploient que 17 % des salariés. Explique pourquoi avec tes mots.
+3\. Les microentreprises sont 96 % des entreprises, mais n'emploient que 17 % des salariés. Explique pourquoi avec tes mots.
 
 [rédaction ex3-c 2 lignes]

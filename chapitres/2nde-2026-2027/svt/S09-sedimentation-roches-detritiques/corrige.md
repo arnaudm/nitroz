@@ -19,7 +19,6 @@ ex2-a = dépôt ; enfouissement ; compaction ; cimentation {dans l'ordre, articl
 ex2-b = eau {article, presque}
 :::
 
-a) Le sédiment se **dépose**, il est **enfoui** sous d'autres dépôts, puis **compacté** par leur poids, et enfin **cimenté**.
 b) **Eau** : les grains se serrent et l'eau entre eux est chassée.
 
 ## Exercice 3
@@ -62,9 +61,7 @@ ex2-b = conglomérat | poudingue {article, presque}
 ex2-c = pélite | argilite {article, presque}
 :::
 
-a) **Grès** : des sables cimentés.
 b) **Conglomérat** : des galets cimentés. Quand les galets sont arrondis, on l'appelle aussi poudingue.
-c) **Pélite** : des particules très fines.
 
 ## Exercice 3
 
@@ -76,7 +73,6 @@ ex3-b
   À revoir : un milieu marin ; un torrent ; une réponse sans comparaison avec aujourd'hui.
 :::
 
-1. **Un lac calme**.
 2. Réponse modèle : aujourd'hui, les particules très fines ne se déposent que dans une eau calme, comme au fond des lacs. Les fossiles de poissons d'eau douce et de feuilles montrent une eau douce, entourée d'arbres. D'après le principe d'actualisme, cette pélite s'est donc formée au fond d'un ancien lac.
 
 ::: erreurs-frequentes

@@ -17,7 +17,6 @@ ex2-b = environ les trois quarts
 ex2-c = la chute d'une météorite ; un volcanisme intense
 :::
 
-a) **66** millions d'années.
 b) **Environ les trois quarts** : c'est ce qui en fait une extinction massive.
 c) **La chute d'une météorite** et **un volcanisme intense**. Les êtres humains n'existaient pas encore : ils sont apparus des dizaines de millions d'années plus tard.
 
@@ -66,7 +65,6 @@ ex1-h
 
 - a) **Faux** : la biodiversité évolue en permanence ; celle d'aujourd'hui n'est qu'une étape.
 - b) **Vrai** : c'est ce qui définit une crise biologique.
-- c) **Faux** : **66 millions** d'années.
 - d) **Faux** : elle s'observe aussi en quelques années, comme chez les moustiques résistants aux insecticides.
 
 ## Exercice 2
@@ -76,8 +74,7 @@ ex2-a = 40 {unité %}
 ex2-b = les amphibiens
 :::
 
-a) **40** % : le document dit « plus de 40 % ».
-b) **Les amphibiens** : plus de 40 %, contre plus d'un tiers (environ 33 %) pour les mammifères marins.
+b) **Les amphibiens** : le document donne « plus de 40 % » pour eux, « plus d'un tiers » pour les mammifères marins.
 
 ## Exercice 3
 
@@ -94,6 +91,6 @@ ex3-b
 
 ::: erreurs-frequentes
 - Confondre 66 millions d'années et 66 000 ans.
-- Comparer « plus de 40 % » et « plus d'un tiers » sans convertir : un tiers, c'est environ 33 %.
+- Lire « plus de 40 % » comme « 40 espèces » : c'est une part, 40 sur 100.
 - Ne donner qu'un point commun, ou qu'une différence : la question demande les deux.
 :::

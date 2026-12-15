@@ -34,7 +34,7 @@ c) Le taux de variation du PIB en valeur entre 2022 et 2025, lu sur l'indice : [
 
 ## Exercice 3 : Un taux de variation cumulé
 
-Le PIB de la France en volume augmente de 2,7 % en 2022, de 1,6 % en 2023 et de 1,5 % en 2024 (INSEE). On cherche de combien il augmente en tout, de la fin de 2021 à la fin de 2024.
+Le PIB de la France en volume augmente de 2,7 % en 2022, de 1,6 % en 2023 et de 1,5 % en 2024 (INSEE). On cherche de combien il augmente en tout entre 2021 et 2024.
 
 1\. Écris tes étapes, une par ligne.
 

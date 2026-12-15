@@ -24,7 +24,6 @@ ex2-c = fertile | féconde
 
 a) **Deux espèces** : le mulet est stérile, la descendance n'est pas fertile.
 b) **Une seule espèce** : les chiots sont fertiles. Toutes les races de chien sont une même espèce.
-c) **Fertile** : les petits doivent pouvoir se reproduire à leur tour.
 
 ## Exercice 3
 
@@ -58,12 +57,12 @@ ex1-d = stérile
 ## Exercice 2
 
 ::: correction
-ex2-a = 7,5
+ex2-a = 7,5 {unité millions}
 ex2-b = environ 14
 :::
 
 a) $8{,}7 - 1{,}2 =$ **7,5** millions d'espèces.
-b) **Environ 14** : si 86 % restent à décrire, $100 - 86 = 14$ sont déjà décrites, environ une sur sept.
+b) **Environ 14** : $1{,}2 \div 8{,}7 \approx 0{,}14$, soit environ 14 espèces décrites sur 100, une sur sept.
 
 ## Exercice 3
 
@@ -80,6 +79,6 @@ ex3-b
 
 ::: erreurs-frequentes
 - Soustraire dans le mauvais sens : on part du total estimé, 8,7 millions.
-- Lire « 86 % » comme la part des espèces connues : c'est la part qui reste **à découvrir**.
+- Diviser dans le mauvais sens : la part des espèces décrites, c'est 1,2 million **sur** 8,7 millions.
 - Utiliser *allèle* comme un synonyme de *gène* : l'allèle est une **version** du gène.
 :::

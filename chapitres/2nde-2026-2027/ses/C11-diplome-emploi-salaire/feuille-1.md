@@ -45,4 +45,6 @@ c) Comparé à celui des bac+2 ou plus, le taux de chômage des personnes sans d
 
 Explique pourquoi on dit que poursuivre ses études est un investissement : donne un coût et un gain.
 
+*Exemple, pour un autre investissement :* acheter un vélo coûte 300 € aujourd'hui, mais fait économiser chaque mois le prix des tickets de bus.
+
 [rédaction ex3-a 3 lignes]

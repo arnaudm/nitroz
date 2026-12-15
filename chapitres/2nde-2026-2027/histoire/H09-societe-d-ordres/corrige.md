@@ -37,8 +37,7 @@ ex3-g
   À revoir : une réponse qui parle seulement de riches et de pauvres, sans parler de droits ou de privilèges ; « chaque ordre a un rôle, donc c'est juste ».
 :::
 
-1. **Charles Loyseau**, un juriste, en **1610**.
-2. a) **Clergé** · b) **Noblesse** · c) **Tiers état** : il « nourrit » le royaume par son travail.
+2. c) **Tiers état** : il « nourrit » le royaume par son travail.
 3. « **Qui est le plus ample** » : le tiers état rassemble l'immense majorité de la population.
 4. Réponse modèle : *Les trois ordres n'ont pas les mêmes droits. Le clergé et la noblesse ont des privilèges, comme ne pas payer la taille. Le tiers état, le plus nombreux, travaille et paie l'essentiel des impôts. Et on ne choisit pas son ordre : il dépend de la naissance.*
 
@@ -90,7 +89,7 @@ ex2-h
 ::: correction
 ex3-a = une œuvre littéraire d'un moraliste
 ex3-b = pauvre et sans mérite
-ex3-c = parchemins ; titres {sans ordre, article}
+ex3-c = parchemins | ses parchemins ; titres | ses titres {sans ordre, article}
 ex3-d
   Attendu : La Bruyère lui reproche d'être **inutile**, pauvre et sans mérite, mais **fier** de sa naissance ; il méprise les magistrats d'origine bourgeoise : la noblesse s'accroche à ses titres et à son rang face aux roturiers qui s'élèvent, c'est une **crispation**.
   Accepté : « il ne sert à rien mais se croit supérieur » ; « il ne vit que de son nom » ; « les nobles se raidissent pour défendre leur rang ».
@@ -99,7 +98,6 @@ ex3-d
 
 1. **Une œuvre littéraire d'un moraliste** : La Bruyère peint les mœurs de son temps pour les critiquer.
 2. **Pauvre et sans mérite** : « souvent sans toit, sans habits et sans aucun mérite ».
-3. Ses **parchemins** et ses **titres**, qui prouvent sa noblesse.
 4. Réponse modèle : *La Bruyère reproche à ce noble d'être inutile et pauvre, mais très fier d'être né gentilhomme. Il méprise les grands magistrats, venus de la bourgeoisie, et ne pense qu'à ses titres. Ce portrait montre une noblesse qui s'accroche à son rang face aux roturiers qui s'élèvent : la société d'ordres se crispe.*
 
 ::: pour-le-parent

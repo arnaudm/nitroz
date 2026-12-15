@@ -10,8 +10,6 @@ ex1-d = Droit
 ex1-e = Devoir
 :::
 
-Les droits : vivre dans un environnement sain (art. 1), s'informer et participer (art. 7). Les devoirs : préserver (art. 2), prévenir (art. 3), réparer (art. 4).
-
 ## Exercice 2
 
 ::: correction
@@ -55,7 +53,7 @@ ex1-c = des êtres vivants doués de sensibilité
 ex1-d = grave mais incertain
 :::
 
-1. **2005** : la Charte, écrite en 2004, est ajoutée à la Constitution l'année suivante. · 2. **Les quatre textes** à valeur constitutionnelle. · 3. **Des êtres vivants doués de sensibilité** (Code civil, art. 515-14). · 4. **Grave mais incertain**.
+1. **2005** : la Charte, écrite en 2004, est ajoutée à la Constitution l'année suivante. · 2. **Les quatre textes** à valeur constitutionnelle. · 3. **Des êtres vivants doués de sensibilité** (Code civil, art. 515-14).
 
 ## Exercice 2
 

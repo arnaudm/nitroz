@@ -39,7 +39,7 @@ Le **manque de qualification** est une cause du chômage.
 ::: definition
 À diplôme égal, le salaire varie avec l'**expérience**, le **type d'entreprise** (taille, secteur) et le **genre**. En 2024, dans le privé, à temps de travail égal, les femmes gagnent **14 %** de moins que les hommes (INSEE).
 
-L'accès aux diplômes est **socialement différencié** : **60 %** des enfants de cadres et professions intermédiaires sortent avec plus qu'un bac+2, contre **27 %** des enfants d'employés et d'ouvriers (INSEE, 2023-2025).
+L'accès aux diplômes est **socialement différencié** : **60 %** des enfants de cadres et professions intermédiaires sortent avec plus qu'un bac+2, contre **27 %** des enfants d'employés et d'ouvriers (sortis des études de 2022 à 2024, INSEE).
 :::
 
 [colonne]

@@ -9,7 +9,6 @@ ex1-c = Le mâle
 ex1-d = chimique
 :::
 
-- a) **La femelle** envoie le signal · b) **la phéromone** est le message · c) **le mâle** le reçoit et change de comportement : il vole vers elle.
 - d) **Chimique** : une phéromone est une molécule, captée par les antennes.
 
 ## Exercice 2
@@ -22,7 +21,6 @@ ex2-d = Visuel
 :::
 
 - c) **Chimique** : la piste d'odeur est faite de phéromones.
-- d) **Visuel** : la lumière se voit.
 
 ## Exercice 3
 
@@ -34,7 +32,6 @@ ex3-b
   À revoir : « la queue sert à se défendre » ; une réponse qui ne parle pas des descendants ou de la reproduction.
 :::
 
-a) Le dimorphisme **sexuel**.
 b) Réponse modèle : les paonnes préfèrent les mâles qui ont une grande queue. Ces mâles ont donc plus de descendants, qui héritent de leurs allèles. L'avantage pour la reproduction est plus fort que la gêne pour fuir : le caractère est conservé par la sélection sexuelle.
 
 ::: erreurs-frequentes

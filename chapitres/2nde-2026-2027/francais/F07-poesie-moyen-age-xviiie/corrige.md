@@ -74,8 +74,6 @@ ex2-c = classicisme {article, presque}
 ex2-d = Humanisme {article, presque}
 :::
 
-- a) **la Pléiade** · b) **la fin'amor** (ou l'amour courtois) · c) **le classicisme** · d) **l'Humanisme**
-
 ## Exercice 3
 
 ::: correction
@@ -91,7 +89,7 @@ ex3-e
 
 1. **Au XVe siècle** : Charles d'Orléans a vécu de 1394 à 1465.
 2. **Le temps a laissé son manteau** : le refrain ouvre le poème, revient au milieu et le ferme. C'est la règle du rondeau.
-3. **Une personnification** : le temps « laisse son manteau » et « s'habille » comme un homme.
+3. **Une personnification** : le temps « a laissé son manteau » et « s'est vêtu » comme une personne.
 4. **Le printemps** : le manteau de vent, de froid et de pluie (l'hiver) est quitté pour le soleil.
 5. Réponse modèle : *La nature se met en fête : le temps « s'est vêtu de broderie », comme pour une cérémonie, et l'eau des rivières porte des « gouttes d'argent d'orfèvrerie », qui brillent comme des bijoux. Tout chante et s'habille de neuf pour fêter le printemps.*
 

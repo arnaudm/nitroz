@@ -35,7 +35,7 @@ Coche Vrai ou Faux. Corrige chaque phrase fausse sur sa ligne.
 
 ## Exercice 3 : Étudier une décision de justice
 
-> **Document :** M. Benjamin devait donner une conférence à Nevers. Des syndicats d'instituteurs protestaient : selon eux, il les ridiculisait à chacune de ses interventions. Le maire de Nevers a donc interdit la réunion. Saisi, le Conseil d'État annule les arrêtés du maire. Le juge contrôle désormais de près les mesures de police qui limitent la liberté de réunion : « la liberté est la règle, la restriction de police l'exception ».
+> **Document :** M. Benjamin devait donner une conférence à Nevers. Des syndicats d'instituteurs protestaient : selon eux, il les ridiculisait à chacune de ses interventions. Le maire de Nevers a donc interdit la réunion. Saisi, le Conseil d'État annule les arrêtés du maire. Le juge contrôle désormais de près les mesures de police qui limitent la liberté de réunion. Le commissaire du gouvernement résume : « la liberté est la règle, la restriction de police l'exception ».
 >
 > — D'après « Conseil d'État, 19 mai 1933, Benjamin », site du Conseil d'État
 

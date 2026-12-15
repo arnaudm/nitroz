@@ -10,8 +10,6 @@ ex1-d = Conseil de l'Europe
 ex1-e = Union européenne
 :::
 
-Le Conseil de l'Europe (46 États) a sa Convention de 1950 et sa cour à Strasbourg. L'Union européenne (27 États) a sa Charte de 2000 et sa cour à Luxembourg.
-
 ## Exercice 2
 
 ::: correction
@@ -58,7 +56,7 @@ ex1-c = visite les prisons
 ex1-d = préparer la réinsertion
 :::
 
-1. **Luxembourg** ; Strasbourg est la ville de la Cour européenne des droits de l'homme. · 2. **La sécurité, la tranquillité et la santé publiques**. · 3. **Il visite les prisons** et les autres lieux d'enfermement ; il ne juge pas. · 4. **Préparer la réinsertion** : le retour dans la société.
+1. **Luxembourg** ; Strasbourg est la ville de la Cour européenne des droits de l'homme. · 3. **Il visite les prisons** et les autres lieux d'enfermement ; il ne juge pas. · 4. **Préparer la réinsertion** : le retour dans la société.
 
 ## Exercice 2
 

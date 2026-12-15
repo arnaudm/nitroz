@@ -9,8 +9,6 @@ ex1-c = 1967
 ex1-d = 2021
 :::
 
-Dans l'ordre du temps : contraception (1967), IVG (1975), mariage pour tous (2013), PMA pour toutes les femmes (2021), IVG dans la Constitution (2024).
-
 ## Exercice 2
 
 ::: correction
@@ -21,13 +19,11 @@ ex2-d = 2
 ex2-e = 3
 :::
 
-La demande sociale (b) ; le projet de loi (d) ; le vote des deux assemblées (e) ; le contrôle du Conseil constitutionnel (c), avant la promulgation ; la promulgation (a), qui rend la loi applicable.
-
 ## Exercice 3
 
 ::: correction
 ex3-a = un article de la Constitution
-ex3-b = femme {article, presque}
+ex3-b = femme | femmes {article, presque}
 ex3-c
   Attendu : la Constitution est **au-dessus des lois** (hiérarchie des normes) ; une simple loi pourrait être modifiée par une autre loi, alors qu'une liberté écrite dans la Constitution ne peut pas être supprimée par une loi : il faudrait **réviser la Constitution**, ce qui est plus difficile.
   Accepté : le Conseil constitutionnel pourrait censurer une loi contraire à cette liberté ; l'idée qu'il faut une procédure spéciale pour changer la Constitution.
@@ -55,7 +51,7 @@ ex1-c = que les deux époux demandent d'un commun accord
 ex1-d = la Constitution
 :::
 
-1. **Une loi votée par le Parlement** : un sondage mesure l'opinion, il ne crée pas de droit. · 2. **L'IVG** : la contraception date de 1967, la PMA pour toutes les femmes de 2021. · 3. **Que les deux époux demandent d'un commun accord**. · 4. **La Constitution**, à l'article 34.
+1. **Une loi votée par le Parlement** : un sondage mesure l'opinion, il ne crée pas de droit. · 2. **L'IVG** : la contraception date de 1967, la PMA pour toutes les femmes de 2021. · 4. **La Constitution**, à l'article 34.
 
 ## Exercice 2
 

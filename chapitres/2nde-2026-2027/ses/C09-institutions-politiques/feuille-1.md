@@ -26,9 +26,11 @@ b) Le nombre de sénateurs : [nombre ex2-b court]
 
 c) La durée du mandat du Président de la République, en années : [nombre ex2-c court]
 
-d) Le nombre de membres du Conseil constitutionnel : [nombre ex2-d court]
+d) Le nombre de membres nommés du Conseil constitutionnel : [nombre ex2-d court]
 
 ## Exercice 3 : Des pouvoirs qui se limitent
+
+*Exemple :* l'institution qui peut dissoudre l'Assemblée nationale → le Président de la République.
 
 1\. L'institution qui peut renverser le Gouvernement par une motion de censure : [choix ex3-a] ○ l'Assemblée nationale ○ le Conseil constitutionnel ○ le Président de la République
 

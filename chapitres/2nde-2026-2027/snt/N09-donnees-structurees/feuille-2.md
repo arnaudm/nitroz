@@ -38,6 +38,6 @@ Réponds aux questions. *Exemple :* une métadonnée d'une photo → la date de 
 ○ sont des données personnelles vendues à des entreprises\
 ○ sont des données qui n'ont pas de descripteur
 
-2\. Jade publie sur un réseau social une photo prise devant chez elle, sans retirer ses métadonnées. Explique quel risque cela présente, et ce que Jade aurait pu faire.
+2\. Jade publie sur son blog une photo prise devant chez elle, sans retirer ses métadonnées. Explique quel risque cela présente, et ce que Jade aurait pu faire.
 
 [rédaction ex3-b 3 lignes]

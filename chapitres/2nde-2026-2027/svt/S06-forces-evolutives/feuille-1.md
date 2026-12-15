@@ -25,6 +25,10 @@ Un logiciel simule la fréquence d'un allèle pendant 40 générations, quatre f
 
 *Exemple :* dans la population de 1 000 individus, nombre de simulations où l'allèle disparaît → [exemple=0]
 
+::: indice
+Suis chaque courbe jusqu'à la génération 40 : compte seulement celles qui touchent 0 ou 1 et n'en repartent plus.
+:::
+
 a) Dans la population de 10 individus, nombre de simulations où l'allèle disparaît (fréquence 0) : [nombre ex2-a court]
 
 b) Dans la population de 10 individus, nombre de simulations où l'allèle devient le seul (fréquence 1) : [nombre ex2-b court]

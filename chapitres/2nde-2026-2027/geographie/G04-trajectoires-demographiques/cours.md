@@ -18,8 +18,8 @@ titre: Des trajectoires démographiques différenciées
 ::: definition
 La **transition démographique** : le passage d'une natalité et d'une mortalité **fortes** à des taux **faibles**.
 1. Deux taux élevés : la population augmente peu.
-2. La **mortalité baisse** (vaccins, hygiène), la natalité reste forte : la population **explose**.
-3. La **natalité baisse** : la croissance ralentit.
+2. La **mortalité baisse** (vaccins, hygiène), puis la natalité : la population **explose**.
+3. Deux taux **faibles** : elle augmente peu.
 :::
 ::::
 

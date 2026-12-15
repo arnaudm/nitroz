@@ -14,5 +14,5 @@
 <rect x="150" y="84" width="112" height="10" style="fill:#3b82c4;stroke:none"/>
 <text x="265" y="92" text-anchor="start" style="font-size:7px;fill:#1d2433;font-weight:700">28 %</text>
 <line x1="150" y1="20" x2="150" y2="104" style="stroke:#1d2433;stroke-width:0.8"/>
-<text x="296" y="114" text-anchor="end" style="font-size:5.6px;fill:#5b6475;font-weight:400;font-style:italic">Champ : entreprises marchandes hors agriculture et finance. Source : Insee, 2026.</text>
+<text x="296" y="114" text-anchor="end" style="font-size:5.6px;fill:#5b6475;font-weight:400;font-style:italic">Champ : secteurs principalement marchands, hors agriculture et finance. Source : Insee, 2026.</text>
 </svg>

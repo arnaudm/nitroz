@@ -9,8 +9,6 @@ ex1-c = C
 ex1-d = D
 :::
 
-a) **B** : Michel-Ange, de 1508 à 1512, pour le pape Jules II · b) **A** : Gutenberg, à Mayence · c) **C** : Érasme, auteur de l'*Éloge de la folie* · d) **D** : Luther, moine allemand. La lettre E (Calvin) servait d'exemple.
-
 ## Exercice 2
 
 ::: correction
@@ -34,7 +32,6 @@ ex3-e
   À revoir : un seul élément ; une réponse qui ne s'appuie sur aucun élément du texte ; une réponse qui parle de religion protestante.
 :::
 
-1. **Rabelais**, en **1532**.
 2. **Par inspiration divine** : pour Gargantua, l'imprimerie est un cadeau de Dieu, au contraire de l'artillerie.
 3. **Le grec, puis le latin** : « Premièrement la grecque […]. Secondement la latine. »
 4. Réponse modèle : *Gargantua se réjouit que les langues anciennes, le grec, l'hébreu et le latin, soient de nouveau étudiées, grâce aux livres imprimés. Il veut que son fils apprenne ces langues et connaisse aussi la nature : il croit à une éducation complète.*
@@ -86,7 +83,7 @@ ex2-h hors note
 
 ::: correction
 ex3-a = moqueur
-ex3-b = marchand ; soldat ; juge {sans ordre, article}
+ex3-b = marchand | ce marchand ; soldat | ce soldat ; juge | ce juge {sans ordre, article}
 ex3-c = en donnant un peu d'argent
 ex3-d
   Attendu : Érasme se moque déjà des **pardons** achetés avec de l'argent, c'est-à-dire des **indulgences**, que Luther **critique** en 1517.
@@ -95,7 +92,6 @@ ex3-d
 :::
 
 1. **Moqueur** : la Folie rit de ceux qui croient effacer leurs crimes si facilement.
-2. Le **marchand**, le **soldat** et le **juge**.
 3. **En donnant un peu d'argent** : ils « prélèvent un peu de monnaie » sur ce qu'ils ont volé.
 4. Réponse modèle : *En 1511, Érasme se moque déjà de ceux qui croient effacer leurs fautes avec des pardons payés, c'est-à-dire des indulgences. En 1517, Luther critique à son tour la vente des indulgences : pour lui, le salut ne s'achète pas.*
 

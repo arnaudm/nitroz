@@ -71,7 +71,7 @@ ex1-d = vrai
 - a) **Vrai** : *Léa* est sujet dans « Léa chante », COD dans « J'appelle Léa ».
 - b) **Faux** : devant un verbe, *leur* est un **pronom** (*je parle à mes amis* → *je leur parle*).
 - c) **Faux** : un CC se déplace (*Le soir, elle lit* / *Elle lit le soir*).
-- d) **Vrai** : *capitaine* est la qualité donnée au COD *l'* (*lui = capitaine*).
+- d) **Vrai** : *capitaine* est la qualité donnée au COD *l'* (*il est capitaine*).
 
 ## Exercice 2
 
@@ -92,7 +92,7 @@ ex2-d = Complément circonstanciel
 ::: correction
 ex3-a = CC de temps | complément circonstanciel de temps | CCT {presque}
 ex3-b = sujet {presque}
-ex3-c = apposition {presque}
+ex3-c = apposition | épithète détachée {presque}
 ex3-d = complément du nom {presque}
 ex3-e = sujet {presque}
 ex3-f = apposition {presque}

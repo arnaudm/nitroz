@@ -76,7 +76,7 @@ ex2-c = litote {article, presque}
 ex2-d = hyperbole {article, presque}
 :::
 
-- a) **périphrase** · b) **oxymore** (*silence* et *assourdissant* se contredisent) · c) **litote** · d) **hyperbole**
+- b) **Oxymore** : *silence* et *assourdissant* se contredisent, dans le même groupe.
 
 ## Exercice 3
 

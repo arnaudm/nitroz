@@ -101,14 +101,12 @@ ex3-e
   À revoir : un seul élément ; une réponse qui raconte la vie de Newton sans parler de diffusion.
 :::
 
-1. **1740**.
 2. **Réservées à quelques savants** : « un secret impénétrable, auquel les prétendus Savants étaient seuls initiés ».
 3. **Newton** : la force qui fait tourner les planètes et tomber les objets.
-4. **La gravitation universelle**.
 5. Réponse modèle : *Émilie du Châtelet écrit que le goût de la physique « entre dans tous les rangs » : la science n'est plus un secret réservé à quelques savants. Elle-même, une femme, écrit un livre de physique pour son fils et lui transmet les découvertes de Galilée et de Newton.*
 
 ::: pour-le-parent
-Le texte de la feuille 2 a été écrit par une mère pour son fils de treize ans : vous pouvez demander à votre enfant ce qu'Émilie du Châtelet veut lui transmettre, et pourquoi c'est remarquable pour une femme de son époque.
+Le texte de la feuille 2 a été écrit par une mère pour son fils d'environ douze ans : vous pouvez demander à votre enfant ce qu'Émilie du Châtelet veut lui transmettre, et pourquoi c'est remarquable pour une femme de son époque.
 :::
 
 ::: erreurs-frequentes

@@ -24,8 +24,6 @@ ex2-c = Dioxygène
 ex2-d = Dihydrogène
 :::
 
-Chaque test a son signe : l'eau de chaux se trouble avec le **dioxyde de carbone**, le sulfate de cuivre anhydre bleuit avec l'**eau**, la bûchette se rallume avec le **dioxygène**, la détonation signale le **dihydrogène**.
-
 ## Exercice 3
 
 ::: correction

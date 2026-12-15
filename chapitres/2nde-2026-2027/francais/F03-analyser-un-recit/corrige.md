@@ -72,8 +72,6 @@ ex2-c = prolepse {presque}
 ex2-d = pause {presque}
 :::
 
-- a) **ellipse** · b) **analepse** (un retour en arrière) · c) **prolepse** (une anticipation) · d) **pause**
-
 ## Exercice 3
 
 ::: correction

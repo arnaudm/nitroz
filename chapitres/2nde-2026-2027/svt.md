@@ -49,6 +49,16 @@ Priorité : ★★★ essentiel pour la suite (spécialité SVT de 1ère et de t
 - Les capacités pratiques du programme (préparations microscopiques, sorties de terrain, échantillonnage, logiciels de comparaison de séquences, tests chimiques) ne se font pas à l'écran : les chapitres en donnent les résultats sous forme de documents à exploiter.
 - S07 : le programme laisse les exemples « au choix du professeur » ; le chapitre prend le paon, la veuve à longue queue et le bombyx, avec des résultats décrits sans valeurs.
 
+## Ce que les feuilles ne vérifient pas encore
+Confrontation au programme (p. 5-9) des chapitres S01 à S10, le 15/12/2026 : ces notions sont dans le cours, ou dans le programme, sans aucune question.
+- S01 : la **matrice extracellulaire** (cours seulement).
+- S03 : les **enzymes** (cours seulement) ; schématiser des flux de matière et d'énergie (un schéma à produire : écarté).
+- S04 : l'espèce comme **concept créé par l'être humain** (cours seulement).
+- S05 : l'**arbre du vivant** (positionner un organisme actuel ou fossile) n'est ni dans le cours ni dans les feuilles.
+- S06 : **situer dans le temps quelques grandes découvertes** sur l'évolution (Darwin…), et la démarche d'une théorie scientifique : absents.
+- S07 : **vie solitaire, vie en société**, notions fondamentales du programme : absentes.
+- S08 : les **produits dissous** transportés par les cours d'eau (cours seulement : les feuilles ne parlent que des particules solides).
+
 ## Doutes de programme
 - La partie « Érosion et activité humaine » (S10) n'a pas de « Notions fondamentales » dans le programme : le chapitre s'en tient aux connaissances et aux capacités écrites.
 - La division cellulaire « ne donne pas lieu à des développements supplémentaires » en 2nde (la mitose est en spécialité) : S01 ne la reprend pas.
@@ -60,9 +70,11 @@ Priorité : ★★★ essentiel pour la suite (spécialité SVT de 1ère et de t
 
 Données recopiées dans les fiches (consultées le 15/12/2026) :
 - S01, nombre de cellules humaines (3,0 × 10¹³) : Sender, Fuchs et Milo, *PLoS Biology*, 2016, https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002533
+- S01, globule rouge sans noyau, riche en hémoglobine, qui transporte le dioxygène : https://fr.wikipedia.org/wiki/%C3%89rythrocyte
 - S01, taille des cellules eucaryotes (10 à 100 µm) : https://fr.wikipedia.org/wiki/Cellule_(biologie) ; S01, diamètre de l'ADN (environ 2 nm) : https://fr.wikipedia.org/wiki/Acide_d%C3%A9soxyribonucl%C3%A9ique
 - S02, génome humain (environ 3 milliards de paires de bases, 20 000 à 25 000 gènes) : NHGRI, https://www.genome.gov/about-genomics/fact-sheets/A-Brief-Guide-to-Genomics
 - S04, nombre d'espèces (plus de 1,2 million décrites, environ 8,7 millions estimées, 86 % à décrire) : Mora et al., *PLoS Biology*, 2011, https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1001127
+- S04, le mulet, né d'un âne et d'une jument (le bardot, d'un cheval et d'une ânesse), le plus souvent stérile : https://fr.wikipedia.org/wiki/Mulet (corrigé le 15/12/2026 : la fiche disait « un cheval et une ânesse »)
 - S05, crise Crétacé-Paléogène (environ 66 millions d'années, trois quarts des espèces de plantes et d'animaux, astéroïde de 10 à 15 km) : https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event
 - S05, espèces menacées (environ 1 million ; plus de 40 % des amphibiens ; plus d'un tiers des mammifères marins) : communiqué de l'IPBES, 2019, https://www.ipbes.net/news/Media-Release-Global-Assessment-Fr
 - S07, expérience d'Andersson (1982) sur la veuve à longue queue, résultat décrit sans valeurs : https://en.wikipedia.org/wiki/Long-tailed_widowbird

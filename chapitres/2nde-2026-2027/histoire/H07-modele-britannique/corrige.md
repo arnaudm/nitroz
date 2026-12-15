@@ -9,13 +9,11 @@ ex1-c = C
 ex1-d = D
 :::
 
-a) **A** : l'Habeas Corpus, en Angleterre · b) **B** : le Bill of Rights, après la Glorieuse Révolution · c) **C** : la Déclaration d'indépendance, le 4 juillet 1776 · d) **D** : la Constitution, écrite à Philadelphie. La lettre E servait d'exemple.
-
 ## Exercice 2
 
 ::: correction
 ex2-a = Parlement {article, presque}
-ex2-b = monarchie parlementaire {article, presque}
+ex2-b = monarchie parlementaire | monarchie constitutionnelle {article, presque}
 ex2-c = constitution {article, presque}
 ex2-d = arbitraire {presque}
 ex2-e = président {article, presque}
@@ -34,7 +32,6 @@ ex3-e
   À revoir : une réponse qui résume le texte sans parler de la France ; « Voltaire critique l'Angleterre ».
 :::
 
-1. **Voltaire**, en **1734**.
 2. **La liberté** : à Rome, les guerres civiles ont donné l'esclavage, en Angleterre la liberté.
 3. « **a les mains liées pour faire du mal** » : le roi peut faire le bien, mais il ne peut pas abuser de son pouvoir.
 4. Réponse modèle : *Voltaire admire l'Angleterre, où le pouvoir du roi est limité : il a « les mains liées pour faire du mal ». En France, au contraire, le roi a tous les pouvoirs. En faisant l'éloge de l'Angleterre, Voltaire critique donc la monarchie absolue française : c'est pourquoi son livre est condamné.*

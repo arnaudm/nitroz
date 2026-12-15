@@ -22,7 +22,7 @@ Les sièges sont **partagés** selon le **pourcentage** des voix de chaque liste
 
 ## 2. Le mode de scrutin change le résultat
 
-| | Scrutin majoritaire | Scrutin proportionnel |
+| Effet | Scrutin majoritaire | Scrutin proportionnel |
 |---|---|---|
 | **Représentation** | le vainqueur a **plus** de sièges que de voix | les sièges suivent **mieux** les voix |
 | **Partis** | favorise les **grands partis** et les **alliances** | permet à **plus de partis** d'avoir des élus |

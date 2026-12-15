@@ -45,7 +45,7 @@ Une **espèce** regroupe les individus qui peuvent se reproduire entre eux et av
 [colonne]
 
 ::: exemple Le mulet
-Un cheval et une ânesse peuvent avoir un petit, le **mulet**. Mais le mulet est **stérile** : le cheval et l'âne sont deux espèces différentes.
+Un âne et une jument peuvent avoir un petit, le **mulet**. Mais le mulet est **stérile** : l'âne et le cheval sont deux espèces différentes.
 :::
 
 ::: explication

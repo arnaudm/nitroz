@@ -30,7 +30,7 @@ Coche Vrai ou Faux. Corrige chaque phrase fausse sur sa ligne. *Exemple :* « Un
 ::::colonnes
 > Le noble de province, inutile à sa patrie, à sa famille et à lui-même ; souvent sans toit, sans habits et sans aucun mérite, répète dix fois le jour qu'il est gentilhomme, traite les fourrures et les mortiers de bourgeoisie, occupé toute sa vie de ses parchemins et de ses titres qu'il ne changerait pas contre les masses d'un chancelier.
 >
-> — La Bruyère, *Les Caractères*, « De l'homme », 1re éd. 1688 (éd. Flammarion, 1880). *Gentilhomme : noble de naissance. Fourrures et mortiers : robes et bonnets des grands magistrats, souvent d'origine bourgeoise. Parchemins : actes qui prouvent la noblesse. Masses d'un chancelier : insignes du premier magistrat.*
+> — La Bruyère, *Les Caractères*, « De l'homme », 4e éd., 1689 (éd. Flammarion, 1880). *Gentilhomme : noble de naissance. Fourrures et mortiers : robes et bonnets des grands magistrats, souvent d'origine bourgeoise. Parchemins : actes qui prouvent la noblesse. Masses d'un chancelier : insignes du premier magistrat.*
 
 [colonne]
 
