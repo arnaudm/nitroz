@@ -37,7 +37,7 @@ export function LegalNoticePage() {
           <h2 className={h2}>Contenus</h2>
           <p>
             Les fiches de cours et d’exercices sont rédigées avec l’aide d’une intelligence
-            artificielle. Elles suivent les programmes du cycle 4 de l’Éducation nationale. Une
+            artificielle. Elles suivent les programmes officiels de l’Éducation nationale. Une
             erreur peut s’y glisser : signalez-la avec le lien « Signaler une erreur » sous chaque
             fiche, ou écrivez-nous à{' '}
             <a href="mailto:contact@nitroz.fr" className="underline underline-offset-[3px]">
