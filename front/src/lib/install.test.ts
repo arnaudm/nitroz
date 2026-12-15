@@ -13,6 +13,12 @@ const IPHONE =
 const IPAD =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15';
 
+const FIREFOX_ANDROID = 'Mozilla/5.0 (Android 14; Mobile; rv:133.0) Gecko/133.0 Firefox/133.0';
+const FIREFOX_IPHONE =
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) FxiOS/133.0 Mobile/15E148 Safari/605.1.15';
+const FIREFOX_DESKTOP =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:133.0) Gecko/20100101 Firefox/133.0';
+
 const standalone = (matches: boolean) =>
   vi.stubGlobal('matchMedia', (query: string) => ({
     matches: matches && query.includes('standalone'),
@@ -67,6 +73,18 @@ describe('install', () => {
     Object.defineProperty(navigator, 'maxTouchPoints', { value: 5, configurable: true });
     expect(installMode()).toBe('ios');
     Reflect.deleteProperty(navigator, 'maxTouchPoints');
+  });
+
+  it('passe par le menu de Firefox sur Android ; Firefox sur iPhone suit Safari', () => {
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(FIREFOX_ANDROID);
+    expect(installMode()).toBe('firefox');
+
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(FIREFOX_IPHONE);
+    expect(installMode()).toBe('ios');
+
+    // sur ordinateur, rien à proposer : pas de carte
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(FIREFOX_DESKTOP);
+    expect(installMode()).toBe('none');
   });
 
   it('garde la proposition du navigateur, sans la laisser s’afficher seule', () => {

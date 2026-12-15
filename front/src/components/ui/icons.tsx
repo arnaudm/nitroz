@@ -137,6 +137,15 @@ export function AddSquareIcon({ className }: IconProps) {
   );
 }
 
+// Le menu de Firefox sur Android : trois points en colonne
+export function MenuDotsIcon({ className }: IconProps) {
+  return (
+    <StrokeIcon className={className}>
+      <path d="M12 5.5h.01M12 12h.01M12 18.5h.01" strokeWidth="3" />
+    </StrokeIcon>
+  );
+}
+
 export function MoonIcon({ className }: IconProps) {
   return (
     <StrokeIcon className={className}>

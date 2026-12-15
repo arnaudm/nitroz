@@ -1,9 +1,27 @@
+import type { ReactNode } from 'react';
+
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { AddSquareIcon, ShareIcon } from '@/components/ui/icons';
+import { AddSquareIcon, MenuDotsIcon, ShareIcon } from '@/components/ui/icons';
 import { promptInstall, useInstallMode } from '@/lib/install';
 
 const gesture = (label: string) => <b className="font-bold text-ink">{label}</b>;
+
+// les gestes à faire dans le navigateur, chacun avec l'icône qu'on y cherche
+function Steps({ steps }: { steps: { icon: ReactNode; label: ReactNode }[] }) {
+  return (
+    <ol className="mt-3.5 grid gap-2.5 text-muted">
+      {steps.map(({ icon, label }, i) => (
+        <li key={i} className="flex items-center gap-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-m bg-fill-2 text-ink">
+            {icon}
+          </span>
+          <span>{label}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 // Mettre Nitroz sur l'écran d'accueil (US-70) : rien quand il y est déjà, ou quand le navigateur ne sait pas
 export function HomeScreenCard({ formal = false }: { formal?: boolean }) {
@@ -11,6 +29,7 @@ export function HomeScreenCard({ formal = false }: { formal?: boolean }) {
   if (mode === 'installed' || mode === 'none') {
     return null;
   }
+  const touch = formal ? 'Touchez' : 'Touche';
 
   return (
     <Card>
@@ -28,22 +47,37 @@ export function HomeScreenCard({ formal = false }: { formal?: boolean }) {
         </Button>
       )}
       {mode === 'ios' && (
-        <ol className="mt-3.5 grid gap-2.5 text-muted">
-          <li className="flex items-center gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-m bg-fill-2 text-ink">
-              <ShareIcon className="size-5" />
-            </span>
-            <span>
-              {formal ? 'Touchez' : 'Touche'} {gesture('Partager')}
-            </span>
-          </li>
-          <li className="flex items-center gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-m bg-fill-2 text-ink">
-              <AddSquareIcon className="size-5" />
-            </span>
-            <span>puis {gesture('Sur l’écran d’accueil')}</span>
-          </li>
-        </ol>
+        <Steps
+          steps={[
+            {
+              icon: <ShareIcon className="size-5" />,
+              label: (
+                <>
+                  {touch} {gesture('Partager')}
+                </>
+              ),
+            },
+            {
+              icon: <AddSquareIcon className="size-5" />,
+              label: <>puis {gesture('Sur l’écran d’accueil')}</>,
+            },
+          ]}
+        />
+      )}
+      {mode === 'firefox' && (
+        <Steps
+          steps={[
+            {
+              icon: <MenuDotsIcon className="size-5" />,
+              label: (
+                <>
+                  {touch} le {gesture('menu')}
+                </>
+              ),
+            },
+            { icon: <AddSquareIcon className="size-5" />, label: <>puis {gesture('Installer')}</> },
+          ]}
+        />
       )}
     </Card>
   );

@@ -9,6 +9,8 @@ import { HomeScreenCard } from './home-screen-card';
 const IPHONE =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
 
+const FIREFOX_ANDROID = 'Mozilla/5.0 (Android 14; Mobile; rv:133.0) Gecko/133.0 Firefox/133.0';
+
 const offerInstall = (outcome: 'accepted' | 'dismissed') => {
   const event = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), {
     prompt: vi.fn().mockResolvedValue(undefined),
@@ -64,6 +66,16 @@ describe('HomeScreenCard', () => {
     const steps = screen.getAllByRole('listitem');
     expect(steps[0]).toHaveTextContent('Touche Partager');
     expect(steps[1]).toHaveTextContent('puis Sur l’écran d’accueil');
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('montre le menu de Firefox sur Android, sans bouton', () => {
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(FIREFOX_ANDROID);
+    render(<HomeScreenCard />);
+
+    const steps = screen.getAllByRole('listitem');
+    expect(steps[0]).toHaveTextContent('Touche le menu');
+    expect(steps[1]).toHaveTextContent('puis Installer');
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 

@@ -4,8 +4,9 @@ import { useSyncExternalStore } from 'react';
 // - `installed` : ouvert depuis l'icône, ou installation acceptée à l'instant
 // - `prompt` : le navigateur a proposé l'installation (Chrome, Edge), un bouton peut l'ouvrir
 // - `ios` : iPhone, iPad, où l'on passe par le menu Partager
+// - `firefox` : Firefox sur Android, qui ne propose rien mais installe depuis son menu ⋮
 // - `none` : rien à proposer
-export type InstallMode = 'installed' | 'prompt' | 'ios' | 'none';
+export type InstallMode = 'installed' | 'prompt' | 'ios' | 'firefox' | 'none';
 
 // `beforeinstallprompt` n'est pas dans les types du DOM : Chrome et Edge seulement
 type InstallPromptEvent = Event & {
@@ -38,6 +39,9 @@ const isIos = (nav: Navigator) =>
   /iPhone|iPad|iPod/.test(nav.userAgent) ||
   (/Macintosh/.test(nav.userAgent) && nav.maxTouchPoints > 1);
 
+const isFirefoxAndroid = (nav: Navigator) =>
+  /Android/.test(nav.userAgent) && /Firefox\//.test(nav.userAgent);
+
 export function installMode(win: Window = window): InstallMode {
   if (installedNow || isStandalone(win)) {
     return 'installed';
@@ -45,7 +49,10 @@ export function installMode(win: Window = window): InstallMode {
   if (deferred) {
     return 'prompt';
   }
-  return isIos(win.navigator) ? 'ios' : 'none';
+  if (isIos(win.navigator)) {
+    return 'ios';
+  }
+  return isFirefoxAndroid(win.navigator) ? 'firefox' : 'none';
 }
 
 // Au démarrage, avant tout écran : le navigateur ne propose l'installation qu'une fois par page
