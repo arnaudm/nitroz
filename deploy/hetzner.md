@@ -104,9 +104,12 @@ Les versions suivent [SemVer](https://semver.org/lang/fr/) depuis 1.0.0
 (15/12/2026) : un correctif ou une fiche reprise monte le dernier chiffre, une US
 livrée le deuxième, un changement qui casse ce que voient les élèves le premier.
 
+Avant, dans [CHANGELOG.md](../CHANGELOG.md), la section « Non publié » prend le
+numéro et la date, et ses liens de comparaison suivent.
+
 ```sh
 pnpm -r --include-workspace-root exec npm pkg set version=1.1.0   # les quatre package.json
-git commit -m "chore(release): 1.1.0" -- package.json api/package.json front/package.json e2e/package.json
+git commit -m "chore(release): 1.1.0" -- CHANGELOG.md package.json api/package.json front/package.json e2e/package.json
 git tag -a v1.1.0 -m "1.1.0"
 git push origin main v1.1.0
 pnpm run deploy
