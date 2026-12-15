@@ -2,7 +2,7 @@
 
 Version du 24/11/2026, tenue à jour depuis. Le site s'appelle **Nitroz** (nitroz.fr). Il ne porte pas que sur le brevet. Un **parcours**, c'est un programme et une année : le premier est la **3ème, 2026-2027** (brevet 2027). Le site est gratuit, sans date de fin annoncée (30/11/2026). D'autres programmes suivront.
 
-**Le site fait référence.** La [maquette](../02-maquettes/index.html) a dessiné les premières pages (à l'adresse `index.html#/<chemin>`, par exemple `index.html#/aujourdhui`), dans le style « Passe de saison » choisi par l'élève le 17/11, en version sobre depuis le 24/11. Elle est archivée depuis le 02/12/2026 : elle n'est plus mise à jour et diffère du site, qui n'y figure pas en entier (ni la team, ni les badges, ni l'administration). Le design system est la page `/ds` du front, en développement.
+**Le site fait référence.** La [maquette](../02-maquettes/index.html) a dessiné les premières pages (à l'adresse `index.html#/<chemin>`, par exemple `index.html#/aujourdhui`), dans le style « Passe de saison » choisi par l'élève le 17/11, en version sobre depuis le 24/11. Elle est archivée depuis le 02/12/2026 : elle n'est plus mise à jour et diffère du site, qui n'y figure pas en entier (ni la team, ni les badges, ni l'administration). Le design system est la page `/ds` du front (https://nitroz.fr/ds).
 
 ## Vocabulaire
 

@@ -16,6 +16,10 @@ describe('page design system', () => {
     renderWithProviders(<DesignSystemPage />, { route: '/ds' });
 
     expect(document.title).toBe('Design system · Nitroz');
+    expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute(
+      'content',
+      'noindex',
+    );
     expect(document.querySelector('h1')).toHaveTextContent('Design system');
     const titles = [...document.querySelectorAll('section > h2')].map((h) => h.textContent);
     expect(titles).toEqual(

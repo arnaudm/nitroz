@@ -235,6 +235,7 @@ export function DesignSystemPage() {
   return (
     <div>
       <PageTitle>Design system</PageTitle>
+      <meta name="robots" content="noindex" />
       <header className="mb-10 flex flex-col gap-4 sm:mb-14">
         <PageHeading>Design system</PageHeading>
         <Lead className="max-w-[56ch]">

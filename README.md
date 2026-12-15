@@ -54,7 +54,7 @@ docs/01-cadrage/   cadrage : projet, plan du site
   features.html        écrans de fonctionnalités proposés, avec votes
 docs/02-maquettes/ maquette du site, archivée : le site fait référence
   index.html           la maquette, à ouvrir dans un navigateur (voir « La maquette »)
-  ds.css               styles de la maquette ; le design system est la page /ds du front, en développement
+  ds.css               styles de la maquette ; le design system est la page /ds du front
 chapitres/         un dossier par parcours (programme et année), puis un dossier par chapitre
   3eme-2026-2027/
     parcours.md        le parcours : nom, examen (lu par le site)
