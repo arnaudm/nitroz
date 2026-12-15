@@ -73,20 +73,22 @@ body:has(.impression) {
   font-size: 10pt;
   line-height: 1.3;
 }
-/* la marque, en bas à droite de l'en-tête : un titre long garde toute la largeur */
+/* la marque, en bas à droite de l'en-tête, pas plus haute que la ligne .meta : un titre
+   long garde toute la largeur sans toucher le renard */
 .impression .marque {
   position: absolute;
   right: 4mm;
   bottom: 2.5mm;
   display: flex;
   align-items: center;
-  gap: 1.6mm;
-  font: italic 800 11pt var(--face-head);
+  gap: 1.4mm;
+  height: 4.6mm;
+  font: italic 800 10pt var(--face-head);
   color: var(--paper-ink);
 }
 .impression .marque img {
   width: auto;
-  height: 7mm;
+  height: 4.6mm;
 }
 
 /* Le texte */
