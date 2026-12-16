@@ -9,6 +9,19 @@ que voient les élèves le premier. Publier une version :
 
 ## [Non publié]
 
+## [1.1.1] - 2026-12-16
+
+### Corrigé
+
+- La correction automatique accepte des réponses justes qu'elle refusait : un
+  intervalle avec une espace contre un crochet (« [ -2 ; 5] ») ; une ligne de
+  code avec ou sans espaces autour des signes (« n=n+1 »), ou entre guillemets
+  simples ; une réponse en expression suivie de son unité (« 6√5 cm ») ; une
+  expression avec l'infini ou une valeur absolue. Une tolérance avec une virgule
+  (« à 0,5 près ») s'applique enfin.
+- Les PDF du CM1, de la 4ème et de la 3ème ont le nouvel en-tête : un titre long
+  ne touche plus le logo.
+
 ## [1.1.0] - 2026-12-15
 
 ### Ajouté
@@ -58,6 +71,7 @@ livrées avant cette date sont dans [le backlog](docs/03-specs/backlog.md).
   (dépasser 10) en CM1, M01 (nombres relatifs) en 4ème. Dans F0b, le piège avait
   un exemple faux, et la feuille 2 comptait « le jeu bruyant » comme à revoir.
 
-[Non publié]: https://github.com/arnaudm/nitroz/compare/v1.1.0...HEAD
+[Non publié]: https://github.com/arnaudm/nitroz/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/arnaudm/nitroz/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/arnaudm/nitroz/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/arnaudm/nitroz/releases/tag/v1.0.0
