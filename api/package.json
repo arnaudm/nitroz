@@ -20,17 +20,17 @@
     "eval:ai": "tsx eval/ai-grading.ts"
   },
   "dependencies": {
-    "@igojs/db": "6.6.1",
-    "@igojs/server": "6.6.1",
+    "@igojs/db": "6.7.0",
+    "@igojs/server": "6.7.0",
     "@opentelemetry/api": "^1.9.1",
-    "@opentelemetry/auto-instrumentations-node": "^0.81.2",
-    "@opentelemetry/exporter-metrics-otlp-http": "^0.223.0",
-    "@opentelemetry/exporter-trace-otlp-http": "^0.223.0",
+    "@opentelemetry/auto-instrumentations-node": "^0.85.0",
+    "@opentelemetry/exporter-metrics-otlp-http": "^0.303.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.303.0",
     "@opentelemetry/resources": "^2.12.0",
     "@opentelemetry/sdk-metrics": "^2.12.0",
-    "@opentelemetry/sdk-node": "^0.223.0",
+    "@opentelemetry/sdk-node": "^0.303.0",
     "@opentelemetry/semantic-conventions": "^1.44.0",
-    "katex": "^0.16.47",
+    "katex": "^0.19.4",
     "linkedom": "^0.18.15",
     "markdown-it": "^14.3.3",
     "markdown-it-container": "^4.0.0",
@@ -41,11 +41,11 @@
     "@types/express": "^5.0.6",
     "@types/markdown-it": "^14.2.0",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^24.19.2",
-    "oxfmt": "^0.76.0",
-    "oxlint": "^1.91.0",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "@types/node": "^24.19.5",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
   },
   "engines": {
     "node": ">=24"
